@@ -101,7 +101,11 @@ blocks are in this file's git history.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324.
 - PR #182 (#175): its repair brief is posted (pull/182
   issuecomment-7244037473; low, venv light), sent to the manager on
-  2026-11-28. PR #336 is merged, so it can be dispatched. The builder takes main's
+  2026-11-28. Resuming the old builder was refused, so on Ben's button in
+  the manager's chat a fresh low builder `t175-fix` runs the brief
+  and opens a new PR that replaces #182 (the manager's report,
+  pull/182 issuecomment-7244195705): the planner's read, the dynasty
+  planner's read and Ben's word go to the new PR. The builder takes main's
   settings template whole; coming later, an Action the manager writes
   after the builder's push: Ben puts the two template lines back by
   hand. It keeps Ben's merge word and the dynasty planner's read.
