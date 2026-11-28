@@ -50,6 +50,13 @@ high, gate text and merge words keep Ben's word as before.
      `builder-state-rules`, `fix/dispatch-plugin-dir`); check each for
      uncommitted work first; leave `owner-queue-060` and open-PR
      worktrees; post the list on #235.
+   - **PR #338** (replaces #182; `t175-fix` reports green at
+     `22beb8a`, CLEAN, diff the one paragraph plus version 0.7.1;
+     issues/175 issuecomment-7245070010): close #182 with a link to #338;
+     write the queue Action for the two template lines on #338's branch
+     (see item 3); then re-proof once Ben's commit lands (a light review,
+     no `reproof.py`: no `plugins/owner-queue/` path), the dynasty
+     planner's read, and a queue Decision for Ben's merge word.
    - Builders running: `t175-fix` (#182 repair) and `t337-tokencheck`
      (#337, trial). Watch for their messages; after a clear, send them
      the new id if they need to reach the manager (they reach it by
