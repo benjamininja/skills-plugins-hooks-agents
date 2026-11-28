@@ -75,8 +75,15 @@ older blocks are in this file's git history.
 
 ### Waiting
 
-- On Ben, in the manager's chat: the merge word for PR #326; the go
-  for #262's rule-text build and for every medium or high dispatch.
+- On Ben, in the queue (sent to the manager as ready entries on
+  2026-11-28 after Ben's correction; **read the queue file to confirm
+  they are there**): the Decision "Dispatch the rule-text build of
+  #262", Session the manager's. Coming later, an entry the manager
+  writes when its re-proof is in: the merge word for PR #326, and for
+  PR #211.
+- **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
+  chat or in this section.** At each state-back, every line here has
+  a queue entry or says what it still waits for.
 - On the manager: PR #326's re-proof and merge; #331's dispatch.
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324. The
