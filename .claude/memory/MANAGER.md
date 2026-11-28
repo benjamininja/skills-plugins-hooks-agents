@@ -62,8 +62,8 @@ high, gate text and merge words keep Ben's word as before.
      issuecomment-7245245915): re-proof (full review, low; check the one
      test whose refusal text changed to permission denied, asserts
      unchanged, against the brief's unchanged rule). Point 3 (the README
-     line) is parked: no README section names the script; sent to the
-     planner to rule or draft a Decision. The PR says Refs #337; if
+     line) is parked: no README section names the script; NOT yet sent to the
+     planner (it was mid-clear, unreachable): send it to rule or draft a Decision. The PR says Refs #337; if
      point 3 stays out, it merges on Green (tools/ and tests/ only).
    - Builders running: `t175-fix` (#182 repair) and `t337-tokencheck`
      (#337, trial). Watch for their messages; after a clear, send them
