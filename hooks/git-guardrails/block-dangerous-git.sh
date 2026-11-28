@@ -9,7 +9,13 @@
 #   - `git push` is branch-aware: blocked only when the target is
 #     main/master (by explicit refspec, or by falling back to whatever
 #     branch is currently checked out when the command names no branch at
-#     all). Upstream blanket-blocks ALL push.
+#     all). Upstream blanket-blocks ALL push. The checked-out branch is read
+#     in this order: the command's own -C path; then the top-level `cwd` of
+#     the hook input (the worktree, in a worktree session), which skips the
+#     CLAUDE_PROJECT_DIR lookup (the main checkout in a worktree session) but
+#     only when the whole command is exactly a plain push (rule B, below);
+#     then CLAUDE_PROJECT_DIR, then $PWD. A network path in -C, or in a `cwd`
+#     that is used, blocks and is never given to git.
 #   - reset --hard / clean -f / checkout . / restore . stay blanket-blocked
 #     — always destructive regardless of branch.
 #   - A force branch delete (-D, -d -f, --delete --force, ... any spelling)
@@ -55,6 +61,53 @@ COMMAND=$(printf '%s' "$RAW" | sed -e 's/\\\\/\x01/g' \
   -e 's/\x01\(\\r\)\{0,1\}\\n/ /g' -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
   -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
   -e 's/\x01/\\/g')
+
+# The top-level `cwd` of the hook input: the folder the tool call starts in.
+# In a worktree session it is the worktree, while CLAUDE_PROJECT_DIR stays the
+# main checkout. Only a string-valued key named cwd directly inside the
+# outermost object counts: a cwd key nested in tool_input, or the text "cwd"
+# inside the command (which arrives escaped), is skipped. Empty when the field
+# is missing. The JSON escapes \\ and \/ are decoded; \x01 stands in for a
+# literal backslash while \/ is handled.
+HOOK_CWD=$(printf '%s' "$INPUT" | tr '\n\t\r' '   ' | awk '{
+  s = $0; n = length(s); depth = 0; i = 1
+  while (i <= n) {
+    c = substr(s, i, 1)
+    if (c == "{" || c == "[") { depth++; i++ }
+    else if (c == "}" || c == "]") { depth--; i++ }
+    else if (c == "\"") {
+      j = i + 1
+      while (j <= n) { d = substr(s, j, 1); if (d == "\\") j += 2; else if (d == "\"") break; else j++ }
+      key = substr(s, i + 1, j - i - 1); i = j + 1
+      if (depth == 1 && key == "cwd") {
+        k = i; while (substr(s, k, 1) == " ") k++
+        if (substr(s, k, 1) == ":") {
+          k++; while (substr(s, k, 1) == " ") k++
+          if (substr(s, k, 1) == "\"") {
+            m = k + 1
+            while (m <= n) { d = substr(s, m, 1); if (d == "\\") m += 2; else if (d == "\"") break; else m++ }
+            print substr(s, k + 1, m - k - 1); exit
+          }
+        }
+      }
+    }
+    else i++
+  }
+}' | sed -e 's/\\\\/\x01/g' -e 's/\\\//\//g' -e 's/\x01/\\/g')
+
+# Rule B (an allowlist, fail-closed): the hook input's cwd is used for the
+# implicit-push branch lookup only when the WHOLE command is exactly a plain
+# push: `git push`, then optionally `-u` or `--set-upstream`, then optionally
+# one bare remote name (letters, digits, `.`, `_`, `-`, not starting with `-`
+# or a dot). One segment, so no `;`, `&&`, `||`, `|`, `&` or newline (a
+# newline is already `;` here); no wrapper, subshell, substitution, backtick,
+# variable, `$` or env prefix; no global git option, no other push flag and no
+# refspec. Anything else, even a command close to a plain push, uses the
+# lookup as before: the command's own -C, then CLAUDE_PROJECT_DIR, then $PWD.
+# The same for the Bash and the PowerShell tool.
+PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9._-]*)?[[:space:]]*$'
+USE_HOOK_CWD=""
+[[ "$COMMAND" =~ $PLAIN_PUSH ]] && USE_HOOK_CWD=1
 
 block() {
   echo "BLOCKED: '$COMMAND' — $1. The user has prevented you from doing this." >&2
@@ -186,11 +239,40 @@ check_segment() {
   fi
 
   # --- Remember a switch to main/master for a later bare push ---
-  if echo "$flat" | grep -qE "git (checkout|switch)${END}"; then
-    if echo "$flat" | grep -qE "git (checkout|switch)${ARGS}(-b|-B|-c|-C|--create|--force-create|--orphan)${END}"; then
-      SWITCHED_TO_MAIN=""   # a new branch is created; a later push is not on main
-    elif echo "$flat" | grep -qE "git (checkout|switch)${ARGS}(main|master)${END}"; then
-      SWITCHED_TO_MAIN=$(echo "$flat" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
+  # The text here has its quotes and backslashes deleted, not turned into
+  # spaces, so a split name (`ma''in`) reads as `main`. `sw_all` keeps a
+  # comment: text after a `#` can set the switch.
+  local sw_all
+  sw_all=$(echo "$pre" | tr -d "\"'\`\\\\" | tr '(){}$\t' '      ' | tr -s ' ')
+  if echo "$sw_all" | grep -qE "git (checkout|switch)${END}"; then
+    local create='(-[[:alpha:]]*[bBcC]|--create|--force-create|--orphan)'
+    local named='(main|master)'
+    local set_switch t set_hit=""
+    set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
+    # Setting reads the text both ways, quotes deleted (`ma''in`) and quotes
+    # spaced (`"$x"main`, where deleting the quotes first would fuse `$x` and
+    # `main`): either one matching sets the switch, which fails closed.
+    # A new branch named main or master: `-c main`, `-B main`, `-bmain`, a
+    # cluster such as `-fb main` or `-fbmain`, `--create=main`, any option
+    # spelled short with `=` (`--cre=main`, `--force-c=main`, `--orph=main`),
+    # any other option in between: a later push is on main. Set the switch.
+    for t in "$sw_all" "$flat"; do
+      if echo "$t" | grep -qE "git (checkout|switch)${ARGS}(${create}[[:space:]]+${named}${END}|-[[:alpha:]]*[bBcC]${named}${END}|--[[:alpha:]-]+=${named}${END})"; then
+        set_hit=1
+      fi
+    done
+    # Nothing here clears the switch: once an earlier segment of the command
+    # switches to main, a later bare push is held, whatever comes between,
+    # because the hook cannot see whether a create succeeded (owner's ruling
+    # on #135). A push that names its target is unaffected.
+    if [[ -n "$set_hit" ]]; then
+      SWITCHED_TO_MAIN="$set_switch"
+    else
+      for t in "$sw_all" "$flat"; do
+        if echo "$t" | grep -qE "git (checkout|switch)${ARGS}${named}${END}"; then
+          SWITCHED_TO_MAIN="$set_switch"
+        fi
+      done
     fi
   fi
 
@@ -220,11 +302,33 @@ check_segment() {
       case "$cdir" in
         [/\\][/\\]*|[/\\]\?\?[/\\]*) block "push with -C pointing at a network path and no branch named — name the branch explicitly" ;;
       esac
-      local dir="${cdir:-${CLAUDE_PROJECT_DIR:-$PWD}}"
-      local branch
-      branch=$(git -C "$dir" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+      # The hook input's cwd, when it is used (see USE_HOOK_CWD), gets the
+      # same rule as a -C path: a network path is never handed to git.
+      local cwd_dir=""
+      [[ -z "$cdir" && -n "$USE_HOOK_CWD" ]] && cwd_dir="$HOOK_CWD"
+      case "$cwd_dir" in
+        [/\\][/\\]*|[/\\]\?\?[/\\]*) block "push from a folder on a network path and no branch named — name the branch explicitly" ;;
+      esac
+      # Where the branch is read, in order: the command's own -C path; the
+      # hook input's `cwd`, only under rule B (the whole command is exactly a
+      # plain push), which then replaces the CLAUDE_PROJECT_DIR lookup; then
+      # CLAUDE_PROJECT_DIR (or $PWD). A `cwd` that gives no branch falls
+      # through to the next one.
+      local branch="" dir
+      for dir in "$cdir" "$cwd_dir" "${CLAUDE_PROJECT_DIR:-$PWD}"; do
+        [[ -z "$dir" ]] && continue
+        branch=$(git -C "$dir" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+        [[ -n "$branch" ]] && break
+        [[ -n "$cdir" ]] && break   # a -C path is final, as before
+      done
       if [[ "$branch" == "main" || "$branch" == "master" ]]; then
-        block "current checked-out branch is '$branch' and the command names no other target — push a feature branch and open a PR instead"
+        local why=""
+        # Say why the hook input's cwd was not read, so a feature worktree is
+        # not told its own branch is main.
+        if [[ -z "$cdir" && -n "$HOOK_CWD" && -z "$USE_HOOK_CWD" ]]; then
+          why=" (read from CLAUDE_PROJECT_DIR or the hook's folder, not the hook input's cwd, because the command is not exactly a plain push)"
+        fi
+        block "current checked-out branch is '$branch'${why} and the command names no other target — push a feature branch and open a PR instead"
       fi
     fi
   fi
