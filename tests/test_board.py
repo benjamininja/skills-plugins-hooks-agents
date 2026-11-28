@@ -473,25 +473,37 @@ def add_with_lookup(code, out, err):
     return exit_code
 
 
-MISSING = "board.py: no issue or pull request is at that link"
+UNSEEN = ("board.py: the boards token cannot see that repository, or no issue or pull "
+          f"request is at that link: {URL}")
 REFUSED = "board.py: the boards token cannot read that repository's issue or pull request"
-
-
-@pytest.mark.parametrize("code,err", [
+NOT_FOUND_ANSWERS = [
     (0, ""),  # resource is null: the --jq answer is empty
-    (1, "gh: Could not resolve to a Repository with the name 'x'. (NOT_FOUND)"),
+    (1, "gh: Could not resolve to a Repository with the name 'x'."),
+    (1, "gh: Could not resolve to an Issue with the number of 12. (NOT_FOUND)"),
     (1, "gh: Not Found (HTTP 404)"),
-])
-def test_add_on_a_link_that_resolves_to_nothing_says_so_with_exit_2(code, err, capsys):
+]
+
+
+@pytest.mark.parametrize("code,err", NOT_FOUND_ANSWERS)
+def test_add_on_not_found_or_not_visible_names_both_causes_and_the_link_with_exit_2(code, err, capsys):
     assert add_with_lookup(code, "", err) == 2
     captured = capsys.readouterr()
-    assert captured.out == "" and captured.err.strip() == MISSING
+    assert captured.out == "" and captured.err.strip() == UNSEEN
+
+
+@pytest.mark.parametrize("code,err", NOT_FOUND_ANSWERS)
+def test_no_line_says_the_item_does_not_exist(code, err, capsys):
+    add_with_lookup(code, "", err)
+    captured = capsys.readouterr()
+    text = (captured.out + captured.err).lower()
+    assert "not exist" not in text and "no such" not in text and "doesn't exist" not in text
+    assert "cannot see that repository, or" in text
 
 
 @pytest.mark.parametrize("err", [
     "gh: Your token has not been granted the required scopes (INSUFFICIENT_SCOPES)",
     "gh: Resource not accessible by personal access token (FORBIDDEN)",
-    "gh: Resource not accessible (HTTP 403)",
+    "gh: This API operation requires one of the following scopes: repo",
 ])
 def test_add_on_a_scope_or_access_refusal_keeps_its_line_with_exit_2(err, capsys):
     assert add_with_lookup(1, "", err) == 2
@@ -501,7 +513,8 @@ def test_add_on_a_scope_or_access_refusal_keeps_its_line_with_exit_2(err, capsys
 
 @pytest.mark.parametrize("err", [
     "gh: API rate limit exceeded for user ID 1. (HTTP 403)",
-    "gh: Resource protected by organization SAML enforcement. (HTTP 403)",
+    "gh: Resource protected by organization SAML enforcement. (FORBIDDEN)",
+    "gh: Resource not accessible (HTTP 403)",
     "error connecting to api.github.com",
 ])
 def test_add_on_any_other_failure_prints_its_own_error_scrubbed_with_its_exit_code(err, capsys):
@@ -509,7 +522,7 @@ def test_add_on_any_other_failure_prints_its_own_error_scrubbed_with_its_exit_co
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == f"{err} near *** and ***\n"
-    assert MISSING not in captured.err and REFUSED not in captured.err
+    assert UNSEEN not in captured.err and REFUSED not in captured.err
 
 
 def test_calls_are_argument_lists_never_shell_strings():

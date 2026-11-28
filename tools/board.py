@@ -116,14 +116,16 @@ QUERIES = (BOARD_QUERY, ITEMS_QUERY, FIELDS_QUERY, VIEWS_QUERY, RESOURCE_QUERY, 
            *(m for m, _ in SET_MUTATIONS.values()))
 PAGE = 100  # GitHub's largest page
 # What a failed lookup of an issue answers, in three kinds (#331). A rate limit or an
-# SSO refusal is also an HTTP 403, so it is read first and passed on as it came.
-OTHER_403_RE = re.compile(r"rate limit|RATE_LIMITED|SAML|\bSSO\b", re.IGNORECASE)
-# a link that resolves to nothing
-MISSING_RE = re.compile(r"NOT_FOUND|Could not resolve|HTTP 404")
-# a scope or access refusal
-REFUSED_RE = re.compile(r"INSUFFICIENT_SCOPES|FORBIDDEN|"
-                        r"requires one of the following scopes|HTTP 403")
-MISSING_LINE = "no issue or pull request is at that link"
+# SSO refusal can come as FORBIDDEN or an HTTP 403, so it is read first and passed on
+# as it came, like any other failure.
+OTHER_RE = re.compile(r"rate limit|RATE_LIMITED|SAML|\bSSO\b", re.IGNORECASE)
+# Not found or not visible: GitHub answers both the same way, on purpose, so no
+# answer can mean absence alone and no line may say the item does not exist.
+UNSEEN_RE = re.compile(r"NOT_FOUND|Could not resolve|HTTP 404")
+# a scope or access refusal GitHub names as one
+REFUSED_RE = re.compile(r"INSUFFICIENT_SCOPES|FORBIDDEN|requires one of the following scopes")
+UNSEEN_LINE = ("the boards token cannot see that repository, or no issue or pull request "
+               "is at that link: {url}")
 REFUSED_LINE = "the boards token cannot read that repository's issue or pull request"
 # A negative value argparse reads as an option when it follows a space (#331):
 # its own matcher takes -3 and -.5 but not -1.25e2 or -3.
@@ -381,8 +383,8 @@ class OwnerError(Exception):
 
 
 class ContentError(Exception):
-    """The issue or pull request to add is not there, or the token cannot read it.
-    The message names neither."""
+    """The token cannot see or read the issue or pull request to add, or nothing is
+    at its link. The message names no token."""
 
 
 LOGIN_CALL = ["gh", "api", "user", "--jq", ".login"]
@@ -437,13 +439,13 @@ def add(args: argparse.Namespace, project_id: str, token: str, runner) -> tuple[
     if code == 0:
         content_id = out.strip()
         if not content_id:
-            raise ContentError(MISSING_LINE)  # the resource came back null
+            raise ContentError(UNSEEN_LINE.format(url=args.url))  # the resource came back null
         return runner(add_call(project_id, content_id), token)
     text = f"{err}\n{out}"
-    if OTHER_403_RE.search(text):
+    if OTHER_RE.search(text):
         return code, out, err
-    if MISSING_RE.search(text):
-        raise ContentError(MISSING_LINE)
+    if UNSEEN_RE.search(text):
+        raise ContentError(UNSEEN_LINE.format(url=args.url))
     if REFUSED_RE.search(text):
         raise ContentError(REFUSED_LINE)
     return code, out, err
