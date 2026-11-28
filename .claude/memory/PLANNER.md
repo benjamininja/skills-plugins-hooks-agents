@@ -27,30 +27,27 @@ is whole: older blocks are in this file's git history.
 
 ### Next
 
-1. **Read the queue file first.** Seven entries of this planner's were
-   written on 2026-11-28, all with this session's old id in their
-   `Session:` line: send the manager the new id so they are re-keyed.
-   Then act on whatever Ben has answered:
-   - **Decision, #188** (go for the read-only re-check of the review
-     findings, medium; brief at issues/188 issuecomment-7244330929):
-     on a go the manager dispatches; the planner files the fix
-     tickets from the builder's table and closes #188.
-   - **Decision, #235** (remove ten merged worktrees): the manager's
-     on Ben's word. After it and dynasty's prune: the planner writes
-     the Action for step 11 (remove the old folder; where the key
-     file goes).
-   - **Decision, #183** (go for the planner's text PR): on a go, one
-     line for the personal-assistant's own queue in its role file and
-     one in `session-rules` Parking; the dynasty planner reads it;
-     Ben's merge word.
-   - **Decision, #43** (vendored skills: update now, or hold for #51
-     to #53): on Update now the planner files one ticket (a builder
-     prepares the branch, Ben runs the seven apply commands by hand).
-   - **Action, #204** (revoke the old wide login): ticked by Ben on
-     2026-11-28; #204 is closed on that tick.
-   - **Action, #235** (run the relink script with Apply and Prune).
-   - **Action, #217** (read four old drafts, remove the mod's hand
-     copy).
+1. **Send the manager the new session id first**: two Actions of this
+   planner's are open in the queue file with the old id in their
+   `Session:` line (#235, run the relink script with Apply and Prune;
+   #217, read four old drafts and remove the mod's hand copy). Then:
+   - **Write the text PR of #183.** Ben's go, by pane button,
+     2026-11-28 13:13 (issues/183 issuecomment-7244411240): one line
+     for the personal-assistant's own queue in its role file and one
+     in `session-rules` Parking (the finding of 2026-11-26 on #183).
+     A gate text: the dynasty planner reads the head, then Ben's
+     merge word as a queue entry.
+   - **#188:** Ben's go, same time (issues/188
+     issuecomment-7244410664); the manager is told to dispatch the
+     medium re-check. When its table is posted: file the fix tickets
+     from it and close #188.
+   - **#235:** Ben chose Remove the ten (issues/235
+     issuecomment-7244410939); the manager is told. After it and
+     dynasty's prune: write the Action for step 11 (remove the old
+     folder; where the key file goes).
+   - **#43:** Ben chose Hold. No update ticket now: the briefs of
+     #51, #52 and #53 take the vendored updates with them.
+   - **#204** is closed on Ben's tick of the revoke.
 2. **The owner-queue lane, one writer at a time on the mod's file.**
    PR #326 (#240, head `d3f4d10`) has Ben's merge word and merges
    when the manager's `reproof.py` run passes. When it merges: lift
@@ -102,15 +99,16 @@ tickets with no build tier; every ruling is on its ticket (closed:
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On Ben, in the queue file at this save: the four Decisions and the
-  two open Actions of Next 1.
+- On Ben, in the queue file at this save: the two open Actions of
+  Next 1. The four Decisions are answered.
 - Coming later for Ben, no entry yet: the two template lines and the
   merge word for PR #182's replacement (after its builder's push);
   the merge word for PR #211 (the manager writes it when its hook
   tests are in); #235 step 11; #193's second ruleset.
 - Not on Ben: PR #326 (his word is given for `d3f4d10`).
 - On the manager: PR #326's re-proof and merge; the builders
-  `t175-fix` and `t337-tokencheck`.
+  `t175-fix` and `t337-tokencheck`; the dispatch of #188's re-check;
+  the removal of the ten worktrees (#235).
 - On the personal-assistant: a report if a state push is refused at
   its next save (#217 choice 4); Ben's answers on B6 (#217), on the
   preferences short form and on the per-role reading (#258); a
