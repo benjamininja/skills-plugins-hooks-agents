@@ -12,36 +12,37 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-28, at the start-up after the clear Ben asked
-for. A clear gives this planner a new queue id: send it to the peers.
+Last state-back: 2026-11-28, at a prep for a compact Ben asked for. A
+clear gives this planner a new queue id: send it to the peers.
 
 ## Current
 
 ### Saved
 
-2026-11-28, after the clear Ben asked for. The saving session is
-ad27c4f7-ccae-4f9d-aab0-2be31444a3f3 (before the clear:
-0a6ad927-943a-481d-99fc-f2cbfcda8498). The new id is sent to the four
-peers and to the Dugout Standard session. **A later clear gives a new
-id again: send it to the same five.** No background task runs. One
-queue entry of this session is open and re-keyed to the new id: the
-D rows run for PR #330, which Ben has answered by a pane Note
-(Next 1); the manager ticks it at the merge. This block is whole:
-older blocks are in this file's git history.
+2026-11-28, at a prep for a compact Ben asked for. The saving session
+is ad27c4f7-ccae-4f9d-aab0-2be31444a3f3; a compact keeps that id, a
+clear gives a new one, to be sent to the five peers. Compacts since
+the last clear: 0 before this one. No background task runs. This
+session raised no open queue entry. This block is whole: older
+blocks are in this file's git history.
 
 ### Next
 
-1. **The boards token, after the merge.** PR #330 is on `main` as
-   `1abdfe1` (checked), after Ben's D rows run passed six of six
-   (issues/328 issuecomment-7243277622). #328, #285, #329 and #332
-   are closed; #329 by PR #333, merged `14891d6`. Open: **#331**
-   (low, `venv: light`), hold lifted, free for the manager under the
-   trial; it carries PR #330's F1 and PR #333's F2. Owed by the
-   personal-assistant, with no date: a read-back at its first real
-   set of a number field (issues/329 issuecomment-7243651599); the
-   four set texts stay unproven until first use, by Ben's button on
-   #332. **A `tools/` ticket whose proof is pytest says
-   `venv: light`, never `no`.**
+1. **PR #336** (#262's rule text, head `77ef9b5`): Ben's merge word
+   is given by the pane (the manager's record on the PR, 2026-11-28
+   18:40 UTC). The planner's read is posted, no breach (pull/336
+   issuecomment-7243919392). **The dynasty planner's read at that
+   head is asked and not in; the manager is asked to hold the merge
+   for it.** When it merges: (a) a button to Ben on his preferences
+   file, which still describes a reset prompt file and a pointer
+   prompt for a clear; (b) note the merge date on #262 for the
+   re-measure; (c) the mod half's brief waits for PR #326 (Next 3).
+   **The boards-token line is done:** #328, #285, #329, #331 and #332
+   are closed (PR #330 `1abdfe1`, PR #333 `14891d6`, PR #335
+   `fa628dc`). Owed by the personal-assistant, with no date: a
+   read-back at its first real set of a number field (issues/329
+   issuecomment-7243651599). **A `tools/` ticket whose proof is
+   pytest says `venv: light`, never `no`.**
 2. **#324** (PR #304's F1, low) is held behind PR #326 (#240 step 2,
    branch `worktree-t240-rekey`); lift the label and the `Held:` line
    when that PR merges. PR #326 at `d3f4d10`: its review has no
@@ -75,17 +76,12 @@ older blocks are in this file's git history.
 
 ### Waiting
 
-- On Ben, in the queue (read in the file on 2026-11-28): the Decision
-  "Merge PR #336 (session-rules: a role session compacts by default,
-  #262 rule text) at 77ef9b5", Session the manager's. The planner's
-  read is posted, no breach (pull/336 issuecomment-7243919392). **The
-  dynasty planner's read at that head is asked and not in; the
-  manager is asked to hold the merge for it.** Coming later, an entry
-  the manager writes when its hook tests are in: the merge word for
-  PR #211.
+- On Ben: the queue is empty (read in the file at this save). Coming
+  later, an entry the manager writes when its hook tests are in: the
+  merge word for PR #211.
+- On the dynasty planner: its read of PR #336 at `77ef9b5`.
 - Owed to Ben by button, after PR #336 merges: his preferences file
-  still describes a reset prompt file and pointer prompt for a clear,
-  which the merged rule no longer has.
+  (Next 1a).
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
@@ -93,7 +89,8 @@ older blocks are in this file's git history.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On the manager: PR #326's re-proof and merge; #331's dispatch.
+- On the manager: PR #326's re-proof and merge; PR #336's merge after
+  the dynasty planner's read.
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324. The
   repair of PR #182 is still owed.
