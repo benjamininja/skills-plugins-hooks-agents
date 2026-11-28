@@ -109,6 +109,11 @@ tickets with no build tier; every ruling is on its ticket (closed:
 - On the manager: PR #326's re-proof and merge; the builders
   `t175-fix` and `t337-tokencheck`; the dispatch of #188's re-check;
   the removal of the ten worktrees (#235).
+  The manager's report of 2026-11-28: its dispatch of #188 was
+  refused by its permission check, so that dispatch and the removal
+  come first after its own clear. Both the manager and this planner
+  get new ids at their clears: take the manager's new id from its
+  message or from the session list before sending.
 - On the personal-assistant: a report if a state push is refused at
   its next save (#217 choice 4); Ben's answers on B6 (#217), on the
   preferences short form and on the per-role reading (#258); a
