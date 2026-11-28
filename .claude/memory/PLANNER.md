@@ -75,13 +75,17 @@ older blocks are in this file's git history.
 
 ### Waiting
 
-- On Ben: nothing in the queue. Coming later, an entry the manager
-  writes when its hook tests are in: the merge word for PR #211.
-- In flight: builder `t262-ruletext` (medium, `venv: light`, base
-  `14891d6`), the rule-text half of #262, dispatched on Ben's pane
-  answer (a) (issues/262 issuecomment-7243751351). Its PR changes
-  `session-rules`, so the planner reads it and it keeps Ben's merge
-  word, by a queue entry.
+- On Ben, in the queue (read in the file on 2026-11-28): the Decision
+  "Merge PR #336 (session-rules: a role session compacts by default,
+  #262 rule text) at 77ef9b5", Session the manager's. The planner's
+  read is posted, no breach (pull/336 issuecomment-7243919392). **The
+  dynasty planner's read at that head is asked and not in; the
+  manager is asked to hold the merge for it.** Coming later, an entry
+  the manager writes when its hook tests are in: the merge word for
+  PR #211.
+- Owed to Ben by button, after PR #336 merges: his preferences file
+  still describes a reset prompt file and pointer prompt for a clear,
+  which the merged rule no longer has.
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
@@ -130,6 +134,8 @@ All on 2026-11-28, by Ben's button unless said.
 - Merged on Green, a trial dispatch: PR #333 `14891d6` (#329). #331's
   hold lifted; PR #333's F1 gets no ticket (issues/329
   issuecomment-7243651599).
+- Merged on Green, a trial dispatch with one blocking finding fixed in
+  the round: PR #335 `fa628dc` (#331, closed).
 - #331's mapping changed on PR #335's F1: not found and not visible
   share one line (planner; issues/331 issuecomment-7243795970).
 - PR #326's open points ruled, #334 filed (planner; issues/240
