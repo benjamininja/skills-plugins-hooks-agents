@@ -263,14 +263,53 @@ writes no file under `.claude/`.
 ### A role session's clear boundary
 
 A session run with a main-agent role (planner, manager, consultant)
-prepares before every clear. A stage builder keeps the rules above
-instead.
+prepares before every compact or clear. A stage builder keeps the rules
+above instead.
 
-**When.** Any of three triggers: it has been idle about 45 minutes; its
-context nears about 255K tokens; or the owner asks, in chat or from the
-`owner-queue` pane. The mod measures the first two and sends the
+**When.** Any of four triggers: it has been idle about 45 minutes; its
+context nears about 255K tokens; the owner asks, in chat or from the
+`owner-queue` pane; or the owner announces an absence of more than
+about an hour. The mod measures the first two and sends the
 instruction. At about 255K the prep is a must: the session finishes its
 current step and prepares before it takes new work.
+
+**The boundary is a compact by default,** and a clear when one is due
+(below). A session cannot compact or clear itself: after the prep it
+hands the owner the command to type (step 5). Until the owner types it,
+a session past about 255K takes no new work. If the owner is away, the
+session stays prepared and nothing is lost.
+
+**When the owner will be away** for more than about an hour, each role
+session does its prep before the owner goes. The owner types the
+compact then, or leaves the session and clears it on return. For an
+absence of less than about an hour, sessions are left as they are. A
+session left unprepared is not asked for its prep on the owner's return
+if that can be helped: the owner clears it and starts from the pushed
+state.
+
+**A clear is due** when any of these holds:
+
+- the session has compacted three times since its last clear: the
+  boundary after the third compact is a clear. An automatic compact
+  counts;
+- the owner asks for a clear. End of Day is a clear;
+- on opening its state file, the session finds that its summary and the
+  file disagree on something it was about to act on. The check is made
+  at that moment and is not a standing duty;
+- a closeout pull's notice says that `session-rules`,
+  `session-dispatch`, the session's role file, a hook or the
+  `owner-queue` mod changed.
+
+**A role may clear by design.** Its role file says so in one line beside
+its read list, and then every boundary of that role is a clear. This is
+for a role whose measured start after a clear is near a compact's cost.
+
+**The count.** Where the `owner-queue` mod counts a role's compacts, its
+count stands. A role the mod does not count keeps the number of
+compacts since its last clear in the Saved section of its state file.
+A role keeps its count in Saved until its first clear after the mod's
+count is built: until that clear the Saved number wins, since the mod's
+count starts at zero and has not seen the earlier compacts.
 
 **The prep, in order:**
 
@@ -278,19 +317,32 @@ current step and prepares before it takes new work.
    is meant to last. Park or comment on its ticket what cannot finish.
 2. **Record.** Every decision, finding and open item since the last prep
    goes on its GitHub record, as above. What is in chat alone is lost at
-   the clear.
+   the boundary.
 3. **State-back.** Rewrite the Current block of the role's state file
    ("A state file holds", below), commit it, push it to the role's
    state branch and confirm the push ("A role's state branch", below).
 4. **Flush memory**, only on a real signal.
-5. **Hand over, last.** In one message the session gives the owner two
-   things, each in a code block of its own, so each can be copied
-   alone: the full path of the role's state file on this machine, and
-   the role's start line. Where the `owner-queue` mod has a route that
-   stores the start line, the session also stores it by that route;
-   where the mod has none, the message is the hand-over. If the session
-   works on after the prep, it repeats steps 2 to 5 before it ends the
-   turn, so the pushed state is never older than its last turn.
+5. **Hand over, last.** The session tells the owner in its chat that it
+   is ready. In one message it gives what the owner types, each in a
+   code block of its own, so each can be copied alone:
+   - **for a compact:** the whole `/compact` line with its Keep text,
+     which names what must survive (the role, the queue id, where the
+     state is, open buttons, what is waited on); and the role's start
+     line, as the fallback if the compact fails or a clear is typed
+     instead;
+   - **for a clear:** `/clear`, the full path of the role's state file
+     on this machine, and the role's start line.
+
+   The owner types the compact or the clear; a session never runs
+   either. Where the `owner-queue` mod has a route that stores the start
+   line, the session also stores it by that route; where the mod has
+   none, the message is the hand-over. If the session works on after the
+   prep, it repeats steps 2 to 5 before it ends the turn, so the pushed
+   state is never older than its last turn.
+
+**Kept current between preps.** When a turn adds or finishes an item of
+the state file's Next list, the session pushes the state file to its
+state branch before it ends that turn. No PR merge is needed for that.
 
 **The start line is a committed constant.** It stands in the role file,
 is the same at every clear and holds no state. It names four things:
@@ -310,8 +362,8 @@ branch's name. Keep it to about 40 words. For example:
 > the role's read list. State branch: `state/central-planner`. Act on
 > the state file's Next list.
 
-Nothing else is written for the next session: no reset prompt file is
-kept beside the state file.
+Nothing else is written for the next session: no file is kept beside
+the state file.
 
 **The read list** stands in the role file: the files a new session
 opens itself, in order and within the budget below (for example the
@@ -336,14 +388,16 @@ five is the project's choice, written in its role file.
 
 **After a compact, not a clear.** A compact keeps the session's id and
 leaves a summary; the skill and `CLAUDE.md` come back by themselves. The
-prep before it is the same (close the step, record, state-back). After
-it the session reads only the issue list, the PR list and the owner's
-queue files it works from. It opens the reset prompt, a rules file or
-the state file only when a step needs one, and says which and why. The
-reset prompt is still written before a compact, and the session reads
-it after the compact when a background task was running or when the
-compact came with no prep. A clear keeps the full start-up from the
-reset prompt.
+prep before it is the same (close the step, record, state-back), and
+the Waiting section of the Current block names each running background
+task by what it runs and what it waits for, with no local path. After
+the compact the session reads its state file's Current block first in
+two cases: a background task was running when it compacted, or the
+compact came with no prep. Then, and in every other case, it reads only
+the issue list, the PR list and the owner's queue files it works from.
+It opens a rules file or the state file only when a step needs one, and
+says which and why. A clear keeps the full start-up from the start line
+and the read list.
 
 **A role's state branch.** Each role has one fixed branch for its state
 file, and the role file names it. The usual form is
@@ -381,7 +435,9 @@ file, and the role file names it. The usual form is
 **A state file holds** one Current block, rewritten whole at every
 save, with these sections in this order:
 
-- **Saved:** the time and the session's id.
+- **Saved:** the time and the session's id; for a role the
+  `owner-queue` mod does not count, the number of compacts since its
+  last clear ("The count", above).
 - **Next:** the ordered list. Each item says what, its record (issue,
   PR or comment) and the next action.
 - **Waiting:** on the owner, each queue entry the session raised, by
