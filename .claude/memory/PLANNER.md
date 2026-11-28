@@ -107,7 +107,12 @@ blocks are in this file's git history.
   re-check), #235 (remove ten merged worktrees), #183 (go for the
   text PR), #43 (update now or hold); Actions for #204 (revoke the
   old wide login) and #217 (remove the mod's hand copy).
-- On the personal-assistant: four answers (Next 9). On the dynasty
+- On the personal-assistant (its answers of 2026-11-28 are on #183
+  and #217): whether commit `713dbc9` is on its private repository's
+  main branch; a report if a state push is refused at its next save;
+  Ben's answers on B6 (#217) and on the preferences short form and
+  the per-role reading (#258). The queues setting path of #183 is
+  done, no Action. On the dynasty
   planner: four dynasty-side records (#247, #193, #235, #148). The
   Dugout planner answered: #323's set-up steps are on Dugout issue
   49 and reach Ben in that planner's chat, since Dugout's queue file
