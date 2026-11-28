@@ -28,18 +28,18 @@ blocks are in this file's git history.
 
 ### Next
 
-1. **PR #336** (#262's rule text, head `77ef9b5`): Ben's merge word
-   is given by the pane (the manager's record on the PR, 2026-11-28
-   18:40 UTC). The planner's read is posted, no breach (pull/336
-   issuecomment-7243919392). The dynasty planner signed off at that
-   head (pull/336 issuecomment-7244087688); the manager is told the
-   hold is met and the merge is its own. Its two advisories (step 5's
-   `the queue id`; `references/parking.md` line 83) are on issues/262
-   issuecomment-7244094642 and go into the mod half's brief, or a low
-   ticket if that brief changes no file of the plugin. When it merges: (a) a button to Ben on his preferences
-   file, which still describes a reset prompt file and a pointer
-   prompt for a clear; (b) note the merge date on #262 for the
-   re-measure; (c) the mod half's brief waits for PR #326 (Next 3).
+1. **PR #336 is merged** (#262's rule text; squash `4d92356`,
+   2026-11-28 18:50 UTC; both planners' reads on the PR). Its date
+   is on #262 for the re-measure (issues/262
+   issuecomment-7244104146). **Ben's preferences file:** Ben chose
+   Replace by hand, by button (issues/262 issuecomment-7244138498);
+   the ready Action, with the full replacement text, is sent to the
+   manager for the queue. After Ben ticks it: ask for the
+   `root-memory-propagation-auditor` run. The dynasty planner's two
+   advisories (step 5's `the queue id`; `references/parking.md`
+   line 83) are on issues/262 issuecomment-7244094642 and go into
+   the mod half's brief (Next 3), or a low ticket if that brief
+   changes no file of the plugin.
    **The boards-token line is done:** #328, #285, #329, #331 and #332
    are closed (PR #330 `1abdfe1`, PR #333 `14891d6`, PR #335
    `fa628dc`). Owed by the personal-assistant, with no date: a
@@ -82,8 +82,9 @@ blocks are in this file's git history.
 - On Ben: the queue is empty (read in the file at this save). Coming
   later, an entry the manager writes when its hook tests are in: the
   merge word for PR #211.
-- Owed to Ben by button, after PR #336 merges: his preferences file
-  (Next 1a).
+- On Ben, as a queue Action sent to the manager on 2026-11-28: the
+  hand replacement in his preferences file (Next 1). Check the queue
+  file holds it.
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
@@ -91,13 +92,13 @@ blocks are in this file's git history.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On the manager: PR #326's re-proof and merge; PR #336's merge (both
-  reads are in).
+- On the manager: PR #326's re-proof and merge; the dispatch of PR
+  #182's repair; writing the preferences Action into the queue.
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324.
 - PR #182 (#175): its repair brief is posted (pull/182
   issuecomment-7244037473; low, venv light), sent to the manager on
-  2026-11-28. Dispatch after PR #336 merges. The builder takes main's
+  2026-11-28. PR #336 is merged, so it can be dispatched. The builder takes main's
   settings template whole; coming later, an Action the manager writes
   after the builder's push: Ben puts the two template lines back by
   hand. It keeps Ben's merge word and the dynasty planner's read.
