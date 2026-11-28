@@ -58,8 +58,13 @@ high, gate text and merge words keep Ben's word as before.
    the head) once `reproof.py` frees the machine lock; then a queue
    Decision for Ben's merge word at the head, naming #295's four classes
    as left open. Then #295, #289 step 2, #200.
-4. **#182 repair** (`t175-reproofrule`, DIRTY): waits for the planner's
-   brief.
+4. **#182 repair** (`t175-reproofrule`, DIRTY): the planner's repair
+   brief is posted (pull/182 issuecomment-7244037473), tier low, venv
+   light. **Dispatch only after PR #336 merges.** Read the brief's lines
+   first: under the trial unless it is held or keeps Ben's go. The builder
+   takes main's settings template whole; after its push, write one queue
+   Action for Ben with the two template lines the brief names at its end.
+   The PR keeps Ben's merge word and needs the dynasty planner's read.
 5. **#289 step 1** (high, find-out) when no test run is on the machine.
 6. **#324** (PR #304 F1, low): held behind PR #326; then #334 behind it.
 
@@ -69,8 +74,7 @@ high, gate text and merge words keep Ben's word as before.
   their PRs (#326, #336). #211's merge word becomes a queue Decision once
   its hook tests pass.
 - On the dynasty planner: its read of PR #336 at `77ef9b5`.
-- On the planner: the #182 repair brief; the two-week `usage.py tags` run
-  after #322.
+- On the planner: the two-week `usage.py tags` run after #322.
 - **Background task, running across this compact:** `tools/reproof.py`
   for PR #326 at `d3f4d10`, run from the live clone with the main
   checkout's `.venv` interpreter, holding the machine-wide test lock,
