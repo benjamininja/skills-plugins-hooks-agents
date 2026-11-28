@@ -130,6 +130,8 @@ All on 2026-11-28, by Ben's button unless said.
 - Merged on Green, a trial dispatch: PR #333 `14891d6` (#329). #331's
   hold lifted; PR #333's F1 gets no ticket (issues/329
   issuecomment-7243651599).
+- #331's mapping changed on PR #335's F1: not found and not visible
+  share one line (planner; issues/331 issuecomment-7243795970).
 - PR #326's open points ruled, #334 filed (planner; issues/240
   issuecomment-7243576768).
 - #332: "At first use (Recommended)", in the planner's chat; closed
