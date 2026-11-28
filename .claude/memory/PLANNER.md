@@ -31,9 +31,12 @@ blocks are in this file's git history.
 1. **PR #336** (#262's rule text, head `77ef9b5`): Ben's merge word
    is given by the pane (the manager's record on the PR, 2026-11-28
    18:40 UTC). The planner's read is posted, no breach (pull/336
-   issuecomment-7243919392). **The dynasty planner's read at that
-   head is asked and not in; the manager is asked to hold the merge
-   for it.** When it merges: (a) a button to Ben on his preferences
+   issuecomment-7243919392). The dynasty planner signed off at that
+   head (pull/336 issuecomment-7244087688); the manager is told the
+   hold is met and the merge is its own. Its two advisories (step 5's
+   `the queue id`; `references/parking.md` line 83) are on issues/262
+   issuecomment-7244094642 and go into the mod half's brief, or a low
+   ticket if that brief changes no file of the plugin. When it merges: (a) a button to Ben on his preferences
    file, which still describes a reset prompt file and a pointer
    prompt for a clear; (b) note the merge date on #262 for the
    re-measure; (c) the mod half's brief waits for PR #326 (Next 3).
@@ -79,7 +82,6 @@ blocks are in this file's git history.
 - On Ben: the queue is empty (read in the file at this save). Coming
   later, an entry the manager writes when its hook tests are in: the
   merge word for PR #211.
-- On the dynasty planner: its read of PR #336 at `77ef9b5`.
 - Owed to Ben by button, after PR #336 merges: his preferences file
   (Next 1a).
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
@@ -89,8 +91,8 @@ blocks are in this file's git history.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On the manager: PR #326's re-proof and merge; PR #336's merge after
-  the dynasty planner's read.
+- On the manager: PR #326's re-proof and merge; PR #336's merge (both
+  reads are in).
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324.
 - PR #182 (#175): its repair brief is posted (pull/182
