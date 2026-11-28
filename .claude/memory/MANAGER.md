@@ -10,13 +10,12 @@ state.
 ### Saved
 
 2026-11-28, by Tools-builder-manager, queue id
-`0e714f8a-9e39-453b-aa53-f3f91e9431ec`, at a compact prep on Ben's word.
+`0e714f8a-9e39-453b-aa53-f3f91e9431ec`, at a state-back after merging #336.
 A compact keeps the id; a clear changes it, and then the new session
 sends its new id to the peers and Ben types
 `/session-dispatch-managers-build-review:session-dispatch` again before
-any dispatch, merge or closeout. Compacts since the last clear: 0 (this
-is the first). `origin/main` is at `fa628dc` (#335), main's CI is green
-there, and both checkouts are at `fa628dc`. session-dispatch is armed in
+any dispatch, merge or closeout. Compacts since the last clear: 1. `origin/main` is at `4d92356` (#336), main's CI is green
+there, and both checkouts are at `4d92356`. session-dispatch is armed in
 this session.
 
 **The trial line is live** (#309 as `d1b920c`, under #303's conditions):
@@ -41,16 +40,7 @@ high, gate text and merge words keep Ben's word as before.
    close out `t240-rekey`, then the brief's live check (watch for F2's
    case: a moved queue with the old file still on disk), and one line to
    the planner. On a fail: post it, PR back to the builder.
-2. **#262, PR #336** (`t262-ruletext`, medium, head `77ef9b5`): re-proved
-   Green, light review no finding (pull/336 issuecomment-7243886390); the
-   Tools planner's read, no breach (issuecomment-7243919392). **Ben's
-   merge word is given** for `77ef9b5`, on the condition that the dynasty
-   planner's read is on the PR first (pull/336 issuecomment-7243967215).
-   The read was asked of dff-central-planner. When it is posted with no
-   breach: read Green, merge pinned to the head, notice first
-   (session-rules moves), closeout pulls, close out `t262-ruletext`, tell
-   Ben and the planner. A breach goes back to Ben.
-3. **#211** (`t168-gitgate`, high, head `d76b272`, builder stopped): F11
+2. **#211** (`t168-gitgate`, high, head `d76b272`, builder stopped): F11
    re-check accepted, closed (pull/211 issuecomment-7243554689); hygiene
    passes. Owed: the hook tests run by the manager
    (`.venv/Scripts/python.exe -m pytest tests/test_git_guardrails.py`,
@@ -58,23 +48,32 @@ high, gate text and merge words keep Ben's word as before.
    the head) once `reproof.py` frees the machine lock; then a queue
    Decision for Ben's merge word at the head, naming #295's four classes
    as left open. Then #295, #289 step 2, #200.
-4. **#182 repair** (`t175-reproofrule`, DIRTY): the planner's repair
-   brief is posted (pull/182 issuecomment-7244037473), tier low, venv
-   light. **Dispatch only after PR #336 merges.** Read the brief's lines
-   first: under the trial unless it is held or keeps Ben's go. The builder
-   takes main's settings template whole; after its push, write one queue
-   Action for Ben with the two template lines the brief names at its end.
-   The PR keeps Ben's merge word and needs the dynasty planner's read.
-5. **#289 step 1** (high, find-out) when no test run is on the machine.
-6. **#324** (PR #304 F1, low): held behind PR #326; then #334 behind it.
+3. **#175, PR #182 repair** (`t175-fix`, low, session
+   `ac2fe9ae-e20b-48bb-8755-d5794af57d71`, base `5632555`): dispatched
+   2026-11-28 on Ben's button, after the resume of the old builder
+   `t175-reproofrule` was refused ("Workspace not trusted", its folder
+   is the old OneDrive copy; the CLI keeps the message for that
+   session). It opens a new PR that replaces #182 (pull/182
+   issuecomment-7244195705). After its push: the queue Action with the
+   brief's two template lines (allow line
+   `Bash(.venv/Scripts/python.exe scripts/reproof.py *)` after the `git
+   worktree list` line; note sentence: Name the project's tracked
+   re-proof script here, one exact rule), then close #182 with a link.
+   The new PR keeps Ben's merge word and needs the dynasty planner's
+   read. At its merge: close out `t175-fix` and the old
+   `t175-reproofrule` (and `claude rm 9144aeda`).
+4. **#289 step 1** (high, find-out) when no test run is on the machine.
+5. **#324** (PR #304 F1, low): held behind PR #326; then #334 behind it.
 
 ### Waiting
 
-- On Ben: the queue is empty. Both merge words in hand are recorded on
-  their PRs (#326, #336). #211's merge word becomes a queue Decision once
+- On Ben: two queue Actions (the root MEMORY.md index line for #262,
+  raised by the planner; delete the stray local branch
+  `worktree-t175-repair`, which the git-guardrails hook refused me).
+  #326's merge word is recorded on its PR. #211's merge word becomes a queue Decision once
   its hook tests pass.
-- On the dynasty planner: its read of PR #336 at `77ef9b5`.
-- On the planner: the two-week `usage.py tags` run after #322.
+- On the planner: the two-week `usage.py tags` run
+  after #322.
 - **Background task, running across this compact:** `tools/reproof.py`
   for PR #326 at `d3f4d10`, run from the live clone with the main
   checkout's `.venv` interpreter, holding the machine-wide test lock,
@@ -91,9 +90,9 @@ high, gate text and merge words keep Ben's word as before.
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
 | `t240-rekey` | #240 | medium | `82127938-63d7-4e04-b800-af2112abb1bf` | #326 at `d3f4d10` | stopped; reproof.py running; merge word given |
-| `t262-ruletext` | #262 | medium | `388ec2b2-0e84-4344-9f06-6d4c93b5434e` | #336 at `77ef9b5` | done; merge word given, waits for the dynasty planner's read |
 | `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests owed |
-| `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | DIRTY; waits for a brief |
+| `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | DIRTY; not resumable; replaced by `t175-fix` |
+| `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | new PR, replaces #182 | running, dispatched 2026-11-28 |
 
 Trial dispatches, all 2026-11-28: #307 (PR #321, `f50dac1`; stopped
 once after its security review and was resumed), #312 (PR #316,
@@ -102,7 +101,7 @@ once after its security review and was resumed), #312 (PR #316,
 finding was upheld**, F1, fixed in the round on the planner's ruling).
 None outgrew its tier or was reverted.
 
-Open PRs: 336, 326, 211, 182.
+Open PRs: 326, 211, 182.
 
 Worktree count (closeout.py list, at this prep): merged and still there
 7; no commit of its own 0; unknown 0; open PR 3; locked 1; no readable
@@ -175,6 +174,12 @@ with ListAgents). All four have the manager's id `0e714f8a-...`.
 - 2026-11-28, the Tools planner: #326's open points ruled, no breach
   (issues/240 issuecomment-7243576768); #336 no breach
   (pull/336 issuecomment-7243919392).
+- 2026-11-28: PR #336 merged on Green as `4d92356` once the dynasty
+  planner's read was posted (pull/336 issuecomment-7244124593).
+- 2026-11-28, Ben, by button: resume #182's old builder; on its refusal,
+  a fresh low builder `t175-fix` and a new PR replacing #182; remove the
+  half-made `t175-repair` worktree and branch (worktree removed, branch
+  refused by the hook, queued) (pull/182 issuecomment-7244195705).
 
 ## Reference
 
