@@ -75,12 +75,14 @@ older blocks are in this file's git history.
 
 ### Waiting
 
-- On Ben, in the queue (sent to the manager as ready entries on
-  2026-11-28 after Ben's correction; **read the queue file to confirm
-  they are there**): the Decision "Dispatch the rule-text build of
-  #262", Session the manager's. Coming later, an entry the manager
-  writes when its re-proof is in: the merge word for PR #326, and for
-  PR #211.
+- On Ben, in the queue (read in the file on 2026-11-28): the Decision
+  "Dispatch the rule-text build of #262", Session the manager's.
+  Coming later, an entry the manager writes when its hook tests are
+  in: the merge word for PR #211.
+- Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
+  the manager's chat on 2026-11-28 (the manager's report; its review
+  comment on the PR says the word covers that head). It merges when
+  `reproof.py` passes.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
