@@ -107,6 +107,9 @@ blocks are in this file's git history.
   re-check), #235 (remove ten merged worktrees), #183 (go for the
   text PR), #43 (update now or hold); Actions for #204 (revoke the
   old wide login) and #217 (remove the mod's hand copy).
+  A seventh, sent after the manager's proof run for #235: the Action
+  to run the relink script with Apply and Prune (two links missing,
+  one stale; issues/235 issuecomment-7244373859).
 - On the personal-assistant (its answers of 2026-11-28 are on #183
   and #217): whether commit `713dbc9` is on its private repository's
   main branch; a report if a state push is refused at its next save;
