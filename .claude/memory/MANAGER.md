@@ -57,6 +57,14 @@ high, gate text and merge words keep Ben's word as before.
      (see item 3); then re-proof once Ben's commit lands (a light review,
      no `reproof.py`: no `plugins/owner-queue/` path), the dynasty
      planner's read, and a queue Decision for Ben's merge word.
+   - **PR #339** (#337, trial, `t337-tokencheck` reports green at
+     `98a1111`, tools/ and tests/ only; issues/337
+     issuecomment-7245245915): re-proof (full review, low; check the one
+     test whose refusal text changed to permission denied, asserts
+     unchanged, against the brief's unchanged rule). Point 3 (the README
+     line) is parked: no README section names the script; sent to the
+     planner to rule or draft a Decision. The PR says Refs #337; if
+     point 3 stays out, it merges on Green (tools/ and tests/ only).
    - Builders running: `t175-fix` (#182 repair) and `t337-tokencheck`
      (#337, trial). Watch for their messages; after a clear, send them
      the new id if they need to reach the manager (they reach it by
@@ -128,8 +136,8 @@ high, gate text and merge words keep Ben's word as before.
 | `t240-rekey` | #240 | medium | `82127938-63d7-4e04-b800-af2112abb1bf` | #326 at `d3f4d10` | stopped; reproof.py running; merge word given |
 | `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests owed |
 | `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | DIRTY; not resumable; replaced by `t175-fix` |
-| `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | new PR, replaces #182 | running, dispatched 2026-11-28 |
-| `t337-tokencheck` | #337 | low (trial) | `8d2116c6-fcee-49fb-a32a-c2bbb35241f9` | none yet | running, dispatched 2026-11-28 |
+| `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | #338 at `22beb8a` | green by builder; template lines owed |
+| `t337-tokencheck` | #337 | low (trial) | `8d2116c6-fcee-49fb-a32a-c2bbb35241f9` | #339 at `98a1111` | green by builder; README point parked |
 
 Trial dispatches, all 2026-11-28: #307 (PR #321, `f50dac1`; stopped
 once after its security review and was resumed), #312 (PR #316,
