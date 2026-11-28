@@ -108,8 +108,10 @@ blocks are in this file's git history.
   text PR), #43 (update now or hold); Actions for #204 (revoke the
   old wide login) and #217 (remove the mod's hand copy).
 - On the personal-assistant: four answers (Next 9). On the dynasty
-  planner: four dynasty-side records (#247, #193, #235, #148). On
-  the Dugout planner: the set-up Action of #323 in its own queue.
+  planner: four dynasty-side records (#247, #193, #235, #148). The
+  Dugout planner answered: #323's set-up steps are on Dugout issue
+  49 and reach Ben in that planner's chat, since Dugout's queue file
+  is itself one of the steps (issues/323, the planner's correction).
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
