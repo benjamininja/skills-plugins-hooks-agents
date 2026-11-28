@@ -48,6 +48,11 @@ is whole: older blocks are in this file's git history.
    - **#43:** Ben chose Hold. No update ticket now: the briefs of
      #51, #52 and #53 take the vendored updates with them.
    - **#204** is closed on Ben's tick of the revoke.
+   - **Check the queue file holds the Decision of #258** (adopt the
+     preferences short form, drop it, or read both first), sent to
+     the manager on 2026-11-28 while it was at its own clear. If the
+     file lacks it, send it again (issues/258
+     issuecomment-7244430594 has the context).
 2. **The owner-queue lane, one writer at a time on the mod's file.**
    PR #326 (#240, head `d3f4d10`) has Ben's merge word and merges
    when the manager's `reproof.py` run passes. When it merges: lift
@@ -114,11 +119,11 @@ tickets with no build tier; every ruling is on its ticket (closed:
   come first after its own clear. Both the manager and this planner
   get new ids at their clears: take the manager's new id from its
   message or from the session list before sending.
-- On the personal-assistant: a report if a state push is refused at
-  its next save (#217 choice 4); Ben's answers on B6 (#217), on the
-  preferences short form and on the per-role reading (#258); a
-  read-back at its first real set of a number field (issues/329
-  issuecomment-7243651599).
+- On the personal-assistant (cleared on 2026-11-28; its next session
+  sends a new id): B6 of #217 and the per-role reading of #258, both
+  on Ben's ask only; a read-back at its first real set of a number
+  field (issues/329 issuecomment-7243651599). Choice 4 of #217 is
+  confirmed and the short form is refreshed.
 - On the dynasty planner: four dynasty-side records (the look
   subagent of #247, the Daily Run read of #193, step 10 and the prune
   of #235, the ADR ceiling of #148), and the stale reset prompt line
