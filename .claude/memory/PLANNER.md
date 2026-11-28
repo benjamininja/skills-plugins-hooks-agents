@@ -22,7 +22,7 @@ clear gives this planner a new queue id: send it to the peers.
 2026-11-28, at a prep for a compact Ben asked for. The saving session
 is ad27c4f7-ccae-4f9d-aab0-2be31444a3f3; a compact keeps that id, a
 clear gives a new one, to be sent to the five peers. Compacts since
-the last clear: 0 before this one. No background task runs. This
+the last clear: 1. No background task runs. This
 session raised no open queue entry. This block is whole: older
 blocks are in this file's git history.
 
@@ -92,8 +92,13 @@ blocks are in this file's git history.
 - On the manager: PR #326's re-proof and merge; PR #336's merge after
   the dynasty planner's read.
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
-  In the owner-queue lane: PR #326, #262's mod half, #111, #324. The
-  repair of PR #182 is still owed.
+  In the owner-queue lane: PR #326, #262's mod half, #111, #324.
+- PR #182 (#175): its repair brief is posted (pull/182
+  issuecomment-7244037473; low, venv light), sent to the manager on
+  2026-11-28. Dispatch after PR #336 merges. The builder takes main's
+  settings template whole; coming later, an Action the manager writes
+  after the builder's push: Ben puts the two template lines back by
+  hand. It keeps Ben's merge word and the dynasty planner's read.
 - Builders dispatched after 2026-11-28 09:41 may read docs.github.com
   (one WebFetch allow rule Ben added by hand; issues/328
   issuecomment-7241659807).
