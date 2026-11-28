@@ -10,13 +10,13 @@ state.
 ### Saved
 
 2026-11-28, by Tools-builder-manager, queue id
-`0e714f8a-9e39-453b-aa53-f3f91e9431ec`, at a state-back after merging #336.
+`0e714f8a-9e39-453b-aa53-f3f91e9431ec`, at a clear prep on Ben's word (19:15 UTC).
 A compact keeps the id; a clear changes it, and then the new session
 sends its new id to the peers and Ben types
 `/session-dispatch-managers-build-review:session-dispatch` again before
-any dispatch, merge or closeout. Compacts since the last clear: 1. `origin/main` is at `4d92356` (#336), main's CI is green
-there, and both checkouts are at `4d92356`. session-dispatch is armed in
-this session.
+any dispatch, merge or closeout. Compacts since the last clear: 1 (a clear follows this prep; the count restarts at 0). `origin/main` is at `4d92356` (#336), main's CI is green
+there, and both checkouts are at `4d92356`. session-dispatch must be armed again after
+the clear before any dispatch, merge or closeout.
 
 **The trial line is live** (#309 as `d1b920c`, under #303's conditions):
 from 2026-11-28 to 2026-12-12, low and haiku tickets dispatch without a
@@ -26,6 +26,34 @@ List each such dispatch below and mark any that went wrong. Medium and
 high, gate text and merge words keep Ben's word as before.
 
 ### Next
+
+0. **First after the clear**, in order:
+   - **Background `reproof.py` for #326** (started about 18:05 UTC, may
+     have finished across the clear): look for
+     `C:/Users/benha/.claude-reproof/result-326-d3f4d1051bda.txt` (the
+     script keeps its printed text there) and check whether a
+     `reproof.py` process still runs. Post the result on #326 before
+     anything else, then item 1.
+   - **#188 re-check, Ben's go given** (pane 13:13, answer (a); recorded
+     issues/188 issuecomment-7244398239): dispatch `t188-recheck`,
+     medium, `-NoSetup`, brief in the scratchpad's `brief-188.md` if it
+     survived, else rebuilt from the planner's brief on #188
+     (issuecomment-7244330929; read-only, posts one table comment, venv
+     no). Its apply was refused by the permission check during this
+     prep; it was not retried.
+   - **#235 step 3, Ben's (a)** (pane 13:13; issuecomment-7244398539):
+     remove the ten merged worktrees and their local branches
+     (`worktree-s70-guard`, `docs/manager-boundary-262`,
+     `docs/assistant-board-285`, `docs/start-lines-294`,
+     `docs/never-line-300`, `docs/rule-texts-300`,
+     `docs/trial-line-300`, `session-dispatch-plugin`,
+     `builder-state-rules`, `fix/dispatch-plugin-dir`); check each for
+     uncommitted work first; leave `owner-queue-060` and open-PR
+     worktrees; post the list on #235.
+   - Builders running: `t175-fix` (#182 repair) and `t337-tokencheck`
+     (#337, trial). Watch for their messages; after a clear, send them
+     the new id if they need to reach the manager (they reach it by
+     name).
 
 1. **#240, PR #326** (`t240-rekey`, medium, head `d3f4d10`): **Ben's
    merge word is given for `d3f4d10`** (in the manager's chat,
@@ -67,10 +95,11 @@ high, gate text and merge words keep Ben's word as before.
 
 ### Waiting
 
-- On Ben: two queue Actions (the root MEMORY.md index line for #262,
-  raised by the planner; delete the stray local branch
-  `worktree-t175-repair`, which the git-guardrails hook refused me).
-  #326's merge word is recorded on its PR. #211's merge word becomes a queue Decision once
+- On Ben: queue Actions for the relink run (#235) and the mod's hand
+  copy (#217 A1); #204's revoke is ticked (the planner's). Four
+  Decisions answered at 13:13 (#188, #235, #183, #43) stand in the file
+  under the planner's Session line; the planner records them and they
+  leave then. #326's merge word is recorded on its PR. #211's merge word becomes a queue Decision once
   its hook tests pass.
 - On the planner: the two-week `usage.py tags` run
   after #322.
@@ -93,12 +122,13 @@ high, gate text and merge words keep Ben's word as before.
 | `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests owed |
 | `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | DIRTY; not resumable; replaced by `t175-fix` |
 | `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | new PR, replaces #182 | running, dispatched 2026-11-28 |
+| `t337-tokencheck` | #337 | low (trial) | `8d2116c6-fcee-49fb-a32a-c2bbb35241f9` | none yet | running, dispatched 2026-11-28 |
 
 Trial dispatches, all 2026-11-28: #307 (PR #321, `f50dac1`; stopped
 once after its security review and was resumed), #312 (PR #316,
 `13481f0`), #319 (PR #320, `6fd5dae`), #325 (PR #327, `6db4e43`), #329
 (PR #333, `14891d6`), #331 (PR #335, `fa628dc`; **marked: a blocking
-finding was upheld**, F1, fixed in the round on the planner's ruling).
+finding was upheld**, F1, fixed in the round on the planner's ruling), #337 (running).
 None outgrew its tier or was reverted.
 
 Open PRs: 326, 211, 182.
@@ -180,6 +210,11 @@ with ListAgents). All four have the manager's id `0e714f8a-...`.
   a fresh low builder `t175-fix` and a new PR replacing #182; remove the
   half-made `t175-repair` worktree and branch (worktree removed, branch
   refused by the hook, queued) (pull/182 issuecomment-7244195705).
+- 2026-11-28, the manager for the planner: #235's three proofs run
+  (issues/235 issuecomment-7244373859: relink dry run not clean, Action
+  queued); #243's state trim done (issuecomment-7244374207).
+- 2026-11-28, Ben, pane 13:13: #188 go; #235 remove the ten; #183 go
+  for the planner's text PR; #43 hold for #51 to #53.
 
 ## Reference
 
