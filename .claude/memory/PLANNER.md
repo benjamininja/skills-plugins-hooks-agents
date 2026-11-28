@@ -31,11 +31,14 @@ blocks are in this file's git history.
 1. **PR #336 is merged** (#262's rule text; squash `4d92356`,
    2026-11-28 18:50 UTC; both planners' reads on the PR). Its date
    is on #262 for the re-measure (issues/262
-   issuecomment-7244104146). **Ben's preferences file:** Ben chose
-   Replace by hand, by button (issues/262 issuecomment-7244138498);
-   the ready Action, with the full replacement text, is sent to the
-   manager for the queue. After Ben ticks it: ask for the
-   `root-memory-propagation-auditor` run. The dynasty planner's two
+   issuecomment-7244104146). **Ben's preferences file is done:** Ben
+   replaced the two reset prompt rules by hand, ticked 2026-11-28
+   12:57, read back by the planner (issues/262
+   issuecomment-7244188672). The stale-copy sweep ran (issues/262
+   issuecomment-7244196484): two stale copies. One is the index line
+   in Ben's root memory index, a hand fix sent to the manager as a
+   ready Action. The other is in the dynasty planner's state file,
+   sent to that planner. The dynasty planner's two
    advisories (step 5's `the queue id`; `references/parking.md`
    line 83) are on issues/262 issuecomment-7244094642 and go into
    the mod half's brief (Next 3), or a low ticket if that brief
@@ -83,7 +86,7 @@ blocks are in this file's git history.
   later, an entry the manager writes when its hook tests are in: the
   merge word for PR #211.
 - On Ben, as a queue Action sent to the manager on 2026-11-28: the
-  hand replacement in his preferences file (Next 1). Check the queue
+  one-phrase fix in his root memory index (Next 1). Check the queue
   file holds it.
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
@@ -93,7 +96,7 @@ blocks are in this file's git history.
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
 - On the manager: PR #326's re-proof and merge; the dispatch of PR
-  #182's repair; writing the preferences Action into the queue.
+  #182's repair; writing the root memory index Action into the queue.
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324.
 - PR #182 (#175): its repair brief is posted (pull/182
