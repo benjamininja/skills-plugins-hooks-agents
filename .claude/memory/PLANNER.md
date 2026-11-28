@@ -85,9 +85,8 @@ blocks are in this file's git history.
 - On Ben: the queue is empty (read in the file at this save). Coming
   later, an entry the manager writes when its hook tests are in: the
   merge word for PR #211.
-- On Ben, as a queue Action sent to the manager on 2026-11-28: the
-  one-phrase fix in his root memory index (Next 1). Check the queue
-  file holds it.
+- On Ben: nothing of the planner's. The root memory index fix is
+  done (ticked 2026-11-28 13:00, read back).
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
@@ -96,7 +95,7 @@ blocks are in this file's git history.
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
 - On the manager: PR #326's re-proof and merge; the dispatch of PR
-  #182's repair; writing the root memory index Action into the queue.
+  #182's repair; the new PR that replaces #182.
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
   In the owner-queue lane: PR #326, #262's mod half, #111, #324.
 - PR #182 (#175): its repair brief is posted (pull/182
