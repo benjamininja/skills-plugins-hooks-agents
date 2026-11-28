@@ -28,12 +28,12 @@ high, gate text and merge words keep Ben's word as before.
 ### Next
 
 0. **First after the clear**, in order:
-   - **Background `reproof.py` for #326** (started about 18:05 UTC, may
-     have finished across the clear): look for
-     `C:/Users/benha/.claude-reproof/result-326-d3f4d1051bda.txt` (the
-     script keeps its printed text there) and check whether a
-     `reproof.py` process still runs. Post the result on #326 before
-     anything else, then item 1.
+   - **#326 merge** (`reproof.py` finished GREEN across the prep,
+     posted at pull/326 issuecomment-7244483191; PR CLEAN at
+     `d3f4d10`): read main's last run and the PR's checks, then merge
+     pinned to `d3f4d1051bda549591c46feaaf6aa3b57fb4cc60` (Ben's word
+     given), with item 1's notice, pulls, closeout and live check. The
+     machine lock is free, so #211's hook tests (item 2) can run too.
    - **#188 re-check, Ben's go given** (pane 13:13, answer (a); recorded
      issues/188 issuecomment-7244398239): dispatch `t188-recheck`,
      medium, `-NoSetup`, brief in the scratchpad's `brief-188.md` if it
