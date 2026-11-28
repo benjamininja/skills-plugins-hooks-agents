@@ -77,16 +77,39 @@ blocks are in this file's git history.
    pointer is dynasty #564 issuecomment-7239843007; no date yet. Tell
    it when PR #211 merges and when #295's design is approved. No
    detail of an open gap goes on any public record.
-8. The older list: #217 C to F, the assistant's owner-queue text PR,
-   the ADR index sentence, #167.
+8. The older list: #217 C to F is now #217's ruling of 2026-11-28;
+   the ADR index sentence; #167.
+9. **The tier review of 2026-11-28** (Ben's ask, relayed by the
+   personal-assistant: 14 tickets with no build tier). Every ruling
+   is on its ticket. Closed: #148, #112, #247, #190, #243. #188 is
+   medium (a read-only re-check of its findings; brief at issues/188
+   issuecomment-7244330929). Owner-led with listed actions: #258,
+   #217, #323, #235, #204, #193, #183, #43. New: #337 (low,
+   `token_check.py`). Owed by the planner next: the brief for #220
+   (medium, Ben's go of 2026-11-15; read B8 with it); on Ben's go,
+   the text PR of #183 (the assistant's own queue: one line in its
+   role file, one in `session-rules` Parking); if Ben picks Update
+   now on #43, one ticket for the vendored skills; when the
+   personal-assistant answers (queues setting path of #183, choice 4
+   and the working branch of #217, B6, the preferences short form of
+   #258), an entry for each step left. Later Actions the planner
+   writes: #193's second ruleset after #191 merges; #235 step 11
+   after both prunes. #191's, #192's and #203's briefs cite ADR-0018
+   and take #190's leftovers.
 
 ### Waiting
 
 - On Ben: the queue is empty (read in the file at this save). Coming
   later, an entry the manager writes when its hook tests are in: the
   merge word for PR #211.
-- On Ben: nothing of the planner's. The root memory index fix is
-  done (ticked 2026-11-28 13:00, read back).
+- On Ben, six entries sent to the manager on 2026-11-28 for the
+  queue (check the file holds them): Decisions for #188 (go for the
+  re-check), #235 (remove ten merged worktrees), #183 (go for the
+  text PR), #43 (update now or hold); Actions for #204 (revoke the
+  old wide login) and #217 (remove the mod's hand copy).
+- On the personal-assistant: four answers (Next 9). On the dynasty
+  planner: four dynasty-side records (#247, #193, #235, #148). On
+  the Dugout planner: the set-up Action of #323 in its own queue.
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
