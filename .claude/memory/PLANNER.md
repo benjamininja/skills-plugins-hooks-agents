@@ -75,10 +75,13 @@ older blocks are in this file's git history.
 
 ### Waiting
 
-- On Ben, in the queue (read in the file on 2026-11-28): the Decision
-  "Dispatch the rule-text build of #262", Session the manager's.
-  Coming later, an entry the manager writes when its hook tests are
-  in: the merge word for PR #211.
+- On Ben: nothing in the queue. Coming later, an entry the manager
+  writes when its hook tests are in: the merge word for PR #211.
+- In flight: builder `t262-ruletext` (medium, `venv: light`, base
+  `14891d6`), the rule-text half of #262, dispatched on Ben's pane
+  answer (a) (issues/262 issuecomment-7243751351). Its PR changes
+  `session-rules`, so the planner reads it and it keeps Ben's merge
+  word, by a queue entry.
 - Not on Ben: PR #326. Ben gave its merge word for head `d3f4d10` in
   the manager's chat on 2026-11-28 (the manager's report; its review
   comment on the PR says the word covers that head). It merges when
