@@ -32,7 +32,10 @@ and merge words keep Ben's word.
    owner-queue mod moves) to the dynasty side and the planner; pulls;
    close out `t324-staged`; then dispatch #262's mod half (medium; Ben's
    Go of 06:42 in the pane, recorded on #262; ask a button here before
-   the dispatch; brief issues/262 issuecomment-7255685305). On FAIL:
+   the dispatch; brief issues/262 issuecomment-7255685305, plus the
+   planner's added line: the builder checks, before relying on it,
+   whether a compact in the desktop app reports source compact, and
+   parks if it cannot tell). On FAIL:
    post, back to the builder.
 2. **Live clone pull to `ee2e22c` or later**, owed since #341 merged
    (session-rules moved; notice sent to both planners, the dynasty
@@ -56,7 +59,13 @@ and merge words keep Ben's word.
 6. **One-writer line on the mod's file**, after #348: #262 mod half,
    #334, #111 (high, Ben's Go of 06:42), #350, #185, #343, #344, #347,
    then #351's build once briefed. #225 and #345 are held behind #351's
-   design (its find-out done, issues/351 issuecomment-7256317644).
+   design (its find-out done, issues/351 issuecomment-7256317644; the
+   planner's machine facts at issuecomment-7256480750). One bullet of
+   #111's brief is parked (issues/111 issuecomment-7256490407); its
+   order and Ben's go stand.
+   **Ruling in force (Ben's button, #353):** a PR that changes
+   `tools/reproof.py` keeps Ben's merge word, though tools/ otherwise
+   merges on Green. #167's PR is one. #353 (low) is held behind #352.
 7. **#240 live check** at the manager's next fresh session (a compact
    keeps the old mod in this one).
 
