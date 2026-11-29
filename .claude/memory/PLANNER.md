@@ -12,16 +12,17 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 16:45Z, the first turn after the
-clear: PR #352's version line is ruled, three of Ben's buttons are
-answered and on their tickets (#360, #371, #357), eight milestones
-are set, #373 and #374 are filed, and no button is open.
+Last state-back: 2026-11-29, about 16:55Z, the second turn after the
+clear: PR #352's version line is ruled, four of Ben's buttons are
+answered and on their tickets (#360, #371, #357 twice), eight
+milestones are set, #371 is closed, #373 and #374 are filed, board
+4's set-up is asked of the manager, and no button is open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 16:45Z, by session
+2026-11-29, about 16:55Z, by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
 clear of that day (the session before it was
 39d5ae79-2e67-480c-9def-187bfc12eff5). The count of compacts since
@@ -227,12 +228,22 @@ at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
    gets actions for fields, views, a cleared cell and a board's
    facts, with two live tests; Ben's go is the manager's to ask.
    **#366** (low): the rule text on who writes a board, in Next 6a's
-   PR, read by Ben first hand at its plan gate. After #365 merges:
-   the set-up of board 4 by the spec in that #357 comment, run by
-   the manager or a builder; the Dugout Standard half of #323 comes
-   onto board 4 (agreed 2026-11-29). When #365 and #366 have both
-   merged: one line to the Dugout Standard planner (its ticket 76
-   waits on them) and to the dynasty planner.
+   PR, read by Ben first hand at its plan gate. **#365 merged as
+   `e08795f` on 2026-11-29 (PR #370).** Its live test found two
+   limits of the boards-only token: no view with a grouping, and no
+   private repository's issue by node id. **Ben's answer, by button
+   in the planner's chat: the token stays, and Ben sets Group by:
+   Milestone by hand, once per board** (issues/357
+   issuecomment-7259130338). **Now, on the manager** (asked
+   2026-11-29): the set-up of board 4 by the spec in that #357
+   comment, with By initiative as a plain table and No initiative;
+   then the Action for Ben with the view's full URL, naming the
+   planner's session. The Dugout Standard half of #323 comes onto
+   board 4 by Ben's hand (that repository is private): the planner
+   writes that Action once the Dugout Standard planner has named
+   the issue. When #366 has also merged: one line to the Dugout
+   Standard planner (its ticket 76 waits on both) and to the
+   dynasty planner.
 6f. **#364: done.** PR #367 merged on Green as `8b73d98` on
    2026-11-29.
 6g. **PR #370 (#365, `tools/board.py`), head `3050e22` at this
@@ -252,11 +263,11 @@ at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
    initiative) are on #366 (issuecomment-7259066799).
 6i. **#371 (owner-led): commits carried Ben's personal address on a
    public repository.** Ben chose by button to fix both settings,
-   and ticked the Action. Read 1 is in: the machine's global git
-   setting holds the noreply address. Read 2 is owed: the author of
-   the next squash merge on `main` after `d49e138` (issues/371
-   issuecomment-7259067974). Then the planner says so on #371 and
-   closes it. Commits already pushed stay as they are. Left for a
+   and ticked the Action. **Done and closed on 2026-11-29:** the
+   machine's global git setting holds the noreply address, and the
+   first squash merge after the tick, `e08795f`, carries it as its
+   author (issues/371 issuecomment-7259107035). Commits already
+   pushed stay as they are. Left for a
    later button: the account's setting that refuses a command-line
    push under the personal address, once no builder holds a commit
    made under it.
@@ -436,11 +447,12 @@ a name missing from the agent list is not proof (#356).
   into Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
 - When the manager's count of the ten briefs is on #363: write the
   subagent line into Next 6a's PR, or drop it.
-- When #365 merges: the set-up of board 4 (Next 6e).
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
-- At the next squash merge on `main` after `d49e138`: read its
-  author's address for #371 (Next 6i), post the read, close #371.
+- When the manager's set-up of board 4 is on #357: check that the
+  grouping Action for Ben is in the queue; ask the Dugout Standard
+  planner once which issue is its half of #323, and write that
+  Action.
 - When PR #352 merges: also lift #374 (Next 6j).
 - At the planner's next turn: read the queue file for the stop
   check's Action (#363); if it is not there and the main checkout
@@ -562,6 +574,12 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, the planner's rulings: #373 and #374 are `Tier: low`,
   #374 held behind PR #352; the reviewers' ticket read is proposed
   as text and not ruled (issues/363 issuecomment-7259067509).
+- 2026-11-29: #371 closed, both settings confirmed (issues/371
+  issuecomment-7259107035). PR #370 (#365) merged as `e08795f`, by
+  the merge on `main`.
+- 2026-11-29, Ben by button in the planner's chat (#357): the boards
+  token stays as it is, and Ben sets the one grouping per board by
+  hand (issues/357 issuecomment-7259130338).
 
 ## Reference
 
