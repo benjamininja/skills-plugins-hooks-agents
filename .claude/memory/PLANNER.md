@@ -39,7 +39,19 @@ the planner's to move until a merge: #380 (Next 6n) and #382 (Next
 6o) are held, and Next 6a's PR waits on PR #352. The open PRs, read
 at 18:24Z: #352 at `3e11979`, #372 at `3516fd2`, and #377 (#346) at
 `7cd0767`, whose review is clean at low by the manager's report.
-**Read at 18:59Z:** PR #352 is re-proved Green at `3e11979` (pull/352 issuecomment-7260910046); it now waits for the dynasty planner's read and then Ben's word, and its merge lifts #353, #374 and #380 and opens Next 6a. The manager pulls both checkouts to `0f12748`, where the `session-dispatch` text changed (#375). **The
+**Read at 19:04Z:** PR #352 merged as `f21d444` on Ben's word; both
+checkouts are at that commit by the manager's report. **The holds
+on #353, #374 and #380 are lifted** and the manager is told (queued).
+**Next 6a's PR is now open to plan:** its plan gate with Ben is the
+planner's next piece of its own work, beside #376's point 7.
+**One Decision is in Ben's queue, the manager's:** whether draft
+PR #384 is taken down, since its tests show #295's inputs on a
+public page. Its Options line was malformed (option (b) followed a
+full stop, and the parser takes a keyed option only at the start or
+after a semicolon); the planner sent the manager the corrected
+line at about 19:02Z, and it was not yet rewritten at 19:04Z. The
+planner also told the manager that closing a PR does not remove
+its commit from GitHub, for it to check and put in the entry. **The
 state branch has a draft PR, #383,** opened on Ben's ask at this
 prep so the state is published; it is not asked to be merged, and
 it takes `main` in before it is made ready. Its security read is
@@ -660,8 +672,9 @@ a name missing from the agent list is not proof (#356).
 - At the plan gate of Next 6a's PR, one more button: what kind of
   queue entry a wave start is (issues/358 issuecomment-7260196237).
   Read `session-dispatch`, Before a dispatch, first.
-- When PR #352 merges: also lift #374 (Next 6j) and #380 (Next
-  6n), and tell the manager of both.
+- Done 2026-11-29: PR #352 merged as `f21d444`; #353, #374 and
+  #380 are lifted. What follows from it: the plan gate of Next 6a's
+  PR.
 - The stop check's Action (#363) is in the queue file and ticked.
   What is left is the manager's: the check at its next builder that
   a Stop hook runs in a background session.
@@ -858,6 +871,9 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, Ben by button in the planner's chat (#376, point 4):
   the bypass is Ben's only and drops the second pass only
   (issues/376 issuecomment-7260765570).
+- 2026-11-29: PR #352 merged as `f21d444` on Ben's word in the
+  manager's chat (read on GitHub); the planner lifted #353, #374
+  and #380, one comment on each.
 - 2026-11-29, Ben by button in the planner's chat (#376): keep
   waiting for the dynasty planner's comment before the analysis
   (issues/376 issuecomment-7260610791).
