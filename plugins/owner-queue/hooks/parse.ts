@@ -653,6 +653,30 @@ export type Committed = {
   done: OwnerItem[]
   /** The ids staged whose entry is no longer open in the file. */
   missing: string[]
+  /**
+   * The ids whose staged option was not written: at Submit the entry is
+   * malformed, no option of it has the staged key, or that option's text
+   * changed.
+   */
+  changed: string[]
+}
+
+/**
+ * True when a staged option still fits the entry as it stands: the entry is
+ * not malformed and one of its options has the key and the text as pressed,
+ * white space aside. A typed answer is not a press of an option and always
+ * fits.
+ */
+export function fits(item: OwnerItem, chosen: OwnerOption): boolean {
+  if (chosen.key === OTHER) return true
+  const flat = (text: string) => text.replace(/\s+/g, ' ').trim()
+
+  return (
+    !isMalformed(item) &&
+    options(item).some(
+      one => one.key === chosen.key && flat(one.text) === flat(chosen.text),
+    )
+  )
 }
 
 /**
@@ -668,7 +692,14 @@ export function commit(
   comments: OwnerComments = {},
   mark: (typed: string) => string = typed => typed,
 ): Committed {
-  const out: Committed = { text, answered: [], noted: [], done: [], missing: [] }
+  const out: Committed = {
+    text,
+    answered: [],
+    noted: [],
+    done: [],
+    missing: [],
+    changed: [],
+  }
   const ids = [...new Set([...Object.keys(comments), ...Object.keys(staged)])]
   for (const id of ids) {
     const item = parse(out.text).find(one => idOf(one) === id)
@@ -688,7 +719,9 @@ export function commit(
       out.noted.push({ item, text: typed, line: row })
     }
     const what = staged[id]
-    if (what !== undefined) {
+    if (what !== undefined && what !== 'done' && !fits(item, what))
+      out.changed.push(id)
+    else if (what !== undefined) {
       const next =
         what === 'done' ? tick(out.text, item) : answer(out.text, item, line(what))
       if (next === out.text) isLost = true
