@@ -1,7 +1,8 @@
 # A plugin for dispatching builder sessions
 
 - Status: accepted; amended 2026-11-07 (builder profiles); Revision 1,
-  2026-11-23, notes this repository's own manager
+  2026-11-23, notes this repository's own manager; Revision 2,
+  2026-11-29, the planner takes the owner's questions on an entry (ADR-0014)
 - Date: 2026-10-12
 - Scope: `plugins/session-dispatch-managers-build-review/`, `tests/test_session_dispatch.py`
 - Amendments: builder profiles, 2026-11-07 (below)
@@ -163,3 +164,10 @@ repository has had a builder manager of its own,
 `tools-central-builder-manager`, since tools #228 (PR #230), an instance of
 the manager role this ADR decides. `stage-builder` is the builder role it
 decides. Neither needed an ADR of its own. The decision is unchanged.
+
+## Revision 2 (2026-11-29): the planner takes the owner's questions on an entry
+
+Ticket: tools #111. ADR-0014 amends the roles: the planner also takes the
+owner's questions on any entry of its project's queue, sent from the
+owner-queue pane's `Ask planner` button. The rest of the decision is
+unchanged.
