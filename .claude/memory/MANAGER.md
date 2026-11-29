@@ -64,7 +64,11 @@ and written back whole, with the public pointer as before.
    Dugout Standard half of #323: Ben added it by hand, read back (80 items)
    and recorded at issues/323 issuecomment-7260351635; entry removed.
 6. **Hook line:** #295 `t295-reader` (session 0297c772-e9a2-43ab-8fdb-9dbfc957934e)
-   building on Ben's design; re-proof at high with the extra inputs
+   stopped before it pushed. On Ben's word (publish all work before a
+   clear) the manager pushed its one commit, re-authored to noreply
+   (`f53509f` became `234edd2`), as **draft PR #384** (issues/295
+   issuecomment-7260857602). Next: resume or re-dispatch the builder for its
+   tests, security review and state-back; then re-proof at high with the extra inputs
    (see issues/295 issuecomment-7257949311). **#289 timing table** owed
    by the manager once at most two builders are testing, before #368:
    twenty runs each, median and worst ms, hook on (a) no git, (b) one
@@ -88,8 +92,10 @@ and written back whole, with the public pointer as before.
 11. **#378** (`t378-branchsweep`, medium, Ben's go by button about 18:45
     UTC): building on the planner's brief (issues/378 issuecomment-7260117250),
     base `0f12748`; the one writer on closeout.py. **PR #381** at `5dbd6a8`: CI green,
-    CLEAN, security agent 0 findings; review at high running (no hygiene,
-    no reproof.py: not owner-queue). Four items for the planner in the PR
+    CLEAN, security agent 0 findings; review at high **no blocking** (pull/381
+    issuecomment-7260809604; F1 ruled not blocking, Ben's decision on #378;
+    F1 text and F6 sent to the planner). Builder holds the head. **Ready for
+    Ben's merge button.** Four items for the planner in the PR
     body. Merge and first apply run of the sweep keep Ben's word.
     Three leftover branches deleted by Ben (issues/378 issuecomment-7260638733).
 12. **#240 live check**, **#366** (planner's text PR, no dispatch),
