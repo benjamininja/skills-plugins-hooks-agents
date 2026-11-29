@@ -60,8 +60,11 @@ blocks are in this file's git history.
      the format text), an Accept recommended button (finding 10; on a
      yes, file one ticket), a stable `Session:` name (on Design it,
      an owner-led ticket after #111).
-   - **#340** (PR #339's two advisories): low, venv light,
-     dispatchable.
+   - **#340** and **#342** are dispatched under the trial
+     (`t340-c4row`, `t342-parse`). `t324-staged` also edits
+     `parse.ts`, so whichever of #324 and #342 merges second takes
+     main in first (issues/342 issuecomment-7255872704). The three
+     #188 Decisions are in the queue file, by the manager's report.
    - **#235:** Ben chose Remove the ten; the manager's. After it and
      dynasty's prune: write the Action for step 11.
    - **#43:** Ben chose Hold; the briefs of #51, #52 and #53 take the
