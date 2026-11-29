@@ -81,9 +81,19 @@ and merge words keep Ben's word.
    **#359**: facts in (issuecomment-7258041867); Ben ruled the
    web-fetch subagent allowed, with two conditions (issuecomment-7258054000);
    the planner writes the text; `t359-webroute` closed out. **#360**: Ben chose text only (low, the planner places it);
-   the manager's count is issuecomment-7257993257.
+   the manager's count is issuecomment-7257993257. **Replaced** by Ben in
+   the planner's chat: measure, then decide (issuecomment-7258149230).
+   At the next closeout that needs a stop: after claude stop do NOT
+   unlock; read git worktree list --porcelain at once (after one
+   claude agents --json), at 1 min and at 5 min; post on #360 when the
+   lock left or that it stayed; then close out. Builders with no process
+   (t324, t340, t342, t349 at 15:31 UTC): no lock seen; note it then.
+   No #360 dispatch until the measure is in.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
-   a plugin, Ben's word): running; re-proof each on its message. #342
+   a plugin, Ben's word): both turns ended at 13:32 UTC after the
+   security review, committed but not pushed (451ab9c, 9c5591a);
+   resumed at 15:35 UTC to push and open PRs. Re-prove each on its
+   message. #342
    shares `parse.ts` with #348.
 6. **One-writer line on the mod's file** (the planner's order of
    2026-11-29): #324 (PR #348), #111, #334, **#351's build** (now Tier
