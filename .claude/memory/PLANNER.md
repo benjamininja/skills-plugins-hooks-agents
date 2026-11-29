@@ -91,6 +91,13 @@ history.
    the version in the table of
    `docs/handoff/baseball-session-dispatch.md`, which still say the
    mod re-keys after a clear.
+6b. **#358, to tier and split, not yet read.** Filed by the Dugout
+   planner on 2026-11-29 with `Tier: unset` and no label: five
+   set-up findings from the first wave of the wave manager trial
+   (#323). Its report with it: the first wave is closed out, 2 of
+   the trial's 10 merged builder PRs. Next: read it, check each
+   finding against `origin/main`, set the tier or split it into
+   tickets, and say which lands with #212's PR.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
