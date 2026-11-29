@@ -161,7 +161,7 @@ def scan_links(top):
 def parse_worktrees(text):
     out = []
     for block in text.split("\n\n"):
-        lines = [x for x in block.splitlines() if x]
+        lines = [x for x in block.split("\n") if x]  # not splitlines: git prints U+2028 and kin raw
         if not lines or not lines[0].startswith("worktree "):
             continue
         wt = {"path": lines[0][len("worktree "):], "branch": None, "detached": False,
@@ -200,7 +200,9 @@ def process_state(pid):
         return None, f"{pid} is not a process id this system uses"
     if WIN:
         return _windows_state(pid)
-    if os.name == "posix":
+    # only where os.kill sees the system's own pid space: a Cygwin or MSYS2
+    # Python on Windows looks up its own table and would miss a native process
+    if sys.platform.startswith(("linux", "darwin")):
         return _posix_state(pid)
     return None, f"no process check on {sys.platform}"
 

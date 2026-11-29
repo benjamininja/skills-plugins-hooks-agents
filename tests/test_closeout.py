@@ -973,6 +973,32 @@ def test_posix_check_never_reads_gone_when_unsure(monkeypatch):
     state, why = closeout.process_state(1234)
     assert state is None and "os.kill failed" in why
 
+    def too_big(pid, sig):
+        raise OverflowError("signed integer is greater than maximum")
+    monkeypatch.setattr(closeout.os, "kill", too_big)
+    state, why = closeout.process_state(1234)
+    assert state is None and "os.kill failed" in why
+
+
+@pytest.mark.parametrize("platform", ["cygwin", "msys", "freebsd13"])
+def test_other_platform_cannot_tell(monkeypatch, platform):
+    """F1 of the review: a Cygwin or MSYS2 os.kill reads its own pid table, not the system's."""
+    def no_such(pid, sig):
+        raise ProcessLookupError(3, "No such process")
+    monkeypatch.setattr(closeout, "WIN", False)
+    monkeypatch.setattr(closeout.sys, "platform", platform)
+    monkeypatch.setattr(closeout.os, "kill", no_such)
+    state, why = closeout.process_state(1234)
+    assert state is None and f"no process check on {platform}" in why
+
+
+def test_porcelain_splits_on_newline_only():
+    """F2 of the review: a U+2028 in a lock reason does not end the line."""
+    text = "worktree /x/b1\nHEAD " + "a" * 40 + "\nlocked claude session b1 (pid 5) more\n"
+    wt = closeout.parse_worktrees(text)[0]
+    assert wt["locked"] == "claude session b1 (pid 5) more"
+    assert closeout.session_lock_pid(wt["locked"], "b1") is None
+
 
 @pytest.mark.skipif(not WIN, reason="the Windows check")
 def test_windows_check_never_reads_gone_when_unsure(monkeypatch):
@@ -1001,6 +1027,8 @@ def test_windows_check_never_reads_gone_when_unsure(monkeypatch):
     assert state is None and "Windows error 6" in why
     monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: closeout.ERROR_ACCESS_DENIED)
     assert closeout.process_state(1234)[0] == closeout.RUNNING
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: closeout.ERROR_INVALID_PARAMETER)
+    assert closeout.process_state(1234) == (closeout.GONE, "")
     k32.handle, k32.wait = 99, 0xFFFFFFFF  # WAIT_FAILED
     state, why = closeout.process_state(1234)
     assert state is None and "WaitForSingleObject returned" in why
@@ -1143,6 +1171,30 @@ def test_unlock_that_leaves_the_lock_removes_nothing(proj, capsys, monkeypatch):
     assert code == 1 and "git worktree unlock passed but it is still locked" in out
     assert "now unlocked" not in out
     assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+@pytest.mark.parametrize("answer, said", [
+    ((128, "", "fatal: broken"), "git worktree list failed after the unlock, so the lock cannot be read"),
+    ((0, "", ""), "git no longer lists it after the unlock"),
+])
+def test_unclear_read_after_unlock_removes_nothing(proj, capsys, monkeypatch, answer, said):
+    """F4 of the review: the re-read after the unlock must show the worktree, unlocked."""
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+    unlocked = []
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            unlocked.append(True)
+        elif args[:2] == ("worktree", "list") and unlocked:
+            return answer
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"{said}; nothing removed; the worktree is now unlocked" in out
+    assert wt.exists() and has_branch(proj, "worktree-b1") and lock_line(proj, "b1") is None
 
 
 def test_removal_after_unlock_that_does_not_finish_says_unlocked(proj, capsys, monkeypatch):
