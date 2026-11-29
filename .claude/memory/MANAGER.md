@@ -55,7 +55,7 @@ waits and no count lines on #360.
    reproof.py after #362's and #352's, the dynasty
    planner's read, Ben's word.
 5. **Board 4 set up** and read back (issues/357 issuecomment-7259904414).
-   Ben's group-by Action queued (Session: planner 2493b252...). The
+   Ben's group-by done (ticked). The
    Dugout Standard half of #323 is Ben's hand step; the planner queues it.
 6. **Hook line:** #295 `t295-reader` (session 0297c772-e9a2-43ab-8fdb-9dbfc957934e)
    building on Ben's design; re-proof at high with the extra inputs
@@ -68,7 +68,7 @@ waits and no count lines on #360.
    at most two builders are testing, after the #289 table.
 8. **#363** stays open for the count: the brief line of
    issuecomment-7258333936 goes into the next ten briefs whose builder
-   runs the review (5 of 10 used; t360 is the 5th). Check the Stop hook runs at the first
+   runs the review (6 of 10 used; t360 5th, t346 6th). Check the Stop hook runs at the first
    builder after Ben's settings line.
 9. **One-writer line on the mod's file:** #372 now, then #334, #351's
    build (high; Ben's go), #262's mod half, #350, #185, #343, #344, #347.
@@ -86,10 +86,10 @@ waits and no count lines on #360.
 
 ### Waiting
 
-- On Ben, in the queue: "Group the Tools board's By initiative view by
-  Milestone" (issues/357). The stop-check Action is done and checked
-  (issues/363 issuecomment-7259910062): **the next builder dispatched is
-  the check that the Stop hook runs in a background session**; post on #363.
+- On Ben, in the queue: nothing. The group-by Action was ticked and
+  removed (issues/357 issuecomment-7259949089). The stop check is on
+  (issues/363 issuecomment-7259910062): **t346-plainmsg is the first
+  builder since, the check that the Stop hook runs**; post on #363.
 - On the planner: the reviewer-limits text fix in its text PR
   (issues/363 issuecomment-7259067509); until it merges, a ticket read
   by a reviewer is recorded as a stray and holds no merge.
@@ -108,10 +108,11 @@ waits and no count lines on #360.
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `3516fd2` | review clean; reproof after #362, #352 |
 | `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `e01a694` | answering F1 |
+| `t346-plainmsg` | #346 | low (trial) | `b1d68437-76b9-40eb-b08d-f55b43918362` | none yet | building |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof running |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
-#348), #340 (PR #361), #342, #349 (PR #352), #364 (PR #367). None
+#348), #340 (PR #361), #342, #349 (PR #352), #364 (PR #367), #346. None
 outgrew its tier or was reverted.
 
 Merged this session: #369 (Ben's word, `d49e138`), #370 (Green,
@@ -120,15 +121,11 @@ t365-boardactions, t342-parse.
 
 ### Peers
 
-Tools-central-planner (session c4259ce4-229a-4cfd-9095-2b955d58e47a, queue
-id 2493b252-885b-45f2-895a-5547d104e4b7) — app id `local_c4259ce4-229a-4cfd-9095-2b955d58e47a`,
-which survives a clear, a compact and a process restart: if a send by name
-misses, send to that id; a not-confirmed-within-20s result is a cold start,
-so do not resend, read the agent list once (issues/356
-issuecomment-7259560913; rule text waits on Ben's button), dff-central-planner,
+Tools-central-planner (queue id d2041ce9-507c-4a06-acc0-d6f094ef821f
+after its clear), dff-central-planner,
 dff-central-builder-manager, personal-assistant,
-dugout-standard-planner, dugout-standard-builder-manager. Reach by name
-with ListAgents.
+dugout-standard-planner, dugout-standard-builder-manager. Find a peer by its title in the app's session list at the send; this
+file holds peer names only (Ben's button, issues/356 issuecomment-7259643554).
 
 ### Reads and checks due
 
