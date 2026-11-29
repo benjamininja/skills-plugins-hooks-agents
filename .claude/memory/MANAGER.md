@@ -72,11 +72,10 @@ and merge words keep Ben's word.
 
 ### Waiting
 
-- On Ben, in the queue: (t175 branch fully deleted by Ben, local 07:29:57, remote 07:36:33)
-  `worktree-t175-reproofrule` (the hook refuses Claude, issues/175
-  issuecomment-7256252405); the Action on t349's refused catalog check
+- On Ben, in the queue: the Action on t349's refused catalog check
   (#349); the Action on t354's refused WebSearch (#354, part 2(c)). #354's find-out is posted and proved (issues/354 issuecomment-7256619464), t354-role closed out. The #258 Action is ticked by Ben: it leaves once the planner
-  records it on #258.
+  records it on #258. Done: #182's old branch, deleted by Ben (local
+  07:29:57, remote 07:36:33, issues/175 issuecomment-7256672436).
 - On the planner: #351's nine questions and the grill with Ben; the
   follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
 - **Background tasks running across this compact:**
