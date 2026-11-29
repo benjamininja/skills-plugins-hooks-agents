@@ -51,7 +51,7 @@ Done: 2 of 5 (t363 and t365: each locked at 5 and 10 min).
    second to merge takes main in. Then reproof.py, the dynasty planner's
    read, Ben's word. At merge the planner tells the dynasty side and
    lifts #334.
-4. **PR #372 re-check:** the builder answered F1, F2 (and took F3, F6) at **`06b7bc96ebdf4eb8da2685d15118aa9a6523a589`** (pull/372 issuecomment-7259211547); CI green, CLEAN by its report. A fresh `pr-code-reviewer` re-check at high is **running**. On its result: post it on #372; rerun hygiene at the new head (docs/adr in scope; temp detached worktree, one Bash call); then reproof.py after #362's and #352's, the dynasty planner's read, Ben's word.
+4. **PR #372** at `06b7bc96ebdf4eb8da2685d15118aa9a6523a589`: re-check accepted F1, F2 (F3, F6 sound) but found **F7, new, blocking** (P14: a fenced block can forge a pane-marked Note); upheld and sent to the builder (pull/372 issuecomment-7259322115). On its new head: a fresh re-check of F7 at high, post it; rerun hygiene at that head (docs/adr in scope; temp detached worktree, one Bash call); then reproof.py after #362's and #352's, the dynasty planner's read, Ben's word.
 5. **Closeout pulls** after #362's reproof ends (notice first: a hook
    moved). Then **board 4 set-up** by the spec on #357 (issuecomment-7258357173, plus By initiative and No initiative from issuecomment-7259130338) with the merged board.py, read back, post on #357, then Ben's Action to group By initiative by Milestone (Session: planner 2493b252-885b-45f2-895a-5547d104e4b7). Then add the planner's ready Action "Turn on the builders'
    stop check" (Tools planner message of 16:40Z; issues/363) to the
@@ -87,7 +87,7 @@ Done: 2 of 5 (t363 and t365: each locked at 5 and 10 min).
 - Background tasks: `tools/reproof.py 362 26ee2870d7d8c32b60d39727bd549410d5e176d3`
   (PowerShell, background, from the live clone, started about 16:20 UTC;
   waits for its PASS or FAIL, then Ben's merge word on #362); the #372
-  re-check (`pr-code-reviewer` subagent, waits for its report). After
+  builder's answer to F7 (waits for its message). After
   the compact, read this block first.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
@@ -98,7 +98,7 @@ Done: 2 of 5 (t363 and t365: each locked at 5 and 10 min).
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
-| `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `06b7bc9` | re-check running |
+| `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `06b7bc9` | answering F7 |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | #362 at `26ee287` | reproof running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof after #362 |
 
