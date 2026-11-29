@@ -615,20 +615,28 @@ export type Committed = {
   missing: string[]
   /**
    * The ids whose staged option was not written: at Submit the entry is
-   * malformed, or no option of it has the staged key.
+   * malformed, no option of it has the staged key, or that option's text
+   * changed.
    */
   changed: string[]
 }
 
 /**
  * True when a staged option still fits the entry as it stands: the entry is
- * not malformed and one of its options has the key. A typed answer is not a
- * press of an option and always fits.
+ * not malformed and one of its options has the key and the text as pressed,
+ * white space aside. A typed answer is not a press of an option and always
+ * fits.
  */
 export function fits(item: OwnerItem, chosen: OwnerOption): boolean {
   if (chosen.key === OTHER) return true
+  const flat = (text: string) => text.replace(/\s+/g, ' ').trim()
 
-  return !isMalformed(item) && options(item).some(one => one.key === chosen.key)
+  return (
+    !isMalformed(item) &&
+    options(item).some(
+      one => one.key === chosen.key && flat(one.text) === flat(chosen.text),
+    )
+  )
 }
 
 /**

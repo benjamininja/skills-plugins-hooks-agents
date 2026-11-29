@@ -58,8 +58,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   `Submit`, the file holds no line for it and no chat has heard of it.
 - **Options changed after the press (0.12.3).** At `Submit` each pressed
   option is checked against the entry as the file holds it then. If the
-  entry's Options line is now malformed, or no option has the pressed key,
-  no `Answer:` line is written for it: the press is dropped, the toast
+  entry's Options line is now malformed, no option has the pressed key, or
+  the pressed option's text changed (white space aside), no `Answer:` line
+  is written for it: the press is dropped, the toast
   counts it, and the entry's row says its options changed and to press
   again. The rest of the same `Submit` is written as before. A typed answer
   and a done mark are not checked this way.

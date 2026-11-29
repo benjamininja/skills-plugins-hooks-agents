@@ -292,6 +292,33 @@ test('an entry whose staged key is gone gets no Answer line', async ($, on) => {
   await ui.unmount()
 })
 
+test('a pressed option whose text changed gets no Answer line; white space alone does not count', async ($, on) => {
+  const box = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${MERGES}` })
+  await ui.press({ key: `pick:${MERGES}:b` })
+
+  // The key (b) is still there; its text is not the text pressed.
+  box.file = box.file.replace('(b) Two-key merge', '(b) One-key merge')
+  await ui.press({ key: 'submit' })
+  expect(box.file).not.toContain('- Answer:')
+  expect(box.sent).toHaveLength(0)
+  expect(await ui.find({ text: /Its options changed after the press/ })).toBeDefined()
+
+  // Pressed again, then only white space changes: the line is written.
+  await ui.press({ key: `row:${MERGES}` })
+  await ui.press({ key: `pick:${MERGES}:b` })
+  box.file = box.file.replace('(b) One-key merge', '(b)  One-key   merge')
+  await ui.press({ key: 'submit' })
+  expect(box.file).toContain('- Answer: (b) One-key merge | pane, ')
+  expect(await ui.find({ text: /Its options changed after the press/ })).toBe(
+    undefined,
+  )
+
+  await ui.unmount()
+})
+
 test('an unchanged entry in the same Submit still gets its Answer line', async ($, on) => {
   const box = rig(on)
   await $.command.run({ command: 'owner', args: '' })
