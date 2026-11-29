@@ -12,9 +12,10 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, the prep for a second compact on Ben's
-word: PR #355 merged, #220 closed on Ben's button, #356 and #357
-filed, the order on the hook's file set, and #295 dispatched.
+Last state-back: 2026-11-29, after the second compact: #358 tiered
+and split into #359 and #360, the planner's read of #295's design
+posted, Ben's approval of that design recorded, and the facts for
+#360's button on the ticket.
 
 ## Current
 
@@ -22,15 +23,14 @@ filed, the order on the hook's file set, and #295 dispatched.
 
 2026-11-29, by session 39d5ae79-2e67-480c-9def-187bfc12eff5, started
 from the start line after the clear that PR #341's merge called for.
-Ben typed a compact and then the start line, so the read list was
-followed in full after it. This save is the prep Ben asked for, for
-a second compact. Compacts since the last clear: 1 at this save; the
-compact Ben types after it makes it 2, and the boundary after a
-third is a clear. PR #211 changed a hook on 2026-11-29 and the
-manager's notice named it, so by `session-rules` a clear is due at
-this boundary; Ben was told with the hand-over and chooses by what
-he types. No background task runs. No button is open. This block is whole: older blocks are in this file's git
-history.
+Ben typed a second compact and then the start line, so the read list
+was followed in full after it. Compacts since the last clear: 2; an
+automatic compact after that would make it 3, and the boundary after
+a third is a clear. PR #211 changed a hook on 2026-11-29 and the
+manager's notice named it, so by `session-rules` a clear is due; Ben
+was told and chooses by what he types. No background task runs. One
+button is due to Ben in the planner's chat: #360 (Next 6c). This
+block is whole: older blocks are in this file's git history.
 
 ### Next
 
@@ -71,12 +71,36 @@ history.
    both goes by button in the manager's chat on 2026-11-29: #295 is
    dispatched as `t295-reader` (issues/295 issuecomment-7257552999);
    #289 step 1 is dispatched once PR #348's re-proof run has ended
-   (issues/289 issuecomment-7257553608). Next for the planner: read
-   #295's design when it is posted, and rule on step 1's finding.
-6a. **The planner's next text PR: #212 with #356's sentence.** #212's
+   (issues/289 issuecomment-7257553608). **#295's design is approved
+   by Ben** (button in the manager's chat, the manager's comment:
+   issues/295 issuecomment-7257949311): as posted, with Option 1
+   (the whole segment is tried as git), and one more class added that
+   the manager found; its inputs went to the builder privately. The
+   builder posts a short revision with its refusal count, then
+   builds; a count far above 7 parks with Ben. The planner's read
+   (issues/295 issuecomment-7257978707) reached the manager after
+   Ben's answer; its two points (where the verb test is made; the
+   splitter change for readable segments) are relayed to the builder
+   for the revision. Next for the planner: read the revision and the
+   PR against the ticket when asked, and rule on step 1's finding.
+6a. **The planner's next text PR: #212 with #356's sentence and
+   #358's three text findings.** #212's
    three PRs (#180, #210, #184) have merged, so its PR is owed. It
    edits `parking.md` and `session-rules`, as PR #352 does, so it is
-   opened after PR #352 merges. Before it: the plan gate with Ben,
+   opened after PR #352 merges. It closes #212, #356 and #358. From
+   #358 (now `Tier: low`; the check and split is issues/358
+   issuecomment-7257972517): two plain forms in "Command forms" (a
+   PR's diff, a branch); one README step and one line in "Before a
+   dispatch" on the command line's own trust of a project folder;
+   closeout step 2 for a main checkout that is not on the main
+   branch (fetched, not pulled), with one allow rule proposed for
+   the managers' example. The trust step's facts are on the ticket
+   (issues/358 issuecomment-7257999081): the command line prints
+   `Workspace not trusted`, and the step is `claude` run once in the
+   project's main checkout with the prompt accepted, by the owner; a
+   refused first dispatch leaves a worktree behind, which the step
+   says. If #360's answer is text only, its text lands here too.
+   Before the PR: the plan gate with Ben,
    and Ben's button on #356's sentence. **A second button with that
    plan, on the manager's proposal of 2026-11-29:** one standing line
    in `PROJECT-RULES.md` for a hook ticket whose detail is in the
@@ -91,13 +115,28 @@ history.
    the version in the table of
    `docs/handoff/baseball-session-dispatch.md`, which still say the
    mod re-keys after a clear.
-6b. **#358, to tier and split, not yet read.** Filed by the Dugout
-   planner on 2026-11-29 with `Tier: unset` and no label: five
-   set-up findings from the first wave of the wave manager trial
-   (#323). Its report with it: the first wave is closed out, 2 of
-   the trial's 10 merged builder PRs. Next: read it, check each
-   finding against `origin/main`, set the tier or split it into
-   tickets, and say which lands with #212's PR.
+6b. **#359 (medium, split from #358): a builder with no WebFetch
+   tool and the `web-fetch` subagent.** One find-out builder reports
+   four facts; the third (one request to a host no rule allows) is
+   parked with the manager and goes to the draft advisory if it is
+   not refused, with no detail on the ticket. Ben's go for the
+   find-out is the manager's to ask. Then Ben's button on the route
+   and how `robots.txt` is read through it, then text. The trial's
+   first wave is closed out: 2 of #323's 10 merged builder PRs.
+6c. **#360 (medium, split from #358): a stopped builder's worktree
+   stays locked.** The facts are on the ticket: the Tools manager
+   ran the unlock at 24 builder closeouts and 1 of the planner's, as
+   a standing step, so how many met a lock is not on record
+   (issues/360 issuecomment-7257993257); in Dugout Standard 2 of 2
+   met one (issuecomment-7257999372). The reason line is
+   `claude session <name> (pid <n>)`; every session was ended by
+   `claude stop`; the pid was gone and the lock stayed. No settings
+   file in this repository allows the unlock command. Not known:
+   why four of five running builders here carry no lock, and whether
+   `claude rm` alone clears one. The dynasty manager's count is
+   asked and not yet posted. **Next: Ben's button in the planner's
+   chat** (text only, or `closeout.py` unlocks when the reason's
+   process is gone), then the answer on #360 and the build's tier.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
@@ -135,8 +174,9 @@ history.
 12. The draft advisory GHSA-27j5-qx96-v8w3: the dynasty planner's
     pointer is dynasty #564 issuecomment-7239843007; no date yet.
     PR #211 merged as `e9270b6` on 2026-11-29 and the dynasty planner
-    was told the same day. Tell it again when #295's design is
-    approved. No detail of an open gap goes on any public record.
+    was told the same day, and told on 2026-11-29 that #295's design
+    is approved. Tell it again when #295's PR merges. No detail of an
+    open gap goes on any public record.
 13. The older list: the ADR index sentence; #167 (its PR changes
     `tools/reproof.py`, so it keeps Ben's word by #353's answer).
 
@@ -164,15 +204,21 @@ carries wins. The planner counts before it recommends.
 - Coming later for Ben, no entry yet: the merge words for PR #348
   (after the `tools/reproof.py` run) and PR #352 (after main is taken
   in and the dynasty planner's read); the go for #351's build, which
-  the manager asks in its turn; #295's design, which its builder
-  parks with Ben; the button on #356's sentence, with the
+  the manager asks in its turn; the go for #359's find-out, the
+  manager's to ask; the button on #360, asked in the planner's chat
+  (Next 6c); the button on #356's sentence, with the
   plan of #212's PR; #235 step 11; #193's second ruleset.
-- On the manager: the re-proof of PR #348 (its `tools/reproof.py`
-  run was still going at 14:30Z on 2026-11-29, and the manager was
-  preparing a clear; its next session posts the result); the
-  dispatch of #111 when it merges; word of each merge on the mod's
+- On the manager: the re-proof of PR #348. Its first
+  `tools/reproof.py` run was NOT GREEN with no test failed: pytest
+  hit the script's 5400 s limit while another run shared the machine
+  (pull/348 issuecomment-7257212524). A re-run was started; PR #348
+  was still open at 15:25Z on 2026-11-29. Then: the
+  dispatch of #111 when it merges; the dispatch of #289 step 1 when
+  the re-run frees the machine; word of each merge on the mod's
   file and on the hook's file, so the planner lifts the next hold;
   the builders `t340-c4row` and `t342-parse`.
+- On the dynasty manager: its lock count on #360 (asked
+  2026-11-29). The button does not wait for it.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -180,9 +226,14 @@ carries wins. The planner counts before it recommends.
   Run read of #193, and step 10 and the prune of #235.
 - On the personal-assistant: the boards of #357 (owner-led, opened
   2026-11-29 as its record; the Tools planner's answers are
-  issues/357 issuecomment-7257660871). It waits on the dynasty and
-  Dugout planners' answers and Ben's word for the first batch of
-  board writes; the planner rules again only if asked. Also B6 of
+  issues/357 issuecomment-7257660871). Its report of Ben's answers
+  is issues/357 issuecomment-7257979123: Featured on all three
+  boards, at most five each; the tools board is
+  users/benjamininja/projects/4; round 1 closed with no board write.
+  Round 2 gets its own plan and Ben's sign-off; the assistant then
+  asks each planner once for its Featured items. The Tools planner's
+  meaning is next up: the head of each one-writer line and the
+  planner's own next PR. Also B6 of
   #217 and the per-role reading of
   #258, both on Ben's ask only; a read-back at its first real set of
   a number field (issues/329 issuecomment-7243651599).
@@ -235,7 +286,10 @@ a name missing from the agent list is not proof (#356).
 - The next time a peer is missing from the agent list: try a send by
   its app id and post the result on #356.
 - When #342's PR merges: lift #346.
-- When #295's design is approved: tell the dynasty planner (Next 12).
+- When #295's PR merges: tell the dynasty planner (Next 12).
+- When #359's four facts are posted: Ben's button on the route.
+- When Ben answers #360's button: post it on #360, set the build's
+  tier, and add the text to Next 6a's PR if the answer is text only.
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
 - The planner's worktree for PR #341 (branch
@@ -297,6 +351,16 @@ a name missing from the agent list is not proof (#356).
   issuecomment-7257685576).
 - 2026-11-29: #356 filed from the dynasty planner's finding (a peer
   missing from the agent list is not proof that its session ended).
+- 2026-11-29, the planner's ruling: #358 is `Tier: low` and keeps
+  three text findings for the planner's text PR; two find-outs are
+  split off as #359 and #360 (issues/358 issuecomment-7257972517).
+- 2026-11-29, Ben by button in the manager's chat, by the manager's
+  comment: #295's design is approved as posted, with Option 1, and
+  one more class is added to the ticket (issues/295
+  issuecomment-7257949311).
+- 2026-11-29, the personal-assistant's report of Ben's buttons in
+  its chat, posted by the planner as a report: the boards and
+  Featured (issues/357 issuecomment-7257979123).
 
 ## Reference
 
