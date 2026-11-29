@@ -20,8 +20,8 @@ merged ADR. A row is added in the same PR that adds the ADR
 | [0010](0010-root-memory-propagation-audit.md) | Root-memory propagation check | accepted | 2026-07-18 | none |
 | [0011](0011-unified-distribution-architecture.md) | Unified bidirectional distribution architecture | revised | 2026-07-18 | Revision, Revision 2, Revision 3 (current, 2026-11-11) |
 | [0012](0012-retire-continual-learning.md) | Retire the continual-learning hook | accepted, revised | 2026-10-12 | Revision 1 (2026-11-23) |
-| [0013](0013-session-dispatch-plugin.md) | A plugin for dispatching builder sessions | accepted, amended, revised | 2026-10-12 | Amendment (2026-11-07); Revision 1 (2026-11-23) |
-| 0014 | unused | none | none | The number was never used. There is no file. |
+| [0013](0013-session-dispatch-plugin.md) | A plugin for dispatching builder sessions | accepted, amended, revised | 2026-10-12 | Amendment (2026-11-07); Revision 1 (2026-11-23); Revision 2 (2026-11-29, by 0014) |
+| [0014](0014-ask-planner-button.md) | The owner's questions on a queue entry go to the project's planner | accepted | 2026-11-29 | none |
 | [0015](0015-code-review-at-re-proof.md) | A code review at re-proof | accepted, revised | 2026-11-09 | Revision 1 (2026-11-11); Revision 2 (2026-11-12, current: it reverses the original decision in place, before the reversal rule below) |
 | [0016](0016-one-owner-queue-per-project.md) | One owner queue per project, untracked, routed by the ticket's repo | accepted | 2026-11-14 | none (brought up to date on 2026-11-23, before it merged) |
 | [0017](0017-git-guardrails-reads-like-the-shell.md) | git-guardrails reads commands by the shell's rules, and tries what it can't read as git | proposed | 2026-11-14 | none |
