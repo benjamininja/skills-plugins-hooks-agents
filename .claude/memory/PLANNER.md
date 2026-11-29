@@ -12,21 +12,24 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 16:25Z, the first turn after the
-clear: the ruling on PR #352's version line is posted, Ben's button
-on #360 is answered and on the ticket, and no button is open.
+Last state-back: 2026-11-29, about 16:45Z, the first turn after the
+clear: PR #352's version line is ruled, three of Ben's buttons are
+answered and on their tickets (#360, #371, #357), eight milestones
+are set, #373 and #374 are filed, and no button is open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 16:25Z, by session
+2026-11-29, about 16:45Z, by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
 clear of that day (the session before it was
 39d5ae79-2e67-480c-9def-187bfc12eff5). The count of compacts since
-that clear is 0. No background task runs. No button is open. Nothing
-of the planner's is in Ben's queue: the queue file held no Decision
-and no Action at this save. This block is whole: older blocks are in
+that clear is 0. No background task runs. No button is open. In
+Ben's queue at this save: the planner's Action for #371, ticked by
+Ben. Sent to the manager and not yet in the file: the Action for the
+stop check's settings entry (#363), which the manager adds after its
+closeout pulls for PR #369. This block is whole: older blocks are in
 this file's git history.
 
 **Start here:** nothing is the planner's to do first. Everything in
@@ -204,7 +207,19 @@ at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
    **Then:** the subagent line goes into `session-rules` and the
    role file only if at most 1 of the ten stops. For Next 6a's PR
    either way: a builder's row that shows `done` with no message is
-   read by the manager at once.
+   read by the manager at once. **PR #369 (the stop check) merged
+   as `d49e138` on 2026-11-29, on Ben's word** (the manager's
+   report; the merge is on `main`). Ben's hand steps (link the hook
+   with `relink_live.ps1`, one `hooks` key in each of the three
+   projects' builders' settings files) went to the manager as a
+   ready Action on 2026-11-29, to be queued after its closeout
+   pulls; at that time no file held a `hooks` key and the hook was
+   not linked. The review's three advisories are **#373** (low, venv
+   light, on neither one-writer line). **The reviewers' ticket
+   read** (3 of 3 reviews strayed the same way): the planner's read
+   is that the packet's limits name one more read, the packet's own
+   ticket, as text in Next 6a's PR behind Ben's word (issues/363
+   issuecomment-7259067509).
 6e. **The boards (#357), round 2 as changed by Ben in the
    assistant's chat (its report, issues/357
    issuecomment-7258357173):** each project's sessions set up their
@@ -220,12 +235,34 @@ at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
    waits on them) and to the dynasty planner.
 6f. **#364: done.** PR #367 merged on Green as `8b73d98` on
    2026-11-29.
-6g. **Two builder PRs opened on 2026-11-29, not yet read by the
-   planner:** PR #369 at `613e665` (#363's stop check; it refers to
-   #363 without closing it, and it changes the builders' settings
-   example, so it keeps Ben's word) and PR #370 at `3050e22` (#365,
-   `tools/board.py`). The planner reads each against its ticket
-   when the manager asks.
+6g. **PR #370 (#365, `tools/board.py`), head `3050e22` at this
+   save:** two blocking findings upheld by the manager, so it is
+   back with its builder (pull/370 issuecomment-7258937612). The
+   planner reads it against its ticket when the manager asks. Its
+   advisory F4 (the assistant's role file lists five board actions)
+   is on #366 for Next 6a's PR.
+6h. **Milestones: done on 2026-11-29, on Ben's button** (issues/357
+   issuecomment-7259066383). A ticket's initiative is its
+   milestone. Eight milestones, one on each open ticket: owner-queue,
+   session-dispatch and rules, skills catalog, git-guardrails,
+   threat model (#191, #192, #193, #201, #203), cost, machine move,
+   boards. **Standing from now:** the planner sets a milestone on
+   each ticket it files, and on a builder's ticket when it sets the
+   tier. The sentence and board 4's two views (By initiative, No
+   initiative) are on #366 (issuecomment-7259066799).
+6i. **#371 (owner-led): commits carried Ben's personal address on a
+   public repository.** Ben chose by button to fix both settings,
+   and ticked the Action. Read 1 is in: the machine's global git
+   setting holds the noreply address. Read 2 is owed: the author of
+   the next squash merge on `main` after `d49e138` (issues/371
+   issuecomment-7259067974). Then the planner says so on #371 and
+   closes it. Commits already pushed stay as they are. Left for a
+   later button: the account's setting that refuses a command-line
+   push under the personal address, once no builder holds a commit
+   made under it.
+6j. **#374 (low, held): the queue CLI accepts the template's literal
+   Session placeholder** (PR #352's advisory F1). Lift the hold when
+   PR #352 merges.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -296,9 +333,11 @@ assistant and was corrected in the next message.
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
 - On Ben, in the queue file at this save: nothing open of the
-  planner's. One ticked Action of the earlier planner session (the
-  short preferences file, #258) leaves at the manager's next
-  state-back.
+  planner's. The Action for #371 is ticked and leaves at the
+  manager's next state-back. The Action for the stop check's
+  settings entry (#363) names the manager's session
+  (302e1e76-aab9-411e-8e7a-eefa885dab0d) and is queued by the
+  manager after its closeout pulls for PR #369.
 - Coming later for Ben, no entry yet: the merge words for PR #352
   and PR #362 (each after the manager's re-proof; #352 also after
   the dynasty planner's read), and for PR #369 and PR #370; the go
@@ -400,6 +439,13 @@ a name missing from the agent list is not proof (#356).
 - When #365 merges: the set-up of board 4 (Next 6e).
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
+- At the next squash merge on `main` after `d49e138`: read its
+  author's address for #371 (Next 6i), post the read, close #371.
+- When PR #352 merges: also lift #374 (Next 6j).
+- At the planner's next turn: read the queue file for the stop
+  check's Action (#363); if it is not there and the main checkout
+  is at or past `d49e138`, ask the manager once.
+- At each new ticket: set its milestone (Next 6h).
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
 - The planner's worktree for PR #341 (branch
@@ -505,6 +551,17 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, Ben by button in the planner's chat (#360): wait five
   minutes, counted over five closeouts; the build only if a lock
   outlasts the wait (issues/360 issuecomment-7258810101).
+- 2026-11-29, Ben by button in the planner's chat (#371): fix both
+  settings, the account's and the machine's, so commits carry the
+  noreply address.
+- 2026-11-29, Ben by button in the planner's chat (#357): milestones
+  now, by the planner's regroup (issues/357
+  issuecomment-7259066383).
+- 2026-11-29, by the manager's report: PR #369 merged as `d49e138`
+  on Ben's word in the manager's chat.
+- 2026-11-29, the planner's rulings: #373 and #374 are `Tier: low`,
+  #374 held behind PR #352; the reviewers' ticket read is proposed
+  as text and not ruled (issues/363 issuecomment-7259067509).
 
 ## Reference
 
