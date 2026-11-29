@@ -19,56 +19,57 @@ clear gives this planner a new queue id: send it to the peers.
 
 ### Saved
 
-2026-11-28, at a prep for a clear Ben asked for. The saving session
-is ad27c4f7-ccae-4f9d-aab0-2be31444a3f3; the clear gives a new id, to
-be sent to the five peers first thing. Compacts since the last clear:
-1 (the clear sets it back to 0). No background task runs. This block
-is whole: older blocks are in this file's git history.
+2026-11-29, kept current between preps. The session is still
+ad27c4f7-ccae-4f9d-aab0-2be31444a3f3: the start line was typed on
+2026-11-29 into the same session, so no clear took place and no new id
+was sent. Compacts since the last clear: 1. A clear gives a new id, to
+be sent to the five peers first thing. This block is whole: older
+blocks are in this file's git history.
 
 ### Next
 
-1. **Send the manager the new session id first**: two Actions of this
-   planner's are open in the queue file with the old id in their
-   `Session:` line (#235, run the relink script with Apply and Prune;
-   #217, read four old drafts and remove the mod's hand copy). Then:
-   - **Write the text PR of #183.** Ben's go, by pane button,
-     2026-11-28 13:13 (issues/183 issuecomment-7244411240): one line
-     for the personal-assistant's own queue in its role file and one
-     in `session-rules` Parking (the finding of 2026-11-26 on #183).
-     A gate text: the dynasty planner reads the head, then Ben's
-     merge word as a queue entry.
-   - **#188:** Ben's go, same time (issues/188
-     issuecomment-7244410664); the manager is told to dispatch the
-     medium re-check. When its table is posted: file the fix tickets
-     from it and close #188.
-   - **#235:** Ben chose Remove the ten (issues/235
-     issuecomment-7244410939); the manager is told. After it and
-     dynasty's prune: write the Action for step 11 (remove the old
-     folder; where the key file goes).
-   - **#43:** Ben chose Hold. No update ticket now: the briefs of
-     #51, #52 and #53 take the vendored updates with them.
-   - **#204** is closed on Ben's tick of the revoke.
-   - **Check the queue file holds the Decision of #258** (adopt the
-     preferences short form, drop it, or read both first), sent to
-     the manager on 2026-11-28 while it was at its own clear. If the
-     file lacks it, send it again (issues/258
-     issuecomment-7244430594 has the context).
+1. **The text PR of #183** (Ben's go, pane button, 2026-11-28 13:13;
+   issues/183 issuecomment-7244411240). Written on branch
+   `docs/assistant-queue-183` (commit `2b0844d`, cut from `4ca097d`):
+   the assistant's role file names its own queue; `session-rules`
+   Parking gets one sentence for a role with no project; plus the
+   dynasty planner's two advisories from PR #336 (step 5 says the
+   session's id; `references/parking.md` covers a compact), the
+   README line #204's body named, and the version line at 0.7.2
+   (0.7.1 is PR #338's). The full test suite was running at this
+   save. Owed: read the suite's result, run the security review, push,
+   open the PR; after PR #338 merges take main in (the version line
+   conflicts); then ask the dynasty planner's read of that head; then
+   Ben's merge word as a queue entry.
+   - **PR #338** (replaces #182, #175; head `22beb8a`): the planner's
+     read is posted, no breach (pull/338 issuecomment-7255518445);
+     the dynasty planner's read is asked; the manager re-proves and
+     writes Ben's merge word entry and the Action for his two
+     template lines. Close PR #182 as replaced when it merges.
+   - **PR #339 merged** (`e4b82c3`, #337): the README line left #337
+     and is in the #183 PR (pull/339 issuecomment-7255518792). Check
+     #337 is closed.
+   - **#188:** Ben's go; the manager dispatches the medium re-check
+     after its re-proofs. When its table is posted: file the fix
+     tickets from it and close #188.
+   - **#235:** Ben chose Remove the ten; the manager's. After it and
+     dynasty's prune: write the Action for step 11.
+   - **#43:** Ben chose Hold; the briefs of #51, #52 and #53 take the
+     vendored updates with them.
+   - Three entries of this planner's are open in the queue file: the
+     Decision of #258 (preferences short form) and the Actions of
+     #235 (relink) and #217 (hand copy).
 2. **The owner-queue lane, one writer at a time on the mod's file.**
-   PR #326 (#240, head `d3f4d10`) has Ben's merge word and merges
-   when the manager's `reproof.py` run passes. When it merges: lift
-   **#324** (the `held` label and the `Held:` line); write the brief
-   for **#262's mod half**, which also takes the dynasty planner's two
-   advisories (issues/262 issuecomment-7244094642), or a low ticket if
-   the brief changes no file of the session-dispatch plugin; then the
-   brief for **#111** (all five questions ruled). Ben on 2026-11-28:
-   keep that order. **#334** (low, held) is lifted when #324's PR
-   merges. #185 follows in the same line; check its three questions
-   of 2026-11-14 before its brief.
-3. **PR #182 is being replaced.** A fresh low builder `t175-fix` runs
-   the repair brief (pull/182 issuecomment-7244037473) and opens a new
-   PR. For that PR: the planner's read, the dynasty planner's read,
-   Ben's merge word (a gate text). After the builder's push the
-   manager writes the Action for Ben's two template lines.
+   PR #326 merged on 2026-11-29 (squash `4ca097d`). **#324 is lifted**
+   (issues/324 issuecomment-7255535352) and goes first, since it is
+   ready. **Owed now: the brief for #262's mod half**, which is the
+   count of compacts since the last clear and the away trigger, as
+   #262's ticket and amendments say (read them first); then the brief
+   for **#111** (all five questions ruled). Ben on 2026-11-28: keep
+   that order. Each needs Ben's go (medium and high). **#334** (low,
+   held) is lifted when #324's PR merges. #185 follows in the same
+   line; check its three questions of 2026-11-14 before its brief.
+3. (PR #182's replacement is PR #338, in Next 1.)
 4. **Owed briefs:** #220 (medium, Ben's go of 2026-11-15; read B8 of
    #217 with it). #191's, #192's and #203's briefs cite ADR-0018 and
    take #190's leftovers (issues/190 issuecomment-7244329463).
@@ -138,7 +139,7 @@ tickets with no build tier; every ruling is on its ticket (closed:
 Ids of 2026-11-28, each as that session reported it after its own
 clear unless said. dff-central-planner
 36235893-7875-4548-9384-a950ad72d75d; personal-assistant
-9892259d-36fe-4e53-a301-2cfcac1df068; dugout-standard-planner
+db3a19a7-8572-4e0a-84a0-226b42a747c3 (new on 2026-11-29); dugout-standard-planner
 b5f4cf26-115a-4e01-b766-e8504c065057; Tools-builder-manager
 0e714f8a-9e39-453b-aa53-f3f91e9431ec; dff-central-builder-manager
 10ea8a98-91e0-445b-bef3-77cb005def21.
