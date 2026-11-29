@@ -9,11 +9,11 @@ state.
 
 ### Saved
 
-2026-11-29 about 17:05 UTC, by Tools-builder-manager, session
-`302e1e76-aab9-411e-8e7a-eefa885dab0d` (new after the clear; Ben invoked
-session-dispatch in it), at a boundary prep on Ben's word: **a compact**
-(the id survives; session-dispatch stays armed). Compacts since the last
-clear: 1 after this one.
+2026-11-29 about 18:40 UTC, by Tools-builder-manager, session
+`302e1e76-aab9-411e-8e7a-eefa885dab0d` (Ben invoked session-dispatch in
+it), at a boundary prep on Ben's word: **a compact** (the id survives;
+session-dispatch stays armed). Compacts since the last clear: 2 after
+this one (the next boundary after a third is a clear).
 `origin/main` is at `0f12748` (#375). **Pulls to `0f12748` wait for
 #352's reproof** (notice first: session-dispatch text changed). Both
 checkouts were pulled to `770bcb6` at about 17:50 UTC, notice first (hook moved: #369) and heads
