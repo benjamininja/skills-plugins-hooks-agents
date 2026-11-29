@@ -12,33 +12,31 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 16:55Z, the second turn after the
-clear: PR #352's version line is ruled, four of Ben's buttons are
-answered and on their tickets (#360, #371, #357 twice), eight
-milestones are set, #371 is closed, #373 and #374 are filed, board
-4's set-up is asked of the manager, and no button is open.
+Last state-back: 2026-11-29, about 17:05Z, the prep for a compact on
+Ben's word: every decision since the clear is on its ticket, the
+brief for #360 is owed first, and no button is open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 16:55Z, by session
+2026-11-29, about 17:05Z, by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
-clear of that day (the session before it was
-39d5ae79-2e67-480c-9def-187bfc12eff5). The count of compacts since
-that clear is 0. No background task runs. No button is open. In
-Ben's queue at this save: the planner's Action for #371, ticked by
-Ben. Sent to the manager and not yet in the file: the Action for the
-stop check's settings entry (#363), which the manager adds after its
-closeout pulls for PR #369. This block is whole: older blocks are in
-this file's git history.
+clear of that day. Ben asked for the prep for a compact, and this
+save is that prep. After that compact the count of compacts since
+the clear is 1. No background task runs. No button is open. Ben's
+queue held no Decision and no Action at this save. Sent to the
+manager as ready Actions and not yet in the file: the stop check's
+settings entry (#363), after its closeout pulls (the main checkout
+was at `8b73d98` at this save, two merges behind `e08795f`); and
+board 4's grouping step (#357), after its set-up. This block is
+whole: older blocks are in this file's git history.
 
-**Start here:** nothing is the planner's to do first. Everything in
-Next waits on a merge, a count or a table that the Tools manager
-brings. Read "Reads and checks due", then check the open PRs (#352
-at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
-`3050e22`) and the tickets with a count owed (#360, #363, #368,
-#289).
+**Start here:** write the medium brief on #360 (Next 6c): a lock
+outlasted the wait at the second counted closeout, so the build is
+owed by Ben's answer. Then read "Reads and checks due", the open
+PRs (#352 at `3e11979`, #362 at `26ee287`, #372 at `06b7bc9`) and
+the tickets with a count owed (#363, #368, #289).
 
 ### Next
 
@@ -46,8 +44,13 @@ at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
    after PR #348 merged as `7bbe295`. It is the one writer on the
    mod's file now. Its brief is issues/111 issuecomment-7255701228
    with the correction of 2026-11-29 (issuecomment-7256996684): it
-   builds `/owner role planner`. The planner reads its PR against
-   the ticket when the manager asks.
+   builds `/owner role planner`. **Its PR is #372, head `06b7bc9`
+   at this save:** the builder says both blocking findings of the
+   first re-proof are fixed there. It adds ADR-0014 and changes the
+   mod, so it keeps Ben's word. The planner reads it against the
+   ticket when the manager asks. If it merges before PR #352, #352
+   bumps `plugin.json` once more and the pane's version line
+   follows at #334's PR (the ruling on PR #352).
 2. **#351's build (high): the way in and the claim, one build.** The
    grill is done in three rounds; Ben's answers of round three are
    issues/351 issuecomment-7256995875 and the brief is
@@ -189,7 +192,17 @@ at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
    `closeout.py` to release a stale lock (reason exactly that
    builder's session, process gone; tests for a live process, a
    reused process id, another reason). No allow rule is proposed
-   either way. No dispatch while the count runs.
+   either way. **The count decided at its second closeout**
+   (`t365-boardactions`, issuecomment-7259241987): the lock was
+   still there at about 6 and about 10 minutes, and was unlocked by
+   hand. **Owed now, the planner's first step:** the medium brief on
+   #360 for `closeout.py`, as above; read `scripts/closeout.py` and
+   `tests/test_closeout.py` on `main` first (the script reads
+   `locked` from `git worktree list --porcelain` and gives the
+   reason `locked: <text>`; it never unlocks today). The manager
+   was told on 2026-11-29 that the count is decided and the timed
+   waits end; the hand step stays until the build merges. Ben's go
+   for the dispatch is the manager's to ask (medium).
 6d. **#363 (medium): builders end their turn at the security-review
    skill. Ben's answer, by button in the planner's chat: both, in
    order** (issues/363 issuecomment-7258333936). The count: 16 of 37
@@ -343,28 +356,29 @@ assistant and was corrected in the next message.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On Ben, in the queue file at this save: nothing open of the
-  planner's. The Action for #371 is ticked and leaves at the
-  manager's next state-back. The Action for the stop check's
-  settings entry (#363) names the manager's session
-  (302e1e76-aab9-411e-8e7a-eefa885dab0d) and is queued by the
-  manager after its closeout pulls for PR #369.
-- Coming later for Ben, no entry yet: the merge words for PR #352
-  and PR #362 (each after the manager's re-proof; #352 also after
-  the dynasty planner's read), and for PR #369 and PR #370; the go
-  for #351's build, which the manager asks in its turn; the button
-  on #356's sentence, with the plan of #212's PR; #235 step 11;
-  #193's second ruleset.
-- On the manager, which cleared on 2026-11-29 and is in a new
-  session: the re-proofs of PR #352 at `3e11979` and PR #362 at
-  `26ee287`, both green by their builders; the re-proofs of PR #369
-  (#363's stop check) and PR #370 (#365), whose CI was still running
-  at this save; #289's timing table, with the planner's two rows,
-  and after it #368's timings; word of each merge on the mod's file
-  and on the hook's file, so the planner lifts the next hold; the
-  builders `t111-askplanner` and `t295-reader`.
-- On the manager, for #360: the count of five closeouts (asked
-  2026-11-29, Next 6c). For #363: the count of the ten briefs.
+- On Ben, in the queue file at this save: nothing. The file held no
+  entry.
+- Coming later for Ben, no entry yet: the stop check's settings
+  entry (#363), queued by the manager after its closeout pulls, with
+  the manager's session (302e1e76-aab9-411e-8e7a-eefa885dab0d);
+  board 4's grouping step (#357), queued by the manager after the
+  set-up, with the planner's session; the Dugout Standard half of
+  #323 onto board 4, which the planner writes once that issue is
+  named; the merge words for PR #352, PR #362 and PR #372 (each
+  after the manager's re-proof; #352 also after the dynasty
+  planner's read); the goes for #360's build and #351's build,
+  which the manager asks; the button on #356's sentence, with the
+  plan of #212's PR; #235 step 11; #193's second ruleset.
+- On the manager, in its new session since its clear of 2026-11-29:
+  the re-proofs of PR #352 at `3e11979`, PR #362 at `26ee287` and
+  PR #372 at `06b7bc9`; the closeout pulls for PR #369 and PR #370;
+  the set-up of board 4; #289's timing table, with the planner's
+  two rows, and after it #368's timings; word of each merge on the
+  mod's file and on the hook's file, so the planner lifts the next
+  hold; the builder `t295-reader`.
+- On the manager, for #363: the count of the ten briefs, and the
+  check that a Stop hook runs in a background session, once Ben has
+  added the entry.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -437,14 +451,17 @@ a name missing from the agent list is not proof (#356).
   limit, shards in parallel, CI's pytest standing in by path).
 - When #289's timing table is in and #295's PR has merged: rule the
   route on #289.
-- When five closeouts are counted on #360 and the ten briefs are
-  counted on #363: see Next 6c and 6d.
+- Now: the medium brief on #360 (Next 6c). When the ten briefs are
+  counted on #363: see Next 6d.
 - At the plan gate of Next 6a's PR: propose one PR or two. It now
   carries #212, #356, #358, #359, #366, sentences for #360 and #363,
   and the assistant's role file.
 - When #295's PR merges: tell the dynasty planner (Next 12).
-- When the manager's five lines are on #360: write the wait rule
-  into Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
+- When #360's build has merged: the two sentences of Next 6a's PR
+  on the closeout still stand; the hand step leaves the text.
+- When PR #372 merges: lift #334 (Next 7), send the assistant the
+  new Featured list, and read whether PR #352 or #374 must bump
+  again.
 - When the manager's count of the ten briefs is on #363: write the
   subagent line into Next 6a's PR, or drop it.
 - When a head of a one-writer line changes: send the assistant the
