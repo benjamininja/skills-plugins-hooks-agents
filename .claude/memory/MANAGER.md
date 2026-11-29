@@ -9,16 +9,23 @@ state.
 
 ### Saved
 
-2026-11-29 about 18:20 UTC (after the compact), by Tools-builder-manager, session
-`302e1e76-aab9-411e-8e7a-eefa885dab0d` (Ben invoked session-dispatch in
-it), at a boundary prep on Ben's word: **a compact** (the id survives;
-session-dispatch stays armed). Compacts since the last clear: 2 (the
-next boundary after a third is a clear).
-`origin/main` is at `0f12748` (#375). **Pulls to `0f12748` wait for
-#352's reproof** (notice first: session-dispatch text changed). Both
-checkouts were pulled to `770bcb6` at about 17:50 UTC, notice first (hook moved: #369) and heads
-sent to dff-central-builder-manager and both planners. CI on main green
-at `e08795f`; read `770bcb6`'s run.
+2026-11-29 about 19:05 UTC, by Tools-builder-manager, session
+`302e1e76-aab9-411e-8e7a-eefa885dab0d`, at a boundary prep on Ben's
+word: **a clear** (the session id changes; the new session sends nothing
+to re-key but the #384 queue entry's `Session:` line, which it re-keys
+to its own id). Compacts since the last clear: 0 after this clear.
+**Session-dispatch is not armed after the clear** until Ben invokes it
+again. Nothing runs in the background.
+`origin/main` is at `0f12748`; **both checkouts pulled to `0f12748`**
+at about 19:00 UTC, notice first (#375) and heads sent to
+dff-central-builder-manager and both planners.
+**Open with Ben:** the #381 merge word (asked by button, not answered
+before the clear: ask again); the #384 takedown, a Decision in the
+queue; the #352 merge word once the dynasty planner's read is in
+(asked by message at about 19:00 UTC; the answer may arrive in the old
+session: if none is recorded, ask dff-central-planner again).
+**Peers:** the Tools planner was cleared about 19:00 UTC and sends its new
+id; its state is draft PR #383 (not for merge or re-proof).
 
 **The trial line is live** (#309): to 2026-12-12, low and haiku tickets
 dispatch without a go. Read labels and body first: `held`, a `Held:`
@@ -43,8 +50,9 @@ and written back whole, with the public pointer as before.
 2. **PR #352** (#349, `t349-session`, session 76d6172a-9ea6-48c7-b329-52302bbeabdc)
    at `3e11979`: review clean at low (F1 advisory, now #374,
    pull/352 issuecomment-7258853940); VERSION ruled not blocking
-   (pull/352 issuecomment-7258779062). **`tools/reproof.py 352 3e11979...` running** (background, from the live
-   clone, started about 17:52 UTC). Then the dynasty planner's read, Ben's word. At merge the planner
+   (pull/352 issuecomment-7258779062). **reproof.py GREEN** at `3e11979`
+   (1493 passed, plugin 117; pull/352 issuecomment-7260910046). Dynasty
+   planner's read asked; then Ben's word by button. At merge the planner
    lifts #353 and writes #359's text.
 3. **PR #372** (#111, `t111-askplanner`, session 28e59738-4fe0-4885-9261-edc145d0a477)
    (head now `06b7bc9`): builder green (issues/111 issuecomment-7259084282).
@@ -57,7 +65,7 @@ and written back whole, with the public pointer as before.
    (pull/372 issuecomment-7259345148). Manager: CI green, CLEAN, hygiene passed at
    that head. Re-check at high **clean** (pull/372 issuecomment-7259471059; F9
    advisory, untested press cases). Builder told to hold the head. Next:
-   reproof.py after #362's and #352's, the dynasty
+   **reproof.py first after the clear** (one at a time), the dynasty
    planner's read, Ben's word.
 5. **Board 4 set up** and read back (issues/357 issuecomment-7259904414).
    Ben's group-by done (ticked). The
