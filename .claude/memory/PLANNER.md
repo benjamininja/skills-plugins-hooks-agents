@@ -431,8 +431,7 @@ assistant and was corrected in the next message.
   the manager's (302e1e76-aab9-411e-8e7a-eefa885dab0d).
 - Coming later for Ben, no entry yet: the button on point 3 of
   #376, in the planner's chat, after the research and the planners'
-  input; the Dugout Standard half of
-  #323 onto board 4, sent to the manager as a ready Action; the merge words for PR #352, PR #362 and PR #372 (each
+  input; the merge words for PR #352, PR #362 and PR #372 (each
   after the manager's re-proof; #352 also after the dynasty
   planner's read); the goes for #360's build and #351's build,
   which the manager asks; the button on #356's sentence, with the
@@ -452,9 +451,9 @@ assistant and was corrected in the next message.
 - On the dynasty planner: its one comment on #376 (asked
   2026-11-29). The Dugout Standard planner's is in (issues/376
   issuecomment-7260259870).
-- On the manager: to queue the ready Action for the Dugout Standard
-  half of #323 onto board 4, after a read that it is not there
-  already (sent 2026-11-29, with the planner's session).
+- Done: the Dugout Standard half of #323 is on board 4; Ben ticked
+  its Action at about 18:13Z on 2026-11-29. The ticked entry leaves
+  the queue file at the manager's next state-back.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -555,8 +554,9 @@ a name missing from the agent list is not proof (#356).
   new Featured list.
 - Board 4 is set up and its grouping is ticked (Next 6e). The Dugout
   Standard half of #323 is that repository's issue 49 (issues/323
-  issuecomment-7260288693), and its Action went to the manager as a
-  ready entry. Read the queue file for it at the next state-back.
+  issuecomment-7260288693), and Ben ticked its Action on 2026-11-29:
+  done. When #366 has also merged, the one line to the Dugout
+  Standard planner and the dynasty planner is still owed (Next 6e).
 - When the dynasty planner's comment is on #376: the analysis and
   the button on point 3 (Next 6k). Do not ask it again unless Ben
   does; if Ben says not to wait, go on with the one input. From the
