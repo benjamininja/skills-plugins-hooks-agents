@@ -20,27 +20,27 @@ and briefed, held behind PR #375, on Ben's button.
 
 ### Saved
 
-2026-11-29, about 18:20Z, by session
+2026-11-29, about 18:45Z, by session
 d2041ce9-507c-4a06-acc0-d6f094ef821f, the session after the second
-clear of that day. **This save is the prep for a compact,** on Ben's
-ask in the planner's chat at about 18:10Z; after it the count of
-compacts since the clear is 1. The
+clear of that day. **Ben typed the compact at about 18:22Z, after
+the prep; the count of compacts since the clear is 1.** This save
+follows the first turn after it (#378's odd branches). The
 Tools manager has this id. No background task runs: the two research
 reads for #376 are back, checked and posted, with the tally's rows
 (issues/376 issuecomment-7260150572 and the comment after it). No
 button is open. Ben's
-queue held no
-Decision at this save, and one Action, ticked: the stop check's
-settings entry (#363), the manager's entry. Both central checkouts
+queue was empty when read at about 18:24Z; one Action went to the
+manager after that, the planner's (#378, three branch deletes by
+hand). Both central checkouts
 are at `770bcb6`; `main`'s last run is green there. This block is
 whole: older blocks are in this file's git history.
 
 **Start here:** the design session on #376 with Ben (Next 6k) is
-open and waits on the input of the dynasty planner and the Dugout
-Standard planner, each asked for one comment on #376 and one line
-with its link. When both are in, or Ben says not to wait: the
+open and waits on the input of the dynasty planner alone (five
+comments on #376 at about 18:40Z, none of them its; its session was
+running). When it is in, or Ben says not to wait: the
 planner's critical analysis, then the button on point 3. The open
-PRs, read at about 18:20Z: #352 at `3e11979`, #372 at `3516fd2`,
+PRs, read at about 18:24Z: #352 at `3e11979`, #372 at `3516fd2`,
 and #377 (#346) at `7cd0767`, whose review is clean at low by the
 manager's report. PR #375 merged as `0f12748`; `main`'s run there
 is green. The manager's closeout pulls wait for #352's re-proof.
@@ -352,12 +352,18 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    **The hold is lifted** (PR #375 merged; issues/378
    issuecomment-7260192225) and the manager is told; Ben's go for the
    dispatch is the manager's to ask. Its PR keeps Ben's
-   word, and the first apply run is on his word. **Still owed, the
-   planner's:** Ben's ruling, one by one, on the seven odd branches
-   and on the worktree of branch `owner-queue-060` outside the
-   worktrees folder, each with what the branch holds; and one
-   sentence of rule text on where a worktree may be made, for Next
-   6a's PR.
+   word, and the first apply run is on his word. **The eight odd
+   items are ruled: Ben, by button in the planner's chat, delete all
+   eight** (the facts: issues/378 issuecomment-7260491700; the
+   answer and the result: issuecomment-7260540501). None held work
+   missing elsewhere. Five are gone by the planner's hand on that
+   word, the stray worktree of `owner-queue-060` among them. The
+   guard hook refused the forced delete of three
+   (`t228-tools-manager-role`, `backup-230-6bbaecc`, `pr159`); they
+   are a hand step for Ben, sent to the manager as a ready Action.
+   Remote branches were not touched. **Still owed, the planner's:**
+   one sentence of rule text on where a worktree may be made, for
+   Next 6a's PR.
 6m. **#379 (none, owner-led): the machine's memory while the
    sessions run.** The personal-assistant's distilled report of
    2026-11-29, posted by the planner with what the planner checked
@@ -440,9 +446,11 @@ assistant and was corrected in the next message.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On Ben, in the queue file at this save: nothing open. Its one
-  entry, the stop check's settings entry (#363), is ticked; it is
-  the manager's (302e1e76-aab9-411e-8e7a-eefa885dab0d).
+- On Ben, in the queue: one Action of the planner's, sent to the
+  manager at about 18:40Z and delivered: "Delete three leftover
+  local branches by hand" (#378; Session
+  d2041ce9-507c-4a06-acc0-d6f094ef821f). It blocks nothing. The
+  file itself was empty when read at about 18:24Z.
 - Coming later for Ben, no entry yet: the button on point 3 of
   #376, in the planner's chat, after the research and the planners'
   input; the merge words for PR #352, PR #362 and PR #372 (each
@@ -764,6 +772,11 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29: the Dugout Standard planner's report of Ben's note on
   a wave start raised as an Action, posted as a report and kept for
   the planner's text PR (issues/358 issuecomment-7260196237).
+- 2026-11-29, Ben by button in the planner's chat (#378): the seven
+  odd local branches and the stray worktree of `owner-queue-060` are
+  deleted. Five done by the planner; three refused by the guard hook
+  and left to Ben's hand as an Action (issues/378
+  issuecomment-7260540501).
 
 ## Reference
 
