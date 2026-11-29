@@ -50,9 +50,18 @@ blocks are in this file's git history.
    - **PR #339 merged** (`e4b82c3`, #337): the README line left #337
      and is in the #183 PR (pull/339 issuecomment-7255518792). Check
      #337 is closed.
-   - **#188:** Ben's go; the manager dispatches the medium re-check
-     after its re-proofs. When its table is posted: file the fix
-     tickets from it and close #188.
+   - **#188 is ruled and closed** (issues/188
+     issuecomment-7255837092). Its split: #342 (low, parse.ts,
+     ready), #346 (low, held behind #342), #343 (medium), #344 (low),
+     #345 (medium, after #225), #347 (medium), the last four held in
+     the one-writer line. Folded: #142, #234, #185. Three Decisions
+     sent to the manager for the queue: a required `Session:` line
+     (finding 9; on Require it, file one low ticket for the CLI and
+     the format text), an Accept recommended button (finding 10; on a
+     yes, file one ticket), a stable `Session:` name (on Design it,
+     an owner-led ticket after #111).
+   - **#340** (PR #339's two advisories): low, venv light,
+     dispatchable.
    - **#235:** Ben chose Remove the ten; the manager's. After it and
      dynasty's prune: write the Action for step 11.
    - **#43:** Ben chose Hold; the briefs of #51, #52 and #53 take the
@@ -80,8 +89,12 @@ blocks are in this file's git history.
    PR). Each waits for Ben's go, asked as a queue Decision. For #111
    the manager is asked for one real case of the store crossing
    before the build. **#334** (low,
-   held) is lifted when #324's PR merges. #185 follows in the same
-   line; check its three questions of 2026-11-14 before its brief.
+   held) is lifted when #324's PR merges. The line's order: #324 (running as
+   `t324-staged`), #334, #262's mod half, #111, #185, #225, #345,
+   #343, #344, #347; the planner lifts each hold in its turn. Check
+   #185's three questions of 2026-11-14 before its brief. The store
+   crossing #111's brief asks for is confirmed (issues/111, the
+   planner's comment of 2026-11-29).
 3. (PR #182's replacement is PR #338, in Next 1.)
 4. **Owed briefs:** #220 (medium, Ben's go of 2026-11-15; read B8 of
    #217 with it). #191's, #192's and #203's briefs cite ADR-0018 and
