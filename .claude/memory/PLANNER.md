@@ -382,9 +382,10 @@ assistant and was corrected in the next message.
   which the manager asks; the button on #356's sentence, with the
   plan of #212's PR; #235 step 11; #193's second ruleset.
 - On the manager, in its new session since its clear of 2026-11-29:
-  the re-proofs of PR #352 at `3e11979`, PR #362 at `26ee287` and
-  PR #372 at `3516fd2`; the review of PR #375 (#360) at `e01a694`; the
-  closeout pulls for PR #369 and PR #370;
+  the re-proofs of PR #352 at `3e11979` and PR #372 at `3516fd2`;
+  PR #375 (#360), whose builder answers one blocking finding; the
+  dispatch of #346; the closeout pulls for PR #369, PR #370 and
+  PR #362;
   the set-up of board 4; #289's timing table, with the planner's
   two rows, and after it #368's timings; word of each merge on the
   mod's file and on the hook's file, so the planner lifts the next
