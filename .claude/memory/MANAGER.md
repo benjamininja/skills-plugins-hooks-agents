@@ -12,9 +12,9 @@ state.
 2026-11-29, by Tools-builder-manager, session
 `27099e78-7447-4c65-9f33-826fa09bed48`, at a boundary prep on Ben's
 word. **This boundary is a clear** (session-rules and a hook moved this
-session: #341, #211). Compacts since the last clear: 1; the clear resets
+session: #341, #211). Compacts since the last clear: 2 (Ben typed a compact at 14:3x UTC); the clear resets
 it to 0. `origin/main` is at `89076d2` (#355), main's CI green at
-`e9270b6`, CI on `89076d2` not yet read; both checkouts at `89076d2`.
+`89076d2` (read 14:35 UTC); both checkouts at `89076d2`.
 After a clear the new session has no session-dispatch until Ben
 invokes it again: dispatch, merges and closeout wait for that.
 
@@ -54,7 +54,7 @@ and merge words keep Ben's word.
    planner's added line (check whether a compact in the desktop app
    reports source compact, park if it cannot tell). On FAIL:
    post, back to the builder.
-2. **Read main's CI on `89076d2`** (#355, two .md files).
+2. Done: main CI on `89076d2` green (14:35 UTC).
 3. **PR #352** (#349, `t349-session`, head `04e2db3`; planner read no
    breach, two rulings): after #348 and #341 merge, the builder takes
    main in and bumps both plugin versions; then re-proof at the new
