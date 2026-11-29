@@ -49,9 +49,12 @@ PR #384 is taken down, since its tests show #295's inputs on a
 public page. Its Options line was malformed (option (b) followed a
 full stop, and the parser takes a keyed option only at the start or
 after a semicolon); the planner sent the manager the corrected
-line at about 19:02Z, and it was not yet rewritten at 19:04Z. The
-planner also told the manager that closing a PR does not remove
-its commit from GitHub, for it to check and put in the entry. **The
+line, and the manager rewrote it (read in the file at 19:06Z). By
+the manager's report it also checked, against GitHub's page on
+removing sensitive data, that closing a PR does not remove its
+commit, and put that in the entry's Context; the advisory note
+goes into the second draft advisory once Ben has decided. The
+dispatch of #353, #374 and #380 is asked after the manager's clear. **The
 state branch has a draft PR, #383,** opened on Ben's ask at this
 prep so the state is published; it is not asked to be merged, and
 it takes `main` in before it is made ready. Its security read is
