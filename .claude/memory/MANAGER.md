@@ -16,14 +16,18 @@ to re-key but the #384 queue entry's `Session:` line, which it re-keys
 to its own id). Compacts since the last clear: 0 after this clear.
 **Session-dispatch is not armed after the clear** until Ben invokes it
 again. Nothing runs in the background.
-`origin/main` is at `0f12748`; **both checkouts pulled to `0f12748`**
-at about 19:00 UTC, notice first (#375) and heads sent to
-dff-central-builder-manager and both planners.
+**#352 merged** at `f21d444` on Ben's button (about 19:15 UTC); t349-session
+closed out (closeout.py removed worktree and branch; no session row).
+`origin/main` is at `f21d444`; **both checkouts pulled to `f21d444`**,
+notice first (owner-queue and parking text) and heads sent to
+dff-central-builder-manager and both planners; the planner lifts #353
+and #380 and writes #359's text.
 **Open with Ben:** the #381 merge word (asked by button, not answered
 before the clear: ask again); the #384 takedown, a Decision in the
-queue; the #352 merge word (dynasty planner's read in: nothing blocks,
-pull/352 issuecomment-7260919003; asked by button before the clear, ask
-again if unanswered).
+queue; **#372 is CONFLICTING** after #352: its builder (t111-askplanner, stopped)
+is resumed after the clear to merge main in and bump the version line
+(pull/372 comment of 19:15 UTC); then CI, hygiene, reproof, Ben's word.
+#377 stays CLEAN (no version line): its reproof can go first.
 **Peers:** the Tools planner was cleared about 19:00 UTC and sends its new
 id; its state is draft PR #383 (not for merge or re-proof).
 
