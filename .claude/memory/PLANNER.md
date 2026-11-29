@@ -12,29 +12,29 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 16:30Z, the prep for a clear on
-Ben's word: every decision of the day is on its ticket, the ruling
-on #289 step 1 is posted, and no button is open.
+Last state-back: 2026-11-29, about 16:25Z, the first turn after the
+clear: the ruling on PR #352's version line is posted, Ben's button
+on #360 is answered and on the ticket, and no button is open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, by session 39d5ae79-2e67-480c-9def-187bfc12eff5. Ben
-asked for the prep for a clear, and this save is that prep. A clear
-was due three times over: three compacts since the last clear (two
-typed by Ben, one automatic), the hook change of PR #211 and the mod
-change of PR #348. After the clear the count of compacts is 0. No
-background task runs. No button is open. Nothing of the planner's is
-in Ben's queue: the queue file held no Decision and no Action at
-this save. This block is whole: older blocks are in this file's git
-history.
+2026-11-29, about 16:25Z, by session
+2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
+clear of that day (the session before it was
+39d5ae79-2e67-480c-9def-187bfc12eff5). The count of compacts since
+that clear is 0. No background task runs. No button is open. Nothing
+of the planner's is in Ben's queue: the queue file held no Decision
+and no Action at this save. This block is whole: older blocks are in
+this file's git history.
 
-**Start here after the clear:** nothing is the planner's to do
-first. Everything in Next waits on a merge, a count or a table that
-the Tools manager brings. Read "Reads and checks due", then check
-the open PRs (#352 at `3e11979`, #362) and the tickets with a count
-owed (#360, #363, #368, #289).
+**Start here:** nothing is the planner's to do first. Everything in
+Next waits on a merge, a count or a table that the Tools manager
+brings. Read "Reads and checks due", then check the open PRs (#352
+at `3e11979`, #362 at `26ee287`, #369 at `613e665`, #370 at
+`3050e22`) and the tickets with a count owed (#360, #363, #368,
+#289).
 
 ### Next
 
@@ -65,9 +65,14 @@ owed (#360, #363, #368, #289).
 4. **PR #352 (#349), head `3e11979` at this save (it has taken
    main in; the planner's read was at `04e2db3`):** the read and two
    rulings are posted (pull/352 issuecomment-7256280898). #348 has
-   merged; #352 bumps both plugin
-   versions; the manager asks the dynasty planner for its read once,
-   at that head; then Ben's word.
+   merged; #352 bumps both plugin versions (owner-queue 0.12.4,
+   session-dispatch 0.7.3) and its builder reports green at that
+   head. **The planner's read holds at `3e11979`, and the pane's
+   `VERSION` (0.12.3 in `register.tsx`) does not block the merge:**
+   #111's PR carries the bump, to 0.13.0 in both places (the ruling:
+   pull/352 issuecomment-7258779062). Still to come: the manager's
+   re-proof, the dynasty planner's read once at that head, then
+   Ben's word.
 5. **#353, the re-proof rule text** (low, held). PR #341 has merged;
    the hold waits on PR #352 alone. Lift it when that merges. Ben's
    answer is on it: a PR that changes a project's re-proof script
@@ -162,16 +167,25 @@ owed (#360, #363, #368, #289).
    kills the process and leaves it (about 20 of 24 closeouts where
    known); the host's own periodic sweep releases such a lock,
    timing not documented; 4 of 4 builders here whose process ended
-   by itself carry no lock. **Now:** the Tools manager measures one
-   closeout that is due anyway (no unlock after the stop; reads at
-   once, after one `claude agents --json`, at 1 and 5 minutes) and
-   posts on #360. **Then:** if the lock leaves by itself within
-   about a minute, the rule is wait and re-run the dry run (text, no
-   build, the ticket closes with it); if not, the planner writes a
-   medium brief on #360 for `closeout.py` to release a stale lock
-   (reason exactly that builder's session, process gone; tests for
-   a live process, a reused process id, another reason). No allow
-   rule is proposed either way. No dispatch before the measure.
+   by itself carry no lock. **The measure** (the manager, on
+   `t364-errline`, issuecomment-7258735807): locked at once and at
+   about 1 minute after the stop, gone by itself at about 5 minutes.
+   That fell between the two cases of Ben's answer, so the planner
+   asked again. **Ben's answer, by button in the planner's chat:
+   wait five minutes, counted over five closeouts**
+   (issuecomment-7258810101). **Now, on the manager** (told
+   2026-11-29): at the next five closeouts that need a stop, no
+   unlock; the other steps first, the dry run again at about 5
+   minutes, one line per closeout on #360 (if still locked, one more
+   read at about 10 minutes, then the closeout as today). **Then:**
+   gone at 5 minutes in all five: the wait becomes rule text in Next
+   6a's PR, with what a manager does when a lock outlasts it, and
+   the ticket closes with that PR. A lock outlasts 5 minutes in any
+   of the five: the planner writes the medium brief on #360 for
+   `closeout.py` to release a stale lock (reason exactly that
+   builder's session, process gone; tests for a live process, a
+   reused process id, another reason). No allow rule is proposed
+   either way. No dispatch while the count runs.
 6d. **#363 (medium): builders end their turn at the security-review
    skill. Ben's answer, by button in the planner's chat: both, in
    order** (issues/363 issuecomment-7258333936). The count: 16 of 37
@@ -206,6 +220,12 @@ owed (#360, #363, #368, #289).
    waits on them) and to the dynasty planner.
 6f. **#364: done.** PR #367 merged on Green as `8b73d98` on
    2026-11-29.
+6g. **Two builder PRs opened on 2026-11-29, not yet read by the
+   planner:** PR #369 at `613e665` (#363's stop check; it refers to
+   #363 without closing it, and it changes the builders' settings
+   example, so it keeps Ben's word) and PR #370 at `3050e22` (#365,
+   `tools/board.py`). The planner reads each against its ticket
+   when the manager asks.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -213,8 +233,10 @@ owed (#360, #363, #368, #289).
    merges; issues/262 issuecomment-7257001604), #350 (held), #185
    (check its three questions of 2026-11-14 before its brief), #343,
    #344, #347 (all held). The planner lifts each hold in its turn.
-   Outside the line: #342 (parse.ts; its PR #362 is reviewed and
-   waits for PR #348's merge, then `reproof.py`, then Ben's word),
+   Outside the line: #342 (parse.ts; its PR #362 is reviewed, has
+   taken main in after PR #348 and is green by its builder at
+   `26ee287`; it waits for the manager's re-proof with
+   `reproof.py`, then Ben's word),
    #346 (held behind #342). #340 is done: PR #361 merged as
    `82c753b` on 2026-11-29.
 8. **Owed briefs:** #191's, #192's and #203's briefs cite ADR-0018
@@ -277,22 +299,22 @@ assistant and was corrected in the next message.
   planner's. One ticked Action of the earlier planner session (the
   short preferences file, #258) leaves at the manager's next
   state-back.
-- Coming later for Ben, no entry yet: the merge words for PR #348
-  (after the `tools/reproof.py` run) and PR #352 (after main is taken
-  in and the dynasty planner's read); the go for #351's build, which
-  the manager asks in its turn; the button on #356's sentence, with the
-  plan of #212's PR; #235 step 11; #193's second ruleset.
-- On the manager: the re-proof of PR #348. Its first
-  `tools/reproof.py` run was NOT GREEN with no test failed: pytest
-  hit the script's 5400 s limit while another run shared the machine
-  (pull/348 issuecomment-7257212524). A re-run was started; PR #348
-  was still open at 15:25Z on 2026-11-29. Then: the
-  dispatch of #111 when it merges; the dispatch of #289 step 1 when
-  the re-run frees the machine; word of each merge on the mod's
-  file and on the hook's file, so the planner lifts the next hold;
-  the builders `t340-c4row` and `t342-parse`.
-- On the manager, for #360: the measured closeout (asked
-  2026-11-29). All three managers' counts are on the ticket.
+- Coming later for Ben, no entry yet: the merge words for PR #352
+  and PR #362 (each after the manager's re-proof; #352 also after
+  the dynasty planner's read), and for PR #369 and PR #370; the go
+  for #351's build, which the manager asks in its turn; the button
+  on #356's sentence, with the plan of #212's PR; #235 step 11;
+  #193's second ruleset.
+- On the manager, which cleared on 2026-11-29 and is in a new
+  session: the re-proofs of PR #352 at `3e11979` and PR #362 at
+  `26ee287`, both green by their builders; the re-proofs of PR #369
+  (#363's stop check) and PR #370 (#365), whose CI was still running
+  at this save; #289's timing table, with the planner's two rows,
+  and after it #368's timings; word of each merge on the mod's file
+  and on the hook's file, so the planner lifts the next hold; the
+  builders `t111-askplanner` and `t295-reader`.
+- On the manager, for #360: the count of five closeouts (asked
+  2026-11-29, Next 6c). For #363: the count of the ten briefs.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -323,15 +345,16 @@ Sessions are addressed by name; an id here is a lookup key for a queue
 entry's `Session:` line. This planner's id of this save was sent to
 the Tools manager on 2026-11-29; the others get it with the next
 message that asks them something.
-Tools-builder-manager (it wrote to the planner twice on 2026-11-29),
+Tools-builder-manager (it cleared on 2026-11-29; its queue id after
+the clear, by its own message: 302e1e76-aab9-411e-8e7a-eefa885dab0d),
 dff-central-planner, dff-central-builder-manager,
 dugout-standard-planner and personal-assistant. Their ids as last
 reported, not checked since:
 dff-central-planner 8387f534-64b1-46c0-9b0c-9ea43fce74e5;
 personal-assistant 14f42922-4bcb-4baf-8cfb-381b9d70ac3b (its
 report after its clear of 2026-11-29);
-Tools-builder-manager 0e714f8a-9e39-453b-aa53-f3f91e9431ec (it
-announced a clear on 2026-11-28 and sent no new id);
+Tools-builder-manager 302e1e76-aab9-411e-8e7a-eefa885dab0d (its
+message after its clear of 2026-11-29);
 dff-central-builder-manager 10ea8a98-91e0-445b-bef3-77cb005def21;
 dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
 **The app's ids, which a clear does not change** (read from the
@@ -364,14 +387,14 @@ a name missing from the agent list is not proof (#356).
   limit, shards in parallel, CI's pytest standing in by path).
 - When #289's timing table is in and #295's PR has merged: rule the
   route on #289.
-- When the manager's measure is on #360 and the ten briefs are
+- When five closeouts are counted on #360 and the ten briefs are
   counted on #363: see Next 6c and 6d.
 - At the plan gate of Next 6a's PR: propose one PR or two. It now
   carries #212, #356, #358, #359, #366, sentences for #360 and #363,
   and the assistant's role file.
 - When #295's PR merges: tell the dynasty planner (Next 12).
-- When the manager's measure is on #360: write the wait rule into
-  Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
+- When the manager's five lines are on #360: write the wait rule
+  into Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
 - When the manager's count of the ten briefs is on #363: write the
   subagent line into Next 6a's PR, or drop it.
 - When #365 merges: the set-up of board 4 (Next 6e).
@@ -475,6 +498,13 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, by the manager's report: PR #367 (#364) merged as
   `8b73d98`; Ben's go for #368; Ben's button that the manager runs
   #289's timings.
+- 2026-11-29, the planner's ruling on PR #352: the pane's `VERSION`
+  does not block the merge, #111's PR carries the bump, and the
+  planner's read holds at `3e11979` (pull/352
+  issuecomment-7258779062).
+- 2026-11-29, Ben by button in the planner's chat (#360): wait five
+  minutes, counted over five closeouts; the build only if a lock
+  outlasts the wait (issues/360 issuecomment-7258810101).
 
 ## Reference
 
