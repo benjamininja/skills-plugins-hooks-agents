@@ -20,7 +20,7 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   line separates the entry's text and options from these buttons.
   `/owner show` prints an entry in the chat, where the mouse can select it.
 - Message back: an entry carries `- Session: <id>`, the session its
-  answer goes back to (required; 0.12.3). That session's own copy of the mod sees the
+  answer goes back to (required; 0.12.4). That session's own copy of the mod sees the
   pane-written `Answer:` line (or the item marked done) at its next read
   and says it in its own chat as the owner's words, once; a closed session
   gets it when it is next opened. A `/clear` gives a session a new id (a
@@ -246,7 +246,7 @@ node plugins/owner-queue/hooks/queue-cli.ts <queue file> prune --keep "<text>"
   refused if it holds an `Answer:` or `Note:` line, any `##` heading, an
   unclosed code fence, or a title already in that section, if that section
   holds text between its heading and its first entry, or if it has no
-  `- Session:` line with an id (0.12.3).
+  `- Session:` line with an id (0.12.4).
 - `remove --title "<title>"` removes one whole entry, from its title line to
   the next heading, whatever its box. It is refused if the title is missing or
   not unique (a title used in both sections needs `--kind decision` or
@@ -377,7 +377,7 @@ An entry's `- Session:` line is required: the id of the session that acts on
 the answer (for a builder's park, the manager), as `/owner id` prints it in
 that session. A wrong id sends the answer to another session. The queue CLI's
 `add` refuses a block with no `Session:` line or an empty one, and writes
-nothing (0.12.3). The pane still reads an older entry without one as before:
+nothing (0.12.4). The pane still reads an older entry without one as before:
 its answer is said in the session whose pane was pressed.
 
 ## Develop
