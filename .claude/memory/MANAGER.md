@@ -34,8 +34,12 @@ and merge words keep Ben's word.
    close out `t324-staged`; tell the planner at that merge; then
    **dispatch #111 at once** (high; Ben's go of 06:42; Ben's order by
    button here: Right after #348, ahead of #334 and #262; brief issues/111
-   issuecomment-7255701228 with the move-at-clear bullet and the
-   #262-tracking sub-bullet parked, issuecomment-7256888190). Ben has
+   issuecomment-7255701228 PLUS the planner's correction
+   issuecomment-7256996684, which wins where they differ: it builds
+   `/owner role planner` only (Ben's One command, issues/351
+   issuecomment-7256995875); no `/owner planner`, no agent-name route,
+   and no agent-name read in `/owner id` at re-proof. Order note
+   issuecomment-7256888190). Ben has
    followed up on #111 slipping more than once: it does not slip
    again. #334 waits for #111's PR. #262's mod
    half is NOT dispatched: held on Ben's button (label and Held line on
@@ -59,14 +63,12 @@ and merge words keep Ben's word.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
-6. **One-writer line on the mod's file**, after #348: #111 (high, Ben's
-   Go of 06:42 and his order), then #334, #262 mod half (held behind
-   #354), #350, #185, #343, #344, #347,
-   then #351's build once briefed. #225 and #345 are held behind #351's
-   design (its find-out done, issues/351 issuecomment-7256317644; the
-   planner's machine facts at issuecomment-7256480750). One bullet of
-   #111's brief is parked (issues/111 issuecomment-7256490407); its
-   order and Ben's go stand.
+6. **One-writer line on the mod's file** (the planner's order of
+   2026-11-29): #324 (PR #348), #111, #334, **#351's build** (now Tier
+   high, venv light, brief issues/351 issuecomment-7256996313; its PR
+   closes #351, #354, #225, #345; ask Ben's go by button in its turn),
+   #262's mod half, then #350, #185, #343, #344, #347. #225, #345 and
+   #262's mod half stay held until #351's PR merges.
    **Ruling in force (Ben's button, #353):** a PR that changes
    `tools/reproof.py` keeps Ben's merge word, though tools/ otherwise
    merges on Green. #167's PR is one. #353 (low) is held behind #352.
