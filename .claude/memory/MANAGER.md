@@ -26,7 +26,7 @@ line or `Profile: oneshot` keeps Ben's word.
 the next five closeouts that need a stop, no unlock after the stop; dry
 run again at about 5 min; if still locked, one more read at about 10
 min, then unlock and close out as before. One line per closeout on #360.
-Done: 1 of 5 (t363: locked at 5 and 10 min).
+Done: 2 of 5 (t363 and t365: each locked at 5 and 10 min).
 
 ### Next
 
@@ -44,15 +44,14 @@ Done: 1 of 5 (t363: locked at 5 and 10 min).
    lifts #353 and writes #359's text.
 3. **PR #372** (#111, `t111-askplanner`, session 28e59738-4fe0-4885-9261-edc145d0a477)
    at `aab6e02`: builder green (issues/111 issuecomment-7259084282).
-   Hygiene passed (docs/adr in scope). **Review at high running.** It
+   Hygiene passed (docs/adr in scope). Review at high: F1, F2 blocking, with the builder. It
    shares parking.md, the queue template and plugin.json with #352: the
    second to merge takes main in. Then reproof.py, the dynasty planner's
    read, Ben's word. At merge the planner tells the dynasty side and
    lifts #334.
-4. **Closeout t365-boardactions** (#370 merged at `e08795f`): stopped
-   16:41:18 UTC; 5-minute dry run scheduled; then the #360 line.
+4. **PR #372 review:** two blocking findings (F1, F2, both P14) upheld and sent to the builder (pull/372 issuecomment-7259179081); fresh re-check on its answer.
 5. **Closeout pulls** after #362's reproof ends (notice first: a hook
-   moved). Then add the planner's ready Action "Turn on the builders'
+   moved). Then **board 4 set-up** by the spec on #357 (issuecomment-7258357173, plus By initiative and No initiative from issuecomment-7259130338) with the merged board.py, read back, post on #357, then Ben's Action to group By initiative by Milestone (Session: planner 2493b252-885b-45f2-895a-5547d104e4b7). Then add the planner's ready Action "Turn on the builders'
    stop check" (Tools planner message of 16:40Z; issues/363) to the
    queue, checked not done.
 6. **Hook line:** #295 `t295-reader` (session 0297c772-e9a2-43ab-8fdb-9dbfc957934e)
@@ -84,8 +83,7 @@ Done: 1 of 5 (t363: locked at 5 and 10 min).
   (issues/363 issuecomment-7259067509); until it merges, a ticket read
   by a reviewer is recorded as a stray and holds no merge.
 - Background tasks: `tools/reproof.py 362 26ee287...` (PowerShell,
-  background); the #372 review (pr-code-reviewer); the t365 5-minute
-  closeout dry run.
+  background); nothing else.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
   `settings/shared-rule-trial` until dotclaude#12 merges.
@@ -95,17 +93,16 @@ Done: 1 of 5 (t363: locked at 5 and 10 min).
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
-| `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `aab6e02` | review running |
+| `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `aab6e02` | answering F1, F2 |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | #362 at `26ee287` | reproof running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof after #362 |
-| `t365-boardactions` | #365 | medium | `f4300d51-8c58-48e2-af31-5fef99a5a104` | #370 merged | stopped; closeout |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
 #348), #340 (PR #361), #342, #349 (PR #352), #364 (PR #367). None
 outgrew its tier or was reverted.
 
 Merged this session: #369 (Ben's word, `d49e138`), #370 (Green,
-`e08795f`). Closed out: t363-stopcheck.
+`e08795f`). Closed out: t363-stopcheck, t365-boardactions.
 
 ### Peers
 
