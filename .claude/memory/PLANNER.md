@@ -12,9 +12,9 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, the prep for a compact on Ben's word,
-after the third round of the grill of #351 and #354 and the opening
-of PR #355.
+Last state-back: 2026-11-29, after the compact: PR #355 merged, #220
+closed on Ben's button, #356 filed, and the order on the hook's file
+set.
 
 ## Current
 
@@ -22,13 +22,12 @@ of PR #355.
 
 2026-11-29, by session 39d5ae79-2e67-480c-9def-187bfc12eff5, started
 from the start line after the clear that PR #341's merge called for.
-This save is the prep Ben asked for, for a compact. Compacts since
-the last clear: 0 at this save; the compact Ben types after it makes
-it 1. PR #211 changed a hook the same day and the manager's notice
-named it, so by `session-rules` a clear is due at this boundary; Ben
-was told with the hand-over and chooses by what he types. No
-background task runs. No button is open. This block is whole: older
-blocks are in this file's git history.
+Ben typed the compact and then the start line, so the read list was
+followed in full after it. Compacts since the last clear: 1. PR #211
+changed a hook on 2026-11-29 and the manager's notice named it, so
+the next boundary is a clear. No background task runs. No button is
+open. This block is whole: older blocks are in this file's git
+history.
 
 ### Next
 
@@ -60,20 +59,24 @@ blocks are in this file's git history.
    the hold waits on PR #352 alone. Lift it when that merges. Ben's
    answer is on it: a PR that changes a project's re-proof script
    keeps Ben's merge word, in `session-rules`.
-6. **PR #355, the planner's text PR, head `d28dfd2`** (its own, so
-   Ben's word, asked by the manager at its head). Ben signed off its
-   plan in the planner's chat on 2026-11-29. Three edits: the catalog
-   check in `PROJECT-RULES.md` (Ben's two answers on #349); the
-   sentence that `tools/reproof.py` keeps Ben's word (#353); the
-   clear boundary line of
-   `docs/handoff/baseball-session-dispatch.md` (#258). It waits on
-   the manager's re-proof. **Left for a later text PR, after #351's
-   build merges:** the paragraph of `PROJECT-RULES.md` on the
-   planner, if its wording then needs the kind; line 168 and the
-   version in the table of the hand-over document, which still say
-   the mod re-keys after a clear. One nit of the planner's own review
-   is not acted on: the catalog sentence names no fallback for a
-   brief wrongly marked `venv: no` (the parking rule covers it).
+6. **The one-writer line on the hook's file**
+   (`hooks/git-guardrails/block-dangerous-git.sh`), set on the
+   manager's question (issues/295 issuecomment-7257522316): #295
+   (design first, parked with Ben before a build), #289 step 2, #200
+   (held today; lift when #289 step 2's PR merges), #213, #215.
+   #289 step 1 writes nothing and may run beside #295. The manager
+   asks Ben's go for #295 and for #289 step 1. The planner rules on
+   step 1's finding and reads #295's design.
+6a. **The planner's next text PR: #212 with #356's sentence.** #212's
+   three PRs (#180, #210, #184) have merged, so its PR is owed. It
+   edits `parking.md` and `session-rules`, as PR #352 does, so it is
+   opened after PR #352 merges. Before it: the plan gate with Ben,
+   and Ben's button on #356's sentence. **Also for a later text PR,
+   after #351's build merges:** the paragraph of `PROJECT-RULES.md`
+   on the planner, if its wording then needs the kind; line 168 and
+   the version in the table of
+   `docs/handoff/baseball-session-dispatch.md`, which still say the
+   mod re-keys after a clear.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
@@ -85,11 +88,16 @@ blocks are in this file's git history.
    and #324 both edit `parse.ts`, so the second to merge takes main
    in), #346 (held behind #342), #340 (low, dispatched as
    `t340-c4row`).
-8. **Owed briefs:** #220 (medium, Ben's go of 2026-11-15; read B8 of
-   #217 with it). #191's, #192's and #203's briefs cite ADR-0018 and
-   take #190's leftovers (issues/190 issuecomment-7244329463). The
-   briefs of #51, #52 and #53 take the vendored skill updates with
-   them (Ben chose Hold on #43).
+8. **Owed briefs:** #191's, #192's and #203's briefs cite ADR-0018
+   and take #190's leftovers (issues/190 issuecomment-7244329463).
+   The briefs of #51, #52 and #53 take the vendored skill updates
+   with them (Ben chose Hold on #43). **A find-out that starts with
+   the host's documentation cannot go to a builder here as the
+   settings stand:** the builders' file allows one web host,
+   `docs.github.com`, and the project has no profiles file. #233 and
+   #264 are such tickets; before either is dispatched, Ben is asked
+   by button (the planner reads, one allow rule, or the research
+   profile), as for #220.
 9. **2026-12-12, buttons to Ben:** (a) the trial line of #300 (low
    and haiku dispatch without a go since 2026-11-28): post the
    manager's count on #300 and ask whether it becomes standing, runs
@@ -135,11 +143,15 @@ carries wins. The planner counts before it recommends.
 - Coming later for Ben, no entry yet: the merge words for PR #348
   (after the `tools/reproof.py` run) and PR #352 (after main is taken
   in and the dynasty planner's read); the go for #351's build, which
-  the manager asks in its turn; the merge word for PR #355, after the
-  manager's re-proof; #235 step 11; #193's second ruleset.
-- On the manager: the re-proof of PR #348; the dispatch of #111 when
-  it merges; word of each merge on the mod's file, so the planner
-  lifts the next hold; the builders `t340-c4row` and `t342-parse`.
+  the manager asks in its turn; the goes for #295 and #289 step 1,
+  which the manager asks; the button on #356's sentence, with the
+  plan of #212's PR; #235 step 11; #193's second ruleset.
+- On the manager: the re-proof of PR #348 (its `tools/reproof.py`
+  run was still going at 14:30Z on 2026-11-29, and the manager was
+  preparing a clear; its next session posts the result); the
+  dispatch of #111 when it merges; word of each merge on the mod's
+  file and on the hook's file, so the planner lifts the next hold;
+  the builders `t340-c4row` and `t342-parse`.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -148,8 +160,7 @@ carries wins. The planner counts before it recommends.
 - On the personal-assistant: B6 of #217 and the per-role reading of
   #258, both on Ben's ask only; a read-back at its first real set of
   a number field (issues/329 issuecomment-7243651599).
-- In the hook lane: PR #211 merged; then #295, then #289 step 2, then
-  #200.
+- In the hook lane: the order is Next 6.
 - Builders dispatched after 2026-11-28 09:41 may read docs.github.com
   (one WebFetch allow rule Ben added by hand; issues/328
   issuecomment-7241659807).
@@ -170,6 +181,18 @@ Tools-builder-manager 0e714f8a-9e39-453b-aa53-f3f91e9431ec (it
 announced a clear on 2026-11-28 and sent no new id);
 dff-central-builder-manager 10ea8a98-91e0-445b-bef3-77cb005def21;
 dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
+**The app's ids, which a clear does not change** (read from the
+app's session list on 2026-11-29; #356 says why they are kept):
+Tools-builder-manager local_33af1cda-a067-4b4a-88fe-905b2c09da25;
+dff-central-planner local_f0c26e5c-3930-4400-ba4e-7aa080a8f55f;
+dff-central-builder-manager
+local_102f2ba0-b400-4be8-a986-c12c63f83f34;
+dugout-standard-planner local_f07738ce-4055-48ac-b68e-1f098a1da5dc;
+dugout-standard-builder-manager
+local_3ea70052-aa63-4aaa-9137-1f9ebf12acf1;
+personal-assistant local_ff1e3261-9234-42dc-8278-453da43480f7.
+**Before saying a peer is not running,** read the app's session list:
+a name missing from the agent list is not proof (#356).
 
 ### Reads and checks due
 
@@ -179,21 +202,25 @@ dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
 - When #334's PR merges: #351's build is next; the manager asks Ben's
   go.
 - When #351's PR merges: lift #262's mod half; send each planner and
-  manager the one line its brief names; see whether Next 6's fourth
-  edit is needed.
-- When PR #352 has merged: lift #353.
+  manager the one line its brief names; see whether the later text
+  PR of Next 6a is needed.
+- When PR #352 has merged: lift #353, and plan #212's PR (Next 6a).
+- When #289 step 2's PR merges: lift #200.
+- The next time a peer is missing from the agent list: try a send by
+  its app id and post the result on #356.
 - When #342's PR merges: lift #346.
 - When #295's design is approved: tell the dynasty planner (Next 12).
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
 - The planner's worktree for PR #341 (branch
   `docs/assistant-queue-183`) is removed by the manager's closeout
-  after the merge, or on Ben's word. The same holds for PR #355's
-  (branch `docs/planner-text-349-353`) once it merges.
+  after the merge, or on Ben's word. PR #355's worktree and branch
+  were closed out by the manager on 2026-11-29 (its report).
 - Dynasty #786: Ben asked the Tools planner on 2026-11-29 why two
-  answered Decisions still showed. Both answers are on dynasty #786;
-  no dynasty manager session was listed then, and the dynasty planner
-  was told. Nothing more is the Tools planner's.
+  answered Decisions still showed. Both answers are on dynasty #786.
+  The planner told Ben that no dynasty manager session was running;
+  that was wrong (its session was open, its process down: #356), and
+  Ben was told so the same day. Nothing more is the Tools planner's.
 
 ### Decided since the last merged state PR
 
@@ -229,6 +256,17 @@ dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
   the mod's file is Next 7.
 - 2026-11-29: the short form of the preferences file is adopted
   (issues/258 issuecomment-7256343386).
+- 2026-11-29: PR #355 merged as `89076d2` on Ben's word in the
+  manager's chat (the manager's report; the merge is on `main`).
+- 2026-11-29, Ben by button, twice (#220): the planner does the read
+  in place of a builder; the plugins stay on the folder path, and
+  #220 is closed (issues/220 issuecomment-7257430952 and
+  issuecomment-7257512890). The folder variable is documented from
+  version 2.1.280.
+- 2026-11-29, the planner's ruling: the order on the hook's file
+  (issues/295 issuecomment-7257522316); #200 is held.
+- 2026-11-29: #356 filed from the dynasty planner's finding (a peer
+  missing from the agent list is not proof that its session ended).
 
 ## Reference
 
