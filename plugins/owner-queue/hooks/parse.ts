@@ -117,7 +117,9 @@ export function count(items: OwnerItem[], kind: OwnerItem['kind']): number {
 
 /** What still waits on the owner; an answered decision waits on a session. */
 export function summary(items: OwnerItem[]): string | undefined {
-  const answered = items.filter(item => answerOf(item) !== undefined).length
+  const answered = items.filter(
+    item => item.kind === 'decision' && answerOf(item) !== undefined,
+  ).length
   const decisions = count(items, 'decision') - answered
   const actions = count(items, 'action')
   if (decisions + actions + answered === 0) return undefined
@@ -328,13 +330,49 @@ export function answerOf(item: OwnerItem): string | undefined {
   return pick(item, 'answer')
 }
 
-const ANSWER = /^\s*[-*]\s+\**Answer\**:/i
+const ANSWER = /^\s*[-*]\s+\**Answer *\**:/i
+
+/**
+ * For each line, true when `parse()` reads it as the file's structure: false
+ * for a fence line of an entry and for every line inside its fenced block.
+ */
+function outsideFences(lines: string[]): boolean[] {
+  let kind: OwnerItem['kind'] | undefined
+  let isInItem = false
+  let isInFence = false
+
+  return lines.map(raw => {
+    const line = raw.replace(/\r$/, '').trimEnd()
+    if (isInItem && line.trim().startsWith(FENCE)) {
+      isInFence = !isInFence
+
+      return false
+    }
+    if (isInFence) return false
+    const section = /^##\s+(.+)$/.exec(line)
+    if (section) {
+      const name = section[1].trim().toLowerCase()
+      kind = name.startsWith('decision')
+        ? 'decision'
+        : name.startsWith('action')
+          ? 'action'
+          : undefined
+      isInItem = false
+    } else if (/^###\s+(?:\[( |x|X)\]\s*)?(.+)$/.test(line)) {
+      isInItem = kind !== undefined
+    }
+
+    return true
+  })
+}
 
 /** The first and one-past-last line of the open item's entry, title included. */
 function span(lines: string[], item: OwnerItem): [number, number] | undefined {
+  const isRead = outsideFences(lines)
   let kind: OwnerItem['kind'] | undefined
   let from = -1
   for (let at = 0; at < lines.length; at++) {
+    if (!isRead[at]) continue
     const line = lines[at].replace(/\r$/, '')
     const section = /^##\s+(.+)$/.exec(line)
     const title = /^###\s+(?:\[ \]\s*)?(.+)$/.exec(line)
@@ -457,10 +495,12 @@ export function comment(
 export function tick(text: string, item: OwnerItem): string {
   let kind: OwnerItem['kind'] | undefined
   let isTicked = false
+  const lines = text.split('\n')
+  const isRead = outsideFences(lines)
 
-  return text
-    .split('\n')
-    .map(raw => {
+  return lines
+    .map((raw, at) => {
+      if (!isRead[at]) return raw
       const line = raw.replace(/\r$/, '')
       const section = /^##\s+(.+)$/.exec(line)
       if (section) {
@@ -723,6 +763,8 @@ export function here(done: Committed, mine: string | undefined): Committed {
  * was answered in another session's pane. `given` is the Answer line.
  */
 export function carried(item: OwnerItem, given: string): string {
+  // The pane's own mark is the last; the answer's text may hold one too.
+  const cut = given.lastIndexOf(' | pane')
   const line = (label: string) => {
     const value = pick(item, label.toLowerCase())
 
@@ -736,7 +778,7 @@ export function carried(item: OwnerItem, given: string): string {
     `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
     ...line('Ticket'),
     ...line('Options'),
-    `Answer: ${given.split(' | pane')[0]}`,
+    `Answer: ${cut < 0 ? given : given.slice(0, cut)}`,
     ...timed(said(given).when),
     `It is recorded as the Answer line of this entry in NEEDS-OWNER.md.`,
   ].join('\n')

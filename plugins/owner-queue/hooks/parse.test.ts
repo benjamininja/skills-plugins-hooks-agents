@@ -489,3 +489,66 @@ test('a queue is labelled by its repo folder, and a log line holds no field valu
   expect(line).not.toContain('secret')
   expect(line).not.toContain('\n')
 })
+
+const FENCED = [
+  '## Decisions',
+  '### [ ] Paste',
+  '- Options: (a) one; (b) two',
+  '- Steps: add:',
+  '```',
+  '### [ ] Later',
+  '## Actions',
+  '```',
+  'then save.',
+  '',
+  '### [ ] Later',
+  '- Options: (a) yes; (b) no',
+  '',
+].join('\n')
+
+test('a fenced heading-like line survives an answer, a note and a tick', () => {
+  const [paste, later] = parse(FENCED)
+  expect([paste.title, later.title]).toEqual(['Paste', 'Later'])
+
+  const answered = parse(answer(FENCED, paste, '(a) one | pane'))
+  expect(answered.map(item => item.title)).toEqual(['Paste', 'Later'])
+  expect(answerOf(answered[0])).toBe('(a) one | pane')
+  expect(answered[0].blocks).toEqual(['### [ ] Later\n## Actions'])
+  expect(answerOf(answered[1])).toBe(undefined)
+
+  const noted = parse(note(FENCED, paste, 'why?'))
+  expect(notesOf(noted[0])).toEqual(['why?'])
+  expect(noted[0].blocks).toEqual(['### [ ] Later\n## Actions'])
+  expect(notesOf(noted[1])).toEqual([])
+
+  const ticked = tick(FENCED, later)
+  expect(ticked.match(/### \[ \] Later/g)?.length).toBe(1)
+  expect(ticked.indexOf('### [ ] Later')).toBeLessThan(ticked.indexOf('### [x] Later'))
+  expect(parse(ticked).map(item => item.title)).toEqual(['Paste'])
+})
+
+test('a carried answer whose text holds the pane mark is whole', () => {
+  const [first] = parse(KEYED)
+  const given = '(other) keep a | pane for it | pane, 2026-11-29 10:00:00, session s1'
+
+  expect(carried(first, given)).toContain('Answer: (other) keep a | pane for it\n')
+  expect(carried(first, '(a) x')).toContain('Answer: (a) x\n')
+})
+
+test('an Answer with a space before the colon is removed by Change answer', () => {
+  const [first] = parse(KEYED)
+  const written = answer(KEYED, first, '(a) x').replace('- Answer:', '- Answer :')
+  expect(answerOf(parse(written)[0])).toBe('(a) x')
+
+  expect(answerOf(parse(unanswer(written, first))[0])).toBe(undefined)
+  const changed = answer(written, first, '(b) y')
+  expect(answerOf(parse(changed)[0])).toBe('(b) y')
+  expect(changed.match(/- Answer/g)?.length).toBe(1)
+})
+
+test('an answered Action leaves the count of open decisions', () => {
+  const [, action] = parse(FILE)
+  const items = parse(answer(FILE, action, '(a) done | pane'))
+
+  expect(summary(items)).toBe('Owner: 1 decision, 1 action')
+})
