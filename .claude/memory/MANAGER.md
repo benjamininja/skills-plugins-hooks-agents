@@ -13,7 +13,7 @@ state.
 `27099e78-7447-4c65-9f33-826fa09bed48`, at a boundary prep on Ben's
 word. **This boundary is a clear** (session-rules and a hook moved this
 session: #341, #211). Compacts since the last clear: 2 (Ben typed a compact at 14:3x UTC); the clear resets
-it to 0. `origin/main` is at `89076d2` (#355), main's CI green at
+it to 0. `origin/main` is at `82c753b` (#361), main's CI green at
 `89076d2` (read 14:35 UTC); both checkouts at `89076d2`.
 After a clear the new session has no session-dispatch until Ben
 invokes it again: dispatch, merges and closeout wait for that.
@@ -89,12 +89,12 @@ and merge words keep Ben's word.
    lock left or that it stayed; then close out. Builders with no process
    (t324, t340, t342, t349 at 15:31 UTC): no lock seen; note it then.
    No #360 dispatch until the measure is in.
-5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
-   a plugin, Ben's word): both turns ended at 13:32 UTC after the
-   security review, committed but not pushed (451ab9c, 9c5591a);
-   resumed at 15:35 UTC to push and open PRs. Re-prove each on its
-   message. #342
-   shares `parse.ts` with #348.
+5. **#340** merged as PR #361 (`82c753b`) on Green; `t340-c4row` closed
+   out (no process, no lock: no #360 measure); advisory F1 is #364
+   (Tier unset). Ben answered the queue: `git config user.email` stays
+   refused for builders. **#342** = PR #362 at `51c7dac` (plugin, Ben's
+   word): review at low, no blocking (pull/362 comment). After #348
+   merges, t342 takes main in, then reproof.py, then Ben's merge word.
 6. **One-writer line on the mod's file** (the planner's order of
    2026-11-29): #324 (PR #348), #111, #334, **#351's build** (now Tier
    high, venv light, brief issues/351 issuecomment-7256996313; its PR
@@ -134,7 +134,6 @@ and merge words keep Ben's word.
 |---|---|---|---|---|---|
 | `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | design approved; revision for verb hiding, then build |
-| `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
 
