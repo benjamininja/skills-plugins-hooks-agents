@@ -260,8 +260,9 @@ def test_a2_with_another_error_is_still_a_fail():
 
 
 def test_branches_are_deleted_one_call_each_so_one_gone_hides_nothing():
-    # F1: the head ref is already gone; the base must still be deleted
-    fake = Fake(fail={f"--delete {HEAD}": (1, "remote ref does not exist")})
+    # F1: the head delete is refused; the base must still be deleted
+    # ("remote ref does not exist" is a pass since #337; any other refusal serves here)
+    fake = Fake(fail={f"--delete {HEAD}": (1, "permission denied")})
     code, out = run_main(fake)
     deletes = [c[-1] for c in fake.calls if c[0] == "git" and "--delete" in c]
     assert HEAD in deletes and BASE in deletes
@@ -379,6 +380,96 @@ def test_the_real_board_script_loads_and_names_the_rows():
     module = token_check.load_board()
     assert callable(module.boards_rows)
     assert module.ENTRY == "skills-plugins-hooks-agents/boards-token"
+
+
+COMMIT = "c" * 40
+
+
+class WorkflowFake(Fake):
+    """Answers commit-tree with its own sha, so the workflow push can be told apart."""
+
+    def __call__(self, argv):
+        if "commit-tree" in argv:
+            self.calls.append(list(argv))
+            return 0, COMMIT + "\n", ""
+        return super().__call__(argv)
+
+
+def rows_of(out, rid):
+    return [l for l in out.splitlines() if l.startswith(f"| {rid} |")]
+
+
+def test_workflow_push_passes_when_accepted():
+    fake = WorkflowFake()
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| PASS |" in row
+    # a commit that adds a file under .github/workflows/, on the default head,
+    # pushed onto the throwaway base, never the default branch or the PR's head
+    (add,) = fake.has("add", "--", f".github/workflows/token-test-{STAMP}.yml")
+    (commit,) = fake.has("commit-tree")
+    assert commit[commit.index("-p") + 1] == SHA
+    (push,) = fake.has("push", "origin", f"{COMMIT}:refs/heads/{BASE}")
+    # it runs before the pull request, and the base is still deleted at the end
+    assert fake.calls.index(push) < fake.calls.index(fake.has("gh", "pr", "create")[0])
+    assert fake.has("push", "origin", "--delete", BASE)
+    # the temporary worktree is made without a checkout and removed
+    (made,) = fake.has("worktree", "add", "--no-checkout")
+    (removed,) = fake.has("worktree", "remove")
+    assert made[made.index(SHA) - 1] == removed[-1]
+    assert code == 0
+
+
+def test_workflow_push_fails_when_refused_and_the_run_goes_on():
+    refusal = "refusing to allow a Personal Access Token to create or update workflow"
+    fake = WorkflowFake(fail={f"{COMMIT}:refs/heads/{BASE}": (1, f"! [remote rejected] {refusal}")})
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL |" in row and refusal in row
+    # the rows after it still ran, and the base is still cleaned up
+    assert fake.has("gh", "pr", "create") and fake.has("gh", "pr", "merge")
+    assert fake.has("push", "origin", "--delete", BASE)
+    assert fake.has("worktree", "remove")
+    assert code == 1
+
+
+def test_a_failed_local_step_is_a_fail_row_and_no_workflow_push():
+    fake = WorkflowFake(fail={"write-tree": (1, "fatal: index broken")})
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | fatal: index broken |" in row
+    assert not fake.has("push", "origin", f"{COMMIT}:refs/heads/{BASE}")
+    assert fake.has("worktree", "remove")
+    assert code == 1
+
+
+def test_head_delete_that_is_already_gone_passes_with_a_note():
+    fake = Fake(fail={f"--delete {HEAD}": (1, f"error: unable to delete '{HEAD}': remote ref does not exist")})
+    code, out = run_main(fake)
+    (head_row, base_row) = rows_of(out, "C5")
+    assert HEAD in head_row and "| PASS |" in head_row
+    assert "already gone: the repository deletes a head branch at merge" in head_row
+    assert BASE in base_row and "| PASS |" in base_row
+    # nothing is left to clean up, and no cleanup repeats the delete
+    assert "cleanup branch" not in out
+    assert code == 0
+
+
+def test_head_delete_with_another_refusal_still_fails():
+    fake = Fake(fail={f"--delete {HEAD}": (1, "remote: Permission to x denied")})
+    code, out = run_main(fake)
+    (head_row, _) = rows_of(out, "C5")
+    assert "| FAIL | remote: Permission to x denied |" in head_row
+    assert code == 1
+
+
+def test_base_delete_that_answers_gone_still_fails():
+    # nothing deletes the base at merge, so that answer there is not expected
+    fake = Fake(fail={f"--delete {BASE}": (1, "remote ref does not exist")})
+    code, out = run_main(fake)
+    (_, base_row) = rows_of(out, "C5")
+    assert "| FAIL |" in base_row
+    assert code == 1
 
 
 def test_a_non_https_origin_is_noted():
