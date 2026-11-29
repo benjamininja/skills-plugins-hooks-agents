@@ -31,6 +31,10 @@ the medium brief on #360). Until it merges: close out as before, hand
 `git worktree unlock` once the pid is checked gone; no 5 or 10 min
 waits and no count lines on #360.
 
+**Advisories** (Ben's button, issues/379): draft GHSA-27j5-qx96-v8w3 is
+full; new details of an open gap go in GHSA-rmcm-hp7c-7x2x, read fresh
+and written back whole, with the public pointer as before.
+
 ### Next
 
 1. **#362 merged** on Ben's button at `770bcb6` after reproof GREEN
