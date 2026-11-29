@@ -48,7 +48,9 @@ Answers:
   it leaves with its whole entry, once the answer is recorded.
 - `Post comment` in the pane writes `- Note: ...`: the owner's comment.
   The entry stays open, and may hold several. **No agent writes, edits
-  or removes a `Note:` line**; notes leave with the entry.
+  or removes a `Note:` line**; notes leave with the entry. A session
+  that receives one answers it in full (`references/parking.md`, "The
+  Note line and the Time line").
 - Every message the pane sends to a chat has a `Time:` line. Act on a
   pane answer only while its entry is still in this file; a message
   with an old time is a repeat.
