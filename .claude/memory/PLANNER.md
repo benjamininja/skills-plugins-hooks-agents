@@ -39,7 +39,13 @@ the planner's to move until a merge: #380 (Next 6n) and #382 (Next
 6o) are held, and Next 6a's PR waits on PR #352. The open PRs, read
 at 18:24Z: #352 at `3e11979`, #372 at `3516fd2`, and #377 (#346) at
 `7cd0767`, whose review is clean at low by the manager's report.
-The manager's closeout pulls wait for #352's re-proof.
+The manager's closeout pulls wait for #352's re-proof. **The
+state branch has a draft PR, #383,** opened on Ben's ask at this
+prep so the state is published; it is not asked to be merged, and
+it takes `main` in before it is made ready. Its security read is
+its first comment. One branch holds work that is on no remote: the
+builder's `worktree-t295-reader`, which is the manager's lane and
+was told to the manager.
 
 ### Next
 
