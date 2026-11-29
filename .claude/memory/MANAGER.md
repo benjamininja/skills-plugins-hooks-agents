@@ -33,7 +33,7 @@ and merge words keep Ben's word.
    passed (pull/348 issuecomment-7257212524); a re-run against main
    `e9270b6` is running (see Waiting). **First read its result** in
    `~/.claude-reproof/result-348-64d5c5a7a2fb.txt` (the file's time
-   must be after about 16:10 UTC, else it is the timed-out run's) or,
+   must be after 14:20 UTC (08:20 local); the timed-out run wrote it at 14:18 UTC) or,
    while it runs, the lock is held (a new run exits 75: never start a
    second). On GREEN: post part 2, ask Ben's merge word
    by button in this chat at `64d5c5a`; merge pinned; notice (the
@@ -88,7 +88,7 @@ and merge words keep Ben's word.
   follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
 - **Background task running across this clear:**
   - `tools/reproof.py 348 64d5c5a7a2fbedbdeaaa40ed201e49551ed5cb2b`, the
-    re-run, started about 16:10 UTC from the live clone (then at
+    re-run, started about 14:20 UTC (08:20 local) from the live clone (then at
     `e9270b6`; pulled to `89076d2` since, two .md files only), holding
     the machine lock, about 90 minutes. A clear loses its notice: read
     the result file named in Next 1. If pytest times out again with no
