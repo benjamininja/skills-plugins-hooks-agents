@@ -20,16 +20,16 @@ posted and its builder is dispatched; no button is open.
 
 ### Saved
 
-2026-11-29, about 17:20Z by the transcript's clock (the two saves
-before this one gave times about 20 minutes too late), by session
+2026-11-29, about 17:50Z, by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
 clear of that day. Ben typed a compact at 17:04Z; the count of
-compacts since the clear is 1. No background task runs. No button
-is open. Ben's
-queue held no Decision and no Action at this save. Sent to the
-manager as ready Actions and not yet in the file: the stop check's
-settings entry (#363), after its closeout pulls (the main checkout
-was at `8b73d98` at this save, two merges behind `e08795f`); and
+compacts since the clear is 1. **A clear is due at the next
+boundary:** the closeout pulls of 2026-11-29 brought a hook (#369),
+by the manager's notice. No background task runs. Ben's
+queue held no Decision and no Action at this save. Both central
+checkouts are at `770bcb6`. Sent to the manager as ready Actions
+and not yet in the file: the stop check's settings entry (#363),
+now due, and the manager was reminded once at this save; and
 board 4's grouping step (#357), after its set-up. This block is
 whole: older blocks are in this file's git history.
 
@@ -300,6 +300,18 @@ at `3e11979`, #372 at `3516fd2`, #375 at
 6j. **#374 (low, held): the queue CLI accepts the template's literal
    Session placeholder** (PR #352's advisory F1). Lift the hold when
    PR #352 merges.
+6k. **#376 (none, owner-led): two review passes for heavy code
+   work, the second one cold, beside a document review and a
+   bypass.** Handed over by the Dugout Standard planner on Ben's
+   button there; the tools repository owns the shared rule. Eight
+   open points are in the ticket's body. **Next:** a design session
+   with Ben in the planner's chat (`grill-with-docs`), which writes
+   Revision 3 of ADR-0015; then the planner's own PR for the ADR and
+   `references/code-review.md`, with Ben's word. Count the cost on
+   the first PRs run this way before the rule is standing. Today's
+   one-reviewer rule stands until that merges. The Dugout Standard
+   planner has the ticket's link; the three planners get the merge
+   commit.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -638,6 +650,8 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29: PR #362 (#342) merged as `770bcb6`; #346's hold is
   lifted (issues/346 issuecomment-7259766782). PR #375's review
   found one blocking finding, sent to its builder by the manager.
+- 2026-11-29: #376 filed from the Dugout Standard planner's
+  hand-over (two review passes; `Tier: none`, owner-led).
 - 2026-11-29, the assistant's report of Ben's button in its chat:
   a ticket filed from a map is linked as that map's sub-issue; no
   map is invented; the milestone stays (issues/357
