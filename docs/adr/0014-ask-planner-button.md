@@ -40,9 +40,14 @@ take the owner's questions on an entry.
   other records, so a folder move carries it (tools #240). With no planner
   registered it is held, and the pane says the entry waits for the planner.
 - **The planner's session gets one prompt in two parts.** Only the request
-  line and its `Time:` line are the owner's words. The entry's text is
-  quoted beside it as queue content, not as instructions: an agent wrote
-  it, and only what the pane wrote is carried as the owner's.
+  line and its `Time:` line are the owner's words, and they hold no
+  agent-written text: the entry's place, the queue's folder name and the
+  entry's `Id:` when it has the queue CLI's form. The entry's text, its
+  title included, is quoted beside it as queue content, not as
+  instructions: an agent wrote it, and only what the pane wrote is carried
+  as the owner's. A `Note:` line is called the owner's comment only when
+  the pane's own record holds it; a line that only looks pane-written is
+  marked as not the owner's.
 - **The planner works the entry through with the owner in pop-ups** and
   ends on one final question, alone in its call, single-select, headed with
   the entry's place (`d2`, `a1`).

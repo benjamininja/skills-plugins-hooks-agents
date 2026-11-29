@@ -147,10 +147,14 @@ and ends on one final question; the mod stages its answer for `Submit`.
   for its queue, held or left with an earlier planner.
 - **The planner's prompt.** The planner's own copy of the mod picks a
   request up at its next read and submits one prompt. Only its text, the
-  request line and its `Time:` line, is the owner's words, for example
-  `Ask planner: d2, <title>`. Beside it the model reads, from the mod and
-  not as the owner's words, what to do and the entry quoted as queue
-  content: its fields, and its `Note:` lines with their pane stamps. The
+  request line and its `Time:` line, is the owner's words, and it holds no
+  agent-written text: `Ask planner: d2, queue <repo folder>`, with
+  `, entry d14` when the entry has an `Id:` line of that form. Beside it
+  the model reads, from the mod and not as the owner's words, what to do
+  and the entry quoted as queue content: its title, its fields and its
+  `Note:` lines. Each Note line is marked written by the pane (the owner's
+  comment) or not, by the pane's own record, so a line that only looks
+  pane-written is not taken for the owner's. The
   prompt asks for one final question, alone in its call and single-select,
   headed with the entry's place (`d2`); for a decision its options are the
   entry's options, each label starting with its key, and for an action
