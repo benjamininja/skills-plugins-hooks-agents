@@ -12,9 +12,9 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, after the compact: PR #355 merged, #220
-closed on Ben's button, #356 filed, and the order on the hook's file
-set.
+Last state-back: 2026-11-29, the prep for a second compact on Ben's
+word: PR #355 merged, #220 closed on Ben's button, #356 and #357
+filed, the order on the hook's file set, and #295 dispatched.
 
 ## Current
 
@@ -22,11 +22,14 @@ set.
 
 2026-11-29, by session 39d5ae79-2e67-480c-9def-187bfc12eff5, started
 from the start line after the clear that PR #341's merge called for.
-Ben typed the compact and then the start line, so the read list was
-followed in full after it. Compacts since the last clear: 1. PR #211
-changed a hook on 2026-11-29 and the manager's notice named it, so
-the next boundary is a clear. No background task runs. No button is
-open. This block is whole: older blocks are in this file's git
+Ben typed a compact and then the start line, so the read list was
+followed in full after it. This save is the prep Ben asked for, for
+a second compact. Compacts since the last clear: 1 at this save; the
+compact Ben types after it makes it 2, and the boundary after a
+third is a clear. PR #211 changed a hook on 2026-11-29 and the
+manager's notice named it, so by `session-rules` a clear is due at
+this boundary; Ben was told with the hand-over and chooses by what
+he types. No background task runs. No button is open. This block is whole: older blocks are in this file's git
 history.
 
 ### Next
