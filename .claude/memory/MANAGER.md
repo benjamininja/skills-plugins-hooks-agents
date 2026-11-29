@@ -75,7 +75,7 @@ and merge words keep Ben's word.
 - On Ben, in the queue: the Action to delete the REMOTE copy of branch (Ben deleted the local one 07:29:57; Claude's remote delete was refused, issues/175 issuecomment-7256592803)
   `worktree-t175-reproofrule` (the hook refuses Claude, issues/175
   issuecomment-7256252405); the Action on t349's refused catalog check
-  (#349). The #258 Action is ticked by Ben: it leaves once the planner
+  (#349); the Action on t354's refused WebSearch (#354, part 2(c)). #354's find-out is posted and proved (issues/354 issuecomment-7256619464), t354-role closed out. The #258 Action is ticked by Ben: it leaves once the planner
   records it on #258.
 - On the planner: #351's nine questions and the grill with Ben; the
   follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
@@ -101,7 +101,6 @@ and merge words keep Ben's word.
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
-| `t354-role` | #354 | medium | `0ecd06a4-2b0d-4bb5-9545-09d547fabeaa` | none (read-only) | find-out running; engine types copied to its builder-state; read two claims on its link |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
 blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
