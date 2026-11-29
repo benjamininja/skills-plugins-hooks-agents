@@ -12,50 +12,45 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, in the first turn after the clear, before
-the grill of #351.
+Last state-back: 2026-11-29, after the compact, at the end of the turn
+that held the second round of the grill of #351.
 
 ## Current
 
 ### Saved
 
 2026-11-29, by session 366d5941-0dea-466b-a08f-ea90f77ab339, started
-from the start line after the clear of that morning, at a prep for a
-compact Ben asked for. Compacts since the last clear: 0 at this save;
-that compact makes it 1. PR #341 changed `session-rules` the same day,
-so by the rule a clear is due: Ben chose a compact this time, and the
-boundary after it is a clear. No background task runs. This block is
-whole: older blocks are in this file's git history.
+from the start line after the clear of that morning and compacted
+once since, on Ben's word. Compacts since the last clear: 1. PR #341
+changed `session-rules` the same day, so the next boundary is a
+clear. No background task runs. This block is whole: older blocks are
+in this file's git history.
 
 ### Next
 
-1. **#351, session continuity across a clear: research, then round
-   two of the grill** (the `grilling` skill). Round one is recorded
-   with the facts the planner read on the machine (issues/351
-   issuecomment-7256480750): a desktop clear reaches the hooks as
-   source `startup` (7 of 7 seen); the re-key did not carry the
-   planner over on 2026-11-29; the app writes the replaced session's
-   id as the first line of the new transcript; no session record was
-   found on disk. Ben chose (A) the session record of three offered,
-   held open since a fourth source, (D) the transcript's first line,
-   turned up after. **Ben's word: facts before more questions.** The
-   four research items are listed in that comment. Item 3 is
-   answered: **no role session in the desktop app is tracked by the
-   mod** (the manager's prompt has no tracked line, its transcript no
-   agent role, and the data folders do not exist). That became
-   **#354** (medium, read-only find-out: how a session tells the mod
-   its role when no agent role is passed), and on Ben's button the
-   **mod half of #262 is held behind it**. The manager asks Ben's go
-   for #354's dispatch. Still the planner's: item 1, a read of the
-   documentation (is the transcript's first line something a plugin
-   may rely on); items 2 and 4, its own reads or one watched check
-   (what the old session's mod sees at a desktop clear; whether a
-   desktop compact reports `compact`). When #354's finding is posted:
-   round two with Ben, for #351 and #354 together: (A) or (D), how a
-   role is registered, the fallback, #225 and
-   #345, and the parked bullet of #111 (issues/111
-   issuecomment-7256490407). The earlier find-out is issues/351
-   issuecomment-7256303622.
+1. **#351 and #354: the third round of the grill** (the `grilling`
+   skill), facts first. Done on 2026-11-29: the research (issues/351
+   issuecomment-7256648778), the read of #354's find-out (issues/354
+   issuecomment-7256653378) and round two (issues/351
+   issuecomment-7256674098). **Ben's answers:** the way in is the
+   start line as the first prompt, with `/owner role <name>` as the
+   fallback; the new session finds the ended session's record **by
+   the claim** (role and project), a later claim ends the earlier
+   one, the record gains the project, and the transcript's first line
+   is not read. The planner's ruling: `enroll` keeps a known role at
+   a start with no agent role. Facts that carried it: a desktop clear
+   is a fresh start with no previous id; the transcript's format is
+   internal by the documentation and the file is made at the first
+   prompt; no main agent in the desktop app is documented; a desktop
+   compact reports `compact` with the id kept. **Open, each to be
+   read before it is asked:** what the mod matches in a start line
+   (read the dynasty start lines first); the Tools planner's role
+   name; whether `/owner role` replaces #111's `/owner planner`; the
+   list of roles (the assistant, the consultant); what becomes of
+   #225 and #345; the order of the builds on the mod's file. After
+   that round: one brief for the way in and the move by the claim,
+   the correction of #111's brief (issues/111
+   issuecomment-7256490407), and the lift of #262's mod half.
 2. **PR #348 (#324), head `64d5c5a`:** the planner's read is posted,
    no breach (pull/348 issuecomment-7256262090). It waits on the
    manager's `tools/reproof.py` run, then Ben's word. When it merges
@@ -85,7 +80,10 @@ whole: older blocks are in this file's git history.
    in `PROJECT-RULES.md`, that the closed list of paths merging on
    Green does not cover `tools/reproof.py` (#353); and line 236 of
    `docs/handoff/baseball-session-dispatch.md`, which still ends the
-   prep with a reset prompt (issues/258 issuecomment-7256343386).
+   prep with a reset prompt (issues/258 issuecomment-7256343386);
+   and the sentence in `PROJECT-RULES.md` that every builder rebuilds
+   `CATALOG.md`, corrected to Ben's answer on #349 (issues/349
+   issuecomment-7256616738).
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #334 (held; lift when PR #348 merges), #111 (brief
@@ -131,7 +129,10 @@ says `venv: no`. A ruling that only narrows what is written, in the
 safe direction, is the planner's; a choice with two defensible answers
 is Ben's, by button. Two PRs that set the same version number do not
 conflict in git: the second to merge still takes main in and bumps
-again (the ruling on PR #352). The tier review of 2026-11-28 and the
+again (the ruling on PR #352). **Ben, 2026-11-29 (#349):** a brief
+whose work can change what the catalog lists says `venv: light`; that
+builder rebuilds with `.venv/Scripts/python.exe tools/build_catalog.py`
+and no flag; any other builder leaves the catalog to CI. The tier review of 2026-11-28 and the
 split of #188 on 2026-11-29 are on their tickets.
 
 ### Waiting
@@ -140,19 +141,19 @@ split of #188 on 2026-11-29 are on their tickets.
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
 - On Ben, in the queue file at this save: nothing of the planner's.
-  The adoption Action of #258 is done and ticked (issues/258
-  issuecomment-7256343386); the Decision of #188 has left.
+  Two of the manager's Actions are answered and are Ben's to tick:
+  the refused catalog run of #349 (Ben's button, issues/349
+  issuecomment-7256616738) and the refused web search of #354 (the
+  planner's own lookup answered it, issues/354
+  issuecomment-7256653378).
 - Coming later for Ben, no entry yet: the merge words for PR #348
   (after the `tools/reproof.py` run), PR #341 (after the re-proof),
   PR #352 (after main is taken in and the dynasty planner's read) and
   PR #211 (the manager writes it when its hook tests are in); #235
-  step 11; #193's second ruleset. The grill of #351 is asked in the
-  planner's chat, by button.
-- On the manager: the re-proofs and merge word entries above; Ben's
-  go for #354's dispatch, which the manager asks by button in its
-  chat or as a queue entry (asked of it 2026-11-29; check the queue
-  file at the next start, and send a ready entry if neither is
-  there); word of PR #348's merge, so the planner lifts #334; the
+  step 11; #193's second ruleset. The grill of #351 and #354 is
+  asked in the planner's chat, by button: its third round is Next 1.
+- On the manager: the re-proofs and merge word entries above; word
+  of PR #348's merge, so the planner lifts #334; the
   dispatch of #111 in its turn; the builders `t340-c4row` and
   `t342-parse`.
 - On the dynasty planner: its read of PR #352 at its later head; the
@@ -186,9 +187,9 @@ dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
 ### Reads and checks due
 
 - When PR #348 merges: lift #334.
-- When #354's finding is posted: round two with Ben (#351 and #354),
-  then lift or re-brief #262's mod half.
-- When PR #341 and PR #352 have merged: lift #353.
+- After the third round of #351's grill: brief the way in and the
+  move by the claim, correct #111's brief, lift #262's mod half.
+- When PR #352 has merged: lift #353.
 - When #342's PR merges: lift #346.
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
@@ -210,6 +211,15 @@ dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
 - 2026-11-29, Ben in the grill of #351: `/clear` was typed in the same
   chat; (A) the session record of three offered, held open; facts
   before more questions (issues/351 issuecomment-7256480750).
+- 2026-11-29, Ben by button (#349): a brief whose work can change the
+  catalog says `venv: light`; any other builder leaves the catalog to
+  CI (issues/349 issuecomment-7256616738).
+- 2026-11-29, Ben by button, round two of #351's grill: the way in is
+  the start line with `/owner role <name>` as fallback; the ended
+  session's record is found by the claim; the transcript's first line
+  is not read (issues/351 issuecomment-7256674098). The planner's
+  ruling with it: `enroll` keeps a known role (issues/354
+  issuecomment-7256653378).
 - 2026-11-29, the planner: one bullet of #111's brief is parked
   (issues/111 issuecomment-7256490407).
 - 2026-11-29: the short form of the preferences file is adopted
