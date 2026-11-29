@@ -71,16 +71,14 @@ blocks are in this file's git history.
      vendored updates with them.
    - **Queue, 2026-11-29:** Ben ticked the relink Action (#235) and
      the hand copy Action (#217), both checked on disk and recorded.
-     **#258:** Ben asked for a critical comparison of the two
-     versions of his preferences file; given in chat, figures on
-     issues/258 issuecomment-7255754599. He chose **Adopt with
-     fixes** by button. The personal-assistant was not reachable, so
-     an Action is sent to the manager: Ben pastes the revision
-     request into the assistant's chat (eight rules back in, two
-     stale merge lines corrected, a detail file drafted). When the
-     assistant reports both drafts ready: send the adoption Action
-     (branch and PR in the private repository, full paths), then the
-     `root-memory-propagation-auditor` run.
+     **#258:** Ben chose Adopt with fixes on 2026-11-29. The
+     personal-assistant revised the short form and wrote the detail
+     file (both drafts in its folder of root); the planner read the
+     short form whole. The adoption Action is sent to the manager:
+     a session Ben starts in his private repository makes the change
+     by branch and PR and runs the stale-copy sweep (issues/258, the
+     planner's comments of 2026-11-29). When that session reports the
+     merge: record it on #258.
    - Two Decisions sent to the manager on 2026-11-29, check the file
      holds them: the go for #262's mod half and the go for #111.
 2. **The owner-queue lane, one writer at a time on the mod's file.**
