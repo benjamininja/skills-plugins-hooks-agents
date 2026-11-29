@@ -36,7 +36,7 @@ whole: older blocks are in this file's git history.
 **Start here:** nothing is the planner's to do first. Everything in
 Next waits on a merge, a count or a table that the Tools manager
 brings. Read "Reads and checks due", then check the open PRs (#352
-at `3e11979`, #362 at `26ee287`, #372 at `3516fd2`, #375 at
+at `3e11979`, #372 at `3516fd2`, #375 at
 `e01a694`), and the tickets with a count owed (#363,
 #368, #289).
 
@@ -307,11 +307,10 @@ at `3e11979`, #362 at `26ee287`, #372 at `3516fd2`, #375 at
    merges; issues/262 issuecomment-7257001604), #350 (held), #185
    (check its three questions of 2026-11-14 before its brief), #343,
    #344, #347 (all held). The planner lifts each hold in its turn.
-   Outside the line: #342 (parse.ts; its PR #362 is reviewed, has
-   taken main in after PR #348 and is green by its builder at
-   `26ee287`; it waits for the manager's re-proof with
-   `reproof.py`, then Ben's word),
-   #346 (held behind #342). #340 is done: PR #361 merged as
+   Outside the line: #342 is done (PR #362 merged as `770bcb6` on
+   2026-11-29, on Ben's button). **#346 (low, parse.ts) is lifted
+   and ready to dispatch;** its body is the brief, and the manager
+   is told (issues/346 issuecomment-7259766782). #340 is done: PR #361 merged as
    `82c753b` on 2026-11-29.
 8. **Owed briefs:** #191's, #192's and #203's briefs cite ADR-0018
    and take #190's leftovers (issues/190 issuecomment-7244329463).
@@ -432,9 +431,9 @@ issuecomment-7259671388); the agent list and the name find only
 the process, and a send by the app's id starts it (tested
 2026-11-29). A result of not confirmed within 20 seconds is a cold
 start: no second send, one read of the agent list. The assistant
-has this in one line; the Tools manager, the dynasty planner, the
-dynasty manager and the Dugout Standard planner get it with the next
-message that asks them something. A session id below is a lookup
+and the Tools manager have this in one line; the dynasty planner,
+the dynasty manager and the Dugout Standard planner get it with the
+next message that asks them something. A session id below is a lookup
 key for a queue entry's `Session:` line, changes at a clear, and is
 no address.
 Tools-builder-manager (it cleared on 2026-11-29; its queue id after
@@ -464,7 +463,6 @@ a name missing from the agent list is not proof (#356).
 - When #289 step 2's PR merges: lift #200.
 - The next time a peer is missing from the agent list: try a send by
   its app id and post the result on #356.
-- When #342's PR (#362) merges: lift #346.
 - When #368's times are posted: Ben's button on the limit (a longer
   limit, shards in parallel, CI's pytest standing in by path).
 - When #289's timing table is in and #295's PR has merged: rule the
@@ -636,6 +634,9 @@ a name missing from the agent list is not proof (#356).
   app's eviction under memory pressure, by the assistant's report,
   two log lines checked by the planner (issues/356
   issuecomment-7259671388). The rule text is unchanged by it.
+- 2026-11-29: PR #362 (#342) merged as `770bcb6`; #346's hold is
+  lifted (issues/346 issuecomment-7259766782). PR #375's review
+  found one blocking finding, sent to its builder by the manager.
 - 2026-11-29, the assistant's report of Ben's button in its chat:
   a ticket filed from a map is linked as that map's sub-issue; no
   map is invented; the milestone stays (issues/357
