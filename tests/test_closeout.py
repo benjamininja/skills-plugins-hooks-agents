@@ -478,7 +478,7 @@ def test_never_acts_on_a_worktree_outside_the_folder(proj, capsys):
     assert code == 1 and "no worktree of that name" in out and elsewhere.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
     assert "elsewhere: outside" in out and "never acted on" in out
-    assert "outside the folder 1" in out.rstrip().splitlines()[-1]
+    assert "outside the folder 1" in out.rstrip().splitlines()[-2]
     assert elsewhere.exists()
 
 
@@ -722,10 +722,11 @@ def test_list_mode(proj, capsys):
     assert "ghost: unknown to git: listed, never removed; folder link" in out
     assert f"e1{closeout.INUSE_SUFFIX}: an interrupted in-use check of e1" in out
     assert "g1: refused: git record only: the folder is gone" in out
-    assert out.rstrip().splitlines()[-1] == (
+    assert out.rstrip().splitlines()[-2] == (
         "count of worktrees: merged and still there 2; no commit of its own 1; unknown 1; "
         "open PR 0; locked 0; no readable HEAD 0; refused for another reason 1; "
         "outside the folder 0")
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE
     assert snapshot(proj) == before and w2.exists()
 
 
@@ -831,7 +832,7 @@ def test_no_readable_head_is_its_own_verdict(proj, capsys):
     assert "detached at" not in out
     assert wt.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
-    assert "no readable HEAD 1" in out.rstrip().splitlines()[-1]
+    assert "no readable HEAD 1" in out.rstrip().splitlines()[-2]
 
 
 def test_lock_reason_printed_and_counted_as_locked(proj, capsys):
@@ -839,7 +840,7 @@ def test_lock_reason_printed_and_counted_as_locked(proj, capsys):
     git(proj.main, "worktree", "lock", "--reason", "claude session 1234 pid 99", str(wt))
     code, out = run_closeout(capsys, proj.main, "--list")
     assert "locked: claude session 1234 pid 99" in out
-    last = out.rstrip().splitlines()[-1]
+    last = out.rstrip().splitlines()[-2]
     assert "locked 1" in last and "no commit of its own 0" in last
     assert "locked" in git(proj.main, "worktree", "list", "--porcelain").stdout  # never unlocked
 
@@ -850,7 +851,7 @@ def test_open_pr_is_its_own_verdict(proj, capsys):
     code, out = run_closeout(capsys, proj.main, "b1", "--apply")
     assert code == 1 and "b1: refused: open PR: PR #21 is open" in out and wt.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
-    assert "open PR 1" in out.rstrip().splitlines()[-1]
+    assert "open PR 1" in out.rstrip().splitlines()[-2]
 
 
 # Code review round 1 (F1, F2, F5, F6) ----------------------------------------
@@ -1221,8 +1222,187 @@ def test_list_counts_a_stale_session_lock_as_locked(proj, capsys):
     code, out = run_closeout(capsys, proj.main, "--list")
     assert code == 0, out
     assert f"b1: would release a stale session lock (pid {pid}), then remove" in out
-    assert out.rstrip().splitlines()[-1] == (
+    assert out.rstrip().splitlines()[-2] == (
         "count of worktrees: merged and still there 0; no commit of its own 0; unknown 0; "
         "open PR 0; locked 1; no readable HEAD 0; refused for another reason 0; "
         "outside the folder 0")
     assert snapshot(proj) == before and lock_line(proj, "b1") is not None
+
+
+# Loose branches (#378) ---------------------------------------------------------
+
+NO_LOOSE = ("count of loose branches: merged 0; open PR 0; tip differs from its merged PR's head 0; "
+            "PR closed without a merge 0; no PR 0; could not be checked 0")
+
+
+def loose(p, name, commits=1):
+    """A local branch with commits of its own that no worktree holds."""
+    path = p.tmp / ("tmp-" + name)
+    git(p.main, "worktree", "add", "-q", "-b", name, str(path))
+    for i in range(commits):
+        commit_file(path, f"{name}-{i}.txt", f"{i}\n", f"{name} {i}")
+    tip = git(path, "rev-parse", "HEAD").stdout.strip()
+    git(p.main, "worktree", "remove", str(path))
+    return tip
+
+
+def merged_loose(p, name, number):
+    tip = loose(p, name)
+    squash(p, name)
+    p.set_prs(p.prs + [{"number": number, "headRefName": name, "headRefOid": tip}])
+    return tip
+
+
+def test_branches_merged_pr_head_dry_run_then_apply(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete branch feat-a (merged, PR #21)" in out
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE.replace("merged 0", "merged 1")
+    assert snapshot(proj) == before and has_branch(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "branch feat-a deleted (merged, PR #21)" in out
+    assert not has_branch(proj, "feat-a") and has_branch(proj, "main")
+
+
+def test_branches_tip_on_remote_main_is_deleted(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "branch feat-e deleted (no commit of its own, tip is on origin/main)" in out
+    assert not has_branch(proj, "feat-e")
+
+
+def _differs(p):
+    tip = loose(p, "feat-x", commits=2)
+    squash(p, "feat-x")
+    head = git(p.main, "rev-parse", "feat-x~1").stdout.strip()
+    p.set_prs([{"number": 31, "headRefName": "feat-x", "headRefOid": head}])
+    return "tip differs from its merged PR's head: commits after merged PR #31"
+
+
+def _other_base(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 32, "headRefName": "feat-x", "headRefOid": tip, "baseRefName": "release"}])
+    return "no PR: PR #32 was merged into release, not main"
+
+
+def _open(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 33, "headRefName": "feat-x", "headRefOid": tip, "state": "OPEN"}])
+    return "open PR: PR #33 is open"
+
+
+def _closed(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 34, "headRefName": "feat-x", "headRefOid": tip, "state": "CLOSED"}])
+    return "PR closed without a merge: PR #34 was closed without a merge"
+
+
+def _no_pr(p):
+    loose(p, "feat-x")
+    return "no PR: commits of its own and no PR"
+
+
+@pytest.mark.parametrize("case", [_differs, _other_base, _open, _closed, _no_pr],
+                         ids=["differs", "other-base", "open", "closed", "no-pr"])
+def test_branches_kept_with_reason(proj, capsys, case):
+    said = case(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert f"kept: branch feat-x: {said}" in out
+    assert "deleted" not in out and has_branch(proj, "feat-x")
+    verdict = said.split(":")[0]
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE.replace(f"{verdict} 0", f"{verdict} 1")
+
+
+def test_branches_never_lists_held_or_main(proj, capsys):
+    add_worktree(proj.main, "w1")  # no commit of its own: merged if it were loose
+    git(proj.main, "checkout", "-q", "-b", "side")  # the main checkout holds side; main is free
+    for args in (("--branches",), ("--branches", "--apply")):
+        code, out = run_closeout(capsys, proj.main, *args)
+        assert code == 0, out
+        assert "worktree-w1" not in out and "side" not in out and "branch main" not in out
+        assert out.rstrip().splitlines()[-1] == NO_LOOSE
+    assert has_branch(proj, "worktree-w1") and has_branch(proj, "side") and has_branch(proj, "main")
+
+
+def test_branches_gh_fails_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "branch", "feat-e", "main")
+    monkeypatch.setenv("FAKE_GH_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "no branch could be checked and none is deleted" in out
+    assert "kept: branch feat-a: could not be checked: gh failed" in out
+    assert "kept: branch feat-e: could not be checked: gh failed" in out
+    assert "deleted (" not in out
+    assert has_branch(proj, "feat-a") and has_branch(proj, "feat-e")
+
+
+def test_branches_list_that_may_be_cut_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "branch", "feat-e", "main")
+    monkeypatch.setattr(closeout, "PR_LIMIT", 1)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: branch feat-a: could not be checked: the PR list stopped at 1 and may be cut" in out
+    assert "kept: branch feat-e: could not be checked" in out
+    assert "deleted (" not in out
+    assert has_branch(proj, "feat-a") and has_branch(proj, "feat-e")
+
+
+def test_branches_gh_prints_no_list_deletes_nothing(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    Path(os.environ["FAKE_GH_JSON"]).write_text("{}", encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1 and "could not be checked: gh printed no JSON list" in out, out
+    assert has_branch(proj, "feat-e")
+
+
+def test_branches_pr_entry_without_head_deletes_nothing(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    Path(os.environ["FAKE_GH_JSON"]).write_text(
+        json.dumps([{"number": 5, "headRefName": "feat-e", "headRefOid": "", "state": "OPEN",
+                     "baseRefName": "main"}]), encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1 and "kept: branch feat-e: could not be checked: 1 entry(ies)" in out, out
+    assert has_branch(proj, "feat-e")
+
+
+def test_branches_one_failed_delete_goes_on(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    common = Path(git(proj.main, "rev-parse", "--git-common-dir").stdout.strip())
+    if not common.is_absolute():
+        common = proj.main / common
+    (common / "refs" / "heads" / "feat-a.lock").write_text("", encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "branch feat-a: git branch -D failed:" in out
+    assert "branch feat-b deleted (merged, PR #22)" in out
+    assert has_branch(proj, "feat-a") and not has_branch(proj, "feat-b")
+
+
+def test_branches_takes_no_builder(proj, capsys):
+    assert run_closeout(capsys, proj.main, "b1", "--branches")[0] == 2
+    assert run_closeout(capsys, proj.main, "--branches", "--list")[0] == 2
+    assert run_closeout(capsys, proj.main, "--branches", "--branch", "x")[0] == 2
+
+
+def test_list_counts_loose_branches_after_worktrees(proj, capsys):
+    merged_builder(proj, "b1", number=1)
+    merged_loose(proj, "feat-a", 21)
+    _ = loose(proj, "feat-n")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert code == 0, out
+    lines = out.rstrip().splitlines()
+    assert lines[-2] == (
+        "count of worktrees: merged and still there 1; no commit of its own 0; unknown 0; "
+        "open PR 0; locked 0; no readable HEAD 0; refused for another reason 0; "
+        "outside the folder 0")
+    assert lines[-1] == NO_LOOSE.replace("merged 0", "merged 1").replace("no PR 0", "no PR 1")
+    assert "feat-a" not in out and snapshot(proj) == before

@@ -14,7 +14,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 |---|---|
 | `scripts/dispatch.ps1` | Starts one builder. A dry run unless `-Apply` is given. |
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
-| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees. A dry run unless `--apply` is given. See [Closeout](#closeout). |
+| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
 | `skills/session-dispatch` | The manager's procedures that change things: dispatch, merging a builder's PR, closeout. Manual only (`disable-model-invocation: true`): the owner invokes it in a manager's session. |
@@ -271,6 +271,7 @@ Follow-up is not in the script. Its commands are in
 ```
 python closeout.py <main checkout> <builder name> [--branch <name>]... [--apply]
 python closeout.py <main checkout> --list
+python closeout.py <main checkout> --branches [--apply]
 ```
 
 Python 3.8 or later, standard library only, so any project's
@@ -297,7 +298,21 @@ left where it is.
 verdict, and ends with one `count of worktrees:` line, one bucket per
 worktree: merged and still there, no commit of its own, unknown, open
 PR, locked, no readable HEAD, refused for another reason, outside the
-folder. The manager runs it at every state-back.
+folder. A second line follows it, `count of loose branches:`, read as
+`--branches` reads them. The manager runs it at every state-back.
+
+`--branches` lists each loose branch, a local branch that no worktree
+holds (the main checkout included) and that is not the main branch,
+with its verdict and a count line. With `--apply` it deletes each one
+whose verdict is merged, by the same test as a builder's branch, with no
+open PR, and only when every read gave a clear answer: if `gh` fails or
+its PR list may be cut short at its limit, nothing is deleted and each
+branch is reported as could not be checked. A kept branch is printed
+with its reason (open PR, tip differs from its merged PR's head, PR
+closed without a merge, no PR, could not be checked) and is never
+deleted another way. The manager runs it after each builder's closeout,
+the dry run then the apply run; the first apply run in a project is on
+the owner's word.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it
