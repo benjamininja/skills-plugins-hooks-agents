@@ -232,9 +232,12 @@ They are in the `session-rules` skill. Read it rather than this summary.
   the owner by name or as "the owner", and themselves as Claude or by
   role, never "you" or "I".
 - **A role session's clear boundary.** A planner or manager prepares
-  before a `/clear`, in order: close the step, record it on GitHub, open a
-  state-back PR, flush memory, then write a reset prompt (about 400
-  words, no secret, nothing without a GitHub record).
+  before a compact or a clear, in order: close the step, record it on
+  GitHub, rewrite the state file's Current block and push it to the
+  role's state branch, flush memory on a real signal, then hand the
+  owner what to type. No reset prompt is written: the role's start
+  line is a committed constant, in its role file or in the project
+  rules file.
 - **An `Answer:` line leaves only with its whole entry.** No agent writes,
   edits or removes one on its own; the entry goes once the answer is
   recorded on its ticket.
