@@ -38,8 +38,10 @@ whole: older blocks are in this file's git history.
 **Start here:** the design session on #376 with Ben (Next 6k) is
 open and waits on the input of the dynasty planner alone (five
 comments on #376 at about 18:40Z, none of them its; its session was
-running). When it is in, or Ben says not to wait: the
-planner's critical analysis, then the button on point 3. The open
+running). Ben chose by button at about 18:55Z to keep waiting.
+When it is in: the
+planner's critical analysis, then the button on point 3. Meanwhile
+the planner's own open work is #380's find-out (Next 6n). The open
 PRs, read at about 18:24Z: #352 at `3e11979`, #372 at `3516fd2`,
 and #377 (#346) at `7cd0767`, whose review is clean at low by the
 manager's report. PR #375 merged as `0f12748`; `main`'s run there
@@ -375,7 +377,28 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    button. **Next:** when the assistant reports Ben's choice, record
    it on #379; if he removes the plugin at the account, note in the
    advisory that section J is closed by it, and ask the assistant
-   for the new measurement. Nothing is built.
+   for the new measurement. Nothing is built. **The assistant's
+   second report is posted** (issues/379 issuecomment-7260573519): a
+   snapshot at 18:27Z (about 1.1 GB a role session, 1.25 GB a
+   builder, flat across model and effort) and three choices it
+   reported as Ben's. **Ben confirmed them by button in the
+   planner's chat and said to ticket now** (issuecomment-7260610181):
+   that is #380 (Next 6n).
+6n. **#380 (medium, held): a memory check before a builder starts.**
+   Ben's three choices: a live check at dispatch with a rising floor
+   per manager (first guesses 4, 5.5 and 7 GB available for its
+   first, second and third builder; his word overrides a hold); a
+   heavy line on the brief, one heavy builder at a time on the
+   machine; standing sessions as a fixed reservation, trimmed by
+   closing idle ones. **Next, the planner's:** the read-only
+   find-out named in the ticket (what `dispatch.ps1` knows at its
+   row read, which memory figure Windows gives cheaply, whether a
+   refused server still starts in a builder); then Ben's buttons on
+   what it leaves open (script refusal or manager's step; how the
+   override is given and recorded; the heavy count across three
+   projects; paging beside available memory); then the brief, and
+   the hold is lifted. Its PR keeps Ben's word and the other two
+   planners read it.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -777,6 +800,12 @@ a name missing from the agent list is not proof (#356).
   deleted. Five done by the planner; three refused by the guard hook
   and left to Ben's hand as an Action (issues/378
   issuecomment-7260540501).
+- 2026-11-29, Ben by button in the planner's chat (#379): the
+  assistant's three reported choices on memory at dispatch are his,
+  ticketed now as #380 (issues/379 issuecomment-7260610181).
+- 2026-11-29, Ben by button in the planner's chat (#376): keep
+  waiting for the dynasty planner's comment before the analysis
+  (issues/376 issuecomment-7260610791).
 
 ## Reference
 
