@@ -16,7 +16,7 @@ stacked here (`session-rules`, "A state file holds").
 
 ### In flight
 
-Leftover worktrees (`closeout.py <main checkout> --list`, its last line, at every state-back):
+Leftover worktrees (`closeout.py <main checkout> --list`, its `count of worktrees:` line, at every state-back):
 
 ### Peers
 
