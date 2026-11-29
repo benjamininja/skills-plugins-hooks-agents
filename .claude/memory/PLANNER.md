@@ -12,10 +12,10 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, after the second compact: #358 tiered
-and split into #359 and #360, Ben's approval of #295's design
-recorded, #359 ruled by Ben, #360's find-out posted and Ben's answer
-on it (measure, then decide), and the Featured items sent.
+Last state-back: 2026-11-29, late afternoon: Ben's answers on #360
+(measure, then decide) and #363 (both, in order) are recorded; #363,
+#365 and #366 are filed, #364 is tiered, and the boards' round 2 is
+on #357.
 
 ## Current
 
@@ -152,16 +152,41 @@ git history.
    (reason exactly that builder's session, process gone; tests for
    a live process, a reused process id, another reason). No allow
    rule is proposed either way. No dispatch before the measure.
-6d. **#363 (medium, filed 2026-11-29): builders still end their
-   turn at the security-review skill.** `t340-c4row` and
-   `t342-parse` did so today, committed and not pushed, with the
-   text of #98 in place in the role file (line 24) and in
-   `session-rules`; the manager resumed both. A likely cause, not
-   tested: the skill's own closing instruction. **Now:** the Tools
-   and dynasty managers post their counts since 2026-11-08 on #363.
-   **Then:** Ben's button (the review in a subagent, a stop check in
-   code, or text in the brief), weighed for token cost, quality and
-   safety. No dispatch before it.
+6d. **#363 (medium): builders end their turn at the security-review
+   skill. Ben's answer, by button in the planner's chat: both, in
+   order** (issues/363 issuecomment-7258333936). The count: 16 of 37
+   since 2026-11-23, on Opus and Sonnet alike, 0 of 5 before; it
+   started with Claude Code 2.1.330; the text of #98 is in place in
+   two files (the planner's read: issuecomment-7258270851). **Now,
+   on the manager:** the next ten briefs carry the subagent line
+   quoted in the answer, and its script counts stops and thin
+   reports; and the stop check is built on the brief of
+   issuecomment-7258334626 (medium, venv light, a new folder
+   `hooks/builder-stop-check/`, on neither one-writer line; its PR
+   keeps Ben's word; Ben's go is the manager's to ask). After the
+   merge Ben adds one line by hand to each project's builders'
+   settings file; the manager then checks at the first builder that
+   a Stop hook runs in a background session (not documented).
+   **Then:** the subagent line goes into `session-rules` and the
+   role file only if at most 1 of the ten stops. For Next 6a's PR
+   either way: a builder's row that shows `done` with no message is
+   read by the manager at once.
+6e. **The boards (#357), round 2 as changed by Ben in the
+   assistant's chat (its report, issues/357
+   issuecomment-7258357173):** each project's sessions set up their
+   own board through the script. **#365** (medium): `tools/board.py`
+   gets actions for fields, views, a cleared cell and a board's
+   facts, with two live tests; Ben's go is the manager's to ask.
+   **#366** (low): the rule text on who writes a board, in Next 6a's
+   PR, read by Ben first hand at its plan gate. After #365 merges:
+   the set-up of board 4 by the spec in that #357 comment, run by
+   the manager or a builder; the Dugout Standard half of #323 comes
+   onto board 4 (agreed 2026-11-29). When #365 and #366 have both
+   merged: one line to the Dugout Standard planner (its ticket 76
+   waits on them) and to the dynasty planner.
+6f. **#364 (low, venv light):** `token_check.py`, a `remote:` line
+   before the refusal; from the review of PR #361. Tiered
+   2026-11-29; merges on Green; the manager dispatches it in turn.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
@@ -169,10 +194,10 @@ git history.
    merges; issues/262 issuecomment-7257001604), #350 (held), #185
    (check its three questions of 2026-11-14 before its brief), #343,
    #344, #347 (all held). The planner lifts each hold in its turn.
-   Outside the line: #342 (parse.ts, dispatched as `t342-parse`; it
-   and #324 both edit `parse.ts`, so the second to merge takes main
-   in), #346 (held behind #342), #340 (low, dispatched as
-   `t340-c4row`).
+   Outside the line: #342 (parse.ts; its PR #362 is reviewed and
+   waits for PR #348's merge, then `reproof.py`, then Ben's word),
+   #346 (held behind #342). #340 is done: PR #361 merged as
+   `82c753b` on 2026-11-29.
 8. **Owed briefs:** #191's, #192's and #203's briefs cite ADR-0018
    and take #190's leftovers (issues/190 issuecomment-7244329463).
    The briefs of #51, #52 and #53 take the vendored skill updates
@@ -316,7 +341,9 @@ a name missing from the agent list is not proof (#356).
 - When #295's PR merges: tell the dynasty planner (Next 12).
 - When the manager's measure is on #360: write the wait rule into
   Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
-- When the managers' counts are on #363: Ben's button.
+- When the manager's count of the ten briefs is on #363: write the
+  subagent line into Next 6a's PR, or drop it.
+- When #365 merges: the set-up of board 4 (Next 6e).
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
 - 2026-12-12: the buttons of Next 9.
@@ -397,6 +424,14 @@ a name missing from the agent list is not proof (#356).
   first, find out more and weigh token cost, quality and safety;
   then, on the find-out, measure one closeout and decide by it
   (issues/360 issuecomment-7258149230).
+
+- 2026-11-29, Ben by button in the planner's chat (#363): both, in
+  order: the subagent line in the next ten briefs, and a stop check
+  in code (issues/363 issuecomment-7258333936).
+- 2026-11-29, the planner's ruling: #364 is `Tier: low`.
+- 2026-11-29, the personal-assistant's report of Ben's changed plan
+  for the boards, posted by the planner as a report (issues/357
+  issuecomment-7258357173); #365 and #366 filed from it.
 
 ## Reference
 
