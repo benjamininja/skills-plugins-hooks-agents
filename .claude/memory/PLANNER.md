@@ -28,19 +28,16 @@ blocks are in this file's git history.
 
 ### Next
 
-1. **The text PR of #183** (Ben's go, pane button, 2026-11-28 13:13;
-   issues/183 issuecomment-7244411240). Written on branch
-   `docs/assistant-queue-183` (commit `2b0844d`, cut from `4ca097d`):
-   the assistant's role file names its own queue; `session-rules`
-   Parking gets one sentence for a role with no project; plus the
-   dynasty planner's two advisories from PR #336 (step 5 says the
-   session's id; `references/parking.md` covers a compact), the
-   README line #204's body named, and the version line at 0.7.2
-   (0.7.1 is PR #338's). The full test suite was running at this
-   save. Owed: read the suite's result, run the security review, push,
-   open the PR; after PR #338 merges take main in (the version line
-   conflicts); then ask the dynasty planner's read of that head; then
-   Ben's merge word as a queue entry.
+1. **PR #341, the text PR of #183** (Ben's go of 2026-11-28 13:13;
+   branch `docs/assistant-queue-183`, head `2b0844d`). It holds the
+   assistant's own queue in its role file, one sentence in
+   `session-rules` Parking, the two advisories from PR #336's read,
+   the README line of #204 and the version line at 0.7.2. Security
+   review: no findings. CI was running at this save. **Owed:** after
+   PR #338 merges, take main in (the version line conflicts) and set
+   the line; then ask the dynasty planner's read of that head; then
+   Ben's merge word as a queue entry. The local full-suite run was
+   left running in the background and is not a gate: CI is.
    - **PR #338** (replaces #182, #175; head `22beb8a`): the planner's
      read is posted, no breach (pull/338 issuecomment-7255518445);
      the dynasty planner's read is asked; the manager re-proves and
@@ -56,17 +53,24 @@ blocks are in this file's git history.
      dynasty's prune: write the Action for step 11.
    - **#43:** Ben chose Hold; the briefs of #51, #52 and #53 take the
      vendored updates with them.
-   - Three entries of this planner's are open in the queue file: the
-     Decision of #258 (preferences short form) and the Actions of
-     #235 (relink) and #217 (hand copy).
+   - **Queue, 2026-11-29:** Ben ticked the relink Action (#235) and
+     the hand copy Action (#217), both checked on disk and recorded.
+     On #258 he chose Read first; the personal-assistant was not
+     reachable, so a follow-up Action is sent to the manager (Ben
+     asks the assistant to show both versions). After that the
+     adopt-or-drop Decision goes into the queue again, with the
+     draft's full path.
+   - Two Decisions sent to the manager on 2026-11-29, check the file
+     holds them: the go for #262's mod half and the go for #111.
 2. **The owner-queue lane, one writer at a time on the mod's file.**
    PR #326 merged on 2026-11-29 (squash `4ca097d`). **#324 is lifted**
    (issues/324 issuecomment-7255535352) and goes first, since it is
-   ready. **Owed now: the brief for #262's mod half**, which is the
-   count of compacts since the last clear and the away trigger, as
-   #262's ticket and amendments say (read them first); then the brief
-   for **#111** (all five questions ruled). Ben on 2026-11-28: keep
-   that order. Each needs Ben's go (medium and high). **#334** (low,
+   ready. **Both briefs are posted:** #262's mod half (issues/262
+   issuecomment-7255685305, medium, after #324's PR) and #111
+   (issues/111 issuecomment-7255701228, high, after the mod half's
+   PR). Each waits for Ben's go, asked as a queue Decision. For #111
+   the manager is asked for one real case of the store crossing
+   before the build. **#334** (low,
    held) is lifted when #324's PR merges. #185 follows in the same
    line; check its three questions of 2026-11-14 before its brief.
 3. (PR #182's replacement is PR #338, in Next 1.)
