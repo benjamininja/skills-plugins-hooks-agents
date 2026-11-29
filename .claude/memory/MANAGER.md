@@ -24,11 +24,12 @@ first. CI on main green at `d49e138`; read `e08795f`'s run.
 dispatch without a go. Read labels and body first: `held`, a `Held:`
 line or `Profile: oneshot` keeps Ben's word.
 
-**#360 count, Ben's button** (issues/360 issuecomment-7258810101): over
-the next five closeouts that need a stop, no unlock after the stop; dry
-run again at about 5 min; if still locked, one more read at about 10
-min, then unlock and close out as before. One line per closeout on #360.
-Done: 2 of 5 (t363 and t365: each locked at 5 and 10 min).
+**#360 decided** (planner, 17:00 UTC; Ben's answer issues/360
+issuecomment-7258810101): t365's lock outlasted 5 and 10 min, so the
+build goes ahead (closeout.py releases a stale lock; the planner writes
+the medium brief on #360). Until it merges: close out as before, hand
+`git worktree unlock` once the pid is checked gone; no 5 or 10 min
+waits and no count lines on #360.
 
 ### Next
 
