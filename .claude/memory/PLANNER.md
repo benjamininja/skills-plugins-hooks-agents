@@ -432,8 +432,7 @@ assistant and was corrected in the next message.
 - Coming later for Ben, no entry yet: the button on point 3 of
   #376, in the planner's chat, after the research and the planners'
   input; the Dugout Standard half of
-  #323 onto board 4, which the planner writes once that issue is
-  named; the merge words for PR #352, PR #362 and PR #372 (each
+  #323 onto board 4, sent to the manager as a ready Action; the merge words for PR #352, PR #362 and PR #372 (each
   after the manager's re-proof; #352 also after the dynasty
   planner's read); the goes for #360's build and #351's build,
   which the manager asks; the button on #356's sentence, with the
@@ -450,9 +449,12 @@ assistant and was corrected in the next message.
 - On the manager, for #363: the count of the ten briefs, and the
   check that a Stop hook runs in a background session, once Ben has
   added the entry.
-- On the dynasty planner and the Dugout Standard planner: one
-  comment each on #376 (asked 2026-11-29); from the Dugout Standard
-  planner also the link of its half of #323.
+- On the dynasty planner: its one comment on #376 (asked
+  2026-11-29). The Dugout Standard planner's is in (issues/376
+  issuecomment-7260259870).
+- On the manager: to queue the ready Action for the Dugout Standard
+  half of #323 onto board 4, after a read that it is not there
+  already (sent 2026-11-29, with the planner's session).
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -552,11 +554,22 @@ a name missing from the agent list is not proof (#356).
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
 - Board 4 is set up and its grouping is ticked (Next 6e). The Dugout
-  Standard planner was asked once, on 2026-11-29, which issue is its
-  half of #323; when it answers, write that Action.
-- When both planners' comments are on #376: the analysis and the
-  button on point 3 (Next 6k). Do not ask either planner again
-  unless Ben does; if Ben says not to wait, go on without.
+  Standard half of #323 is that repository's issue 49 (issues/323
+  issuecomment-7260288693), and its Action went to the manager as a
+  ready entry. Read the queue file for it at the next state-back.
+- When the dynasty planner's comment is on #376: the analysis and
+  the button on point 3 (Next 6k). Do not ask it again unless Ben
+  does; if Ben says not to wait, go on with the one input. From the
+  Dugout Standard planner's input, to weigh: its one blocking
+  finding sat in gate text on a medium PR, so area pointed at it
+  and neither tier nor size did; a trigger in two parts (a `Review:`
+  line set with the tier, and a floor the manager reads from paths
+  and size that can only add a pass); both passes can start
+  together, since the cold one takes nothing from the first; by
+  overlap five of the trial's eight findings would have been
+  dropped, three of them real; a PR that is not the manager's to
+  hold gets an advisory comment and a ticket only; the bypass is
+  Ben's, with one line on the PR.
 - The personal-assistant's memory report (2026-11-29, by message;
   Ben asked it for research and the planners' input): the planner's
   input was sent the same day, and nothing is ticketed, as it asked.
