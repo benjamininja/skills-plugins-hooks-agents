@@ -51,6 +51,7 @@
     "fabric-collection/fabric-skills (manifest-only)"
   ],
   "hooks": [
+    "builder-stop-check",
     "git-guardrails",
     "root-memory-propagation",
     "skill-catalog-health"
