@@ -64,9 +64,12 @@ history.
    manager's question (issues/295 issuecomment-7257522316): #295
    (design first, parked with Ben before a build), #289 step 2, #200
    (held today; lift when #289 step 2's PR merges), #213, #215.
-   #289 step 1 writes nothing and may run beside #295. The manager
-   asks Ben's go for #295 and for #289 step 1. The planner rules on
-   step 1's finding and reads #295's design.
+   #289 step 1 writes nothing and may run beside #295. Ben gave
+   both goes by button in the manager's chat on 2026-11-29: #295 is
+   dispatched as `t295-reader` (issues/295 issuecomment-7257552999);
+   #289 step 1 is dispatched once PR #348's re-proof run has ended
+   (issues/289 issuecomment-7257553608). Next for the planner: read
+   #295's design when it is posted, and rule on step 1's finding.
 6a. **The planner's next text PR: #212 with #356's sentence.** #212's
    three PRs (#180, #210, #184) have merged, so its PR is owed. It
    edits `parking.md` and `session-rules`, as PR #352 does, so it is
@@ -143,8 +146,8 @@ carries wins. The planner counts before it recommends.
 - Coming later for Ben, no entry yet: the merge words for PR #348
   (after the `tools/reproof.py` run) and PR #352 (after main is taken
   in and the dynasty planner's read); the go for #351's build, which
-  the manager asks in its turn; the goes for #295 and #289 step 1,
-  which the manager asks; the button on #356's sentence, with the
+  the manager asks in its turn; #295's design, which its builder
+  parks with Ben; the button on #356's sentence, with the
   plan of #212's PR; #235 step 11; #193's second ruleset.
 - On the manager: the re-proof of PR #348 (its `tools/reproof.py`
   run was still going at 14:30Z on 2026-11-29, and the manager was
