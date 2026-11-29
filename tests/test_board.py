@@ -31,6 +31,9 @@ ITEM, FIELD = "PVTI_lADOabc123", "PVTSSF_lADOabc123"
 URL = "https://github.com/someone/some-repo/issues/12"
 PROJECT_ID = "PVT_kwHOabc123"
 CONTENT_ID = "I_kwDOabc123"
+NUMBER_FIELD = "PVTF_lADOnum456"
+VIEW = "PVTV_lADOview789"
+USER_ID = "4242"
 
 ACTIONS = [
     ["items", OWNER, NUMBER],
@@ -44,6 +47,22 @@ ACTIONS = [
     ["set", OWNER, NUMBER, "--item", ITEM, "--field", FIELD, "--date", "2026-12-01"],
     ["set", OWNER, NUMBER, "--item", ITEM, "--field", FIELD, "--option", "f75ad846"],
     ["set", OWNER, NUMBER, "--item", ITEM, "--field", FIELD, "--iteration", "abc123"],
+    # #365
+    ["facts", OWNER, NUMBER],
+    ["add", OWNER, NUMBER, "--content-id", CONTENT_ID],
+    ["clear", OWNER, NUMBER, "--item", ITEM, "--field", FIELD],
+    ["remove", OWNER, NUMBER, "--item", ITEM],
+    ["field-add", OWNER, NUMBER, "--name", "Size", "--type", "single-select",
+     "--option", "S:green", "--option", "M"],
+    ["field-add", OWNER, NUMBER, "--name", "Points", "--type", "number"],
+    ["field-delete", OWNER, NUMBER, "--field", FIELD],
+    ["field-delete", OWNER, NUMBER, "--field", NUMBER_FIELD, "--force"],
+    ["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "board"],
+    ["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "table", "--filter", "is:open"],
+    ["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "board", "--group-by", FIELD,
+     "--columns-by", NUMBER_FIELD],
+    ["view-set", OWNER, NUMBER, "--view", VIEW, "--filter", "is:open"],
+    ["view-delete", "@me", NUMBER, "--view", VIEW],
 ]
 
 
@@ -73,6 +92,63 @@ class Fake:
             out = f"{out}token={self.leak} header Authorization: token {self.leak}\n"
             err = f"{err}error near {self.leak}\n"
         return self.code, out, err
+
+
+FIELD_NODES = [
+    {"__typename": "ProjectV2SingleSelectField", "id": FIELD, "databaseId": 77, "name": "Size",
+     "dataType": "SINGLE_SELECT"},
+    {"__typename": "ProjectV2Field", "id": NUMBER_FIELD, "databaseId": 78, "name": "Points",
+     "dataType": "NUMBER"},
+]
+VIEW_NODES = [{"id": VIEW, "number": 1, "name": "Table", "layout": "TABLE_LAYOUT", "filter": None}]
+MADE_VIEW = {"id": "PVTV_lADOnew000", "number": 2, "name": "Work", "layout": "BOARD_LAYOUT",
+             "filter": None}
+
+
+def nodes_answer(kind, nodes):
+    return json.dumps({"data": {"viewer": {"projectV2": {kind: {
+        "totalCount": len(nodes), "nodes": nodes}}}}})
+
+
+def values_page(held_by_item, has_next=False, cursor="v1", more_values=False):
+    """One page of ITEM_VALUES_QUERY: each item holds values in the fields listed for it,
+    plus one value of a type the query does not read, which comes back as {}."""
+    nodes = [{"id": f"PVTI_{i}", "fieldValues": {
+        "pageInfo": {"hasNextPage": more_values},
+        "nodes": [{"field": {"id": f}} for f in fields] + [{}]}}
+        for i, fields in enumerate(held_by_item)]
+    return json.dumps({"data": {"viewer": {"projectV2": {"items": {
+        "pageInfo": {"hasNextPage": has_next, "endCursor": cursor}, "nodes": nodes}}}}})
+
+
+class BoardFake(Fake):
+    """Fake, and answers the board's fields, views, item values, the user id and a new view."""
+
+    def __init__(self, value_pages=None, **kw):
+        super().__init__(**kw)
+        self.value_pages = list(value_pages or [values_page([[NUMBER_FIELD]])])
+
+    def __call__(self, argv, token, stdin=None):
+        query = argv[4].removeprefix("query=") if argv[:3] == ["gh", "api", "graphql"] else None
+        answers = {
+            board.FIELDS_QUERY: nodes_answer("fields", FIELD_NODES),
+            board.VIEWS_QUERY: nodes_answer("views", VIEW_NODES),
+            board.VIEW_ADD_MUTATION: json.dumps(
+                {"data": {"createProjectV2View": {"projectV2View": MADE_VIEW}}}),
+        }
+        if argv == board.USER_ID_CALL or query in answers or query == board.ITEM_VALUES_QUERY:
+            self.calls.append((list(argv), token))
+            self.inputs.append(stdin)
+            if argv == board.USER_ID_CALL:
+                return 0, USER_ID + "\n", ""
+            if query == board.ITEM_VALUES_QUERY:
+                return 0, self.value_pages.pop(0), ""
+            return 0, answers[query], ""
+        return super().__call__(argv, token, stdin)
+
+
+REST_VIEW_CALL = ["gh", "api", "--method", "POST", "-H", "X-GitHub-Api-Version: 2026-03-10",
+                  f"users/{USER_ID}/projectsV2/{NUMBER}/views", "--input", "-"]
 
 
 def reader(value=SECRET):
@@ -140,13 +216,15 @@ def test_a_negative_number_after_a_space_is_told_to_use_the_equals_sign(flag, va
     assert "expected one argument" not in err
 
 
-def test_only_the_five_actions_exist():
-    parser_actions = {"items", "fields", "views", "add", "set"}
+def test_only_the_listed_actions_exist():
+    parser_actions = {"items", "fields", "views", "facts", "add", "set", "clear", "remove",
+                      "field-add", "field-delete", "view-add", "view-set", "view-delete"}
     for action in parser_actions:
         with pytest.raises(SystemExit) as exc:
             board.parse_args([action, "--help"])
         assert exc.value.code == 0
-    for other in ("delete", "archive", "create", "copy", "close", "api", "edit"):
+    for other in ("delete", "archive", "create", "copy", "close", "api", "edit", "workflow",
+                  "update", "field-set", "board-set"):
         with pytest.raises(SystemExit) as exc:
             board.parse_args([other, OWNER, NUMBER])
         assert exc.value.code == 2
@@ -184,14 +262,18 @@ def test_each_action_makes_its_graphql_calls_with_the_token():
 @pytest.mark.parametrize("argv", ACTIONS)
 def test_no_action_builds_a_gh_project_call(argv):
     # #328: gh project asks GitHub for more than the project scope
-    fake = Fake(out="{}\n")
+    fake = BoardFake(out="{}\n")
     board.main(argv, runner=fake, read=reader())
     graphql_calls = [(call, body) for (call, _), body in zip(fake.calls, fake.inputs)
-                     if call != board.LOGIN_CALL]
+                     if call not in (board.LOGIN_CALL, board.USER_ID_CALL)]
     assert graphql_calls
     for call, body in graphql_calls:
         assert "project" not in call[:2]
-        if body is not None:  # set --number: the fixed text goes in the JSON body (#329)
+        if call == REST_VIEW_CALL:  # view-add with a grouping, the one REST call (#365)
+            assert set(json.loads(body)) <= {"name", "layout", "filter", "group_by",
+                                              "vertical_group_by"}
+            continue
+        if body is not None:  # set --number and field-add: the fixed text goes in the JSON body
             assert call == board.BODY_CALL
             assert json.loads(body)["query"] in board.QUERIES
             continue
@@ -206,14 +288,19 @@ def test_no_gh_project_command_is_left_in_the_script():
     assert "gh project" not in source.split('"""', 2)[2]  # after the module's docstring
 
 
-def test_the_queries_are_fixed_texts_and_only_add_and_set_write():
-    reads = (board.BOARD_QUERY, board.ITEMS_QUERY, board.FIELDS_QUERY, board.VIEWS_QUERY,
-             board.RESOURCE_QUERY)
+def test_the_queries_are_fixed_texts_and_only_the_writes_write():
+    reads = board.READS
     assert all(q.startswith("query(") and "mutation" not in q for q in reads)
-    writes = [board.ADD_MUTATION, *(m for m, _ in board.SET_MUTATIONS.values())]
+    writes = board.WRITES
     assert all(q.startswith("mutation(") for q in writes)
-    for q in reads[:4]:
-        assert "viewer { projectV2(number: $number)" in q
+    assert set(board.QUERIES) == set(reads) | set(writes)
+    for q in reads:
+        assert q == board.RESOURCE_QUERY or "viewer { projectV2(number: $number)" in q
+    for q in board.QUERIES:
+        # balanced braces and parentheses: each text is one whole query
+        assert q.count("{") == q.count("}") and q.count("(") == q.count(")")
+    # no call turns a workflow on or off: GitHub has none (#365)
+    assert not any("Workflow" in q for q in writes)
     for q in board.QUERIES:
         assert "organization" not in q and "user(" not in q and "discussion" not in q.lower()
 
@@ -346,11 +433,12 @@ PROJECT_ACTIONS = [a for a in ACTIONS if a[1] == OWNER]
 
 @pytest.mark.parametrize("argv", PROJECT_ACTIONS)
 def test_every_board_call_is_the_viewers_after_the_login_check(argv):
-    fake = Fake()
+    fake = BoardFake()
     assert board.main(argv, runner=fake, read=reader()) == 0
     assert fake.calls[0] == (board.LOGIN_CALL, SECRET)
     for call, _ in fake.calls[1:]:
-        assert call[:3] == ["gh", "api", "graphql"]
+        # the REST view call goes to the token's own user id, read from gh api user
+        assert call[:3] == ["gh", "api", "graphql"] or call in (board.USER_ID_CALL, REST_VIEW_CALL)
         values = [a for a in call if a != f"url={URL}"]  # the URL holds its repository's owner
         assert not any(OWNER in a for a in values) and not any(a.startswith("login=") for a in call)
     assert sum(call == board.LOGIN_CALL for call, _ in fake.calls) == 1
@@ -539,6 +627,306 @@ def test_calls_are_argument_lists_never_shell_strings():
 
 def test_the_child_exit_code_is_the_script_exit_code():
     assert board.main(["items", OWNER, NUMBER], runner=Fake(code=4, err="boom"), read=reader()) == 4
+
+
+# ---- the actions of #365 -----------------------------------------------------------
+
+
+def calls_of(fake):
+    return [call for call, _ in fake.calls]
+
+
+def run_action(argv, fake=None):
+    fake = fake or BoardFake()
+    code = board.main(argv, runner=fake, read=reader())
+    return code, fake
+
+
+@pytest.mark.parametrize("argv", [
+    ["add", OWNER, NUMBER],
+    ["add", OWNER, NUMBER, URL, "--content-id", CONTENT_ID],
+    ["add", OWNER, NUMBER, "--content-id", "PVTI_abc"],
+    ["add", OWNER, NUMBER, "--content-id", "I_abc;x"],
+    ["clear", OWNER, NUMBER, "--item", ITEM],
+    ["remove", OWNER, NUMBER, "--item", "nope"],
+    ["field-add", OWNER, NUMBER, "--name", "Size", "--type", "single-select"],
+    ["field-add", OWNER, NUMBER, "--name", "Points", "--type", "number", "--option", "x"],
+    ["field-add", OWNER, NUMBER, "--name", "Who", "--type", "assignees"],
+    ["field-add", OWNER, NUMBER, "--name", "a\nb", "--type", "text"],
+    ["field-add", OWNER, NUMBER, "--name", "", "--type", "text"],
+    ["field-add", OWNER, NUMBER, "--name", "x" * 101, "--type", "text"],
+    ["field-delete", OWNER, NUMBER],
+    ["field-delete", OWNER, NUMBER, "--field", VIEW],
+    ["view-add", OWNER, NUMBER, "--name", "Work"],
+    ["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "calendar"],
+    ["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "board", "--group-by", "Status"],
+    ["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "board", "--filter", "a\x00b"],
+    ["view-set", OWNER, NUMBER, "--view", VIEW],
+    ["view-set", OWNER, NUMBER, "--view", FIELD, "--name", "x"],
+    ["view-delete", OWNER, NUMBER, "--view", "PVTV_a b"],
+])
+def test_bad_arguments_of_the_new_actions_stop_before_the_store_and_any_call(argv):
+    fake = BoardFake()
+    with pytest.raises(SystemExit) as exc:
+        board.main(argv, runner=fake, read=never_read)
+    assert exc.value.code == 2
+    assert fake.calls == []
+
+
+def test_facts_reads_title_visibility_and_each_workflows_state():
+    q = board.FACTS_QUERY
+    for word in ("title", "public", "closed", "url", "workflows(first: 50)", "enabled", "name"):
+        assert word in q
+    answer = '{"data": {"viewer": {"projectV2": {"title": "T", "public": false}}}}\n'
+    code, fake = run_action(["facts", OWNER, NUMBER], BoardFake(out=answer))
+    assert code == 0
+    assert calls_of(fake) == [board.LOGIN_CALL, gql(board.FACTS_QUERY, "-F", f"number={NUMBER}")]
+
+
+def test_add_by_node_id_adds_it_without_a_lookup():
+    code, fake = run_action(["add", OWNER, NUMBER, "--content-id", "PR_kwDOxyz"])
+    assert code == 0
+    assert calls_of(fake) == [board.LOGIN_CALL, BOARD_ID_CALL, gql(
+        board.ADD_MUTATION, "-f", f"project={PROJECT_ID}", "-f", "content=PR_kwDOxyz")]
+
+
+def test_clear_and_remove_name_the_board_and_the_item():
+    code, fake = run_action(["clear", OWNER, NUMBER, "--item", ITEM, "--field", FIELD])
+    assert code == 0
+    assert calls_of(fake)[2] == gql(board.CLEAR_MUTATION, "-f", f"project={PROJECT_ID}",
+                                    "-f", f"item={ITEM}", "-f", f"field={FIELD}")
+    code, fake = run_action(["remove", OWNER, NUMBER, "--item", ITEM])
+    assert code == 0
+    assert calls_of(fake)[2] == gql(board.REMOVE_MUTATION, "-f", f"project={PROJECT_ID}",
+                                    "-f", f"item={ITEM}")
+    assert "deleteProjectV2Item(input: {projectId: $project, itemId: $item})" in board.REMOVE_MUTATION
+    assert "clearProjectV2ItemFieldValue" in board.CLEAR_MUTATION
+
+
+def test_field_add_sends_a_single_select_field_with_its_options_as_a_json_body():
+    code, fake = run_action(["field-add", OWNER, NUMBER, "--name", 'Size "t-shirt"', "--type",
+                             "single-select", "--option", "S:green", "--option", "M",
+                             "--option", "a:b:RED", "--option", "Note: later"])
+    assert code == 0
+    assert calls_of(fake)[:2] == [board.LOGIN_CALL, BOARD_ID_CALL]
+    assert calls_of(fake)[2] == board.BODY_CALL
+    sent = json.loads(fake.inputs[2])
+    assert sent == {"query": board.FIELD_ADD_MUTATION, "variables": {
+        "project": PROJECT_ID, "name": 'Size "t-shirt"', "type": "SINGLE_SELECT", "options": [
+            {"name": "S", "color": "GREEN", "description": ""},
+            {"name": "M", "color": "GRAY", "description": ""},
+            {"name": "a:b", "color": "RED", "description": ""},
+            {"name": "Note: later", "color": "GRAY", "description": ""}]}}
+    assert "Size" not in sent["query"]
+
+
+@pytest.mark.parametrize("kind,gql_type", [("number", "NUMBER"), ("text", "TEXT"), ("date", "DATE")])
+def test_field_add_of_another_type_sends_no_options(kind, gql_type):
+    code, fake = run_action(["field-add", OWNER, NUMBER, "--name", "Points", "--type", kind])
+    assert code == 0
+    assert json.loads(fake.inputs[2])["variables"] == {
+        "project": PROJECT_ID, "name": "Points", "type": gql_type}
+
+
+def test_field_delete_of_a_field_nobody_holds_reads_every_item_then_deletes():
+    pages = [values_page([[NUMBER_FIELD], []], True, "v1"), values_page([[NUMBER_FIELD]])]
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", FIELD],
+                            BoardFake(value_pages=pages))
+    assert code == 0
+    calls = calls_of(fake)
+    assert calls[1] == gql(board.FIELDS_QUERY, "-F", f"number={NUMBER}")
+    first, second = calls[2], calls[3]
+    assert first == gql(board.ITEM_VALUES_QUERY, "-F", f"number={NUMBER}", "-F", "first=100")
+    assert second == first + ["-f", "after=v1"]
+    assert calls[4] == gql(board.FIELD_DELETE_MUTATION, "-f", f"field={FIELD}")
+    assert len(calls) == 5
+
+
+def test_field_delete_refuses_a_field_that_holds_a_value_naming_it_with_exit_2(capsys):
+    pages = [values_page([[NUMBER_FIELD], [], [NUMBER_FIELD, FIELD]])]
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", NUMBER_FIELD],
+                            BoardFake(value_pages=pages))
+    assert code == 2
+    assert not [c for c in calls_of(fake) if f"query={board.FIELD_DELETE_MUTATION}" in c]
+    err = capsys.readouterr().err
+    assert f"field Points (NUMBER, {NUMBER_FIELD}) holds a value on 2 item(s) of board {NUMBER}" in err
+    assert "--force" in err
+
+
+def test_field_delete_refuses_when_an_items_values_could_not_all_be_read(capsys):
+    pages = [values_page([[]], more_values=True)]
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", FIELD],
+                            BoardFake(value_pages=pages))
+    assert code == 2
+    assert not [c for c in calls_of(fake) if f"query={board.FIELD_DELETE_MUTATION}" in c]
+    assert "could not all be read" in capsys.readouterr().err
+
+
+def test_field_delete_with_force_deletes_a_field_in_use_without_reading_the_items():
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", NUMBER_FIELD, "--force"])
+    assert code == 0
+    calls = calls_of(fake)
+    assert not [c for c in calls if f"query={board.ITEM_VALUES_QUERY}" in c]
+    assert calls[-1] == gql(board.FIELD_DELETE_MUTATION, "-f", f"field={NUMBER_FIELD}")
+
+
+@pytest.mark.parametrize("extra", [[], ["--force"]])
+def test_field_delete_refuses_a_field_not_on_the_named_board_even_with_force(extra, capsys):
+    other = "PVTF_lADOother"
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", other, *extra])
+    assert code == 2
+    assert calls_of(fake) == [board.LOGIN_CALL, gql(board.FIELDS_QUERY, "-F", f"number={NUMBER}")]
+    assert f"field {other} is not on board {NUMBER}" in capsys.readouterr().err
+
+
+def test_field_delete_passes_on_a_failed_read_with_its_exit_code(capsys):
+    class Broken(BoardFake):
+        def __call__(self, argv, token, stdin=None):
+            if f"query={board.FIELDS_QUERY}" in argv:
+                self.calls.append((list(argv), token))
+                return 3, "", f"gh: HTTP 502 near {SECRET}\n"
+            return super().__call__(argv, token, stdin)
+
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", FIELD], Broken())
+    assert code == 3 and len(fake.calls) == 2
+    err = capsys.readouterr().err
+    assert "HTTP 502" in err and SECRET not in err
+
+
+@pytest.mark.parametrize("data_type", ["LABELS", "ASSIGNEES", "MILESTONE", "REPOSITORY",
+                                       "REVIEWERS", "LINKED_PULL_REQUESTS", "TITLE", None])
+def test_field_delete_refuses_a_field_whose_use_cannot_be_read_unless_forced(data_type, capsys):
+    # #365, the review's F2: values of these types come back as {} from ITEM_VALUES_QUERY
+    other = "PVTF_lADOlabels"
+    nodes = FIELD_NODES + [{"id": other, "databaseId": 79, "name": "Labels", "dataType": data_type}]
+
+    class Wider(BoardFake):
+        def __call__(self, argv, token, stdin=None):
+            if f"query={board.FIELDS_QUERY}" in argv:
+                self.calls.append((list(argv), token))
+                self.inputs.append(stdin)
+                return 0, nodes_answer("fields", nodes), ""
+            return super().__call__(argv, token, stdin)
+
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", other], Wider())
+    assert code == 2
+    assert calls_of(fake) == [board.LOGIN_CALL, gql(board.FIELDS_QUERY, "-F", f"number={NUMBER}")]
+    assert f"field Labels ({data_type}, {other}): whether an item holds a value" in (
+        capsys.readouterr().err)
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", other, "--force"], Wider())
+    assert code == 0
+    assert calls_of(fake)[-1] == gql(board.FIELD_DELETE_MUTATION, "-f", f"field={other}")
+
+
+def test_the_readable_types_are_the_made_field_types():
+    assert set(board.READABLE_TYPES) == {"TEXT", "NUMBER", "DATE", "SINGLE_SELECT",
+                                         "MULTI_SELECT", "ITERATION"}
+
+
+def test_field_delete_returns_the_deleted_fields_name():
+    assert "deleteProjectV2Field(input: {fieldId: $field})" in board.FIELD_DELETE_MUTATION
+    assert "id name dataType" in board.FIELD_DELETE_MUTATION
+
+
+def test_view_add_without_a_grouping_makes_it_through_graphql_and_prints_it(capsys):
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "board"])
+    assert code == 0
+    assert calls_of(fake) == [board.LOGIN_CALL, BOARD_ID_CALL, gql(
+        board.VIEW_ADD_MUTATION, "-f", f"project={PROJECT_ID}", "-f", "name=Work",
+        "-f", "layout=BOARD_LAYOUT")]
+    assert json.loads(capsys.readouterr().out) == MADE_VIEW
+
+
+def test_view_add_with_a_filter_sets_it_on_the_new_view():
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "roadmap",
+                             "--filter=-status:Done"])
+    assert code == 0
+    calls = calls_of(fake)
+    assert "layout=ROADMAP_LAYOUT" in calls[2]
+    assert calls[3] == gql(board.VIEW_SET_MUTATION, "-f", f"view={MADE_VIEW['id']}",
+                           "-f", "filter=-status:Done")
+    assert len(calls) == 4
+
+
+def test_view_add_says_when_the_view_was_made_but_its_filter_was_not_set(capsys):
+    # #365, the review's F1: the second call fails after the first made the view
+    class FilterFails(BoardFake):
+        def __call__(self, argv, token, stdin=None):
+            if f"query={board.VIEW_SET_MUTATION}" in argv:
+                self.calls.append((list(argv), token))
+                self.inputs.append(stdin)
+                return 1, "", f"gh: HTTP 502 near {SECRET}\n"
+            return super().__call__(argv, token, stdin)
+
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "table",
+                             "--filter", "is:open"], FilterFails())
+    assert code == 1 and len(fake.calls) == 4
+    err = capsys.readouterr().err
+    assert "HTTP 502" in err and SECRET not in err
+    assert (f"board.py: view Work ({MADE_VIEW['id']}) was made on board {NUMBER} "
+            "without its filter") in err
+
+
+def test_view_add_with_a_grouping_posts_to_the_viewers_own_board_by_rest():
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "board",
+                             "--filter", "is:open", "--group-by", FIELD, "--columns-by", NUMBER_FIELD])
+    assert code == 0
+    calls = calls_of(fake)
+    assert calls == [board.LOGIN_CALL, BOARD_ID_CALL,
+                     gql(board.FIELDS_QUERY, "-F", f"number={NUMBER}"),
+                     board.USER_ID_CALL, REST_VIEW_CALL]
+    assert json.loads(fake.inputs[-1]) == {"name": "Work", "layout": "board", "filter": "is:open",
+                                           "group_by": [77], "vertical_group_by": [78]}
+
+
+def test_view_add_refuses_a_grouping_field_not_on_the_board(capsys):
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "table",
+                             "--group-by", "PVTF_lADOother"])
+    assert code == 2
+    assert board.USER_ID_CALL not in calls_of(fake) and REST_VIEW_CALL not in calls_of(fake)
+    assert "is not on board" in capsys.readouterr().err
+
+
+def test_view_add_stops_when_the_user_id_is_not_a_number():
+    class OddId(BoardFake):
+        def __call__(self, argv, token, stdin=None):
+            if argv == board.USER_ID_CALL:
+                self.calls.append((list(argv), token))
+                return 0, "../orgs/x\n", ""
+            return super().__call__(argv, token, stdin)
+
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "W", "--layout", "board",
+                             "--group-by", FIELD], OddId())
+    assert code == 1 and calls_of(fake)[-1] == board.USER_ID_CALL
+
+
+def test_view_set_changes_only_what_it_is_given():
+    code, fake = run_action(["view-set", OWNER, NUMBER, "--view", VIEW, "--name", "New",
+                             "--layout", "table"])
+    assert code == 0
+    assert calls_of(fake) == [board.LOGIN_CALL, gql(board.VIEWS_QUERY, "-F", f"number={NUMBER}"),
+                              gql(board.VIEW_SET_MUTATION, "-f", f"view={VIEW}", "-f", "name=New",
+                                  "-f", "layout=TABLE_LAYOUT")]
+    code, fake = run_action(["view-set", OWNER, NUMBER, "--view", VIEW, "--filter", ""])
+    assert calls_of(fake)[-1] == gql(board.VIEW_SET_MUTATION, "-f", f"view={VIEW}", "-f", "filter=")
+
+
+@pytest.mark.parametrize("argv", [
+    ["view-set", OWNER, NUMBER, "--view", "PVTV_lADOother", "--name", "x"],
+    ["view-delete", OWNER, NUMBER, "--view", "PVTV_lADOother"],
+])
+def test_a_view_not_on_the_named_board_is_refused_with_exit_2(argv, capsys):
+    code, fake = run_action(argv)
+    assert code == 2
+    assert calls_of(fake) == [board.LOGIN_CALL, gql(board.VIEWS_QUERY, "-F", f"number={NUMBER}")]
+    assert f"view PVTV_lADOother is not on board {NUMBER}" in capsys.readouterr().err
+
+
+def test_view_delete_deletes_a_view_of_the_board():
+    code, fake = run_action(["view-delete", OWNER, NUMBER, "--view", VIEW])
+    assert code == 0
+    assert calls_of(fake)[-1] == gql(board.VIEW_DELETE_MUTATION, "-f", f"view={VIEW}")
+    assert "projectV2View { id number name }" in board.VIEW_DELETE_MUTATION
 
 
 # ---- no output path holds the token ------------------------------------------
