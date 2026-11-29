@@ -60,8 +60,14 @@ and merge words keep Ben's word.
    main in and bumps both plugin versions; then re-proof at the new
    head (CI, hygiene, review at low, `reproof.py`), the dynasty
    planner's read (ask once, with #341's pull notice), Ben's merge word.
-4. **After #211 (merged as `e9270b6`):** #295, #289 step 2, #200, as
-   the planner orders them.
+4. **Hook line** (planner's order, issues/295 issuecomment-7257522316;
+   one writer on the hook script and its test): #295 dispatched as
+   `t295-reader` (session 0297c772, Ben's button 2026-11-29); design
+   first, parked with Ben; relay his answer. **#289 step 1** (find-out,
+   writes nothing): Ben's go by button; dispatch it as soon as #348's
+   reproof ends (brief: time with no test run on the machine, report
+   how many builders were running). Then #289 step 2, #200 (held), #213,
+   #215, each after the one before merges and with Ben's go.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
@@ -103,6 +109,7 @@ and merge words keep Ben's word.
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
 | `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
+| `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | design first, parks with Ben |
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
