@@ -102,8 +102,24 @@ this is a behavior adaptation.
   blocks with "cannot tell whether '$g' is git — name git literally".
   The literal reading above still runs; a block from any reading stands,
   and an exemption holds only when it holds in every reading.
-  The reader is not a full shell parser: shell syntax it does not parse is
-  tracked on #295.
+- **The reader names what it parses, and the rest fails closed** (#295,
+  ADR-0017). Outside quotes it parses: ASCII letters and digits, space, tab
+  and a fixed set of punctuation; Bash and PowerShell quotes and escapes;
+  the redirections `<`, `>`, `>>` (with a file number), `&>`, `>&`, `<&`,
+  `>|`; paired parentheses and braces; brace expansion over plain text; a
+  substitution whose content is plain words and `$NAME`. A segment that
+  holds anything else is unreadable. Each guarded verb among its words
+  (split at the pieces the reader does not parse, quotes and escapes
+  removed) is tried as `git <verb> <the words after it>`. If that blocks,
+  the command blocks with "the segment holds shell syntax the hook does not
+  read — write the command plainly". After a git word, a verb the hook
+  cannot read (a variable, a substitution, a brace group, a piece not on
+  the list) is tried as each guarded verb. A try that blocks on nothing
+  passes, so `git $(echo log) --oneline` is allowed, but with no other word
+  it is tried as a bare push and blocks on `main`. Prose carried in a
+  command (a heredoc of notes) can hit this rule; write long text to a file
+  and pass the file. An `&` or `|` right after `<` or `>` belongs to the
+  redirection and does not split the command.
 - **Redirections are dropped before matching.** `2>&1`, `&>file`, `>file`
   and `<file` are removed with their target, so `git push 2>&1 origin main`
   and `git clean -fd>/dev/null` are judged like the plain command, and a
@@ -173,6 +189,10 @@ It does not see:
 - a git name built at run time that the hook cannot read and that does
   not sit right before a guarded verb or a dash word, or a git global
   option the hook does not know (tracked on #200)
+- a git name kept in a variable and run later, a verb produced at run time
+  other than by a word in the verb position, and quoted text that a second
+  shell runs, which the hook reads again but does not test against the
+  list of what it parses (#295)
 
 The ruleset above is the layer that cannot be bypassed locally; this hook
 is the seatbelt in front of it.

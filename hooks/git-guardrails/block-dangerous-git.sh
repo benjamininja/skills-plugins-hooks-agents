@@ -42,6 +42,10 @@
 #      text is read again, up to 3 passes, for `bash -c '...'`. A word the
 #      hook cannot read (`$`, a glob) right before a guarded verb or a dash
 #      word is tried as `git`. Every reading is judged; any one blocks.
+#   6. The reader names what it parses (#295, ADR-0017). A segment holding
+#      anything else is tried as git from each guarded verb in it, and a
+#      verb after git that the hook cannot read is tried as each guarded
+#      verb. An `&` or `|` right after `<` or `>` does not split.
 # When in doubt the hook blocks: text after a `#` still counts toward a
 # block, and never toward an exemption.
 #
@@ -391,8 +395,59 @@ BEGIN { SQ = "\047"; DQ = "\042"; BS = "\\"; BT = "`"; US = "\037"
         VERBS = " push reset clean checkout restore branch switch "
         VALOPT = " -C -c --git-dir --work-tree --namespace --exec-path --super-prefix --config-env --attr-source "
         LDQ1 = "\342\200\234"; LDQ2 = "\342\200\235"; LDQ3 = "\342\200\236"
-        LSQ1 = "\342\200\230"; LSQ2 = "\342\200\231"; LSQ3 = "\342\200\232"; LSQ4 = "\342\200\233" }
-function flush() { if (cur != "") { n++; W[n] = cur; F[n] = flag } cur = ""; flag = 0 }
+        LSQ1 = "\342\200\230"; LSQ2 = "\342\200\231"; LSQ3 = "\342\200\232"; LSQ4 = "\342\200\233"
+        UN = sprintf("%c", 2)
+        AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+        ALLOW = AZ " \t-_./:=+,%~^!#@*?[]{}()<>$;&|" SQ DQ BS BT
+        SUBOK = AZ " \t-_./:=+,%~^!@*?[]$" SQ DQ BS
+        BREAKS = "(){}<>," BT }
+function unp(a, b) { UNREAD = 1; nu++; UA[nu] = a; UB[nu] = b }
+function flush(    r) {
+  if (cur != "") {
+    if (MODE == "ps" && cur == "--%") unp(POS - 3, POS - 1)
+    n++; W[n] = cur; F[n] = flag; U[n] = 0
+    for (r = 1; r <= nu; r++) if (UA[r] <= POS && UB[r] >= WST - 1) U[n] = 1
+  }
+  cur = ""; flag = 0
+}
+# Whether the content of a substitution is plain: outside quotes only words,
+# spaces and `$NAME`.
+function subok(t, mode,    k, c, q, T) {
+  q = ""; T = length(t)
+  for (k = 1; k <= T; k++) {
+    c = substr(t, k, 1)
+    if (q != "") {
+      if (c == q) q = ""
+      else if (q == DQ && ((mode == "bash" && c == BS) || (mode == "ps" && c == BT))) k++
+      continue
+    }
+    if (c == SQ || c == DQ) { q = c; continue }
+    if ((mode == "bash" && c == BS) || (mode == "ps" && c == BT)) { k++; continue }
+    if (!index(SUBOK, c)) return 0
+  }
+  return 1
+}
+# A Bash brace group at i that holds `,` or `..` and also a quote, an escape,
+# `$`, a backtick or a brace: the index of its `}`, else 0.
+function braceq(s, i,    k, c, q, hc, hq) {
+  q = ""; hc = 0; hq = 0
+  for (k = i + 1; k <= L; k++) {
+    c = substr(s, k, 1)
+    if (q != "") {
+      if (c == q) q = ""
+      else if (q == DQ && c == BS) k++
+      continue
+    }
+    if (index(" \t;&|()<>", c)) return 0
+    if (c == "}") return (hc && hq) ? k : 0
+    if (c == ",") hc = 1
+    else if (c == "." && substr(s, k + 1, 1) == ".") hc = 1
+    else if (c == SQ || c == DQ) { q = c; hq = 1 }
+    else if (c == BS) { hq = 1; k++ }
+    else if (c == "$" || c == BT || c == "{") hq = 1
+  }
+  return 0
+}
 function addq(ch) { cur = cur (ch == "#" ? BS "#" : ch) }
 function group(s, i, op, cl, mode,    j, e, depth, q) {
   q = ""; depth = 0
@@ -418,6 +473,8 @@ function dollar(s, i, mode,    d, j, e) {
   flag = 1; d = substr(s, i + 1, 1)
   if (d == "(") {
     j = group(s, i + 1, "(", ")", mode)
+    if (j > L) unp(i, L)
+    else if (!subok(substr(s, i + 2, j - i - 2), mode)) unp(i, j)
     cur = cur "$" substr(s, i + 1, j - i)
     return j + 1
   }
@@ -436,14 +493,16 @@ function dollar(s, i, mode,    d, j, e) {
   }
   return i + 1
 }
-function lex(s, mode,    i, c, d, q, j, e, k, inner, suf, pre, np, a, A) {
+function lex(s, mode,    i, c, d, q, j, e, k, inner, suf, pre, np, a, A, depth, OP, op) {
   if (mode == "ps") {
     gsub(LDQ1, DQ, s); gsub(LDQ2, DQ, s); gsub(LDQ3, DQ, s)
     gsub(LSQ1, SQ, s); gsub(LSQ2, SQ, s); gsub(LSQ3, SQ, s); gsub(LSQ4, SQ, s)
     gsub(/\\u201[cdeCDE]/, DQ, s); gsub(/\\u201[89abAB]/, SQ, s)
   }
   n = 0; cur = ""; flag = 0; q = ""; L = length(s); i = 1
+  MODE = mode; UNREAD = 0; nu = 0; depth = 0; WST = 1
   while (i <= L) {
+    POS = i; if (cur == "") WST = i
     c = substr(s, i, 1)
     if (q == SQ) {
       if (c == SQ) {
@@ -464,17 +523,29 @@ function lex(s, mode,    i, c, d, q, j, e, k, inner, suf, pre, np, a, A) {
       }
       if (mode == "ps" && c == BT) { addq(substr(s, i + 1, 1)); i += 2; continue }
       if (c == "$") { i = dollar(s, i, mode); continue }
-      if (mode == "bash" && c == BT) flag = 1
+      if (mode == "bash" && c == BT) {
+        flag = 1; k = index(substr(s, i + 1), BT)
+        if (!k) unp(i, L)
+        else if (!subok(substr(s, i + 1, k - 1), mode)) unp(i, i + k)
+      }
       addq(c); i++; continue
     }
+    # A JSON \uXXXX escape the extraction left as text stands for a character
+    # outside ASCII.
+    if (c == BS && substr(s, i + 1, 5) ~ /^u[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]$/) unp(i, i + 5)
     if (mode == "bash" && c == BT) {
       j = group(s, i, BT, BT, mode)
+      if (j > L) unp(i, L)
+      else if (!subok(substr(s, i + 1, j - i - 1), mode)) unp(i, j)
       cur = cur substr(s, i + 1, j - i - 1); flag = 1; i = j + 1; continue
     }
     if (mode == "ps" && c == "(") {
       j = group(s, i, "(", ")", mode)
+      if (j > L) unp(i, L)
+      else if (!subok(substr(s, i + 1, j - i - 1), mode)) unp(i, j)
       cur = cur substr(s, i + 1, j - i - 1); flag = 1; i = j + 1; continue
     }
+    if (mode == "bash" && c == "{" && (k = braceq(s, i))) unp(i, k)
     if (mode == "bash" && c == "{") {
       for (j = i + 1; j <= L; j++) {
         e = substr(s, j, 1)
@@ -496,15 +567,25 @@ function lex(s, mode,    i, c, d, q, j, e, k, inner, suf, pre, np, a, A) {
     if (c == "<" || c == ">") {
       if (cur !~ /^[0-9]+$/) flush()
       for (j = i; j <= L && index("<>", substr(s, j, 1)); j++) ;
-      cur = cur substr(s, i, j - i); flush(); i = j; continue
+      op = substr(s, i, j - i)
+      if ((op != "<" && op != ">" && op != ">>") || substr(s, j, 1) == "(") unp(i, j)
+      cur = cur op; flush(); i = j; continue
+    }
+    if (mode == "bash" && c == "(") { depth++; OP[depth] = i }
+    if (c == ")") {
+      if (mode == "ps" || depth == 0) unp(i, i)
+      else depth--
     }
     if (index(" \t(){}", c)) { flush(); i++; continue }
     if (c == SQ || c == DQ) { q = c; i++; continue }
     if ((mode == "bash" && c == BS) || (mode == "ps" && c == BT)) { addq(substr(s, i + 1, 1)); i += 2; continue }
     if (c == "$") { i = dollar(s, i, mode); continue }
     if (index("*?[", c)) flag = 1
+    if (!index(ALLOW, c) || (mode == "ps" && c == "@" && cur == "")) unp(i, i)
     cur = cur c; i++
   }
+  for (k = 1; k <= depth; k++) unp(OP[k], OP[k])
+  POS = L + 1
   flush()
   return n
 }
@@ -545,6 +626,68 @@ function subcmd(cnt, k,    j, w) {
   }
   return ""
 }
+# A word as one argument: quoted again when it holds a space or a tab.
+function arg(w) {
+  if (!index(w, " ") && !index(w, "\t")) return w
+  if (!index(w, DQ)) return DQ w DQ
+  if (!index(w, SQ)) return SQ w SQ
+  return w
+}
+# Whether `git <v> <rest>` could block: a cheap superset of what
+# check_segment blocks for that verb, so a reading that cannot block is not
+# judged at all (each judged reading costs many processes on Windows).
+function mayblock(v, t) {
+  if (v == "reset") return t ~ /--hard/
+  if (v == "clean") return t ~ /-[A-Za-z0-9]*f|--force/
+  if (v == "checkout" || v == "restore") return t ~ /\./
+  if (v == "branch") return t ~ /-/
+  if (v == "switch") return t ~ /main|master/
+  return 1
+}
+# The readings that fail closed (#295), from the words lex() left:
+#  - an unreadable segment (a piece not on the list): each guarded verb among
+#    its words, split again at grouping and redirection characters, the
+#    backtick and each character not on the list (and at spaces inside a
+#    substitution), gives `git <verb> <the words after it>`;
+#  - after a git word, a verb position that is not literal (an unresolved
+#    word, or one that holds or touches a piece not on the list) is tried as
+#    each guarded verb.
+function failclosed(cnt,    k, j, c, w, ns, SW, m, t, r, v, V, nv, W2) {
+  if (UNREAD) {
+    ns = 0
+    for (k = 1; k <= cnt; k++) {
+      w = W[k]; gsub(/\\u[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]/, "(", w); W2 = w; w = ""
+      for (j = 1; j <= length(W2); j++) {
+        c = substr(W2, j, 1)
+        if (index(BREAKS, c) || !index(ALLOW, c) || (F[k] && (c == " " || c == "\t"))) {
+          if (w != "") SW[++ns] = w
+          w = ""
+        } else w = w c
+      }
+      if (w != "") SW[++ns] = w
+    }
+    for (m = 1; m <= ns; m++) {
+      v = tolower(SW[m])
+      if (!index(VERBS, " " v " ")) continue
+      t = ""
+      for (r = m + 1; r <= ns; r++) t = t " " arg(SW[r])
+      if (mayblock(v, t)) emit(UN, "git " v t)
+    }
+  }
+  nv = split("reset clean checkout restore branch push switch", V, " ")
+  for (k = 1; k < cnt; k++) {
+    if (W[k] != "git" && norm(W[k]) != "git") continue
+    for (j = k + 1; j <= cnt; j++) {
+      w = W[j]
+      if (substr(w, 1, 1) != "-") break
+      if (index(VALOPT, " " w " ")) j++
+    }
+    if (j > cnt || !(F[j] || U[j])) continue
+    t = ""
+    for (r = j + 1; r <= cnt; r++) t = t " " arg(W[r])
+    for (m = 1; m <= nv; m++) if (mayblock(V[m], t)) emit(UN, "git " V[m] t)
+  }
+}
 function collapse(t) { gsub(/[ \t]+/, " ", t); sub(/^ /, "", t); sub(/ $/, "", t); return t }
 function emit(note, text,    key) {
   key = collapse(text)
@@ -563,6 +706,7 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
     s = seg
     for (pass = 1; pass <= 3; pass++) {
       cnt = lex(s, mode)
+      if (pass == 1) failclosed(cnt)
       emit("", render(cnt, 0, 1, 0))
       for (k = 1; k < cnt; k++) {
         nx = tolower(W[k + 1])
@@ -617,7 +761,7 @@ function toplevel(s,    i, c, q, depth, bt, start, L2) {
 # outside quotes, parentheses and backticks (a piece that holds more than
 # one of the first kind is also read whole).
 views_of() {
-  printf '%s\n' "$1" | sed -E -e 's/&>/>/g' -e 's/>&/>/g' -e 's/>\|/>/g' \
+  printf '%s\n' "$1" | sed -E -e 's/&>/>/g' -e 's/>&/>/g' -e 's/>\|/>/g' -e 's/<&/</g' -e 's/<\|/<</g' \
     | LC_ALL=C awk "$VIEWS_AWK"
 }
 VIEWS=$(views_of "$COMMAND") || block "the hook could not read the command (awk failed)"
@@ -636,7 +780,11 @@ if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
 fi
 while IFS=$'\x1f' read -r note view; do
   VIEW_NOTE=""
-  [[ -n "$note" ]] && VIEW_NOTE=" (cannot tell whether '$note' is git — name git literally)"
+  if [[ "$note" == $'\x02' ]]; then
+    VIEW_NOTE=" (the segment holds shell syntax the hook does not read — write the command plainly)"
+  elif [[ -n "$note" ]]; then
+    VIEW_NOTE=" (cannot tell whether '$note' is git — name git literally)"
+  fi
   check_segment "$view"
 done <<< "$VIEWS"
 

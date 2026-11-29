@@ -1132,3 +1132,138 @@ def test_more_shell_forms_that_are_safe_pass(command, tool, on_feature):
 def test_a_quoted_refspec_naming_main_blocks(command, tool, on_feature):
     result = run_hook(command, project_dir=on_feature, tool=tool)
     assert result.returncode == 2, result.stderr.decode()
+
+
+# --- #295: syntax the reader does not parse fails closed ----------------------
+# The four rows of the re-check of PR #211 (F3, F4, F6, F7) and the hidden-verb
+# class Ben added to #295. Each passed on main at 89076d2.
+
+UNPARSED_SYNTAX = [
+    "$(echo git `#(`) reset --hard",                # F3: a backtick and a comment in $(...)
+    "$(case x in x) echo git;; esac) reset --hard",  # F4: a ) with no ( inside $(...)
+    "$(echo git #\n) reset --hard",                  # F4: a comment and a newline in $(...)
+    "git<<<x reset --hard",                          # F6: a glued here-string
+    "git<&0 reset --hard",                           # F6: a glued input duplication
+    '{"git",} reset --hard',                         # F7: a quote inside a brace expansion
+    "{g\\it,} reset --hard",                         # F7: an escape inside a brace expansion
+]
+
+HIDDEN_VERB = [
+    'git {"re",}set --hard',
+    "git $(echo reset) --hard",
+    'git {"cl",}ean -fdx',
+]
+
+
+def run_encoded(command, project_dir, tool, encoding):
+    """A character outside ASCII sent raw (UTF-8) or as a JSON \\u escape."""
+    body = {"hook_event_name": "PreToolUse", "tool_name": tool,
+            "tool_input": {"command": command, "description": "test"}}
+    return run_payload(json.dumps(body, ensure_ascii=(encoding == "escaped")), project_dir)
+
+
+ENCODINGS = ["raw", "escaped"]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", UNPARSED_SYNTAX + HIDDEN_VERB)
+def test_syntax_the_reader_does_not_parse_fails_closed(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"could not read the command" not in result.stderr
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "git {re,}set --hard",
+    'git re""set --hard',
+    "git re\\set --hard",
+])
+def test_the_plain_forms_of_a_hidden_verb_still_block(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_an_unreadable_segment_names_the_syntax_in_its_message(tool, on_feature):
+    result = run_hook('{"git",} reset --hard', project_dir=on_feature, tool=tool)
+    assert result.returncode == 2
+    assert "shell syntax the hook does not read" in result.stderr.decode("utf-8")
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    'git commit -m "$(cat msg.txt)"',             # a readable substitution
+    "echo {a,b} && git status",                   # a plain brace expansion
+    "cat <<< hello",                              # unreadable, no guarded verb
+    "git $(echo status) --short",                 # a hidden verb, harmless arguments
+    "git $(echo log) --oneline -5",               # a hidden verb, harmless arguments
+])
+def test_unparsed_syntax_that_would_not_block_as_git_passes(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("encoding", ENCODINGS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "echo — push origin my-feature",
+    "echo — checkout my-feature",
+    'git commit -m "never reset --hard — use restore"',  # inside quotes: literal
+])
+def test_a_character_outside_ascii_whose_try_passes(command, tool, encoding, on_feature):
+    result = run_encoded(command, on_feature, tool, encoding)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("encoding", ENCODINGS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "echo — reset --hard",
+    "x reset --hard",          # a no-break space PowerShell reads as a space
+])
+def test_a_character_outside_ascii_beside_a_guarded_verb_blocks(command, tool, encoding, on_feature):
+    result = run_encoded(command, on_feature, tool, encoding)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_hidden_verb_with_no_refspec_is_tried_as_a_bare_push(tool, on_main):
+    result = run_hook("git $(echo status) --short", project_dir=on_main, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_an_unreadable_segment_keeps_the_force_delete_exemption(tool, repo_with_branch, gh):
+    set_pr(gh, "done-branch", tip(repo_with_branch, "done-branch"))
+    result = run_encoded("git branch -D done-branch # — merged", repo_with_branch, tool, "raw")
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_an_unreadable_segment_blocks_a_force_delete_without_its_pr(tool, repo_with_branch):
+    result = run_encoded("git branch -D done-branch # — merged", repo_with_branch, tool, "raw")
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# The splitter (#295, revision R3): an `&` or `|` right after `<` no longer
+# splits a segment. Each form whose result changes, in each direction.
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "git push <&0 origin main",    # was split at &: a bare push on a feature branch passed
+    "git push origin <| main",     # was split at |: the same
+])
+def test_a_redirection_no_longer_splits_off_a_main_target(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "git push origin <&0 my-feature",  # was split at &: a bare push on main blocked
+    "git push origin <| my-feature",   # was split at |: the same
+])
+def test_a_redirection_no_longer_splits_off_a_feature_refspec(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()

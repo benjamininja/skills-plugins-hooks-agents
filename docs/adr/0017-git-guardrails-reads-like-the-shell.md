@@ -42,6 +42,19 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   before still runs, and a block from any reading stands. So no earlier
   block can weaken, and an exemption holds only when it holds in every
   reading.
+- **The reader names what it parses, and the rest fails closed** (#295,
+  Ben's approval of the design in #295 issuecomment-7257910742 and its
+  revision issuecomment-7258040507). Outside quotes it parses: ASCII
+  letters and digits, space, tab and a fixed set of punctuation;
+  Bash and PowerShell quotes and escapes; the redirections `<`, `>`, `>>`
+  (with a file number), `&>`, `>&`, `<&`, `>|`; paired parentheses and
+  braces; brace expansion over plain text; a substitution whose content is
+  plain words and `$NAME`. A segment holding anything else is unreadable.
+  Each guarded verb among its words (split at the pieces it does not
+  parse, quotes and escapes removed) is tried as `git <verb> <the words
+  after it>`, and a block from that reading stands. After a git word, a
+  verb position that is not literal is tried as each guarded verb. The
+  test is an allowlist: there is no list of what is not parsed.
 - **A future bypass of the same kind is fixed in the reading**, not by
   adding a form to a list.
 
@@ -72,5 +85,15 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   ruleset covers these only when they push to `main`. For the local
   destructive commands (`reset --hard`, `clean -f`, `checkout .`,
   `restore .`, a force branch delete) nothing behind the hook covers them.
-- The reader is not a full shell parser: shell syntax it does not parse is
-  tracked on #295.
+- The reader is not a full shell parser, and does not try to be: syntax it
+  does not parse fails closed when it stands beside a guarded verb. The
+  cost, counted on 59,189 real shell calls before the build (#295): 7
+  would newly be refused, all of them prose carried in a command, such as
+  a heredoc of notes. The message says to write the command plainly; long
+  text goes in a file.
+- An `&` or `|` right after `<` or `>` belongs to the redirection and no
+  longer splits a segment, as in the shell.
+- Still out of reach after #295: a git name kept in a variable and run
+  later; a verb produced at run time other than by a word in the verb
+  position; and quoted text that a second shell runs, which the reader
+  reads again but does not test against its list.
