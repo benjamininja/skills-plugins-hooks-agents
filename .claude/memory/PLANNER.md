@@ -358,6 +358,18 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    worktrees folder, each with what the branch holds; and one
    sentence of rule text on where a worktree may be made, for Next
    6a's PR.
+6m. **#379 (none, owner-led): the machine's memory while the
+   sessions run.** The personal-assistant's distilled report of
+   2026-11-29, posted by the planner with what the planner checked
+   (the builders' settings file allows no plugin tool; a local-scope
+   plugin setting does not reach a builder's worktree). **Ben has
+   chosen none of its options;** the assistant asks him in its chat.
+   One finding on what the guard hooks cover is off the public page,
+   in the second draft advisory (Reference, Advisory rule), on Ben's
+   button. **Next:** when the assistant reports Ben's choice, record
+   it on #379; if he removes the plugin at the account, note in the
+   advisory that section J is closed by it, and ask the assistant
+   for the new measurement. Nothing is built.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -393,7 +405,9 @@ is green. The manager's closeout pulls wait for #352's re-proof.
 11. **Later Actions the planner writes:** #235 step 11 (remove the
     old folder; where the key file goes), after dynasty's prune and
     the Fabric clone check; #193's second ruleset, after #191 merges.
-12. The draft advisory GHSA-27j5-qx96-v8w3: the dynasty planner's
+12. The draft advisory GHSA-27j5-qx96-v8w3 (full since 2026-11-29;
+    the second one is GHSA-rmcm-hp7c-7x2x, and the manager and the
+    dynasty planner are told): the dynasty planner's
     pointer is dynasty #564 issuecomment-7239843007; no date yet.
     PR #211 merged as `e9270b6` on 2026-11-29 and the dynasty planner
     was told the same day, and told on 2026-11-29 that #295's design
@@ -570,14 +584,8 @@ a name missing from the agent list is not proof (#356).
   dropped, three of them real; a PR that is not the manager's to
   hold gets an advisory comment and a ticket only; the bypass is
   Ben's, with one line on the PR.
-- The personal-assistant's memory report (2026-11-29, by message;
-  Ben asked it for research and the planners' input): the planner's
-  input was sent the same day, and nothing is ticketed, as it asked.
-  When its distilled report comes for ticketing, post the record
-  with the planner's two facts: the builders' settings file allows
-  no mcp tool, so a builder's plugin servers are unused; and a
-  local-scope plugin setting sits in an untracked file that no
-  builder worktree has.
+- When the assistant reports Ben's choice on #379: record it there
+  (Next 6m).
 - At the plan gate of Next 6a's PR, one more button: what kind of
   queue entry a wave start is (issues/358 issuecomment-7260196237).
   Read `session-dispatch`, Before a dispatch, first.
@@ -746,6 +754,13 @@ a name missing from the agent list is not proof (#356).
   `main`; #378's hold is lifted. The stop hook ran in a builder's
   background session, by the manager's report (issues/363
   issuecomment-7260075935).
+- 2026-11-29, Ben by button in the planner's chat (#379): the first
+  draft advisory is full, and a second one holds new details of an
+  open gap from now on (issues/379, the planner's comment of that
+  day). #379 itself is the assistant's report, posted as a report.
+- 2026-11-29: Ben ticked the Action that puts the Dugout Standard
+  half of #323 on board 4 (issues/323 issuecomment-7260311491; the
+  manager's read-back is the comment after it).
 - 2026-11-29: the Dugout Standard planner's report of Ben's note on
   a wave start raised as an Action, posted as a report and kept for
   the planner's text PR (issues/358 issuecomment-7260196237).
@@ -790,7 +805,12 @@ a name missing from the agent list is not proof (#356).
   advisory GHSA-27j5-qx96-v8w3, and the public ticket gets a pointer. Read
   it fresh before each write:
   `gh api repos/benjamininja/skills-plugins-hooks-agents/security-advisories/GHSA-27j5-qx96-v8w3 --jq .description`.
-  The limit is 65,535 characters, and it stood near 62,800 on 2026-11-15.
+  The limit is 65,535 characters. **That advisory is full since
+  2026-11-29** (65,514 characters) and takes no more text. **New
+  details go in the second draft advisory, GHSA-rmcm-hp7c-7x2x,**
+  made that day on Ben's button (issues/379, the planner's comment);
+  read it the same way, by its own id, and write the whole text back.
+  Its section J is the finding of #379.
 - **Briefs:** nothing under `.claude/` in a builder brief. The proof line
   `pre-commit run --from-ref origin/main --to-ref HEAD` is the manager's,
   at re-proof.
