@@ -31,8 +31,13 @@ and merge words keep Ben's word.
    running (see Waiting). On GREEN: post part 2, ask Ben's merge word
    by button in this chat at `64d5c5a`; merge pinned; notice (the
    owner-queue mod moves) to the dynasty side and the planner; pulls;
-   close out `t324-staged`; tell the planner at that merge (it lifts
-   #334's hold; #334 takes the next turn on the mod's file). #262's mod
+   close out `t324-staged`; tell the planner at that merge; then
+   **dispatch #111 at once** (high; Ben's go of 06:42; Ben's order by
+   button here: Right after #348, ahead of #334 and #262; brief issues/111
+   issuecomment-7255701228 with the move-at-clear bullet and the
+   #262-tracking sub-bullet parked, issuecomment-7256888190). Ben has
+   followed up on #111 slipping more than once: it does not slip
+   again. #334 waits for #111's PR. #262's mod
    half is NOT dispatched: held on Ben's button (label and Held line on
    #262), behind #354's find-out. When it is unheld, its brief gets the
    planner's added line (check whether a compact in the desktop app
@@ -54,9 +59,9 @@ and merge words keep Ben's word.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
-6. **One-writer line on the mod's file**, after #348: #334 (its hold
-   lifted by the planner at #348's merge), #262 mod half (held behind
-   #354), #111 (high, Ben's Go of 06:42), #350, #185, #343, #344, #347,
+6. **One-writer line on the mod's file**, after #348: #111 (high, Ben's
+   Go of 06:42 and his order), then #334, #262 mod half (held behind
+   #354), #350, #185, #343, #344, #347,
    then #351's build once briefed. #225 and #345 are held behind #351's
    design (its find-out done, issues/351 issuecomment-7256317644; the
    planner's machine facts at issuecomment-7256480750). One bullet of
@@ -70,8 +75,8 @@ and merge words keep Ben's word.
 
 ### Waiting
 
-- On Ben, in the queue: nothing of the manager's. The #258 Action is
-  ticked by Ben: it leaves once the planner records it on #258.
+- On Ben, in the queue: nothing; the queue is empty (the ticked #258
+  entry removed at this state-back, on the planner's word).
   Done: #182's old branch, deleted by Ben (local 07:29:57, remote
   07:36:33, issues/175 issuecomment-7256672436). #349 and #354's
   refused calls answered by button here (below); entries removed.
@@ -111,7 +116,7 @@ outside the folder 2.
 
 ### Peers
 
-Tools-central-planner (new id `366d5941-0dea-466b-a08f-ea90f77ab339`
+Tools-central-planner (new id `39d5ae79-2e67-480c-9def-187bfc12eff5`
 since its clear of 2026-11-29), dff-central-planner
 (`8387f534-64b1-46c0-9b0c-9ea43fce74e5`), dff-central-builder-manager
 (not running at this prep), personal-assistant, dugout-standard-planner.
@@ -136,6 +141,9 @@ Reach by name with ListAgents.
   closeout.py dry run then `--apply`, `claude rm <short id>`; then the
   pulls, with a notice first when a gate or the owner-queue mod moves.
 - Dispatch from the PowerShell tool with no `2>&1`.
+- `venv: no` in a brief means `-NoSetup` on the dispatch (dispatch.md
+  step 6); missed once for `t354-role` on 2026-11-29, which led to a
+  wrong claim on #349 that Ben had to re-answer.
 - Never `cd` into a worktree (slipped once on 2026-11-29, corrected at
   once).
 - Long state text goes through the Write tool, not a shell heredoc.
