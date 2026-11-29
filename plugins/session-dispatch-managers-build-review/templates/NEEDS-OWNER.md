@@ -31,9 +31,11 @@ Format:
   command, written exactly as it is run. The pane copies it whole.
 - Steps are numbered `1.`, `2.`, `3.` inside the Steps field. The pane
   draws one step per row, with that step's Copy buttons under it.
-- `- Session: <id>` is optional: the id of the session that acts on
+- `- Session: <id>` is required: the id of the session that acts on
   the answer, which gets it. For a builder's park that is the manager,
-  who relays it. `/owner id` prints a session's id.
+  who relays it. `/owner id` prints a session's id. The queue CLI
+  refuses an entry with no `Session:` line or an empty one; the pane
+  still reads an older entry without one.
   - A `/clear` gives a session a new id; a compaction keeps it. The
     named session sends the manager its new id, and its entries are
     re-keyed (`references/parking.md`, "The Session line
