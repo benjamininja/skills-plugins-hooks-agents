@@ -9,11 +9,11 @@ state.
 
 ### Saved
 
-2026-11-29 about 18:40 UTC, by Tools-builder-manager, session
+2026-11-29 about 18:20 UTC (after the compact), by Tools-builder-manager, session
 `302e1e76-aab9-411e-8e7a-eefa885dab0d` (Ben invoked session-dispatch in
 it), at a boundary prep on Ben's word: **a compact** (the id survives;
-session-dispatch stays armed). Compacts since the last clear: 2 after
-this one (the next boundary after a third is a clear).
+session-dispatch stays armed). Compacts since the last clear: 2 (the
+next boundary after a third is a clear).
 `origin/main` is at `0f12748` (#375). **Pulls to `0f12748` wait for
 #352's reproof** (notice first: session-dispatch text changed). Both
 checkouts were pulled to `770bcb6` at about 17:50 UTC, notice first (hook moved: #369) and heads
@@ -57,7 +57,8 @@ waits and no count lines on #360.
    planner's read, Ben's word.
 5. **Board 4 set up** and read back (issues/357 issuecomment-7259904414).
    Ben's group-by done (ticked). The
-   Dugout Standard half of #323 is Ben's hand step; the planner queues it.
+   Dugout Standard half of #323: Ben added it by hand, read back (80 items)
+   and recorded at issues/323 issuecomment-7260351635; entry removed.
 6. **Hook line:** #295 `t295-reader` (session 0297c772-e9a2-43ab-8fdb-9dbfc957934e)
    building on Ben's design; re-proof at high with the extra inputs
    (see issues/295 issuecomment-7257949311). **#289 timing table** owed
