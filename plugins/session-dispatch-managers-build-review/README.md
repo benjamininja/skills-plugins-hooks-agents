@@ -285,7 +285,11 @@ prints nothing, whatever the git config says (lines that hold no content, a
 line-ending flag with an empty diff or a deleted tracked file, are
 restored first), the worktree is not locked, its HEAD can be read, no
 folder link in it points out, and, on Windows, nothing in it is open.
-There is no force option.
+One lock it releases itself, as the last step before the removal: a
+stale session lock, whose reason is exactly `claude session <name>
+(pid <n>)` for that worktree and whose process is no longer running.
+Every other lock, a running process with that id, or a process check
+that cannot tell, is refused. There is no force option.
 Everything it refuses is printed as one list for the owner's queue and
 left where it is.
 
