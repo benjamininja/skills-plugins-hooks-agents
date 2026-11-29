@@ -30,12 +30,12 @@ and merge words keep Ben's word.
    running (see Waiting). On GREEN: post part 2, ask Ben's merge word
    by button in this chat at `64d5c5a`; merge pinned; notice (the
    owner-queue mod moves) to the dynasty side and the planner; pulls;
-   close out `t324-staged`; then dispatch #262's mod half (medium; Ben's
-   Go of 06:42 in the pane, recorded on #262; ask a button here before
-   the dispatch; brief issues/262 issuecomment-7255685305, plus the
-   planner's added line: the builder checks, before relying on it,
-   whether a compact in the desktop app reports source compact, and
-   parks if it cannot tell). On FAIL:
+   close out `t324-staged`; tell the planner at that merge (it lifts
+   #334's hold; #334 takes the next turn on the mod's file). #262's mod
+   half is NOT dispatched: held on Ben's button (label and Held line on
+   #262), behind #354's find-out. When it is unheld, its brief gets the
+   planner's added line (check whether a compact in the desktop app
+   reports source compact, park if it cannot tell). On FAIL:
    post, back to the builder.
 2. **Live clone pull to `ee2e22c` or later**, owed since #341 merged
    (session-rules moved; notice sent to both planners, the dynasty
@@ -56,8 +56,9 @@ and merge words keep Ben's word.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
-6. **One-writer line on the mod's file**, after #348: #262 mod half,
-   #334, #111 (high, Ben's Go of 06:42), #350, #185, #343, #344, #347,
+6. **One-writer line on the mod's file**, after #348: #334 (its hold
+   lifted by the planner at #348's merge), #262 mod half (held behind
+   #354), #111 (high, Ben's Go of 06:42), #350, #185, #343, #344, #347,
    then #351's build once briefed. #225 and #345 are held behind #351's
    design (its find-out done, issues/351 issuecomment-7256317644; the
    planner's machine facts at issuecomment-7256480750). One bullet of
@@ -99,7 +100,8 @@ and merge words keep Ben's word.
 | `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
-| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348, #341 |
+| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
+| `t354-role` | #354 | medium | `0ecd06a4-2b0d-4bb5-9545-09d547fabeaa` | none (read-only) | find-out running; engine types copied to its builder-state; read two claims on its link |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
 blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
