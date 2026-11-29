@@ -12,34 +12,35 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 17:50Z, in the first turn after the
-clear: the design session on #376 has started, Ben confirmed the
-reading and asked for research before point 3; two research reads run.
+Last state-back: 2026-11-29, about 18:10Z: the research for #376 is
+posted and the two other planners are asked for input; #378 is filed
+and briefed, held behind PR #375, on Ben's button.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 17:50Z, by session
+2026-11-29, about 18:10Z, by session
 d2041ce9-507c-4a06-acc0-d6f094ef821f, the session after the second
-clear of that day. The count of compacts since the clear is 0. The
-Tools manager has this id (sent by the app's id for its title;
-queued, not confirmed read). **Two background tasks run, both
-read-only subagents of the planner for #376:** one reads practice
-outside the project on a second, independent review (the web); one
-tallies this repository's review record on the 44 builder PRs merged
-2026-11-15 to 2026-11-29 (`gh` reads). Each returns a report to the
-planner and writes nothing. No button is open. Ben's queue held no
+clear of that day. **This save is the prep for a compact,** on Ben's
+ask in the planner's chat at about 18:10Z; after it the count of
+compacts since the clear is 1. The
+Tools manager has this id. No background task runs: the two research
+reads for #376 are back, checked and posted, with the tally's rows
+(issues/376 issuecomment-7260150572 and the comment after it). No
+button is open. Ben's
+queue held no
 Decision at this save, and one Action, ticked: the stop check's
 settings entry (#363), the manager's entry. Both central checkouts
 are at `770bcb6`; `main`'s last run is green there. This block is
 whole: older blocks are in this file's git history.
 
 **Start here:** the design session on #376 with Ben (Next 6k) is
-open and waits on the two research reads. If a compact or a clear
-cut them off, read issues/376 issuecomment-7259958507 for where it
-stood, and start the reads again only if no findings comment follows
-it. The open PRs were read at this save and stand unchanged: #352 at
+open and waits on the input of the dynasty planner and the Dugout
+Standard planner, each asked for one comment on #376 and one line
+with its link. When both are in, or Ben says not to wait: the
+planner's critical analysis, then the button on point 3. The open
+PRs were read at 17:45Z and stood unchanged: #352 at
 `3e11979`, #372 at `3516fd2`, #375 at `e01a694`, each `CLEAN` with
 its checks passed.
 
@@ -316,12 +317,24 @@ its checks passed.
    between safety and token cost, and the edges between them) before
    his button. The count put to him: 44 builder PRs in two weeks, all
    with code; 3 at tier high, 18 at medium or high, 27 that keep his
-   word by path. **Now:** the two research reads (Saved); then one
-   findings comment on #376 and one message to the dynasty planner
-   and one to the Dugout Standard planner, each asking for input on
-   the ticket; then the analysis and the button on point 3, and the
-   other seven points one at a time, in this order: 4, 7, 2, 6, 1, 5,
-   8. The research covers all eight. **Then:** Revision 3 of
+   word by path. **The findings are posted** (issues/376
+   issuecomment-7260150572), checked by the planner: this
+   repository's tally (43 PRs counted: 27 blocking findings on 11
+   PRs, all fixed; 22 of the 27 on the 9 PRs of 600 lines or more;
+   by tier 3 of 3 high, 5 of 15 medium, 3 of 19 low; 2 known bugs a
+   review missed) and outside practice in seven topics with its
+   sources. **Both other planners are asked** (2026-11-29, sent by
+   the app's id, queued) for one comment on the ticket on seven
+   points. **Now:** when their input is in, the planner's critical
+   analysis (best practice found, the simplest design, the long-term
+   point between safety and token cost, the edges), then the button
+   on point 3, and the other seven points one at a time, in this
+   order: 4, 7, 2, 6, 1, 5, 8. To weigh in the analysis: size is
+   known only at re-proof and tier before the build; no source lets
+   an author lower a review class; no example of a safety review
+   that is recommended yet off by default; a cold second read raises
+   findings and disagreements together; ruling by a check against
+   the code, never by overlap. **Then:** Revision 3 of
    ADR-0015, written as the answers land; the planner's own PR for
    the ADR and
    `references/code-review.md`, with Ben's word. Count the cost on
@@ -329,6 +342,21 @@ its checks passed.
    one-reviewer rule stands until that merges. The Dugout Standard
    planner has the ticket's link; the three planners get the merge
    commit.
+6l. **#378 (medium, held): `closeout.py` sweeps loose local
+   branches of merged PRs.** Filed from the personal-assistant's
+   report of 2026-11-29, counted again by the planner: 71 local
+   branches, 61 held by no worktree, 54 of them the head of a merged
+   PR, 59 not builders' branches, 18 added in the last week. **Ben's
+   answer, by button in the planner's chat: the script sweeps them**
+   (the answer and the brief: issues/378 issuecomment-7260117250).
+   Held behind PR #375, which changes the same script: lift when it
+   merges and tell the manager, who asks Ben's go. Its PR keeps Ben's
+   word, and the first apply run is on his word. **Still owed, the
+   planner's:** Ben's ruling, one by one, on the seven odd branches
+   and on the worktree of branch `owner-queue-060` outside the
+   worktrees folder, each with what the branch holds; and one
+   sentence of rule text on where a worktree may be made, for Next
+   6a's PR.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -421,6 +449,9 @@ assistant and was corrected in the next message.
 - On the manager, for #363: the count of the ten briefs, and the
   check that a Stop hook runs in a background session, once Ben has
   added the entry.
+- On the dynasty planner and the Dugout Standard planner: one
+  comment each on #376 (asked 2026-11-29); from the Dugout Standard
+  planner also the link of its half of #323.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -519,13 +550,13 @@ a name missing from the agent list is not proof (#356).
   subagent line into Next 6a's PR, or drop it.
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
-- Board 4 is set up and its grouping is ticked (Next 6e). Still
-  due: ask the Dugout Standard planner once which issue is its half
-  of #323, in the same message that asks its input on #376, and
-  write that Action.
-- When both research reads for #376 are back: check each report
-  against its sources and the record, post one findings comment on
-  #376, and ask the two other planners for input there.
+- Board 4 is set up and its grouping is ticked (Next 6e). The Dugout
+  Standard planner was asked once, on 2026-11-29, which issue is its
+  half of #323; when it answers, write that Action.
+- When both planners' comments are on #376: the analysis and the
+  button on point 3 (Next 6k). Do not ask either planner again
+  unless Ben does; if Ben says not to wait, go on without.
+- When PR #375 merges: lift #378 and tell the manager (Next 6l).
 - When PR #352 merges: also lift #374 (Next 6j).
 - The stop check's Action (#363) is in the queue file and ticked.
   What is left is the manager's: the check at its next builder that
@@ -682,6 +713,10 @@ a name missing from the agent list is not proof (#356).
   On point 3 he decided nothing and asked for research, the
   planners' input and a critical analysis first (issues/376
   issuecomment-7259958507).
+- 2026-11-29, Ben by button in the planner's chat (#378):
+  `closeout.py` sweeps the loose branches of merged PRs; the
+  planner's ruling with it: `Tier: medium`, held behind PR #375
+  (issues/378 issuecomment-7260117250).
 
 ## Reference
 
