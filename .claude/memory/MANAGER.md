@@ -68,12 +68,15 @@ waits and no count lines on #360.
    at most two builders are testing, after the #289 table.
 8. **#363** stays open for the count: the brief line of
    issuecomment-7258333936 goes into the next ten briefs whose builder
-   runs the review (4 of 10 used). Check the Stop hook runs at the first
+   runs the review (5 of 10 used; t360 is the 5th). Check the Stop hook runs at the first
    builder after Ben's settings line.
 9. **One-writer line on the mod's file:** #372 now, then #334, #351's
    build (high; Ben's go), #262's mod half, #350, #185, #343, #344, #347.
    A PR that changes `tools/reproof.py` keeps Ben's word.
-10. **#360**: no dispatch until the planner brings Ben's button.
+10. **#360** (`t360-stalelock`, medium, Ben's go by button 17:05 UTC):
+    building on the planner's brief (issues/360 issuecomment-7259379668).
+    Merge keeps Ben's word (plugin script and session-dispatch text);
+    shares the plugin version line with #352 and #372.
 11. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
@@ -100,6 +103,7 @@ waits and no count lines on #360.
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `06b7bc9` | answering F7 |
+| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | none yet | building |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | #362 at `26ee287` | reproof running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof after #362 |
 
