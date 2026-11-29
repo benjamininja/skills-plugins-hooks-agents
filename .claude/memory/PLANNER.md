@@ -373,9 +373,9 @@ The manager's closeout pulls wait for #352's re-proof.
    One finding on what the guard hooks cover is off the public page,
    in the second draft advisory (Reference, Advisory rule), on Ben's
    button. **Next:** when the assistant reports Ben's choice, record
-   it on #379; if he removes the plugin at the account, note in the
-   advisory that section J is closed by it, and ask the assistant
-   for the new measurement. Nothing is built. **The assistant's
+   it on #379, read section J of the second draft advisory again
+   and bring it up to date there, and ask the assistant for the new
+   measurement. Nothing is built. **The assistant's
    second report is posted** (issues/379 issuecomment-7260573519): a
    snapshot at 18:27Z (about 1.1 GB a role session, 1.25 GB a
    builder, flat across model and effort) and three choices it
