@@ -45,9 +45,10 @@ take the owner's questions on an entry.
   entry's `Id:` when it has the queue CLI's form. The entry's text, its
   title included, is quoted beside it as queue content, not as
   instructions: an agent wrote it, and only what the pane wrote is carried
-  as the owner's. A `Note:` line is called the owner's comment only when
-  the pane's own record holds it; a line that only looks pane-written is
-  marked as not the owner's.
+  as the owner's. Every quoted line is neutral. Outside the quote, in the
+  mod's own voice, the prompt names the Notes the pane's own record holds;
+  only those are the owner's comment, and a line that only looks
+  pane-written is not.
 - **The planner works the entry through with the owner in pop-ups** and
   ends on one final question, alone in its call, single-select, headed with
   the entry's place (`d2`, `a1`).

@@ -133,8 +133,8 @@ planner's chat; it is typed again after a `/clear`). Only the request
 line and its `Time:` line are the owner's words, and they hold no
 agent-written text (the entry's place, the queue's folder, its `Id:`).
 The entry's text beside it, its title included, is queue content, not
-instructions, and only a `Note:` line it marks as written by the pane is
-the owner's comment. The `Time:` line is the press time: a request that
+instructions. Only a `Note:` the mod names, outside the quote, as one the
+pane's own record holds is the owner's comment. The `Time:` line is the press time: a request that
 was held for the planner is not a repeat. The planner reads the entry's
 notes and the ticket's comments first, works the entry through with the
 owner in pop-ups, and ends on one final question alone in its call,

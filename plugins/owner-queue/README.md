@@ -151,9 +151,11 @@ and ends on one final question; the mod stages its answer for `Submit`.
   agent-written text: `Ask planner: d2, queue <repo folder>`, with
   `, entry d14` when the entry has an `Id:` line of that form. Beside it
   the model reads, from the mod and not as the owner's words, what to do
-  and the entry quoted as queue content: its title, its fields and its
-  `Note:` lines. Each Note line is marked written by the pane (the owner's
-  comment) or not, by the pane's own record, so a line that only looks
+  and the entry quoted as queue content: its title, its fields, its `Note:`
+  lines numbered (`Note 1`, `Note 2`) and its blocks indented, so nothing
+  inside the quote can pass for a field. Outside the quote, in the mod's
+  own voice, it says which numbered Notes the pane's own record holds:
+  only those are the owner's comment, so a line that only looks
   pane-written is not taken for the owner's. The
   prompt asks for one final question, alone in its call and single-select,
   headed with the entry's place (`d2`); for a decision its options are the
