@@ -12,155 +12,125 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-28, at a prep for a clear Ben asked for. A
+Last state-back: 2026-11-29, at a prep for a clear Ben asked for. A
 clear gives this planner a new queue id: send it to the peers.
 
 ## Current
 
 ### Saved
 
-2026-11-29, kept current between preps. The session is still
-ad27c4f7-ccae-4f9d-aab0-2be31444a3f3: the start line was typed on
-2026-11-29 into the same session, so no clear took place and no new id
-was sent. Compacts since the last clear: 1. A clear gives a new id, to
-be sent to the five peers first thing. This block is whole: older
-blocks are in this file's git history.
+2026-11-29, at a prep for a clear Ben asked for. The saving session
+is ad27c4f7-ccae-4f9d-aab0-2be31444a3f3; the clear gives a new id.
+**First step after the clear: send the new id to the manager**, since
+two queue entries carry the old one (Next 1), and to the other peers.
+Compacts since the last clear: 1 (the clear sets it back to 0). No
+background task matters: a local test run of PR #341's branch was
+left running and is not a gate. This block is whole: older blocks are
+in this file's git history.
 
 ### Next
 
-1. **PR #341, the text PR of #183** (Ben's go of 2026-11-28 13:13;
-   branch `docs/assistant-queue-183`, head `2b0844d`). It holds the
-   assistant's own queue in its role file, one sentence in
-   `session-rules` Parking, the two advisories from PR #336's read,
-   the README line of #204 and the version line at 0.7.2. Security
-   review: no findings. CI was running at this save. **Owed:** after
-   PR #338 merges, take main in (the version line conflicts) and set
-   the line; then ask the dynasty planner's read of that head; then
-   Ben's merge word as a queue entry. The local full-suite run was
-   left running in the background and is not a gate: CI is.
-   - **PR #338** (replaces #182, #175; head `22beb8a`): both reads
-     are on the PR, no breach (the planner's pull/338
-     issuecomment-7255518445; the dynasty planner's
-     issuecomment-7255580159). The manager re-proves, then writes
-     Ben's merge word entry and the Action for his two template
-     lines. When it merges: close PR #182 as replaced; take main into
-     PR #341; file the follow-up ticket for PR #182's advisories F1,
-     F3, F4 and F5 with the dynasty planner's two notes (the word
-     exact has two senses; see its comment).
-   - **PR #339 merged** (`e4b82c3`, #337): the README line left #337
-     and is in the #183 PR (pull/339 issuecomment-7255518792). Check
-     #337 is closed.
-   - **#188 is ruled and closed** (issues/188
-     issuecomment-7255837092). Its split: #342 (low, parse.ts), #346
-     (low, held behind #342), #343 (medium), #344 (low), #345
-     (medium, after #225), #347 (medium), the last four held in the
-     one-writer line. Folded: #142, #234, #185. **Ben's answers of
-     2026-11-29 06:42:** finding 9, Require it, filed as #349 (low,
-     gate text, outside the line); finding 10, one button per entry,
-     filed as #350 (low, held after #111). **Open with Ben: the
-     stable `Session:` name.** His Note asks for a boundary file in
-     an expected folder, written at the prep and consumed at the next
-     start. The planner's answer (issues/188 issuecomment-7256032581)
-     recommends designing it after #111, as an owner-led ticket, with
-     the file holding the hand-over only and no state. The corrected
-     entry is sent to the manager. On his answer: open that design
-     ticket (now or after #111), or none.
-   - **#340** and **#342** are dispatched under the trial
-     (`t340-c4row`, `t342-parse`). `t324-staged` also edits
-     `parse.ts`, so whichever of #324 and #342 merges second takes
-     main in first (issues/342 issuecomment-7255872704). The three
-     #188 Decisions are in the queue file, by the manager's report.
-   - **#235:** Ben chose Remove the ten; the manager's. After it and
-     dynasty's prune: write the Action for step 11.
-   - **#43:** Ben chose Hold; the briefs of #51, #52 and #53 take the
-     vendored updates with them.
-   - **Queue, 2026-11-29:** Ben ticked the relink Action (#235) and
-     the hand copy Action (#217), both checked on disk and recorded.
-     **#258:** Ben chose Adopt with fixes on 2026-11-29. The
-     personal-assistant revised the short form and wrote the detail
-     file (both drafts in its folder of root); the planner read the
-     short form whole. The adoption Action is sent to the manager:
-     a session Ben starts in his private repository makes the change
-     by branch and PR and runs the stale-copy sweep (issues/258, the
-     planner's comments of 2026-11-29). When that session reports the
-     merge: record it on #258.
-   - Two Decisions sent to the manager on 2026-11-29, check the file
-     holds them: the go for #262's mod half and the go for #111.
-2. **The owner-queue lane, one writer at a time on the mod's file.**
-   PR #326 merged on 2026-11-29 (squash `4ca097d`). **#324 is lifted**
-   (issues/324 issuecomment-7255535352) and goes first, since it is
-   ready. **Both briefs have Ben's go** (pane, 2026-11-29 06:42):
-   #262's mod half (issues/262 issuecomment-7255685305, medium, after
-   PR #348) and #111 (issues/111 issuecomment-7255701228, high, after
-   the mod half's PR). The manager dispatches each in its turn. The
-   line's order: #324 (PR #348; the planner ruled on 2026-11-29 that
-   a staged option whose text changed is not written, added to that
-   PR before the merge, issues/324 issuecomment-7255913783), #262's
-   mod half, #334 (lifted after the mod half's PR), #111, #350, #185,
-   #225, #345, #343, #344, #347; the planner lifts each hold in its
-   turn. Check
-   #185's three questions of 2026-11-14 before its brief. The store
-   crossing #111's brief asks for is confirmed (issues/111, the
-   planner's comment of 2026-11-29).
-3. (PR #182's replacement is PR #338, in Next 1.)
-4. **Owed briefs:** #220 (medium, Ben's go of 2026-11-15; read B8 of
+1. **Read the queue file. Two entries of this planner's were open at
+   the save:**
+   - **Action, #258:** Ben starts a session in his private repository
+     and pastes one prompt; it adopts the short form of the
+     preferences file by branch and PR and runs the stale-copy sweep
+     (issues/258, the planner's comments of 2026-11-29). When that
+     session or Ben reports the merge: record it on #258.
+   - **Decision, a stable name on the `Session:` line (#188):
+     answered** by button in the planner's chat on 2026-11-29 (One
+     design, both held). The manager is told the entry can leave.
+2. **PR #341, the planner's text PR for #183** (branch
+   `docs/assistant-queue-183`, head `db369eb`, main taken in after PR
+   #338). The dynasty planner's read of that head is asked. When it is
+   on the PR: tell the manager, who re-proves and writes Ben's merge
+   word entry. A new commit needs a new read.
+3. **PR #348 (#324), head `64d5c5a`:** the builder added the check the
+   planner ruled on (a staged option whose text changed is not
+   written; issues/324 issuecomment-7255913783). **Owed: the
+   planner's read of that head against the ruling**, posted on the
+   PR. Its merge keeps Ben's word. When it merges the manager
+   dispatches #262's mod half (Ben's go of 2026-11-29 06:42).
+4. **File the follow-up ticket for the re-proof rule text:** PR #182's
+   advisories F1, F3, F4 and F5 (pull/182, the two review comments),
+   PR #338's F1 (the drift check counts the `scripts/reproof.py`
+   template line as a lasting difference; pull/338
+   issuecomment-7256099863) and the dynasty planner's two notes
+   (pull/338 issuecomment-7255580159: the word exact has two senses).
+   PR #338 merged as `c73b8b2`; PR #182 is closed as replaced.
+5. **#351, session continuity across a clear** (medium; Ben's choice
+   of 2026-11-29). The lead candidate is Ben's boundary file in an
+   expected folder, written at the prep and consumed at the next
+   start; it holds the hand-over only, never state. Its read-only
+   find-out is the manager's to dispatch on Ben's go. When the
+   finding is posted: grill the design with Ben (the `grilling`
+   skill), then write the build brief, which says what becomes of its
+   children #225 and #345 (both held behind it).
+6. **The one-writer line on the mod's file**
+   (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
+   #348), #262's mod half (brief issues/262 issuecomment-7255685305,
+   Ben's go), #334 (held; lift after the mod half's PR), #111 (brief
+   issues/111 issuecomment-7255701228, Ben's go; the store crossing
+   is confirmed), #350 (Accept recommended button, held), #185 (check
+   its three questions of 2026-11-14 before its brief), #343, #344,
+   #347 (all held), then #351's build. The planner lifts each hold in
+   its turn. Outside the line: #342 (parse.ts, dispatched as
+   `t342-parse`; it and #324 both edit `parse.ts`, so the second to
+   merge takes main in), #346 (held behind #342), #349 (low, the
+   queue tool requires a `Session:` line; a gate text, so the dynasty
+   planner reads it and the merge keeps Ben's word), #340 (low,
+   dispatched as `t340-c4row`).
+7. **Owed briefs:** #220 (medium, Ben's go of 2026-11-15; read B8 of
    #217 with it). #191's, #192's and #203's briefs cite ADR-0018 and
-   take #190's leftovers (issues/190 issuecomment-7244329463).
-5. **2026-12-12, buttons to Ben:** (a) the trial line of #300 (low and
-   haiku dispatch without a go since 2026-11-28): post the manager's
-   count on #300 and ask whether it becomes standing, runs again or
-   ends; (b) one `usage.py tags` run for #317 (PR #322), compared on
-   #317 with #263's figures; (c) the re-measure of #262 (PR #336
-   merged 2026-11-28, squash `4d92356`) and, with it, model and effort
-   per role (#258).
-6. **#323** (owner-led): the wave manager trial in Dugout Standard:
+   take #190's leftovers (issues/190 issuecomment-7244329463). The
+   briefs of #51, #52 and #53 take the vendored skill updates with
+   them (Ben chose Hold on #43).
+8. **2026-12-12, buttons to Ben:** (a) the trial line of #300 (low
+   and haiku dispatch without a go since 2026-11-28): post the
+   manager's count on #300 and ask whether it becomes standing, runs
+   again or ends; (b) one `usage.py tags` run for #317 (PR #322),
+   compared on #317 with #263's figures; (c) the re-measure of #262
+   (PR #336 merged 2026-11-28) and, with it, model and effort per
+   role (#258).
+9. **#323** (owner-led): the wave manager trial in Dugout Standard:
    the first 10 merged builder PRs there, or 2026-12-31. Then one
    `usage.py` run on Ben's word, the figures on #323 and a button.
-   Its set-up steps are on Dugout issue 49 and reach Ben in the
-   Dugout planner's chat.
-7. Reads and rulings as they post: **#337** (low, `token_check.py`,
-   dispatched as `t337-tokencheck`; with the README line its PR keeps
-   Ben's merge word); #289 step 1; #295's design (parks with Ben).
-8. The draft advisory GHSA-27j5-qx96-v8w3: the dynasty planner's
-   pointer is dynasty #564 issuecomment-7239843007; no date yet. Tell
-   it when PR #211 merges and when #295's design is approved. No
-   detail of an open gap goes on any public record.
-9. The older list: the ADR index sentence; #167. Later Actions the
-   planner writes: #193's second ruleset after #191 merges.
+10. **Later Actions the planner writes:** #235 step 11 (remove the
+    old folder; where the key file goes), after dynasty's prune and
+    the Fabric clone check; #193's second ruleset, after #191 merges.
+11. The draft advisory GHSA-27j5-qx96-v8w3: the dynasty planner's
+    pointer is dynasty #564 issuecomment-7239843007; no date yet.
+    Tell it when PR #211 merges and when #295's design is approved.
+    No detail of an open gap goes on any public record.
+12. The older list: the ADR index sentence; #167.
 
-**Rules learned, kept:** a `tools/` ticket whose proof is pytest says
-`venv: light`, never `no`. The tier review of 2026-11-28 ruled all 14
-tickets with no build tier; every ruling is on its ticket (closed:
-#148, #112, #247, #190, #243).
+**Rules learned, kept.** A `tools/` ticket whose proof is pytest says
+`venv: light`; a ticket whose proof is the plugin's own test command
+says `venv: no`. A ruling that only narrows what is written, in the
+safe direction, is the planner's; a choice with two defensible answers
+is Ben's, by button. The tier review of 2026-11-28 and the split of
+#188 on 2026-11-29 are on their tickets.
 
 ### Waiting
 
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On Ben, in the queue file at this save: the two open Actions of
-  Next 1. The four Decisions are answered.
-- Coming later for Ben, no entry yet: the two template lines and the
-  merge word for PR #182's replacement (after its builder's push);
-  the merge word for PR #211 (the manager writes it when its hook
-  tests are in); #235 step 11; #193's second ruleset.
-- Not on Ben: PR #326 (his word is given for `d3f4d10`).
-- On the manager: PR #326's re-proof and merge; the builders
-  `t175-fix` and `t337-tokencheck`; the dispatch of #188's re-check;
-  the removal of the ten worktrees (#235).
-  The manager's report of 2026-11-28: its dispatch of #188 was
-  refused by its permission check, so that dispatch and the removal
-  come first after its own clear. Both the manager and this planner
-  get new ids at their clears: take the manager's new id from its
-  message or from the session list before sending.
-- On the personal-assistant (cleared on 2026-11-28; its next session
-  sends a new id): B6 of #217 and the per-role reading of #258, both
-  on Ben's ask only; a read-back at its first real set of a number
-  field (issues/329 issuecomment-7243651599). Choice 4 of #217 is
-  confirmed and the short form is refreshed.
-- On the dynasty manager, passed on by the dynasty planner on
-  2026-11-29: the Daily Run read of #193, and step 10 and the prune
-  of #235. The look subagent of #247 landed in dynasty (its PR 653).
+- On Ben, in the queue file at this save: the adoption Action of #258.
+- Coming later for Ben, no entry yet: the merge words for PR #341
+  (after the dynasty planner's read and the re-proof), PR #348 (after
+  the planner's read and the re-proof) and PR #211 (the manager
+  writes it when its hook tests are in); the grill of #351 (after its
+  finding); #235 step 11; #193's second ruleset.
+- On the manager: the re-proofs of PR #348 and PR #341; the
+  dispatches of #351's find-out, #262's mod half, #111 and #349 in
+  their turn; the builders `t340-c4row` and `t342-parse`.
+- On the dynasty planner: its read of PR #341 at `db369eb`.
+- On the dynasty manager, passed on by the dynasty planner: the Daily
+  Run read of #193, and step 10 and the prune of #235.
+- On the personal-assistant: B6 of #217 and the per-role reading of
+  #258, both on Ben's ask only; a read-back at its first real set of
+  a number field (issues/329 issuecomment-7243651599).
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
 - Builders dispatched after 2026-11-28 09:41 may read docs.github.com
   (one WebFetch allow rule Ben added by hand; issues/328
@@ -168,22 +138,27 @@ tickets with no build tier; every ruling is on its ticket (closed:
 
 ### Peers
 
-Ids of 2026-11-28, each as that session reported it after its own
-clear unless said. dff-central-planner
-8387f534-64b1-46c0-9b0c-9ea43fce74e5 (new on 2026-11-29); personal-assistant
-db3a19a7-8572-4e0a-84a0-226b42a747c3 (new on 2026-11-29); dugout-standard-planner
-b5f4cf26-115a-4e01-b766-e8504c065057; Tools-builder-manager
-0e714f8a-9e39-453b-aa53-f3f91e9431ec; dff-central-builder-manager
-10ea8a98-91e0-445b-bef3-77cb005def21.
+Ids as last reported; check by name with the session list before a
+first send, since several sessions were cleared on 2026-11-29.
+dff-central-planner 8387f534-64b1-46c0-9b0c-9ea43fce74e5 (2026-11-29);
+personal-assistant db3a19a7-8572-4e0a-84a0-226b42a747c3 (2026-11-29);
+Tools-builder-manager 0e714f8a-9e39-453b-aa53-f3f91e9431ec (2026-11-28;
+it announced a clear and sent no new id);
+dff-central-builder-manager 10ea8a98-91e0-445b-bef3-77cb005def21
+(2026-11-28); dugout-standard-planner
+b5f4cf26-115a-4e01-b766-e8504c065057 (2026-11-28).
 
 ### Reads and checks due
 
-- When PR #326 merges: lift #324; the briefs of Next 2.
-- When #324's PR merges: lift #334.
-- 2026-12-12: the buttons of Next 5.
+- When PR #348 merges: the mod half of #262 is dispatched; after its
+  PR, lift #334.
+- When #342's PR merges: lift #346.
+- When #351's finding is posted: the grill with Ben.
+- 2026-12-12: the buttons of Next 8.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
-- The planner's worktrees with merged branches are in the #235
-  Decision; removing them is the manager's on Ben's word.
+- The planner's worktree for PR #341 (branch
+  `docs/assistant-queue-183`) is removed by the manager's closeout
+  after the merge, or on Ben's word.
 
 ## Reference
 
