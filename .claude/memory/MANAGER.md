@@ -78,6 +78,10 @@ and merge words keep Ben's word.
    if the count is over about 25). Its PR keeps Ben's merge word; the
    manager runs the hook tests and retries the verb-hiding inputs at
    re-proof.
+   **#359** step 1 dispatched as `t359-webroute` (session 0289d938,
+   medium, Ben's button); read its four facts, then Ben's button on the
+   rule. **#360**: Ben chose text only (low, the planner places it);
+   the manager's count is issuecomment-7257993257.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
@@ -120,6 +124,7 @@ and merge words keep Ben's word.
 |---|---|---|---|---|---|
 | `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | design approved; revision for verb hiding, then build |
+| `t359-webroute` | #359 | medium (Ben's button) | `0289d938-c7fa-4804-a45f-b89650cce252` | none (read-only) | find-out running |
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
