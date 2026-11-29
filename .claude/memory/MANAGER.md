@@ -90,7 +90,9 @@ waits and no count lines on #360.
 
 ### Waiting
 
-- On Ben, in the queue: nothing. The group-by Action was ticked and
+- On Ben, in the queue: the planner's Action to add Dugout Standard
+  issue 49 (#323's other half) to board 4 by hand (checked not on the
+  board at 79 items; Session: planner d2041ce9...). Otherwise nothing. The group-by Action was ticked and
   removed (issues/357 issuecomment-7259949089). The stop check is on
   (issues/363 issuecomment-7259910062): **t346-plainmsg is the first
   builder since: the hook ran there** (issues/363 issuecomment-7260075935).
