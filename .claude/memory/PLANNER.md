@@ -54,20 +54,20 @@ is whole: older blocks are in this file's git history.
    the hold waits on PR #352 alone. Lift it when that merges. Ben's
    answer is on it: a PR that changes a project's re-proof script
    keeps Ben's merge word, in `session-rules`.
-6. **The planner's next text PR** (its own, so Ben's word), four
-   edits: one clause in `PROJECT-RULES.md`, that the closed list of
-   paths merging on Green does not cover `tools/reproof.py` (#353);
-   line 236 of `docs/handoff/baseball-session-dispatch.md`, which
-   still ends the prep with a reset prompt (issues/258
-   issuecomment-7256343386); the sentence in `PROJECT-RULES.md` that
-   every builder rebuilds `CATALOG.md`, replaced by Ben's two answers
-   on #349 (issues/349 issuecomment-7256616738 and
-   issuecomment-7256907934): a builder with a venv checks the catalog
-   by the allowed rebuild and then `git diff CATALOG.md`, never with a
-   flag and never with the main checkout's interpreter, and a brief
-   whose PR may change the catalog says `venv: light`; and the
-   paragraph of `PROJECT-RULES.md` on the planner, once #351's build
-   has merged, if its wording then needs the kind.
+6. **PR #355, the planner's text PR, head `d28dfd2`** (its own, so
+   Ben's word, asked by the manager at its head). Ben signed off its
+   plan in the planner's chat on 2026-11-29. Three edits: the catalog
+   check in `PROJECT-RULES.md` (Ben's two answers on #349); the
+   sentence that `tools/reproof.py` keeps Ben's word (#353); the
+   clear boundary line of
+   `docs/handoff/baseball-session-dispatch.md` (#258). It waits on
+   the manager's re-proof. **Left for a later text PR, after #351's
+   build merges:** the paragraph of `PROJECT-RULES.md` on the
+   planner, if its wording then needs the kind; line 168 and the
+   version in the table of the hand-over document, which still say
+   the mod re-keys after a clear. One nit of the planner's own review
+   is not acted on: the catalog sentence names no fallback for a
+   brief wrongly marked `venv: no` (the parking rule covers it).
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
@@ -129,8 +129,8 @@ carries wins. The planner counts before it recommends.
 - Coming later for Ben, no entry yet: the merge words for PR #348
   (after the `tools/reproof.py` run) and PR #352 (after main is taken
   in and the dynasty planner's read); the go for #351's build, which
-  the manager asks in its turn; the planner's text PR of Next 6; #235
-  step 11; #193's second ruleset.
+  the manager asks in its turn; the merge word for PR #355, after the
+  manager's re-proof; #235 step 11; #193's second ruleset.
 - On the manager: the re-proof of PR #348; the dispatch of #111 when
   it merges; word of each merge on the mod's file, so the planner
   lifts the next hold; the builders `t340-c4row` and `t342-parse`.
@@ -182,7 +182,12 @@ dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
 - The planner's worktree for PR #341 (branch
   `docs/assistant-queue-183`) is removed by the manager's closeout
-  after the merge, or on Ben's word.
+  after the merge, or on Ben's word. The same holds for PR #355's
+  (branch `docs/planner-text-349-353`) once it merges.
+- Dynasty #786: Ben asked the Tools planner on 2026-11-29 why two
+  answered Decisions still showed. Both answers are on dynasty #786;
+  no dynasty manager session was listed then, and the dynasty planner
+  was told. Nothing more is the Tools planner's.
 
 ### Decided since the last merged state PR
 
