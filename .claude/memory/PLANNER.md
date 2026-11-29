@@ -12,21 +12,20 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 17:30Z, after the compact Ben
-typed: the brief for #360 is posted and its builder is dispatched;
-every decision since the clear is on its ticket, and no button is
-open.
+Last state-back: 2026-11-29, about 17:20Z: the cause of the missed
+peer listings is on #356 with Ben's answer; the brief for #360 is
+posted and its builder is dispatched; no button is open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 17:30Z, by session
+2026-11-29, about 17:20Z by the transcript's clock (the two saves
+before this one gave times about 20 minutes too late), by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
-clear of that day. Ben typed a compact at about 17:20Z, after the
-prep of 17:05Z; the count of compacts since the clear is 1. This
-save is the first after it. No background task runs. No button is
-open. Ben's
+clear of that day. Ben typed a compact at 17:04Z; the count of
+compacts since the clear is 1. No background task runs. No button
+is open. Ben's
 queue held no Decision and no Action at this save. Sent to the
 manager as ready Actions and not yet in the file: the stop check's
 settings entry (#363), after its closeout pulls (the main checkout
@@ -416,10 +415,19 @@ assistant and was corrected in the next message.
 
 ### Peers
 
-Sessions are addressed by name; an id here is a lookup key for a queue
-entry's `Session:` line. This planner's id of this save was sent to
-the Tools manager on 2026-11-29; the others get it with the next
-message that asks them something.
+**A role session is addressed by its app id first** (`SendMessage`
+with the `local_…` id as `to`), and by its name as the fallback. The
+app ends a role session's process while the session stays open; the
+agent list and the name find only the process, and a send by the app
+id starts it (tested 2026-11-29, issues/356
+issuecomment-7259560913). A result of not confirmed within 20
+seconds is a cold start: no second send, one read of the agent
+list. **This planner's own app id:**
+local_c4259ce4-229a-4cfd-9095-2b955d58e47a, sent on 2026-11-29 to
+the assistant and the Tools manager; the dynasty planner, the
+dynasty manager and the Dugout Standard planner get it with the next
+message that asks them something. A session id below is a lookup
+key for a queue entry's `Session:` line and changes at a clear.
 Tools-builder-manager (it cleared on 2026-11-29; its queue id after
 the clear, by its own message: 302e1e76-aab9-411e-8e7a-eefa885dab0d),
 dff-central-planner, dff-central-builder-manager,
@@ -468,7 +476,10 @@ a name missing from the agent list is not proof (#356).
   Next 6d.
 - At the plan gate of Next 6a's PR: propose one PR or two. It now
   carries #212, #356, #358, #359, #366, sentences for #360 and #363,
-  and the assistant's role file.
+  and the assistant's role file. For #356 it takes the wider
+  paragraph (issuecomment-7259560913), by Ben's button. With #366's
+  milestone sentence it weighs the two lines on maps and sub-issues
+  (issues/357 issuecomment-7259561413).
 - When #295's PR merges: tell the dynasty planner (Next 12).
 - When #360's build has merged: the two sentences of Next 6a's PR
   on the closeout still stand; the hand step leaves the text.
@@ -613,6 +624,14 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29: the medium brief for #360 is posted (issues/360
   issuecomment-7259379668), and the manager dispatched it as
   `t360-stalelock` on Ben's go (issuecomment-7259404808).
+- 2026-11-29, Ben by button in the planner's chat (#356): the rule
+  text on addressing a peer by its app id lands with the planner's
+  text PR, not in a PR of its own and with no registry in the mod
+  (issues/356 issuecomment-7259579694).
+- 2026-11-29, the assistant's report of Ben's button in its chat:
+  a ticket filed from a map is linked as that map's sub-issue; no
+  map is invented; the milestone stays (issues/357
+  issuecomment-7259561413).
 
 ## Reference
 
