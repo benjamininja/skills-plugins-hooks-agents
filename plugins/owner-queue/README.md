@@ -120,6 +120,55 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
 - A session loads the mod once, at launch. A session started before an
   update keeps the old copy; the version line shows which one is drawing.
 
+## Ask planner (0.13.0)
+
+The owner's questions on an entry go to the project's planner (#111,
+ADR-0014). The planner works the entry through with the owner in pop-ups
+and ends on one final question; the mod stages its answer for `Submit`.
+
+- **The planner registers itself.** Type `/owner role planner` in the
+  planner's chat. That session becomes the planner of the queue it reads as
+  its own; a later registration replaces an earlier one. `/owner role` with
+  any other word, or none, registers nothing: `planner` is the one kind this
+  version takes. **A `/clear` does not carry the registration**: type the
+  command again in the cleared session.
+- **The button.** `Ask planner` is on every open entry: on a decision's row
+  of `Choose (x)` buttons, on an action's last row (and there on a decision
+  with no options drawn). An answered entry has none. A press writes
+  nothing to the queue file and does not wait for `Submit`: it puts a
+  request in the mod's store and toasts `Sent to the planner`. A second
+  press sends the entry again.
+- **The hold.** With no planner registered, the request is held and the
+  toast says to type `/owner role planner` in the planner's chat. With the
+  planner's session drawn as stopped or closed, the toast says it is held
+  until that session reads the queue again. Every pane draws
+  `Waiting for the planner` on a held entry and `Sent to the planner` on
+  one a running planner has. A planner that registers takes every request
+  for its queue, held or left with an earlier planner.
+- **The planner's prompt.** The planner's own copy of the mod picks a
+  request up at its next read and submits one prompt. Only its text, the
+  request line and its `Time:` line, is the owner's words, for example
+  `Ask planner: d2, <title>`. Beside it the model reads, from the mod and
+  not as the owner's words, what to do and the entry quoted as queue
+  content: its fields, and its `Note:` lines with their pane stamps. The
+  prompt asks for one final question, alone in its call and single-select,
+  headed with the entry's place (`d2`); for a decision its options are the
+  entry's options, each label starting with its key, and for an action
+  `Mark done` and `Keep open`. While the mod is still re-keying the entry's
+  `Session:` id after a `/clear`, the request waits.
+- **The final answer.** The planner's copy reads the answer to the question
+  headed with that place. Typed text (or an answer that is no label) is
+  `(other)` text on a decision and a comment on an action; an answer equal
+  to a label is that option, `Mark done` a done mark, `Keep open` nothing.
+  It is staged in the planner session's pane, as a press there would stage
+  it; nothing is written until the owner presses `Submit`. Nothing is
+  staged, and a toast says why, when the pop-up timed out, asked for a
+  follow-up, was refused or failed, or the final call held more than one
+  question or was multi-select. Either way the request is spent; press
+  `Ask planner` again for another round.
+- **A pane comment** sent to a session is answered in full, in its next
+  reply and on the ticket (`session-rules`, `references/parking.md`).
+
 ## Tracked sessions and start lines
 
 A role session prepares at its boundary (session-rules, "A role session's
@@ -341,16 +390,18 @@ only when none of the files exists.
   it wrote is kept under the file's path plus the entry, so a line in one
   queue is never taken for a line in another.
 - **A folder move (0.12.2).** The mod's store (`$.store`, one file the
-  engine keeps for the mod) holds five records keyed by a queue file's
+  engine keeps for the mod) holds seven records keyed by a queue file's
   path: `answers` and `notes` (the lines the pane wrote), `delivered:<id>`
-  and `noted:<id>` (what each session was already told), and `logged`.
+  and `noted:<id>` (what each session was already told), `logged`, and,
+  since 0.13.0, `ask:<id>` (the Ask planner requests) and `planners`.
   When a checkout moves, a record's path names a file that is gone, and
   without a move every pane-written line would read as not the pane's and
   would never be carried. So at each read the mod moves them: a path is
   old when no queue the pane reads names it, it is absolute, and the file
   is not there. Its new path is the one queue read now with the same repo
   folder name that holds an entry found under the old path. The records of
-  every session move first, then `answers` and `notes`, then `logged`, so
+  every session move first, then `answers` and `notes`, then `logged`
+  (then the Ask planner records), so
   a stop part way never says an Answer twice, and the next read finishes
   the move. A key already at the new path keeps its line, and Note lines
   are joined. A record whose entry has left the file moves with the rest;

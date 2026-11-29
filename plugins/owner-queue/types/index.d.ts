@@ -56,7 +56,34 @@ export type OwnerQueue = {
   unpenned?: Record<string, string[]>
   /** False when the main checkout was not found and the session's copy is read. */
   isMain?: boolean
+  /**
+   * By item id, the entries sent with Ask planner and not yet answered:
+   * `held` while no running planner can take it, else `sent`.
+   */
+  asked?: Record<string, 'held' | 'sent'>
 }
+
+/**
+ * One Ask planner request, in the store under `ask:<planner session id>` (or
+ * `ask:held`), keyed `<file>|<kind:title>`. It holds no absolute path.
+ */
+export type OwnerAsk = {
+  kind: OwnerItem['kind']
+  title: string
+  /** When the owner pressed, as `YYYY-MM-DD HH:MM`. */
+  time: string
+  /** The entry's place (`d2`) the planner's prompt named, once it was sent. */
+  place?: string
+  isSent?: boolean
+}
+
+export type OwnerAsks = Record<string, OwnerAsk>
+
+/**
+ * The mod's store, key `planners`: the session registered by
+ * `/owner role planner` for each queue, under `<file>|planner`.
+ */
+export type OwnerPlanners = Record<string, { id: string; at: number }>
 
 /**
  * What the owner has pressed and not yet submitted, by item id: the option
