@@ -72,7 +72,7 @@ and merge words keep Ben's word.
 
 ### Waiting
 
-- On Ben, in the queue: the Action to delete branch
+- On Ben, in the queue: the Action to delete the REMOTE copy of branch (Ben deleted the local one 07:29:57; Claude's remote delete was refused, issues/175 issuecomment-7256592803)
   `worktree-t175-reproofrule` (the hook refuses Claude, issues/175
   issuecomment-7256252405); the Action on t349's refused catalog check
   (#349). The #258 Action is ticked by Ben: it leaves once the planner
