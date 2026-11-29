@@ -12,25 +12,29 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, late afternoon: Ben's answers on #360
-(measure, then decide) and #363 (both, in order) are recorded; #363,
-#365 and #366 are filed, #364 is tiered, and the boards' round 2 is
-on #357.
+Last state-back: 2026-11-29, about 16:30Z, the prep for a clear on
+Ben's word: every decision of the day is on its ticket, the ruling
+on #289 step 1 is posted, and no button is open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, by session 39d5ae79-2e67-480c-9def-187bfc12eff5, started
-from the start line after the clear that PR #341's merge called for.
-Ben typed a second compact and then the start line, so the read list
-was followed in full after it. Compacts since the last clear: 2; an
-automatic compact after that would make it 3, and the boundary after
-a third is a clear. PR #211 changed a hook on 2026-11-29 and the
-manager's notice named it, so by `session-rules` a clear is due; Ben
-was told and chooses by what he types. No background task runs. No
-button is open. This block is whole: older blocks are in this file's
-git history.
+2026-11-29, by session 39d5ae79-2e67-480c-9def-187bfc12eff5. Ben
+asked for the prep for a clear, and this save is that prep. A clear
+was due three times over: three compacts since the last clear (two
+typed by Ben, one automatic), the hook change of PR #211 and the mod
+change of PR #348. After the clear the count of compacts is 0. No
+background task runs. No button is open. Nothing of the planner's is
+in Ben's queue: the queue file held no Decision and no Action at
+this save. This block is whole: older blocks are in this file's git
+history.
+
+**Start here after the clear:** nothing is the planner's to do
+first. Everything in Next waits on a merge, a count or a table that
+the Tools manager brings. Read "Reads and checks due", then check
+the open PRs (#352 at `3e11979`, #362) and the tickets with a count
+owed (#360, #363, #368, #289).
 
 ### Next
 
@@ -52,14 +56,16 @@ git history.
    word.** Ben ruled for this PR only that CI's pytest stood in for
    the script's pytest item, which ran into its 5400 s limit twice
    with no test failed. **#368 (medium, venv light) is the ticket he
-   asked for:** a find-out first (the durations, timed runs in four
+   asked for; it has Ben's go and the manager dispatches it when few
+   builders are testing, after the timings of #289:** a find-out first (the durations, timed runs in four
    and six shards), then Ben's button (a longer limit, shards in
    parallel, or CI's pytest standing in by path), then the build.
    It changes `tools/reproof.py`, so its PR keeps Ben's word, and it
    is built before #167, which changes the same file.
-4. **PR #352 (#349), head `04e2db3`:** the planner's read and two
+4. **PR #352 (#349), head `3e11979` at this save (it has taken
+   main in; the planner's read was at `04e2db3`):** the read and two
    rulings are posted (pull/352 issuecomment-7256280898). #348 has
-   merged; #352 now takes main in and bumps both plugin
+   merged; #352 bumps both plugin
    versions; the manager asks the dynasty planner for its read once,
    at that head; then Ben's word.
 5. **#353, the re-proof rule text** (low, held). PR #341 has merged;
@@ -86,7 +92,17 @@ git history.
    Ben's answer; its two points (where the verb test is made; the
    splitter change for readable segments) are relayed to the builder
    for the revision. Next for the planner: read the revision and the
-   PR against the ticket when asked, and rule on step 1's finding.
+   PR against the ticket when asked. **#289 step 1's finding is
+   ruled** (the finding: issues/289 issuecomment-7258662792; the
+   ruling: issuecomment-7258695744): the route waits for #295's
+   merge and the manager's timing table (Ben's button in the
+   manager's chat: the manager runs the sixty timings, before #368);
+   route 4 is out; routes 1 and 3 are the expected build; route 2
+   (an early exit) is not in unless the timings ask for it; the
+   differential run is step 2's proof; step 2 starts with a recount.
+   Two rows are asked for in the table (bash alone; bash with one
+   empty awk). When the table is in and #295 has merged: rule the
+   route on #289.
 6a. **The planner's next text PR: #212 with #356's sentence and
    #358's three text findings.** #212's
    three PRs (#180, #210, #184) have merged, so its PR is owed. It
@@ -188,9 +204,8 @@ git history.
    onto board 4 (agreed 2026-11-29). When #365 and #366 have both
    merged: one line to the Dugout Standard planner (its ticket 76
    waits on them) and to the dynasty planner.
-6f. **#364 (low, venv light):** `token_check.py`, a `remote:` line
-   before the refusal; from the review of PR #361. Tiered
-   2026-11-29; merges on Green; the manager dispatches it in turn.
+6f. **#364: done.** PR #367 merged on Green as `8b73d98` on
+   2026-11-29.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -248,7 +263,10 @@ carries wins. The planner counts before it recommends. **Ben,
 2026-11-29, on #360:** before a design button the planner also looks
 for the cause and for what the owner of the thing already does (the
 host's documentation), and weighs each option for token cost,
-quality and safety, with where they pull against each other.
+quality and safety, with where they pull against each other. **A
+lesson of 2026-11-29:** a comment's link is copied from the command's
+output, never written from memory; one wrong link went to the
+assistant and was corrected in the next message.
 
 ### Waiting
 
@@ -340,7 +358,16 @@ a name missing from the agent list is not proof (#356).
 - When #289 step 2's PR merges: lift #200.
 - The next time a peer is missing from the agent list: try a send by
   its app id and post the result on #356.
-- When #342's PR merges: lift #346.
+- When #342's PR (#362) merges: lift #346.
+- When #368's times are posted: Ben's button on the limit (a longer
+  limit, shards in parallel, CI's pytest standing in by path).
+- When #289's timing table is in and #295's PR has merged: rule the
+  route on #289.
+- When the manager's measure is on #360 and the ten briefs are
+  counted on #363: see Next 6c and 6d.
+- At the plan gate of Next 6a's PR: propose one PR or two. It now
+  carries #212, #356, #358, #359, #366, sentences for #360 and #363,
+  and the assistant's role file.
 - When #295's PR merges: tell the dynasty planner (Next 12).
 - When the manager's measure is on #360: write the wait rule into
   Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
@@ -441,6 +468,12 @@ a name missing from the agent list is not proof (#356).
   the script's pytest item; the limit gets its own ticket (#368).
   Also by the manager's report: Ben's go for #363's stop check and
   for #365, both dispatched.
+
+- 2026-11-29, the planner's ruling on #289 step 1's finding
+  (issues/289 issuecomment-7258695744).
+- 2026-11-29, by the manager's report: PR #367 (#364) merged as
+  `8b73d98`; Ben's go for #368; Ben's button that the manager runs
+  #289's timings.
 
 ## Reference
 
