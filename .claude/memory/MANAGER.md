@@ -12,8 +12,8 @@ state.
 2026-11-29, by Tools-builder-manager, session
 `27099e78-7447-4c65-9f33-826fa09bed48`, at a compact prep on Ben's word.
 A compact keeps the id. Compacts since the last clear: 0 before this one
-(this compact makes 1). `origin/main` is at `c73b8b2` (#338), main's CI
-green there, both checkouts at `c73b8b2`. session-dispatch is armed in
+(this compact makes 1). `origin/main` is at `ee2e22c` (#341), main's CI
+green at `c73b8b2` (CI on `ee2e22c` was running); main checkout at `ee2e22c`, live clone at `c73b8b2`. session-dispatch is armed in
 this session and stays armed across a compact.
 
 **The trial line is live** (#309): to 2026-12-12, low and haiku tickets
@@ -34,11 +34,11 @@ and merge words keep Ben's word.
    Go of 06:42 in the pane, recorded on #262; ask a button here before
    the dispatch; brief issues/262 issuecomment-7255685305). On FAIL:
    post, back to the builder.
-2. **PR #341** (the planner's #183 text PR, head `db369eb`; dynasty
-   planner's read no objection, pull/341 issuecomment-7256143006):
-   re-proof (CI, hygiene; a planner PR gets no code review), then Ben's
-   merge word by button here. Merge order by the planner (pull/352
-   issuecomment-7256280898): #348 and #341 first.
+2. **Live clone pull to `ee2e22c` or later**, owed since #341 merged
+   (session-rules moved; notice sent to both planners, the dynasty
+   manager and dugout). It waits for reproof.py of #348, which runs
+   from the live clone. Then a line to the dff side. Because
+   session-rules moved, this session's next boundary is a clear.
 3. **PR #352** (#349, `t349-session`, head `04e2db3`; planner read no
    breach, two rulings): after #348 and #341 merge, the builder takes
    main in and bumps both plugin versions; then re-proof at the new
@@ -96,7 +96,8 @@ Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
 blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
 #342, #349 (PR #352). None outgrew its tier or was reverted.
 
-Open PRs: 352, 348, 341, 211.
+Open PRs: 352, 348, 211. (#341 merged as `ee2e22c`; main checkout
+pulled to it.)
 
 Worktree count (closeout.py list, at this prep, before #351's
 closeout): merged and still there 0; no commit of its own 0; unknown 0;
@@ -158,6 +159,8 @@ Reach by name with ListAgents.
 - 2026-11-29, Ben, by button here: on the stable Session name, Design
   now, both held, over the pane's 07:03 Answer (issues/188
   issuecomment-7256298774).
+- 2026-11-29, Ben, by button here after the compact: merge PR #341 at
+  `db369eb`; merged as `ee2e22c` (pull/341 issuecomment-7256399354).
 - 2026-11-29, Ben, pane 06:42: Go for #262's mod half and #111; #188
   finding 9 (a) and finding 10 (a) (#349, #350).
 
