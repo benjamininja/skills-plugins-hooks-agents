@@ -54,8 +54,7 @@ waits and no count lines on #360.
    advisory, untested press cases). Builder told to hold the head. Next:
    reproof.py after #362's and #352's, the dynasty
    planner's read, Ben's word.
-5. **Board 4 set-up** by the spec on #357 (issuecomment-7258357173, plus By initiative and No initiative from issuecomment-7259130338) with the merged board.py, read back, post on #357, then Ben's Action to group By initiative by Milestone (Session: planner 2493b252-885b-45f2-895a-5547d104e4b7). Add the planner's ready Action "Turn on the builders'
-   stop check" (issues/363) to the queue, checked not done.
+5. **Board 4 set-up** by the spec on #357 (issuecomment-7258357173, plus By initiative and No initiative from issuecomment-7259130338) with the merged board.py, read back, post on #357, then Ben's Action to group By initiative by Milestone (Session: planner 2493b252-885b-45f2-895a-5547d104e4b7).
 6. **Hook line:** #295 `t295-reader` (session 0297c772-e9a2-43ab-8fdb-9dbfc957934e)
    building on Ben's design; re-proof at high with the extra inputs
    (see issues/295 issuecomment-7257949311). **#289 timing table** owed
@@ -85,8 +84,10 @@ waits and no count lines on #360.
 
 ### Waiting
 
-- On Ben, in the queue: the #371 Action is ticked (the planner reads
-  it); it leaves at this state-back's next queue tidy.
+- On Ben, in the queue: the Action "Turn on the builders' stop check"
+  (issues/363; queued about 17:55 UTC, checked not done: hook not linked,
+  no hooks key in the three files). When ticked: check at the next builder
+  that the Stop hook runs; post on #363.
 - On the planner: the reviewer-limits text fix in its text PR
   (issues/363 issuecomment-7259067509); until it merges, a ticket read
   by a reviewer is recorded as a stray and holds no merge.
