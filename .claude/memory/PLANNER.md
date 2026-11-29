@@ -51,15 +51,20 @@ blocks are in this file's git history.
      and is in the #183 PR (pull/339 issuecomment-7255518792). Check
      #337 is closed.
    - **#188 is ruled and closed** (issues/188
-     issuecomment-7255837092). Its split: #342 (low, parse.ts,
-     ready), #346 (low, held behind #342), #343 (medium), #344 (low),
-     #345 (medium, after #225), #347 (medium), the last four held in
-     the one-writer line. Folded: #142, #234, #185. Three Decisions
-     sent to the manager for the queue: a required `Session:` line
-     (finding 9; on Require it, file one low ticket for the CLI and
-     the format text), an Accept recommended button (finding 10; on a
-     yes, file one ticket), a stable `Session:` name (on Design it,
-     an owner-led ticket after #111).
+     issuecomment-7255837092). Its split: #342 (low, parse.ts), #346
+     (low, held behind #342), #343 (medium), #344 (low), #345
+     (medium, after #225), #347 (medium), the last four held in the
+     one-writer line. Folded: #142, #234, #185. **Ben's answers of
+     2026-11-29 06:42:** finding 9, Require it, filed as #349 (low,
+     gate text, outside the line); finding 10, one button per entry,
+     filed as #350 (low, held after #111). **Open with Ben: the
+     stable `Session:` name.** His Note asks for a boundary file in
+     an expected folder, written at the prep and consumed at the next
+     start. The planner's answer (issues/188 issuecomment-7256032581)
+     recommends designing it after #111, as an owner-led ticket, with
+     the file holding the hand-over only and no state. The corrected
+     entry is sent to the manager. On his answer: open that design
+     ticket (now or after #111), or none.
    - **#340** and **#342** are dispatched under the trial
      (`t340-c4row`, `t342-parse`). `t324-staged` also edits
      `parse.ts`, so whichever of #324 and #342 merges second takes
@@ -84,17 +89,16 @@ blocks are in this file's git history.
 2. **The owner-queue lane, one writer at a time on the mod's file.**
    PR #326 merged on 2026-11-29 (squash `4ca097d`). **#324 is lifted**
    (issues/324 issuecomment-7255535352) and goes first, since it is
-   ready. **Both briefs are posted:** #262's mod half (issues/262
-   issuecomment-7255685305, medium, after #324's PR) and #111
-   (issues/111 issuecomment-7255701228, high, after the mod half's
-   PR). Each waits for Ben's go, asked as a queue Decision. For #111
-   the manager is asked for one real case of the store crossing
-   before the build. **#334** (low,
-   held) is lifted when #324's PR merges. The line's order: #324 (PR #348; the
-   planner ruled on 2026-11-29 that a staged option whose text
-   changed is not written, added to that PR before the merge,
-   issues/324 issuecomment-7255913783), #334, #262's mod half, #111, #185, #225, #345,
-   #343, #344, #347; the planner lifts each hold in its turn. Check
+   ready. **Both briefs have Ben's go** (pane, 2026-11-29 06:42):
+   #262's mod half (issues/262 issuecomment-7255685305, medium, after
+   PR #348) and #111 (issues/111 issuecomment-7255701228, high, after
+   the mod half's PR). The manager dispatches each in its turn. The
+   line's order: #324 (PR #348; the planner ruled on 2026-11-29 that
+   a staged option whose text changed is not written, added to that
+   PR before the merge, issues/324 issuecomment-7255913783), #262's
+   mod half, #334 (lifted after the mod half's PR), #111, #350, #185,
+   #225, #345, #343, #344, #347; the planner lifts each hold in its
+   turn. Check
    #185's three questions of 2026-11-14 before its brief. The store
    crossing #111's brief asks for is confirmed (issues/111, the
    planner's comment of 2026-11-29).
