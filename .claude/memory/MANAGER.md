@@ -10,12 +10,13 @@ state.
 ### Saved
 
 2026-11-29, by Tools-builder-manager, session
-`27099e78-7447-4c65-9f33-826fa09bed48`, at a compact prep on Ben's word.
-A compact keeps the id. Compacts since the last clear: 0 before this one
-(this compact makes 1). `origin/main` is at `e9270b6` (#211), main's CI
-green at `ee2e22c` (#341), CI on `e9270b6` running at the last look;
-both checkouts at `e9270b6`; main's CI green there. session-dispatch is armed in
-this session and stays armed across a compact.
+`27099e78-7447-4c65-9f33-826fa09bed48`, at a boundary prep on Ben's
+word. **This boundary is a clear** (session-rules and a hook moved this
+session: #341, #211). Compacts since the last clear: 1; the clear resets
+it to 0. `origin/main` is at `89076d2` (#355), main's CI green at
+`e9270b6`, CI on `89076d2` not yet read; both checkouts at `89076d2`.
+After a clear the new session has no session-dispatch until Ben
+invokes it again: dispatch, merges and closeout wait for that.
 
 **The trial line is live** (#309): to 2026-12-12, low and haiku tickets
 dispatch without a go. Read labels and body first: `held`, a `Held:`
@@ -30,7 +31,11 @@ and merge words keep Ben's word.
    issuecomment-7256262090): the first `tools/reproof.py 348 64d5c5a...`
    run was NOT GREEN only by pytest's 5400 s timeout at ~70%, all else
    passed (pull/348 issuecomment-7257212524); a re-run against main
-   `e9270b6` is running (see Waiting). On GREEN: post part 2, ask Ben's merge word
+   `e9270b6` is running (see Waiting). **First read its result** in
+   `~/.claude-reproof/result-348-64d5c5a7a2fb.txt` (the file's time
+   must be after about 16:10 UTC, else it is the timed-out run's) or,
+   while it runs, the lock is held (a new run exits 75: never start a
+   second). On GREEN: post part 2, ask Ben's merge word
    by button in this chat at `64d5c5a`; merge pinned; notice (the
    owner-queue mod moves) to the dynasty side and the planner; pulls;
    close out `t324-staged`; tell the planner at that merge; then
@@ -49,9 +54,7 @@ and merge words keep Ben's word.
    planner's added line (check whether a compact in the desktop app
    reports source compact, park if it cannot tell). On FAIL:
    post, back to the builder.
-2. **Live clone pulled to `e9270b6`** (line sent to the dff side);
-   main's CI green at `e9270b6`. Because session-rules and a hook moved,
-   this session's next boundary is a clear.
+2. **Read main's CI on `89076d2`** (#355, two .md files).
 3. **PR #352** (#349, `t349-session`, head `04e2db3`; planner read no
    breach, two rulings): after #348 and #341 merge, the builder takes
    main in and bumps both plugin versions; then re-proof at the new
@@ -83,11 +86,14 @@ and merge words keep Ben's word.
   refused calls answered by button here (below); entries removed.
 - On the planner: #351's nine questions and the grill with Ben; the
   follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
-- **Background tasks running across this compact:**
+- **Background task running across this clear:**
   - `tools/reproof.py 348 64d5c5a7a2fbedbdeaaa40ed201e49551ed5cb2b`, the
-    re-run, from the live clone at `e9270b6`, holding the machine lock,
-    about 90 minutes. If pytest times out again with no failure, ask Ben
-    by button (the limit is his proof; never narrow it on a ruling).
+    re-run, started about 16:10 UTC from the live clone (then at
+    `e9270b6`; pulled to `89076d2` since, two .md files only), holding
+    the machine lock, about 90 minutes. A clear loses its notice: read
+    the result file named in Next 1. If pytest times out again with no
+    failure, ask Ben by button (the limit is his proof; never narrow it
+    on a ruling).
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
   `settings/shared-rule-trial` until dotclaude#12 merges.
@@ -105,9 +111,9 @@ Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
 blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
 #342, #349 (PR #352). None outgrew its tier or was reverted.
 
-Open PRs: 352, 348. (#341 merged as `ee2e22c`, #211 as `e9270b6`;
-main checkout pulled; `t168-gitgate` closed out, its stale ADR 0016
-draft discarded on Ben's button.)
+Open PRs: 352, 348. (#341 merged as `ee2e22c`, #211 as `e9270b6`,
+#355 as `89076d2`; both checkouts pulled; `t168-gitgate`,
+`t354-role` and the planner's `planner-text-349-353` closed out.)
 
 Worktree count (closeout.py list, at this prep, before #351's
 closeout): merged and still there 0; no commit of its own 0; unknown 0;
@@ -172,6 +178,10 @@ Reach by name with ListAgents.
 - 2026-11-29, Ben, by button here: on the stable Session name, Design
   now, both held, over the pane's 07:03 Answer (issues/188
   issuecomment-7256298774).
+- 2026-11-29, Ben, by button here: merge PR #355 (the planner's text
+  for #349, #353, #258) at `d28dfd2`; merged as `89076d2`
+  (pull/355 issuecomment-7257317889). Ben's order for #111: right
+  after #348 (issues/111 issuecomment-7256888190).
 - 2026-11-29, Ben, by button here after the compact: merge PR #341 at
   `db369eb`; merged as `ee2e22c` (pull/341 issuecomment-7256399354).
 - 2026-11-29, Ben, by button here: #349 Text line only (no settings
