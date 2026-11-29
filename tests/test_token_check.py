@@ -438,6 +438,19 @@ def test_workflow_push_fails_when_refused_and_the_run_goes_on():
     assert code == 1
 
 
+def test_workflow_refusal_wins_over_an_earlier_remote_line():
+    refusal = "refusing to allow a Personal Access Token to create or update workflow"
+    err = ("remote: warning: File big.bin is 60.00 MB; this is larger than GitHub's recommended maximum\n"
+           f"To https://github.com/{REPO}.git\n"
+           f" ! [remote rejected] {COMMIT} -> {BASE} ({refusal})\n")
+    fake = WorkflowFake(fail={f"{COMMIT}:refs/heads/{BASE}": (1, err)})
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | ! [remote rejected]" in row and refusal in row
+    assert "remote: warning" not in row
+    assert code == 1
+
+
 def test_a_failed_local_step_is_a_fail_row_and_no_workflow_push():
     fake = WorkflowFake(fail={"write-tree": (1, "fatal: index broken")})
     code, out = run_main(fake)
