@@ -12,19 +12,21 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 17:05Z, the prep for a compact on
-Ben's word: every decision since the clear is on its ticket, the
-brief for #360 is owed first, and no button is open.
+Last state-back: 2026-11-29, about 17:30Z, after the compact Ben
+typed: the brief for #360 is posted and its builder is dispatched;
+every decision since the clear is on its ticket, and no button is
+open.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 17:05Z, by session
+2026-11-29, about 17:30Z, by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
-clear of that day. Ben asked for the prep for a compact, and this
-save is that prep. After that compact the count of compacts since
-the clear is 1. No background task runs. No button is open. Ben's
+clear of that day. Ben typed a compact at about 17:20Z, after the
+prep of 17:05Z; the count of compacts since the clear is 1. This
+save is the first after it. No background task runs. No button is
+open. Ben's
 queue held no Decision and no Action at this save. Sent to the
 manager as ready Actions and not yet in the file: the stop check's
 settings entry (#363), after its closeout pulls (the main checkout
@@ -32,11 +34,12 @@ was at `8b73d98` at this save, two merges behind `e08795f`); and
 board 4's grouping step (#357), after its set-up. This block is
 whole: older blocks are in this file's git history.
 
-**Start here:** write the medium brief on #360 (Next 6c): a lock
-outlasted the wait at the second counted closeout, so the build is
-owed by Ben's answer. Then read "Reads and checks due", the open
-PRs (#352 at `3e11979`, #362 at `26ee287`, #372 at `06b7bc9`) and
-the tickets with a count owed (#363, #368, #289).
+**Start here:** nothing is the planner's to do first. Everything in
+Next waits on a merge, a count or a table that the Tools manager
+brings. Read "Reads and checks due", then check the open PRs (#352
+at `3e11979`, #362 at `26ee287`, #372 at `3516fd2`), #360's ticket
+for its builder's plan, and the tickets with a count owed (#363,
+#368, #289).
 
 ### Next
 
@@ -44,9 +47,11 @@ the tickets with a count owed (#363, #368, #289).
    after PR #348 merged as `7bbe295`. It is the one writer on the
    mod's file now. Its brief is issues/111 issuecomment-7255701228
    with the correction of 2026-11-29 (issuecomment-7256996684): it
-   builds `/owner role planner`. **Its PR is #372, head `06b7bc9`
+   builds `/owner role planner`. **Its PR is #372, head `3516fd2`
    at this save:** the builder says both blocking findings of the
-   first re-proof are fixed there. It adds ADR-0014 and changes the
+   first re-proof are fixed at `06b7bc9`, and F7 and F8 of the
+   manager's re-check at `3516fd2` (pull/372
+   issuecomment-7259345148). It adds ADR-0014 and changes the
    mod, so it keeps Ben's word. The planner reads it against the
    ticket when the manager asks. If it merges before PR #352, #352
    bumps `plugin.json` once more and the pane's version line
@@ -195,14 +200,19 @@ the tickets with a count owed (#363, #368, #289).
    either way. **The count decided at its second closeout**
    (`t365-boardactions`, issuecomment-7259241987): the lock was
    still there at about 6 and about 10 minutes, and was unlocked by
-   hand. **Owed now, the planner's first step:** the medium brief on
-   #360 for `closeout.py`, as above; read `scripts/closeout.py` and
-   `tests/test_closeout.py` on `main` first (the script reads
-   `locked` from `git worktree list --porcelain` and gives the
-   reason `locked: <text>`; it never unlocks today). The manager
-   was told on 2026-11-29 that the count is decided and the timed
-   waits end; the hand step stays until the build merges. Ben's go
-   for the dispatch is the manager's to ask (medium).
+   hand. **The brief is posted** (issuecomment-7259379668; medium,
+   venv light, base `origin/main`): an apply run releases a lock
+   only when its reason is exactly `claude session <name> (pid <n>)`
+   for that worktree's own name, no process has that id, the check
+   gave a clear answer, and every other check passes; it unlocks as
+   the last step before the removal. A dry run and `--list` change
+   nothing. The docstring, `dispatch.md` and the plugin's README
+   follow in the same PR, which keeps Ben's word. **Dispatched on
+   2026-11-29 as `t360-stalelock`,** on Ben's go in the manager's
+   chat (issuecomment-7259404808). The timed waits have ended; the
+   hand unlock stays until the build merges. Next for the planner:
+   read the builder's plan (its answer on the process check) and
+   its PR against the brief, when the manager asks.
 6d. **#363 (medium): builders end their turn at the security-review
    skill. Ben's answer, by button in the planner's chat: both, in
    order** (issues/363 issuecomment-7258333936). The count: 16 of 37
@@ -371,7 +381,8 @@ assistant and was corrected in the next message.
   plan of #212's PR; #235 step 11; #193's second ruleset.
 - On the manager, in its new session since its clear of 2026-11-29:
   the re-proofs of PR #352 at `3e11979`, PR #362 at `26ee287` and
-  PR #372 at `06b7bc9`; the closeout pulls for PR #369 and PR #370;
+  PR #372 at `3516fd2`; the builder `t360-stalelock` (#360); the
+  closeout pulls for PR #369 and PR #370;
   the set-up of board 4; #289's timing table, with the planner's
   two rows, and after it #368's timings; word of each merge on the
   mod's file and on the hook's file, so the planner lifts the next
@@ -451,8 +462,10 @@ a name missing from the agent list is not proof (#356).
   limit, shards in parallel, CI's pytest standing in by path).
 - When #289's timing table is in and #295's PR has merged: rule the
   route on #289.
-- Now: the medium brief on #360 (Next 6c). When the ten briefs are
-  counted on #363: see Next 6d.
+- When #360's builder has posted its plan, or the manager asks: read
+  its answer on the process check, and later its PR, against the
+  brief (Next 6c). When the ten briefs are counted on #363: see
+  Next 6d.
 - At the plan gate of Next 6a's PR: propose one PR or two. It now
   carries #212, #356, #358, #359, #366, sentences for #360 and #363,
   and the assistant's role file.
@@ -597,6 +610,9 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, Ben by button in the planner's chat (#357): the boards
   token stays as it is, and Ben sets the one grouping per board by
   hand (issues/357 issuecomment-7259130338).
+- 2026-11-29: the medium brief for #360 is posted (issues/360
+  issuecomment-7259379668), and the manager dispatched it as
+  `t360-stalelock` on Ben's go (issuecomment-7259404808).
 
 ## Reference
 
