@@ -474,6 +474,48 @@ test('words a comment and a typed answer for the chat', () => {
   expect(carried(first, '(a) x | pane, now')).toContain('given by a button')
 })
 
+test('a pane message holds no field an agent wrote but the Ticket', () => {
+  const file = KEYED.replace('- Ticket: #166', '- Ticket: #166\n- Raised: 2026-11-29, s1')
+  const [first] = parse(file)
+  const when = '2026-11-29 10:00:00'
+  const sent = [
+    message(first, { key: 'b', text: 'Two-key merge' }, when),
+    carried(first, `(b) Two-key merge | pane, ${when}, session s2`),
+    comment(first, 'why?', false, when),
+  ]
+
+  for (const one of sent) {
+    expect(one).toContain('Decision: Who merges')
+    expect(one).toContain('Ticket: #166')
+    // A carried answer's time is read from its pane mark, to the minute.
+    expect(one).toContain('Time: 2026-11-29 10:00')
+    expect(one).not.toContain('Raised')
+    expect(one).not.toContain('Options')
+    expect(one).not.toContain('The builder, it is green')
+  }
+  expect(sent[0]).toContain('Answer: (b) Two-key merge')
+  expect(sent[1]).toContain('Answer: (b) Two-key merge\n')
+  expect(sent[2]).toContain('Comment: why?')
+})
+
+test('a Submit of two entries has one header', () => {
+  const made = commit(
+    KEYED,
+    {
+      'decision:Who merges': { key: 'b', text: 'Two-key merge' },
+      'decision:Second one': { key: 'a', text: 'Yes' },
+    },
+    chosen => `(${chosen.key}) ${chosen.text} | pane`,
+  )
+  const sent = report(made, '2026-11-29 10:00:00')
+
+  expect(sent.match(/Owner's/g)).toHaveLength(1)
+  expect(sent.match(/NEEDS-OWNER\.md/g)).toHaveLength(1)
+  expect(sent).toContain('Answer: (b) Two-key merge')
+  expect(sent).toContain('Answer: (a) Yes')
+  expect(sent).not.toContain('Options')
+})
+
 test('a queue is labelled by its repo folder, and a log line holds no field value', () => {
   expect(labelOf('C:/work/dynasty/.claude/memory/NEEDS-OWNER.md')).toBe('dynasty')
   expect(labelOf('C:\\work\\tools\\.claude\\memory\\NEEDS-OWNER.md')).toBe('tools')

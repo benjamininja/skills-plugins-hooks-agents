@@ -216,26 +216,36 @@ export const OTHER = 'other'
 const how = (key: string) =>
   key === OTHER ? 'typed in' : 'given by a button in'
 
+/**
+ * The entry as a chat message names it: its kind and title, and its Ticket.
+ * No other field, since an agent wrote them and the message is the owner's.
+ */
+const named = (item: OwnerItem): string[] => {
+  const ticket = pick(item, 'ticket')
+
+  return [
+    `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
+    ...(ticket ? [`Ticket: ${ticket}`] : []),
+  ]
+}
+
+/** An answer's lines, without a header. */
+const answered = (item: OwnerItem, chosen: OwnerOption, when?: string) =>
+  [...named(item), `Answer: (${chosen.key}) ${chosen.text}`, ...timed(when)]
+
+/** A comment's lines, without a header. */
+const commented = (item: OwnerItem, text: string, when?: string) =>
+  [...named(item), `Comment: ${text}`, ...timed(when)]
+
 /** The chat message a pressed option sends: the entry and the choice. */
 export function message(
   item: OwnerItem,
   chosen: OwnerOption,
   when?: string,
 ): string {
-  const line = (label: string) => {
-    const value = pick(item, label.toLowerCase())
-
-    return value ? [`${label}: ${value}`] : []
-  }
-
   return [
     `Owner's answer, ${how(chosen.key)} the owner-queue pane.`,
-    `Decision: ${item.title}`,
-    ...line('Ticket'),
-    ...line('Raised'),
-    ...line('Options'),
-    `Answer: (${chosen.key}) ${chosen.text}`,
-    ...timed(when),
+    ...answered(item, chosen, when),
     `It is recorded as the Answer line of this entry in NEEDS-OWNER.md.`,
   ].join('\n')
 }
@@ -477,16 +487,11 @@ export function comment(
   isCarried = false,
   when?: string,
 ): string {
-  const ticket = pick(item, 'ticket')
-
   return [
     `Owner's comment, typed in the owner-queue pane${
       isCarried ? ' and carried to this session, which raised the entry' : ''
     }. It is a comment, not an answer: the entry stays open.`,
-    `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
-    ...(ticket ? [`Ticket: ${ticket}`] : []),
-    `Comment: ${text}`,
-    ...timed(when),
+    ...commented(item, text, when),
     `It is recorded as a Note line of this entry in NEEDS-OWNER.md, which no agent writes, edits or removes.`,
   ].join('\n')
 }
@@ -765,19 +770,12 @@ export function here(done: Committed, mine: string | undefined): Committed {
 export function carried(item: OwnerItem, given: string): string {
   // The pane's own mark is the last; the answer's text may hold one too.
   const cut = given.lastIndexOf(' | pane')
-  const line = (label: string) => {
-    const value = pick(item, label.toLowerCase())
-
-    return value ? [`${label}: ${value}`] : []
-  }
 
   return [
     `Owner's answer, ${how(
       given.startsWith(`(${OTHER})`) ? OTHER : '',
     )} the owner-queue pane and carried to this session, which raised the entry.`,
-    `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
-    ...line('Ticket'),
-    ...line('Options'),
+    ...named(item),
     `Answer: ${cut < 0 ? given : given.slice(0, cut)}`,
     ...timed(said(given).when),
     `It is recorded as the Answer line of this entry in NEEDS-OWNER.md.`,
@@ -793,19 +791,23 @@ export function carriedDone(names: string[]): string {
 }
 
 /**
- * The one chat message a Submit sends: every answer, every comment, every item
- * marked done.
+ * The one chat message a Submit sends: one header, then every answer, every
+ * comment, every item marked done.
  */
 export function report(done: Committed, when?: string): string {
   return [
-    ...done.answered.map(({ item, chosen }) => message(item, chosen, when)),
-    ...done.noted.map(({ item, text }) => comment(item, text, false, when)),
+    `Owner's Submit in the owner-queue pane${when ? `, ${when}` : ''}. ` +
+      'An answer is recorded as the Answer line of its entry in NEEDS-OWNER.md. ' +
+      'A comment is recorded as a Note line, which no agent writes, edits or removes; ' +
+      'it is not an answer, and its entry stays open.',
+    ...done.answered.map(({ item, chosen }) =>
+      answered(item, chosen, when).join('\n'),
+    ),
+    ...done.noted.map(({ item, text }) => commented(item, text, when).join('\n')),
     ...(done.done.length > 0
       ? [
           [
-            `Marked done by the owner in the owner-queue pane${
-              when ? `, ${when}` : ''
-            }:`,
+            'Marked done:',
             ...done.done.map(item => `- ${reference(item)}`),
           ].join('\n'),
         ]
