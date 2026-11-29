@@ -12,9 +12,9 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 17:20Z: the cause of the missed
-peer listings is on #356 with Ben's two answers; the brief for #360 is
-posted and its builder is dispatched; no button is open.
+Last state-back: 2026-11-29, about 17:55Z, the prep for a clear on
+Ben's button: the design session on #376 is the next session's first
+step; every decision is on its ticket, and no button is open.
 
 ## Current
 
@@ -23,9 +23,11 @@ posted and its builder is dispatched; no button is open.
 2026-11-29, about 17:50Z, by session
 2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
 clear of that day. Ben typed a compact at 17:04Z; the count of
-compacts since the clear is 1. **A clear is due at the next
-boundary:** the closeout pulls of 2026-11-29 brought a hook (#369),
-by the manager's notice. No background task runs. Ben's
+compacts since the clear is 1. **This save is the prep for a clear,** which
+Ben chose by button for #376 and which was due anyway: the closeout
+pulls of 2026-11-29 brought a hook (#369), by the manager's notice.
+After the clear the count is 0. No background task runs. No button
+is open. Ben's
 queue held no Decision and no Action at this save. Both central
 checkouts are at `770bcb6`. Sent to the manager as ready Actions
 and not yet in the file: the stop check's settings entry (#363),
@@ -33,12 +35,18 @@ now due, and the manager was reminded once at this save; and
 board 4's grouping step (#357), after its set-up. This block is
 whole: older blocks are in this file's git history.
 
-**Start here:** nothing is the planner's to do first. Everything in
-Next waits on a merge, a count or a table that the Tools manager
-brings. Read "Reads and checks due", then check the open PRs (#352
-at `3e11979`, #372 at `3516fd2`, #375 at
-`e01a694`), and the tickets with a count owed (#363,
-#368, #289).
+**Start here:** (1) the new session's id goes to the Tools manager,
+found by its title in the app's session list (Peers), with one
+request: the ready Action for board 4's grouping step (#357) names
+the old id 2493b252 in its `Session:` line and takes the new one.
+(2) **The design session on #376 with Ben** (Next 6k), by his
+button of 2026-11-29 (issues/376, the planner's comment of that
+day): load `grill-with-docs`, read
+`references/code-review.md` and ADR-0015 first, take the eight open
+points one at a time by button, and write Revision 3 as it goes.
+Then read "Reads and checks due" and the open PRs (#352 at
+`3e11979`, #372 at `3516fd2`, #375 at `e01a694`; heads as of this
+save).
 
 ### Next
 
@@ -508,9 +516,9 @@ a name missing from the agent list is not proof (#356).
   planner once which issue is its half of #323, and write that
   Action.
 - When PR #352 merges: also lift #374 (Next 6j).
-- At the planner's next turn: read the queue file for the stop
-  check's Action (#363); if it is not there and the main checkout
-  is at or past `d49e138`, ask the manager once.
+- The stop check's Action (#363): the manager was asked once on
+  2026-11-29, with both checkouts at `770bcb6`. Read the queue file
+  for it; do not ask again unless Ben does.
 - At each new ticket: set its milestone (Next 6h).
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
@@ -651,7 +659,9 @@ a name missing from the agent list is not proof (#356).
   lifted (issues/346 issuecomment-7259766782). PR #375's review
   found one blocking finding, sent to its builder by the manager.
 - 2026-11-29: #376 filed from the Dugout Standard planner's
-  hand-over (two review passes; `Tier: none`, owner-led).
+  hand-over (two review passes; `Tier: none`, owner-led). Ben by
+  button in the planner's chat: its design session runs first after
+  a clear of the planner's session.
 - 2026-11-29, the assistant's report of Ben's button in its chat:
   a ticket filed from a map is linked as that map's sub-issue; no
   map is invented; the milestone stays (issues/357
