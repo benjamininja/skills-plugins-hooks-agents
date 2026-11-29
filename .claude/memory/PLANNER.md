@@ -328,7 +328,8 @@ dff-central-planner, dff-central-builder-manager,
 dugout-standard-planner and personal-assistant. Their ids as last
 reported, not checked since:
 dff-central-planner 8387f534-64b1-46c0-9b0c-9ea43fce74e5;
-personal-assistant db3a19a7-8572-4e0a-84a0-226b42a747c3;
+personal-assistant 14f42922-4bcb-4baf-8cfb-381b9d70ac3b (its
+report after its clear of 2026-11-29);
 Tools-builder-manager 0e714f8a-9e39-453b-aa53-f3f91e9431ec (it
 announced a clear on 2026-11-28 and sent no new id);
 dff-central-builder-manager 10ea8a98-91e0-445b-bef3-77cb005def21;
