@@ -39,7 +39,7 @@ the planner's to move until a merge: #380 (Next 6n) and #382 (Next
 6o) are held, and Next 6a's PR waits on PR #352. The open PRs, read
 at 18:24Z: #352 at `3e11979`, #372 at `3516fd2`, and #377 (#346) at
 `7cd0767`, whose review is clean at low by the manager's report.
-The manager's closeout pulls wait for #352's re-proof. **The
+**Read at 18:59Z:** PR #352 is re-proved Green at `3e11979` (pull/352 issuecomment-7260910046); it now waits for the dynasty planner's read and then Ben's word, and its merge lifts #353, #374 and #380 and opens Next 6a. The manager pulls both checkouts to `0f12748`, where the `session-dispatch` text changed (#375). **The
 state branch has a draft PR, #383,** opened on Ben's ask at this
 prep so the state is published; it is not asked to be merged, and
 it takes `main` in before it is made ready. Its security read is
