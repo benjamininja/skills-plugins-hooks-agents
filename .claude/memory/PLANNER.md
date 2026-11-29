@@ -92,8 +92,10 @@ blocks are in this file's git history.
    PR). Each waits for Ben's go, asked as a queue Decision. For #111
    the manager is asked for one real case of the store crossing
    before the build. **#334** (low,
-   held) is lifted when #324's PR merges. The line's order: #324 (running as
-   `t324-staged`), #334, #262's mod half, #111, #185, #225, #345,
+   held) is lifted when #324's PR merges. The line's order: #324 (PR #348; the
+   planner ruled on 2026-11-29 that a staged option whose text
+   changed is not written, added to that PR before the merge,
+   issues/324 issuecomment-7255913783), #334, #262's mod half, #111, #185, #225, #345,
    #343, #344, #347; the planner lifts each hold in its turn. Check
    #185's three questions of 2026-11-14 before its brief. The store
    crossing #111's brief asks for is confirmed (issues/111, the
