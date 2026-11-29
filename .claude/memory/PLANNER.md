@@ -12,41 +12,36 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 17:55Z, the prep for a clear on
-Ben's button: the design session on #376 is the next session's first
-step; every decision is on its ticket, and no button is open.
+Last state-back: 2026-11-29, about 17:50Z, in the first turn after the
+clear: the design session on #376 has started, Ben confirmed the
+reading and asked for research before point 3; two research reads run.
 
 ## Current
 
 ### Saved
 
 2026-11-29, about 17:50Z, by session
-2493b252-885b-45f2-895a-5547d104e4b7, the first session after the
-clear of that day. Ben typed a compact at 17:04Z; the count of
-compacts since the clear is 1. **This save is the prep for a clear,** which
-Ben chose by button for #376 and which was due anyway: the closeout
-pulls of 2026-11-29 brought a hook (#369), by the manager's notice.
-After the clear the count is 0. No background task runs. No button
-is open. Ben's
-queue held no Decision and no Action at this save. Both central
-checkouts are at `770bcb6`. Sent to the manager as ready Actions
-and not yet in the file: the stop check's settings entry (#363),
-now due, and the manager was reminded once at this save; and
-board 4's grouping step (#357), after its set-up. This block is
+d2041ce9-507c-4a06-acc0-d6f094ef821f, the session after the second
+clear of that day. The count of compacts since the clear is 0. The
+Tools manager has this id (sent by the app's id for its title;
+queued, not confirmed read). **Two background tasks run, both
+read-only subagents of the planner for #376:** one reads practice
+outside the project on a second, independent review (the web); one
+tallies this repository's review record on the 44 builder PRs merged
+2026-11-15 to 2026-11-29 (`gh` reads). Each returns a report to the
+planner and writes nothing. No button is open. Ben's queue held no
+Decision at this save, and one Action, ticked: the stop check's
+settings entry (#363), the manager's entry. Both central checkouts
+are at `770bcb6`; `main`'s last run is green there. This block is
 whole: older blocks are in this file's git history.
 
-**Start here:** (1) the new session's id goes to the Tools manager,
-found by its title in the app's session list (Peers), with one
-request: the ready Action for board 4's grouping step (#357) names
-the old id 2493b252 in its `Session:` line and takes the new one.
-(2) **The design session on #376 with Ben** (Next 6k), by his
-button of 2026-11-29 (issues/376, the planner's comment of that
-day): load `grill-with-docs`, read
-`references/code-review.md` and ADR-0015 first, take the eight open
-points one at a time by button, and write Revision 3 as it goes.
-Then read "Reads and checks due" and the open PRs (#352 at
-`3e11979`, #372 at `3516fd2`, #375 at `e01a694`; heads as of this
-save).
+**Start here:** the design session on #376 with Ben (Next 6k) is
+open and waits on the two research reads. If a compact or a clear
+cut them off, read issues/376 issuecomment-7259958507 for where it
+stood, and start the reads again only if no findings comment follows
+it. The open PRs were read at this save and stand unchanged: #352 at
+`3e11979`, #372 at `3516fd2`, #375 at `e01a694`, each `CLEAN` with
+its checks passed.
 
 ### Next
 
@@ -268,11 +263,10 @@ save).
    private repository's issue by node id. **Ben's answer, by button
    in the planner's chat: the token stays, and Ben sets Group by:
    Milestone by hand, once per board** (issues/357
-   issuecomment-7259130338). **Now, on the manager** (asked
-   2026-11-29): the set-up of board 4 by the spec in that #357
-   comment, with By initiative as a plain table and No initiative;
-   then the Action for Ben with the view's full URL, naming the
-   planner's session. The Dugout Standard half of #323 comes onto
+   issuecomment-7259130338). **Board 4 is set up, and Ben ticked the
+   grouping Action** (the manager's two comments on #357 of
+   2026-11-29; the script's view read does not show a grouping, so
+   the tick is its record). The Dugout Standard half of #323 comes onto
    board 4 by Ben's hand (that repository is private): the planner
    writes that Action once the Dugout Standard planner has named
    the issue. When #366 has also merged: one line to the Dugout
@@ -312,9 +306,24 @@ save).
    work, the second one cold, beside a document review and a
    bypass.** Handed over by the Dugout Standard planner on Ben's
    button there; the tools repository owns the shared rule. Eight
-   open points are in the ticket's body. **Next:** a design session
-   with Ben in the planner's chat (`grill-with-docs`), which writes
-   Revision 3 of ADR-0015; then the planner's own PR for the ADR and
+   open points are in the ticket's body. **The design session is
+   open** (issues/376 issuecomment-7259958507): Ben confirmed the
+   six-line reading of his words by button, so it is his and no
+   longer a report. **Point 3 is not decided:** Ben asked for a
+   researcher on the options and on best practice, the findings to
+   the planners for input, then the planner's critical analysis
+   (best practice found, the simplest design, the long-term point
+   between safety and token cost, and the edges between them) before
+   his button. The count put to him: 44 builder PRs in two weeks, all
+   with code; 3 at tier high, 18 at medium or high, 27 that keep his
+   word by path. **Now:** the two research reads (Saved); then one
+   findings comment on #376 and one message to the dynasty planner
+   and one to the Dugout Standard planner, each asking for input on
+   the ticket; then the analysis and the button on point 3, and the
+   other seven points one at a time, in this order: 4, 7, 2, 6, 1, 5,
+   8. The research covers all eight. **Then:** Revision 3 of
+   ADR-0015, written as the answers land; the planner's own PR for
+   the ADR and
    `references/code-review.md`, with Ben's word. Count the cost on
    the first PRs run this way before the rule is standing. Today's
    one-reviewer rule stands until that merges. The Dugout Standard
@@ -388,13 +397,12 @@ assistant and was corrected in the next message.
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On Ben, in the queue file at this save: nothing. The file held no
-  entry.
-- Coming later for Ben, no entry yet: the stop check's settings
-  entry (#363), queued by the manager after its closeout pulls, with
-  the manager's session (302e1e76-aab9-411e-8e7a-eefa885dab0d);
-  board 4's grouping step (#357), queued by the manager after the
-  set-up, with the planner's session; the Dugout Standard half of
+- On Ben, in the queue file at this save: nothing open. Its one
+  entry, the stop check's settings entry (#363), is ticked; it is
+  the manager's (302e1e76-aab9-411e-8e7a-eefa885dab0d).
+- Coming later for Ben, no entry yet: the button on point 3 of
+  #376, in the planner's chat, after the research and the planners'
+  input; the Dugout Standard half of
   #323 onto board 4, which the planner writes once that issue is
   named; the merge words for PR #352, PR #362 and PR #372 (each
   after the manager's re-proof; #352 also after the dynasty
@@ -511,14 +519,17 @@ a name missing from the agent list is not proof (#356).
   subagent line into Next 6a's PR, or drop it.
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
-- When the manager's set-up of board 4 is on #357: check that the
-  grouping Action for Ben is in the queue; ask the Dugout Standard
-  planner once which issue is its half of #323, and write that
-  Action.
+- Board 4 is set up and its grouping is ticked (Next 6e). Still
+  due: ask the Dugout Standard planner once which issue is its half
+  of #323, in the same message that asks its input on #376, and
+  write that Action.
+- When both research reads for #376 are back: check each report
+  against its sources and the record, post one findings comment on
+  #376, and ask the two other planners for input there.
 - When PR #352 merges: also lift #374 (Next 6j).
-- The stop check's Action (#363): the manager was asked once on
-  2026-11-29, with both checkouts at `770bcb6`. Read the queue file
-  for it; do not ask again unless Ben does.
+- The stop check's Action (#363) is in the queue file and ticked.
+  What is left is the manager's: the check at its next builder that
+  a Stop hook runs in a background session.
 - At each new ticket: set its milestone (Next 6h).
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
@@ -666,6 +677,11 @@ a name missing from the agent list is not proof (#356).
   a ticket filed from a map is linked as that map's sub-issue; no
   map is invented; the milestone stays (issues/357
   issuecomment-7259561413).
+- 2026-11-29, Ben by button in the planner's chat (#376): the
+  six-line reading of his words on the two review passes is right.
+  On point 3 he decided nothing and asked for research, the
+  planners' input and a critical analysis first (issues/376
+  issuecomment-7259958507).
 
 ## Reference
 
