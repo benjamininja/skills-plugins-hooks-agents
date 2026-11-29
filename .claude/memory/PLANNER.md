@@ -38,11 +38,15 @@ blocks are in this file's git history.
    the line; then ask the dynasty planner's read of that head; then
    Ben's merge word as a queue entry. The local full-suite run was
    left running in the background and is not a gate: CI is.
-   - **PR #338** (replaces #182, #175; head `22beb8a`): the planner's
-     read is posted, no breach (pull/338 issuecomment-7255518445);
-     the dynasty planner's read is asked; the manager re-proves and
-     writes Ben's merge word entry and the Action for his two
-     template lines. Close PR #182 as replaced when it merges.
+   - **PR #338** (replaces #182, #175; head `22beb8a`): both reads
+     are on the PR, no breach (the planner's pull/338
+     issuecomment-7255518445; the dynasty planner's
+     issuecomment-7255580159). The manager re-proves, then writes
+     Ben's merge word entry and the Action for his two template
+     lines. When it merges: close PR #182 as replaced; take main into
+     PR #341; file the follow-up ticket for PR #182's advisories F1,
+     F3, F4 and F5 with the dynasty planner's two notes (the word
+     exact has two senses; see its comment).
    - **PR #339 merged** (`e4b82c3`, #337): the README line left #337
      and is in the #183 PR (pull/339 issuecomment-7255518792). Check
      #337 is closed.
@@ -55,11 +59,16 @@ blocks are in this file's git history.
      vendored updates with them.
    - **Queue, 2026-11-29:** Ben ticked the relink Action (#235) and
      the hand copy Action (#217), both checked on disk and recorded.
-     On #258 he chose Read first; the personal-assistant was not
-     reachable, so a follow-up Action is sent to the manager (Ben
-     asks the assistant to show both versions). After that the
-     adopt-or-drop Decision goes into the queue again, with the
-     draft's full path.
+     **#258:** Ben asked for a critical comparison of the two
+     versions of his preferences file; given in chat, figures on
+     issues/258 issuecomment-7255754599. He chose **Adopt with
+     fixes** by button. The personal-assistant was not reachable, so
+     an Action is sent to the manager: Ben pastes the revision
+     request into the assistant's chat (eight rules back in, two
+     stale merge lines corrected, a detail file drafted). When the
+     assistant reports both drafts ready: send the adoption Action
+     (branch and PR in the private repository, full paths), then the
+     `root-memory-propagation-auditor` run.
    - Two Decisions sent to the manager on 2026-11-29, check the file
      holds them: the go for #262's mod half and the go for #111.
 2. **The owner-queue lane, one writer at a time on the mod's file.**
@@ -129,10 +138,9 @@ tickets with no build tier; every ruling is on its ticket (closed:
   on Ben's ask only; a read-back at its first real set of a number
   field (issues/329 issuecomment-7243651599). Choice 4 of #217 is
   confirmed and the short form is refreshed.
-- On the dynasty planner: four dynasty-side records (the look
-  subagent of #247, the Daily Run read of #193, step 10 and the prune
-  of #235, the ADR ceiling of #148), and the stale reset prompt line
-  in its own state file.
+- On the dynasty manager, passed on by the dynasty planner on
+  2026-11-29: the Daily Run read of #193, and step 10 and the prune
+  of #235. The look subagent of #247 landed in dynasty (its PR 653).
 - In the hook lane: PR #211, then #295, then #289 step 2, then #200.
 - Builders dispatched after 2026-11-28 09:41 may read docs.github.com
   (one WebFetch allow rule Ben added by hand; issues/328
@@ -142,7 +150,7 @@ tickets with no build tier; every ruling is on its ticket (closed:
 
 Ids of 2026-11-28, each as that session reported it after its own
 clear unless said. dff-central-planner
-36235893-7875-4548-9384-a950ad72d75d; personal-assistant
+8387f534-64b1-46c0-9b0c-9ea43fce74e5 (new on 2026-11-29); personal-assistant
 db3a19a7-8572-4e0a-84a0-226b42a747c3 (new on 2026-11-29); dugout-standard-planner
 b5f4cf26-115a-4e01-b766-e8504c065057; Tools-builder-manager
 0e714f8a-9e39-453b-aa53-f3f91e9431ec; dff-central-builder-manager
