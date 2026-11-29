@@ -330,7 +330,7 @@ export function answerOf(item: OwnerItem): string | undefined {
   return pick(item, 'answer')
 }
 
-const ANSWER = /^\s*[-*]\s+\**Answer\s*\**:/i
+const ANSWER = /^\s*[-*]\s+\**Answer *\**:/i
 
 /**
  * For each line, true when `parse()` reads it as the file's structure: false
