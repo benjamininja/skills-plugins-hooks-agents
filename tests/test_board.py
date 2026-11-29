@@ -793,6 +793,36 @@ def test_field_delete_passes_on_a_failed_read_with_its_exit_code(capsys):
     assert "HTTP 502" in err and SECRET not in err
 
 
+@pytest.mark.parametrize("data_type", ["LABELS", "ASSIGNEES", "MILESTONE", "REPOSITORY",
+                                       "REVIEWERS", "LINKED_PULL_REQUESTS", "TITLE", None])
+def test_field_delete_refuses_a_field_whose_use_cannot_be_read_unless_forced(data_type, capsys):
+    # #365, the review's F2: values of these types come back as {} from ITEM_VALUES_QUERY
+    other = "PVTF_lADOlabels"
+    nodes = FIELD_NODES + [{"id": other, "databaseId": 79, "name": "Labels", "dataType": data_type}]
+
+    class Wider(BoardFake):
+        def __call__(self, argv, token, stdin=None):
+            if f"query={board.FIELDS_QUERY}" in argv:
+                self.calls.append((list(argv), token))
+                self.inputs.append(stdin)
+                return 0, nodes_answer("fields", nodes), ""
+            return super().__call__(argv, token, stdin)
+
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", other], Wider())
+    assert code == 2
+    assert calls_of(fake) == [board.LOGIN_CALL, gql(board.FIELDS_QUERY, "-F", f"number={NUMBER}")]
+    assert f"field Labels ({data_type}, {other}): whether an item holds a value" in (
+        capsys.readouterr().err)
+    code, fake = run_action(["field-delete", OWNER, NUMBER, "--field", other, "--force"], Wider())
+    assert code == 0
+    assert calls_of(fake)[-1] == gql(board.FIELD_DELETE_MUTATION, "-f", f"field={other}")
+
+
+def test_the_readable_types_are_the_made_field_types():
+    assert set(board.READABLE_TYPES) == {"TEXT", "NUMBER", "DATE", "SINGLE_SELECT",
+                                         "MULTI_SELECT", "ITERATION"}
+
+
 def test_field_delete_returns_the_deleted_fields_name():
     assert "deleteProjectV2Field(input: {fieldId: $field})" in board.FIELD_DELETE_MUTATION
     assert "id name dataType" in board.FIELD_DELETE_MUTATION
@@ -816,6 +846,25 @@ def test_view_add_with_a_filter_sets_it_on_the_new_view():
     assert calls[3] == gql(board.VIEW_SET_MUTATION, "-f", f"view={MADE_VIEW['id']}",
                            "-f", "filter=-status:Done")
     assert len(calls) == 4
+
+
+def test_view_add_says_when_the_view_was_made_but_its_filter_was_not_set(capsys):
+    # #365, the review's F1: the second call fails after the first made the view
+    class FilterFails(BoardFake):
+        def __call__(self, argv, token, stdin=None):
+            if f"query={board.VIEW_SET_MUTATION}" in argv:
+                self.calls.append((list(argv), token))
+                self.inputs.append(stdin)
+                return 1, "", f"gh: HTTP 502 near {SECRET}\n"
+            return super().__call__(argv, token, stdin)
+
+    code, fake = run_action(["view-add", OWNER, NUMBER, "--name", "Work", "--layout", "table",
+                             "--filter", "is:open"], FilterFails())
+    assert code == 1 and len(fake.calls) == 4
+    err = capsys.readouterr().err
+    assert "HTTP 502" in err and SECRET not in err
+    assert (f"board.py: view Work ({MADE_VIEW['id']}) was made on board {NUMBER} "
+            "without its filter") in err
 
 
 def test_view_add_with_a_grouping_posts_to_the_viewers_own_board_by_rest():

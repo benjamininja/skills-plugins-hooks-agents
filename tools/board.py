@@ -26,7 +26,7 @@ separate -f or -F argument (#328), except set --number and field-add, whose requ
 goes to the child as a JSON body on standard input (#329, #365). view-add with a
 grouping is the one REST call, a POST to the viewer's own board path with a JSON
 body: GraphQL has no grouping input (#365). field-delete refuses a field that holds
-a value on any item unless --force; field-delete, view-set and view-delete refuse an
+a value on any item, or one whose values it cannot read, unless --force; field-delete, view-set and view-delete refuse an
 id that is not on the named board. No call turns a workflow on or off, and none
 changes a view's grouping after it is made: facts reads the workflows only.
 No gh project command is used, since it asks GitHub for
@@ -69,6 +69,10 @@ FILTER_RE = re.compile(r"[^\x00-\x1f\x7f]{0,1000}")
 COLORS = ("BLUE", "GRAY", "GREEN", "ORANGE", "PINK", "PURPLE", "RED", "YELLOW")
 FIELD_TYPES = {"single-select": "SINGLE_SELECT", "text": "TEXT", "number": "NUMBER", "date": "DATE"}
 LAYOUTS = {"table": "TABLE_LAYOUT", "board": "BOARD_LAYOUT", "roadmap": "ROADMAP_LAYOUT"}
+# The field types whose values ITEM_VALUES_QUERY reads: their value types implement
+# ProjectV2ItemFieldValueCommon. Any other field's use cannot be read, so field-delete
+# refuses it without --force (#365, the review's F2).
+READABLE_TYPES = ("TEXT", "NUMBER", "DATE", "SINGLE_SELECT", "MULTI_SELECT", "ITERATION")
 # Variables a child must not see: another login, a GitHub Enterprise host, or
 # gh's debug output, which prints request headers.
 DROP = ("GH_TOKEN", "GITHUB_TOKEN", "GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN",
@@ -664,6 +668,9 @@ def field_delete(args: argparse.Namespace, token: str, runner) -> tuple[int, str
                      args.field, "field", args.number)
     what = f"field {field.get('name')} ({field.get('dataType')}, {args.field})"
     if not args.force:
+        if field.get("dataType") not in READABLE_TYPES:
+            raise Refusal(f"{what}: whether an item holds a value in a field of this type cannot "
+                          "be read; --force deletes it unread")
         held, unread = values_held(args.number, args.field, token, runner)
         if held:
             raise Refusal(f"{what} holds a value on {held} item(s) of board {args.number}; "
@@ -711,7 +718,11 @@ def view_add(args: argparse.Namespace, project_id: str, token: str, runner) -> t
     if args.filter is None:
         return 0, json.dumps(made, ensure_ascii=False) + "\n", ""
     # GraphQL's create takes no filter: the new view's filter is set in a second call
-    return runner(view_set_call(made["id"], filter_text=args.filter), token)
+    code, out, err = runner(view_set_call(made["id"], filter_text=args.filter), token)
+    if code != 0:
+        err += (f"\nboard.py: view {made.get('name')} ({made['id']}) was made on board "
+                f"{args.number} without its filter\n")
+    return code, out, err
 
 
 def view_set(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
