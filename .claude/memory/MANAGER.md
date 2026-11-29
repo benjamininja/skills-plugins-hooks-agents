@@ -12,8 +12,9 @@ state.
 2026-11-29, by Tools-builder-manager, session
 `27099e78-7447-4c65-9f33-826fa09bed48`, at a compact prep on Ben's word.
 A compact keeps the id. Compacts since the last clear: 0 before this one
-(this compact makes 1). `origin/main` is at `ee2e22c` (#341), main's CI
-green at `c73b8b2` (CI on `ee2e22c` was running); main checkout at `ee2e22c`, live clone at `c73b8b2`. session-dispatch is armed in
+(this compact makes 1). `origin/main` is at `e9270b6` (#211), main's CI
+green at `ee2e22c` (#341), CI on `e9270b6` running at the last look;
+main checkout at `e9270b6`, live clone at `c73b8b2`. session-dispatch is armed in
 this session and stays armed across a compact.
 
 **The trial line is live** (#309): to 2026-12-12, low and haiku tickets
@@ -37,22 +38,19 @@ and merge words keep Ben's word.
    planner's added line (check whether a compact in the desktop app
    reports source compact, park if it cannot tell). On FAIL:
    post, back to the builder.
-2. **Live clone pull to `ee2e22c` or later**, owed since #341 merged
-   (session-rules moved; notice sent to both planners, the dynasty
-   manager and dugout). It waits for reproof.py of #348, which runs
-   from the live clone. Then a line to the dff side. Because
-   session-rules moved, this session's next boundary is a clear.
+2. **Live clone pull to `e9270b6` or later**, owed since #341 and #211
+   merged (session-rules and the git-guardrails hook moved; notices
+   sent to both planners, the dynasty manager and dugout). It waits for
+   reproof.py of #348, which runs from the live clone. Then a line to
+   the dff side. Read main's CI on `e9270b6`. Because session-rules and
+   a hook moved, this session's next boundary is a clear.
 3. **PR #352** (#349, `t349-session`, head `04e2db3`; planner read no
    breach, two rulings): after #348 and #341 merge, the builder takes
    main in and bumps both plugin versions; then re-proof at the new
    head (CI, hygiene, review at low, `reproof.py`), the dynasty
    planner's read (ask once, with #341's pull notice), Ben's merge word.
-4. **#211** (`t168-gitgate`, high, head `d76b272`): the hook tests run
-   in the background. On pass: post on PR #211, ask Ben's merge word by
-   button at `d76b272`, naming #295's four classes as left open. Its
-   worktree holds an untracked
-   `docs/adr/0016-git-guardrails-reads-like-the-shell.md`: ask before
-   closeout. Then #295, #289 step 2, #200.
+4. **After #211 (merged as `e9270b6`):** #295, #289 step 2, #200, as
+   the planner orders them.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
@@ -72,10 +70,11 @@ and merge words keep Ben's word.
 
 ### Waiting
 
-- On Ben, in the queue: the Action on t349's refused catalog check
-  (#349); the Action on t354's refused WebSearch (#354, part 2(c)). #354's find-out is posted and proved (issues/354 issuecomment-7256619464), t354-role closed out. The #258 Action is ticked by Ben: it leaves once the planner
-  records it on #258. Done: #182's old branch, deleted by Ben (local
-  07:29:57, remote 07:36:33, issues/175 issuecomment-7256672436).
+- On Ben, in the queue: nothing of the manager's. The #258 Action is
+  ticked by Ben: it leaves once the planner records it on #258.
+  Done: #182's old branch, deleted by Ben (local 07:29:57, remote
+  07:36:33, issues/175 issuecomment-7256672436). #349 and #354's
+  refused calls answered by button here (below); entries removed.
 - On the planner: #351's nine questions and the grill with Ben; the
   follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
 - **Background tasks running across this compact:**
@@ -84,9 +83,6 @@ and merge words keep Ben's word.
     the machine re-proof lock, about 80 minutes, started about 13:20 UTC
     against main `e4b82c3` (#338 merged since and shares no file with
     #348). Its completion notice gives the output and exit code.
-  - The #211 hook tests: `pytest tests/test_git_guardrails.py -q` in a
-    temporary detached worktree of `d76b272`, started about 12:40 UTC;
-    the same call removes the worktree. Its notice gives the output.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
   `settings/shared-rule-trial` until dotclaude#12 merges.
@@ -95,7 +91,6 @@ and merge words keep Ben's word.
 
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
-| `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests running |
 | `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
@@ -105,8 +100,9 @@ Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
 blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
 #342, #349 (PR #352). None outgrew its tier or was reverted.
 
-Open PRs: 352, 348, 211. (#341 merged as `ee2e22c`; main checkout
-pulled to it.)
+Open PRs: 352, 348. (#341 merged as `ee2e22c`, #211 as `e9270b6`;
+main checkout pulled; `t168-gitgate` closed out, its stale ADR 0016
+draft discarded on Ben's button.)
 
 Worktree count (closeout.py list, at this prep, before #351's
 closeout): merged and still there 0; no commit of its own 0; unknown 0;
@@ -170,6 +166,14 @@ Reach by name with ListAgents.
   issuecomment-7256298774).
 - 2026-11-29, Ben, by button here after the compact: merge PR #341 at
   `db369eb`; merged as `ee2e22c` (pull/341 issuecomment-7256399354).
+- 2026-11-29, Ben, by button here: #349 Text line only (no settings
+  change; the planner adds a command-form line), issues/349
+  issuecomment-7256721629; #354 2(c) Claude searches here, done,
+  issues/354 issuecomment-7256721256; merge PR #211 at `d76b272`,
+  merged as `e9270b6` (pull/211 issuecomment-7256740200); discard
+  t168's stale ADR draft, done. Ben asked where the 'bring to planner'
+  button is: there is none; a choice goes to him by button here, with
+  decision context.
 - 2026-11-29, Ben, pane 06:42: Go for #262's mod half and #111; #188
   finding 9 (a) and finding 10 (a) (#349, #350).
 
