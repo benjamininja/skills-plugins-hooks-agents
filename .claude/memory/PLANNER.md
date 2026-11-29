@@ -13,9 +13,9 @@ The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
 Last state-back: 2026-11-29, after the second compact: #358 tiered
-and split into #359 and #360, the planner's read of #295's design
-posted, Ben's approval of that design recorded, and the facts for
-#360's button on the ticket.
+and split into #359 and #360, Ben's approval of #295's design
+recorded, #359 ruled by Ben, #360's find-out posted and Ben's answer
+on it (measure, then decide), and the Featured items sent.
 
 ## Current
 
@@ -28,9 +28,9 @@ was followed in full after it. Compacts since the last clear: 2; an
 automatic compact after that would make it 3, and the boundary after
 a third is a clear. PR #211 changed a hook on 2026-11-29 and the
 manager's notice named it, so by `session-rules` a clear is due; Ben
-was told and chooses by what he types. No background task runs. One
-button is due to Ben in the planner's chat: #360 (Next 6c). This
-block is whole: older blocks are in this file's git history.
+was told and chooses by what he types. No background task runs. No
+button is open. This block is whole: older blocks are in this file's
+git history.
 
 ### Next
 
@@ -99,7 +99,16 @@ block is whole: older blocks are in this file's git history.
    `Workspace not trusted`, and the step is `claude` run once in the
    project's main checkout with the prompt accepted, by the owner; a
    refused first dispatch leaves a worktree behind, which the step
-   says. If #360's answer is text only, its text lands here too.
+   says. **Also in this PR, from 2026-11-29:** #359's text (Ben's
+   ruling, issues/359 issuecomment-7258054000: the `web-fetch`
+   subagent is a third route when settings or a profile allow the
+   hosts; `robots.txt` in a subagent call of its own first; each
+   brief asks for the exact URL requested and the final URL), which
+   closes #359; #360's two sentences (the closeout reads the
+   builder's row first and does not stop a builder whose process has
+   ended; the `locked` refusal is the host's own lock); and line 193
+   of the assistant's role file, which says two boards where three
+   are in use (issues/357 issuecomment-7258082335).
    Before the PR: the plan gate with Ben,
    and Ben's button on #356's sentence. **A second button with that
    plan, on the manager's proposal of 2026-11-29:** one standing line
@@ -115,28 +124,34 @@ block is whole: older blocks are in this file's git history.
    the version in the table of
    `docs/handoff/baseball-session-dispatch.md`, which still say the
    mod re-keys after a clear.
-6b. **#359 (medium, split from #358): a builder with no WebFetch
-   tool and the `web-fetch` subagent.** One find-out builder reports
-   four facts; the third (one request to a host no rule allows) is
-   parked with the manager and goes to the draft advisory if it is
-   not refused, with no detail on the ticket. Ben's go for the
-   find-out is the manager's to ask. Then Ben's button on the route
-   and how `robots.txt` is read through it, then text. The trial's
-   first wave is closed out: 2 of #323's 10 merged builder PRs.
+6b. **#359 (split from #358): done but for its text.** The
+   find-out ran as `t359-webroute` and is closed out; its four facts
+   are issues/359 issuecomment-7258041867 (the builder has no
+   WebFetch tool; the subagent's fetches are judged by the builder
+   session's rules; the request to a host no rule allows was
+   refused, so nothing went to the advisory). Ben ruled by button in
+   the manager's chat: allowed, with two conditions. The text is in
+   Next 6a. The trial's first wave is closed out: 2 of #323's 10
+   merged builder PRs.
 6c. **#360 (medium, split from #358): a stopped builder's worktree
-   stays locked.** The facts are on the ticket: the Tools manager
-   ran the unlock at 24 builder closeouts and 1 of the planner's, as
-   a standing step, so how many met a lock is not on record
-   (issues/360 issuecomment-7257993257); in Dugout Standard 2 of 2
-   met one (issuecomment-7257999372). The reason line is
-   `claude session <name> (pid <n>)`; every session was ended by
-   `claude stop`; the pid was gone and the lock stayed. No settings
-   file in this repository allows the unlock command. Not known:
-   why four of five running builders here carry no lock, and whether
-   `claude rm` alone clears one. The dynasty manager's count is
-   asked and not yet posted. **Next: Ben's button in the planner's
-   chat** (text only, or `closeout.py` unlocks when the reason's
-   process is gone), then the answer on #360 and the build's tier.
+   stays locked. Ben's answer, by button in the planner's chat:
+   measure, then decide** (issues/360 issuecomment-7258149230; it
+   replaces text only, his earlier answer in the manager's chat).
+   The find-out is issuecomment-7258121166: the lock is Claude
+   Code's own, held while the session's process runs; `claude stop`
+   kills the process and leaves it (about 20 of 24 closeouts where
+   known); the host's own periodic sweep releases such a lock,
+   timing not documented; 4 of 4 builders here whose process ended
+   by itself carry no lock. **Now:** the Tools manager measures one
+   closeout that is due anyway (no unlock after the stop; reads at
+   once, after one `claude agents --json`, at 1 and 5 minutes) and
+   posts on #360. **Then:** if the lock leaves by itself within
+   about a minute, the rule is wait and re-run the dry run (text, no
+   build, the ticket closes with it); if not, the planner writes a
+   medium brief on #360 for `closeout.py` to release a stale lock
+   (reason exactly that builder's session, process gone; tests for
+   a live process, a reused process id, another reason). No allow
+   rule is proposed either way. No dispatch before the measure.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
@@ -190,7 +205,11 @@ same version number do not conflict in git: the second to merge still
 takes main in and bumps again (the ruling on PR #352). **Ben,
 2026-11-29, in the grill of #351:** a recommendation rests on a count,
 not on what is already there; the simplest method that the evidence
-carries wins. The planner counts before it recommends.
+carries wins. The planner counts before it recommends. **Ben,
+2026-11-29, on #360:** before a design button the planner also looks
+for the cause and for what the owner of the thing already does (the
+host's documentation), and weighs each option for token cost,
+quality and safety, with where they pull against each other.
 
 ### Waiting
 
@@ -204,9 +223,7 @@ carries wins. The planner counts before it recommends.
 - Coming later for Ben, no entry yet: the merge words for PR #348
   (after the `tools/reproof.py` run) and PR #352 (after main is taken
   in and the dynasty planner's read); the go for #351's build, which
-  the manager asks in its turn; the go for #359's find-out, the
-  manager's to ask; the button on #360, asked in the planner's chat
-  (Next 6c); the button on #356's sentence, with the
+  the manager asks in its turn; the button on #356's sentence, with the
   plan of #212's PR; #235 step 11; #193's second ruleset.
 - On the manager: the re-proof of PR #348. Its first
   `tools/reproof.py` run was NOT GREEN with no test failed: pytest
@@ -217,8 +234,8 @@ carries wins. The planner counts before it recommends.
   the re-run frees the machine; word of each merge on the mod's
   file and on the hook's file, so the planner lifts the next hold;
   the builders `t340-c4row` and `t342-parse`.
-- On the dynasty manager: its lock count on #360 (asked
-  2026-11-29). The button does not wait for it.
+- On the manager, for #360: the measured closeout (asked
+  2026-11-29). All three managers' counts are on the ticket.
 - On the dynasty planner: its read of PR #352 at its later head, and
   of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
   table on #258 (sent 2026-11-29).
@@ -230,10 +247,10 @@ carries wins. The planner counts before it recommends.
   is issues/357 issuecomment-7257979123: Featured on all three
   boards, at most five each; the tools board is
   users/benjamininja/projects/4; round 1 closed with no board write.
-  Round 2 gets its own plan and Ben's sign-off; the assistant then
-  asks each planner once for its Featured items. The Tools planner's
-  meaning is next up: the head of each one-writer line and the
-  planner's own next PR. Also B6 of
+  Round 2's plan has Ben's sign-off (its report and the planner's
+  answer: issuecomment-7258082335). Featured on the tools board,
+  sent 2026-11-29: #324, #111, #295, #289, #212. The planner sends
+  a new list when a head changes, at most once per merge. Also B6 of
   #217 and the per-role reading of
   #258, both on Ben's ask only; a read-back at its first real set of
   a number field (issues/329 issuecomment-7243651599).
@@ -287,9 +304,10 @@ a name missing from the agent list is not proof (#356).
   its app id and post the result on #356.
 - When #342's PR merges: lift #346.
 - When #295's PR merges: tell the dynasty planner (Next 12).
-- When #359's four facts are posted: Ben's button on the route.
-- When Ben answers #360's button: post it on #360, set the build's
-  tier, and add the text to Next 6a's PR if the answer is text only.
+- When the manager's measure is on #360: write the wait rule into
+  Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
+- When a head of a one-writer line changes: send the assistant the
+  new Featured list.
 - 2026-12-12: the buttons of Next 9.
 - 2026-12-31 or Dugout Standard's tenth merged builder PR: #323.
 - The planner's worktree for PR #341 (branch
@@ -361,6 +379,13 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, the personal-assistant's report of Ben's buttons in
   its chat, posted by the planner as a report: the boards and
   Featured (issues/357 issuecomment-7257979123).
+- 2026-11-29, Ben by button in the manager's chat, by the manager's
+  comment: the `web-fetch` subagent is an allowed route, with two
+  conditions (issues/359 issuecomment-7258054000).
+- 2026-11-29, Ben by button in the planner's chat, twice (#360):
+  first, find out more and weigh token cost, quality and safety;
+  then, on the find-out, measure one closeout and decide by it
+  (issues/360 issuecomment-7258149230).
 
 ## Reference
 
