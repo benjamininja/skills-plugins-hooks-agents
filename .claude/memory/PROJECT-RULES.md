@@ -124,12 +124,12 @@ carries only `PLANNER.md` changes and is kept after each merge
   runs and the `CATALOG.md` check are the proof (#273). A builder
   still runs the tests it touched before it opens its PR. A builder
   with a venv also checks the catalog: it runs
-  `.venv/Scripts/python.exe tools/build_catalog.py`, then
-  `git diff CATALOG.md`, never with a flag and never with the main
-  checkout's interpreter, and commits `CATALOG.md` when it changed. A
-  brief whose PR may change what the catalog lists says `venv: light`,
-  so a builder with no venv never has to fix the catalog (the owner's
-  buttons of 2026-11-29, #349);
+  `.venv/Scripts/python.exe tools/build_catalog.py`, with no flag and
+  never with the main checkout's interpreter, then
+  `git diff CATALOG.md`, and commits `CATALOG.md` when that diff is
+  not empty. A brief whose PR may change what the catalog lists says
+  `venv: light`, so a builder with no venv never has to fix the
+  catalog (the owner's buttons of 2026-11-29, #349);
 - the `check-in-hygiene` pre-commit hook passes on the commit;
 - after any change under `plugins/owner-queue/`:
   `claude plugin test plugins/owner-queue` passes on the merged tree.
@@ -210,7 +210,7 @@ path outside that list keeps the owner's word; a root file such as
 `vendor-skills.json` or `manifest.json` is one. One path inside the
 list keeps the owner's word too: `tools/reproof.py`, the script that
 reads Green (the owner's button of 2026-11-29, #353).
-By the table every path in such a PR is covered: both test jobs run
+By the table every path in a PR on that list is covered: both test jobs run
 for it, or, for a PR of `.md` files only, the Ubuntu job and the
 catalog check. The manager reads the ruleset once before its first
 merge on Green and records on #187 that the three names are there.
