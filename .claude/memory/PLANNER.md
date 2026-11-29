@@ -159,7 +159,7 @@ planner's text, in Next 6a.
    ended; the `locked` refusal is the host's own lock); and line 193
    of the assistant's role file, which says two boards where three
    are in use (issues/357 issuecomment-7258082335).
-**Also in this PR, from the review of PR #381 (#378), by the
+   **Also in this PR, from the review of PR #381 (#378), by the
    manager's report of 2026-11-29 (pull/381
    issuecomment-7260809604; read the two findings there before
    writing):** F1, the Closeout text of the `session-dispatch` skill
