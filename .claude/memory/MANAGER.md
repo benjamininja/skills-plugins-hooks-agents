@@ -51,15 +51,22 @@ and high, gate text and merge words keep Ben's word.
 4. **#240 live check** at the manager's next fresh session (the mod
    0.12.2 loads then): a toast naming an unmoved path; counts and path
    spellings only, on #240 (issuecomment-7255809473).
-5. **#289 step 1** (high, find-out) when no test run is on the machine.
+5. **#340** (`t340-c4row`) and **#342** (`t342-parse`), trial, running.
+   #340 merges on Green after hygiene and a review at low. #342: hygiene,
+   review at low, `tools/reproof.py`, Ben's merge word; the second of
+   #324 and #342 to merge takes a merge of main. Held behind them, by the
+   planner's line on #188 (issuecomment-7255837092): #343, #344, #345,
+   #347 (one-writer line), #346 behind #342.
+6. **#289 step 1** (high, find-out) when no test run is on the machine.
 
 ### Waiting
 
 - On Ben, in the queue: Decisions #262 go and #111 go (the planner's
   Session line), #235's last four worktrees (this session's); Actions
   #338's template lines (this session's) and #258 revise (the
-  planner's).
-- On the planner: #340's tier; #188's split and four design questions.
+  planner's); Decisions on #188 findings 9 and 10 and the stable
+  Session name (the planner's).
+- On the planner: nothing open from this session.
 - **Background task:** the #211 hook tests (above). It waits for
   nothing; its notice gives the output.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
@@ -75,10 +82,12 @@ and high, gate text and merge words keep Ben's word.
 | `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | not resumable; replaced by #338 |
 | `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | #338 at `22beb8a` | waits on Ben's template lines |
 | `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | none yet | running |
+| `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running; merges on Green |
+| `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running; shares `parse.ts` with #324 |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
 blocking finding upheld), #337 (PR #339, `e4b82c3`, merged 2026-11-29,
-no blocking finding), #324 (running, 2026-11-29). None outgrew its tier
+no blocking finding), #324, #340, #342 (running, 2026-11-29). None outgrew its tier
 or was reverted.
 
 Open PRs: 338, 211, 182.
