@@ -27,24 +27,38 @@ only when all of these hold:
   empty, or a tracked path deleted from the working tree only. In an apply
   run, after every other check, those paths are restored with
   `git restore --worktree` and the status must then be empty;
-- it is not locked, its HEAD can be read and its branch has no open PR;
+- it is not locked, or its lock is a stale session lock (below); its HEAD
+  can be read and its branch has no open PR;
 - its `.git` file points to the main checkout's record of it, and back;
 - it holds no folder link (junction or folder symlink) that points out of it,
   no link that cannot be resolved, and its own top folder is not a link;
 - on Windows, at apply time, no file in it is open and no process runs in it
   (the folder is renamed to a sibling and back).
 
+A stale session lock is the lock Claude Code leaves on a builder's worktree
+after the session's process has been killed. It counts as one only when all
+hold: the lock's reason is exactly `claude session <name> (pid <n>)`, where
+<name> is the worktree's own folder name and <n> is digits; no process with
+that id is running (any running process with that id refuses, whatever
+program it is); and the process check gave a clear answer. Any other lock,
+or a check that cannot tell, refuses with the reason printed. In an apply
+run, as the last step before the removal, it checks the process again, runs
+`git worktree unlock` on that one worktree, and removes only if
+`git worktree list --porcelain` then shows the lock gone.
+
 There is no force option of any kind. The only deletes are
 `git worktree remove` without --force and, after it, `git branch -D` of the
-builder's local branch on the same merged test; the only other write is the
-restore above. It never fetches, pushes, unlocks, deletes a remote ref or
-prunes, and deletes no file itself.
+builder's local branch on the same merged test; the only other writes are the
+restore above and the unlock of a stale session lock. It never fetches,
+pushes, unlocks any other lock, deletes a remote ref or prunes, and deletes
+no file itself.
 
 Exit codes: 0 all done (or would be); 1 something refused or unknown;
 2 the run itself is refused (bad arguments, not a main checkout);
 3 a removal or the in-use check did not finish: the output says what is left.
 """
 import argparse
+import ctypes
 import json
 import os
 import re
@@ -64,6 +78,12 @@ FILE_ATTRIBUTE_DIRECTORY = 0x10
 MERGED, EMPTY, UNKNOWN, REFUSED = "merged", "no commit of its own", "unknown", "refused"
 OPEN, NOHEAD = "open PR", "no readable HEAD"
 ZEROS = re.compile(r"^0+$")
+
+RUNNING, GONE = "running", "gone"  # process_state's answers; None is cannot tell
+PID_MAX = 0xFFFFFFFF if WIN else 0x7FFFFFFF  # a DWORD on Windows, a pid_t elsewhere
+PROCESS_QUERY_LIMITED_INFORMATION, SYNCHRONIZE = 0x1000, 0x00100000
+ERROR_ACCESS_DENIED, ERROR_INVALID_PARAMETER = 5, 87
+WAIT_OBJECT_0, WAIT_TIMEOUT = 0x0, 0x102
 
 
 # ---- plumbing -----------------------------------------------------------------
@@ -160,6 +180,83 @@ def parse_worktrees(text):
                 wt["bare"] = True
         out.append(wt)
     return out
+
+
+# ---- a stale session lock -----------------------------------------------------
+
+def session_lock_pid(reason, name):
+    """The process id of a lock whose reason is exactly `claude session <name> (pid <n>)`, else None."""
+    m = re.fullmatch(r"claude session " + re.escape(name) + r" \(pid ([0-9]+)\)", reason or "")
+    return int(m.group(1)) if m else None
+
+
+def process_state(pid):
+    """(RUNNING or GONE, "") when the check is clear; (None, why) when it cannot tell.
+
+    GONE comes only from the system's own "no such process" (or, on Windows,
+    a process object that has exited). Every other answer refuses.
+    """
+    if not 1 <= pid <= PID_MAX:
+        return None, f"{pid} is not a process id this system uses"
+    if WIN:
+        return _windows_state(pid)
+    if os.name == "posix":
+        return _posix_state(pid)
+    return None, f"no process check on {sys.platform}"
+
+
+def _posix_state(pid):
+    try:
+        os.kill(pid, 0)  # signal 0 sends nothing: the kernel only checks the id
+    except ProcessLookupError:
+        return GONE, ""
+    except PermissionError:  # it exists, as another user's
+        return RUNNING, ""
+    except (OSError, OverflowError, ValueError) as e:
+        return None, f"os.kill failed: {e}"
+    return RUNNING, ""
+
+
+def _kernel32():
+    """kernel32 as its own instance, so setting argtypes touches no other caller."""
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    k32.WaitForSingleObject.restype = wintypes.DWORD
+    k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    k32.CloseHandle.restype = wintypes.BOOL
+    return k32
+
+
+def _windows_state(pid):
+    # never os.kill here: on Windows signal 0 is a Ctrl+C event, any other number kills
+    try:
+        k32 = _kernel32()
+    except Exception as e:  # any failure to load is cannot tell
+        return None, f"kernel32 cannot be loaded: {e}"
+    try:
+        handle = k32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, False, pid)
+        if not handle:
+            err = ctypes.get_last_error()
+            if err == ERROR_ACCESS_DENIED:  # it exists and is not ours to open
+                return RUNNING, ""
+            if err == ERROR_INVALID_PARAMETER:  # no process has that id
+                return GONE, ""
+            return None, f"OpenProcess failed with Windows error {err}"
+        try:
+            wait = k32.WaitForSingleObject(handle, 0)
+            err = ctypes.get_last_error()
+        finally:
+            k32.CloseHandle(handle)
+    except Exception as e:  # a failed call is cannot tell, never gone
+        return None, f"the process check failed: {e}"
+    if wait == WAIT_TIMEOUT:
+        return RUNNING, ""
+    if wait == WAIT_OBJECT_0:  # exited; only its object is still held open
+        return GONE, ""
+    return None, f"WaitForSingleObject returned {wait:#x} (Windows error {err})"
 
 
 # ---- the project --------------------------------------------------------------
@@ -291,6 +388,8 @@ class Verdict:
         self.state, self.detail, self.reasons = None, "", []
         self.removed = False
         self.locked = False
+        self.stale_pid = None  # set when the lock is a stale session lock
+        self.unlocked = False  # set once this run has released that lock
         self.record = None
         self.restore = []  # paths whose status line holds no content
 
@@ -405,7 +504,18 @@ def judge(project, wt):
         return v
     if wt["locked"]:
         v.locked = True
-        v.reasons.append(f"locked: {wt['locked']}")
+        lock = f"locked: {wt['locked']}"
+        pid = session_lock_pid(wt["locked"], name)
+        if pid is None:
+            v.reasons.append(lock)
+        else:
+            state, why = process_state(pid)
+            if state == GONE:
+                v.stale_pid = pid  # not a reason by itself: every other check still runs
+            elif state == RUNNING:
+                v.reasons.append(lock + ": the session's process is still running")
+            else:
+                v.reasons.append(lock + ": the session's process could not be checked: " + why)
     if wt["head"] and ZEROS.match(wt["head"]):
         # git cannot read its HEAD, so nothing about it can be checked
         v.state = NOHEAD
@@ -436,6 +546,7 @@ def describe(v, apply):
     head = f"{v.name}:"
     if v.removed:
         return f"{head} removed ({v.state}, {v.detail})"
+    stale = f"a stale session lock (pid {v.stale_pid})" if v.stale_pid is not None else ""
     if v.state is None or v.reasons or v.state in (UNKNOWN, REFUSED, OPEN, NOHEAD):
         reasons = list(v.reasons)
         if v.state in (UNKNOWN, OPEN, NOHEAD):
@@ -444,13 +555,16 @@ def describe(v, apply):
             reasons.insert(0, v.detail)
         elif v.state in (MERGED, EMPTY):
             reasons.append(f"({v.state}, {v.detail})")
+        if stale:
+            reasons.append(f"locked: {stale}, kept while anything else refuses")
         return f"{head} refused: " + "; ".join(reasons)
     extra = ""
     if v.restore:
         extra += "; after restoring, as lines with no content: " + ", ".join(v.restore)
     if WIN and not apply:
         extra += "; the in-use check runs at apply time"
-    return f"{head} would remove ({v.state}, {v.detail}){extra}"
+    release = f"release {stale}, then " if stale else ""
+    return f"{head} would {release}remove ({v.state}, {v.detail}){extra}"
 
 
 # ---- acting -------------------------------------------------------------------
@@ -530,6 +644,10 @@ def remove(project, v):
             print(describe(v, True))
             return 1
         print(f"{v.name}: restored {names} (no content)")
+    if v.stale_pid is not None:
+        code = release_stale_lock(project, v)
+        if code:
+            return code
     code, _, err = git(project.main, "worktree", "remove", v.path)
     gone = not os.path.lexists(v.path)
     listed = still_listed(project, v.path)
@@ -540,8 +658,45 @@ def remove(project, v):
     parts = [f"{v.name}: removal did not finish (git exit {code}{': ' + err.strip() if err.strip() else ''})"]
     parts.append(f"left: {leftover(v.path)}" if not gone else "the folder is gone")
     parts.append("git still lists it" if listed else "git no longer lists it")
+    if v.unlocked:
+        parts.append("the worktree is now unlocked")
     print("; ".join(parts))
     return 3
+
+
+def release_stale_lock(project, v):
+    """Unlock a stale session lock, the last step before the removal. Returns 0, or 1 when refused."""
+    pid, v.stale_pid = v.stale_pid, None
+    lock = f"locked: claude session {v.name} (pid {pid})"
+    state, why = process_state(pid)  # once more, right before the unlock
+    if state != GONE:
+        v.reasons.append(lock + (": the session's process is still running" if state == RUNNING
+                                 else ": the session's process could not be checked: " + why)
+                         + "; nothing removed")
+        print(describe(v, True))
+        return 1
+    code, out, err = git(project.main, "worktree", "unlock", v.path)
+    if code != 0:
+        line = ((err.strip() or out.strip()).splitlines() or [f"exit {code}"])[-1]
+        v.reasons.append(f"{lock}: git worktree unlock failed: {line}; nothing removed")
+        print(describe(v, True))
+        return 1
+    v.unlocked = True
+    print(f"{v.name}: released a stale session lock (pid {pid})")
+    code, out, _ = git(project.main, "worktree", "list", "--porcelain")
+    entry = [w for w in parse_worktrees(out) if literal(w["path"]) == literal(v.path)] if code == 0 else []
+    if code != 0:
+        why = "git worktree list failed after the unlock, so the lock cannot be read"
+    elif not entry:
+        why = "git no longer lists it after the unlock"
+    elif entry[0]["locked"]:
+        why = f"git worktree unlock passed but it is still locked: {entry[0]['locked']}"
+        v.unlocked = False
+    else:
+        return 0
+    v.reasons.append(why + "; nothing removed" + ("; the worktree is now unlocked" if v.unlocked else ""))
+    print(describe(v, True))
+    return 1
 
 
 # ---- modes --------------------------------------------------------------------

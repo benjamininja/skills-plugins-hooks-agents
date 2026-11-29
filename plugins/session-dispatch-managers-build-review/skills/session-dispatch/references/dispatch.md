@@ -183,8 +183,20 @@ names the git version. It acts only on a worktree that
   `git restore --worktree`; if the status is then not empty, it refuses
   and removes nothing. A staged change, an untracked file that is not
   ignored, a real diff or a conflict refuses;
-- **not locked:** the refusal prints the lock's reason. The script never
-  unlocks. A lock left by a session that has ended is removed by hand;
+- **not locked, or a stale session lock:** a stale session lock is the
+  one Claude Code leaves on a builder's worktree after `claude stop` has
+  killed the session's process (#360). It counts only when its reason
+  is exactly `claude session <name> (pid <n>)`, with `<name>` the
+  worktree's own folder name, no process with that id is running (a
+  running process of any kind with that id refuses), and the process
+  check gave a clear answer. In an apply run, once every other check
+  has passed, it checks the process again, runs `git worktree unlock`
+  on that one worktree, and removes only if the lock is then gone; if
+  the unlock fails it prints git's line and removes nothing. A dry run
+  says it would release the lock and names the process id. Every other
+  lock refuses with its reason printed. Such a lock is removed by hand
+  only when the manager has checked that the session's process is gone;
+  a manager never unlocks a worktree whose session process is running;
 - **its HEAD can be read:** a record whose HEAD git cannot read is
   `no readable HEAD` and is never judged further. It is repaired outside
   the script;
@@ -200,8 +212,9 @@ names the git version. It acts only on a worktree that
 
 There is no force option. Its only deletes are `git worktree remove`
 without `--force`, then `git branch -D` of the builder's branches on the
-same merged test; its only other write is the restore above. It never
-fetches, pushes, unlocks, prunes or deletes a remote ref. It prints
+same merged test; its only other writes are the restore above and the
+unlock of a stale session lock. It never fetches, pushes, unlocks any
+other lock, prunes or deletes a remote ref. It prints
 `removed` only when the folder is gone and git no longer lists it,
 whatever git's exit code; otherwise it prints what is left and exits 3.
 When any git read it needs fails, the verdict is a refusal with that
