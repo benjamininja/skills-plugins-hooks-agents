@@ -42,9 +42,20 @@ which diffs root memory, greps a registry of known downstream repos for
 the old text, and judges genuine stale duplicates apart from coincidental
 matches. See its own README for install steps and the registry format.
 
+## `builder-stop-check` — built, installed by hand per project
+
+[`builder-stop-check/`](builder-stop-check/) is a `Stop` hook for builder
+sessions only (#363). It refuses a builder's stop once when the branch has
+a commit that is not pushed, or no PR, with a fixed first line that
+transcripts can be counted by; the second stop always passes, and any read
+that fails lets the stop through. It is registered in each project's
+builders' settings file, never in `~/.claude/settings.json`. See its own
+README for the rules and the exact entry the owner adds.
+
 ## Population status
 
-All three hooks above are installed and active on this machine, wired
+`git-guardrails`, `skill-catalog-health` and `root-memory-propagation` are
+installed and active on this machine, wired
 into `~/.claude/settings.json` and linked from this repo's main checkout
 by `tools/relink_live.ps1` (see the repo README's Installation section and
 [ADR-0011](../docs/adr/0011-unified-distribution-architecture.md),

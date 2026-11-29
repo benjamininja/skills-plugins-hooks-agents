@@ -9,7 +9,7 @@
 
 - **Skills** (39 loadable: 5 authored, 33 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
 - **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
-- **Hooks** (3, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in `~/.claude/settings.json`. See `hooks/README.md`.
+- **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in `~/.claude/settings.json`. See `hooks/README.md`.
 - **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for diffing. See ADR-0001.
 - **Agents** (9 here: personal-assistant, pr-code-reviewer, root-memory-propagation-auditor, skill-safety-auditor, stage-builder, supabase-consultant, supabase-router, tools-central-builder-manager, vendor-sync-reapply) — see each agent's own frontmatter `description`, and `docs/adr/` for the decision record behind it.
 
@@ -71,6 +71,7 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 
 | Hook | Summary |
 |---|---|
+| **builder-stop-check** | A `Stop` hook for builder sessions only: it refuses a builder's stop once when the branch holds work that is not on GitHub (a commit not pushed, or no PR), and the second stop always passes. |
 | **git-guardrails** | A Claude-Code-native `PreToolUse` hook adapted from [mattpocock/skills](https://github.com/mattpocock/skills)' [`skills/misc/git-guardrails-claude-code`](https://github.com/mattpocock/skills/tree/main/skills/misc/git-gu… |
 | **root-memory-propagation** | A `PostToolUse` hook + companion subagent pair. |
 | **skill-catalog-health** | A `SessionStart` hook with two jobs, both driven by the same scan of `~/.claude/skills/` (see [ADR-0005](docs/adr/0005-skill-routing-and-drift-detection.md) for the full reasoning): |
