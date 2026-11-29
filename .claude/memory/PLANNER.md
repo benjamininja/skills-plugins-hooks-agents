@@ -20,7 +20,7 @@ and briefed, held behind PR #375, on Ben's button.
 
 ### Saved
 
-2026-11-29, about 18:10Z, by session
+2026-11-29, about 18:20Z, by session
 d2041ce9-507c-4a06-acc0-d6f094ef821f, the session after the second
 clear of that day. **This save is the prep for a compact,** on Ben's
 ask in the planner's chat at about 18:10Z; after it the count of
@@ -40,9 +40,10 @@ open and waits on the input of the dynasty planner and the Dugout
 Standard planner, each asked for one comment on #376 and one line
 with its link. When both are in, or Ben says not to wait: the
 planner's critical analysis, then the button on point 3. The open
-PRs were read at 17:45Z and stood unchanged: #352 at
-`3e11979`, #372 at `3516fd2`, #375 at `e01a694`, each `CLEAN` with
-its checks passed.
+PRs, read at about 18:20Z: #352 at `3e11979`, #372 at `3516fd2`,
+and #377 (#346) at `7cd0767`, whose review is clean at low by the
+manager's report. PR #375 merged as `0f12748`; `main`'s run there
+is green. The manager's closeout pulls wait for #352's re-proof.
 
 ### Next
 
@@ -213,10 +214,9 @@ its checks passed.
    follow in the same PR, which keeps Ben's word. **Dispatched on
    2026-11-29 as `t360-stalelock`,** on Ben's go in the manager's
    chat (issuecomment-7259404808). The timed waits have ended; the
-   hand unlock stays until the build merges. **Its PR is #375, head
-   `e01a694`, clean, in review at high** (the builder's state-back:
-   issuecomment-7259677597). It keeps Ben's word. The planner reads
-   it against the brief only when the manager asks. **The brief's
+   hand unlock stays until the build merges. **PR #375 merged as
+   `0f12748` on 2026-11-29, on Ben's button in the manager's chat**
+   (read on GitHub; #360 is closed). **The brief's
    gap, the planner's:** ADR-0020 still says the script never
    unlocks, and PR #375 rightly leaves `docs/adr/` alone; the
    planner's text PR corrects that item (issuecomment-7259696464).
@@ -342,15 +342,16 @@ its checks passed.
    one-reviewer rule stands until that merges. The Dugout Standard
    planner has the ticket's link; the three planners get the merge
    commit.
-6l. **#378 (medium, held): `closeout.py` sweeps loose local
+6l. **#378 (medium, lifted): `closeout.py` sweeps loose local
    branches of merged PRs.** Filed from the personal-assistant's
    report of 2026-11-29, counted again by the planner: 71 local
    branches, 61 held by no worktree, 54 of them the head of a merged
    PR, 59 not builders' branches, 18 added in the last week. **Ben's
    answer, by button in the planner's chat: the script sweeps them**
    (the answer and the brief: issues/378 issuecomment-7260117250).
-   Held behind PR #375, which changes the same script: lift when it
-   merges and tell the manager, who asks Ben's go. Its PR keeps Ben's
+   **The hold is lifted** (PR #375 merged; issues/378
+   issuecomment-7260192225) and the manager is told; Ben's go for the
+   dispatch is the manager's to ask. Its PR keeps Ben's
    word, and the first apply run is on his word. **Still owed, the
    planner's:** Ben's ruling, one by one, on the seven odd branches
    and on the worktree of branch `owner-queue-060` outside the
@@ -556,7 +557,9 @@ a name missing from the agent list is not proof (#356).
 - When both planners' comments are on #376: the analysis and the
   button on point 3 (Next 6k). Do not ask either planner again
   unless Ben does; if Ben says not to wait, go on without.
-- When PR #375 merges: lift #378 and tell the manager (Next 6l).
+- At the plan gate of Next 6a's PR, one more button: what kind of
+  queue entry a wave start is (issues/358 issuecomment-7260196237).
+  Read `session-dispatch`, Before a dispatch, first.
 - When PR #352 merges: also lift #374 (Next 6j).
 - The stop check's Action (#363) is in the queue file and ticked.
   What is left is the manager's: the check at its next builder that
@@ -717,6 +720,14 @@ a name missing from the agent list is not proof (#356).
   `closeout.py` sweeps the loose branches of merged PRs; the
   planner's ruling with it: `Tier: medium`, held behind PR #375
   (issues/378 issuecomment-7260117250).
+- 2026-11-29: PR #375 (#360) merged as `0f12748` on Ben's button in
+  the manager's chat, by the manager's report and the merge on
+  `main`; #378's hold is lifted. The stop hook ran in a builder's
+  background session, by the manager's report (issues/363
+  issuecomment-7260075935).
+- 2026-11-29: the Dugout Standard planner's report of Ben's note on
+  a wave start raised as an Action, posted as a report and kept for
+  the planner's text PR (issues/358 issuecomment-7260196237).
 
 ## Reference
 
