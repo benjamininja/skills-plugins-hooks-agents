@@ -160,7 +160,12 @@ carries wins. The planner counts before it recommends.
   table on #258 (sent 2026-11-29).
 - On the dynasty manager, passed on by the dynasty planner: the Daily
   Run read of #193, and step 10 and the prune of #235.
-- On the personal-assistant: B6 of #217 and the per-role reading of
+- On the personal-assistant: the boards of #357 (owner-led, opened
+  2026-11-29 as its record; the Tools planner's answers are
+  issues/357 issuecomment-7257660871). It waits on the dynasty and
+  Dugout planners' answers and Ben's word for the first batch of
+  board writes; the planner rules again only if asked. Also B6 of
+  #217 and the per-role reading of
   #258, both on Ben's ask only; a read-back at its first real set of
   a number field (issues/329 issuecomment-7243651599).
 - In the hook lane: the order is Next 6.
