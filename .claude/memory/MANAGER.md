@@ -9,84 +9,117 @@ state.
 
 ### Saved
 
-2026-11-29, by Tools-builder-manager, session
+2026-11-29 about 16:20 UTC, by Tools-builder-manager, session
 `27099e78-7447-4c65-9f33-826fa09bed48`, at a boundary prep on Ben's
-word. **This boundary is a clear** (session-rules and a hook moved this
-session: #341, #211). Compacts since the last clear: 2 (Ben typed a compact at 14:3x UTC); the clear resets
-it to 0. `origin/main` is at `8b73d98` (#367), main's CI green at
-`89076d2` (read 14:35 UTC); both checkouts at `89076d2`.
+word. **This boundary is a clear** (Ben asked; session-rules and a hook
+moved this session). Compacts since the last clear: 0 after it.
+`origin/main` is at `8b73d98` (#367); both checkouts at `8b73d98`. CI on
+main last read green at `89076d2`: read main's runs on `82c753b`,
+`7bbe295` and `8b73d98` first thing (Next 0).
 After a clear the new session has no session-dispatch until Ben
-invokes it again: dispatch, merges and closeout wait for that.
+invokes it again: dispatch, merges and closeout wait for that. Ask him
+to invoke it if the Next list needs it.
 
 **The trial line is live** (#309): to 2026-12-12, low and haiku tickets
 dispatch without a go. Read labels and body first: `held`, a `Held:`
 line or `Profile: oneshot` keeps Ben's word. Medium and high, gate text
 and merge words keep Ben's word.
 
+**Every builder message from here arrives in a new session**, which no
+builder knows yet: builders send to the name `Tools-builder-manager`. If
+messages stop, check each builder's row with `claude agents --json`
+(a row that shows done with no message to the manager is read at once:
+16 of 42 builder transcripts since 11-08 ended at the security review,
+#363).
+
 ### Next
 
-1. **#111** dispatched as `t111-askplanner` (high, session 28e59738,
-   base `7bbe295`) right after #348 merged (`7bbe295`, Ben's word; for
-   #348 only, CI's pytest stood in for reproof's pytest, Ben's button).
-   Re-prove on its message: CI, hygiene, review at high, reproof.py
-   (see #368), the dynasty planner reads the head, Ben's merge word. At
-   merge, the planner tells the dynasty side about the button; the
-   planner lifts #334.
-2. **#362** (#342, `t342-parse`, plugin, Ben's word): review at low, no
-   blocking. Resumed 16:00 UTC to merge in main (#348 touched parse.ts).
-   Then reproof.py, then Ben's word. When it merges, the planner lifts
-   #346.
-3. **PR #352** (#349, `t349-session`): resumed about 16:05 UTC to merge
-   in main and bump both plugin versions. Then re-proof (CI, hygiene,
-   review at low, reproof.py), the dynasty planner's read, Ben's word.
-   When it merges, the planner lifts #353 and writes #359's text.
-4. **Hook line** (issues/295 issuecomment-7257522316): #295
-   `t295-reader` building (design approved, Option 1, plus verb hiding;
-   issuecomment-7257949311; inputs relayed privately; tests may hold
-   inputs, prose never). Its PR keeps Ben's word: run the hook tests and
-   retry the verb-hiding inputs at re-proof. **#289 step 1**
-   `t289-timing` (high, read-only) running. Then #289 step 2, #200
-   (held), #213, #215.
-5. **#363**: the line from issuecomment-7258333936 goes word for word in
-   the next ten briefs whose builder runs the review. Used so far: #364,
-   #111, #363, #365 (4 of 10). Count stops at the review and thin
-   reports for those ten. The stop check build is `t363-stopcheck`
-   (medium, Ben's go; the PR keeps Ben's word).
-6. **#365** `t365-boardactions` (medium, Ben's go) running; merges on
-   Green.
-7. **#368** (the reproof limit, find-out): Ben's go, dispatch once at
-   most two builders are testing. It is built before #167.
-8. **#360**: the measure is running on t364's closeout (stopped
-   16:09:21 UTC, locked at t0). Post the 1 min and 5 min reads on #360,
-   then unlock, closeout and claude rm 199b669a. No #360 dispatch until
-   the measure is in.
-9. **One-writer line on the mod's file:** #111 now, then #334, #351's
-   build (high; ask Ben's go by button in its turn), #262's mod half,
+0. **Read main's CI** on `82c753b`, `7bbe295`, `8b73d98`.
+1. **#111** `t111-askplanner` (high, session 28e59738-4fe0-4885-9261-edc145d0a477,
+   base `7bbe295`), building: the Ask planner button (brief
+   issues/111 issuecomment-7255701228, corrected by
+   issuecomment-7256996684; precondition met). Re-prove on its message:
+   CI, hygiene, review at **high**, `tools/reproof.py` (may time out:
+   see #368; if pytest times out with no failure, ask Ben by button),
+   the dynasty planner reads the head, Ben's merge word by button. At
+   merge the planner tells the dynasty side; the planner lifts #334.
+2. **#362** (#342, `t342-parse`, session 09e43e6c-fc59-409e-a0aa-3558c6c4bb06,
+   plugin, Ben's word): review at low, no blocking (pull/362 comment).
+   **Builder reported green at new head
+   `26ee2870d7d8c32b60d39727bd549410d5e176d3`** (16:15 UTC; main merged
+   in with no conflict; the advisory was taken: ANSWER uses a space-star;
+   plugin test 116/0; issues/342 issuecomment-7258714115). Next: re-check
+   CI and CLEAN at that head; the review's one advisory is now changed
+   code, so a light re-check of that line at low; hygiene; then
+   `tools/reproof.py 362 26ee2870d7d8c32b60d39727bd549410d5e176d3` (about
+   80 to 90 minutes; mind the #289 timing window); then Ben's merge word
+   by button. At merge the planner
+   lifts #346. #111 also writes the mod: merge #362 first if both are
+   ready, then #111 takes main in.
+3. **PR #352** (#349, `t349-session`, session 76d6172a-9ea6-48c7-b329-52302bbeabdc):
+   **builder reported green at new head `3e11979`** (16:17 UTC; main
+   merged in; owner-queue 0.12.4, session-dispatch 0.7.3; plugin test
+   113/113; issues/349 issuecomment-7258730701). **Open point:** the
+   pane's `VERSION` in `register.tsx` stays 0.12.3 (the brief kept that
+   file out) while plugin.json says 0.12.4. Ask the planner whether that
+   blocks, or whether #111 (now writing register.tsx) carries it. Then re-proof (CI, hygiene, review at low, reproof.py),
+   the dynasty planner's read, Ben's merge word. At merge the planner
+   lifts #353 and writes #359's text.
+4. **Hook line** (issues/295 issuecomment-7257522316; one writer on the
+   hook script and its test): **#295** `t295-reader` (session
+   0297c772-e9a2-43ab-8fdb-9dbfc957934e) is building on Ben's approved design
+   (Option 1, whole segment) plus the verb-hiding class the manager found
+   (issuecomment-7257949311; build plan posted 15:26 UTC). The advisory's
+   rows F3, F4, F6 and F7 and the verb-hiding inputs went to the builder
+   privately; tests may hold the inputs, prose never (Ben's button,
+   issuecomment-7257685576). At re-proof: CI, hygiene, review at high,
+   run the hook tests, try one more input of each class plus the three
+   verb-hiding inputs (a quoted brace group that builds reset, a
+   substitution that prints reset, a quoted brace group that builds
+   clean, each after `git` with a blocking argument), Ben's merge word.
+   **#289**: step 1 is in (issuecomment-7258662792). The planner ruled
+   (issuecomment-7258695744): the route waits for #295's merge and the
+   manager's timing table. **The manager owes the table** (Ben's button
+   in the manager chat: the manager runs it here, once at most two
+   builders are testing, before #368): twenty runs each, median and
+   worst in ms, of the hook on (a) a command that names no git, (b) a
+   one-segment git command, (c) a three-segment one (all unguarded:
+   echo hi; git status; git status then git log -1 then git diff --stat),
+   plus the planner's two rows: (d) a script that only starts bash and
+   exits, (e) one that starts bash and runs one empty awk. Feed the hook
+   its JSON on stdin from a file (the shape: tool_name Bash,
+   tool_input.command, cwd). Note the busy sessions before and after.
+   Post it on #289. Then #289 step 2, #200 (held), #213, #215.
+5. **#363**: the line in issuecomment-7258333936 goes word for word into
+   the next ten briefs whose builder runs the review. Used: #364, #111,
+   #363, #365 (4 of 10). Count stops at the review and thin reports for
+   the ten (#364: the report came back, 0 findings, no stop). The stop
+   check build is `t363-stopcheck` (medium, session
+   90997ab0-a963-4b32-8249-0acc898bd013; its PR adds a hook: Ben's word).
+6. **#365** `t365-boardactions` (medium, session
+   f4300d51-8c58-48e2-af31-5fef99a5a104): plan first, build, two live
+   board tests; merges on Green.
+7. **#368** (the reproof limit, find-out, medium, venv light): Ben's go;
+   dispatch once at most two builders are testing, after the #289 table.
+   Built before #167.
+8. **#360**: measure done on t364 (the lock cleared on its own within
+   5 minutes; posted on #360). No dispatch on #360 until the planner brings Ben's button.
+9. **One-writer line on the mod's file:** #111 now (and #362 on
+   parse.ts), then #334, #351's build (high; ask Ben's go by button in
+   its turn; its PR closes #351, #354, #225, #345), #262's mod half,
    then #350, #185, #343, #344, #347. **Ruling in force:** a PR that
    changes `tools/reproof.py` keeps Ben's merge word.
-10. **#240 live check** at the manager's next fresh session.
-
-Merged today since the last prep: #361 (`82c753b`), #348 (`7bbe295`),
-#367 (`8b73d98`). Ben's queue answer on #340: `git config user.email`
-stays refused. #359 ruled (subagent route allowed, two conditions).
+10. **#240 live check** at this fresh session (the clear loads the new
+    mod).
+11. **#366** (low, rule text): the planner's text PR; no dispatch.
 
 ### Waiting
 
-- On Ben, in the queue: nothing; the queue is empty (the ticked #258
-  entry removed at this state-back, on the planner's word).
-  Done: #182's old branch, deleted by Ben (local 07:29:57, remote
-  07:36:33, issues/175 issuecomment-7256672436). #349 and #354's
-  refused calls answered by button here (below); entries removed.
-- On the planner: #351's nine questions and the grill with Ben; the
-  follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
-- **Background task running across this clear:**
-  - `tools/reproof.py 348 64d5c5a7a2fbedbdeaaa40ed201e49551ed5cb2b`, the
-    re-run, started about 14:20 UTC (08:20 local) from the live clone (then at
-    `e9270b6`; pulled to `89076d2` since, two .md files only), holding
-    the machine lock, about 90 minutes. A clear loses its notice: read
-    the result file named in Next 1. If pytest times out again with no
-    failure, ask Ben by button (the limit is his proof; never narrow it
-    on a ruling).
+- On Ben, in the queue: nothing.
+- On the planner: #351's questions and grill; the follow-up ticket for
+  #182's F1, F3, F4, F5 and #338's F1; #364 and #368 tiered (done).
+- Background tasks: none survive this clear. The #360 measure finished
+  before the prep.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
   `settings/shared-rule-trial` until dotclaude#12 merges.
@@ -95,97 +128,86 @@ stays refused. #359 ruled (subagent route allowed, two conditions).
 
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
-| `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | design approved; revision for verb hiding, then build |
-| `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
-| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
+| `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
+| `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | none yet | building |
+| `t363-stopcheck` | #363 | medium (Ben's go) | `90997ab0-a963-4b32-8249-0acc898bd013` | none yet | plan, then build |
+| `t365-boardactions` | #365 | medium (Ben's go) | `f4300d51-8c58-48e2-af31-5fef99a5a104` | none yet | plan, then build |
+| `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | #362 at `26ee287` | green by builder; re-proof due |
+| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | green by builder; re-proof due |
 
-Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
-blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
-#342, #349 (PR #352). None outgrew its tier or was reverted.
+Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
+#348), #340 (PR #361), #342, #349 (PR #352), #364 (PR #367). None
+outgrew its tier or was reverted.
 
-Open PRs: 352, 348. (#341 merged as `ee2e22c`, #211 as `e9270b6`,
-#355 as `89076d2`; both checkouts pulled; `t168-gitgate`,
-`t354-role` and the planner's `planner-text-349-353` closed out.)
+Open PRs: 352, 362. Closed out today: t324-staged, t340-c4row,
+t359-webroute, t289-timing, t364-errline (all after the compact).
 
-Worktree count (closeout.py list, at this prep, before #351's
-closeout): merged and still there 0; no commit of its own 0; unknown 0;
-open PR 2; locked 5; no readable HEAD 0; refused for another reason 2;
-outside the folder 2.
+A builder's turn that ended (no pid) is resumed through
+`scripts/resume_plain.ps1 -Worktree <wt> -SessionId <full id>
+-MessageFile <file>`; it wakes with its saved options (checked: no copy).
 
 ### Peers
 
-Tools-central-planner (new id `39d5ae79-2e67-480c-9def-187bfc12eff5`
-since its clear of 2026-11-29), dff-central-planner
-(`8387f534-64b1-46c0-9b0c-9ea43fce74e5`), dff-central-builder-manager
-(not running at this prep), personal-assistant, dugout-standard-planner.
-Reach by name with ListAgents.
+Tools-central-planner (was 39d5ae79-2e67-480c-9def-187bfc12eff5; it is
+also clearing now, so its id changes), dff-central-planner,
+dff-central-builder-manager, personal-assistant,
+dugout-standard-planner, dugout-standard-builder-manager. Reach by name
+with ListAgents. The planner asked that anything sent to it also stand
+on its ticket.
 
 ### Reads and checks due
 
 - Main's last finished run before each merge; CI on main's new commit
   after each merge.
-- `tools/reproof.py` takes the full head sha and holds the machine lock
-  (the lock replaces the message to the other manager, PROJECT-RULES),
-  only for PRs touching `plugins/owner-queue/`. A stopped run's pytest
-  child can outlive it: check before a new run.
+- `tools/reproof.py <pr> <full head sha>` holds the machine lock, only
+  for PRs touching `plugins/owner-queue/`. Its pytest now runs near the
+  5400 s limit (green runs took 77 to 83 minutes; with five or more
+  builders it timed out at 48 to 70%). A timeout with no failure goes to
+  Ben by button: only he narrows the proof (for #348 only he let CI's
+  pytest stand in).
 - Hygiene: system Python `-m pre_commit run check-in-hygiene --from-ref
   origin/main --to-ref HEAD` in a temporary detached worktree of the
-  head, made and removed in one Bash call.
-- Code review: `pr-code-reviewer` (the skill link exists now; the
-  packet still names the `git show origin/main:` read).
-- Merge words are asked by button in this chat, not as queue Decisions
-  (role file).
-- Closeout: `claude stop <short id>`, pid dead, `git worktree unlock`,
-  closeout.py dry run then `--apply`, `claude rm <short id>`; then the
-  pulls, with a notice first when a gate or the owner-queue mod moves.
-- Dispatch from the PowerShell tool with no `2>&1`.
-- `venv: no` in a brief means `-NoSetup` on the dispatch (dispatch.md
-  step 6); missed once for `t354-role` on 2026-11-29, which led to a
-  wrong claim on #349 that Ben had to re-answer.
-- Never `cd` into a worktree (slipped once on 2026-11-29, corrected at
-  once).
+  head, made and removed in one Bash call. pre-commit is not in the
+  repo's venv. For #361 and #367 hygiene was recorded as nothing in
+  scope (paths only under tools/ and tests/); run it properly for any
+  PR that touches `.claude/memory/`, `CLAUDE.md` or `docs/adr/`.
+- Code review: `pr-code-reviewer` with the packet of
+  session-rules references/code-review.md (effort by tier).
+- Merge words are asked by button in this chat, not as queue Decisions.
+- Closeout: `claude stop <short id>`, pid dead, `git worktree unlock`
+  (the lock stays after a stop: #360), closeout.py
+  `C:/source/Github/skills-plugins-hooks-agents <name>` dry run then
+  `--apply`, `claude rm <short id>`; then the pulls, with a notice
+  first when a gate or the owner-queue mod moves.
+- Dispatch from the PowerShell tool with no `2>&1`. `venv: no` means
+  `-NoSetup`.
+- **Before a dispatch, check each command the brief names against
+  `.claude/builders.settings.json`** (#289's timing brief named
+  commands builders are refused). Builders may not run
+  `claude agents`, `claude --version`, a scratch Python script, `gh api`
+  or a hook script.
+- Never `cd` into a worktree (slipped twice on 2026-11-29); use `git -C`
+  and absolute paths.
 - Long state text goes through the Write tool, not a shell heredoc.
-- What waits on Ben goes in the queue; queue edits by Edit or Write
-  only.
+- What waits on Ben goes in the queue, or a button here for a choice;
+  queue edits by Edit or Write only.
 
 ### Decided since the last merged state PR
 
-- 2026-11-28 lines, as before (#256 to #336, #328, #329, #331, #182's
-  repair, #235 proofs, the pane answers of 13:13); see this branch's
-  log.
-- 2026-11-29: PR #326 merged as `4ca097d` (Ben's word for `d3f4d10`).
-- 2026-11-29, Ben, by button here: dispatch #188's re-check; done,
-  proof posted (issues/188 issuecomment-7255783203).
-- 2026-11-29: PR #339 merged on Green as `e4b82c3`; #337 closed; #340
-  filed and dispatched.
-- 2026-11-29: #324, #340, #342, #349 dispatched under the trial.
-- 2026-11-29, Ben, by button here: remove the last four of #235's
-  worktrees; done, ten of ten (issues/235 issuecomment-7256057604).
-- 2026-11-29, Ben, by button here: merge PR #338 at `a7cf67a`; merged
-  as `c73b8b2`; #182 closed as replaced (issues/175
-  issuecomment-7256252405).
-- 2026-11-29, Ben, by button here: remove `t175-reproofrule` (worktree
-  removed; branch refused by the hook, queued); dispatch #351's
-  find-out, done, proof posted (issues/351 issuecomment-7256317644).
-- 2026-11-29, Ben, by button here: on the stable Session name, Design
-  now, both held, over the pane's 07:03 Answer (issues/188
-  issuecomment-7256298774).
-- 2026-11-29, Ben, by button here: merge PR #355 (the planner's text
-  for #349, #353, #258) at `d28dfd2`; merged as `89076d2`
-  (pull/355 issuecomment-7257317889). Ben's order for #111: right
-  after #348 (issues/111 issuecomment-7256888190).
-- 2026-11-29, Ben, by button here after the compact: merge PR #341 at
-  `db369eb`; merged as `ee2e22c` (pull/341 issuecomment-7256399354).
-- 2026-11-29, Ben, by button here: #349 Text line only (no settings
-  change; the planner adds a command-form line), issues/349
-  issuecomment-7256721629; #354 2(c) Claude searches here, done,
-  issues/354 issuecomment-7256721256; merge PR #211 at `d76b272`,
-  merged as `e9270b6` (pull/211 issuecomment-7256740200); discard
-  t168's stale ADR draft, done. Ben asked where the 'bring to planner'
-  button is: there is none; a choice goes to him by button here, with
-  decision context.
-- 2026-11-29, Ben, pane 06:42: Go for #262's mod half and #111; #188
-  finding 9 (a) and finding 10 (a) (#349, #350).
+- 2026-11-29 (this session, after the compact): #295 design approved
+  with Option 1 plus verb hiding; advisory rows relayed privately; tests
+  may hold inputs. #359 ruled: the web-fetch subagent is a builder route
+  when settings allow the hosts, robots.txt first, exact and final URL
+  named (planner writes the text). #360: Ben first chose text only,
+  then in the planner's chat measure-then-decide. #363: both, in order
+  (the brief line plus the stop check). #340's queue answer: builders
+  stay refused `git config user.email`. #348: CI's pytest stood in for
+  reproof's pytest (that PR only); merged. #361, #367 merged on Green.
+  Gos: #295, #289 step 1, #359 step 1, #363 stop check, #365, #368
+  (when builders thin out); #289 timings by the manager here.
+- **#360 measure (t364-errline):** stopped 16:09:21 UTC; process gone at
+  once; lock present at 0 s and at 16:10:37 (about 1 min);
+  **no lock at 16:14:37** (about 5 min): it cleared on its own between 1 and 5 minutes, posted on #360. Closed out with no unlock.
 
 ## Reference
 
