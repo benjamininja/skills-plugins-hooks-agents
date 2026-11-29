@@ -14,11 +14,10 @@ state.
 session-dispatch in it), at a boundary prep on Ben's word: **a compact**
 (the id survives; session-dispatch stays armed). Compacts since the last
 clear: 1 after this one.
-`origin/main` is at `e08795f` (#370). **Both checkouts are still at
-`8b73d98`**: the closeout pulls for #369 and #370 wait until #362's
-`tools/reproof.py` ends, because it runs from the live clone. #369 adds a
-hook, so the notice to dff-central-builder-manager and both planners goes
-first. CI on main green at `d49e138`; read `e08795f`'s run.
+`origin/main` is at `770bcb6` (#362). **Both checkouts pulled to
+`770bcb6`** at about 17:50 UTC, notice first (hook moved: #369) and heads
+sent to dff-central-builder-manager and both planners. CI on main green
+at `e08795f`; read `770bcb6`'s run.
 
 **The trial line is live** (#309): to 2026-12-12, low and haiku tickets
 dispatch without a go. Read labels and body first: `held`, a `Held:`
@@ -33,17 +32,14 @@ waits and no count lines on #360.
 
 ### Next
 
-1. **#362** (#342, `t342-parse`, session 09e43e6c-fc59-409e-a0aa-3558c6c4bb06):
-   CI, CLEAN, re-check (F1 resolved, pull/362 issuecomment-7258825568),
-   hygiene nothing in scope: all done at `26ee2870d7d8c32b60d39727bd549410d5e176d3`.
-   **`tools/reproof.py 362 26ee287...` running** (background, started
-   about 16:20 UTC). On PASS: Ben's merge word by button. At merge the
-   planner lifts #346. Merge before #352 and #372.
+1. **#362 merged** on Ben's button at `770bcb6` after reproof GREEN
+   (pull/362 issuecomment-7259720911); planner told (lifts #346).
+   t342-parse closed out (no row, no lock).
 2. **PR #352** (#349, `t349-session`, session 76d6172a-9ea6-48c7-b329-52302bbeabdc)
    at `3e11979`: review clean at low (F1 advisory, now #374,
    pull/352 issuecomment-7258853940); VERSION ruled not blocking
-   (pull/352 issuecomment-7258779062). Next: `tools/reproof.py` after
-   #362's, the dynasty planner's read, Ben's word. At merge the planner
+   (pull/352 issuecomment-7258779062). **`tools/reproof.py 352 3e11979...` running** (background, from the live
+   clone, started about 17:52 UTC). Then the dynasty planner's read, Ben's word. At merge the planner
    lifts #353 and writes #359's text.
 3. **PR #372** (#111, `t111-askplanner`, session 28e59738-4fe0-4885-9261-edc145d0a477)
    (head now `06b7bc9`): builder green (issues/111 issuecomment-7259084282).
@@ -58,10 +54,8 @@ waits and no count lines on #360.
    advisory, untested press cases). Builder told to hold the head. Next:
    reproof.py after #362's and #352's, the dynasty
    planner's read, Ben's word.
-5. **Closeout pulls** after #362's reproof ends (notice first: a hook
-   moved). Then **board 4 set-up** by the spec on #357 (issuecomment-7258357173, plus By initiative and No initiative from issuecomment-7259130338) with the merged board.py, read back, post on #357, then Ben's Action to group By initiative by Milestone (Session: planner 2493b252-885b-45f2-895a-5547d104e4b7). Then add the planner's ready Action "Turn on the builders'
-   stop check" (Tools planner message of 16:40Z; issues/363) to the
-   queue, checked not done.
+5. **Board 4 set-up** by the spec on #357 (issuecomment-7258357173, plus By initiative and No initiative from issuecomment-7259130338) with the merged board.py, read back, post on #357, then Ben's Action to group By initiative by Milestone (Session: planner 2493b252-885b-45f2-895a-5547d104e4b7). Add the planner's ready Action "Turn on the builders'
+   stop check" (issues/363) to the queue, checked not done.
 6. **Hook line:** #295 `t295-reader` (session 0297c772-e9a2-43ab-8fdb-9dbfc957934e)
    building on Ben's design; re-proof at high with the extra inputs
    (see issues/295 issuecomment-7257949311). **#289 timing table** owed
@@ -80,9 +74,11 @@ waits and no count lines on #360.
    A PR that changes `tools/reproof.py` keeps Ben's word.
 10. **PR #375** (#360, `t360-stalelock`, medium, Ben's go) at
     `e01a694bb9cc961a20136d2c49a619043783ce9d`: CI green, CLEAN; hygiene
-    out of scope; no reproof (no owner-queue). **Review at high running.**
-    Merge keeps Ben's word. Shares the plugin version line with #352 and
-    #372. ADR-0020 text (still says never unlocks) sent to the planner.
+    out of scope; no reproof. Review at high: **F1 blocking** (Cygwin/MSYS2
+    Python reads a live Windows pid as gone), F2-F4 advisory
+    (pull/375 issuecomment-7259748058); with the builder. Then a fresh
+    re-check, Ben's word. Shares the version line with #352 and #372.
+    ADR-0020 text (F3) is the planner's.
 11. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
@@ -94,10 +90,9 @@ waits and no count lines on #360.
 - On the planner: the reviewer-limits text fix in its text PR
   (issues/363 issuecomment-7259067509); until it merges, a ticket read
   by a reviewer is recorded as a stray and holds no merge.
-- Background tasks: `tools/reproof.py 362 26ee2870d7d8c32b60d39727bd549410d5e176d3`
-  (PowerShell, background, from the live clone, started about 16:20 UTC;
-  waits for its PASS or FAIL, then Ben's merge word on #362); the #372
-  builder's answer to F7 (waits for its message). After
+- Background tasks: `tools/reproof.py 352 3e1197939d1440d6f16c1278b40b720fd3f39dee`
+  (PowerShell, background, from the live clone, started about 17:52 UTC);
+  the #375 builder's answer to F1 (waits for its message). After
   the compact, read this block first.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
@@ -109,16 +104,16 @@ waits and no count lines on #360.
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `3516fd2` | review clean; reproof after #362, #352 |
-| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `e01a694` | review running |
-| `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | #362 at `26ee287` | reproof running |
-| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof after #362 |
+| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `e01a694` | answering F1 |
+| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof running |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
 #348), #340 (PR #361), #342, #349 (PR #352), #364 (PR #367). None
 outgrew its tier or was reverted.
 
 Merged this session: #369 (Ben's word, `d49e138`), #370 (Green,
-`e08795f`). Closed out: t363-stopcheck, t365-boardactions.
+`e08795f`), #362 (Ben's word, `770bcb6`). Closed out: t363-stopcheck,
+t365-boardactions, t342-parse.
 
 ### Peers
 
