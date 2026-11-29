@@ -78,10 +78,11 @@ waits and no count lines on #360.
 9. **One-writer line on the mod's file:** #372 now, then #334, #351's
    build (high; Ben's go), #262's mod half, #350, #185, #343, #344, #347.
    A PR that changes `tools/reproof.py` keeps Ben's word.
-10. **#360** (`t360-stalelock`, medium, Ben's go by button 17:05 UTC):
-    building on the planner's brief (issues/360 issuecomment-7259379668).
-    Merge keeps Ben's word (plugin script and session-dispatch text);
-    shares the plugin version line with #352 and #372.
+10. **PR #375** (#360, `t360-stalelock`, medium, Ben's go) at
+    `e01a694bb9cc961a20136d2c49a619043783ce9d`: CI green, CLEAN; hygiene
+    out of scope; no reproof (no owner-queue). **Review at high running.**
+    Merge keeps Ben's word. Shares the plugin version line with #352 and
+    #372. ADR-0020 text (still says never unlocks) sent to the planner.
 11. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
@@ -108,7 +109,7 @@ waits and no count lines on #360.
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `3516fd2` | review clean; reproof after #362, #352 |
-| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | none yet | building |
+| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `e01a694` | review running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | #362 at `26ee287` | reproof running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof after #362 |
 
