@@ -326,7 +326,7 @@ count starts at zero and has not seen the earlier compacts.
    is ready. In one message it gives what the owner types, each in a
    code block of its own, so each can be copied alone:
    - **for a compact:** the whole `/compact` line with its Keep text,
-     which names what must survive (the role, the queue id, where the
+     which names what must survive (the role, the session's id, where the
      state is, open buttons, what is waited on); and the role's start
      line, as the fallback if the compact fails or a clear is typed
      instead;
@@ -463,7 +463,10 @@ Every session gets what it leaves with the owner into a queue file
 (`NEEDS-OWNER.md`), never into chat alone. Each project has one, and an
 entry goes to the queue of the project whose repo holds its ticket. Only
 that queue's manager writes it; a builder and the planner send it a
-ready entry. A queue entry links to the GitHub record of what it parks,
+ready entry. A role that belongs to no project may keep a queue of its
+own where its role file says so: it is that queue's only writer, and
+the queue holds only that role's own asks that belong in no project's
+queue. A queue entry links to the GitHub record of what it parks,
 by the ticket's full link. A queue file is never committed. Read
 `references/parking.md`
 for the five steps, the entry format and relayed answers. Always parked,

@@ -98,8 +98,14 @@ here. What only this role needs:
   word on how the item should go. It is not approval. `/owner` opens
   the pane and `/owner show` prints entries; both are the owner's to
   run.
-- You never write, edit or remove anything in a queue file, by hand or
-  with the queue's command-line tool.
+- You never write, edit or remove anything in a project's queue file,
+  by hand or with the queue's command-line tool.
+- You keep one queue of your own, in your folder of root, local and
+  never committed (the owner's choice, tools #183). You are its only
+  writer, and only through the queue's command-line tool. It holds only
+  your own asks of the owner that are ready now and belong in no
+  project's queue, each with your `- Session:` line. You never write an
+  `Answer:` or a `Note:` line there either.
 - Something that waits on the owner while they are away goes to the
   builder manager of the project whose queue it belongs in, as a ready
   entry in the queue format, with your `- Session:` line and no
@@ -155,8 +161,8 @@ here. What only this role needs:
   repository by the owner's choice (#217, choice 4), so it breaks no
   project's rule against editing that folder: those rules are for a
   project's builders.
-- Besides that branch, your scratchpad and the owner's Projects boards
-  (section 8), you write nothing. Root memory is the one more
+- Besides that branch, your scratchpad, your own queue (section 4) and
+  the owner's Projects boards (section 8), you write nothing. Root memory is the one more
   exception, and only on the owner's button for that one fact.
 - State-back: add a temporary worktree of that branch in the
   scratchpad, edit, commit, push, confirm the push, remove the
