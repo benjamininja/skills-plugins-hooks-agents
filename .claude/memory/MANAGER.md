@@ -14,8 +14,9 @@ state.
 session-dispatch in it), at a boundary prep on Ben's word: **a compact**
 (the id survives; session-dispatch stays armed). Compacts since the last
 clear: 1 after this one.
-`origin/main` is at `770bcb6` (#362). **Both checkouts pulled to
-`770bcb6`** at about 17:50 UTC, notice first (hook moved: #369) and heads
+`origin/main` is at `0f12748` (#375). **Pulls to `0f12748` wait for
+#352's reproof** (notice first: session-dispatch text changed). Both
+checkouts were pulled to `770bcb6` at about 17:50 UTC, notice first (hook moved: #369) and heads
 sent to dff-central-builder-manager and both planners. CI on main green
 at `e08795f`; read `770bcb6`'s run.
 
@@ -73,11 +74,12 @@ waits and no count lines on #360.
 9. **One-writer line on the mod's file:** #372 now, then #334, #351's
    build (high; Ben's go), #262's mod half, #350, #185, #343, #344, #347.
    A PR that changes `tools/reproof.py` keeps Ben's word.
-10. **PR #375** (#360, `t360-stalelock`, medium, Ben's go) now at
-    `360105881a2e8dc4308188a4816bb5e26f30c932`: F1, F2, F4 fixed
-    (pull/375 issuecomment-7260040138); CI green, CLEAN. **Fresh re-check
-    at high running.** On clean: post it, Ben's word by button. Shares the
-    version line with #352 and #372. ADR-0020 (F3) is the planner's.
+10. **#375 merged** on Ben's button at `0f12748` (#360 closed);
+    t360-stalelock closed out by hand unlock. Its script is live once the
+    pulls run. **PR #377** (#346, `t346-plainmsg`, low trial) at
+    `7cd07671d8eac0548d436208b7b99ce4e40a2c3f`: CI green, CLEAN, review
+    clean at low (F1 advisory; pull/377 issuecomment-7260092257). Next:
+    reproof.py after #352's, then Ben's word (plugin).
 11. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
@@ -87,7 +89,7 @@ waits and no count lines on #360.
 - On Ben, in the queue: nothing. The group-by Action was ticked and
   removed (issues/357 issuecomment-7259949089). The stop check is on
   (issues/363 issuecomment-7259910062): **t346-plainmsg is the first
-  builder since, the check that the Stop hook runs**; post on #363.
+  builder since: the hook ran there** (issues/363 issuecomment-7260075935).
 - On the planner: the reviewer-limits text fix in its text PR
   (issues/363 issuecomment-7259067509); until it merges, a ticket read
   by a reviewer is recorded as a stray and holds no merge.
@@ -105,8 +107,7 @@ waits and no count lines on #360.
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `3516fd2` | review clean; reproof after #362, #352 |
-| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `3601058` | re-check running |
-| `t346-plainmsg` | #346 | low (trial) | `b1d68437-76b9-40eb-b08d-f55b43918362` | none yet | building |
+| `t346-plainmsg` | #346 | low (trial) | `b1d68437-76b9-40eb-b08d-f55b43918362` | #377 at `7cd0767` | review clean; reproof after #352 |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof running |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
@@ -114,8 +115,8 @@ Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
 outgrew its tier or was reverted.
 
 Merged this session: #369 (Ben's word, `d49e138`), #370 (Green,
-`e08795f`), #362 (Ben's word, `770bcb6`). Closed out: t363-stopcheck,
-t365-boardactions, t342-parse.
+`e08795f`), #362 (Ben's word, `770bcb6`), #375 (Ben's word, `0f12748`). Closed out: t363-stopcheck,
+t365-boardactions, t342-parse, t360-stalelock.
 
 ### Peers
 
