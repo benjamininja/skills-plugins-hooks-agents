@@ -87,8 +87,11 @@ and written back whole, with the public pointer as before.
     reproof.py after #352's, then Ben's word (plugin).
 11. **#378** (`t378-branchsweep`, medium, Ben's go by button about 18:45
     UTC): building on the planner's brief (issues/378 issuecomment-7260117250),
-    base `0f12748`; the one writer on closeout.py. PR and first apply run of
-    the sweep keep Ben's word.
+    base `0f12748`; the one writer on closeout.py. **PR #381** at `5dbd6a8`: CI green,
+    CLEAN, security agent 0 findings; review at high running (no hygiene,
+    no reproof.py: not owner-queue). Four items for the planner in the PR
+    body. Merge and first apply run of the sweep keep Ben's word.
+    Three leftover branches deleted by Ben (issues/378 issuecomment-7260638733).
 12. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
