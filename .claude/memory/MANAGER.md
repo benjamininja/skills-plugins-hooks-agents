@@ -28,6 +28,13 @@ queue; **#372 is CONFLICTING** after #352: its builder (t111-askplanner, stopped
 is resumed after the clear to merge main in and bump the version line
 (pull/372 comment of 19:15 UTC); then CI, hygiene, reproof, Ben's word.
 #377 stays CLEAN (no version line): its reproof can go first.
+**#384 Decision** (Options line fixed 19:25 UTC): after Ben's answer, act
+on it, then note in draft advisory GHSA-rmcm-hp7c-7x2x (read fresh, write
+back whole) that #295's inputs were public from the push (about 18:52 UTC)
+to that answer; closing does not unpublish (GitHub keeps a closed PR's diff).
+**Lifted by the planner after #352:** #353 (low), #374 (low), #380 (medium,
+brief issues/380 issuecomment-7260678626, Ben's go). #353 and #380 both
+touch session-rules: the second to merge takes main in.
 **Peers:** the Tools planner was cleared about 19:00 UTC and sends its new
 id; its state is draft PR #383 (not for merge or re-proof).
 
