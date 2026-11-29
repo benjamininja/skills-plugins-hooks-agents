@@ -45,7 +45,14 @@ prep so the state is published; it is not asked to be merged, and
 it takes `main` in before it is made ready. Its security read is
 its first comment. One branch holds work that is on no remote: the
 builder's `worktree-t295-reader`, which is the manager's lane and
-was told to the manager.
+was told to the manager. **Read at 18:55Z, after the manager's
+report:** that builder stopped before its push, and the manager
+pushed its commit on Ben's word and opened draft PR #384 (head
+`234edd2`; issues/295 issuecomment-7260857602); it still needs the
+builder's proof and a new dispatch or a resume. **#378's build has
+its PR, #381** (head `5dbd6a8`), reviewed with no blocking finding
+(pull/381 issuecomment-7260809604); two of its advisories are the
+planner's text, in Next 6a.
 
 ### Next
 
@@ -152,6 +159,16 @@ was told to the manager.
    ended; the `locked` refusal is the host's own lock); and line 193
    of the assistant's role file, which says two boards where three
    are in use (issues/357 issuecomment-7258082335).
+**Also in this PR, from the review of PR #381 (#378), by the
+   manager's report of 2026-11-29 (pull/381
+   issuecomment-7260809604; read the two findings there before
+   writing):** F1, the Closeout text of the `session-dispatch` skill
+   (nothing else is deleted) and the Never line of `session-rules`
+   (a branch is deleted only for a named ticket) no longer agree
+   with the sweep of closeout step 5, which Ben decided on #378; the
+   text follows that decision and is read by Ben at the plan gate,
+   since it touches a Never line. F6, ADR-0020 still says `--list`
+   ends with the worktree count line.
    Before the PR: the plan gate with Ben,
    and Ben's button on #356's sentence. **A second button with that
    plan, on the manager's proposal of 2026-11-29:** one standing line
