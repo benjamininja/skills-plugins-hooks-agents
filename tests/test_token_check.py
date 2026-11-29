@@ -422,10 +422,15 @@ def test_workflow_push_passes_when_accepted():
 
 def test_workflow_push_fails_when_refused_and_the_run_goes_on():
     refusal = "refusing to allow a Personal Access Token to create or update workflow"
-    fake = WorkflowFake(fail={f"{COMMIT}:refs/heads/{BASE}": (1, f"! [remote rejected] {refusal}")})
+    # git's real stderr: the To line first, then the refusal, then its summary
+    err = (f"To https://github.com/{REPO}.git\n"
+           f" ! [remote rejected] {COMMIT} -> {BASE} ({refusal})\n"
+           f"error: failed to push some refs to 'https://github.com/{REPO}.git'\n")
+    fake = WorkflowFake(fail={f"{COMMIT}:refs/heads/{BASE}": (1, err)})
     code, out = run_main(fake)
     (row,) = rows_of(out, "C4 workflow")
-    assert "| FAIL |" in row and refusal in row
+    assert "| FAIL | ! [remote rejected]" in row and refusal in row
+    assert "To https://" not in row
     # the rows after it still ran, and the base is still cleaned up
     assert fake.has("gh", "pr", "create") and fake.has("gh", "pr", "merge")
     assert fake.has("push", "origin", "--delete", BASE)
@@ -440,6 +445,36 @@ def test_a_failed_local_step_is_a_fail_row_and_no_workflow_push():
     assert "| FAIL | fatal: index broken |" in row
     assert not fake.has("push", "origin", f"{COMMIT}:refs/heads/{BASE}")
     assert fake.has("worktree", "remove")
+    assert code == 1
+
+
+def test_a_temp_folder_that_cannot_be_made_is_a_fail_row_and_the_table_prints(monkeypatch):
+    def refuse(**_):
+        raise PermissionError("no TEMP")
+
+    monkeypatch.setattr(token_check.tempfile, "mkdtemp", refuse)
+    fake = WorkflowFake()
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | PermissionError: no TEMP |" in row
+    assert not fake.has("worktree", "add")
+    # the rest of the run still went and the table printed to its last row
+    assert fake.has("gh", "pr", "merge") and "| B10 |" in out
+    assert code == 1
+
+
+def test_a_workflow_file_that_cannot_be_written_is_a_fail_row_and_the_table_prints(monkeypatch):
+    def refuse(self, *_, **__):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(token_check.Path, "write_text", refuse)
+    fake = WorkflowFake()
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | OSError: disk full |" in row
+    assert not fake.has("commit-tree")
+    assert fake.has("worktree", "remove")
+    assert fake.has("gh", "pr", "merge") and "| B10 |" in out
     assert code == 1
 
 

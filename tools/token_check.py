@@ -134,6 +134,15 @@ def first_line(text: str) -> str:
     return ""
 
 
+def error_line(text: str) -> str:
+    """The refusal in git's stderr, which comes after its `To <url>` line; else the first line."""
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("! ") or (line.startswith("remote:") and line[len("remote:"):].strip()):
+            return line
+    return first_line(text)
+
+
 def cell(text: str) -> str:
     return scrub(text).replace("|", "\\|").replace("\n", " ")
 
@@ -165,7 +174,7 @@ class Check:
         except Exception as exc:  # a runner that raises is a failed call, not a crash
             code, out, err = 1, "", f"{type(exc).__name__}: {exc}"
         ok = code == 0
-        detail = "" if ok else first_line(err) or first_line(out) or f"exit {code}"
+        detail = "" if ok else error_line(err) or first_line(out) or f"exit {code}"
         if not ok and ok_if and ok_if in f"{err}\n{out}":
             # the call worked and the answer is "nothing there", e.g. no check run yet
             ok, detail = True, f"{detail} ({note})"
@@ -349,15 +358,23 @@ class Check:
         row; the run goes on.
         """
         path = f".github/workflows/{self.label}.yml"
-        tmp = tempfile.mkdtemp(prefix="token-test-")
+        try:
+            tmp = tempfile.mkdtemp(prefix="token-test-")
+        except OSError as exc:
+            self.rows.append(("C4 workflow", "tempfile.mkdtemp", FAIL, f"{type(exc).__name__}: {exc}"))
+            return
         made = False
         try:
             if self.local_git("worktree", "add", "--detach", "--no-checkout", tmp, sha) is None:
                 return
             made = True
             target = Path(tmp, path)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(WORKFLOW, encoding="utf-8")
+            try:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(WORKFLOW, encoding="utf-8")
+            except OSError as exc:
+                self.rows.append(("C4 workflow", f"write {path}", FAIL, f"{type(exc).__name__}: {exc}"))
+                return
             tree = (self.local_git("-C", tmp, "read-tree", sha) is not None
                     and self.local_git("-C", tmp, "add", "--", path) is not None
                     and self.local_git("-C", tmp, "write-tree"))
