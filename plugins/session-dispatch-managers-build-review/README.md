@@ -71,6 +71,10 @@ the example settings files deny it.
    file under `buildersProfiles`. See [Profiles](#profiles).
 8. On GitHub, add the two branch rulesets. See
    [Server-side rulesets](#server-side-rulesets).
+9. Optional: narrow the owner's own GitHub login to the project's
+   repositories with a fine-grained token, after a test. The central
+   repository's `tools/token_check.py` runs that test; it writes only
+   throwaway branches and PRs and cleans them up (tools #204).
 
 ## The config, `.claude/dispatch.json`
 
