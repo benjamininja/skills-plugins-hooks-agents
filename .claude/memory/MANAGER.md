@@ -21,9 +21,9 @@ at about 19:00 UTC, notice first (#375) and heads sent to
 dff-central-builder-manager and both planners.
 **Open with Ben:** the #381 merge word (asked by button, not answered
 before the clear: ask again); the #384 takedown, a Decision in the
-queue; the #352 merge word once the dynasty planner's read is in
-(asked by message at about 19:00 UTC; the answer may arrive in the old
-session: if none is recorded, ask dff-central-planner again).
+queue; the #352 merge word (dynasty planner's read in: nothing blocks,
+pull/352 issuecomment-7260919003; asked by button before the clear, ask
+again if unanswered).
 **Peers:** the Tools planner was cleared about 19:00 UTC and sends its new
 id; its state is draft PR #383 (not for merge or re-proof).
 
@@ -52,7 +52,7 @@ and written back whole, with the public pointer as before.
    pull/352 issuecomment-7258853940); VERSION ruled not blocking
    (pull/352 issuecomment-7258779062). **reproof.py GREEN** at `3e11979`
    (1493 passed, plugin 117; pull/352 issuecomment-7260910046). Dynasty
-   planner's read asked; then Ben's word by button. At merge the planner
+   planner: nothing blocks (pull/352 issuecomment-7260919003). Ben's word by button. At merge the planner
    lifts #353 and writes #359's text.
 3. **PR #372** (#111, `t111-askplanner`, session 28e59738-4fe0-4885-9261-edc145d0a477)
    (head now `06b7bc9`): builder green (issues/111 issuecomment-7259084282).
