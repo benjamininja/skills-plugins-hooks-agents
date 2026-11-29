@@ -12,40 +12,34 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, about 18:10Z: the research for #376 is
-posted and the two other planners are asked for input; #378 is filed
-and briefed, held behind PR #375, on Ben's button.
+Last state-back: 2026-11-29, 18:51Z, the prep for a clear: points 3
+and 4 of #376 are decided and point 7 is prepared; #378's odd
+branches are gone; #380 and #382 are filed and held.
 
 ## Current
 
 ### Saved
 
-2026-11-29, about 18:45Z, by session
+2026-11-29, 18:51Z, by session
 d2041ce9-507c-4a06-acc0-d6f094ef821f, the session after the second
-clear of that day. **Ben typed the compact at about 18:22Z, after
-the prep; the count of compacts since the clear is 1.** This save
-follows the first turn after it (#378's odd branches). The
-Tools manager has this id. No background task runs: the two research
-reads for #376 are back, checked and posted, with the tally's rows
-(issues/376 issuecomment-7260150572 and the comment after it). No
-button is open. Ben's
-queue was empty when read at about 18:24Z; one Action went to the
-manager after that, the planner's (#378, three branch deletes by
-hand). Both central checkouts
-are at `770bcb6`; `main`'s last run is green there. This block is
+clear of that day. **This save is the prep for a clear, on Ben's
+ask in the planner's chat;** the session compacted once before it,
+so the count of compacts since the last clear starts again at 0.
+The Tools manager has this id and gets the new one after the clear.
+No background task runs and no button is open. Ben's queue held no
+entry when read at 18:49Z. Both central checkouts were at `770bcb6`
+when last read; PR #375 has merged since as `0f12748`. This block is
 whole: older blocks are in this file's git history.
 
 **Start here:** the design session on #376 with Ben (Next 6k) is
-open and waits on the input of the dynasty planner alone (five
-comments on #376 at about 18:40Z, none of them its; its session was
-running). Ben chose by button at about 18:55Z to keep waiting.
-When it is in: the
-planner's critical analysis, then the button on point 3. #380
-(Next 6n) has its brief and is held behind PR #352. The open
-PRs, read at about 18:24Z: #352 at `3e11979`, #372 at `3516fd2`,
-and #377 (#346) at `7cd0767`, whose review is clean at low by the
-manager's report. PR #375 merged as `0f12748`; `main`'s run there
-is green. The manager's closeout pulls wait for #352's re-proof.
+open and paused at a seam: points 3 and 4 are decided, point 7 is
+prepared and not yet put. The next step is the button on point 7,
+after reading one comment (Reads and checks due). Nothing else is
+the planner's to move until a merge: #380 (Next 6n) and #382 (Next
+6o) are held, and Next 6a's PR waits on PR #352. The open PRs, read
+at 18:24Z: #352 at `3e11979`, #372 at `3516fd2`, and #377 (#346) at
+`7cd0767`, whose review is clean at low by the manager's report.
+The manager's closeout pulls wait for #352's re-proof.
 
 ### Next
 
@@ -312,33 +306,36 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    open points are in the ticket's body. **The design session is
    open** (issues/376 issuecomment-7259958507): Ben confirmed the
    six-line reading of his words by button, so it is his and no
-   longer a report. **Point 3 is not decided:** Ben asked for a
-   researcher on the options and on best practice, the findings to
-   the planners for input, then the planner's critical analysis
-   (best practice found, the simplest design, the long-term point
-   between safety and token cost, and the edges between them) before
-   his button. The count put to him: 44 builder PRs in two weeks, all
-   with code; 3 at tier high, 18 at medium or high, 27 that keep his
-   word by path. **The findings are posted** (issues/376
-   issuecomment-7260150572), checked by the planner: this
-   repository's tally (43 PRs counted: 27 blocking findings on 11
-   PRs, all fixed; 22 of the 27 on the 9 PRs of 600 lines or more;
-   by tier 3 of 3 high, 5 of 15 medium, 3 of 19 low; 2 known bugs a
-   review missed) and outside practice in seven topics with its
-   sources. **Both other planners are asked** (2026-11-29, sent by
-   the app's id, queued) for one comment on the ticket on seven
-   points. **Now:** when their input is in, the planner's critical
-   analysis (best practice found, the simplest design, the long-term
-   point between safety and token cost, the edges), then the button
-   on point 3, and the other seven points one at a time, in this
-   order: 4, 7, 2, 6, 1, 5, 8. To weigh in the analysis: size is
-   known only at re-proof and tier before the build; no source lets
-   an author lower a review class; no example of a safety review
-   that is recommended yet off by default; a cold second read raises
-   findings and disagreements together; ruling by a check against
-   the code, never by overlap. **Then:** Revision 3 of
-   ADR-0015, written as the answers land; the planner's own PR for
-   the ADR and
+   longer a report. **The research, both planners' inputs and the
+   planner's analysis are posted** (the findings: issues/376
+   issuecomment-7260150572; Dugout Standard: issuecomment-7260259870;
+   dynasty: issuecomment-7260586988; the analysis:
+   issuecomment-7260737545). The two records together: 113 builder
+   PRs, 30 with a blocking finding. **Point 3 is decided, Ben by
+   button: floor plus line** (issuecomment-7260748356): two passes
+   by default when the ticket's tier is high or the PR is 600 lines
+   or more at re-proof; beyond that by a `Review:` line the planner
+   sets, or by Ben's word; the manager can only add a pass; only Ben
+   takes one away; a project's rules file may name more classes and
+   never fewer; both numbers are first settings, counted again after
+   the first ten two-pass PRs with their token cost, which the
+   manager writes down from each reviewer run's own report. **Point
+   4 is decided, Ben by button: Ben only, and the bypass drops the
+   second pass only** (issuecomment-7260765570): for one named PR at
+   its head; one review always stays; one line on the PR. **Point 7
+   is prepared and not put:** the facts and three options are
+   issuecomment-7260788404 (no builder PR here was text only in two
+   weeks; 27 role-session PRs changed gate text with no review).
+   **Now:** the button on point 7, then points 2, 6, 1, 5, 8, one at
+   a time. For point 2, from the inputs: both passes can start
+   together; the packet of both names the owner's decision the
+   ticket serves; a bar on reading the PR's comments. For point 1:
+   the manager rules each finding by a check against the code, never
+   by overlap; one merged list of advisories. For point 8: a PR that
+   is not the manager's to hold gets an advisory comment and a
+   ticket only. **Then:** Revision 3 of
+   ADR-0015, written from the answers at the plan gate; the
+   planner's own PR for the ADR and
    `references/code-review.md`, with Ben's word. Count the cost on
    the first PRs run this way before the rule is standing. Today's
    one-reviewer rule stands until that merges. The Dugout Standard
@@ -362,8 +359,9 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    word, the stray worktree of `owner-queue-060` among them. The
    guard hook refused the forced delete of three
    (`t228-tools-manager-role`, `backup-230-6bbaecc`, `pr159`); they
-   are a hand step for Ben, sent to the manager as a ready Action.
-   Remote branches were not touched. **Still owed, the planner's:**
+   went to Ben as an Action, which he ticked at about 18:33Z; read
+   back, all three are gone (issuecomment-7260702095). All eight
+   are done. Remote branches were not touched. **Still owed, the planner's:**
    one sentence of rule text on where a worktree may be made, for
    Next 6a's PR.
 6m. **#379 (none, owner-led): the machine's memory while the
@@ -408,6 +406,18 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    word; tell the other two planners when it opens, since it changes
    their dispatch too. The manager posts the figure read at each of
    the first ten dispatches; then one tune of the floors, by button.
+   The assistant's two suggestions and what became of them are
+   issuecomment-7260716877 (the race of two heavy dispatches at the
+   same moment is a known limit, said in the README text).
+6o. **#382 (medium, held): bring the baseball handoff up to date**
+   (`docs/handoff/baseball-session-dispatch.md`, for SpunkyLlama).
+   Filed on Ben's ask in the planner's chat on 2026-11-29 as a
+   commitment, not started. Its last full update is 2026-11-12, at
+   owner-queue 0.11.0. **Lift it when most of these have merged, or
+   on Ben's word:** #111 (the Ask planner button, which Ben named as
+   long waited for) with #334, #351's build, Next 6a's PR, #378,
+   #380, #376's Revision 3. Then the planner writes the brief with
+   the list of what merged since `1bbf198`.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -471,21 +481,24 @@ host's documentation), and weighs each option for token cost,
 quality and safety, with where they pull against each other. **A
 lesson of 2026-11-29:** a comment's link is copied from the command's
 output, never written from memory; one wrong link went to the
-assistant and was corrected in the next message.
+assistant and was corrected in the next message. **Two more of
+2026-11-29:** a time in a record is read from the clock
+(`date -u`), never estimated; one reading on #380 was posted 23
+minutes late and corrected. And a local branch is deleted with the
+unforced `git branch -d` first: the guard hook refuses the forced
+form unless the tip is the head of a merged PR, and that refusal
+is a hand step for Ben, not a thing to try again.
 
 ### Waiting
 
 - **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
   chat or in this section.** At each state-back, every line here has
   a queue entry or says what it still waits for.
-- On Ben, in the queue: one Action of the planner's, sent to the
-  manager at about 18:40Z and delivered: "Delete three leftover
-  local branches by hand" (#378; Session
-  d2041ce9-507c-4a06-acc0-d6f094ef821f). It blocks nothing. The
-  file itself was empty when read at about 18:24Z.
-- Coming later for Ben, no entry yet: the button on point 3 of
-  #376, in the planner's chat, after the research and the planners'
-  input; the merge words for PR #352, PR #362 and PR #372 (each
+- On Ben, in the queue: nothing of the planner's. The file held no
+  entry when read at 18:49Z.
+- Coming later for Ben, no entry yet: the buttons on points 7, 2,
+  6, 1, 5 and 8 of #376, in the planner's chat; his choice on the
+  plugin trim of #379, which the assistant asks; the merge words for PR #352, PR #362 and PR #372 (each
   after the manager's re-proof; #352 also after the dynasty
   planner's read); the goes for #360's build and #351's build,
   which the manager asks; the button on #356's sentence, with the
@@ -502,9 +515,9 @@ assistant and was corrected in the next message.
 - On the manager, for #363: the count of the ten briefs, and the
   check that a Stop hook runs in a background session, once Ben has
   added the entry.
-- On the dynasty planner: its one comment on #376 (asked
-  2026-11-29). The Dugout Standard planner's is in (issues/376
-  issuecomment-7260259870).
+- On the dynasty planner for #376: nothing. Its comment is in
+  (issues/376 issuecomment-7260586988), and its pointer for the
+  second draft advisory is on dynasty #564, by its message.
 - Done: the Dugout Standard half of #323 is on board 4; Ben ticked
   its Action at about 18:13Z on 2026-11-29. The ticked entry leaves
   the queue file at the manager's next state-back.
@@ -611,19 +624,14 @@ a name missing from the agent list is not proof (#356).
   issuecomment-7260288693), and Ben ticked its Action on 2026-11-29:
   done. When #366 has also merged, the one line to the Dugout
   Standard planner and the dynasty planner is still owed (Next 6e).
-- When the dynasty planner's comment is on #376: the analysis and
-  the button on point 3 (Next 6k). Do not ask it again unless Ben
-  does; if Ben says not to wait, go on with the one input. From the
-  Dugout Standard planner's input, to weigh: its one blocking
-  finding sat in gate text on a medium PR, so area pointed at it
-  and neither tier nor size did; a trigger in two parts (a `Review:`
-  line set with the tier, and a floor the manager reads from paths
-  and size that can only add a pass); both passes can start
-  together, since the cold one takes nothing from the first; by
-  overlap five of the trial's eight findings would have been
-  dropped, three of them real; a PR that is not the manager's to
-  hold gets an advisory comment and a ticket only; the bypass is
-  Ben's, with one line on the PR.
+- **#376, the design session, at its next button: point 7.** Read
+  issues/376 issuecomment-7260788404 first (today's rule, the counts
+  and the three options the planner means to put); it replaces
+  reading the rule files again. Then points 2, 6, 1, 5, 8, one
+  button each, each recorded on #376 with the option as put. The
+  planners' inputs to weigh are issues/376 issuecomment-7260259870
+  (Dugout Standard) and issuecomment-7260586988 (dynasty); the
+  analysis is issuecomment-7260737545.
 - When the assistant reports Ben's choice on #379: record it there
   (Next 6m).
 - At the plan gate of Next 6a's PR, one more button: what kind of
@@ -817,6 +825,16 @@ a name missing from the agent list is not proof (#356).
   dispatch script refuses below the floor, with an override switch
   that takes a reason and is passed only on his word; the brief is
   with it (issues/380 issuecomment-7260678626).
+- 2026-11-29: Ben ticked the Action for the three leftover branches
+  (#378); read back, they are gone (issues/378
+  issuecomment-7260702095).
+- 2026-11-29, Ben in the planner's chat: a ticket now for the
+  update of the baseball handoff, not started; it is #382.
+- 2026-11-29, Ben by button in the planner's chat (#376, point 3):
+  floor plus line (issues/376 issuecomment-7260748356).
+- 2026-11-29, Ben by button in the planner's chat (#376, point 4):
+  the bypass is Ben's only and drops the second pass only
+  (issues/376 issuecomment-7260765570).
 - 2026-11-29, Ben by button in the planner's chat (#376): keep
   waiting for the dynasty planner's comment before the analysis
   (issues/376 issuecomment-7260610791).
