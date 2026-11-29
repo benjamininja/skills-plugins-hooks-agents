@@ -68,6 +68,10 @@ and merge words keep Ben's word.
    reproof ends (brief: time with no test run on the machine, report
    how many builders were running). Then #289 step 2, #200 (held), #213,
    #215, each after the one before merges and with Ben's go.
+   #295's advisory rows (F3, F4, F6, F7) were relayed to the builder by
+   message on Ben's button; tests may hold the inputs, prose never
+   (issues/295 issuecomment-7257685576). Planner asked to weigh a
+   standing PROJECT-RULES line for this.
 5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
    a plugin, Ben's word): running; re-proof each on its message. #342
    shares `parse.ts` with #348.
