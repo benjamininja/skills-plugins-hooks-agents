@@ -421,8 +421,10 @@ at the time of a send,** and the send goes to the id that list gives
 2026-11-29, live lookup: issues/356 issuecomment-7259643554. This
 file names its peers and holds no address for them. One session
 with the title that is not archived is the peer; none, or more than
-one, goes to Ben by button. The app ends a role session's process
-while the session stays open; the agent list and the name find only
+one, goes to Ben by button. Under memory pressure the app pauses a
+role session's process after about a minute idle, while the session
+stays open (42 times on 2026-11-29, by the app's log: issues/356
+issuecomment-7259671388); the agent list and the name find only
 the process, and a send by the app's id starts it (tested
 2026-11-29). A result of not confirmed within 20 seconds is a cold
 start: no second send, one read of the agent list. The assistant
@@ -624,6 +626,10 @@ a name missing from the agent list is not proof (#356).
   peer is found by live lookup in the app's session list, with no
   address kept in a state file and no registry in the mod
   (issuecomment-7259643554).
+- 2026-11-29: the cause of a role session's process ending is the
+  app's eviction under memory pressure, by the assistant's report,
+  two log lines checked by the planner (issues/356
+  issuecomment-7259671388). The rule text is unchanged by it.
 - 2026-11-29, the assistant's report of Ben's button in its chat:
   a ticket filed from a map is linked as that map's sub-issue; no
   map is invented; the milestone stays (issues/357
