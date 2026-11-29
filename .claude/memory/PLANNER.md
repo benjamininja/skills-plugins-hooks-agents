@@ -36,8 +36,8 @@ whole: older blocks are in this file's git history.
 **Start here:** nothing is the planner's to do first. Everything in
 Next waits on a merge, a count or a table that the Tools manager
 brings. Read "Reads and checks due", then check the open PRs (#352
-at `3e11979`, #362 at `26ee287`, #372 at `3516fd2`), #360's ticket
-for its builder's plan, and the tickets with a count owed (#363,
+at `3e11979`, #362 at `26ee287`, #372 at `3516fd2`, #375 at
+`e01a694`), and the tickets with a count owed (#363,
 #368, #289).
 
 ### Next
@@ -209,9 +209,13 @@ for its builder's plan, and the tickets with a count owed (#363,
    follow in the same PR, which keeps Ben's word. **Dispatched on
    2026-11-29 as `t360-stalelock`,** on Ben's go in the manager's
    chat (issuecomment-7259404808). The timed waits have ended; the
-   hand unlock stays until the build merges. Next for the planner:
-   read the builder's plan (its answer on the process check) and
-   its PR against the brief, when the manager asks.
+   hand unlock stays until the build merges. **Its PR is #375, head
+   `e01a694`, clean, in review at high** (the builder's state-back:
+   issuecomment-7259677597). It keeps Ben's word. The planner reads
+   it against the brief only when the manager asks. **The brief's
+   gap, the planner's:** ADR-0020 still says the script never
+   unlocks, and PR #375 rightly leaves `docs/adr/` alone; the
+   planner's text PR corrects that item (issuecomment-7259696464).
 6d. **#363 (medium): builders end their turn at the security-review
    skill. Ben's answer, by button in the planner's chat: both, in
    order** (issues/363 issuecomment-7258333936). The count: 16 of 37
@@ -380,7 +384,7 @@ assistant and was corrected in the next message.
   plan of #212's PR; #235 step 11; #193's second ruleset.
 - On the manager, in its new session since its clear of 2026-11-29:
   the re-proofs of PR #352 at `3e11979`, PR #362 at `26ee287` and
-  PR #372 at `3516fd2`; the builder `t360-stalelock` (#360); the
+  PR #372 at `3516fd2`; the review of PR #375 (#360) at `e01a694`; the
   closeout pulls for PR #369 and PR #370;
   the set-up of board 4; #289's timing table, with the planner's
   two rows, and after it #368's timings; word of each merge on the
@@ -478,7 +482,9 @@ a name missing from the agent list is not proof (#356).
   (issues/357 issuecomment-7259561413).
 - When #295's PR merges: tell the dynasty planner (Next 12).
 - When #360's build has merged: the two sentences of Next 6a's PR
-  on the closeout still stand; the hand step leaves the text.
+  on the closeout still stand; the hand step leaves the text; and
+  the same PR brings ADR-0020's not-locked item in line with the
+  script, with a dated line (issues/360 issuecomment-7259696464).
 - When PR #372 merges: lift #334 (Next 7), send the assistant the
   new Featured list, and read whether PR #352 or #374 must bump
   again.
