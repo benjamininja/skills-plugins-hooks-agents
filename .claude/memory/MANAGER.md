@@ -10,61 +10,74 @@ state.
 ### Saved
 
 2026-11-29, by Tools-builder-manager, session
-`27099e78-7447-4c65-9f33-826fa09bed48` (a new id since the clear of
-2026-11-28; peers have it by name). A turn-end state-back, not a prep.
-Compacts since the last clear: 0. `origin/main` is at `e4b82c3` (#339);
-main's CI green at `4ca097d`, the run on `e4b82c3` not yet read. Both
-checkouts at `e4b82c3`. session-dispatch is armed in this session.
+`27099e78-7447-4c65-9f33-826fa09bed48`, at a compact prep on Ben's word.
+A compact keeps the id. Compacts since the last clear: 0 before this one
+(this compact makes 1). `origin/main` is at `c73b8b2` (#338), main's CI
+green there, both checkouts at `c73b8b2`. session-dispatch is armed in
+this session and stays armed across a compact.
 
-**The trial line is live** (#309, under #303's conditions): from
-2026-11-28 to 2026-12-12, low and haiku tickets dispatch without a go.
-Before each one, read the ticket's labels and body: a `held` label, a
-`Held:` line or `Profile: oneshot` means Ben's word is needed. Medium
-and high, gate text and merge words keep Ben's word.
+**The trial line is live** (#309): to 2026-12-12, low and haiku tickets
+dispatch without a go. Read labels and body first: `held`, a `Held:`
+line or `Profile: oneshot` keeps Ben's word. Medium and high, gate text
+and merge words keep Ben's word.
 
 ### Next
 
-1. **#211** (`t168-gitgate`, high, head `d76b272`, CLEAN, builder
-   stopped): the hook tests run in the background (main checkout's
-   interpreter, a temporary detached worktree of the head under this
-   session's scratchpad, removed by the same call). On pass: post on
-   PR #211, then a queue Decision for Ben's merge word at `d76b272`,
-   naming #295's four classes as left open. On fail: post, PR back. Its
+1. **PR #348** (#324, `t324-staged`, head `64d5c5a`, CLEAN, CI green,
+   hygiene passes, review of the delta no blocking finding, pull/348
+   issuecomment-7256099471; planner read no breach,
+   issuecomment-7256262090): `tools/reproof.py 348 64d5c5a...` is
+   running (see Waiting). On GREEN: post part 2, ask Ben's merge word
+   by button in this chat at `64d5c5a`; merge pinned; notice (the
+   owner-queue mod moves) to the dynasty side and the planner; pulls;
+   close out `t324-staged`; then dispatch #262's mod half (medium; Ben's
+   Go of 06:42 in the pane, recorded on #262; ask a button here before
+   the dispatch; brief issues/262 issuecomment-7255685305). On FAIL:
+   post, back to the builder.
+2. **PR #341** (the planner's #183 text PR, head `db369eb`; dynasty
+   planner's read no objection, pull/341 issuecomment-7256143006):
+   re-proof (CI, hygiene; a planner PR gets no code review), then Ben's
+   merge word by button here. Merge order by the planner (pull/352
+   issuecomment-7256280898): #348 and #341 first.
+3. **PR #352** (#349, `t349-session`, head `04e2db3`; planner read no
+   breach, two rulings): after #348 and #341 merge, the builder takes
+   main in and bumps both plugin versions; then re-proof at the new
+   head (CI, hygiene, review at low, `reproof.py`), the dynasty
+   planner's read (ask once, with #341's pull notice), Ben's merge word.
+4. **#211** (`t168-gitgate`, high, head `d76b272`): the hook tests run
+   in the background. On pass: post on PR #211, ask Ben's merge word by
+   button at `d76b272`, naming #295's four classes as left open. Its
    worktree holds an untracked
-   `docs/adr/0016-git-guardrails-reads-like-the-shell.md`: ask the
-   builder or Ben before closeout. Then #295, #289 step 2, #200.
-2. **PR #348** (#324, `t324-staged`, head `64d5c5a`, CLEAN, CI green,
-   hygiene passes): running now: a review of the delta from `e2eed2b`
-   (the first review there found nothing, pull/348
-   issuecomment-7255925199) and `tools/reproof.py 348 64d5c5a...` from
-   the live clone. Then a queue Decision for Ben's merge word.
-   After its merge: close out `t324-staged`, dispatch #262's mod half
-   (medium, Ben's Go of 06:42, brief issues/262 issuecomment-7255685305),
-   then in the one-writer line: #334, #111 (high, Ben's Go of 06:42,
-   brief issues/111 issuecomment-7255701228), #350, #185, #225, #345,
-   #343, #344, #347.
-3. **PR #338** (`t175-fix`, head `a7cf67a` with Ben's two template
-   lines, his push of 06:45): hygiene skips (no files in scope); CI
-   Windows was still running, merge state BLOCKED; the full review at
-   low runs now. Then a queue Decision for Ben's merge word. After the
-   merge: close PR #182 as replaced, close out `t175-fix` and
-   `t175-reproofrule` (`claude rm 9144aeda`), tell the planner (it takes
-   main into PR #341).
-4. **#340** (`t340-c4row`), **#342** (`t342-parse`), **#349**
-   (`t349-session`), trial, running. #340 merges on Green. #342 and
-   #349: reproof, review, Ben's word; #342 shares `parse.ts` with #348,
-   #349 shares the session-dispatch version line with #338 and #341.
-   Held: #346 behind #342.
-5. **#240 live check** at the manager's next fresh session.
-6. **#289 step 1** (high, find-out) when no test run is on the machine.
+   `docs/adr/0016-git-guardrails-reads-like-the-shell.md`: ask before
+   closeout. Then #295, #289 step 2, #200.
+5. **#340** (`t340-c4row`, merges on Green) and **#342** (`t342-parse`,
+   a plugin, Ben's word): running; re-proof each on its message. #342
+   shares `parse.ts` with #348.
+6. **One-writer line on the mod's file**, after #348: #262 mod half,
+   #334, #111 (high, Ben's Go of 06:42), #350, #185, #343, #344, #347,
+   then #351's build once briefed. #225 and #345 are held behind #351's
+   design (its find-out done, issues/351 issuecomment-7256317644).
+7. **#240 live check** at the manager's next fresh session (a compact
+   keeps the old mod in this one).
 
 ### Waiting
 
-- On Ben, in the queue: the Decision on a stable Session name (#188,
-  the planner's, with Ben's Note); the Action to adopt the preferences
-  short form (#258, the planner's).
-- **Background tasks:** the #211 hook tests; `tools/reproof.py` for
-  #348 at `64d5c5a`; two reviewers (#348 delta, #338).
+- On Ben, in the queue: the Action to delete branch
+  `worktree-t175-reproofrule` (the hook refuses Claude, issues/175
+  issuecomment-7256252405); the Action on t349's refused catalog check
+  (#349). The #258 Action is ticked by Ben: it leaves once the planner
+  records it on #258.
+- On the planner: #351's nine questions and the grill with Ben; the
+  follow-up ticket for #182's F1, F3, F4, F5 and #338's F1.
+- **Background tasks running across this compact:**
+  - `tools/reproof.py 348 64d5c5a7a2fbedbdeaaa40ed201e49551ed5cb2b`,
+    from the live clone with the main checkout's interpreter, holding
+    the machine re-proof lock, about 80 minutes, started about 13:20 UTC
+    against main `e4b82c3` (#338 merged since and shares no file with
+    #348). Its completion notice gives the output and exit code.
+  - The #211 hook tests: `pytest tests/test_git_guardrails.py -q` in a
+    temporary detached worktree of `d76b272`, started about 12:40 UTC;
+    the same call removes the worktree. Its notice gives the output.
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
   `settings/shared-rule-trial` until dotclaude#12 merges.
@@ -74,72 +87,79 @@ and high, gate text and merge words keep Ben's word.
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
 | `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests running |
-| `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | not resumable; replaced by #338 |
-| `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | #338 at `a7cf67a` | re-proof running |
-| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | re-proof running |
+| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
-| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | none yet | running |
+| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348, #341 |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
-blocking finding upheld), #337 (PR #339, merged), #324 (PR #348),
-#340, #342, #349 (2026-11-29). None outgrew its tier or was reverted.
+blocking finding upheld), #337 (PR #339, merged), #324 (PR #348), #340,
+#342, #349 (PR #352). None outgrew its tier or was reverted.
 
-Open PRs: 348, 338, 211, 182.
+Open PRs: 352, 348, 341, 211.
 
-Worktree count: #235's ten are all gone (issues/235
-issuecomment-7256057604); the next state-back runs `closeout.py --list`.
+Worktree count (closeout.py list, at this prep, before #351's
+closeout): merged and still there 0; no commit of its own 0; unknown 0;
+open PR 2; locked 5; no readable HEAD 0; refused for another reason 2;
+outside the folder 2.
 
 ### Peers
 
-Tools-central-planner (`ad27c4f7-ccae-4f9d-aab0-2be31444a3f3`),
-dff-central-planner (`8387f534-64b1-46c0-9b0c-9ea43fce74e5`),
-dff-central-builder-manager (`7591870c-7365-4c37-8fde-cc90985849f1`),
-personal-assistant, dugout-standard-planner. Reach by name with
-ListAgents.
+Tools-central-planner (new id `366d5941-0dea-466b-a08f-ea90f77ab339`
+since its clear of 2026-11-29), dff-central-planner
+(`8387f534-64b1-46c0-9b0c-9ea43fce74e5`), dff-central-builder-manager
+(not running at this prep), personal-assistant, dugout-standard-planner.
+Reach by name with ListAgents.
 
 ### Reads and checks due
 
 - Main's last finished run before each merge; CI on main's new commit
-  after each merge (`e4b82c3` not yet read).
-- `tools/reproof.py` takes the full head sha, holds a machine lock,
-  runs about 80 minutes, only for PRs touching `plugins/owner-queue/`.
-  Message the other manager first.
+  after each merge.
+- `tools/reproof.py` takes the full head sha and holds the machine lock
+  (the lock replaces the message to the other manager, PROJECT-RULES),
+  only for PRs touching `plugins/owner-queue/`. A stopped run's pytest
+  child can outlive it: check before a new run.
 - Hygiene: system Python `-m pre_commit run check-in-hygiene --from-ref
   origin/main --to-ref HEAD` in a temporary detached worktree of the
   head, made and removed in one Bash call.
-- Code review: `pr-code-reviewer`; the `tools-code-review` link exists
-  since Ben's relink of 2026-11-29, but the packet still gives the
-  `git show origin/main:` read.
+- Code review: `pr-code-reviewer` (the skill link exists now; the
+  packet still names the `git show origin/main:` read).
+- Merge words are asked by button in this chat, not as queue Decisions
+  (role file).
 - Closeout: `claude stop <short id>`, pid dead, `git worktree unlock`,
   closeout.py dry run then `--apply`, `claude rm <short id>`; then the
   pulls, with a notice first when a gate or the owner-queue mod moves.
-- Dispatch from the PowerShell tool, with no `2>&1` (PowerShell 5.1
-  turns git's progress line into an error; the worktree is kept and a
-  rerun continues).
-- What waits on Ben goes in the queue; queue edits by Edit or Write only.
+- Dispatch from the PowerShell tool with no `2>&1`.
+- Never `cd` into a worktree (slipped once on 2026-11-29, corrected at
+  once).
+- Long state text goes through the Write tool, not a shell heredoc.
+- What waits on Ben goes in the queue; queue edits by Edit or Write
+  only.
 
 ### Decided since the last merged state PR
 
-- 2026-11-28 lines, as in the last state-back (#256 to #336, #328,
-  #329, #331, #182's repair, #235 proofs, the pane answers of 13:13);
-  see git log of this branch.
-- 2026-11-29: PR #326 merged as `4ca097d` on Ben's word of 2026-11-28
-  for `d3f4d10` (pull/326 issuecomment-7255521921).
-- 2026-11-29, Ben, by button in the manager's chat: dispatch #188's
-  re-check (issues/188 issuecomment-7255585428). Done; proof posted
-  (issuecomment-7255783203).
-- 2026-11-29: PR #339 merged on Green as `e4b82c3` (pull/339
-  issuecomment-7255597343); #337 closed; #340 filed for F1, F2.
-- 2026-11-29, the Tools planner: #338 and #339 no breach; #337's
-  README line moves to the planner's text PR; #324's hold lifted.
-- 2026-11-29: #235 step 3, seven of ten removed (issuecomment-7255625052).
-- 2026-11-29: #324 dispatched under the trial (issuecomment-7255800077);
-  #340, #342, #349 too.
-- 2026-11-29, Ben, by button in the manager's chat: remove the last four
-  of #235's worktrees; done (issues/235 issuecomment-7256057604).
+- 2026-11-28 lines, as before (#256 to #336, #328, #329, #331, #182's
+  repair, #235 proofs, the pane answers of 13:13); see this branch's
+  log.
+- 2026-11-29: PR #326 merged as `4ca097d` (Ben's word for `d3f4d10`).
+- 2026-11-29, Ben, by button here: dispatch #188's re-check; done,
+  proof posted (issues/188 issuecomment-7255783203).
+- 2026-11-29: PR #339 merged on Green as `e4b82c3`; #337 closed; #340
+  filed and dispatched.
+- 2026-11-29: #324, #340, #342, #349 dispatched under the trial.
+- 2026-11-29, Ben, by button here: remove the last four of #235's
+  worktrees; done, ten of ten (issues/235 issuecomment-7256057604).
+- 2026-11-29, Ben, by button here: merge PR #338 at `a7cf67a`; merged
+  as `c73b8b2`; #182 closed as replaced (issues/175
+  issuecomment-7256252405).
+- 2026-11-29, Ben, by button here: remove `t175-reproofrule` (worktree
+  removed; branch refused by the hook, queued); dispatch #351's
+  find-out, done, proof posted (issues/351 issuecomment-7256317644).
+- 2026-11-29, Ben, by button here: on the stable Session name, Design
+  now, both held, over the pane's 07:03 Answer (issues/188
+  issuecomment-7256298774).
 - 2026-11-29, Ben, pane 06:42: Go for #262's mod half and #111; #188
-  finding 9 (a) and finding 10 (a) (#349, #350); recorded by the planner.
+  finding 9 (a) and finding 10 (a) (#349, #350).
 
 ## Reference
 
