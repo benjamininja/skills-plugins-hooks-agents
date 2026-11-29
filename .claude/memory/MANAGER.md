@@ -122,7 +122,11 @@ Merged this session: #369 (Ben's word, `d49e138`), #370 (Green,
 ### Peers
 
 Tools-central-planner (session c4259ce4-229a-4cfd-9095-2b955d58e47a, queue
-id 2493b252-885b-45f2-895a-5547d104e4b7), dff-central-planner,
+id 2493b252-885b-45f2-895a-5547d104e4b7) — app id `local_c4259ce4-229a-4cfd-9095-2b955d58e47a`,
+which survives a clear, a compact and a process restart: if a send by name
+misses, send to that id; a not-confirmed-within-20s result is a cold start,
+so do not resend, read the agent list once (issues/356
+issuecomment-7259560913; rule text waits on Ben's button), dff-central-planner,
 dff-central-builder-manager, personal-assistant,
 dugout-standard-planner, dugout-standard-builder-manager. Reach by name
 with ListAgents.
