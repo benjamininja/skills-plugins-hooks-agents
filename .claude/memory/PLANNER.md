@@ -34,14 +34,12 @@ git history.
 
 ### Next
 
-1. **#111 (high, Ben's go): dispatched right after PR #348 merges,**
-   by Ben's button in the manager's chat (issues/111
-   issuecomment-7256888190). Its brief is issues/111
-   issuecomment-7255701228 with the correction of 2026-11-29
-   (issuecomment-7256996684): it builds `/owner role planner`, no
-   `/owner planner` and no route by an agent name; the move at a clear
-   and tracking are #351's. The manager has both links. The planner
-   reads its PR against the ticket when the manager asks.
+1. **#111 (high): dispatched on 2026-11-29 as `t111-askplanner`,**
+   after PR #348 merged as `7bbe295`. It is the one writer on the
+   mod's file now. Its brief is issues/111 issuecomment-7255701228
+   with the correction of 2026-11-29 (issuecomment-7256996684): it
+   builds `/owner role planner`. The planner reads its PR against
+   the ticket when the manager asks.
 2. **#351's build (high): the way in and the claim, one build.** The
    grill is done in three rounds; Ben's answers of round three are
    issues/351 issuecomment-7256995875 and the brief is
@@ -50,12 +48,18 @@ git history.
    the manager's to ask in its turn. The brief's test names the eight
    start lines; the dynasty two are on dynasty PR 795, open at this
    save.
-3. **PR #348 (#324), head `64d5c5a`:** the planner's read is posted,
-   no breach (pull/348 issuecomment-7256262090). It waits on the
-   manager's `tools/reproof.py` run, then Ben's word.
+3. **PR #348 (#324): merged as `7bbe295` on 2026-11-29, on Ben's
+   word.** Ben ruled for this PR only that CI's pytest stood in for
+   the script's pytest item, which ran into its 5400 s limit twice
+   with no test failed. **#368 (medium, venv light) is the ticket he
+   asked for:** a find-out first (the durations, timed runs in four
+   and six shards), then Ben's button (a longer limit, shards in
+   parallel, or CI's pytest standing in by path), then the build.
+   It changes `tools/reproof.py`, so its PR keeps Ben's word, and it
+   is built before #167, which changes the same file.
 4. **PR #352 (#349), head `04e2db3`:** the planner's read and two
-   rulings are posted (pull/352 issuecomment-7256280898). Order: #348
-   merges first; #352 then takes main in and bumps both plugin
+   rulings are posted (pull/352 issuecomment-7256280898). #348 has
+   merged; #352 now takes main in and bumps both plugin
    versions; the manager asks the dynasty planner for its read once,
    at that head; then Ben's word.
 5. **#353, the re-proof rule text** (low, held). PR #341 has merged;
@@ -188,8 +192,8 @@ git history.
    before the refusal; from the review of PR #361. Tiered
    2026-11-29; merges on Green; the manager dispatches it in turn.
 7. **The one-writer line on the mod's file**
-   (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
-   #348), #111 (Ben's order), #334 (held; lift when #111's PR
+   (`plugins/owner-queue/hooks/register.tsx`), in order: #324
+   (done), #111 (building), #334 (held; lift when #111's PR
    merges), #351's build, #262's mod half (held; lift when #351's PR
    merges; issues/262 issuecomment-7257001604), #350 (held), #185
    (check its three questions of 2026-11-14 before its brief), #343,
@@ -284,7 +288,8 @@ quality and safety, with where they pull against each other.
   users/benjamininja/projects/4; round 1 closed with no board write.
   Round 2's plan has Ben's sign-off (its report and the planner's
   answer: issuecomment-7258082335). Featured on the tools board,
-  sent 2026-11-29: #324, #111, #295, #289, #212. The planner sends
+  sent again 2026-11-29 after PR #348 merged: #111, #334, #295,
+  #289, #212. The planner sends
   a new list when a head changes, at most once per merge. Also B6 of
   #217 and the per-role reading of
   #258, both on Ben's ask only; a read-back at its first real set of
@@ -325,8 +330,6 @@ a name missing from the agent list is not proof (#356).
 
 ### Reads and checks due
 
-- When PR #348 merges: the manager dispatches #111. No hold is lifted
-  then.
 - When #111's PR merges: lift #334.
 - When #334's PR merges: #351's build is next; the manager asks Ben's
   go.
@@ -432,6 +435,12 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, the personal-assistant's report of Ben's changed plan
   for the boards, posted by the planner as a report (issues/357
   issuecomment-7258357173); #365 and #366 filed from it.
+
+- 2026-11-29, Ben by button in the manager's chat, by the manager's
+  comment on PR #348: for that PR only, CI's pytest stands in for
+  the script's pytest item; the limit gets its own ticket (#368).
+  Also by the manager's report: Ben's go for #363's stop check and
+  for #365, both dispatched.
 
 ## Reference
 
