@@ -69,7 +69,7 @@ waits and no count lines on #360.
    at most two builders are testing, after the #289 table.
 8. **#363** stays open for the count: the brief line of
    issuecomment-7258333936 goes into the next ten briefs whose builder
-   runs the review (6 of 10 used; t360 5th, t346 6th). Check the Stop hook runs at the first
+   runs the review (7 of 10 used; t360 5th, t346 6th, t378 7th). Check the Stop hook runs at the first
    builder after Ben's settings line.
 9. **One-writer line on the mod's file:** #372 now, then #334, #351's
    build (high; Ben's go), #262's mod half, #350, #185, #343, #344, #347.
@@ -80,7 +80,11 @@ waits and no count lines on #360.
     `7cd07671d8eac0548d436208b7b99ce4e40a2c3f`: CI green, CLEAN, review
     clean at low (F1 advisory; pull/377 issuecomment-7260092257). Next:
     reproof.py after #352's, then Ben's word (plugin).
-11. **#240 live check**, **#366** (planner's text PR, no dispatch),
+11. **#378** (`t378-branchsweep`, medium, Ben's go by button about 18:45
+    UTC): building on the planner's brief (issues/378 issuecomment-7260117250),
+    base `0f12748`; the one writer on closeout.py. PR and first apply run of
+    the sweep keep Ben's word.
+12. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
 
@@ -108,6 +112,7 @@ waits and no count lines on #360.
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `3516fd2` | review clean; reproof after #362, #352 |
 | `t346-plainmsg` | #346 | low (trial) | `b1d68437-76b9-40eb-b08d-f55b43918362` | #377 at `7cd0767` | review clean; reproof after #352 |
+| `t378-branchsweep` | #378 | medium (Ben's go) | `f596b9b2-7ac5-4e7d-83fb-9738b3210250` | none yet | building |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof running |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331, #337, #324 (PR
