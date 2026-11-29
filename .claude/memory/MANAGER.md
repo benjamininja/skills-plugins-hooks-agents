@@ -73,13 +73,11 @@ waits and no count lines on #360.
 9. **One-writer line on the mod's file:** #372 now, then #334, #351's
    build (high; Ben's go), #262's mod half, #350, #185, #343, #344, #347.
    A PR that changes `tools/reproof.py` keeps Ben's word.
-10. **PR #375** (#360, `t360-stalelock`, medium, Ben's go) at
-    `e01a694bb9cc961a20136d2c49a619043783ce9d`: CI green, CLEAN; hygiene
-    out of scope; no reproof. Review at high: **F1 blocking** (Cygwin/MSYS2
-    Python reads a live Windows pid as gone), F2-F4 advisory
-    (pull/375 issuecomment-7259748058); with the builder. Then a fresh
-    re-check, Ben's word. Shares the version line with #352 and #372.
-    ADR-0020 text (F3) is the planner's.
+10. **PR #375** (#360, `t360-stalelock`, medium, Ben's go) now at
+    `360105881a2e8dc4308188a4816bb5e26f30c932`: F1, F2, F4 fixed
+    (pull/375 issuecomment-7260040138); CI green, CLEAN. **Fresh re-check
+    at high running.** On clean: post it, Ben's word by button. Shares the
+    version line with #352 and #372. ADR-0020 (F3) is the planner's.
 11. **#240 live check**, **#366** (planner's text PR, no dispatch),
     **#373** (low, from #369's advisories; keeps Ben's word), **#374**
     (low, held behind #352).
@@ -107,7 +105,7 @@ waits and no count lines on #360.
 |---|---|---|---|---|---|
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | building |
 | `t111-askplanner` | #111 | high (Ben's go) | `28e59738-4fe0-4885-9261-edc145d0a477` | #372 at `3516fd2` | review clean; reproof after #362, #352 |
-| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `e01a694` | answering F1 |
+| `t360-stalelock` | #360 | medium (Ben's go) | `66576004-3453-4695-a0dd-db274c05c9b8` | #375 at `3601058` | re-check running |
 | `t346-plainmsg` | #346 | low (trial) | `b1d68437-76b9-40eb-b08d-f55b43918362` | none yet | building |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `3e11979` | reproof running |
 
