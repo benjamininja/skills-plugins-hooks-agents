@@ -13,7 +13,7 @@ state.
 `27099e78-7447-4c65-9f33-826fa09bed48`, at a boundary prep on Ben's
 word. **This boundary is a clear** (session-rules and a hook moved this
 session: #341, #211). Compacts since the last clear: 2 (Ben typed a compact at 14:3x UTC); the clear resets
-it to 0. `origin/main` is at `82c753b` (#361), main's CI green at
+it to 0. `origin/main` is at `8b73d98` (#367), main's CI green at
 `89076d2` (read 14:35 UTC); both checkouts at `89076d2`.
 After a clear the new session has no session-dispatch until Ben
 invokes it again: dispatch, merges and closeout wait for that.
@@ -25,87 +25,50 @@ and merge words keep Ben's word.
 
 ### Next
 
-1. **PR #348** (#324, `t324-staged`, head `64d5c5a`, CLEAN, CI green,
-   hygiene passes, review of the delta no blocking finding, pull/348
-   issuecomment-7256099471; planner read no breach,
-   issuecomment-7256262090): the first `tools/reproof.py 348 64d5c5a...`
-   run was NOT GREEN only by pytest's 5400 s timeout at ~70%, all else
-   passed (pull/348 issuecomment-7257212524); a re-run against main
-   `e9270b6` is running (see Waiting). **First read its result** in
-   `~/.claude-reproof/result-348-64d5c5a7a2fb.txt` (the file's time
-   must be after 14:20 UTC (08:20 local); the timed-out run wrote it at 14:18 UTC) or,
-   while it runs, the lock is held (a new run exits 75: never start a
-   second). On GREEN: post part 2, ask Ben's merge word
-   by button in this chat at `64d5c5a`; merge pinned; notice (the
-   owner-queue mod moves) to the dynasty side and the planner; pulls;
-   close out `t324-staged`; tell the planner at that merge; then
-   **dispatch #111 at once** (high; Ben's go of 06:42; Ben's order by
-   button here: Right after #348, ahead of #334 and #262; brief issues/111
-   issuecomment-7255701228 PLUS the planner's correction
-   issuecomment-7256996684, which wins where they differ: it builds
-   `/owner role planner` only (Ben's One command, issues/351
-   issuecomment-7256995875); no `/owner planner`, no agent-name route,
-   and no agent-name read in `/owner id` at re-proof. Order note
-   issuecomment-7256888190). Ben has
-   followed up on #111 slipping more than once: it does not slip
-   again. #334 waits for #111's PR. #262's mod
-   half is NOT dispatched: held on Ben's button (label and Held line on
-   #262), behind #354's find-out. When it is unheld, its brief gets the
-   planner's added line (check whether a compact in the desktop app
-   reports source compact, park if it cannot tell). On FAIL:
-   post, back to the builder.
-2. Done: main CI on `89076d2` green (14:35 UTC).
-3. **PR #352** (#349, `t349-session`, head `04e2db3`; planner read no
-   breach, two rulings): after #348 and #341 merge, the builder takes
-   main in and bumps both plugin versions; then re-proof at the new
-   head (CI, hygiene, review at low, `reproof.py`), the dynasty
-   planner's read (ask once, with #341's pull notice), Ben's merge word.
-4. **Hook line** (planner's order, issues/295 issuecomment-7257522316;
-   one writer on the hook script and its test): #295 dispatched as
-   `t295-reader` (session 0297c772, Ben's button 2026-11-29); design
-   first, parked with Ben; relay his answer. **#289 step 1** (find-out,
-   writes nothing): Ben's go by button; dispatch it as soon as #348's
-   reproof ends (brief: time with no test run on the machine, report
-   how many builders were running). Then #289 step 2, #200 (held), #213,
-   #215, each after the one before merges and with Ben's go.
-   #295's advisory rows (F3, F4, F6, F7) were relayed to the builder by
-   message on Ben's button; tests may hold the inputs, prose never
-   (issues/295 issuecomment-7257685576). Planner asked to weigh a
-   standing PROJECT-RULES line for this.
-   #295 design approved by Ben (Option 1, whole segment) plus a
-   verb-hiding class the manager found (issuecomment-7257949311); the
-   builder posts a short revision with its count, then builds (parks
-   if the count is over about 25). Its PR keeps Ben's merge word; the
-   manager runs the hook tests and retries the verb-hiding inputs at
-   re-proof.
-   **#359**: facts in (issuecomment-7258041867); Ben ruled the
-   web-fetch subagent allowed, with two conditions (issuecomment-7258054000);
-   the planner writes the text; `t359-webroute` closed out. **#360**: Ben chose text only (low, the planner places it);
-   the manager's count is issuecomment-7257993257. **Replaced** by Ben in
-   the planner's chat: measure, then decide (issuecomment-7258149230).
-   At the next closeout that needs a stop: after claude stop do NOT
-   unlock; read git worktree list --porcelain at once (after one
-   claude agents --json), at 1 min and at 5 min; post on #360 when the
-   lock left or that it stayed; then close out. Builders with no process
-   (t324, t340, t342, t349 at 15:31 UTC): no lock seen; note it then.
-   No #360 dispatch until the measure is in.
-5. **#340** merged as PR #361 (`82c753b`) on Green; `t340-c4row` closed
-   out (no process, no lock: no #360 measure); advisory F1 is #364
-   (Tier unset). Ben answered the queue: `git config user.email` stays
-   refused for builders. **#342** = PR #362 at `51c7dac` (plugin, Ben's
-   word): review at low, no blocking (pull/362 comment). After #348
-   merges, t342 takes main in, then reproof.py, then Ben's merge word.
-6. **One-writer line on the mod's file** (the planner's order of
-   2026-11-29): #324 (PR #348), #111, #334, **#351's build** (now Tier
-   high, venv light, brief issues/351 issuecomment-7256996313; its PR
-   closes #351, #354, #225, #345; ask Ben's go by button in its turn),
-   #262's mod half, then #350, #185, #343, #344, #347. #225, #345 and
-   #262's mod half stay held until #351's PR merges.
-   **Ruling in force (Ben's button, #353):** a PR that changes
-   `tools/reproof.py` keeps Ben's merge word, though tools/ otherwise
-   merges on Green. #167's PR is one. #353 (low) is held behind #352.
-7. **#240 live check** at the manager's next fresh session (a compact
-   keeps the old mod in this one).
+1. **#111** dispatched as `t111-askplanner` (high, session 28e59738,
+   base `7bbe295`) right after #348 merged (`7bbe295`, Ben's word; for
+   #348 only, CI's pytest stood in for reproof's pytest, Ben's button).
+   Re-prove on its message: CI, hygiene, review at high, reproof.py
+   (see #368), the dynasty planner reads the head, Ben's merge word. At
+   merge, the planner tells the dynasty side about the button; the
+   planner lifts #334.
+2. **#362** (#342, `t342-parse`, plugin, Ben's word): review at low, no
+   blocking. Resumed 16:00 UTC to merge in main (#348 touched parse.ts).
+   Then reproof.py, then Ben's word. When it merges, the planner lifts
+   #346.
+3. **PR #352** (#349, `t349-session`): resumed about 16:05 UTC to merge
+   in main and bump both plugin versions. Then re-proof (CI, hygiene,
+   review at low, reproof.py), the dynasty planner's read, Ben's word.
+   When it merges, the planner lifts #353 and writes #359's text.
+4. **Hook line** (issues/295 issuecomment-7257522316): #295
+   `t295-reader` building (design approved, Option 1, plus verb hiding;
+   issuecomment-7257949311; inputs relayed privately; tests may hold
+   inputs, prose never). Its PR keeps Ben's word: run the hook tests and
+   retry the verb-hiding inputs at re-proof. **#289 step 1**
+   `t289-timing` (high, read-only) running. Then #289 step 2, #200
+   (held), #213, #215.
+5. **#363**: the line from issuecomment-7258333936 goes word for word in
+   the next ten briefs whose builder runs the review. Used so far: #364,
+   #111, #363, #365 (4 of 10). Count stops at the review and thin
+   reports for those ten. The stop check build is `t363-stopcheck`
+   (medium, Ben's go; the PR keeps Ben's word).
+6. **#365** `t365-boardactions` (medium, Ben's go) running; merges on
+   Green.
+7. **#368** (the reproof limit, find-out): Ben's go, dispatch once at
+   most two builders are testing. It is built before #167.
+8. **#360**: the measure is running on t364's closeout (stopped
+   16:09:21 UTC, locked at t0). Post the 1 min and 5 min reads on #360,
+   then unlock, closeout and claude rm 199b669a. No #360 dispatch until
+   the measure is in.
+9. **One-writer line on the mod's file:** #111 now, then #334, #351's
+   build (high; ask Ben's go by button in its turn), #262's mod half,
+   then #350, #185, #343, #344, #347. **Ruling in force:** a PR that
+   changes `tools/reproof.py` keeps Ben's merge word.
+10. **#240 live check** at the manager's next fresh session.
+
+Merged today since the last prep: #361 (`82c753b`), #348 (`7bbe295`),
+#367 (`8b73d98`). Ben's queue answer on #340: `git config user.email`
+stays refused. #359 ruled (subagent route allowed, two conditions).
 
 ### Waiting
 
@@ -132,7 +95,6 @@ and merge words keep Ben's word.
 
 | Builder | Ticket | Tier | Session | PR | Stage |
 |---|---|---|---|---|---|
-| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | reproof.py running |
 | `t295-reader` | #295 | high (Ben's button) | `0297c772-e9a2-43ab-8fdb-9dbfc957934e` | none yet | design approved; revision for verb hiding, then build |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
 | `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | #352 at `04e2db3` | waits on #348 (#341 merged) |
