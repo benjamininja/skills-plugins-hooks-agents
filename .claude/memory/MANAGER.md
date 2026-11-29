@@ -51,7 +51,7 @@ and written back whole, with the public pointer as before.
 1. **#362 merged** on Ben's button at `770bcb6` after reproof GREEN
    (pull/362 issuecomment-7259720911); planner told (lifts #346).
    t342-parse closed out (no row, no lock).
-2. **PR #352** (#349, `t349-session`, session 76d6172a-9ea6-48c7-b329-52302bbeabdc)
+2. **MERGED at `f21d444` on Ben's button; closed out.** PR #352 (#349, `t349-session`, session 76d6172a-9ea6-48c7-b329-52302bbeabdc)
    at `3e11979`: review clean at low (F1 advisory, now #374,
    pull/352 issuecomment-7258853940); VERSION ruled not blocking
    (pull/352 issuecomment-7258779062). **reproof.py GREEN** at `3e11979`
@@ -69,7 +69,7 @@ and written back whole, with the public pointer as before.
    (pull/372 issuecomment-7259345148). Manager: CI green, CLEAN, hygiene passed at
    that head. Re-check at high **clean** (pull/372 issuecomment-7259471059; F9
    advisory, untested press cases). Builder told to hold the head. Next:
-   **reproof.py first after the clear** (one at a time), the dynasty
+   after the builder merges main in (CONFLICTING since #352): reproof.py (after #377's), the dynasty
    planner's read, Ben's word.
 5. **Board 4 set up** and read back (issues/357 issuecomment-7259904414).
    Ben's group-by done (ticked). The
@@ -100,7 +100,7 @@ and written back whole, with the public pointer as before.
     pulls run. **PR #377** (#346, `t346-plainmsg`, low trial) at
     `7cd07671d8eac0548d436208b7b99ce4e40a2c3f`: CI green, CLEAN, review
     clean at low (F1 advisory; pull/377 issuecomment-7260092257). Next:
-    reproof.py after #352's, then Ben's word (plugin).
+    **reproof.py first after the clear**, then Ben's word (plugin).
 11. **#378** (`t378-branchsweep`, medium, Ben's go by button about 18:45
     UTC): building on the planner's brief (issues/378 issuecomment-7260117250),
     base `0f12748`; the one writer on closeout.py. **PR #381** at `5dbd6a8`: CI green,
