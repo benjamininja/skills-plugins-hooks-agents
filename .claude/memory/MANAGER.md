@@ -25,59 +25,49 @@ and high, gate text and merge words keep Ben's word.
 ### Next
 
 1. **#211** (`t168-gitgate`, high, head `d76b272`, CLEAN, builder
-   stopped): the hook tests run now in the background
-   (`.venv/Scripts/python.exe -m pytest tests/test_git_guardrails.py`,
-   main checkout's interpreter, in a temporary detached worktree of the
-   head under this session's scratchpad, removed by the same call). On
-   pass: post on PR #211, then a queue Decision for Ben's merge word at
-   `d76b272`, naming #295's four classes as left open. On fail: post,
-   PR back. Its worktree holds an untracked
+   stopped): the hook tests run in the background (main checkout's
+   interpreter, a temporary detached worktree of the head under this
+   session's scratchpad, removed by the same call). On pass: post on
+   PR #211, then a queue Decision for Ben's merge word at `d76b272`,
+   naming #295's four classes as left open. On fail: post, PR back. Its
+   worktree holds an untracked
    `docs/adr/0016-git-guardrails-reads-like-the-shell.md`: ask the
    builder or Ben before closeout. Then #295, #289 step 2, #200.
-2. **PR #338** (`t175-fix`, low, head `22beb8a`; both planners' reads
-   posted, no breach, pull/338 issuecomment-7255580159): waits on Ben's
-   queue Action (the two template lines of #175 step 4, on the PR's
-   branch). After his push: re-proof at the new head (CI, hygiene, a
-   full review at low since the ruleset counts `.json` as code), then
-   a queue Decision for his merge word. After the merge: close PR #182
-   as replaced, close out `t175-fix` and `t175-reproofrule` (`claude rm
-   9144aeda`), tell the planner (it takes main into PR #341).
-3. **#324, PR #348** (`t324-staged`, low, trial, session
-   `9725fb54-14ab-461c-b432-c5c1e376160d`): at `e2eed2b` CI green,
-   hygiene passes, review found nothing (pull/348
-   issuecomment-7255925199). The planner's ruling on the builder's
-   question (issues/324 issuecomment-7255913783) holds the merge: the
-   builder adds a fourth case (option text changed) and test. The
-   `reproof.py` run at `e2eed2b` was stopped. At the new head: CI,
-   hygiene, a re-check of the review on the new commits, `reproof.py`
-   (the lock replaces the message to the other manager, PROJECT-RULES),
-   then a queue Decision for Ben's merge word. Then #334 (held behind
-   it), then #262's mod half and #111 on Ben's go.
-4. **#240 live check** at the manager's next fresh session (the mod
-   0.12.2 loads then): a toast naming an unmoved path; counts and path
-   spellings only, on #240 (issuecomment-7255809473).
-5. **#340** (`t340-c4row`) and **#342** (`t342-parse`), trial, running.
-   #340 merges on Green after hygiene and a review at low. #342: hygiene,
-   review at low, `tools/reproof.py`, Ben's merge word; the second of
-   #324 and #342 to merge takes a merge of main. Held behind them, by the
-   planner's line on #188 (issuecomment-7255837092): #343, #344, #345,
-   #347 (one-writer line), #346 behind #342.
+2. **PR #348** (#324, `t324-staged`, head `64d5c5a`, CLEAN, CI green,
+   hygiene passes): running now: a review of the delta from `e2eed2b`
+   (the first review there found nothing, pull/348
+   issuecomment-7255925199) and `tools/reproof.py 348 64d5c5a...` from
+   the live clone. Then a queue Decision for Ben's merge word.
+   After its merge: close out `t324-staged`, dispatch #262's mod half
+   (medium, Ben's Go of 06:42, brief issues/262 issuecomment-7255685305),
+   then in the one-writer line: #334, #111 (high, Ben's Go of 06:42,
+   brief issues/111 issuecomment-7255701228), #350, #185, #225, #345,
+   #343, #344, #347.
+3. **PR #338** (`t175-fix`, head `a7cf67a` with Ben's two template
+   lines, his push of 06:45): hygiene skips (no files in scope); CI
+   Windows was still running, merge state BLOCKED; the full review at
+   low runs now. Then a queue Decision for Ben's merge word. After the
+   merge: close PR #182 as replaced, close out `t175-fix` and
+   `t175-reproofrule` (`claude rm 9144aeda`), tell the planner (it takes
+   main into PR #341).
+4. **#340** (`t340-c4row`), **#342** (`t342-parse`), **#349**
+   (`t349-session`), trial, running. #340 merges on Green. #342 and
+   #349: reproof, review, Ben's word; #342 shares `parse.ts` with #348,
+   #349 shares the session-dispatch version line with #338 and #341.
+   Held: #346 behind #342.
+5. **#240 live check** at the manager's next fresh session.
 6. **#289 step 1** (high, find-out) when no test run is on the machine.
 
 ### Waiting
 
-- On Ben, in the queue: Decisions #262 go and #111 go (the planner's
-  Session line), #235's last four worktrees (this session's); Actions
-  #338's template lines (this session's) and #258 revise (the
-  planner's); Decisions on #188 findings 9 and 10 and the stable
-  Session name (the planner's).
-- On the planner: nothing open from this session.
-- **Background task:** the #211 hook tests (above). It waits for
-  nothing; its notice gives the output.
+- On Ben, in the queue: the Decision on a stable Session name (#188,
+  the planner's, with Ben's Note); the Action to adopt the preferences
+  short form (#258, the planner's).
+- **Background tasks:** the #211 hook tests; `tools/reproof.py` for
+  #348 at `64d5c5a`; two reviewers (#348 delta, #338).
 - Left for Ben, unchanged: `t112-closeout-pulls`, branch
   `t161-reset-prompt-pointer`, `~/.claude` on
-  `settings/shared-rule-trial` until dotclaude#12 merges; the four
-  worktrees of #235's Decision.
+  `settings/shared-rule-trial` until dotclaude#12 merges.
 
 ### In flight
 
@@ -85,21 +75,20 @@ and high, gate text and merge words keep Ben's word.
 |---|---|---|---|---|---|
 | `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests running |
 | `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | not resumable; replaced by #338 |
-| `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | #338 at `22beb8a` | waits on Ben's template lines |
-| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `e2eed2b` | adding the planner's fourth case |
-| `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running; merges on Green |
-| `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running; shares `parse.ts` with #324 |
+| `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | #338 at `a7cf67a` | re-proof running |
+| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `64d5c5a` | re-proof running |
+| `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running |
+| `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running |
+| `t349-session` | #349 | low (trial) | `76d6172a-9ea6-48c7-b329-52302bbeabdc` | none yet | running |
 
 Trial dispatches: #307, #312, #319, #325, #329, #331 (marked: a
-blocking finding upheld), #337 (PR #339, `e4b82c3`, merged 2026-11-29,
-no blocking finding), #324, #340, #342 (running, 2026-11-29). None outgrew its tier
-or was reverted.
+blocking finding upheld), #337 (PR #339, merged), #324 (PR #348),
+#340, #342, #349 (2026-11-29). None outgrew its tier or was reverted.
 
 Open PRs: 348, 338, 211, 182.
 
-Worktree count (closeout.py list, 2026-11-29, before #324's dispatch
-and after the closeouts): merged and still there 1 (`s70-guard`); open
-PR 3; refused for another reason 3; outside the folder 4.
+Worktree count: #235's ten are all gone (issues/235
+issuecomment-7256057604); the next state-back runs `closeout.py --list`.
 
 ### Peers
 
@@ -145,7 +134,12 @@ ListAgents.
 - 2026-11-29, the Tools planner: #338 and #339 no breach; #337's
   README line moves to the planner's text PR; #324's hold lifted.
 - 2026-11-29: #235 step 3, seven of ten removed (issuecomment-7255625052).
-- 2026-11-29: #324 dispatched under the trial (issuecomment-7255800077).
+- 2026-11-29: #324 dispatched under the trial (issuecomment-7255800077);
+  #340, #342, #349 too.
+- 2026-11-29, Ben, by button in the manager's chat: remove the last four
+  of #235's worktrees; done (issues/235 issuecomment-7256057604).
+- 2026-11-29, Ben, pane 06:42: Go for #262's mod half and #111; #188
+  finding 9 (a) and finding 10 (a) (#349, #350); recorded by the planner.
 
 ## Reference
 
