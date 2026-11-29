@@ -42,12 +42,17 @@ and high, gate text and merge words keep Ben's word.
    a queue Decision for his merge word. After the merge: close PR #182
    as replaced, close out `t175-fix` and `t175-reproofrule` (`claude rm
    9144aeda`), tell the planner (it takes main into PR #341).
-3. **#324** (`t324-staged`, low, trial, session
-   `9725fb54-14ab-461c-b432-c5c1e376160d`, base `e4b82c3`): running.
-   On its green: hygiene, full review at low, `tools/reproof.py` (it
-   touches `plugins/owner-queue/`; message the dynasty manager first),
-   then Ben's merge word (a plugin). Then #334 (held behind it), then
-   #262's mod half and #111 on Ben's go (both in his queue).
+3. **#324, PR #348** (`t324-staged`, low, trial, session
+   `9725fb54-14ab-461c-b432-c5c1e376160d`): at `e2eed2b` CI green,
+   hygiene passes, review found nothing (pull/348
+   issuecomment-7255925199). The planner's ruling on the builder's
+   question (issues/324 issuecomment-7255913783) holds the merge: the
+   builder adds a fourth case (option text changed) and test. The
+   `reproof.py` run at `e2eed2b` was stopped. At the new head: CI,
+   hygiene, a re-check of the review on the new commits, `reproof.py`
+   (the lock replaces the message to the other manager, PROJECT-RULES),
+   then a queue Decision for Ben's merge word. Then #334 (held behind
+   it), then #262's mod half and #111 on Ben's go.
 4. **#240 live check** at the manager's next fresh session (the mod
    0.12.2 loads then): a toast naming an unmoved path; counts and path
    spellings only, on #240 (issuecomment-7255809473).
@@ -81,7 +86,7 @@ and high, gate text and merge words keep Ben's word.
 | `t168-gitgate` | #168 | high | `2b73b5ff-0140-485b-a518-27a4fb54c994` | #211 at `d76b272` | stopped; hook tests running |
 | `t175-reproofrule` | #175 | low | `9144aeda-5d4c-49ea-b294-f854aade6daf` | #182 at `5632555` | not resumable; replaced by #338 |
 | `t175-fix` | #175 | low | `ac2fe9ae-e20b-48bb-8755-d5794af57d71` | #338 at `22beb8a` | waits on Ben's template lines |
-| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | none yet | running |
+| `t324-staged` | #324 | low (trial) | `9725fb54-14ab-461c-b432-c5c1e376160d` | #348 at `e2eed2b` | adding the planner's fourth case |
 | `t340-c4row` | #340 | low (trial) | `764e161f-f302-4902-acbe-18e82d01eb48` | none yet | running; merges on Green |
 | `t342-parse` | #342 | low (trial) | `09e43e6c-fc59-409e-a0aa-3558c6c4bb06` | none yet | running; shares `parse.ts` with #324 |
 
@@ -90,7 +95,7 @@ blocking finding upheld), #337 (PR #339, `e4b82c3`, merged 2026-11-29,
 no blocking finding), #324, #340, #342 (running, 2026-11-29). None outgrew its tier
 or was reverted.
 
-Open PRs: 338, 211, 182.
+Open PRs: 348, 338, 211, 182.
 
 Worktree count (closeout.py list, 2026-11-29, before #324's dispatch
 and after the closeouts): merged and still there 1 (`s70-guard`); open
