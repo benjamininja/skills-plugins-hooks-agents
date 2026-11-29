@@ -40,8 +40,8 @@ open and waits on the input of the dynasty planner alone (five
 comments on #376 at about 18:40Z, none of them its; its session was
 running). Ben chose by button at about 18:55Z to keep waiting.
 When it is in: the
-planner's critical analysis, then the button on point 3. Meanwhile
-the planner's own open work is #380's find-out (Next 6n). The open
+planner's critical analysis, then the button on point 3. #380
+(Next 6n) has its brief and is held behind PR #352. The open
 PRs, read at about 18:24Z: #352 at `3e11979`, #372 at `3516fd2`,
 and #377 (#346) at `7cd0767`, whose review is clean at low by the
 manager's report. PR #375 merged as `0f12748`; `main`'s run there
@@ -390,15 +390,24 @@ is green. The manager's closeout pulls wait for #352's re-proof.
    first, second and third builder; his word overrides a hold); a
    heavy line on the brief, one heavy builder at a time on the
    machine; standing sessions as a fixed reservation, trimmed by
-   closing idle ones. **Next, the planner's:** the read-only
-   find-out named in the ticket (what `dispatch.ps1` knows at its
-   row read, which memory figure Windows gives cheaply, whether a
-   refused server still starts in a builder); then Ben's buttons on
-   what it leaves open (script refusal or manager's step; how the
-   override is given and recorded; the heavy count across three
-   projects; paging beside available memory); then the brief, and
-   the hold is lifted. Its PR keeps Ben's word and the other two
-   planners read it.
+   closing idle ones. **The find-out is posted** (issues/380
+   issuecomment-7260642172): the script already reads every live
+   row and the owner's list of projects before it makes anything; a
+   memory read costs about 1 s; on today's three readings the first
+   floors would hold most second builders. The planner's rulings
+   there: the hold is decided on available memory alone, with
+   paging and commit printed for tuning; standing sessions need no
+   ledger. **Ben's answer, by button in the planner's chat: the
+   script refuses, with an override switch that takes a reason.**
+   **The brief is posted** (issuecomment-7260678626; medium, venv
+   light, base `origin/main`), with the planner's ruling that a
+   brief with no `Heavy:` line is read as not heavy. **Held behind
+   PR #352** (same rule files): lift it when that merges and tell
+   the manager, who asks Ben's go. From its merge on, every brief
+   the planner writes carries a `Heavy:` line. Its PR keeps Ben's
+   word; tell the other two planners when it opens, since it changes
+   their dispatch too. The manager posts the figure read at each of
+   the first ten dispatches; then one tune of the floors, by button.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324
    (done), #111 (building), #334 (held; lift when #111's PR
@@ -620,7 +629,8 @@ a name missing from the agent list is not proof (#356).
 - At the plan gate of Next 6a's PR, one more button: what kind of
   queue entry a wave start is (issues/358 issuecomment-7260196237).
   Read `session-dispatch`, Before a dispatch, first.
-- When PR #352 merges: also lift #374 (Next 6j).
+- When PR #352 merges: also lift #374 (Next 6j) and #380 (Next
+  6n), and tell the manager of both.
 - The stop check's Action (#363) is in the queue file and ticked.
   What is left is the manager's: the check at its next builder that
   a Stop hook runs in a background session.
@@ -803,6 +813,10 @@ a name missing from the agent list is not proof (#356).
 - 2026-11-29, Ben by button in the planner's chat (#379): the
   assistant's three reported choices on memory at dispatch are his,
   ticketed now as #380 (issues/379 issuecomment-7260610181).
+- 2026-11-29, Ben by button in the planner's chat (#380): the
+  dispatch script refuses below the floor, with an override switch
+  that takes a reason and is passed only on his word; the brief is
+  with it (issues/380 issuecomment-7260678626).
 - 2026-11-29, Ben by button in the planner's chat (#376): keep
   waiting for the dynasty planner's comment before the analysis
   (issues/376 issuecomment-7260610791).
