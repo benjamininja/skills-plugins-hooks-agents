@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'claude-code/testing'
+import type { On } from 'claude-code/testing'
 
 const FILE = `# NEEDS-OWNER
 
@@ -184,7 +185,136 @@ test('presses are staged, and Submit writes them and sends one message', async (
   expect(toasts.at(-1)).toBe(
     'Queue read: Owner: 1 decision, 1 action, 1 answered',
   )
-  expect(await ui.find({ text: /owner-queue 0\.12\.2/ })).toBeDefined()
+  expect(await ui.find({ text: /owner-queue 0\.12\.3/ })).toBeDefined()
+
+  await ui.unmount()
+})
+
+const TWO = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Who merges
+- Options: (a) The builder; (b) Two-key merge
+
+### [ ] Who reviews
+- Options: (a) One reviewer; (b) Two reviewers
+`
+
+/** The engine's hooks for one queue file; `box.file` is the file as written. */
+function rig(on: On) {
+  const box = { file: TWO, sent: [] as string[], toasts: [] as string[] }
+  mock.store(on)
+  mock.clock(on, { now: Date.UTC(2026, 10, 29, 12, 0, 0) })
+  on('fs.read', ($$, e) => {
+    if (e.path.endsWith('.git')) throw new Error('a folder')
+
+    return { value: box.file }
+  })
+  on('fs.write', ($$, e) => {
+    box.file = e.text
+
+    return { value: undefined }
+  })
+  on('process.run', () => ({
+    value: { exitCode: 128, stdout: '', stderr: 'not a repository' },
+  }))
+  on('session.id', () => ({ value: 'session-1' }))
+  on('prompt.submit', ($$, e) => {
+    box.sent.push(e.text)
+
+    return { text: e.text }
+  })
+  on('ui.status', () => ({ value: undefined }))
+  on('ui.toast', ($$, e) => {
+    box.toasts.push(e.text)
+
+    return { value: undefined }
+  })
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('ui.log', () => ({ value: undefined }))
+
+  return box
+}
+
+const MERGES = 'decision:Who merges'
+const REVIEWS = 'decision:Who reviews'
+
+test('an entry turned malformed after the press gets no Answer line', async ($, on) => {
+  const box = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${MERGES}` })
+  await ui.press({ key: `pick:${MERGES}:b` })
+
+  // The entry is edited between the press and Submit: one option is left.
+  box.file = box.file.replace(
+    '(a) The builder; (b) Two-key merge',
+    '(a) The builder',
+  )
+  await ui.press({ key: 'submit' })
+  expect(box.file).not.toContain('- Answer:')
+  expect(box.sent).toHaveLength(0)
+  expect(box.toasts).toContain(
+    'Submitted: 0; 1 changed since the press, press again',
+  )
+  expect(await ui.find({ text: /Its options changed after the press/ })).toBeDefined()
+
+  await ui.unmount()
+})
+
+test('an entry whose staged key is gone gets no Answer line', async ($, on) => {
+  const box = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${MERGES}` })
+  await ui.press({ key: `pick:${MERGES}:b` })
+
+  // Still two options, but no option (b) any more.
+  box.file = box.file.replace(
+    '(a) The builder; (b) Two-key merge',
+    '(a) The builder; (c) Nobody',
+  )
+  await ui.press({ key: 'submit' })
+  expect(box.file).not.toContain('- Answer:')
+  expect(box.sent).toHaveLength(0)
+  expect(await ui.find({ text: /Its options changed after the press/ })).toBeDefined()
+
+  // A new press on the entry takes the line away and stages as before.
+  await ui.press({ key: `row:${MERGES}` })
+  await ui.press({ key: `pick:${MERGES}:c` })
+  expect(await ui.find({ text: /Its options changed after the press/ })).toBe(
+    undefined,
+  )
+  await ui.press({ key: 'submit' })
+  expect(box.file).toContain('- Answer: (c) Nobody | pane, ')
+
+  await ui.unmount()
+})
+
+test('an unchanged entry in the same Submit still gets its Answer line', async ($, on) => {
+  const box = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${MERGES}` })
+  await ui.press({ key: `pick:${MERGES}:b` })
+  await ui.press({ key: `row:${REVIEWS}` })
+  await ui.press({ key: `pick:${REVIEWS}:a` })
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (2)')
+
+  box.file = box.file.replace(
+    '(a) The builder; (b) Two-key merge',
+    '(a) The builder',
+  )
+  await ui.press({ key: 'submit' })
+  expect(box.file).toContain('- Answer: (a) One reviewer | pane, ')
+  expect(box.file.match(/- Answer:/g)).toHaveLength(1)
+  expect(box.sent).toHaveLength(1)
+  expect(box.sent[0]).toContain('Decision: Who reviews')
+  expect(box.sent[0]).not.toContain('Who merges')
+  expect(box.toasts).toContain(
+    'Submitted: 1; 1 changed since the press, press again',
+  )
 
   await ui.unmount()
 })

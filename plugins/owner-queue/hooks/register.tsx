@@ -67,7 +67,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.12.2'
+const VERSION = '0.12.3'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -121,6 +121,12 @@ let self: SessionRecord | undefined
 let isQueued = false
 
 let isTending = false
+
+/**
+ * The keys of the entries whose staged option the last Submit did not write,
+ * because their options changed after the press. A press on one drops it.
+ */
+let changed = new Set<string>()
 
 /** A start line the `/clear` re-key moved, waiting for the new id's record. */
 let moved: { to: string; at: number } | undefined
@@ -923,6 +929,7 @@ function stage(
       : was.key !== OTHER && was.key === what.key)
 
   let isTaken = false
+  changed.delete(id)
 
   return update($, staged, held => {
     const { [id]: was, ...rest } = held
@@ -947,6 +954,8 @@ type Wrote = {
   said: Committed
   lost: number
   to: string[]
+  /** The ids of the entries whose staged option no longer fits them. */
+  changed: string[]
 }
 
 /**
@@ -969,9 +978,17 @@ async function write1(
     return {
       count: 0,
       away: 0,
-      said: { text: '', answered: [], noted: [], done: [], missing: [] },
+      said: {
+        text: '',
+        answered: [],
+        noted: [],
+        done: [],
+        missing: [],
+        changed: [],
+      },
       lost,
       to: [],
+      changed: [],
     }
   }
   const made = commit(
@@ -1042,7 +1059,14 @@ async function write1(
     .map(sessionOf)
     .filter((id): id is string => id !== undefined && id !== mine)
 
-  return { count, away, said, lost: made.missing.length, to }
+  return {
+    count,
+    away,
+    said,
+    lost: made.missing.length,
+    to,
+    changed: made.changed,
+  }
 }
 
 /**
@@ -1070,6 +1094,8 @@ async function submit($: EngineInterface): Promise<void> {
   const stamp = `${day} ${time}`
   // Each staged thing goes under the id it has in its own queue's file.
   const files = new Map<string, { held: OwnerStaged; typed: OwnerComments }>()
+  // Each file's id of an entry back to the key the pane draws it under.
+  const keys = new Map<string, string>()
   const unplaced = new Set<string>()
   const into = (key: string) => {
     const item = places.get(key)
@@ -1080,6 +1106,7 @@ async function submit($: EngineInterface): Promise<void> {
     }
     const slot = files.get(item.queue) ?? { held: {}, typed: {} }
     files.set(item.queue, slot)
+    keys.set(`${item.queue}|${idOf(item)}`, key)
 
     return { slot, id: idOf(item) }
   }
@@ -1101,7 +1128,9 @@ async function submit($: EngineInterface): Promise<void> {
     noted: [],
     done: [],
     missing: [],
+    changed: [],
   }
+  const stale = new Set<string>()
   for (const [file, slot] of files) {
     const one = await write1($, file, slot.held, slot.typed, by, mine, stamp)
     count += one.count
@@ -1111,13 +1140,19 @@ async function submit($: EngineInterface): Promise<void> {
     said.noted.push(...one.said.noted)
     said.done.push(...one.said.done)
     for (const id of one.to) targets.add(id)
+    for (const id of one.changed) stale.add(keys.get(`${file}|${id}`) ?? id)
   }
+  changed = stale
+  // The pane draws the line of a changed entry even when the queue is as read.
+  if (stale.size > 0) await update($, strokes, n => n + 1)
   await $.state.set(stagedRef, NONE)
   await $.state.set(commentsRef, NO_COMMENTS)
   await refresh($)
   const notFound = lost > 0 ? `; ${lost} not found` : ''
   const gone = away > 0 ? `; ${away} go to the session that raised them` : ''
-  $.ui.toast(`Submitted: ${count}${notFound}${gone}`)
+  const moved =
+    stale.size > 0 ? `; ${stale.size} changed since the press, press again` : ''
+  $.ui.toast(`Submitted: ${count}${notFound}${moved}${gone}`)
   // A target that is not running is named, and its item is held (#161).
   const { value: known = NO_ROSTER } = await $.state.get(rosterRef)
   for (const id of targets) {
@@ -1870,6 +1905,13 @@ export const register: Register = (on, settings) => {
                   Not written by the pane. Check it before anyone acts on it.
                 </Text>
               )}
+            </Box>
+          )}
+          {given === undefined && changed.has(id) && (
+            <Box paddingLeft={4}>
+              <Text bold>
+                Its options changed after the press; nothing was written. Press again.
+              </Text>
             </Box>
           )}
           {notesOf(item).map(one => {
