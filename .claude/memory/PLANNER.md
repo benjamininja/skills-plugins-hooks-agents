@@ -77,7 +77,15 @@ history.
    three PRs (#180, #210, #184) have merged, so its PR is owed. It
    edits `parking.md` and `session-rules`, as PR #352 does, so it is
    opened after PR #352 merges. Before it: the plan gate with Ben,
-   and Ben's button on #356's sentence. **Also for a later text PR,
+   and Ben's button on #356's sentence. **A second button with that
+   plan, on the manager's proposal of 2026-11-29:** one standing line
+   in `PROJECT-RULES.md` for a hook ticket whose detail is in the
+   draft advisory (the rows reach its builder by the manager's
+   relay; tests may hold the inputs; prose never does). Ben ruled so
+   for #295 alone (issues/295 issuecomment-7257685576); #200, #213
+   and #215 would meet the same refusal, so the line saves three
+   buttons. Until Ben rules, each of those asks him again. **Also
+   for a later text PR,
    after #351's build merges:** the paragraph of `PROJECT-RULES.md`
    on the planner, if its wording then needs the kind; line 168 and
    the version in the table of
@@ -276,6 +284,10 @@ a name missing from the agent list is not proof (#356).
   version 2.1.280.
 - 2026-11-29, the planner's ruling: the order on the hook's file
   (issues/295 issuecomment-7257522316); #200 is held.
+- 2026-11-29, Ben by button in the manager's chat, by the manager's
+  comment: for #295 the manager relays the advisory's rows to the
+  builder, and its tests may hold the inputs (issues/295
+  issuecomment-7257685576).
 - 2026-11-29: #356 filed from the dynasty planner's finding (a peer
   missing from the agent list is not proof that its session ended).
 
