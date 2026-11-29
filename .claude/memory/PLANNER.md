@@ -557,6 +557,14 @@ a name missing from the agent list is not proof (#356).
 - When both planners' comments are on #376: the analysis and the
   button on point 3 (Next 6k). Do not ask either planner again
   unless Ben does; if Ben says not to wait, go on without.
+- The personal-assistant's memory report (2026-11-29, by message;
+  Ben asked it for research and the planners' input): the planner's
+  input was sent the same day, and nothing is ticketed, as it asked.
+  When its distilled report comes for ticketing, post the record
+  with the planner's two facts: the builders' settings file allows
+  no mcp tool, so a builder's plugin servers are unused; and a
+  local-scope plugin setting sits in an untracked file that no
+  builder worktree has.
 - At the plan gate of Next 6a's PR, one more button: what kind of
   queue entry a wave start is (issues/358 issuecomment-7260196237).
   Read `session-dispatch`, Before a dispatch, first.
