@@ -152,6 +152,16 @@ git history.
    (reason exactly that builder's session, process gone; tests for
    a live process, a reused process id, another reason). No allow
    rule is proposed either way. No dispatch before the measure.
+6d. **#363 (medium, filed 2026-11-29): builders still end their
+   turn at the security-review skill.** `t340-c4row` and
+   `t342-parse` did so today, committed and not pushed, with the
+   text of #98 in place in the role file (line 24) and in
+   `session-rules`; the manager resumed both. A likely cause, not
+   tested: the skill's own closing instruction. **Now:** the Tools
+   and dynasty managers post their counts since 2026-11-08 on #363.
+   **Then:** Ben's button (the review in a subagent, a stop check in
+   code, or text in the brief), weighed for token cost, quality and
+   safety. No dispatch before it.
 7. **The one-writer line on the mod's file**
    (`plugins/owner-queue/hooks/register.tsx`), in order: #324 (PR
    #348), #111 (Ben's order), #334 (held; lift when #111's PR
@@ -306,6 +316,7 @@ a name missing from the agent list is not proof (#356).
 - When #295's PR merges: tell the dynasty planner (Next 12).
 - When the manager's measure is on #360: write the wait rule into
   Next 6a's PR, or the medium brief for `closeout.py` (Next 6c).
+- When the managers' counts are on #363: Ben's button.
 - When a head of a one-writer line changes: send the assistant the
   new Featured list.
 - 2026-12-12: the buttons of Next 9.
