@@ -12,62 +12,61 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-11-29, 18:51Z, the prep for a clear: points 3
-and 4 of #376 are decided and point 7 is prepared; #378's odd
-branches are gone; #380 and #382 are filed and held.
+Last state-back: 2026-12-05, 14:35Z, the prep for a clear. The work
+stands as on 2026-11-29: points 3 and 4 of #376 are decided and
+point 7 is prepared; #380 and #382 are filed; nothing merged since.
 
 ## Current
 
 ### Saved
 
-2026-11-29, 18:51Z, by session
-d2041ce9-507c-4a06-acc0-d6f094ef821f, the session after the second
-clear of that day. **This save is the prep for a clear, on Ben's
-ask in the planner's chat;** the session compacted once before it,
-so the count of compacts since the last clear starts again at 0.
-The Tools manager has this id and gets the new one after the clear.
-No background task runs and no button is open. Ben's queue held no
-entry when read at 18:49Z. Both central checkouts were at `770bcb6`
-when last read; PR #375 has merged since as `0f12748`. This block is
-whole: older blocks are in this file's git history.
+2026-12-05, 14:35Z, by session
+d2041ce9-507c-4a06-acc0-d6f094ef821f. **This save is the prep for a
+clear, on Ben's ask in the planner's chat.** The session compacted
+once since its last clear, so the count starts again at 0 after
+this one. The planner did no work between 2026-11-29, 19:06Z and
+this save. The Tools manager has this id and gets the new one after
+the clear. No background task runs and no button is open. Ben's
+queue held no entry at this save. Both central checkouts and
+`main` are at `f21d444`. This block is whole: older blocks are in
+this file's git history.
 
-**Start here:** the design session on #376 with Ben (Next 6k) is
-open and paused at a seam: points 3 and 4 are decided, point 7 is
-prepared and not yet put. The next step is the button on point 7,
-after reading one comment (Reads and checks due). Nothing else is
-the planner's to move until a merge: #380 (Next 6n) and #382 (Next
-6o) are held, and Next 6a's PR waits on PR #352. The open PRs, read
-at 18:24Z: #352 at `3e11979`, #372 at `3516fd2`, and #377 (#346) at
-`7cd0767`, whose review is clean at low by the manager's report.
-**Read at 19:04Z:** PR #352 merged as `f21d444` on Ben's word; both
-checkouts are at that commit by the manager's report. **The holds
-on #353, #374 and #380 are lifted** and the manager is told (queued).
-**Next 6a's PR is now open to plan:** its plan gate with Ben is the
-planner's next piece of its own work, beside #376's point 7.
-**One Decision is in Ben's queue, the manager's:** whether draft
-PR #384 is taken down, since its tests show #295's inputs on a
-public page. Its Options line was malformed (option (b) followed a
-full stop, and the parser takes a keyed option only at the start or
-after a semicolon); the planner sent the manager the corrected
-line, and the manager rewrote it (read in the file at 19:06Z). By
-the manager's report it also checked, against GitHub's page on
-removing sensitive data, that closing a PR does not remove its
-commit, and put that in the entry's Context; the advisory note
-goes into the second draft advisory once Ben has decided. The
-dispatch of #353, #374 and #380 is asked after the manager's clear. **The
-state branch has a draft PR, #383,** opened on Ben's ask at this
-prep so the state is published; it is not asked to be merged, and
-it takes `main` in before it is made ready. Its security read is
-its first comment. One branch holds work that is on no remote: the
-builder's `worktree-t295-reader`, which is the manager's lane and
-was told to the manager. **Read at 18:55Z, after the manager's
-report:** that builder stopped before its push, and the manager
-pushed its commit on Ben's word and opened draft PR #384 (head
-`234edd2`; issues/295 issuecomment-7260857602); it still needs the
-builder's proof and a new dispatch or a resume. **#378's build has
-its PR, #381** (head `5dbd6a8`), reviewed with no blocking finding
-(pull/381 issuecomment-7260809604); two of its advisories are the
-planner's text, in Next 6a.
+**Start here.** Two pieces of work are the planner's own, and
+neither waits on a merge:
+
+1. **#376, the design session with Ben (Next 6k),** paused at a
+   seam: points 3 and 4 are decided, point 7 is prepared and not
+   put. The next step is the button on point 7, after reading one
+   comment (Reads and checks due). Then points 2, 6, 1, 5, 8.
+2. **The planner's text PR (Next 6a),** free to plan since PR #352
+   merged as `f21d444` on 2026-11-29: its plan gate with Ben, with
+   the buttons that item names.
+
+**Read at this save, on GitHub:**
+
+- **Nothing has merged since PR #352.** Open PRs: #372 (#111, the
+  Ask planner button) at `3516fd2`; #377 (#346) at `7cd0767`; #381
+  (#378, the branch sweep) at `5dbd6a8`, reviewed with no blocking
+  finding (pull/381 issuecomment-7260809604), two of its advisories
+  being the planner's text in Next 6a; and #383, the draft PR of
+  this state branch, opened on Ben's ask so the state is published.
+  #383 is not asked to be merged and takes `main` in before it is
+  made ready; its security read is its first comment.
+- **Draft PR #384 (#295's builder) is closed, not merged.** The
+  manager had pushed the stopped builder's commit and opened it on
+  Ben's word to publish all work; its tests showed #295's inputs on
+  a public page, and the manager put the take-down to Ben as a
+  Decision, which has left the queue. Closing a PR does not remove
+  its commit from GitHub (the manager checked this against GitHub's
+  page on removing sensitive data); the advisory note on the
+  exposure is the manager's, for the second draft advisory. The
+  planner has not read how Ben answered: read issues/295 before
+  acting on that ticket. #295 still needs its builder's proof and a
+  new dispatch.
+- **The holds on #353, #374 and #380 are lifted** (2026-11-29, one
+  comment on each) and all three are open and not yet dispatched;
+  the manager said it would ask for their dispatch after its own
+  clear. #334 and #382 are still held.
 
 ### Next
 
