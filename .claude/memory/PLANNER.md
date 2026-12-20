@@ -12,63 +12,64 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-05, 14:35Z, the prep for a clear. The work
-stands as on 2026-11-29: points 3 and 4 of #376 are decided and
-point 7 is prepared; #380 and #382 are filed; nothing merged since.
+Last state-back: 2026-12-20T13:43Z, after the machine was rebuilt on 2026-12-18. Read
+"After the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-05, 14:35Z, by session
-d2041ce9-507c-4a06-acc0-d6f094ef821f. **This save is the prep for a
-clear, on Ben's ask in the planner's chat.** The session compacted
-once since its last clear, so the count starts again at 0 after
-this one. The planner did no work between 2026-11-29, 19:06Z and
-this save. The Tools manager has this id and gets the new one after
-the clear. No background task runs and no button is open. Ben's
-queue held no entry at this save. Both central checkouts and
-`main` are at `f21d444`. This block is whole: older blocks are in
-this file's git history.
+2026-12-20T13:43Z, by session 32a6e80f-3baa-4526-9906-f4659ca74e7c, named
+**tools-planner** (it replaces Tools-central-planner; the branch and the
+start line are unchanged). Compacts since the last clear: 0.
 
-**Start here.** Two pieces of work are the planner's own, and
-neither waits on a merge:
+**The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
 
-1. **#376, the design session with Ben (Next 6k),** paused at a
-   seam: points 3 and 4 are decided, point 7 is prepared and not
-   put. The next step is the button on point 7, after reading one
-   comment (Reads and checks due). Then points 2, 6, 1, 5, 8.
-2. **The planner's text PR (Next 6a),** free to plan since PR #352
-   merged as `f21d444` on 2026-11-29: its plan gate with Ben, with
-   the buttons that item names.
-
-**Read at this save, on GitHub:**
-
-- **Nothing has merged since PR #352.** Open PRs: #372 (#111, the
-  Ask planner button) at `3516fd2`; #377 (#346) at `7cd0767`; #381
-  (#378, the branch sweep) at `5dbd6a8`, reviewed with no blocking
-  finding (pull/381 issuecomment-7260809604), two of its advisories
-  being the planner's text in Next 6a; and #383, the draft PR of
-  this state branch, opened on Ben's ask so the state is published.
-  #383 is not asked to be merged and takes `main` in before it is
-  made ready; its security read is its first comment.
-- **Draft PR #384 (#295's builder) is closed, not merged.** The
-  manager had pushed the stopped builder's commit and opened it on
-  Ben's word to publish all work; its tests showed #295's inputs on
-  a public page, and the manager put the take-down to Ben as a
-  Decision, which has left the queue. Closing a PR does not remove
-  its commit from GitHub (the manager checked this against GitHub's
-  page on removing sensitive data); the advisory note on the
-  exposure is the manager's, for the second draft advisory. The
-  planner has not read how Ben answered: read issues/295 before
-  acting on that ticket. #295 still needs its builder's proof and a
-  new dispatch.
-- **The holds on #353, #374 and #380 are lifted** (2026-11-29, one
-  comment on each) and all three are open and not yet dispatched;
-  the manager said it would ask for their dispatch after its own
-  clear. #334 and #382 are still held.
+- Nothing merged since PR #352 (`f21d444`, 2026-11-29). `main`, the main
+  checkout and the live clone are level. `main`'s last test run is green.
+- Every session id, worktree and queue entry named below from before
+  2026-12-18 is gone. The planner's worktree is now the one on this
+  branch.
+- Ben's word, in the planner's chat on 2026-12-20: the managers come
+  back first, in phases, tools and then dynasty; the building starts on
+  2026-12-21. He approved the plan for it there.
 
 ### Next
+
+**After the rebuild (2026-12-20). This order comes first; the numbered
+items below it stand as of 2026-11-29 and are read through it.**
+
+- **R1, today: the tools manager.** Ben places the owner's files by
+  hand; the planner starts the session **tools-builder-manager**; Ben
+  invokes `session-dispatch` there; one dispatch dry run, nothing
+  started. The old builders (`t111-askplanner`, `t346-plainmsg`,
+  `t378-branchsweep`, `t295-reader`) have no worktree. #111, #346 and #378 are
+  resumed by a new dispatch on their pushed branches; #295 is planned again.
+- **R2, today: the dynasty manager,** by dff-planner, after R1 passes.
+  Dugout Standard's manager starts with its next wave, as its rules say.
+- **R3, 2026-12-21, first ticket (medium): Python 3.15.** Ben's answer
+  in the planner's chat: CI moves too, if it causes no trouble on
+  GitHub. Checked: GitHub's runners offer 3.15.3 as stable; the suite
+  here on 3.15.3 gives 1,515 passed, 5 skipped and 5 failed. All five are
+  in `tests/test_reproof.py`, from one cause: `export_tree` in
+  `tools/reproof.py` unpacks to a long-path prefix, and Python 3.15
+  refuses that once the archive holds folder entries. One PR fixes it and
+  moves the four 3.12 lines (`test.yml` three, `vendor-check.yml` one);
+  the 260-character path test stays. It keeps Ben's word. Not filed yet.
+- **R4, before the first builder:** the hand step of #204 is checked
+  again. The planner gives Ben the steps in chat.
+- **R5, the open PRs:** #381 at `5dbd6a8` is ready for Ben's merge word
+  (asked on 2026-11-29, not answered). #377 at `7cd0767` needs
+  `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
+  with `main` in two `plugin.json` version lines, and then waits for R3
+  as well. #295 follows.
+- **R6, overdue since 2026-12-12 (Next 9):** the trial line of #300 has
+  lapsed by its own words, so every dispatch keeps Ben's word; his
+  button on it, the `usage.py tags` run of #317 and the re-measure of
+  #262.
+- **R7, to decide with Ben:** where the owner's untracked set-up files
+  are kept, so a rebuild can't lose them (#217, B6).
+- **R8:** then #376 from point 7, and the planner's text PR (6a).
 
 1. **#111 (high): dispatched on 2026-11-29 as `t111-askplanner`,**
    after PR #348 merged as `7bbe295`. It is the one writer on the
@@ -528,94 +529,26 @@ is a hand step for Ben, not a thing to try again.
 
 ### Waiting
 
-- **Ben, 2026-11-28: what waits on Ben is in the queue, never only in
-  chat or in this section.** At each state-back, every line here has
-  a queue entry or says what it still waits for.
-- On Ben, in the queue: nothing of the planner's. The file held no
-  entry when read at 18:49Z.
-- Coming later for Ben, no entry yet: the buttons on points 7, 2,
-  6, 1, 5 and 8 of #376, in the planner's chat; his choice on the
-  plugin trim of #379, which the assistant asks; the merge words for PR #352, PR #362 and PR #372 (each
-  after the manager's re-proof; #352 also after the dynasty
-  planner's read); the goes for #360's build and #351's build,
-  which the manager asks; the button on #356's sentence, with the
-  plan of #212's PR; #235 step 11; #193's second ruleset.
-- On the manager, in its new session since its clear of 2026-11-29:
-  the re-proofs of PR #352 at `3e11979` and PR #372 at `3516fd2`;
-  PR #375 (#360), whose builder answers one blocking finding; the
-  dispatch of #346; the closeout pulls for PR #369, PR #370 and
-  PR #362;
-  the set-up of board 4; #289's timing table, with the planner's
-  two rows, and after it #368's timings; word of each merge on the
-  mod's file and on the hook's file, so the planner lifts the next
-  hold; the builder `t295-reader`.
-- On the manager, for #363: the count of the ten briefs, and the
-  check that a Stop hook runs in a background session, once Ben has
-  added the entry.
-- On the dynasty planner for #376: nothing. Its comment is in
-  (issues/376 issuecomment-7260586988), and its pointer for the
-  second draft advisory is on dynasty #564, by its message.
-- Done: the Dugout Standard half of #323 is on board 4; Ben ticked
-  its Action at about 18:13Z on 2026-11-29. The ticked entry leaves
-  the queue file at the manager's next state-back.
-- On the dynasty planner: its read of PR #352 at its later head, and
-  of #111's and #351's PRs at theirs; the dynasty rows of the sweep's
-  table on #258 (sent 2026-11-29).
-- On the dynasty manager, passed on by the dynasty planner: the Daily
-  Run read of #193, and step 10 and the prune of #235.
-- On the personal-assistant: the boards of #357 (owner-led, opened
-  2026-11-29 as its record; the Tools planner's answers are
-  issues/357 issuecomment-7257660871). Its report of Ben's answers
-  is issues/357 issuecomment-7257979123: Featured on all three
-  boards, at most five each; the tools board is
-  users/benjamininja/projects/4; round 1 closed with no board write.
-  Round 2's plan has Ben's sign-off (its report and the planner's
-  answer: issuecomment-7258082335). Featured on the tools board,
-  sent again 2026-11-29 after PR #348 merged: #111, #334, #295,
-  #289, #212. The planner sends
-  a new list when a head changes, at most once per merge. Also B6 of
-  #217 and the per-role reading of
-  #258, both on Ben's ask only; a read-back at its first real set of
-  a number field (issues/329 issuecomment-7243651599).
-- In the hook lane: the order is Next 6.
-- Builders dispatched after 2026-11-28 09:41 may read docs.github.com
-  (one WebFetch allow rule Ben added by hand; issues/328
-  issuecomment-7241659807).
+- On Ben: placing the owner's files (R1) and invoking `session-dispatch`
+  in the manager's session. Both are asked in the planner's chat. The
+  tools queue file was lost in the rebuild; the manager makes a new one.
+- Coming later for Ben: the merge word for PR #381; the steps of R4; the
+  buttons of R6, R7 and #376 (points 7, 2, 6, 1, 5, 8); #379's plugin
+  trim, which the assistant asks; the goes for #351 and #380.
+- On the manager, once it runs: #289's timing table and #368's timings;
+  the count of the ten briefs on #363 (7 of 10 at 2026-11-29).
+- On the dynasty planner: its reads of PR #372 and of #351's PR.
 
 ### Peers
 
-**A role session is found in the app's session list, by its title,
-at the time of a send,** and the send goes to the id that list gives
-(`SendMessage` with the `local_…` id as `to`). Ben's answer of
-2026-11-29, live lookup: issues/356 issuecomment-7259643554. This
-file names its peers and holds no address for them. One session
-with the title that is not archived is the peer; none, or more than
-one, goes to Ben by button. Under memory pressure the app pauses a
-role session's process after about a minute idle, while the session
-stays open (42 times on 2026-11-29, by the app's log: issues/356
-issuecomment-7259671388); the agent list and the name find only
-the process, and a send by the app's id starts it (tested
-2026-11-29). A result of not confirmed within 20 seconds is a cold
-start: no second send, one read of the agent list. The assistant
-and the Tools manager have this in one line; the dynasty planner,
-the dynasty manager and the Dugout Standard planner get it with the
-next message that asks them something. A session id below is a lookup
-key for a queue entry's `Session:` line, changes at a clear, and is
-no address.
-Tools-builder-manager (it cleared on 2026-11-29; its queue id after
-the clear, by its own message: 302e1e76-aab9-411e-8e7a-eefa885dab0d),
-dff-central-planner, dff-central-builder-manager,
-dugout-standard-planner and personal-assistant. Their ids as last
-reported, not checked since:
-dff-central-planner 8387f534-64b1-46c0-9b0c-9ea43fce74e5;
-personal-assistant 14f42922-4bcb-4baf-8cfb-381b9d70ac3b (its
-report after its clear of 2026-11-29);
-Tools-builder-manager 302e1e76-aab9-411e-8e7a-eefa885dab0d (its
-message after its clear of 2026-11-29);
-dff-central-builder-manager 10ea8a98-91e0-445b-bef3-77cb005def21;
-dugout-standard-planner b5f4cf26-115a-4e01-b766-e8504c065057.
-**Before saying a peer is not running,** read the app's session list:
-a name missing from the agent list is not proof (#356).
+A peer is found by its title in the app's session list at the time of a
+send (Ben's answer of 2026-11-29, issues/356 issuecomment-7259643554).
+This file holds names only. A name missing from the agent list is not
+proof that its session has ended (#356).
+
+Open on 2026-12-20: personal-assistant, dff-planner,
+dugout-standard-planner, recovery-and-research. To come:
+tools-builder-manager, then the dynasty manager.
 
 ### Reads and checks due
 
