@@ -9,7 +9,7 @@ state.
 
 ### Saved
 
-2026-12-20T13:50Z, by session 6e1a5bdf-e5b1-4e06-bc68-c401c205aa9a, named
+2026-12-20T13:56Z, by session 6e1a5bdf-e5b1-4e06-bc68-c401c205aa9a, named
 **tools-builder-manager** (it replaces Tools-builder-manager; the branch
 and the start line are unchanged). Compacts since the last clear: 0.
 
@@ -30,17 +30,19 @@ and the start line are unchanged). Compacts since the last clear: 0.
 
 **Start check (role file, Start 7):** the setup file and the interpreter
 are present (Python 3.15.3); the hand-over is recorded (issues/228
-issuecomment-7017901725). `session-dispatch` is **not armed** in this
-session until Ben invokes it. Until then this session only reads.
+issuecomment-7017901725). Ben invoked `session-dispatch` in this session on
+2026-12-20, so all items hold. A clear or a restart disarms it.
 
 ### Next
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
-1. **R1, 2026-12-20: this role's start.** Left: Ben invokes
-   `session-dispatch`; then one dispatch dry run, without `-Apply`, on
-   #380 (medium, brief at issues/380 issuecomment-7260678626). #353 has
-   no brief in the template's form beyond its own body. Nothing starts.
+1. **R1, 2026-12-20: this role's start, done.** The dispatch dry run on
+   #380 (`t380-memcheck`, medium, brief at issues/380
+   issuecomment-7260678626) passed: base `f21d444`, the light setup list
+   (2 lines), the builders' settings file with 57 deny rules, no profile,
+   mode `dontAsk`, the project on the owner's list. It changed nothing
+   and started nothing. The dispatch itself waits for Ben's go.
 2. **R2: the dynasty manager,** by dff-planner, after R1 passes. Nothing
    for this role but the peer message when it is open.
 3. **R3, 2026-12-21, the first ticket (medium): Python 3.15.** The
@@ -88,8 +90,7 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### Waiting
 
-- On Ben: to invoke `session-dispatch` in this session (asked in its
-  chat). Nothing in the queue.
+- On Ben: nothing today, and nothing in the queue.
 - Coming later for Ben: the merge word for PR #381; the go for each
   dispatch from 2026-12-21.
 - On the planner: R3's ticket and brief; R4's steps; #295's new plan;
