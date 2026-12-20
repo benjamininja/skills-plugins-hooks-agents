@@ -12,14 +12,15 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-20T13:43Z, after the machine was rebuilt on 2026-12-18. Read
+Last state-back: 2026-12-20T15:29Z, after the machine was rebuilt on 2026-12-18. Read
 "After the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-20T13:43Z, by session 32a6e80f-3baa-4526-9906-f4659ca74e7c, named
+2026-12-20T15:29Z, at a boundary prep on Ben's word (**a clear**; next start
+2026-12-21, morning), by session 32a6e80f-3baa-4526-9906-f4659ca74e7c, named
 **tools-planner** (it replaces Tools-central-planner; the branch and the
 start line are unchanged). Compacts since the last clear: 0.
 
@@ -39,14 +40,20 @@ start line are unchanged). Compacts since the last clear: 0.
 **After the rebuild (2026-12-20). This order comes first; the numbered
 items below it stand as of 2026-11-29 and are read through it.**
 
-- **R1, today: the tools manager.** Ben places the owner's files by
-  hand; the planner starts the session **tools-builder-manager**; Ben
-  invokes `session-dispatch` there; one dispatch dry run, nothing
-  started. The old builders (`t111-askplanner`, `t346-plainmsg`,
-  `t378-branchsweep`, `t295-reader`) have no worktree. #111, #346 and #378 are
-  resumed by a new dispatch on their pushed branches; #295 is planned again.
-- **R2, today: the dynasty manager,** by dff-planner, after R1 passes.
-  Dugout Standard's manager starts with its next wave, as its rules say.
+- **R1, done 2026-12-20: the tools manager** is up as
+  **tools-builder-manager**, state at `a55ae8e`. Ben placed the owner's
+  files and invoked `session-dispatch` there; the dispatch dry run on
+  #380 passed and changed nothing. Nothing is dispatched. The old
+  builders (`t111-askplanner`, `t346-plainmsg`, `t378-branchsweep`,
+  `t295-reader`) have no worktree. #111, #346 and #378 are resumed by a
+  new dispatch on their pushed branches; #295 is planned again.
+- **R2, done 2026-12-20:** sessions dff-builder-manager and
+  dugout-standard-builder-manager are open, each started by its own
+  planner. This planner sent them nothing and has not checked their
+  state.
+- **First on 2026-12-21:** file R3's ticket with its brief, give Ben the
+  steps of R4, then send the manager the ticket's link. Every dispatch
+  needs Ben's go in the manager's chat.
 - **R3, 2026-12-21, first ticket (medium): Python 3.15.** Ben's answer
   in the planner's chat: CI moves too, if it causes no trouble on
   GitHub. Checked: GitHub's runners offer 3.15.3 as stable; the suite
@@ -529,13 +536,12 @@ is a hand step for Ben, not a thing to try again.
 
 ### Waiting
 
-- On Ben: placing the owner's files (R1) and invoking `session-dispatch`
-  in the manager's session. Both are asked in the planner's chat. The
-  tools queue file was lost in the rebuild; the manager makes a new one.
+- On Ben: nothing today. If tools-builder-manager is cleared or
+  restarted, he invokes `session-dispatch` there again.
 - Coming later for Ben: the merge word for PR #381; the steps of R4; the
   buttons of R6, R7 and #376 (points 7, 2, 6, 1, 5, 8); #379's plugin
   trim, which the assistant asks; the goes for #351 and #380.
-- On the manager, once it runs: #289's timing table and #368's timings;
+- On the manager: #289's timing table and #368's timings;
   the count of the ten briefs on #363 (7 of 10 at 2026-11-29).
 - On the dynasty planner: its reads of PR #372 and of #351's PR.
 
@@ -546,9 +552,9 @@ send (Ben's answer of 2026-11-29, issues/356 issuecomment-7259643554).
 This file holds names only. A name missing from the agent list is not
 proof that its session has ended (#356).
 
-Open on 2026-12-20: personal-assistant, dff-planner,
-dugout-standard-planner, recovery-and-research. To come:
-tools-builder-manager, then the dynasty manager.
+Open on 2026-12-20: tools-builder-manager, personal-assistant,
+dff-planner, dff-builder-manager, dugout-standard-planner,
+dugout-standard-builder-manager, recovery-and-research.
 
 ### Reads and checks due
 
@@ -628,6 +634,13 @@ tools-builder-manager, then the dynasty manager.
 
 ### Decided since the last merged state PR
 
+- 2026-12-20, Ben in the planner's chat: the CI of this repository moves
+  to Python 3.15, so long as it causes no trouble on GitHub (R3; its
+  ticket will be the record).
+- 2026-12-20, Ben in the planner's chat: tools first, then dynasty; he
+  approved the plan for bringing the managers back. He asked for a
+  critical look at #204: the planner finds it still relevant and
+  recommends it before the first builder (R4). He has not answered yet.
 - 2026-11-29, Ben by button in the planner's chat: a PR that changes a
   project's re-proof script keeps Ben's merge word, in every project
   (#353).
