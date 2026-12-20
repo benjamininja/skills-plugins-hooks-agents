@@ -9,9 +9,11 @@ state.
 
 ### Saved
 
-2026-12-20T13:56Z, by session 6e1a5bdf-e5b1-4e06-bc68-c401c205aa9a, named
+2026-12-20T15:28Z, by session 6e1a5bdf-e5b1-4e06-bc68-c401c205aa9a, named
 **tools-builder-manager** (it replaces Tools-builder-manager; the branch
-and the start line are unchanged). Compacts since the last clear: 0.
+and the start line are unchanged), at a boundary prep on Ben's word: **a
+clear**. Compacts since the last clear: 0. No queue entry names this
+session, so nothing is re-keyed.
 
 **The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
 
@@ -30,10 +32,16 @@ and the start line are unchanged). Compacts since the last clear: 0.
 
 **Start check (role file, Start 7):** the setup file and the interpreter
 are present (Python 3.15.3); the hand-over is recorded (issues/228
-issuecomment-7017901725). Ben invoked `session-dispatch` in this session on
-2026-12-20, so all items hold. A clear or a restart disarms it.
+issuecomment-7017901725). Ben invoked `session-dispatch` on 2026-12-20, so
+all items held that day. **The clear disarms it:** the new session only
+reads until Ben invokes it again.
 
 ### Next
+
+**First, on 2026-12-21:** follow the read list; ask Ben to invoke
+`session-dispatch`; send the peers this session's name and queue id; read
+whether the planner has filed R3's ticket and whether R4 is checked.
+Then R3, on Ben's go by button. The limits of 2026-12-20 end that day.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -90,7 +98,8 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### Waiting
 
-- On Ben: nothing today, and nothing in the queue.
+- On Ben, from 2026-12-21: to invoke `session-dispatch` after the clear.
+  Nothing in the queue.
 - Coming later for Ben: the merge word for PR #381; the go for each
   dispatch from 2026-12-21.
 - On the planner: R3's ticket and brief; R4's steps; #295's new plan;
