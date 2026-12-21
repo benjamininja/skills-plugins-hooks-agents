@@ -19,7 +19,7 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T17:15Z, during R8, by session
+2026-12-21T18:00Z, clear prep on the word of Ben, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
 the clear of 2026-12-20). Compacts since the last clear: 1. **A clear is due at the next
 boundary:** the manager's closeout notice of 2026-12-21 says #381
@@ -116,6 +116,34 @@ items below it stand as of 2026-11-29 and are read through it.**
   the Dugout Standard planner's view, asked 2026-12-21. Then one
   button to Ben; then points 6, 1, 5, 8; then the planner's text PR
   (6a).
+- **R8 update, 2026-12-21 evening:** #376 point 6 decided, A: pin
+  `model: opus` in the reviewer agent (issuecomment-7916167652). Who
+  organises review decided, option 1: fresh reviewers stay with the
+  PR's manager, plus four fixes (short finding form; repeated rulings
+  into the ruleset; the other role rules a role PR; product-choice
+  findings to the planner) (issuecomment-7916129520; all three
+  planners' views above it). **Next on #376:** points 1, 5, 8, one
+  button each; then Revision 3 of ADR-0015 and the planner's PR.
+- **Filed 2026-12-21, on Ben's buttons and words:** #389 (low; closeout
+  sweeps GitHub branches of merged PRs, never `state/*`; dispatch keeps
+  Ben's go; first real delete run on Ben's word; 93 loose remote
+  branches today). #390 (low, planner's text PR: self-trim of the
+  Current block to a budget at every clear, measured baseline and
+  ceiling, weekly sweep by the personal-assistant; the self-heal is
+  required, issuecomment-7916486833). #391 (low, planner's text PR:
+  clear by default, one compact at most as a bridge, prep at about
+  200K, re-read after a compact, builders re-dispatched; Ben's words
+  quoted; #262 points to it). Action for Ben's `autoCompactWindow`
+  300000 backstop is in the queue above B6 (manager's report). #392
+  (medium, owner-queue: unreadable Options line refused at write, pane
+  fails open; after #377 and #372). #111: Ben chose by button to change
+  PR #372's Ask planner into Bring to chat, to the Session line's chat
+  (issuecomment-7916760041); manager told; dynasty planner told.
+- **The planner's Current block trim (#390) is in progress:** a
+  subagent's trimmed draft is to be checked and pushed. If this
+  session was cleared before that, the next session does the trim
+  first: done items leave once their record exists, target about 200
+  lines, and posts before and after sizes on #390.
 - **#388 filed 2026-12-21** (medium, skills catalog): vendor the intent
   plugin for Dugout Standard, on that planner's report of Ben's button.
   Number sent back. Dispatch keeps Ben's go.
