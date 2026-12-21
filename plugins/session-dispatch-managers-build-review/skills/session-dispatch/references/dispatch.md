@@ -118,8 +118,11 @@ dispatched.
    is listed for the owner.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
-   `references/code-review.md`). Green waits for the round. The builder
-   answers through Follow up, above.
+   `references/code-review.md`). On a PR in the two-pass class (a high
+   tier, 600 lines or more, a `Review: two` line, or the owner's word),
+   start both passes at once and merge their findings into one list
+   first. Green waits for the round. The builder answers through Follow
+   up, above.
    For a builder dispatched with `-Profile probe`, first read its
    `builder-state/probe.py` against the hosts its brief names: its
    `ALLOWED_HOSTS` must hold no other host and be checked on every
