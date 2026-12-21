@@ -12,17 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-20T15:29Z, after the machine was rebuilt on 2026-12-18. Read
+Last state-back: 2026-12-21T13:25Z (Next kept current). Read
 "After the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-20T15:29Z, at a boundary prep on Ben's word (**a clear**; next start
-2026-12-21, morning), by session 32a6e80f-3baa-4526-9906-f4659ca74e7c, named
-**tools-planner** (it replaces Tools-central-planner; the branch and the
-start line are unchanged). Compacts since the last clear: 0.
+2026-12-21T13:25Z, Next kept current mid-session, by session
+7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
+the clear of 2026-12-20). Compacts since the last clear: 0.
 
 **The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
 
@@ -51,9 +50,6 @@ items below it stand as of 2026-11-29 and are read through it.**
   dugout-standard-builder-manager are open, each started by its own
   planner. This planner sent them nothing and has not checked their
   state.
-- **First on 2026-12-21:** file R3's ticket with its brief, give Ben the
-  steps of R4, then send the manager the ticket's link. Every dispatch
-  needs Ben's go in the manager's chat.
 - **R3, 2026-12-21, first ticket (medium): Python 3.15.** Ben's answer
   in the planner's chat: CI moves too, if it causes no trouble on
   GitHub. Checked: GitHub's runners offer 3.15.3 as stable; the suite
@@ -62,9 +58,20 @@ items below it stand as of 2026-11-29 and are read through it.**
   `tools/reproof.py` unpacks to a long-path prefix, and Python 3.15
   refuses that once the archive holds folder entries. One PR fixes it and
   moves the four 3.12 lines (`test.yml` three, `vendor-check.yml` one);
-  the 260-character path test stays. It keeps Ben's word. Not filed yet.
-- **R4, before the first builder:** the hand step of #204 is checked
-  again. The planner gives Ben the steps in chat.
+  the 260-character path test stays. It keeps Ben's word. **Filed
+  2026-12-21 as #385** (medium, venv light, milestone machine move).
+  Ben's go is on #385 (the manager's record); the hold was released
+  to the manager at about 13:20Z after R4. Next: read its PR's workflow
+  change before the merge, and its PR against the ticket when asked.
+- **R4, done 2026-12-21 but for two hand steps:** the rebuild had put a
+  wide browser login back and lost the boards entry (issues/204
+  issuecomment-7912287588). Ben chose by button: redo first
+  (issuecomment-7913104430). Ben redid it; the live check passed
+  (issuecomment-7913489581). **Still Ben's:** store the boards token
+  again (the entry holds 120 characters, GitHub answers 401; pasted
+  more than once at the hidden prompt); then revoke GitHub CLI under
+  Authorized OAuth Apps. After both: run `tools/board.py facts
+  benjamininja 4` and add one row on #204.
 - **R5, the open PRs:** #381 at `5dbd6a8` is ready for Ben's merge word
   (asked on 2026-11-29, not answered). #377 at `7cd0767` needs
   `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
@@ -536,7 +543,9 @@ is a hand step for Ben, not a thing to try again.
 
 ### Waiting
 
-- On Ben: nothing today. If tools-builder-manager is cleared or
+- On Ben: the two hand steps of R4 (boards entry again, then the
+  revoke), given in the planner's chat on 2026-12-21. If
+  tools-builder-manager is cleared or
   restarted, he invokes `session-dispatch` there again.
 - Coming later for Ben: the merge word for PR #381; the steps of R4; the
   buttons of R6, R7 and #376 (points 7, 2, 6, 1, 5, 8); #379's plugin
@@ -633,6 +642,12 @@ dugout-standard-builder-manager, recovery-and-research.
   Ben was told so the same day. Nothing more is the Tools planner's.
 
 ### Decided since the last merged state PR
+
+- 2026-12-21, Ben by button in the planner's chat: #204's switch is
+  redone before the first builder (issues/204 issuecomment-7913104430);
+  done and checked the same day (issuecomment-7913489581).
+- 2026-12-21: R3 filed as #385; Ben's go for its dispatch, by the
+  manager's record on #385.
 
 - 2026-12-20, Ben in the planner's chat: the CI of this repository moves
   to Python 3.15, so long as it causes no trouble on GitHub (R3; its
