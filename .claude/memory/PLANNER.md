@@ -19,9 +19,9 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T13:46Z, at a compact prep on Ben's word, by session
+2026-12-21T14:40Z, after R6(a), by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
-the clear of 2026-12-20). Compacts since the last clear: 1 (this one).
+the clear of 2026-12-20). Compacts since the last clear: 1.
 
 **The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
 
@@ -76,22 +76,17 @@ items below it stand as of 2026-11-29 and are read through it.**
   `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
   with `main` in two `plugin.json` version lines, and then waits for R3
   as well. #295 follows.
-- **R6, overdue since 2026-12-12 (Next 9), in progress on Ben's go of
-  2026-12-21:** the trial line of #300 has lapsed by its own words, so
-  every dispatch keeps Ben's word. **(a) The trial count, gathered,
-  not posted:** the manager's state (`d8f667d`, In flight) lists 13
-  no-go dispatches, all `tier:low`: #307, #312, #319, #325, #329, #331,
-  #337, #324 (PR #348), #340 (PR #361), #342 (PR #362), #349 (PR #352),
-  #364 (PR #367), #346 (PR #377, open); none outgrew its tier or was
-  reverted. PRs by search: #307 PR 321 (and 330, 370); #312 PR 316,
-  320; #319 PR 320; #325 PR 327; #329 PR 333; #331 PR 335; #337 PR 339
-  (341). **Still to check before the post:** for each PR, an upheld
-  blocking finding or a plan breach (the two marks the manager's line
-  does not name). Then post the count on #300 (closed; a comment is
-  enough) and ask Ben by button: standing, run again, or end. **(b)**
-  the `usage.py tags` run of #317, compared with #263's figures, and
-  **(c)** the re-measure of #262 with model and effort per role
-  (#258): read each ticket for what it needs, then one button each.
+- **R6, in progress on Ben's go of 2026-12-21.** **(a) done:** the
+  count is on #300 (issuecomment-7914307505): 13 low dispatches, 12
+  merged and 1 open, 0 outgrew their tier, 0 breaches in 3 reads, 1
+  blocking finding upheld and fixed in review (PR #335), 0 reverts.
+  Ben chose by button: Run it again (issuecomment-7914573921). **PR
+  #387** sets 2026-12-21 to 2027-01-04 and keeps Ben's merge word; if
+  it merges later, both dates move to the merge day first. The manager
+  is told. Until #387 merges, every dispatch keeps Ben's go. **Next:**
+  **(b)** the `usage.py tags` run of #317, compared with #263's
+  figures, and **(c)** the re-measure of #262 with model and effort per
+  role (#258): read each ticket for what it needs, then one button each.
 - **R7, to decide with Ben:** where the owner's untracked set-up files
   are kept, so a rebuild can't lose them (#217, B6).
 - **R8:** then #376 from point 7, and the planner's text PR (6a).
@@ -657,6 +652,8 @@ dugout-standard-builder-manager, recovery-and-research.
   done and checked the same day (issuecomment-7913489581).
 - 2026-12-21: R3 filed as #385; Ben's go for its dispatch, by the
   manager's record on #385.
+- 2026-12-21, Ben by button in the planner's chat: the no-go trial runs
+  again (issues/300 issuecomment-7914573921); PR #387.
 
 - 2026-12-20, Ben in the planner's chat: the CI of this repository moves
   to Python 3.15, so long as it causes no trouble on GitHub (R3; its
