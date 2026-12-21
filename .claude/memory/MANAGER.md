@@ -73,6 +73,11 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
      `main` in and bumps the version; then CI, hygiene, R3,
      `tools/reproof.py`, the dynasty planner's read, Ben's word. At its
      merge the planner lifts #334.
+     **The resume brief also carries** Ben's button on #111
+     (issuecomment-7916760041): the Ask planner button becomes **Bring
+     to chat**, sent to the chat of the entry's `Session:` line, the
+     planner's chat only when none is named or it is not running.
+     Resuming keeps Ben's go (tier high).
    - **#295** is planned again by the planner. PR #384 is closed and its
      branch deleted, on Ben's answer (recorded on #295).
    - A new dispatch for #111, #346 or #378 works on the pushed branch;
@@ -103,6 +108,9 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
      keeps Ben's go despite the trial; its first real `--apply` against
      GitHub keeps Ben's word after merge.
    - **#391** (low): the planner writes its text PR; no dispatch.
+   - **#392** (medium, owner-queue, filed 2026-12-21): the queue CLI
+     refuses an unreadable Options line; the pane fails open. It builds
+     after #377 and #372 (one writer on the mod); keeps Ben's go.
 
 ### Waiting
 
