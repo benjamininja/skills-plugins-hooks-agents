@@ -28,9 +28,11 @@ on 2026-12-21; the queue Action for it is removed.
 
 **Done on 2026-12-21:** the read list; the peers (tools-planner,
 dff-planner, dff-builder-manager) sent this session's name and queue id;
-Ben invoked `session-dispatch`. #385 dispatched after the planner's
-release. **Next:** watch `t385-py315` by events; at its green report,
-re-prove by reading CI, start the reviewer, ask Ben's merge word.
+Ben invoked `session-dispatch`. #385 dispatched, PR #386 merged
+(`545d934`), PR #381 merged (`99337a4`), builder closed out, both
+checkouts at `99337a4`. **Next:** the `tools/reproof.py` run on PR #377
+at `7cd0767` (running), then Ben's merge word; then #372 (Ben's go to
+resume, tier high; it takes `main` in after #377 merges).
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -47,7 +49,10 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
    `f21d444`); Ben's go by button, "Go, after release" (issues/385
    issuecomment-7913099570). The brief carries the #363 line (8 of 10).
    Released by the planner after Ben's #204 redo (issues/204
-   issuecomment-7913489581). **Dispatched 2026-12-21** as `t385-py315`. `tools/reproof.py` fails on this machine's Python
+   issuecomment-7913489581). Dispatched as `t385-py315`; PR #386 merged
+   as `545d934` on Ben's word; builder closed out. Review: no blocking,
+   F1 advisory (pull/386 issuecomment-7915279560): read the first
+   scheduled vendor-check run on 3.15. `tools/reproof.py` fails on this machine's Python
    3.15.3, so **no re-proof runs until its PR merges**. Ask Ben's go for
    the dispatch; the PR keeps Ben's word (a workflow file and the
    re-proof script).
@@ -55,13 +60,12 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
    of #204 (issues/204 issuecomment-7912287588). Ben, in the planner's
    chat: redo first. The planner gives Ben the steps and posts the check.
 5. **R5, the open PRs:**
-   - **PR #381** (#378) at `5dbd6a8`: CI green, `CLEAN`, review at high
-     with no blocking finding (pull/381 issuecomment-7260809604). Ready
-     for Ben's merge word, asked 2026-11-29 and not answered; not on
-     2026-12-20. The sweep's first apply run keeps his word too.
+   - **PR #381** merged as `99337a4` on Ben's word, 2026-12-21. The
+     sweep's first `--apply` run keeps his word; the loose remote branch
+     `worktree-t385-py315` is one for it.
    - **PR #377** (#346) at `7cd0767`: CI green, `CLEAN`, review clean at
-     low (pull/377 issuecomment-7260092257). Waits for R3, then
-     `tools/reproof.py`, then Ben's word.
+     low (pull/377 issuecomment-7260092257). `tools/reproof.py` running
+     2026-12-21; then Ben's word.
    - **PR #372** (#111) at `3516fd2`: conflicts with `main` in two
      `plugin.json` version lines. Review clean at high (pull/372
      issuecomment-7259471059). A new dispatch on its pushed branch merges
@@ -106,14 +110,14 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### In flight
 
-- Builder `t385-py315`, session bd563735-c23f-44b7-9747-be85955c41b2,
-  ticket #385, branch `worktree-t385-py315`, base `f21d444`. First
-  builder since the rebuild: check that the Stop hook runs (#363).
+No builder runs. Background task: `tools/reproof.py 377 7cd0767...`
+from the live clone, holding the machine lock; it waits on nothing.
+`t385-py315` (#385) did not message the manager at its green report;
+its state-back on #385 stands. #363 trial: it did not stop at the review.
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #381 | #378 | `5dbd6a8` | Ben's merge word |
-| #377 | #346 | `7cd0767` | `tools/reproof.py`, after R3 |
+| #377 | #346 | `7cd0767` | `tools/reproof.py` running, then Ben's word |
 | #372 | #111 | `3516fd2` | a merge of `main` by a new builder |
 | #383 | planner state | draft | not for merge or re-proof |
 
@@ -141,7 +145,7 @@ builder manager and the Dugout Standard builder manager.
 
 - Before the first merge on this machine: `main`'s last finished run, and
   after each merge CI on `main`'s new commit.
-- No `tools/reproof.py` run until R3 merges. After it: only for PRs
+- R3 merged; `tools/reproof.py` runs again: only for PRs
   touching `plugins/owner-queue/`; the run holds the machine lock and
   took 77 to 83 minutes before the rebuild, near its 5400 s limit
   (#368). A timeout with no failure goes to Ben by button.
@@ -153,6 +157,9 @@ builder manager and the Dugout Standard builder manager.
 - Free memory before each dispatch (#380 builds the check).
 
 ### Decided since the last merged state PR
+
+- 2026-12-21: PR #386 (`545d934`) and PR #381 (`99337a4`) merged on one
+  button of Ben's here, in that order; `main` green after each.
 
 - 2026-12-21: PR #387 merged on Ben's button in this chat (`92f5501`);
   both checkouts pulled to it.
