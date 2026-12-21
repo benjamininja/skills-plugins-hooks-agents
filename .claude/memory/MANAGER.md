@@ -12,8 +12,10 @@ state.
 2026-12-21, by session 4535648e-21c4-4a75-8298-157876eba5e8, named
 **tools-builder-manager**, at a boundary prep on Ben's word: **a compact**
 (the first since the clear of 2026-12-20). `session-dispatch` is invoked
-in this session; a compact keeps it. Queue: two Actions, #391's backstop and
-B6 (#217), raised by the planner, Session 7bdc81d9-a799-44f5-8a46-64aae3499c6b.
+in this session; a compact keeps it. Queue: three Actions, #204's bot check,
+#391's backstop and B6 (#217), raised by the planner; tools-planner's
+session after its clear is d184a7f4-40f5-4e8c-9a89-093e596dcdad. #324
+is closed as done (PR #348). Earlier planner session: Session 7bdc81d9-a799-44f5-8a46-64aae3499c6b.
 
 **Read on 2026-12-21, at the prep:** `origin/main`, the main checkout
 and the live clone level at `99337a4`; `main`'s `test` run green there.
@@ -114,9 +116,11 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### Waiting
 
-- On Ben: "Set the auto-compact backstop to 300K (#391)", then
-  "Track the five set-up files in dotclaude (#217 B6)"; both raised by
-  the planner, Session 7bdc81d9-a799-44f5-8a46-64aae3499c6b.
+- On Ben: "Check the dynasty bot reads GitHub with its new token
+  (#204)", Session d184a7f4-40f5-4e8c-9a89-093e596dcdad (the planner
+  after its clear); "Set the auto-compact backstop to 300K (#391)",
+  then "Track the five set-up files in dotclaude (#217 B6)", Session
+  7bdc81d9-a799-44f5-8a46-64aae3499c6b. All raised by the planner.
 - Coming later for Ben: the merge word for PR #377 after its re-proof;
   the go to resume #372 (high); the first `closeout.py --branches
   --apply` run.
