@@ -21,15 +21,15 @@ PR heads unchanged: #381 `5dbd6a8` CLEAN, #377 `7cd0767` CLEAN, #372
 
 **Start check (role file, Start 7):** the setup file and the interpreter
 are present; the hand-over is recorded (issues/228
-issuecomment-7017901725). **`session-dispatch` is not invoked in this
-session**, so it only reads (queued as an Action for Ben).
+issuecomment-7017901725). Ben invoked `session-dispatch` in this session
+on 2026-12-21; the queue Action for it is removed.
 
 ### Next
 
 **Done on 2026-12-21:** the read list; the peers (tools-planner,
 dff-planner, dff-builder-manager) sent this session's name and queue id;
-the Action for `session-dispatch` queued. **Next:** on Ben's invocation
-and the planner's word on R4, R3 (#385), on Ben's go by button.
+Ben invoked `session-dispatch`. **Next:** when the planner releases the
+hold for R4, run the #385 dispatch with `-Apply` (Ben's go is given).
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -42,8 +42,10 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 2. **R2: the dynasty manager,** by dff-planner, after R1 passes. Nothing
    for this role but the peer message when it is open.
 3. **R3, #385 (medium, Profile none, venv light, brief in its body):
-   Python 3.15.** Filed 2026-12-21. **Held by the planner** until it
-   sends Ben's answer on R4. `tools/reproof.py` fails on this machine's Python
+   Python 3.15.** Filed 2026-12-21. Dry run passed (`t385-py315`, base
+   `f21d444`); Ben's go by button, "Go, after release" (issues/385
+   issuecomment-7913099570). The brief carries the #363 line (8 of 10).
+   **Held by the planner** until it sends Ben's answer on R4. `tools/reproof.py` fails on this machine's Python
    3.15.3, so **no re-proof runs until its PR merges**. Ask Ben's go for
    the dispatch; the PR keeps Ben's word (a workflow file and the
    re-proof script).
@@ -80,7 +82,7 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
      each, median and worst, as listed on #289.
    - **#368** (medium, venv light): after that table.
    - **#363:** the brief line of issues/363 issuecomment-7258333936 goes
-     into the next ten briefs whose builder runs the review; 7 of 10 used.
+     into the next ten briefs whose builder runs the review; 8 of 10 used (#385).
    - The one-writer line on the mod's file: #111 (PR #372), #334, #351's
      build, #262's mod half, #350, #185, #343, #344, #347.
    - #240's live check; #373 (low, keeps Ben's word); #366 is the
@@ -88,8 +90,7 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### Waiting
 
-- On Ben: the Action "Invoke session-dispatch in the tools-builder-manager
-  session" (Session: 4535648e-21c4-4a75-8298-157876eba5e8).
+- On Ben: nothing in the queue.
 - On the planner: Ben's answer on R4, which releases #385.
 - Coming later for Ben: the merge word for PR #381; the go for each
   dispatch from 2026-12-21.
