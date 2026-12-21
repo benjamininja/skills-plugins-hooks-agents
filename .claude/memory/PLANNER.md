@@ -12,7 +12,7 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-21T13:25Z (Next kept current). Read
+Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 "After the rebuild" under Next first: it overrides the older items.
 
 ## Current
@@ -63,15 +63,14 @@ items below it stand as of 2026-11-29 and are read through it.**
   Ben's go is on #385 (the manager's record); the hold was released
   to the manager at about 13:20Z after R4. Next: read its PR's workflow
   change before the merge, and its PR against the ticket when asked.
-- **R4, done 2026-12-21 but for two hand steps:** the rebuild had put a
-  wide browser login back and lost the boards entry (issues/204
-  issuecomment-7912287588). Ben chose by button: redo first
-  (issuecomment-7913104430). Ben redid it; the live check passed
-  (issuecomment-7913489581). **Still Ben's:** store the boards token
-  again (the entry holds 120 characters, GitHub answers 401; pasted
-  more than once at the hidden prompt); then revoke GitHub CLI under
-  Authorized OAuth Apps. After both: run `tools/board.py facts
-  benjamininja 4` and add one row on #204.
+- **R4, done 2026-12-21:** the rebuild had put a wide browser login back
+  and lost the boards entry (issues/204 issuecomment-7912287588). Ben
+  chose by button: redo first (issuecomment-7913104430). It is redone
+  and checked: a new fine-grained token for the sessions, the boards
+  entry back, the dynasty bot's token cut back to its own scope and
+  renamed, the GitHub CLI browser login revoked (issuecomment-7913489581,
+  issuecomment-7913923792 and the comment after it). Ben's check of the
+  bot by one Discord command is his; Claude cannot read its host.
 - **R5, the open PRs:** #381 at `5dbd6a8` is ready for Ben's merge word
   (asked on 2026-11-29, not answered). #377 at `7cd0767` needs
   `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
@@ -543,9 +542,7 @@ is a hand step for Ben, not a thing to try again.
 
 ### Waiting
 
-- On Ben: the two hand steps of R4 (boards entry again, then the
-  revoke), given in the planner's chat on 2026-12-21. If
-  tools-builder-manager is cleared or
+- On Ben: nothing. If tools-builder-manager is cleared or
   restarted, he invokes `session-dispatch` there again.
 - Coming later for Ben: the merge word for PR #381; the steps of R4; the
   buttons of R6, R7 and #376 (points 7, 2, 6, 1, 5, 8); #379's plugin
