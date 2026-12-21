@@ -21,7 +21,9 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 2026-12-21T16:30Z, after R7, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
-the clear of 2026-12-20). Compacts since the last clear: 1.
+the clear of 2026-12-20). Compacts since the last clear: 1. **A clear is due at the next
+boundary:** the manager's closeout notice of 2026-12-21 says #381
+changed `session-dispatch`.
 
 **The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
 
@@ -78,6 +80,9 @@ items below it stand as of 2026-11-29 and are read through it.**
   re-read Green), then #377 at `7cd0767` (reproof.py after #386), then
   #372 at `3516fd2` (conflicting; the builder takes main in after #377,
   on Ben's go, tier high). Merge words are Ben's in the manager's chat.
+  **#386 merged as `545d934` and #381 as `99337a4`** on Ben's one
+  button in the manager's chat (2026-12-21). #377's reproof.py run is
+  next, the manager's.
   Next for the planner: plan #295 again once #372 is in.
 - **R6, done 2026-12-21.** (a) the count is on #300
   (issuecomment-7914307505); Ben chose Run it again
@@ -558,8 +563,7 @@ is a hand step for Ben, not a thing to try again.
 
 - On Ben: the Action Track the five set-up files in dotclaude (#217
   B6), Session: 7bdc81d9-a799-44f5-8a46-64aae3499c6b, sent to the
-  manager for the queue; the merge words for PRs #386 and #381, asked
-  in the manager's chat. If tools-builder-manager is cleared or
+  manager for the queue; If tools-builder-manager is cleared or
   restarted, he invokes `session-dispatch` there again.
 - Coming later for Ben: the buttons of #376 (points 7, 2, 6, 1, 5, 8);
   #379's plugin trim, which the assistant asks; the goes for #351 and
