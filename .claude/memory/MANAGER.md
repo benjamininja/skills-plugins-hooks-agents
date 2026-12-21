@@ -10,17 +10,17 @@ state.
 ### Saved
 
 2026-12-21, by session 4535648e-21c4-4a75-8298-157876eba5e8, named
-**tools-builder-manager**, at a boundary prep on Ben's word: **a compact**
-(the first since the clear of 2026-12-20). `session-dispatch` is invoked
-in this session; a compact keeps it. Queue: three Actions, #204's bot check,
-#391's backstop and B6 (#217), raised by the planner; tools-planner's
-session after its clear is e3bd3d85-94b4-4c3f-abcb-f794077fbced. #324
-is closed as done (PR #348). Earlier planner session: Session e3bd3d85-94b4-4c3f-abcb-f794077fbced.
+**tools-builder-manager**, at a boundary prep for **a clear**: PR #394
+changed `session-rules`, `session-dispatch` and a role file, so a clear
+is due. Compacts since the last clear: 1. After the clear Ben invokes
+`session-dispatch` again. Queue: three Actions (#204 bot check, #391
+backstop, B6 #217), raised by the Tools planner, Session
+e3bd3d85-94b4-4c3f-abcb-f794077fbced. #324 is closed as done (PR #348).
 
 **Read on 2026-12-21, at the prep:** `origin/main`, the main checkout
-and the live clone level at `99337a4`; `main`'s `test` run green there.
-Open PRs: #372 `3516fd2` DIRTY,
-#383 planner draft.
+and the live clone level at `9033610` (plugin 0.8.0); `main`'s `test`
+run at `9033610` in progress (run 50841945988: read it first). Open
+PRs: #372 (builder `t111-askplanner` at work), #383 planner draft.
 
 **Start check (role file, Start 7):** the setup file and the interpreter
 are present; the hand-over is recorded (issues/228
@@ -39,11 +39,10 @@ checkouts at `99337a4`. PR #377 re-proved Green (pull/377 issuecomment-791767017
 (issues/111 issuecomment-7917756182); builder `t111-askplanner`
 dispatched; on its green report: new code review (high), `tools/reproof.py`,
 the dynasty planner's read, Ben's merge word. Then #392.
-**Also:** PR #394 (#376, ADR-0015 Revision 3; the planner's own gate PR)
-at `9719ab8`: one document review (low) running from detached worktree
-`review-394`: no blocking, F1-F5 advisory (pull/394
-issuecomment-7918012812); the planner answers; Green again at the head;
-then Ben's merge word. Remove `review-394` after.
+PR #394 (#376, ADR-0015 Revision 3) merged as `9033610` on Ben's word
+(pull/394 issuecomment-7918369183); worktree `review-394` removed. The
+#372 review runs under Revision 3's rules (`references/code-review.md`):
+read them before the packet.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -146,7 +145,6 @@ its state-back on #385 stands. #363 trial: it did not stop at the review.
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `3516fd2` | builder `t111-askplanner` at work |
-| #394 | #376 | `9719ab8` | the planner's answer to F1-F5; then Ben's word |
 | #383 | planner state | draft | not for merge or re-proof |
 
 Leftover worktrees (`closeout.py <main checkout> --list`, 2026-12-20):
@@ -193,6 +191,12 @@ builder manager and the Dugout Standard builder manager.
   both checkouts pulled to it.
 - 2026-12-21, Ben by button here: #385's go, after the planner's release
   (issues/385 issuecomment-7913099570).
+- 2026-12-21, Ben by button here: PR #377 merged at `7cd0767` (`b29ac4e`;
+  pull/377 issuecomment-7917689308).
+- 2026-12-21, Ben by button here: #372's resume go (issues/111
+  issuecomment-7917756182); `t111-askplanner` dispatched.
+- 2026-12-21, Ben by button here: PR #394 merged at `66408ef` (`9033610`;
+  pull/394 issuecomment-7918369183).
 
 - 2026-12-20, Ben in the planner's chat, by the planner's report: the
   managers come back first, tools and then dynasty; building starts on
