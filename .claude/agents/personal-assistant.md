@@ -123,8 +123,10 @@ here. What only this role needs:
   ("Budgets and the self-heal"); each role's start-up baseline, from
   its Saved line and from `tools/usage.py startup`, with the week's
   trend; the file that grew most; and leftovers (loose branches,
-  worktrees, stale locks, state branches with no merged state PR).
-  Send the counts to the Tools planner, who posts them on tools #396
+  worktrees, stale locks, state branches with no merged state PR); and
+  each set-up file root keeps a copy of (`RESTORE.md` names them)
+  against its source, ignoring line endings, by name only when they
+  differ (tools #217). Send the counts to the Tools planner, who posts them on tools #396
   and puts a baseline that rose two weeks running to the owner by
   button. A trim of rule text is a PR on the owner's word; a state file
   is trimmed by its own role.
