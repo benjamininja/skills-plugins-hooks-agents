@@ -72,11 +72,12 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
      branch deleted, on Ben's answer (recorded on #295).
    - A new dispatch for #111, #346 or #378 works on the pushed branch;
      #346 and #378 need one only if their PRs need a change.
-6. **R6:** the trial line of #300 lapsed on 2026-12-12, so **every
-   dispatch keeps Ben's word** until PR #387 merges. Ben chose Run it
-   again (issues/300 issuecomment-7914573921): #387 sets 2026-12-21 to
-   2027-01-04, low and haiku. At its merge, update this file's trial
-   lines and start a new count.
+6. **R6: the second trial of #300 runs 2026-12-21 to 2027-01-04** (PR
+   #387 merged as `92f5501` on Ben's word; issues/300
+   issuecomment-7914573921). Low and haiku tickets that meet every
+   condition of `session-dispatch`, "Before a dispatch", and are not
+   held go without Ben's go; each is listed under In flight and named
+   in the next report. Medium and up keep his go.
 7. **R7, R8** are the planner's (#217; #376, then its text PR).
 8. **After those, as of 2026-11-29:**
    - Lifted: #353 (low) and #380 (medium, Ben's go). Both change
@@ -115,14 +116,15 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 | #377 | #346 | `7cd0767` | `tools/reproof.py`, after R3 |
 | #372 | #111 | `3516fd2` | a merge of `main` by a new builder |
 | #383 | planner state | draft | not for merge or re-proof |
-| #387 | #300 (planner's text PR) | `56e1a08` | CI, then re-proof and Ben's word |
 
 Leftover worktrees (`closeout.py <main checkout> --list`, 2026-12-20):
 merged and still there 0; open PR 1 (the planner's state worktree);
 refused for another reason 1 (this role's own state worktree). None is a
 builder's.
 
-Trial dispatches of #300, 2026-11-28 to 2026-12-12: #307, #312, #319,
+Second-trial dispatches of #300, 2026-12-21 to 2027-01-04: none yet.
+
+First-trial dispatches of #300, 2026-11-28 to 2026-12-12: #307, #312, #319,
 #325, #329, #331, #337, #324 (PR #348), #340 (PR #361), #342 (PR #362),
 #349 (PR #352), #364 (PR #367), #346 (PR #377, open). None outgrew its
 tier or was reverted.
@@ -151,6 +153,11 @@ builder manager and the Dugout Standard builder manager.
 - Free memory before each dispatch (#380 builds the check).
 
 ### Decided since the last merged state PR
+
+- 2026-12-21: PR #387 merged on Ben's button in this chat (`92f5501`);
+  both checkouts pulled to it.
+- 2026-12-21, Ben by button here: #385's go, after the planner's release
+  (issues/385 issuecomment-7913099570).
 
 - 2026-12-20, Ben in the planner's chat, by the planner's report: the
   managers come back first, tools and then dynasty; building starts on
