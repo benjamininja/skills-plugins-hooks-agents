@@ -51,7 +51,7 @@ items below stand as of 2026-11-29 and are read through them.
   origin/main`, noreply email), and ask the manager for Ben's merge
   word. Its merge empties Decided, which brings this block under
   budget.
-- **PR #397** (closes #391 and #393, refs #390), head `cb21203`: the
+- **PR #397** (closes #391 and #393, refs #390), head `ef933c0`: the
   plan gate passed, four buttons (issues/391 issuecomment-7918435306).
   Next, the manager's: one document review, the planner answers it,
   the manager rules; then Ben's merge word. When it merges: the three
@@ -69,11 +69,10 @@ items below stand as of 2026-11-29 and are read through them.
   chat. Next for the planner: plan #295 again once #372 is in.
 - **#217, the stale-copy gap after B6** (B6 done: dotclaude PR 18,
   `d81741c`, checked; issues/217 issuecomment-7918890442): the three
-  copies in dotclaude go stale when the tools repo's files change.
-  Next: one button to Ben. The recommendation is that the weekly sweep
-  compares each copy with its source, ignoring line endings, and adds it
-  to PR #397's personal-assistant line. The alternative is a ticket of
-  its own.
+  copies in dotclaude go stale when the tools repo's files change. Ben
+  by button: add the check to PR #397 (issues/217
+  issuecomment-7918939471); it is on the PR at `ef933c0`. The gap
+  closes when #397 merges.
 - **#376 (owner-led):** Revision 3 is on main (PR #394, `9033610`).
   The manager counts each reviewer run's tokens; after the first ten
   two-pass PRs, and the first ten role PRs reviewed, the planner posts
@@ -266,6 +265,10 @@ dugout-standard-builder-manager, recovery-and-research.
   budgets, #391 point 4 left out, the start-up context read by the
   weekly sweep, the plan approved (issues/391 issuecomment-7918435306);
   PR #397 opened; #395 and #396 filed.
+- 2026-12-21, Ben by button in the planner's chat (#217): the weekly
+  sweep compares root's set-up copies with their sources, added to PR
+  #397 at `ef933c0` (issues/217 issuecomment-7918939471). B6 done
+  (dotclaude PR 18, `d81741c`).
 - 2026-12-21: PR #394 (#376) merged as `9033610` on Ben's word in the
   manager's chat (the manager's report).
 - 2026-12-21, the planner: #393 is low, carried in the #390/#391 text
