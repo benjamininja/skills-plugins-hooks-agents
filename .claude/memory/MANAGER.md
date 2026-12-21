@@ -12,7 +12,13 @@ state.
 2026-12-21, by session 4535648e-21c4-4a75-8298-157876eba5e8, named
 **tools-builder-manager**, at a boundary prep for **a clear**: PR #394
 changed `session-rules`, `session-dispatch` and a role file, so a clear
-is due. Compacts since the last clear: 1. After the clear Ben invokes
+is due; and Ben called End of Day (relayed by dff-planner, 2026-12-21).
+**Overnight:** builder `t111-askplanner` (#372) may still run. At 16:10Z
+it had merged `main` in locally (`adf13ef`, not pushed) and had the
+Bring to chat edits open; Claude asked it to push at its next clean seam
+and post a state-back on #111. After the clear: read its row
+(`claude agents --json`), the branch head on `origin`, and #111's last
+comment first. Compacts since the last clear: 1. After the clear Ben invokes
 `session-dispatch` again. Queue: three Actions (#204 bot check, #391
 backstop, B6 #217), raised by the Tools planner, Session
 e3bd3d85-94b4-4c3f-abcb-f794077fbced. #324 is closed as done (PR #348).
