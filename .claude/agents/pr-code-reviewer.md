@@ -1,6 +1,6 @@
 ---
 name: pr-code-reviewer
-description: Read-only correctness review of one builder PR at re-proof, started by the builder manager with a reviewer packet. Applies the repo's ruleset skill to the diff at the packet's effort and reads the code each hunk calls, or re-checks a first review's findings against the builder's answers. Starts no other review or agent. Returns findings to the manager and writes nothing. Use only from the manager's re-proof, per session-rules references/code-review.md.
+description: Read-only correctness review of one PR, started by the builder manager with a reviewer packet. Applies the repo's ruleset skill to the diff at the packet's effort and reads the code each hunk calls, or re-checks a first review's findings against the author's answers. A builder PR is reviewed at re-proof, and a planner's or a manager's own PR of rule text before the owner's merge question. Starts no other review or agent. Returns findings to the manager and writes nothing. Use only from the manager, per session-rules references/code-review.md.
 tools: Read, Grep, Glob, Skill, Bash
 model: opus
 background: false

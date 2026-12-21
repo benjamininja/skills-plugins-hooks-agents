@@ -22,7 +22,7 @@ document review, the bypass and the review of role PRs).
 | PR | Review |
 |---|---|
 | A builder PR that touches a path the ruleset counts as code | Full, at the tier's effort. Rule and skill text inside it is checked too, against the rules the ruleset names for text. |
-| A builder PR that changes gate text: the paths the owner's merge word covers under "Merging on Green" | Full, as code. |
+| A builder PR that changes gate text: a gate in `session-rules` "Merging on Green", or a path the project rules file keeps under the owner's merge word as a gate; the ruleset lists them | Full, as code. |
 | A builder PR that changes only other rule or skill text | The document review, if the ruleset asks for one; otherwise none. |
 | A planner's or a manager's own PR that changes rule text | One document review. The manager starts it before it asks the owner's merge question. |
 | A state-back, a sync, a data PR the ruleset skips | None. |
@@ -58,8 +58,8 @@ Beyond those, two passes run when the ticket carries a `Review: two`
 line that the planner set, or on the owner's word for the PR. A
 project's rules file may name more classes of its own, never fewer.
 The manager reads the two facts and can only add a pass. A document
-review never gets two passes by the size alone; a `Review:` line or the
-owner's word still can.
+review never gets two passes from the tier or the size; a `Review:`
+line or the owner's word still can.
 
 - **Cold.** Both passes get the same packet and start at once. The
   manager does not post pass one's findings, or tell the builder, until
@@ -89,7 +89,8 @@ packet, never the builder's reasoning.
 - **Tier**, and the **kind** (full or document) and **effort** it sets.
 - **Files:** the files the PR changes.
 - **Worktree:** the builder's worktree, which is at the PR's head during
-  re-proof.
+  re-proof; for a role's own PR, a checkout at its head that the
+  manager names.
 - **Ruleset:** the repo's ruleset skill, by name, and its path in the
   repo (for example `skills/tools-code-review`). It is read from
   `origin/main`, never from the PR branch.
@@ -139,7 +140,8 @@ The ruleset says which patterns are blocking in its repo.
 1. **The review.** The reviewer returns its findings to the manager. On
    a two-pass PR the manager waits for both and merges them into one
    list ("Two passes", above). The manager posts the list on the PR as
-   one comment, and tells the builder.
+   one comment, and tells the builder, or on a role's own PR its
+   author.
    No blocking finding: the manager says so on the PR, and the round is
    over. Steps 2 to 4 are for blocking findings only.
 2. **The builder's answer**, once, as one comment on the PR, one line per
@@ -189,7 +191,8 @@ merges. A repo's project rules file may add its own promotion rule.
 
 ## The cost count
 
-`tools/usage.py` does not count subagent runs, so the manager writes
+The tools repo's `tools/usage.py` does not count subagent runs, so the
+manager writes
 down each reviewer run's tokens from the run's own report, on the PR's
 review comment. After the first ten two-pass PRs, and separately after
 the first ten role PRs reviewed, the planner posts the counts on tools

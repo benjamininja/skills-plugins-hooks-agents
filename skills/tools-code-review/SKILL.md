@@ -35,7 +35,9 @@ templates, READMEs and `docs/`.
   calls; for a script, the whole step it edits. Rule and skill text in
   the same PR is checked against P10 and P2.
 - **A builder PR that changes gate text** (any file under `skills/`,
-  `plugins/`, `hooks/` or `.claude/agents/`, the paths that keep the
+  `plugins/`, `hooks/`, `.claude/agents/`, `docs/adr/` or
+  `.github/workflows/`, or `.claude/memory/PROJECT-RULES.md`: the gates
+  of `session-rules` "Merging on Green" and the paths that keep the
   owner's merge word in `PROJECT-RULES.md`): the full review, as code
   (ADR-0015, Revision 3).
 - **A builder PR that changes only other rule or skill text:** the

@@ -119,7 +119,8 @@ dispatched.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
    `references/code-review.md`). On a PR in the two-pass class (a high
-   tier, 600 lines or more, a `Review: two` line, or the owner's word),
+   tier, 600 lines or more, a `Review: two` line, or the owner's word;
+   a document review only by the last two),
    start both passes at once and merge their findings into one list
    first. Green waits for the round. The builder answers through Follow
    up, above.

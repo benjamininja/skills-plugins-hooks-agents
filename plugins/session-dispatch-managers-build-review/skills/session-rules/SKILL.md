@@ -603,7 +603,8 @@ that changes rule text gets one document review before the owner's
 merge question, and the other role rules its findings. One pass by
 default. Two fresh passes, cold and started together, when the
 ticket's tier is high, the PR is 600 lines or more, the ticket carries
-a `Review: two` line, or the owner says so; only the owner drops the
+a `Review: two` line, or the owner says so (a document review only by
+the line or the owner's word); only the owner drops the
 second pass, for one named PR. The manager merges both passes into
 one list and rules each finding against the code. For blocking
 findings one round follows: the builder answers each once (fixed at a
