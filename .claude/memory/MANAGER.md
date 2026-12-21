@@ -9,15 +9,16 @@ state.
 
 ### Saved
 
-2026-12-21T12:45Z, by session 4535648e-21c4-4a75-8298-157876eba5e8, named
-**tools-builder-manager**, started from tools-planner after the clear of
-2026-12-20. Compacts since the last clear: 0. The one queue entry this
-session raised names this id.
+2026-12-21, by session 4535648e-21c4-4a75-8298-157876eba5e8, named
+**tools-builder-manager**, at a boundary prep on Ben's word: **a compact**
+(the first since the clear of 2026-12-20). `session-dispatch` is invoked
+in this session; a compact keeps it. Queue: one Action, B6 (#217), raised
+by the planner, Session 7bdc81d9-a799-44f5-8a46-64aae3499c6b.
 
-**Read on 2026-12-21:** `origin/main`, the main checkout and the live
-clone level at `f21d444`; `main`'s last `test` run green at `f21d444`.
-PR heads unchanged: #381 `5dbd6a8` CLEAN, #377 `7cd0767` CLEAN, #372
-`3516fd2` DIRTY.
+**Read on 2026-12-21, at the prep:** `origin/main`, the main checkout
+and the live clone level at `99337a4`; `main`'s `test` run green there.
+Open PRs: #377 `7cd0767` CLEAN (re-proof running), #372 `3516fd2` DIRTY,
+#383 planner draft.
 
 **Start check (role file, Start 7):** the setup file and the interpreter
 are present; the hand-over is recorded (issues/228
@@ -106,7 +107,11 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
   the reviewer-limits text (issues/363 issuecomment-7259067509). Until
   that merges, a ticket read by a reviewer is recorded as a stray and
   holds no merge.
-- No background task runs.
+- **Background task:** `tools/reproof.py 377 7cd07671d8eac0548d436208b7b99ce4e40a2c3f`,
+  run from the live clone with the main checkout's interpreter. It holds
+  the machine lock and prints Green or not Green with exit 0, 1 or 75;
+  its result is also kept beside the lock as `result-377-7cd07671d8ea.txt`.
+  On its end: post the result on PR #377, then ask Ben's merge word.
 
 ### In flight
 
