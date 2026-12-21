@@ -12,17 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-21, after PR #394 opened and #393 was tiered.
+Last state-back: 2026-12-21, after PR #394's review was answered.
 Read "After the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-21T15:55Z, by session e3bd3d85-94b4-4c3f-abcb-f794077fbced
-(started from the start line after the clear of 2026-12-21; the manager
-is asked to re-key the queue entries to it from
-d184a7f4-40f5-4e8c-9a89-093e596dcdad). Compacts since the last clear:
+2026-12-21T16:10Z, by session e3bd3d85-94b4-4c3f-abcb-f794077fbced
+(started from the start line after the clear of 2026-12-21; the queue
+entries are re-keyed to it). Compacts since the last clear:
 0. Current block at the #390 trim: 449
 lines, 25,563 bytes, of them 222 lines in Decided, which empties when
 state PR #383 merges (909 lines, 54,438 bytes before;
@@ -33,8 +32,8 @@ and queue entry from before then is gone; the planner's worktree is now
 the one on this branch. `main` is at `b29ac4e`: PRs #387, #386, #381
 and #377 merged on 2026-12-21.
 
-**First thing after a clear:** PR #394 waits on the manager's document
-review, then on Ben's merge word. The planner's next step of its own is
+**First thing after a clear:** PR #394 at `66408ef` waits on the
+manager's Green read and Ben's merge word. The planner's next step of its own is
 the plan gate of the #390, #391 and #393 text PR.
 
 ### Next
@@ -58,11 +57,11 @@ items below stand as of 2026-11-29 and are read through them.
   point 5 issuecomment-7917140731, point 8 with the kept/changed list
   issuecomment-7917345228). The plan gate passed, Ben by button, with
   pass two of an auditor-listed PR a fresh run of the same auditor
-  (issuecomment-7917534973). **PR #394 is open** (`Refs #376`), head
-  `9719ab8` (main merged in; `/security-review`: no findings). The
-  manager has been told: one document review before Ben's merge word
-  (point 7), Ben's word needed (gate text). **Next:** answer the
-  review's findings when the manager posts them. Today's one-reviewer
+  (issuecomment-7917534973). **PR #394** (`Refs #376`): the document
+  review found no blocking finding and five advisories
+  (pull/394 issuecomment-7918012812); all five fixed at `66408ef`
+  (issuecomment-7918124975). **Next, the manager's:** Green at
+  `66408ef`, then Ben's merge word for that head. Today's one-reviewer
   rule stands until it merges; then the three planners get the merge
   commit, and the first ten two-pass PRs and ten role PRs are counted
   with their token cost.
@@ -199,16 +198,15 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben, three Actions in the queue file, unticked at this save, each
-  still with Session: d184a7f4-40f5-4e8c-9a89-093e596dcdad; the manager
-  was asked at 15:52Z to re-key them to
-  e3bd3d85-94b4-4c3f-abcb-f794077fbced: Check
+  with Session: e3bd3d85-94b4-4c3f-abcb-f794077fbced (re-keyed by the
+  manager, checked in the file): Check
   the dynasty bot reads GitHub with its new token (#204, by `/cap`;
   queued by the manager, its report); Set the auto-compact backstop to
   300K (#391); Track the five set-up files in dotclaude (#217 B6).
 - If tools-builder-manager is cleared or restarted, Ben invokes
   `session-dispatch` there again.
-- Coming for Ben: his merge word on PR #394 (#376, Revision 3), once
-  the manager's document review is in; #379's plugin trim,
+- Coming for Ben: his merge word on PR #394 (#376, Revision 3) at
+  `66408ef`, asked by the manager; #379's plugin trim,
   which the assistant asks; the goes for #351, #380, #388 and #389, and
   #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the manager: PR #372's builder (takes main in);
@@ -262,6 +260,10 @@ dugout-standard-builder-manager, recovery-and-research.
 - 2026-12-21, the planner: #393 is low, carried in the #390/#391 text
   PR; the `--json` refusal is Dugout-Standard-App's to find
   (issues/393 issuecomment-7917914385). PR #394 opened for #376.
+- 2026-12-21, the planner: PR #394's F1-F5 accepted and fixed at
+  `66408ef`; gate text in `tools-code-review` now includes `docs/adr/`,
+  `.github/workflows/` and `PROJECT-RULES.md`, per Ben's wording of
+  point 7 (pull/394 issuecomment-7918124975).
 - 2026-12-21: PRs #387, #386 and #381 merged as `92f5501`, `545d934`
   and `99337a4`, on Ben's buttons in the manager's chat (pull/386
   issuecomment-7915313303); #385 and #378 are closed. PR #377 (#346)
