@@ -67,9 +67,14 @@ items below stand as of 2026-11-29 and are read through them.
   Ben's go, may run overnight (main merged locally, not yet pushed, at
   the manager's last read). Merge words are Ben's in the manager's
   chat. Next for the planner: plan #295 again once #372 is in.
-- **R7, #217 B6** (issues/217 issuecomment-7915545188): the five set-up
-  files are tracked in dotclaude by Ben's own session there. When Ben
-  ticks the Action: check the files are tracked and note it on #217.
+- **R7, #217 B6:** Ben ticked the Action, but at 16:40Z the files were
+  only staged on dotclaude's branch `root-tier-dispatch-files`. Ben's
+  session "Repository configuration setup" is finishing it
+  (issues/217 issuecomment-7918834730). Next: find its dotclaude PR
+  (`gh pr list` in `C:\Users\benha\.claude`); when it has merged on
+  Ben's word, note B6 done on #217. It also commits the 300K backstop,
+  which is checked in the settings file (issues/391
+  issuecomment-7918834093).
 - **#376 (owner-led):** Revision 3 is on main (PR #394, `9033610`).
   The manager counts each reviewer run's tokens; after the first ten
   two-pass PRs, and the first ten role PRs reviewed, the planner posts
@@ -192,12 +197,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben, three Actions in the queue file, unticked at this save, each
+- On Ben, one Action in the queue file, unticked at this save, with
   with Session: e3bd3d85-94b4-4c3f-abcb-f794077fbced. After the clear,
   send the manager the new id to re-key them. Their content is on their
   tickets: Check the dynasty bot reads GitHub with its new token (#204,
-  by `/cap`); Set the auto-compact backstop to 300K (#391, its body);
-  Track the five set-up files in dotclaude (#217 B6).
+  by `/cap`); the two ticked Actions (300K backstop, dotclaude B6) leave
+  the file at the manager's next state-back;
+  B6 is still in progress (Next, R7).
 - If tools-builder-manager is cleared or restarted, Ben invokes
   `session-dispatch` there again.
 - Coming for Ben: his merge word on PR #397, after its document
