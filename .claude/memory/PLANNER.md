@@ -19,7 +19,7 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T14:40Z, after R6(a), by session
+2026-12-21T15:00Z, after R6(b), by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
 the clear of 2026-12-20). Compacts since the last clear: 1.
 
@@ -83,9 +83,10 @@ items below it stand as of 2026-11-29 and are read through it.**
   Ben chose by button: Run it again (issuecomment-7914573921). **PR
   #387** sets 2026-12-21 to 2027-01-04 and keeps Ben's merge word; if
   it merges later, both dates move to the merge day first. The manager
-  is told. Until #387 merges, every dispatch keeps Ben's go. **Next:**
-  **(b)** the `usage.py tags` run of #317, compared with #263's
-  figures, and **(c)** the re-measure of #262 with model and effort per
+  is told. Until #387 merges, every dispatch keeps Ben's go. **(b)
+  done:** Ben chose a new window, 2026-12-21 to 2027-01-04, run on
+  2027-01-04 (issues/317 issuecomment-7914791072); see Reads and
+  checks due. **Next: (c)** the re-measure of #262 with model and effort per
   role (#258): read each ticket for what it needs, then one button each.
 - **R7, to decide with Ben:** where the owner's untracked set-up files
   are kept, so a rebuild can't lose them (#217, B6).
@@ -571,6 +572,10 @@ dugout-standard-builder-manager, recovery-and-research.
 
 ### Reads and checks due
 
+- 2027-01-04: run `tools/usage.py tags --only manager` over 2026-12-21
+  to 2027-01-04 and post the shares on #317 beside #263's; the same
+  day, the trial's second count on #300 and Ben's button (if #387 has
+  merged; its dates move with its merge day).
 - When #111's PR merges: lift #334.
 - When #334's PR merges: #351's build is next; the manager asks Ben's
   go.
@@ -654,6 +659,8 @@ dugout-standard-builder-manager, recovery-and-research.
   manager's record on #385.
 - 2026-12-21, Ben by button in the planner's chat: the no-go trial runs
   again (issues/300 issuecomment-7914573921); PR #387.
+- 2026-12-21, Ben by button: #317's re-measure takes a new window,
+  2026-12-21 to 2027-01-04 (issues/317 issuecomment-7914791072).
 
 - 2026-12-20, Ben in the planner's chat: the CI of this repository moves
   to Python 3.15, so long as it causes no trouble on GitHub (R3; its
