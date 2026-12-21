@@ -72,9 +72,11 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
      branch deleted, on Ben's answer (recorded on #295).
    - A new dispatch for #111, #346 or #378 works on the pushed branch;
      #346 and #378 need one only if their PRs need a change.
-6. **R6:** the trial line of #300 lapsed on 2026-12-12 by its own words,
-   so **every dispatch keeps Ben's word**, whatever its tier. The count
-   for #300 is under In flight; the planner asks the button.
+6. **R6:** the trial line of #300 lapsed on 2026-12-12, so **every
+   dispatch keeps Ben's word** until PR #387 merges. Ben chose Run it
+   again (issues/300 issuecomment-7914573921): #387 sets 2026-12-21 to
+   2027-01-04, low and haiku. At its merge, update this file's trial
+   lines and start a new count.
 7. **R7, R8** are the planner's (#217; #376, then its text PR).
 8. **After those, as of 2026-11-29:**
    - Lifted: #353 (low) and #380 (medium, Ben's go). Both change
@@ -113,6 +115,7 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 | #377 | #346 | `7cd0767` | `tools/reproof.py`, after R3 |
 | #372 | #111 | `3516fd2` | a merge of `main` by a new builder |
 | #383 | planner state | draft | not for merge or re-proof |
+| #387 | #300 (planner's text PR) | `56e1a08` | CI, then re-proof and Ben's word |
 
 Leftover worktrees (`closeout.py <main checkout> --list`, 2026-12-20):
 merged and still there 0; open PR 1 (the planner's state worktree);
