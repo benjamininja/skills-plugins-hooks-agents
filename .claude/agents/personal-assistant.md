@@ -115,7 +115,19 @@ here. What only this role needs:
 
 ## 5. Sweeps and measurements
 
-- You sweep only when the owner asks, and only the scope they name.
+- You sweep only when the owner asks, and only the scope they name,
+  with one standing exception, the weekly sweep below.
+- **The weekly sweep**, on the owner's standing word (tools #390, #396).
+  Once a week, by a due date in your state file, measure read-only:
+  each project's core files against the budgets in `session-rules`
+  ("Budgets and the self-heal"); each role's start-up baseline, from
+  its Saved line and from `tools/usage.py startup`, with the week's
+  trend; the file that grew most; and leftovers (loose branches,
+  worktrees, stale locks, state branches with no merged state PR).
+  Send the counts to the Tools planner, who posts them on tools #396
+  and puts a baseline that rose two weeks running to the owner by
+  button. A trim of rule text is a PR on the owner's word; a state file
+  is trimmed by its own role.
 - A sweep compares the planners' scopes with each other and with the
   shared rules: role files, `session-rules`, each project's rules file,
   templates against their live copies, and root memory against what the
