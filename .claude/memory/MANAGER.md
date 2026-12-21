@@ -14,8 +14,8 @@ state.
 (the first since the clear of 2026-12-20). `session-dispatch` is invoked
 in this session; a compact keeps it. Queue: three Actions, #204's bot check,
 #391's backstop and B6 (#217), raised by the planner; tools-planner's
-session after its clear is d184a7f4-40f5-4e8c-9a89-093e596dcdad. #324
-is closed as done (PR #348). Earlier planner session: Session 7bdc81d9-a799-44f5-8a46-64aae3499c6b.
+session after its clear is e3bd3d85-94b4-4c3f-abcb-f794077fbced. #324
+is closed as done (PR #348). Earlier planner session: Session e3bd3d85-94b4-4c3f-abcb-f794077fbced.
 
 **Read on 2026-12-21, at the prep:** `origin/main`, the main checkout
 and the live clone level at `99337a4`; `main`'s `test` run green there.
@@ -39,6 +39,10 @@ checkouts at `99337a4`. PR #377 re-proved Green (pull/377 issuecomment-791767017
 (issues/111 issuecomment-7917756182); builder `t111-askplanner`
 dispatched; on its green report: new code review (high), `tools/reproof.py`,
 the dynasty planner's read, Ben's merge word. Then #392.
+**Also:** PR #394 (#376, ADR-0015 Revision 3; the planner's own gate PR)
+at `9719ab8`: one document review (low) running from detached worktree
+`review-394`, on the planner's point 7; the planner answers its
+findings; then Ben's merge word for that head.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -119,10 +123,10 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 ### Waiting
 
 - On Ben: "Check the dynasty bot reads GitHub with its new token
-  (#204)", Session d184a7f4-40f5-4e8c-9a89-093e596dcdad (the planner
+  (#204)", Session e3bd3d85-94b4-4c3f-abcb-f794077fbced (the planner
   after its clear); "Set the auto-compact backstop to 300K (#391)",
   then "Track the five set-up files in dotclaude (#217 B6)", Session
-  7bdc81d9-a799-44f5-8a46-64aae3499c6b. All raised by the planner.
+  e3bd3d85-94b4-4c3f-abcb-f794077fbced. All raised by the planner.
 - Coming later for Ben: the merge word for #372; the first `closeout.py --branches
   --apply` run.
 - On the planner: #295's new plan;
@@ -142,6 +146,7 @@ its state-back on #385 stands. #363 trial: it did not stop at the review.
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `3516fd2` | builder `t111-askplanner` at work |
+| #394 | #376 | `9719ab8` | document review running; then Ben's word |
 | #383 | planner state | draft | not for merge or re-proof |
 
 Leftover worktrees (`closeout.py <main checkout> --list`, 2026-12-20):
