@@ -67,14 +67,13 @@ items below stand as of 2026-11-29 and are read through them.
   Ben's go, may run overnight (main merged locally, not yet pushed, at
   the manager's last read). Merge words are Ben's in the manager's
   chat. Next for the planner: plan #295 again once #372 is in.
-- **R7, #217 B6:** Ben ticked the Action, but at 16:40Z the files were
-  only staged on dotclaude's branch `root-tier-dispatch-files`. Ben's
-  session "Repository configuration setup" is finishing it
-  (issues/217 issuecomment-7918834730). Next: find its dotclaude PR
-  (`gh pr list` in `C:\Users\benha\.claude`); when it has merged on
-  Ben's word, note B6 done on #217. It also commits the 300K backstop,
-  which is checked in the settings file (issues/391
-  issuecomment-7918834093).
+- **#217, the stale-copy gap after B6** (B6 done: dotclaude PR 18,
+  `d81741c`, checked; issues/217 issuecomment-7918890442): the three
+  copies in dotclaude go stale when the tools repo's files change.
+  Next: one button to Ben. The recommendation is that the weekly sweep
+  compares each copy with its source, ignoring line endings, and adds it
+  to PR #397's personal-assistant line. The alternative is a ticket of
+  its own.
 - **#376 (owner-led):** Revision 3 is on main (PR #394, `9033610`).
   The manager counts each reviewer run's tokens; after the first ten
   two-pass PRs, and the first ten role PRs reviewed, the planner posts
@@ -201,9 +200,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
   with Session: e3bd3d85-94b4-4c3f-abcb-f794077fbced. After the clear,
   send the manager the new id to re-key it. Its content is on its
   ticket: Check the dynasty bot reads GitHub with its new token (#204,
-  by `/cap`); the two ticked Actions (300K backstop, dotclaude B6) leave
-  the file at the manager's next state-back;
-  B6 is still in progress (Next, R7).
+  by `/cap`); the two ticked Actions (300K backstop, dotclaude B6, both
+  checked done) leave the file at the manager's next state-back.
 - If tools-builder-manager is cleared or restarted, Ben invokes
   `session-dispatch` there again.
 - Coming for Ben: his merge word on PR #397, after its document
