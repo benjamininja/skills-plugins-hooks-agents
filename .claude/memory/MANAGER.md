@@ -100,9 +100,10 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### Waiting
 
-- On Ben: nothing in the queue.
-- Coming later for Ben: the merge word for PR #381; the go for each
-  dispatch from 2026-12-21.
+- On Ben: the B6 Action (#217), raised by the planner.
+- Coming later for Ben: the merge word for PR #377 after its re-proof;
+  the go to resume #372 (high); the first `closeout.py --branches
+  --apply` run.
 - On the planner: #295's new plan;
   the reviewer-limits text (issues/363 issuecomment-7259067509). Until
   that merges, a ticket read by a reviewer is recorded as a stray and
