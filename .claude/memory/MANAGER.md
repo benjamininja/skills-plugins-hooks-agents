@@ -9,39 +9,27 @@ state.
 
 ### Saved
 
-2026-12-20T15:28Z, by session 6e1a5bdf-e5b1-4e06-bc68-c401c205aa9a, named
-**tools-builder-manager** (it replaces Tools-builder-manager; the branch
-and the start line are unchanged), at a boundary prep on Ben's word: **a
-clear**. Compacts since the last clear: 0. No queue entry names this
-session, so nothing is re-keyed.
+2026-12-21T12:45Z, by session 4535648e-21c4-4a75-8298-157876eba5e8, named
+**tools-builder-manager**, started from tools-planner after the clear of
+2026-12-20. Compacts since the last clear: 0. The one queue entry this
+session raised names this id.
 
-**The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
-
-- Nothing has merged since PR #352 (`f21d444`, 2026-11-29). `origin/main`,
-  the main checkout and the live clone are level there. `main`'s last
-  `test` run is green.
-- **Gone:** every builder session, session id and builder worktree from
-  before the rebuild (`t111-askplanner`, `t346-plainmsg`,
-  `t378-branchsweep`, `t295-reader`, `t349-session`), every queue entry,
-  and the worktree `t112-closeout-pulls`. Nothing is to be resumed by
-  session id. What was pushed is on GitHub.
-- The owner queue file was made again, empty, from the plugin's template.
-- **Limits on 2026-12-20,** in the planner's hand-over: no builder, no
-  merge, no branch or worktree deleted, no workflow re-run. Building
-  starts on 2026-12-21.
+**Read on 2026-12-21:** `origin/main`, the main checkout and the live
+clone level at `f21d444`; `main`'s last `test` run green at `f21d444`.
+PR heads unchanged: #381 `5dbd6a8` CLEAN, #377 `7cd0767` CLEAN, #372
+`3516fd2` DIRTY.
 
 **Start check (role file, Start 7):** the setup file and the interpreter
-are present (Python 3.15.3); the hand-over is recorded (issues/228
-issuecomment-7017901725). Ben invoked `session-dispatch` on 2026-12-20, so
-all items held that day. **The clear disarms it:** the new session only
-reads until Ben invokes it again.
+are present; the hand-over is recorded (issues/228
+issuecomment-7017901725). **`session-dispatch` is not invoked in this
+session**, so it only reads (queued as an Action for Ben).
 
 ### Next
 
-**First, on 2026-12-21:** follow the read list; ask Ben to invoke
-`session-dispatch`; send the peers this session's name and queue id; read
-whether the planner has filed R3's ticket and whether R4 is checked.
-Then R3, on Ben's go by button. The limits of 2026-12-20 end that day.
+**Done on 2026-12-21:** the read list; the peers (tools-planner,
+dff-planner, dff-builder-manager) sent this session's name and queue id;
+the Action for `session-dispatch` queued. **Next:** on Ben's invocation
+and the planner's word on R4, R3 (#385), on Ben's go by button.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -53,13 +41,15 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
    and started nothing. The dispatch itself waits for Ben's go.
 2. **R2: the dynasty manager,** by dff-planner, after R1 passes. Nothing
    for this role but the peer message when it is open.
-3. **R3, 2026-12-21, the first ticket (medium): Python 3.15.** The
-   planner files it. `tools/reproof.py` fails on this machine's Python
+3. **R3, #385 (medium, Profile none, venv light, brief in its body):
+   Python 3.15.** Filed 2026-12-21. **Held by the planner** until it
+   sends Ben's answer on R4. `tools/reproof.py` fails on this machine's Python
    3.15.3, so **no re-proof runs until its PR merges**. Ask Ben's go for
    the dispatch; the PR keeps Ben's word (a workflow file and the
    re-proof script).
-4. **R4, before the first builder:** the hand step of #204 is checked
-   again. The planner gives Ben the steps.
+4. **R4, before the first builder:** the rebuild lost both credentials
+   of #204 (issues/204 issuecomment-7912287588). The planner asks Ben
+   whether the redo comes before the first builder, and sends his answer.
 5. **R5, the open PRs:**
    - **PR #381** (#378) at `5dbd6a8`: CI green, `CLEAN`, review at high
      with no blocking finding (pull/381 issuecomment-7260809604). Ready
@@ -98,11 +88,12 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### Waiting
 
-- On Ben, from 2026-12-21: to invoke `session-dispatch` after the clear.
-  Nothing in the queue.
+- On Ben: the Action "Invoke session-dispatch in the tools-builder-manager
+  session" (Session: 4535648e-21c4-4a75-8298-157876eba5e8).
+- On the planner: Ben's answer on R4, which releases #385.
 - Coming later for Ben: the merge word for PR #381; the go for each
   dispatch from 2026-12-21.
-- On the planner: R3's ticket and brief; R4's steps; #295's new plan;
+- On the planner: #295's new plan;
   the reviewer-limits text (issues/363 issuecomment-7259067509). Until
   that merges, a ticket read by a reviewer is recorded as a stray and
   holds no merge.
