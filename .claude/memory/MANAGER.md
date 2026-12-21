@@ -35,8 +35,10 @@ Ben invoked `session-dispatch`. #385 dispatched, PR #386 merged
 (`545d934`), PR #381 merged (`99337a4`), builder closed out, both
 checkouts at `99337a4`. PR #377 re-proved Green (pull/377 issuecomment-7917670174) and merged as
 `b29ac4e` on Ben's word; both checkouts at `b29ac4e`; `main`'s run at
-`b29ac4e` was in progress at the merge (read it). **Next:** #372 (Ben's
-go to resume, tier high; it takes `main` in, and Bring to chat).
+`b29ac4e` was in progress at the merge (read it). **Next:** #372: Ben's go given
+(issues/111 issuecomment-7917756182); builder `t111-askplanner`
+dispatched; on its green report: new code review (high), `tools/reproof.py`,
+the dynasty planner's read, Ben's merge word. Then #392.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -99,7 +101,7 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
      each, median and worst, as listed on #289.
    - **#368** (medium, venv light): after that table.
    - **#363:** the brief line of issues/363 issuecomment-7258333936 goes
-     into the next ten briefs whose builder runs the review; 8 of 10 used (#385).
+     into the next ten briefs whose builder runs the review; 9 of 10 used (#385, #372).
    - The one-writer line on the mod's file: #111 (PR #372), #334, #351's
      build, #262's mod half, #350, #185, #343, #344, #347.
    - #240's live check; #373 (low, keeps Ben's word); #366 is the
@@ -121,7 +123,7 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
   after its clear); "Set the auto-compact backstop to 300K (#391)",
   then "Track the five set-up files in dotclaude (#217 B6)", Session
   7bdc81d9-a799-44f5-8a46-64aae3499c6b. All raised by the planner.
-- Coming later for Ben: the go to resume #372 (high); the first `closeout.py --branches
+- Coming later for Ben: the merge word for #372; the first `closeout.py --branches
   --apply` run.
 - On the planner: #295's new plan;
   the reviewer-limits text (issues/363 issuecomment-7259067509). Until
@@ -131,13 +133,15 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### In flight
 
-No builder runs; no background task.
+`t111-askplanner`, session 962397b5-c664-4fa3-8489-1092e4f425e7, ticket
+#111 (PR #372), high, dispatched 2026-12-21 from `3516fd2`. No
+background task.
 `t385-py315` (#385) did not message the manager at its green report;
 its state-back on #385 stands. #363 trial: it did not stop at the review.
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `3516fd2` | a merge of `main` by a new builder |
+| #372 | #111 | `3516fd2` | builder `t111-askplanner` at work |
 | #383 | planner state | draft | not for merge or re-proof |
 
 Leftover worktrees (`closeout.py <main checkout> --list`, 2026-12-20):
@@ -149,7 +153,7 @@ Second-trial dispatches of #300, 2026-12-21 to 2027-01-04: none yet.
 
 First-trial dispatches of #300, 2026-11-28 to 2026-12-12: #307, #312, #319,
 #325, #329, #331, #337, #324 (PR #348), #340 (PR #361), #342 (PR #362),
-#349 (PR #352), #364 (PR #367), #346 (PR #377, open). None outgrew its
+#349 (PR #352), #364 (PR #367), #346 (PR #377, merged `b29ac4e`). None outgrew its
 tier or was reverted.
 
 ### Peers
