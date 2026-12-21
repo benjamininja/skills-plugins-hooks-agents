@@ -2,6 +2,7 @@
 
     closeout.py <main checkout> <builder name> [--branch <name>]... [--apply]
     closeout.py <main checkout> --list
+    closeout.py <main checkout> --branches [--apply]
 
 Python 3.8 or later, standard library only, so any project's interpreter runs it.
 
@@ -9,7 +10,35 @@ Without --apply it is a dry run: it prints what it would do and changes nothing.
 --list takes no builder name, changes nothing, prints every worktree git
 knows with its verdict (those outside <main checkout>/.claude/worktrees are
 never acted on) and every folder there git does not know, and ends with one
-count line of worktrees by verdict.
+count line of worktrees by verdict, then one count line of loose branches by
+verdict (below).
+
+--branches takes no builder name. It prints each loose branch, a local branch
+no worktree holds, with its verdict, and a count line by verdict. Without
+--apply it changes nothing. With --apply it deletes, with `git branch -D`,
+each branch whose verdict is merged, one line per branch deleted, and leaves
+every other branch alone. A branch is deleted only when all of these hold:
+
+1. no worktree holds it, the main checkout included, by
+   `git worktree list --porcelain` read in the same run (and read again
+   right before the deletes);
+2. it is not the main branch (read from refs/remotes/origin/HEAD);
+3. it is merged, by the same test as a builder's branch below: its tip is the
+   head of a PR merged into the main branch or an ancestor of one, or its tip
+   is an ancestor of the remote main branch and so holds no commit of its
+   own. A PR merged into any other base does not count;
+4. it has no open PR;
+5. every read the verdict rests on gave a clear answer. If gh fails, times
+   out, prints no JSON list, prints an entry with no head commit, or prints a
+   list as long as its limit (so it may be cut short), no branch is deleted and each is reported as could not be
+   checked. Nothing is read as merged because it was not found.
+
+A kept branch is printed with its verdict and reason: open PR, tip differs
+from its merged PR's head, PR closed without a merge, no PR (a PR merged into
+another base is reported here, by number and base), could not be checked.
+If a delete fails, git's line is printed, the others go on, and the run exits
+1; it also exits 1 when a branch could not be checked. Otherwise it exits 0,
+whether or not anything was deleted.
 
 It acts only on a worktree that `git worktree list --porcelain` names and that
 sits directly under <main checkout>/.claude/worktrees. A worktree is removed
@@ -48,7 +77,8 @@ run, as the last step before the removal, it checks the process again, runs
 
 There is no force option of any kind. The only deletes are
 `git worktree remove` without --force and, after it, `git branch -D` of the
-builder's local branch on the same merged test; the only other writes are the
+builder's local branch on the same merged test, and in --branches --apply
+`git branch -D` of a loose branch on the five conditions above; the only other writes are the
 restore above and the unlock of a stale session lock. It never fetches,
 pushes, unlocks any other lock, deletes a remote ref or prunes, and deletes
 no file itself.
@@ -298,6 +328,8 @@ class Project:
         self.worktrees = parse_worktrees(out)
         self.prs = None  # merged PRs, once gh has answered
         self.open_prs = []
+        self.closed_prs = []
+        self.other_base = []
         self.pr_note = ""
 
     def under_root(self, wt):
@@ -317,6 +349,9 @@ class Project:
             return
         try:
             prs = json.loads(out)
+            if not isinstance(prs, list):
+                raise TypeError
+            listed = len(prs)
             prs = [p for p in prs if isinstance(p, dict) and p.get("headRefOid")]
         except (ValueError, TypeError):
             self.pr_note = "gh printed no JSON list"
@@ -325,8 +360,13 @@ class Project:
         self.prs = [p for p in prs if p.get("state") == "MERGED"
                     and p.get("baseRefName") == self.main_branch]
         self.open_prs = [p for p in prs if p.get("state") == "OPEN"]
-        if len(prs) >= PR_LIMIT:
+        self.closed_prs = [p for p in prs if p.get("state") == "CLOSED"]
+        self.other_base = [p for p in prs if p.get("state") == "MERGED"
+                           and p.get("baseRefName") != self.main_branch]
+        if listed >= PR_LIMIT:
             self.pr_note = f"the PR list stopped at {PR_LIMIT} and may be cut"
+        elif listed != len(prs):
+            self.pr_note = f"{listed - len(prs)} entry(ies) of the PR list had no head commit"
 
     def oid(self, rev):
         code, out, _ = git(self.main, "rev-parse", "--verify", "--quiet", rev + "^{commit}")
@@ -752,7 +792,120 @@ def list_mode(project):
     if project.prs is None or project.pr_note:
         print(f"note: {project.pr_note}")
     print("count of worktrees: " + "; ".join(f"{label} {counts[k]}" for k, label in COUNT_ORDER))
+    names, err = loose_branches(project)
+    if names is None:
+        print(f"count of loose branches: not read: {err}")
+    else:
+        bcounts = {k: 0 for k in BRANCH_ORDER}
+        for b in names:
+            bcounts[branch_verdict(project, b)[0]] += 1
+        print(branch_count_line(bcounts))
     return 1 if project.prs is None else 0
+
+
+# ---- loose branches -----------------------------------------------------------
+
+SWEEP, KEEP_OPEN, KEEP_DIFFERS = "merged", "open PR", "tip differs from its merged PR's head"
+KEEP_CLOSED, KEEP_NOPR, KEEP_UNCHECKED = "PR closed without a merge", "no PR", "could not be checked"
+BRANCH_ORDER = [SWEEP, KEEP_OPEN, KEEP_DIFFERS, KEEP_CLOSED, KEEP_NOPR, KEEP_UNCHECKED]
+
+
+def branch_count_line(counts):
+    return "count of loose branches: " + "; ".join(f"{k} {counts[k]}" for k in BRANCH_ORDER)
+
+
+def loose_branches(project):
+    """(names, error): local branches no worktree holds, the main branch left out."""
+    code, out, err = git(project.main, "for-each-ref", "--format=%(refname)", "refs/heads/")
+    if code != 0:
+        return None, "git for-each-ref failed: " + (err.strip() or "exit %d" % code)
+    held = {w["branch"] for w in project.worktrees if w["branch"]}
+    names = [line[len("refs/heads/"):] for line in out.split("\n") if line.startswith("refs/heads/")]
+    return [b for b in names if b and b not in held and b != project.main_branch], None
+
+
+def branch_verdict(project, branch):
+    """(verdict, reason, tip) for a loose branch. Only SWEEP is ever deleted.
+
+    SWEEP needs a positive find on a clear read: nothing not found reads as merged.
+    """
+    if project.prs is None or project.pr_note:
+        return KEEP_UNCHECKED, project.pr_note or "the PR list was not read", None
+    tip = project.oid("refs/heads/" + branch)
+    if tip is None:
+        return KEEP_UNCHECKED, "its commit cannot be read", None
+    try:
+        state, detail = project._merge_state(tip, branch)
+    except Refusal as e:
+        return KEEP_UNCHECKED, str(e), tip
+    if state in (MERGED, EMPTY):
+        return SWEEP, f"{state}, {detail}", tip
+    if state == OPEN:
+        return KEEP_OPEN, detail, tip
+    if state != REFUSED:
+        return KEEP_UNCHECKED, detail, tip
+    # refused: the tip holds a commit of its own
+    if any(p.get("headRefName") == branch for p in project.prs):
+        return KEEP_DIFFERS, detail, tip
+    def ours(p):
+        return p.get("headRefOid") == tip or p.get("headRefName") == branch
+    closed = [p for p in project.closed_prs if ours(p)]
+    if closed:
+        return KEEP_CLOSED, f"PR #{closed[0]['number']} was closed without a merge", tip
+    other = [p for p in project.other_base if ours(p)]
+    if other:
+        return KEEP_NOPR, (f"PR #{other[0]['number']} was merged into {other[0].get('baseRefName')}, "
+                           f"not {project.main_branch}"), tip
+    return KEEP_NOPR, "commits of its own and no PR", tip
+
+
+def branches_mode(project, apply):
+    project.load_prs()
+    names, err = loose_branches(project)
+    if names is None:
+        print(f"closeout refused: {err}")
+        return 1
+    if project.prs is None or project.pr_note:
+        print(f"note: {project.pr_note}: no branch could be checked and none is deleted")
+    counts = {k: 0 for k in BRANCH_ORDER}
+    todo, code = [], 0
+    for b in names:
+        verdict, reason, tip = branch_verdict(project, b)
+        counts[verdict] += 1
+        if verdict == SWEEP:
+            todo.append((b, reason, tip))
+            if not apply:
+                print(f"would delete branch {b} ({reason})")
+        else:
+            print(f"kept: branch {b}: {verdict}: {reason}")
+            if verdict == KEEP_UNCHECKED:
+                code = 1
+    if apply and todo:
+        # the worktrees once more, right before the deletes
+        rc, out, err = git(project.main, "worktree", "list", "--porcelain")
+        held = {w["branch"] for w in parse_worktrees(out) if w["branch"]} if rc == 0 else None
+        for b, reason, tip in todo:
+            now = project.oid("refs/heads/" + b)
+            if held is None:
+                print(f"kept: branch {b}: {KEEP_UNCHECKED}: git worktree list failed before the delete")
+                code = 1
+            elif b in held:
+                print(f"kept: branch {b}: a worktree holds it now")
+                code = 1
+            elif now != tip:
+                why = "it is gone" if now is None else "its tip moved during the run"
+                print(f"kept: branch {b}: {KEEP_UNCHECKED}: {why}")
+                code = 1
+            else:
+                rc, _, gerr = git(project.main, "branch", "-D", "--", b)
+                if rc == 0:
+                    print(f"branch {b} deleted ({reason})")
+                else:
+                    line = (gerr.strip().splitlines() or [f"exit {rc}"])[-1]
+                    print(f"branch {b}: git branch -D failed: {line}")
+                    code = 1
+    print(branch_count_line(counts))
+    return code
 
 
 def print_refused(lines):
@@ -841,6 +994,8 @@ def main(argv=None):
                     help="another local branch of this builder, deleted on the same test")
     ap.add_argument("--apply", action="store_true", help="act; without it, a dry run")
     ap.add_argument("--list", action="store_true", help="list every worktree; changes nothing")
+    ap.add_argument("--branches", action="store_true",
+                    help="list local branches no worktree holds; with --apply, delete the merged ones")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:  # argparse has printed the usage
@@ -848,12 +1003,17 @@ def main(argv=None):
 
     _, version, _ = git(None, "--version")
     mode = "list" if args.list else ("apply" if args.apply else "dry run")
+    if args.branches:
+        mode = "branches, " + mode
     print(f"closeout: {version.strip() or 'git version unknown'}; {mode}")
 
-    if args.list and (args.builder or args.apply or args.branch):
-        print("closeout refused: --list takes no builder name, --branch or --apply")
+    if args.list and (args.builder or args.apply or args.branch or args.branches):
+        print("closeout refused: --list takes no builder name, --branch, --branches or --apply")
         return 2
-    if not args.list:
+    if args.branches and (args.builder or args.branch):
+        print("closeout refused: --branches takes no builder name or --branch")
+        return 2
+    if not args.list and not args.branches:
         if not args.builder or not NAME.match(args.builder):
             print("closeout refused: a builder name is lower-case letters, digits and hyphens")
             return 2
@@ -868,6 +1028,8 @@ def main(argv=None):
         return 2
     if args.list:
         return list_mode(project)
+    if args.branches:
+        return branches_mode(project, args.apply)
     return builder_mode(project, args.builder, args.branch, args.apply)
 
 

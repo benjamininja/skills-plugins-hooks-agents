@@ -141,7 +141,15 @@ dispatched.
 4. Only when the script printed `removed` for that builder, run
    `claude rm <id>`. A refused worktree keeps its session, so the owner
    can resume it to finish the work.
-5. State-back, then report to the owner with the commands and their
+5. Then run the branch sweep (below): `closeout.py <main checkout>
+   --branches`, the dry run, then the same line with `--apply`. It
+   deletes only a local branch no worktree holds whose tip is a merged
+   PR's, by the same merged test as step 3. A branch it keeps is reported
+   with its reason and is never deleted another way. The first apply run
+   of the sweep in a project is made on the owner's word; until that word
+   is given, the manager runs the dry run only and reports its count
+   line.
+6. State-back, then report to the owner with the commands and their
    output. The script's `refused, for the owner queue:` list goes to the
    queue as one entry.
 
@@ -158,6 +166,7 @@ with the project's interpreter as one plain command:
 ```
 closeout.py <main checkout> <builder name> [--branch <name>]... [--apply]
 closeout.py <main checkout> --list
+closeout.py <main checkout> --branches [--apply]
 ```
 
 Without `--apply` it is a dry run and changes nothing. Its first line
@@ -212,7 +221,7 @@ names the git version. It acts only on a worktree that
 
 There is no force option. Its only deletes are `git worktree remove`
 without `--force`, then `git branch -D` of the builder's branches on the
-same merged test; its only other writes are the restore above and the
+same merged test, and the branch sweep's `git branch -D` (below); its only other writes are the restore above and the
 unlock of a stale session lock. It never fetches, pushes, unlocks any
 other lock, prunes or deletes a remote ref. It prints
 `removed` only when the folder is gone and git no longer lists it,
@@ -232,10 +241,12 @@ not finish.
 with its verdict, whoever made it (a builder's, a planner's, a state
 branch, one the app made), every folder under `.claude/worktrees` that
 git does not know (never removed, scanned for links), and ends with one
-count line, one bucket per worktree:
+count line, one bucket per worktree, then the count line of loose
+branches (the branch sweep, below), read the same way:
 
 ```
 count of worktrees: merged and still there <n>; no commit of its own <n>; unknown <n>; open PR <n>; locked <n>; no readable HEAD <n>; refused for another reason <n>; outside the folder <n>
+count of loose branches: merged <n>; open PR <n>; tip differs from its merged PR's head <n>; PR closed without a merge <n>; no PR <n>; could not be checked <n>
 ```
 
 A worktree outside the folder is printed and counted, and never acted
@@ -248,3 +259,33 @@ record whose folder is gone, is listed for the owner; pruning stays the
 manager's command. Closeout itself stays only for a builder this
 session dispatched: for the first cleanup, the owner names from the
 list the worktrees no manager dispatched.
+
+**The branch sweep** (`--branches`, #378) acts on loose branches: local
+branches that no worktree holds, the main checkout included. It prints
+each with its verdict and a count line by verdict. Without `--apply` it
+changes nothing. With `--apply` it deletes, with `git branch -D`, each
+branch whose verdict is `merged`, one line per branch deleted, and only
+when all of these hold:
+
+1. no worktree holds it, by `git worktree list --porcelain` read in the
+   same run, and read again right before the deletes;
+2. it is not the main branch, read from `refs/remotes/origin/HEAD`;
+3. it is merged by the builder's test above, and no weaker one: its tip
+   is the head of a PR merged into the main branch or an ancestor of
+   one, or its tip is on the remote main branch and holds no commit of
+   its own. A PR merged into any other base does not count;
+4. it has no open PR;
+5. every read the verdict rests on gave a clear answer. One `gh pr list
+   --state all` call serves every branch. If `gh` fails, times out,
+   prints no JSON list, or prints a list as long as its limit (so it may
+   be cut short), no branch is deleted and each is `could not be
+   checked`. Nothing is read as merged because it was not found.
+
+A kept branch is printed with its verdict and reason: `open PR`, `tip
+differs from its merged PR's head`, `PR closed without a merge`, `no PR`
+(a PR merged into another base is reported here, by number and base) or
+`could not be checked`. A kept branch is reported, never deleted another
+way: it goes to the owner as its own ruling. If a delete fails, the
+script prints git's line, goes on with the others and exits 1; a branch
+that could not be checked also exits 1. A run that deleted nothing
+because nothing was merged exits 0.
