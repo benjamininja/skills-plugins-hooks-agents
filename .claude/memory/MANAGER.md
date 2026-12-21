@@ -28,8 +28,9 @@ on 2026-12-21; the queue Action for it is removed.
 
 **Done on 2026-12-21:** the read list; the peers (tools-planner,
 dff-planner, dff-builder-manager) sent this session's name and queue id;
-Ben invoked `session-dispatch`. **Next:** when the planner releases the
-hold for R4, run the #385 dispatch with `-Apply` (Ben's go is given).
+Ben invoked `session-dispatch`. #385 dispatched after the planner's
+release. **Next:** watch `t385-py315` by events; at its green report,
+re-prove by reading CI, start the reviewer, ask Ben's merge word.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -45,9 +46,8 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
    Python 3.15.** Filed 2026-12-21. Dry run passed (`t385-py315`, base
    `f21d444`); Ben's go by button, "Go, after release" (issues/385
    issuecomment-7913099570). The brief carries the #363 line (8 of 10).
-   **Held by the planner:** Ben's R4 answer is to redo the #204 switch
-   first; the planner sends the release after Ben's redo and its live
-   check on #204. `tools/reproof.py` fails on this machine's Python
+   Released by the planner after Ben's #204 redo (issues/204
+   issuecomment-7913489581). **Dispatched 2026-12-21** as `t385-py315`. `tools/reproof.py` fails on this machine's Python
    3.15.3, so **no re-proof runs until its PR merges**. Ask Ben's go for
    the dispatch; the PR keeps Ben's word (a workflow file and the
    re-proof script).
@@ -93,8 +93,6 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 ### Waiting
 
 - On Ben: nothing in the queue.
-- On the planner: the release of #385, after Ben's #204 redo and its
-  live check.
 - Coming later for Ben: the merge word for PR #381; the go for each
   dispatch from 2026-12-21.
 - On the planner: #295's new plan;
@@ -105,7 +103,9 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 
 ### In flight
 
-No builder runs.
+- Builder `t385-py315`, session bd563735-c23f-44b7-9747-be85955c41b2,
+  ticket #385, branch `worktree-t385-py315`, base `f21d444`. First
+  builder since the rebuild: check that the Stop hook runs (#363).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
