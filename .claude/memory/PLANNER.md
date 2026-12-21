@@ -197,10 +197,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben, one Action in the queue file, unticked at this save, with
+- On Ben, one Action in the queue file, unticked at this save,
   with Session: e3bd3d85-94b4-4c3f-abcb-f794077fbced. After the clear,
-  send the manager the new id to re-key them. Their content is on their
-  tickets: Check the dynasty bot reads GitHub with its new token (#204,
+  send the manager the new id to re-key it. Its content is on its
+  ticket: Check the dynasty bot reads GitHub with its new token (#204,
   by `/cap`); the two ticked Actions (300K backstop, dotclaude B6) leave
   the file at the manager's next state-back;
   B6 is still in progress (Next, R7).
