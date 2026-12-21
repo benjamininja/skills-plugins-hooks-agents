@@ -19,9 +19,9 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T13:25Z, Next kept current mid-session, by session
+2026-12-21T13:46Z, at a compact prep on Ben's word, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
-the clear of 2026-12-20). Compacts since the last clear: 0.
+the clear of 2026-12-20). Compacts since the last clear: 1 (this one).
 
 **The machine was rebuilt on 2026-12-18.** Checked on 2026-12-20:
 
@@ -76,10 +76,22 @@ items below it stand as of 2026-11-29 and are read through it.**
   `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
   with `main` in two `plugin.json` version lines, and then waits for R3
   as well. #295 follows.
-- **R6, overdue since 2026-12-12 (Next 9):** the trial line of #300 has
-  lapsed by its own words, so every dispatch keeps Ben's word; his
-  button on it, the `usage.py tags` run of #317 and the re-measure of
-  #262.
+- **R6, overdue since 2026-12-12 (Next 9), in progress on Ben's go of
+  2026-12-21:** the trial line of #300 has lapsed by its own words, so
+  every dispatch keeps Ben's word. **(a) The trial count, gathered,
+  not posted:** the manager's state (`d8f667d`, In flight) lists 13
+  no-go dispatches, all `tier:low`: #307, #312, #319, #325, #329, #331,
+  #337, #324 (PR #348), #340 (PR #361), #342 (PR #362), #349 (PR #352),
+  #364 (PR #367), #346 (PR #377, open); none outgrew its tier or was
+  reverted. PRs by search: #307 PR 321 (and 330, 370); #312 PR 316,
+  320; #319 PR 320; #325 PR 327; #329 PR 333; #331 PR 335; #337 PR 339
+  (341). **Still to check before the post:** for each PR, an upheld
+  blocking finding or a plan breach (the two marks the manager's line
+  does not name). Then post the count on #300 (closed; a comment is
+  enough) and ask Ben by button: standing, run again, or end. **(b)**
+  the `usage.py tags` run of #317, compared with #263's figures, and
+  **(c)** the re-measure of #262 with model and effort per role
+  (#258): read each ticket for what it needs, then one button each.
 - **R7, to decide with Ben:** where the owner's untracked set-up files
   are kept, so a rebuild can't lose them (#217, B6).
 - **R8:** then #376 from point 7, and the planner's text PR (6a).
