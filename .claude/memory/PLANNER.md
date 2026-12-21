@@ -19,7 +19,7 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T15:30Z, after R6, by session
+2026-12-21T16:00Z, after R5, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
 the clear of 2026-12-20). Compacts since the last clear: 1.
 
@@ -71,11 +71,14 @@ items below it stand as of 2026-11-29 and are read through it.**
   renamed, the GitHub CLI browser login revoked (issuecomment-7913489581,
   issuecomment-7913923792 and the comment after it). Ben's check of the
   bot by one Discord command is his; Claude cannot read its host.
-- **R5, the open PRs:** #381 at `5dbd6a8` is ready for Ben's merge word
-  (asked on 2026-11-29, not answered). #377 at `7cd0767` needs
-  `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
-  with `main` in two `plugin.json` version lines, and then waits for R3
-  as well. #295 follows.
+- **R5, handed to the manager 2026-12-21:** the planner read PR #386
+  (#385) at `0734cfd`: no breach, workflow change is four
+  python-version lines (pull/386 issuecomment-7915170857). Order sent
+  to the manager: #386, then #381 at `5dbd6a8` (Ben's merge word only;
+  re-read Green), then #377 at `7cd0767` (reproof.py after #386), then
+  #372 at `3516fd2` (conflicting; the builder takes main in after #377,
+  on Ben's go, tier high). Merge words are Ben's in the manager's chat.
+  Next for the planner: plan #295 again once #372 is in.
 - **R6, done 2026-12-21.** (a) the count is on #300
   (issuecomment-7914307505); Ben chose Run it again
   (issuecomment-7914573921); PR #387 merged as `92f5501` on Ben's
