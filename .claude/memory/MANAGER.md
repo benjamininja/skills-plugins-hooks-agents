@@ -19,7 +19,7 @@ is closed as done (PR #348). Earlier planner session: Session 7bdc81d9-a799-44f5
 
 **Read on 2026-12-21, at the prep:** `origin/main`, the main checkout
 and the live clone level at `99337a4`; `main`'s `test` run green there.
-Open PRs: #377 `7cd0767` CLEAN (re-proof running), #372 `3516fd2` DIRTY,
+Open PRs: #372 `3516fd2` DIRTY,
 #383 planner draft.
 
 **Start check (role file, Start 7):** the setup file and the interpreter
@@ -33,9 +33,10 @@ on 2026-12-21; the queue Action for it is removed.
 dff-planner, dff-builder-manager) sent this session's name and queue id;
 Ben invoked `session-dispatch`. #385 dispatched, PR #386 merged
 (`545d934`), PR #381 merged (`99337a4`), builder closed out, both
-checkouts at `99337a4`. **Next:** the `tools/reproof.py` run on PR #377
-at `7cd0767` (running), then Ben's merge word; then #372 (Ben's go to
-resume, tier high; it takes `main` in after #377 merges).
+checkouts at `99337a4`. PR #377 re-proved Green (pull/377 issuecomment-7917670174) and merged as
+`b29ac4e` on Ben's word; both checkouts at `b29ac4e`; `main`'s run at
+`b29ac4e` was in progress at the merge (read it). **Next:** #372 (Ben's
+go to resume, tier high; it takes `main` in, and Bring to chat).
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -66,9 +67,8 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
    - **PR #381** merged as `99337a4` on Ben's word, 2026-12-21. The
      sweep's first `--apply` run keeps his word; the loose remote branch
      `worktree-t385-py315` is one for it.
-   - **PR #377** (#346) at `7cd0767`: CI green, `CLEAN`, review clean at
-     low (pull/377 issuecomment-7260092257). `tools/reproof.py` running
-     2026-12-21; then Ben's word.
+   - **PR #377** (#346) merged as `b29ac4e` on Ben's word, 2026-12-21
+     (pull/377 issuecomment-7917689308).
    - **PR #372** (#111) at `3516fd2`: conflicts with `main` in two
      `plugin.json` version lines. Review clean at high (pull/372
      issuecomment-7259471059). A new dispatch on its pushed branch merges
@@ -121,29 +121,22 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
   after its clear); "Set the auto-compact backstop to 300K (#391)",
   then "Track the five set-up files in dotclaude (#217 B6)", Session
   7bdc81d9-a799-44f5-8a46-64aae3499c6b. All raised by the planner.
-- Coming later for Ben: the merge word for PR #377 after its re-proof;
-  the go to resume #372 (high); the first `closeout.py --branches
+- Coming later for Ben: the go to resume #372 (high); the first `closeout.py --branches
   --apply` run.
 - On the planner: #295's new plan;
   the reviewer-limits text (issues/363 issuecomment-7259067509). Until
   that merges, a ticket read by a reviewer is recorded as a stray and
   holds no merge.
-- **Background task:** `tools/reproof.py 377 7cd07671d8eac0548d436208b7b99ce4e40a2c3f`,
-  run from the live clone with the main checkout's interpreter. It holds
-  the machine lock and prints Green or not Green with exit 0, 1 or 75;
-  its result is also kept beside the lock as `result-377-7cd07671d8ea.txt`.
-  On its end: post the result on PR #377, then ask Ben's merge word.
+- **Read due:** `main`'s `test` run at `b29ac4e` (run 50837328625).
 
 ### In flight
 
-No builder runs. Background task: `tools/reproof.py 377 7cd0767...`
-from the live clone, holding the machine lock; it waits on nothing.
+No builder runs; no background task.
 `t385-py315` (#385) did not message the manager at its green report;
 its state-back on #385 stands. #363 trial: it did not stop at the review.
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #377 | #346 | `7cd0767` | `tools/reproof.py` running, then Ben's word |
 | #372 | #111 | `3516fd2` | a merge of `main` by a new builder |
 | #383 | planner state | draft | not for merge or re-proof |
 
