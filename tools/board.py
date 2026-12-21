@@ -4,16 +4,31 @@ Usage:
   python tools/board.py items  <owner> <number> [--limit N]
   python tools/board.py fields <owner> <number>
   python tools/board.py views  <owner> <number>
-  python tools/board.py add    <owner> <number> <issue or pull request URL>
+  python tools/board.py facts  <owner> <number>
+  python tools/board.py add    <owner> <number> (<issue or pull request URL> | --content-id <I_ or PR_ id>)
   python tools/board.py set    <owner> <number> --item <id> --field <id>
                                (--text T | --number N | --date YYYY-MM-DD | --option <id> | --iteration <id>)
+  python tools/board.py clear  <owner> <number> --item <id> --field <id>
+  python tools/board.py remove <owner> <number> --item <id>
+  python tools/board.py field-add    <owner> <number> --name N --type single-select|text|number|date
+                                     [--option NAME[:COLOR] ...]
+  python tools/board.py field-delete <owner> <number> --field <id> [--force]
+  python tools/board.py view-add     <owner> <number> --name N --layout table|board|roadmap
+                                     [--filter F] [--group-by <field id>] [--columns-by <field id>]
+  python tools/board.py view-set     <owner> <number> --view <id> [--name N] [--layout L] [--filter F]
+  python tools/board.py view-delete  <owner> <number> --view <id>
 
 <owner> is a GitHub login, or @me. The board is always the viewer's own: a login
 given must be the token's own, read once with gh api user, or the script stops
 with exit 2 (#307). Every call is the script's own GraphQL query or mutation
 through gh api graphql, a fixed text held as a constant, with each value as a
-separate -f or -F argument (#328), except set --number, whose request goes to the
-child as a JSON body on standard input so a decimal stays a JSON number (#329).
+separate -f or -F argument (#328), except set --number and field-add, whose request
+goes to the child as a JSON body on standard input (#329, #365). view-add with a
+grouping is the one REST call, a POST to the viewer's own board path with a JSON
+body: GraphQL has no grouping input (#365). field-delete refuses a field that holds
+a value on any item, or one whose values it cannot read, unless --force; field-delete, view-set and view-delete refuse an
+id that is not on the named board. No call turns a workflow on or off, and none
+changes a view's grouping after it is made: facts reads the workflows only.
 No gh project command is used, since it asks GitHub for
 more than the project scope. The token is a classic token holding the
 `project` scope alone (#285). It is read from the operating system's credential
@@ -46,6 +61,18 @@ DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 # A plain decimal, with an optional exponent; a finite value alone passes (#329).
 VALUE_NUMBER_RE = re.compile(r"-?(?:[0-9]{1,15}(?:\.[0-9]{0,15})?|\.[0-9]{1,15})(?:[eE][-+]?[0-9]{1,3})?")
 REPO_RE = re.compile(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
+VIEW_RE = re.compile(r"PVTV_[A-Za-z0-9_-]{1,64}")
+CONTENT_RE = re.compile(r"(?:I|PR)_[A-Za-z0-9_-]{1,64}")
+# a name or a filter: any text but a control character
+NAME_RE = re.compile(r"[^\x00-\x1f\x7f]{1,100}")
+FILTER_RE = re.compile(r"[^\x00-\x1f\x7f]{0,1000}")
+COLORS = ("BLUE", "GRAY", "GREEN", "ORANGE", "PINK", "PURPLE", "RED", "YELLOW")
+FIELD_TYPES = {"single-select": "SINGLE_SELECT", "text": "TEXT", "number": "NUMBER", "date": "DATE"}
+LAYOUTS = {"table": "TABLE_LAYOUT", "board": "BOARD_LAYOUT", "roadmap": "ROADMAP_LAYOUT"}
+# The field types whose values ITEM_VALUES_QUERY reads: their value types implement
+# ProjectV2ItemFieldValueCommon. Any other field's use cannot be read, so field-delete
+# refuses it without --force (#365, the review's F2).
+READABLE_TYPES = ("TEXT", "NUMBER", "DATE", "SINGLE_SELECT", "MULTI_SELECT", "ITERATION")
 # Variables a child must not see: another login, a GitHub Enterprise host, or
 # gh's debug output, which prints request headers.
 DROP = ("GH_TOKEN", "GITHUB_TOKEN", "GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN",
@@ -77,7 +104,7 @@ ITEMS_QUERY = (
 )
 FIELDS_QUERY = (
     "query($number: Int!) { viewer { projectV2(number: $number) { fields(first: 100) "
-    "{ totalCount nodes { __typename ... on ProjectV2FieldCommon { id name dataType } "
+    "{ totalCount nodes { __typename ... on ProjectV2FieldCommon { id databaseId name dataType } "
     "... on ProjectV2SingleSelectField { options { id name } } "
     "... on ProjectV2IterationField { configuration { "
     "iterations { id title startDate duration } "
@@ -85,7 +112,20 @@ FIELDS_QUERY = (
 )
 VIEWS_QUERY = (
     "query($number: Int!) { viewer { projectV2(number: $number) "
-    "{ views(first: 50) { totalCount nodes { id number name layout } } } } }"
+    "{ views(first: 50) { totalCount nodes { id number name layout filter } } } } }"
+)
+FACTS_QUERY = (
+    "query($number: Int!) { viewer { projectV2(number: $number) { id number title public closed "
+    "shortDescription url workflows(first: 50) { totalCount nodes { name number enabled } } } } }"
+)
+# field-delete's check: which field each item holds a value in. The six value types
+# a made field can hold share ProjectV2ItemFieldValueCommon (#365).
+ITEM_VALUES_QUERY = (
+    "query($number: Int!, $first: Int!, $after: String) { viewer { projectV2(number: $number) "
+    "{ items(first: $first, after: $after) { pageInfo { hasNextPage endCursor } nodes { id "
+    "fieldValues(first: 100) { pageInfo { hasNextPage } nodes { "
+    "... on ProjectV2ItemFieldValueCommon { field { ... on ProjectV2FieldCommon { id } } } "
+    "} } } } } } }"
 )
 RESOURCE_QUERY = (
     "query($url: URI!) { resource(url: $url) { __typename "
@@ -95,6 +135,44 @@ ADD_MUTATION = (
     "mutation($project: ID!, $content: ID!) { addProjectV2ItemById("
     "input: {projectId: $project, contentId: $content}) { item { id } } }"
 )
+FIELD_COMMON = "... on ProjectV2FieldCommon { id name dataType }"
+FIELD_ADD_MUTATION = (
+    "mutation($project: ID!, $name: String!, $type: ProjectV2CustomFieldType!, "
+    "$options: [ProjectV2SingleSelectFieldOptionInput!]) { createProjectV2Field(input: "
+    "{projectId: $project, name: $name, dataType: $type, singleSelectOptions: $options}) "
+    f"{{ projectV2Field {{ {FIELD_COMMON} "
+    "... on ProjectV2SingleSelectField { options { id name color } } } } }"
+)
+FIELD_DELETE_MUTATION = (
+    "mutation($field: ID!) { deleteProjectV2Field(input: {fieldId: $field}) "
+    f"{{ projectV2Field {{ {FIELD_COMMON} }} }} }}"
+)
+VIEW_FIELDS = "projectV2View { id number name layout filter }"
+VIEW_ADD_MUTATION = (
+    "mutation($project: ID!, $name: String!, $layout: ProjectV2ViewLayout!) { createProjectV2View("
+    f"input: {{projectId: $project, name: $name, layout: $layout}}) {{ {VIEW_FIELDS} }} }}"
+)
+# a variable left out is a field left out, so view-set changes only what it is given
+VIEW_SET_MUTATION = (
+    "mutation($view: ID!, $name: String, $layout: ProjectV2ViewLayout, $filter: String) "
+    "{ updateProjectV2View(input: {viewId: $view, name: $name, layout: $layout, filter: $filter}) "
+    f"{{ {VIEW_FIELDS} }} }}"
+)
+VIEW_DELETE_MUTATION = (
+    "mutation($view: ID!) { deleteProjectV2View(input: {viewId: $view}) "
+    "{ projectV2View { id number name } } }"
+)
+CLEAR_MUTATION = (
+    "mutation($project: ID!, $item: ID!, $field: ID!) { clearProjectV2ItemFieldValue(input: "
+    "{projectId: $project, itemId: $item, fieldId: $field}) { projectV2Item { id } } }"
+)
+REMOVE_MUTATION = (
+    "mutation($project: ID!, $item: ID!) { deleteProjectV2Item(input: "
+    "{projectId: $project, itemId: $item}) { deletedItemId } }"
+)
+# The REST call that makes a view with a grouping (#365); GraphQL has no grouping input.
+REST_VERSION = "X-GitHub-Api-Version: 2026-03-10"
+VIEW_REST_PATH = "users/{user_id}/projectsV2/{number}/views"
 
 
 def _set_mutation(gql_type: str, key: str) -> str:
@@ -112,8 +190,12 @@ SET_MUTATIONS = {
     "option": (_set_mutation("String!", "singleSelectOptionId"), "-f"),
     "iteration": (_set_mutation("String!", "iterationId"), "-f"),
 }
-QUERIES = (BOARD_QUERY, ITEMS_QUERY, FIELDS_QUERY, VIEWS_QUERY, RESOURCE_QUERY, ADD_MUTATION,
-           *(m for m, _ in SET_MUTATIONS.values()))
+READS = (BOARD_QUERY, ITEMS_QUERY, FIELDS_QUERY, VIEWS_QUERY, RESOURCE_QUERY, FACTS_QUERY,
+         ITEM_VALUES_QUERY)
+WRITES = (ADD_MUTATION, *(m for m, _ in SET_MUTATIONS.values()), FIELD_ADD_MUTATION,
+          FIELD_DELETE_MUTATION, VIEW_ADD_MUTATION, VIEW_SET_MUTATION, VIEW_DELETE_MUTATION,
+          CLEAR_MUTATION, REMOVE_MUTATION)
+QUERIES = READS + WRITES
 PAGE = 100  # GitHub's largest page
 # What a failed lookup of an issue answers, in three kinds (#331). A rate limit or an
 # SSO refusal can come as FORBIDDEN or an HTTP 403, so it is read first and passed on
@@ -285,6 +367,16 @@ def limit_arg(text: str) -> str:
     return str(int(text))
 
 
+def option_arg(text: str) -> dict[str, str]:
+    """NAME or NAME:COLOR; a name alone is GRAY. GitHub asks a description, here empty."""
+    name, sep, color = text.rpartition(":")
+    if not sep or color.upper() not in COLORS:
+        name, color = text, "GRAY"
+    if not NAME_RE.fullmatch(name):
+        raise argparse.ArgumentTypeError("expected an option name, or NAME:COLOR")
+    return {"name": name, "color": color.upper(), "description": ""}
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="board.py", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="action", required=True)
@@ -294,15 +386,47 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         p.add_argument("number", type=pattern(NUMBER_RE, "a board number"))
         return p
 
+    def item_field(p, field=True):
+        p.add_argument("--item", required=True, type=pattern(ITEM_RE, "an item id (PVTI_...)"))
+        if field:
+            p.add_argument("--field", required=True, type=pattern(FIELD_RE, "a field id (PVT..F_...)"))
+        return p
+
     items = board(sub.add_parser("items", help="list the board's items"))
     items.add_argument("--limit", type=limit_arg, default="100")
     board(sub.add_parser("fields", help="list the board's fields"))
     board(sub.add_parser("views", help="list the board's views"))
+    board(sub.add_parser("facts", help="the board's title, visibility and workflows"))
     add = board(sub.add_parser("add", help="add an issue or a pull request"))
-    add.add_argument("url", type=pattern(URL_RE, "an issue or pull request URL on github.com"))
-    edit = board(sub.add_parser("set", help="set one field of one item"))
-    edit.add_argument("--item", required=True, type=pattern(ITEM_RE, "an item id (PVTI_...)"))
-    edit.add_argument("--field", required=True, type=pattern(FIELD_RE, "a field id (PVT..F_...)"))
+    content = add.add_mutually_exclusive_group(required=True)
+    content.add_argument("url", nargs="?",
+                         type=pattern(URL_RE, "an issue or pull request URL on github.com"))
+    content.add_argument("--content-id", type=pattern(CONTENT_RE, "an issue or pull request id"))
+    item_field(board(sub.add_parser("clear", help="clear one field of one item")))
+    item_field(board(sub.add_parser("remove", help="remove one item from the board")), field=False)
+    field_add = board(sub.add_parser("field-add", help="make a field"))
+    field_add.add_argument("--name", required=True, type=pattern(NAME_RE, "a field name"))
+    field_add.add_argument("--type", required=True, choices=sorted(FIELD_TYPES))
+    field_add.add_argument("--option", action="append", type=option_arg, default=[])
+    field_delete = board(sub.add_parser("field-delete", help="delete a field"))
+    field_delete.add_argument("--field", required=True,
+                              type=pattern(FIELD_RE, "a field id (PVT..F_...)"))
+    field_delete.add_argument("--force", action="store_true",
+                              help="delete it even when an item holds a value in it")
+    view_add = board(sub.add_parser("view-add", help="make a view"))
+    view_add.add_argument("--name", required=True, type=pattern(NAME_RE, "a view name"))
+    view_add.add_argument("--layout", required=True, choices=sorted(LAYOUTS))
+    view_add.add_argument("--filter", type=pattern(FILTER_RE, "a filter"))
+    view_add.add_argument("--group-by", type=pattern(FIELD_RE, "a field id (PVT..F_...)"))
+    view_add.add_argument("--columns-by", type=pattern(FIELD_RE, "a field id (PVT..F_...)"))
+    view_set = board(sub.add_parser("view-set", help="change a view's name, layout or filter"))
+    view_set.add_argument("--view", required=True, type=pattern(VIEW_RE, "a view id (PVTV_...)"))
+    view_set.add_argument("--name", type=pattern(NAME_RE, "a view name"))
+    view_set.add_argument("--layout", choices=sorted(LAYOUTS))
+    view_set.add_argument("--filter", type=pattern(FILTER_RE, "a filter"))
+    view_delete = board(sub.add_parser("view-delete", help="delete a view"))
+    view_delete.add_argument("--view", required=True, type=pattern(VIEW_RE, "a view id (PVTV_...)"))
+    edit = item_field(board(sub.add_parser("set", help="set one field of one item")))
     value = edit.add_mutually_exclusive_group(required=True)
     value.add_argument("--text")
     value.add_argument("--number", dest="value_number", type=number_arg)
@@ -314,7 +438,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         if (len(flag) > 2 and "--number".startswith(flag) and VALUE_NUMBER_RE.fullmatch(text)
                 and text.startswith("-") and not ARGPARSE_NEGATIVE_RE.fullmatch(text)):
             edit.error(f"a negative number is written with the equals sign, as --number={text}")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.action == "field-add" and (args.type == "single-select") != bool(args.option):
+        field_add.error("a single-select field takes at least one --option, and no other type takes one")
+    if args.action == "view-set" and all(v is None for v in (args.name, args.layout, args.filter)):
+        view_set.error("give at least one of --name, --layout and --filter")
+    return args
 
 
 # ---- the calls -------------------------------------------------------------
@@ -435,6 +564,9 @@ def board_id(number: str, token: str, runner) -> tuple[int, str, str]:
 
 def add(args: argparse.Namespace, project_id: str, token: str, runner) -> tuple[int, str, str]:
     # No fallback to another token in any branch (#328). Three lines, not one (#331).
+    if args.content_id:
+        # the node id is added as given: no lookup, so the answer is GitHub's own (#365)
+        return runner(add_call(project_id, args.content_id), token)
     code, out, err = runner(resource_call(args.url), token)
     if code == 0:
         content_id = out.strip()
@@ -451,17 +583,185 @@ def add(args: argparse.Namespace, project_id: str, token: str, runner) -> tuple[
     return code, out, err
 
 
+class Refusal(Exception):
+    """The script will not make the call: a field in use, or an id not on the board."""
+
+
+class CallFailed(Exception):
+    """A step of a several-call action failed; its answer is passed on as it came."""
+
+    def __init__(self, code: int, out: str, err: str):
+        super().__init__(err)
+        self.answer = (code, out, err)
+
+
+USER_ID_CALL = ["gh", "api", "user", "--jq", ".id"]
+
+
+def call_json(runner, token: str, argv: list[str], *path: str, stdin: str | None = None):
+    """One call whose answer is JSON; the value at path, or CallFailed."""
+    code, out, err = runner(argv, token) if stdin is None else runner(argv, token, stdin=stdin)
+    if code != 0:
+        raise CallFailed(code, out, err)
+    try:
+        value = json.loads(out)
+        for key in path:
+            value = value[key]
+    except (ValueError, KeyError, TypeError):
+        raise CallFailed(1, out, err or "the answer could not be read") from None
+    return value
+
+
+def board_nodes(query: str, kind: str, number: str, token: str, runner) -> list[dict]:
+    """The board's fields or views, read with the action's own query."""
+    found = call_json(runner, token, graphql(query, "-F", f"number={number}"),
+                      "data", "viewer", "projectV2")
+    try:
+        return list(found[kind]["nodes"])
+    except (KeyError, TypeError):
+        raise CallFailed(1, "", f"the board's {kind} could not be read") from None
+
+
+def on_board(nodes: list[dict], node_id: str, what: str, number: str) -> dict:
+    """The node with that id, or a refusal: no write reaches another board by an id."""
+    for node in nodes:
+        if isinstance(node, dict) and node.get("id") == node_id:
+            return node
+    raise Refusal(f"{what} {node_id} is not on board {number}")
+
+
+def values_held(number: str, field_id: str, token: str, runner) -> tuple[int, int]:
+    """(items holding a value in the field, items whose values could not all be read)."""
+    held = unread = 0
+    after = None
+    while True:
+        argv = graphql(ITEM_VALUES_QUERY, "-F", f"number={number}", "-F", f"first={PAGE}")
+        if after:
+            argv += ["-f", f"after={after}"]
+        page = call_json(runner, token, argv, "data", "viewer", "projectV2", "items")
+        try:
+            for node in page["nodes"]:
+                values = node["fieldValues"]
+                if any(((v or {}).get("field") or {}).get("id") == field_id
+                       for v in values["nodes"]):
+                    held += 1
+                elif values["pageInfo"]["hasNextPage"]:
+                    unread += 1
+            info = page["pageInfo"]
+        except (KeyError, TypeError, AttributeError):
+            raise CallFailed(1, "", "an item page could not be read") from None
+        if not page["nodes"] or not info.get("hasNextPage") or not info.get("endCursor"):
+            return held, unread
+        after = info["endCursor"]
+
+
+def field_add(args: argparse.Namespace, project_id: str, token: str, runner) -> tuple[int, str, str]:
+    variables = {"project": project_id, "name": args.name, "type": FIELD_TYPES[args.type]}
+    if args.option:
+        variables["options"] = args.option
+    body = json.dumps({"query": FIELD_ADD_MUTATION, "variables": variables})
+    return runner(list(BODY_CALL), token, stdin=body)
+
+
+def field_delete(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
+    field = on_board(board_nodes(FIELDS_QUERY, "fields", args.number, token, runner),
+                     args.field, "field", args.number)
+    what = f"field {field.get('name')} ({field.get('dataType')}, {args.field})"
+    if not args.force:
+        if field.get("dataType") not in READABLE_TYPES:
+            raise Refusal(f"{what}: whether an item holds a value in a field of this type cannot "
+                          "be read; --force deletes it unread")
+        held, unread = values_held(args.number, args.field, token, runner)
+        if held:
+            raise Refusal(f"{what} holds a value on {held} item(s) of board {args.number}; "
+                          "--force deletes it with its values")
+        if unread:
+            raise Refusal(f"{what}: the values of {unread} item(s) could not all be read; "
+                          "--force deletes it unread")
+    return runner(graphql(FIELD_DELETE_MUTATION, "-f", f"field={args.field}"), token)
+
+
+def view_set_call(view_id: str, name=None, layout=None, filter_text=None) -> list[str]:
+    argv = graphql(VIEW_SET_MUTATION, "-f", f"view={view_id}")
+    for key, value in (("name", name), ("layout", layout), ("filter", filter_text)):
+        if value is not None:
+            argv += ["-f", f"{key}={value}"]
+    return argv
+
+
+def view_add(args: argparse.Namespace, project_id: str, token: str, runner) -> tuple[int, str, str]:
+    if args.group_by or args.columns_by:
+        # the REST call: GraphQL has no grouping input. Fields go by their integer ids.
+        fields = board_nodes(FIELDS_QUERY, "fields", args.number, token, runner)
+        body = {"name": args.name, "layout": args.layout}
+        if args.filter is not None:
+            body["filter"] = args.filter
+        for field_id, key in ((args.group_by, "group_by"), (args.columns_by, "vertical_group_by")):
+            if field_id:
+                database_id = on_board(fields, field_id, "field", args.number).get("databaseId")
+                if not isinstance(database_id, int) or isinstance(database_id, bool):
+                    raise Refusal(f"field {field_id} has no integer id to group by")
+                body[key] = [database_id]
+        code, out, err = runner(USER_ID_CALL, token)
+        user_id = out.strip()
+        if code != 0 or not user_id.isdigit():
+            return code or 1, "", err or "the token's user id was not found"
+        path = VIEW_REST_PATH.format(user_id=user_id, number=args.number)
+        return runner(["gh", "api", "--method", "POST", "-H", REST_VERSION, path, "--input", "-"],
+                      token, stdin=json.dumps(body))
+    made = call_json(runner, token, graphql(VIEW_ADD_MUTATION, "-f", f"project={project_id}",
+                                            "-f", f"name={args.name}",
+                                            "-f", f"layout={LAYOUTS[args.layout]}"),
+                     "data", "createProjectV2View", "projectV2View")
+    if not isinstance(made, dict) or not isinstance(made.get("id"), str):
+        raise CallFailed(1, "", "the new view's id did not come back")
+    if args.filter is None:
+        return 0, json.dumps(made, ensure_ascii=False) + "\n", ""
+    # GraphQL's create takes no filter: the new view's filter is set in a second call
+    code, out, err = runner(view_set_call(made["id"], filter_text=args.filter), token)
+    if code != 0:
+        err += (f"\nboard.py: view {made.get('name')} ({made['id']}) was made on board "
+                f"{args.number} without its filter\n")
+    return code, out, err
+
+
+def view_set(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
+    on_board(board_nodes(VIEWS_QUERY, "views", args.number, token, runner),
+             args.view, "view", args.number)
+    layout = LAYOUTS[args.layout] if args.layout else None
+    return runner(view_set_call(args.view, args.name, layout, args.filter), token)
+
+
+def view_delete(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
+    on_board(board_nodes(VIEWS_QUERY, "views", args.number, token, runner),
+             args.view, "view", args.number)
+    return runner(graphql(VIEW_DELETE_MUTATION, "-f", f"view={args.view}"), token)
+
+
 def act(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
     code, err = check_owner(args.owner, token, runner)
     if code != 0:
         return code, "", err
+    try:
+        return act_on_board(args, token, runner)
+    except CallFailed as exc:
+        return exc.answer
+
+
+def act_on_board(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
+    reads = {"fields": FIELDS_QUERY, "views": VIEWS_QUERY, "facts": FACTS_QUERY}
     if args.action == "items":
         return items(args, token, runner)
-    if args.action == "fields":
-        return runner(fields_call(args.number), token)
-    if args.action == "views":
-        return runner(views_call(args.number), token)
-    # add and set take the board's node id, not its number
+    if args.action in reads:
+        return runner(graphql(reads[args.action], "-F", f"number={args.number}"), token)
+    # these name a field or a view by its id: the id is checked against the board
+    if args.action == "field-delete":
+        return field_delete(args, token, runner)
+    if args.action == "view-set":
+        return view_set(args, token, runner)
+    if args.action == "view-delete":
+        return view_delete(args, token, runner)
+    # the rest take the board's node id, not its number
     code, project_id, err = board_id(args.number, token, runner)
     if code != 0:
         return code, "", err
@@ -472,6 +772,16 @@ def act(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
         if body is None:
             return runner(argv, token)
         return runner(argv, token, stdin=body)
+    if args.action == "clear":
+        return runner(graphql(CLEAR_MUTATION, "-f", f"project={project_id}",
+                              "-f", f"item={args.item}", "-f", f"field={args.field}"), token)
+    if args.action == "remove":
+        return runner(graphql(REMOVE_MUTATION, "-f", f"project={project_id}",
+                              "-f", f"item={args.item}"), token)
+    if args.action == "field-add":
+        return field_add(args, project_id, token, runner)
+    if args.action == "view-add":
+        return view_add(args, project_id, token, runner)
     raise ValueError(args.action)
 
 
@@ -495,7 +805,7 @@ def main(argv: list[str], runner=run, read=read_token) -> int:
         print(f"board.py: the boards token is read from the credential store entry {ENTRY}; "
               "the owner makes it by hand (#285).", file=sys.stderr)
         return 2
-    except (OwnerError, ContentError) as exc:
+    except (OwnerError, ContentError, Refusal) as exc:
         print(f"board.py: {scrub(str(exc), token)}", file=sys.stderr)
         return 2
     except Exception as exc:  # any other error is shown scrubbed, never raw

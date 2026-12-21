@@ -143,6 +143,15 @@ def fetch_sha(repo: Path, ref: str) -> tuple[str | None, str]:
     return sha, ""
 
 
+def long_path_filter(member: tarfile.TarInfo, dest: str) -> tarfile.TarInfo | None:
+    # A \\?\ path reaches Windows unnormalized, and 3.15's directory fixup
+    # joins the member name onto it, so the name must use backslashes.
+    member = tarfile.data_filter(member, dest)
+    if member is not None and sys.platform == "win32":
+        member = member.replace(name=member.name.replace("/", "\\"), deep=False)
+    return member
+
+
 def export_tree(repo: Path, tree: str, work: Path) -> tuple[Path | None, str]:
     archive = work / "tree.tar"
     code, _, err = git(repo, "archive", "--format=tar", "-o", str(archive), tree)
@@ -151,10 +160,7 @@ def export_tree(repo: Path, tree: str, work: Path) -> tuple[Path | None, str]:
     dest = work / "x"
     dest.mkdir()
     with tarfile.open(archive) as tf:
-        try:
-            tf.extractall(long_path(dest), filter="data")
-        except TypeError:
-            tf.extractall(long_path(dest))
+        tf.extractall(long_path(dest), filter=long_path_filter)
     return dest, ""
 
 

@@ -478,7 +478,7 @@ def test_never_acts_on_a_worktree_outside_the_folder(proj, capsys):
     assert code == 1 and "no worktree of that name" in out and elsewhere.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
     assert "elsewhere: outside" in out and "never acted on" in out
-    assert "outside the folder 1" in out.rstrip().splitlines()[-1]
+    assert "outside the folder 1" in out.rstrip().splitlines()[-2]
     assert elsewhere.exists()
 
 
@@ -722,10 +722,11 @@ def test_list_mode(proj, capsys):
     assert "ghost: unknown to git: listed, never removed; folder link" in out
     assert f"e1{closeout.INUSE_SUFFIX}: an interrupted in-use check of e1" in out
     assert "g1: refused: git record only: the folder is gone" in out
-    assert out.rstrip().splitlines()[-1] == (
+    assert out.rstrip().splitlines()[-2] == (
         "count of worktrees: merged and still there 2; no commit of its own 1; unknown 1; "
         "open PR 0; locked 0; no readable HEAD 0; refused for another reason 1; "
         "outside the folder 0")
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE
     assert snapshot(proj) == before and w2.exists()
 
 
@@ -831,7 +832,7 @@ def test_no_readable_head_is_its_own_verdict(proj, capsys):
     assert "detached at" not in out
     assert wt.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
-    assert "no readable HEAD 1" in out.rstrip().splitlines()[-1]
+    assert "no readable HEAD 1" in out.rstrip().splitlines()[-2]
 
 
 def test_lock_reason_printed_and_counted_as_locked(proj, capsys):
@@ -839,7 +840,7 @@ def test_lock_reason_printed_and_counted_as_locked(proj, capsys):
     git(proj.main, "worktree", "lock", "--reason", "claude session 1234 pid 99", str(wt))
     code, out = run_closeout(capsys, proj.main, "--list")
     assert "locked: claude session 1234 pid 99" in out
-    last = out.rstrip().splitlines()[-1]
+    last = out.rstrip().splitlines()[-2]
     assert "locked 1" in last and "no commit of its own 0" in last
     assert "locked" in git(proj.main, "worktree", "list", "--porcelain").stdout  # never unlocked
 
@@ -850,7 +851,7 @@ def test_open_pr_is_its_own_verdict(proj, capsys):
     code, out = run_closeout(capsys, proj.main, "b1", "--apply")
     assert code == 1 and "b1: refused: open PR: PR #21 is open" in out and wt.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
-    assert "open PR 1" in out.rstrip().splitlines()[-1]
+    assert "open PR 1" in out.rstrip().splitlines()[-2]
 
 
 # Code review round 1 (F1, F2, F5, F6) ----------------------------------------
@@ -915,3 +916,493 @@ def test_refuses_without_origin_head(proj, capsys):
     git(proj.main, "remote", "set-head", "origin", "--delete")
     code, out = run_closeout(capsys, proj.main, "b1", "--apply")
     assert code == 2 and "cannot tell the main branch" in out
+
+
+# A stale session lock (#360) ------------------------------------------------
+
+def dead_pid():
+    """The id of a process that has finished, read as gone by the script's own check."""
+    for _ in range(5):
+        child = subprocess.Popen([sys.executable, "-c", "pass"])
+        child.wait()
+        if closeout.process_state(child.pid)[0] == closeout.GONE:
+            return child.pid
+    pytest.fail("no finished process id reads as gone")
+
+
+@pytest.fixture
+def live_child():
+    """A running process that is not a Claude session: a reused process id."""
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
+    yield child.pid
+    child.kill()
+    child.wait()
+
+
+def lock(p, wt, reason=None):
+    extra = ["--reason", reason] if reason is not None else []
+    git(p.main, "worktree", "lock", *extra, str(wt))
+
+
+def lock_line(p, name):
+    """The worktree's `locked` line in the porcelain list, or None."""
+    for block in git(p.main, "worktree", "list", "--porcelain").stdout.split("\n\n"):
+        lines = block.strip().splitlines()
+        if lines and lines[0].endswith("/" + name):
+            return next((x for x in lines if x == "locked" or x.startswith("locked ")), None)
+    raise AssertionError(f"{name} is not listed")
+
+
+def test_process_state_answers():
+    assert closeout.process_state(os.getpid()) == (closeout.RUNNING, "")
+    assert closeout.process_state(dead_pid()) == (closeout.GONE, "")
+    for pid in (0, -1, closeout.PID_MAX + 1):
+        state, why = closeout.process_state(pid)
+        assert state is None and "not a process id" in why
+
+
+@pytest.mark.skipif(WIN, reason="the POSIX check")
+def test_posix_check_never_reads_gone_when_unsure(monkeypatch):
+    def denied(pid, sig):
+        raise PermissionError(1, "Operation not permitted")
+    monkeypatch.setattr(closeout.os, "kill", denied)
+    assert closeout.process_state(1234)[0] == closeout.RUNNING
+
+    def broken(pid, sig):
+        raise OSError(22, "Invalid argument")
+    monkeypatch.setattr(closeout.os, "kill", broken)
+    state, why = closeout.process_state(1234)
+    assert state is None and "os.kill failed" in why
+
+    def too_big(pid, sig):
+        raise OverflowError("signed integer is greater than maximum")
+    monkeypatch.setattr(closeout.os, "kill", too_big)
+    state, why = closeout.process_state(1234)
+    assert state is None and "os.kill failed" in why
+
+
+@pytest.mark.parametrize("platform", ["cygwin", "msys", "freebsd13"])
+def test_other_platform_cannot_tell(monkeypatch, platform):
+    """F1 of the review: a Cygwin or MSYS2 os.kill reads its own pid table, not the system's."""
+    def no_such(pid, sig):
+        raise ProcessLookupError(3, "No such process")
+    monkeypatch.setattr(closeout, "WIN", False)
+    monkeypatch.setattr(closeout.sys, "platform", platform)
+    monkeypatch.setattr(closeout.os, "kill", no_such)
+    state, why = closeout.process_state(1234)
+    assert state is None and f"no process check on {platform}" in why
+
+
+def test_porcelain_splits_on_newline_only():
+    """F2 of the review: a U+2028 in a lock reason does not end the line."""
+    text = "worktree /x/b1\nHEAD " + "a" * 40 + "\nlocked claude session b1 (pid 5) more\n"
+    wt = closeout.parse_worktrees(text)[0]
+    assert wt["locked"] == "claude session b1 (pid 5) more"
+    assert closeout.session_lock_pid(wt["locked"], "b1") is None
+
+
+@pytest.mark.skipif(not WIN, reason="the Windows check")
+def test_windows_check_never_reads_gone_when_unsure(monkeypatch):
+    def no_dll():
+        raise OSError("no kernel32")
+    monkeypatch.setattr(closeout, "_kernel32", no_dll)
+    state, why = closeout.process_state(1234)
+    assert state is None and "kernel32 cannot be loaded" in why
+
+    class K32:
+        handle = 0
+        wait = closeout.WAIT_OBJECT_0
+
+        def OpenProcess(self, access, inherit, pid):
+            return self.handle
+
+        def WaitForSingleObject(self, handle, ms):
+            return self.wait
+
+        def CloseHandle(self, handle):
+            return 1
+    k32 = K32()
+    monkeypatch.setattr(closeout, "_kernel32", lambda: k32)
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: 6)  # ERROR_INVALID_HANDLE
+    state, why = closeout.process_state(1234)
+    assert state is None and "Windows error 6" in why
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: closeout.ERROR_ACCESS_DENIED)
+    assert closeout.process_state(1234)[0] == closeout.RUNNING
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: closeout.ERROR_INVALID_PARAMETER)
+    assert closeout.process_state(1234) == (closeout.GONE, "")
+    k32.handle, k32.wait = 99, 0xFFFFFFFF  # WAIT_FAILED
+    state, why = closeout.process_state(1234)
+    assert state is None and "WaitForSingleObject returned" in why
+    k32.wait = closeout.WAIT_TIMEOUT
+    assert closeout.process_state(1234)[0] == closeout.RUNNING
+
+
+def test_stale_session_lock_is_released_and_removed(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 0, out
+    assert f"b1: released a stale session lock (pid {pid})" in out
+    assert "b1: removed (merged, PR #7)" in out and "branch worktree-b1 deleted" in out
+    assert not wt.exists() and not has_branch(proj, "worktree-b1")
+
+
+def test_stale_session_lock_dry_run_changes_nothing(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "b1")
+    assert code == 0, out
+    assert f"b1: would release a stale session lock (pid {pid}), then remove (merged, PR #7)" in out
+    assert snapshot(proj) == before
+    assert lock_line(proj, "b1") == f"locked claude session b1 (pid {pid})"
+
+
+def test_session_process_alive_refuses(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {os.getpid()})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"locked: claude session b1 (pid {os.getpid()}): the session's process is still running" in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_reused_process_id_refuses(proj, capsys, live_child):
+    """A live process that is not a Claude session holds the id: it reads as alive."""
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {live_child})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and "the session's process is still running" in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_session_lock_of_another_builder_refuses(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b2 (pid {pid})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and f"b1: refused: locked: claude session b2 (pid {pid})" in out
+    assert "stale" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+@pytest.mark.parametrize("form", [
+    "claude session b1 (pid {pid}) and more",
+    "claude session b1 (pid {pid}).",
+    "x claude session b1 (pid {pid})",
+    "claude session b1 (pid {pid}x)",
+    "claude session b1 (pid )",
+    "claude session b1",
+    None,
+])
+def test_other_lock_reasons_refuse(proj, capsys, form):
+    wt, _ = merged_builder(proj, "b1")
+    reason = form.format(pid=dead_pid()) if form else None
+    lock(proj, wt, reason)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"b1: refused: locked: {reason or 'no reason given'}" in out
+    assert "stale" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_process_check_that_cannot_tell_refuses(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, "claude session b1 (pid 4242)")
+    monkeypatch.setattr(closeout, "process_state", lambda pid: (None, "the check timed out"))
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert ("locked: claude session b1 (pid 4242): the session's process could not be "
+            "checked: the check timed out") in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_stale_session_lock_on_unmerged_worktree_stays(proj, capsys):
+    wt, _ = builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and "b1: refused: commits and no merged or open PR" in out
+    assert f"locked: a stale session lock (pid {pid}), kept while anything else refuses" in out
+    assert "released" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_session_process_back_at_the_second_check_refuses(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, "claude session b1 (pid 4242)")
+    answers = iter([(closeout.GONE, ""), (closeout.RUNNING, "")])
+    monkeypatch.setattr(closeout, "process_state", lambda pid: next(answers))
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert "the session's process is still running; nothing removed" in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_unlock_fails_removes_nothing(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            return 128, "", "fatal: unlock refused by the test\n"
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert "git worktree unlock failed: fatal: unlock refused by the test; nothing removed" in out
+    assert "released" not in out and "b1: removed" not in out
+    assert wt.exists() and has_branch(proj, "worktree-b1") and lock_line(proj, "b1") is not None
+
+
+def test_unlock_that_leaves_the_lock_removes_nothing(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            return 0, "", ""  # says it passed, changes nothing
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and "git worktree unlock passed but it is still locked" in out
+    assert "now unlocked" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+@pytest.mark.parametrize("answer, said", [
+    ((128, "", "fatal: broken"), "git worktree list failed after the unlock, so the lock cannot be read"),
+    ((0, "", ""), "git no longer lists it after the unlock"),
+])
+def test_unclear_read_after_unlock_removes_nothing(proj, capsys, monkeypatch, answer, said):
+    """F4 of the review: the re-read after the unlock must show the worktree, unlocked."""
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+    unlocked = []
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            unlocked.append(True)
+        elif args[:2] == ("worktree", "list") and unlocked:
+            return answer
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"{said}; nothing removed; the worktree is now unlocked" in out
+    assert wt.exists() and has_branch(proj, "worktree-b1") and lock_line(proj, "b1") is None
+
+
+def test_removal_after_unlock_that_does_not_finish_says_unlocked(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "remove"):
+            return 0, "", ""
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 3 and "removal did not finish" in out
+    assert "the worktree is now unlocked" in out
+    assert wt.exists() and lock_line(proj, "b1") is None
+
+
+def test_list_counts_a_stale_session_lock_as_locked(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert code == 0, out
+    assert f"b1: would release a stale session lock (pid {pid}), then remove" in out
+    assert out.rstrip().splitlines()[-2] == (
+        "count of worktrees: merged and still there 0; no commit of its own 0; unknown 0; "
+        "open PR 0; locked 1; no readable HEAD 0; refused for another reason 0; "
+        "outside the folder 0")
+    assert snapshot(proj) == before and lock_line(proj, "b1") is not None
+
+
+# Loose branches (#378) ---------------------------------------------------------
+
+NO_LOOSE = ("count of loose branches: merged 0; open PR 0; tip differs from its merged PR's head 0; "
+            "PR closed without a merge 0; no PR 0; could not be checked 0")
+
+
+def loose(p, name, commits=1):
+    """A local branch with commits of its own that no worktree holds."""
+    path = p.tmp / ("tmp-" + name)
+    git(p.main, "worktree", "add", "-q", "-b", name, str(path))
+    for i in range(commits):
+        commit_file(path, f"{name}-{i}.txt", f"{i}\n", f"{name} {i}")
+    tip = git(path, "rev-parse", "HEAD").stdout.strip()
+    git(p.main, "worktree", "remove", str(path))
+    return tip
+
+
+def merged_loose(p, name, number):
+    tip = loose(p, name)
+    squash(p, name)
+    p.set_prs(p.prs + [{"number": number, "headRefName": name, "headRefOid": tip}])
+    return tip
+
+
+def test_branches_merged_pr_head_dry_run_then_apply(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete branch feat-a (merged, PR #21)" in out
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE.replace("merged 0", "merged 1")
+    assert snapshot(proj) == before and has_branch(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "branch feat-a deleted (merged, PR #21)" in out
+    assert not has_branch(proj, "feat-a") and has_branch(proj, "main")
+
+
+def test_branches_tip_on_remote_main_is_deleted(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "branch feat-e deleted (no commit of its own, tip is on origin/main)" in out
+    assert not has_branch(proj, "feat-e")
+
+
+def _differs(p):
+    tip = loose(p, "feat-x", commits=2)
+    squash(p, "feat-x")
+    head = git(p.main, "rev-parse", "feat-x~1").stdout.strip()
+    p.set_prs([{"number": 31, "headRefName": "feat-x", "headRefOid": head}])
+    return "tip differs from its merged PR's head: commits after merged PR #31"
+
+
+def _other_base(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 32, "headRefName": "feat-x", "headRefOid": tip, "baseRefName": "release"}])
+    return "no PR: PR #32 was merged into release, not main"
+
+
+def _open(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 33, "headRefName": "feat-x", "headRefOid": tip, "state": "OPEN"}])
+    return "open PR: PR #33 is open"
+
+
+def _closed(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 34, "headRefName": "feat-x", "headRefOid": tip, "state": "CLOSED"}])
+    return "PR closed without a merge: PR #34 was closed without a merge"
+
+
+def _no_pr(p):
+    loose(p, "feat-x")
+    return "no PR: commits of its own and no PR"
+
+
+@pytest.mark.parametrize("case", [_differs, _other_base, _open, _closed, _no_pr],
+                         ids=["differs", "other-base", "open", "closed", "no-pr"])
+def test_branches_kept_with_reason(proj, capsys, case):
+    said = case(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert f"kept: branch feat-x: {said}" in out
+    assert "deleted" not in out and has_branch(proj, "feat-x")
+    verdict = said.split(":")[0]
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE.replace(f"{verdict} 0", f"{verdict} 1")
+
+
+def test_branches_never_lists_held_or_main(proj, capsys):
+    add_worktree(proj.main, "w1")  # no commit of its own: merged if it were loose
+    git(proj.main, "checkout", "-q", "-b", "side")  # the main checkout holds side; main is free
+    for args in (("--branches",), ("--branches", "--apply")):
+        code, out = run_closeout(capsys, proj.main, *args)
+        assert code == 0, out
+        assert "worktree-w1" not in out and "side" not in out and "branch main" not in out
+        assert out.rstrip().splitlines()[-1] == NO_LOOSE
+    assert has_branch(proj, "worktree-w1") and has_branch(proj, "side") and has_branch(proj, "main")
+
+
+def test_branches_gh_fails_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "branch", "feat-e", "main")
+    monkeypatch.setenv("FAKE_GH_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "no branch could be checked and none is deleted" in out
+    assert "kept: branch feat-a: could not be checked: gh failed" in out
+    assert "kept: branch feat-e: could not be checked: gh failed" in out
+    assert "deleted (" not in out
+    assert has_branch(proj, "feat-a") and has_branch(proj, "feat-e")
+
+
+def test_branches_list_that_may_be_cut_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "branch", "feat-e", "main")
+    monkeypatch.setattr(closeout, "PR_LIMIT", 1)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: branch feat-a: could not be checked: the PR list stopped at 1 and may be cut" in out
+    assert "kept: branch feat-e: could not be checked" in out
+    assert "deleted (" not in out
+    assert has_branch(proj, "feat-a") and has_branch(proj, "feat-e")
+
+
+def test_branches_gh_prints_no_list_deletes_nothing(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    Path(os.environ["FAKE_GH_JSON"]).write_text("{}", encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1 and "could not be checked: gh printed no JSON list" in out, out
+    assert has_branch(proj, "feat-e")
+
+
+def test_branches_pr_entry_without_head_deletes_nothing(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    Path(os.environ["FAKE_GH_JSON"]).write_text(
+        json.dumps([{"number": 5, "headRefName": "feat-e", "headRefOid": "", "state": "OPEN",
+                     "baseRefName": "main"}]), encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1 and "kept: branch feat-e: could not be checked: 1 entry(ies)" in out, out
+    assert has_branch(proj, "feat-e")
+
+
+def test_branches_one_failed_delete_goes_on(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    common = Path(git(proj.main, "rev-parse", "--git-common-dir").stdout.strip())
+    if not common.is_absolute():
+        common = proj.main / common
+    (common / "refs" / "heads" / "feat-a.lock").write_text("", encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "branch feat-a: git branch -D failed:" in out
+    assert "branch feat-b deleted (merged, PR #22)" in out
+    assert has_branch(proj, "feat-a") and not has_branch(proj, "feat-b")
+
+
+def test_branches_takes_no_builder(proj, capsys):
+    assert run_closeout(capsys, proj.main, "b1", "--branches")[0] == 2
+    assert run_closeout(capsys, proj.main, "--branches", "--list")[0] == 2
+    assert run_closeout(capsys, proj.main, "--branches", "--branch", "x")[0] == 2
+
+
+def test_list_counts_loose_branches_after_worktrees(proj, capsys):
+    merged_builder(proj, "b1", number=1)
+    merged_loose(proj, "feat-a", 21)
+    _ = loose(proj, "feat-n")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert code == 0, out
+    lines = out.rstrip().splitlines()
+    assert lines[-2] == (
+        "count of worktrees: merged and still there 1; no commit of its own 0; unknown 0; "
+        "open PR 0; locked 0; no readable HEAD 0; refused for another reason 0; "
+        "outside the folder 0")
+    assert lines[-1] == NO_LOOSE.replace("merged 0", "merged 1").replace("no PR 0", "no PR 1")
+    assert "feat-a" not in out and snapshot(proj) == before

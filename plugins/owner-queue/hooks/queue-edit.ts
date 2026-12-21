@@ -1,4 +1,4 @@
-import { answerOf, notesOf, parse } from './parse.ts'
+import { answerOf, notesOf, parse, sessionOf } from './parse.ts'
 
 export type Kind = 'decision' | 'action'
 
@@ -165,7 +165,10 @@ function guard(
 
 export type Added = { text: string; line: number }
 
-/** The file with one new open entry at the top of the kind's section. */
+/**
+ * The file with one new open entry at the top of the kind's section. The entry
+ * must name the session that acts on its answer in a `- Session:` line.
+ */
 export function add(text: string, kind: Kind, block: string): Added {
   const own = block.replaceAll('\r\n', '\n').replace(/^\n+|\s+$/g, '').split('\n')
   if (!/^###\s+\[ \]\s*\S/.test(own[0]))
@@ -204,6 +207,10 @@ export function add(text: string, kind: Kind, block: string): Added {
   if (lines.slice(at + 1, firstEntry).some(line => line.trim() !== ''))
     throw new Error(
       `${heading} holds text between its heading and its first entry: move it by hand first`,
+    )
+  if (sessionOf(made[0]) === undefined)
+    throw new Error(
+      'the block needs a "- Session: <id>" line naming the session that acts on the answer (for a builder\'s park, the manager)',
     )
 
   const eol = lines[0]?.endsWith('\r') ? '\r' : ''

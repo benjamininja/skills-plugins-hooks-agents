@@ -62,8 +62,10 @@ body, next to the `Tier:` line, that gives the reason (for example
 owner sets or removes either. A held ticket is dispatched only on the
 owner's word.
 
-**Dispatch without the owner's word: a trial, 2026-11-28 to 2026-12-12**
-(#300, the owner's buttons of 2026-11-28). The tiers this repository
+**Dispatch without the owner's word: a second trial, 2026-12-21 to 2027-01-04**
+(#300: the owner's buttons of 2026-11-28 for the first run, which ran
+2026-11-28 to 2026-12-12, and the owner's answer of 2026-12-21 to its
+count, Run it again). The tiers this repository
 names for the exception in `session-dispatch`, "Before a dispatch", are
 **low and haiku**. Every condition there applies as written.
 
@@ -75,7 +77,7 @@ names for the exception in `session-dispatch`, "Before a dispatch", are
   marks any that went wrong: the work outgrew its tier, the planner read
   a plan breach, a blocking finding was upheld, or the merge was
   reverted.
-- **After 2026-12-12 this paragraph names no tier**, and every dispatch
+- **After 2027-01-04 this paragraph names no tier**, and every dispatch
   keeps the owner's word again. The planner reports the count on #300 by
   that day and asks the owner by button whether the trial becomes
   standing, runs again or ends. Only a PR on the owner's answer changes

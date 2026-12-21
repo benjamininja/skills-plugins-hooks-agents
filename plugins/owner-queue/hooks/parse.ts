@@ -117,7 +117,9 @@ export function count(items: OwnerItem[], kind: OwnerItem['kind']): number {
 
 /** What still waits on the owner; an answered decision waits on a session. */
 export function summary(items: OwnerItem[]): string | undefined {
-  const answered = items.filter(item => answerOf(item) !== undefined).length
+  const answered = items.filter(
+    item => item.kind === 'decision' && answerOf(item) !== undefined,
+  ).length
   const decisions = count(items, 'decision') - answered
   const actions = count(items, 'action')
   if (decisions + actions + answered === 0) return undefined
@@ -214,26 +216,36 @@ export const OTHER = 'other'
 const how = (key: string) =>
   key === OTHER ? 'typed in' : 'given by a button in'
 
+/**
+ * The entry as a chat message names it: its kind and title, and its Ticket.
+ * No other field, since an agent wrote them and the message is the owner's.
+ */
+const named = (item: OwnerItem): string[] => {
+  const ticket = pick(item, 'ticket')
+
+  return [
+    `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
+    ...(ticket ? [`Ticket: ${ticket}`] : []),
+  ]
+}
+
+/** An answer's lines, without a header. */
+const answered = (item: OwnerItem, chosen: OwnerOption, when?: string) =>
+  [...named(item), `Answer: (${chosen.key}) ${chosen.text}`, ...timed(when)]
+
+/** A comment's lines, without a header. */
+const commented = (item: OwnerItem, text: string, when?: string) =>
+  [...named(item), `Comment: ${text}`, ...timed(when)]
+
 /** The chat message a pressed option sends: the entry and the choice. */
 export function message(
   item: OwnerItem,
   chosen: OwnerOption,
   when?: string,
 ): string {
-  const line = (label: string) => {
-    const value = pick(item, label.toLowerCase())
-
-    return value ? [`${label}: ${value}`] : []
-  }
-
   return [
     `Owner's answer, ${how(chosen.key)} the owner-queue pane.`,
-    `Decision: ${item.title}`,
-    ...line('Ticket'),
-    ...line('Raised'),
-    ...line('Options'),
-    `Answer: (${chosen.key}) ${chosen.text}`,
-    ...timed(when),
+    ...answered(item, chosen, when),
     `It is recorded as the Answer line of this entry in NEEDS-OWNER.md.`,
   ].join('\n')
 }
@@ -328,13 +340,49 @@ export function answerOf(item: OwnerItem): string | undefined {
   return pick(item, 'answer')
 }
 
-const ANSWER = /^\s*[-*]\s+\**Answer\**:/i
+const ANSWER = /^\s*[-*]\s+\**Answer *\**:/i
+
+/**
+ * For each line, true when `parse()` reads it as the file's structure: false
+ * for a fence line of an entry and for every line inside its fenced block.
+ */
+function outsideFences(lines: string[]): boolean[] {
+  let kind: OwnerItem['kind'] | undefined
+  let isInItem = false
+  let isInFence = false
+
+  return lines.map(raw => {
+    const line = raw.replace(/\r$/, '').trimEnd()
+    if (isInItem && line.trim().startsWith(FENCE)) {
+      isInFence = !isInFence
+
+      return false
+    }
+    if (isInFence) return false
+    const section = /^##\s+(.+)$/.exec(line)
+    if (section) {
+      const name = section[1].trim().toLowerCase()
+      kind = name.startsWith('decision')
+        ? 'decision'
+        : name.startsWith('action')
+          ? 'action'
+          : undefined
+      isInItem = false
+    } else if (/^###\s+(?:\[( |x|X)\]\s*)?(.+)$/.test(line)) {
+      isInItem = kind !== undefined
+    }
+
+    return true
+  })
+}
 
 /** The first and one-past-last line of the open item's entry, title included. */
 function span(lines: string[], item: OwnerItem): [number, number] | undefined {
+  const isRead = outsideFences(lines)
   let kind: OwnerItem['kind'] | undefined
   let from = -1
   for (let at = 0; at < lines.length; at++) {
+    if (!isRead[at]) continue
     const line = lines[at].replace(/\r$/, '')
     const section = /^##\s+(.+)$/.exec(line)
     const title = /^###\s+(?:\[ \]\s*)?(.+)$/.exec(line)
@@ -439,16 +487,11 @@ export function comment(
   isCarried = false,
   when?: string,
 ): string {
-  const ticket = pick(item, 'ticket')
-
   return [
     `Owner's comment, typed in the owner-queue pane${
       isCarried ? ' and carried to this session, which raised the entry' : ''
     }. It is a comment, not an answer: the entry stays open.`,
-    `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
-    ...(ticket ? [`Ticket: ${ticket}`] : []),
-    `Comment: ${text}`,
-    ...timed(when),
+    ...commented(item, text, when),
     `It is recorded as a Note line of this entry in NEEDS-OWNER.md, which no agent writes, edits or removes.`,
   ].join('\n')
 }
@@ -457,10 +500,12 @@ export function comment(
 export function tick(text: string, item: OwnerItem): string {
   let kind: OwnerItem['kind'] | undefined
   let isTicked = false
+  const lines = text.split('\n')
+  const isRead = outsideFences(lines)
 
-  return text
-    .split('\n')
-    .map(raw => {
+  return lines
+    .map((raw, at) => {
+      if (!isRead[at]) return raw
       const line = raw.replace(/\r$/, '')
       const section = /^##\s+(.+)$/.exec(line)
       if (section) {
@@ -723,20 +768,15 @@ export function here(done: Committed, mine: string | undefined): Committed {
  * was answered in another session's pane. `given` is the Answer line.
  */
 export function carried(item: OwnerItem, given: string): string {
-  const line = (label: string) => {
-    const value = pick(item, label.toLowerCase())
-
-    return value ? [`${label}: ${value}`] : []
-  }
+  // The pane's own mark is the last; the answer's text may hold one too.
+  const cut = given.lastIndexOf(' | pane')
 
   return [
     `Owner's answer, ${how(
       given.startsWith(`(${OTHER})`) ? OTHER : '',
     )} the owner-queue pane and carried to this session, which raised the entry.`,
-    `${item.kind === 'decision' ? 'Decision' : 'Action'}: ${item.title}`,
-    ...line('Ticket'),
-    ...line('Options'),
-    `Answer: ${given.split(' | pane')[0]}`,
+    ...named(item),
+    `Answer: ${cut < 0 ? given : given.slice(0, cut)}`,
     ...timed(said(given).when),
     `It is recorded as the Answer line of this entry in NEEDS-OWNER.md.`,
   ].join('\n')
@@ -751,19 +791,23 @@ export function carriedDone(names: string[]): string {
 }
 
 /**
- * The one chat message a Submit sends: every answer, every comment, every item
- * marked done.
+ * The one chat message a Submit sends: one header, then every answer, every
+ * comment, every item marked done.
  */
 export function report(done: Committed, when?: string): string {
   return [
-    ...done.answered.map(({ item, chosen }) => message(item, chosen, when)),
-    ...done.noted.map(({ item, text }) => comment(item, text, false, when)),
+    `Owner's Submit in the owner-queue pane${when ? `, ${when}` : ''}. ` +
+      'An answer is recorded as the Answer line of its entry in NEEDS-OWNER.md. ' +
+      'A comment is recorded as a Note line, which no agent writes, edits or removes; ' +
+      'it is not an answer, and its entry stays open.',
+    ...done.answered.map(({ item, chosen }) =>
+      answered(item, chosen, when).join('\n'),
+    ),
+    ...done.noted.map(({ item, text }) => commented(item, text, when).join('\n')),
     ...(done.done.length > 0
       ? [
           [
-            `Marked done by the owner in the owner-queue pane${
-              when ? `, ${when}` : ''
-            }:`,
+            'Marked done:',
             ...done.done.map(item => `- ${reference(item)}`),
           ].join('\n'),
         ]

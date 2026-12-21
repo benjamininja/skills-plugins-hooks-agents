@@ -71,5 +71,18 @@
       "Bash(gh workflow run*)",
       "Bash(gh secret *)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/builder-stop-check/builder-stop-check.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }

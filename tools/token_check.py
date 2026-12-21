@@ -135,10 +135,13 @@ def first_line(text: str) -> str:
 
 
 def error_line(text: str) -> str:
-    """The refusal in git's stderr, which comes after its `To <url>` line; else the first line."""
-    for line in text.splitlines():
-        line = line.strip()
-        if line.startswith("! ") or (line.startswith("remote:") and line[len("remote:"):].strip()):
+    """The refusal in git's stderr: a `! ` line, else a non-empty `remote:` line, else the first line."""
+    lines = [line.strip() for line in text.splitlines()]
+    for line in lines:
+        if line.startswith("! "):
+            return line
+    for line in lines:
+        if line.startswith("remote:") and line[len("remote:"):].strip():
             return line
     return first_line(text)
 

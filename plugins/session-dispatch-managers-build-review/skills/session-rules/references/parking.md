@@ -47,9 +47,10 @@ its title.
    the template): under `## Decisions` for a choice, under `## Actions`
    for work by the owner's hand. Give the evidence, the options with one recommended,
    and what it blocks. Each option stands alone: it says in full what
-   happens, and never refers to another option by its letter. Add
-   `- Session: <id>`, naming the session that acts on the answer, so the
-   answer goes to it. A value the owner pastes goes in code marks, a
+   happens, and never refers to another option by its letter. Every
+   entry carries `- Session: <id>`, naming the session that acts on the
+   answer, so the answer goes to it; the queue CLI refuses an entry
+   without one. A value the owner pastes goes in code marks, a
    command the owner runs in a fenced block, and steps are numbered.
    - The queue's manager writes the main checkout's copy.
    - A builder never writes the queue. Its message to the manager

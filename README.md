@@ -64,7 +64,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/
 │   └── fabric-collection/                      # manifest-only: fabric-authoring/operations/skills (see plugins/README.md)
-└── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active (see hooks/README.md)
+└── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active; builder-stop-check, registered by hand in builders' settings (see hooks/README.md)
 ```
 
 `manifest.json` tracks *membership* (what's in this repo, by category). `vendor-skills.json` tracks *provenance* (upstream repo/commit for vendored skills, plus a `forks[]` list for skills that diverged from a faithful vendor copy) — the two are separate and both authoritative for their own concern.
