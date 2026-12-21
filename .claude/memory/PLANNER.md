@@ -19,12 +19,13 @@ Last state-back: 2026-12-21, the #390 trim of the Current block. Read
 
 ### Saved
 
-2026-12-21T15:20Z, after the Current block trim, by session
+2026-12-21T15:33Z, #376's last three points answered, by session
 d184a7f4-40f5-4e8c-9a89-093e596dcdad (started from the start line after
 the clear of 2026-12-21; the queue entries are re-keyed to it).
-Compacts since the last clear: 0. Current block: 449 lines, of them
-222 in Decided, which empties when state PR #383 merges (881 lines
-before; #390).
+Compacts since the last clear: 0. Current block at the trim: 449
+lines, 25,563 bytes, of them 222 lines in Decided, which empties when
+state PR #383 merges (909 lines, 54,438 bytes before;
+issues/390 issuecomment-7916991010).
 
 **The machine was rebuilt on 2026-12-18.** Every session id, worktree
 and queue entry from before then is gone; the planner's worktree is now
@@ -47,16 +48,16 @@ items below stand as of 2026-11-29 and are read through them.
   by Ben's own session there. The Action is in the queue file, unticked
   at this save. When Ben ticks it: check the files are tracked there and
   note it on #217.
-- **R8, #376 (owner-led), the design session, in progress.** Points 3,
-  4, 7, 2, the organisation (the manager, plus four fixes) and 6 are
-  decided by Ben's buttons (Decided, below). **Next:** point 1 (the
-  planner recommends the manager), then 5 and 8, one button each; their
-  inputs are the analysis (issuecomment-7260737545) and the planners'
-  (issuecomment-7260259870, issuecomment-7260586988). Then
-  Revision 3 of ADR-0015 at the plan gate, and the planner's PR for the
-  ADR, `references/code-review.md` and point 6's line, on Ben's word.
-  Today's one-reviewer rule stands until it merges; the three planners
-  get the merge commit.
+- **R8, #376 (owner-led): all eight points answered** by Ben's buttons
+  (Decided, below; the last three: point 1 issuecomment-7917123089,
+  point 5 issuecomment-7917140731, point 8 with the kept/changed list
+  issuecomment-7917345228). **Next:** the plan gate with Ben for the
+  planner's PR: Revision 3 of ADR-0015, `references/code-review.md`,
+  the review paragraph of `session-rules`, and point 6's `model: opus`
+  in `.claude/agents/pr-code-reviewer.md`; it keeps Ben's word. Today's
+  one-reviewer rule stands until it merges; the three planners get the
+  merge commit; the first ten two-pass PRs are counted with their
+  token cost.
 - **#388 (medium, skills catalog):** vendor the `intent` plugin for
   Dugout Standard, filed on that planner's report of Ben's button; the
   number is sent back. Dispatch keeps Ben's go.
@@ -146,9 +147,7 @@ items below stand as of 2026-11-29 and are read through them.
     #372), #334 (held), #351's build, #262's mod half (held; lift when
     #351's PR merges, issues/262 issuecomment-7257001604; its trigger
     now follows #391), #350 (held), #185 (check its three questions of
-    2026-11-14 before its brief), #343, #344, #347 (held). #324 is still
-    open though PR #348 merged as `7bbe295`: close it or name what is
-    left.
+    2026-11-14 before its brief), #343, #344, #347 (held).
 13. **Owed briefs:** #191, #192 and #203 cite ADR-0018 and take #190's
     leftovers (issues/190 issuecomment-7244329463); #51, #52 and #53
     take the vendored skill updates (Ben chose Hold on #43). A find-out
@@ -189,11 +188,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
   d184a7f4-40f5-4e8c-9a89-093e596dcdad), both unticked at this save:
   Set the auto-compact backstop to 300K (#391); Track the five set-up
   files in dotclaude (#217 B6).
-- On Ben, not in the queue file: his check of the dynasty bot's new
-  token by one bot command (issues/204 issuecomment-7913923792).
+- On Ben, sent to the manager for the queue 2026-12-21 (not yet
+  confirmed in the file): Check the dynasty bot reads GitHub with its
+  new token (#204), by `/cap` in Discord (issues/204
+  issuecomment-7913923792). Next: read the queue file for it.
 - If tools-builder-manager is cleared or restarted, Ben invokes
   `session-dispatch` there again.
-- Coming for Ben by button: #376 points 1, 5 and 8; #379's plugin trim,
+- Coming for Ben: the plan gate of #376's PR (Revision 3); #379's plugin trim,
   which the assistant asks; the goes for #351, #380, #388 and #389, and
   #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the manager: PR #377's `reproof.py` run, then PR #372's builder;
@@ -250,6 +251,12 @@ dugout-standard-builder-manager, recovery-and-research.
 - 2026-12-21, Ben by button in the planner's chat (#376): review is
   organised by the manager, plus four fixes (issuecomment-7916129520);
   point 6, the reviewer is pinned to Opus (issuecomment-7916167652).
+- 2026-12-21, Ben by button in the planner's chat (#376): point 1, the
+  manager reconciles (issuecomment-7917123089); point 5, one merged
+  round (issuecomment-7917140731); point 8, the planner's reading of
+  what holds (issuecomment-7917345228).
+- 2026-12-21: #324 closed as done by PR #348 (`7bbe295`); #390's trim
+  sizes posted (issuecomment-7916991010).
 - 2026-12-21, Ben by button in the planner's chat: `closeout.py` sweeps
   GitHub branches of merged PRs too (#389); standing sessions self-trim,
   plus a weekly sweep (#390).
