@@ -12,19 +12,18 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-21, clear prep on Ben's word. Read
-"After the rebuild" under Next first: it overrides the older items.
+Last state-back: 2026-12-21, after PR #394 opened and #393 was tiered.
+Read "After the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-21T15:47Z, clear prep on Ben's word ("Prepare for a lossless
-clear"), by session d184a7f4-40f5-4e8c-9a89-093e596dcdad (started from
-the start line after the clear of 2026-12-21; the queue entries are
-re-keyed to it). Compacts since the last clear: 0. **A clear is due
-anyway:** PR #377 changed the owner-queue mod, and the manager pulled
-both checkouts to `b29ac4e`. Current block at the #390 trim: 449
+2026-12-21T15:55Z, by session e3bd3d85-94b4-4c3f-abcb-f794077fbced
+(started from the start line after the clear of 2026-12-21; the manager
+is asked to re-key the queue entries to it from
+d184a7f4-40f5-4e8c-9a89-093e596dcdad). Compacts since the last clear:
+0. Current block at the #390 trim: 449
 lines, 25,563 bytes, of them 222 lines in Decided, which empties when
 state PR #383 merges (909 lines, 54,438 bytes before;
 issues/390 issuecomment-7916991010).
@@ -34,8 +33,9 @@ and queue entry from before then is gone; the planner's worktree is now
 the one on this branch. `main` is at `b29ac4e`: PRs #387, #386, #381
 and #377 merged on 2026-12-21.
 
-**First thing after the clear:** the open step is R8's PR (below).
-Then set the tier of #393.
+**First thing after a clear:** PR #394 waits on the manager's document
+review, then on Ben's merge word. The planner's next step of its own is
+the plan gate of the #390, #391 and #393 text PR.
 
 ### Next
 
@@ -58,23 +58,18 @@ items below stand as of 2026-11-29 and are read through them.
   point 5 issuecomment-7917140731, point 8 with the kept/changed list
   issuecomment-7917345228). The plan gate passed, Ben by button, with
   pass two of an auditor-listed PR a fresh run of the same auditor
-  (issuecomment-7917534973). **The text is written and pushed, no PR
-  yet:** branch `docs/review-rev3-376`, head `48423e1`, cut from
-  `99337a4`; eight files; touched tests pass, catalog unchanged
-  (issuecomment-7917726570). **Next, in order:** in this worktree,
-  `git switch docs/review-rev3-376`, `git fetch origin`,
-  `git merge origin/main` (PR #377 merged since the cut; pass the
-  noreply email); push; run `/security-review` on the committed diff;
-  open the PR with a body file (closes nothing; `Refs #376`); switch
-  back to `state/tools-central-planner`. Tell the manager: one document
-  review before Ben's merge word (point 7), and Ben's word is needed
-  (gate text). Today's one-reviewer rule stands until it merges; then
-  the three planners get the merge commit, and the first ten two-pass
-  PRs and ten role PRs are counted with their token cost.
-- **#393 (Tier: unset), filed 2026-12-21 by the Dugout Standard planner
-  on Ben's word:** `session-rules`' builder read form
-  `gh issue view <n> --comments` prints no body when piped. Read it, set
-  its tier, label and milestone, and tell that planner the tier.
+  (issuecomment-7917534973). **PR #394 is open** (`Refs #376`), head
+  `9719ab8` (main merged in; `/security-review`: no findings). The
+  manager has been told: one document review before Ben's merge word
+  (point 7), Ben's word needed (gate text). **Next:** answer the
+  review's findings when the manager posts them. Today's one-reviewer
+  rule stands until it merges; then the three planners get the merge
+  commit, and the first ten two-pass PRs and ten role PRs are counted
+  with their token cost.
+- **#393 (low), set 2026-12-21** (issuecomment-7917914385; the Dugout
+  Standard planner told): one bullet, `session-rules` line 179, the
+  read form in two calls. The planner carries it in the #390/#391 text
+  PR, with no dispatch; the new text is on the ticket.
 - **#388 (medium, skills catalog):** vendor the `intent` plugin for
   Dugout Standard, filed on that planner's report of Ben's button; the
   number is sent back. Dispatch keeps Ben's go.
@@ -87,7 +82,8 @@ items below stand as of 2026-11-29 and are read through them.
   and the personal-assistant sweeps weekly (issuecomment-7916486833).
   This trim was its first step; its sizes are posted
   (issuecomment-7916991010).
-- **#391 (low, the planner's text PR, with #390):** clear by default,
+- **#391 (low, the planner's text PR, with #390 and #393; plan gate
+  with Ben next):** clear by default,
   one compact at most as a bridge, prep at about 200K, re-read after a
   compact. Ben's backstop at 300K is an Action in the queue file; the
   mod's trigger constant gets its own ticket at this PR's plan gate.
@@ -203,15 +199,16 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben, three Actions in the queue file, unticked at this save, each
-  with Session: d184a7f4-40f5-4e8c-9a89-093e596dcdad (after the clear
-  the mod re-keys them; check the queue file for the new id): Check
+  still with Session: d184a7f4-40f5-4e8c-9a89-093e596dcdad; the manager
+  was asked at 15:52Z to re-key them to
+  e3bd3d85-94b4-4c3f-abcb-f794077fbced: Check
   the dynasty bot reads GitHub with its new token (#204, by `/cap`;
   queued by the manager, its report); Set the auto-compact backstop to
   300K (#391); Track the five set-up files in dotclaude (#217 B6).
 - If tools-builder-manager is cleared or restarted, Ben invokes
   `session-dispatch` there again.
-- Coming for Ben: his merge word on #376's PR (Revision 3), once it is
-  opened and reviewed; #379's plugin trim,
+- Coming for Ben: his merge word on PR #394 (#376, Revision 3), once
+  the manager's document review is in; #379's plugin trim,
   which the assistant asks; the goes for #351, #380, #388 and #389, and
   #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the manager: PR #372's builder (takes main in);
@@ -262,6 +259,9 @@ dugout-standard-builder-manager, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-21, the planner: #393 is low, carried in the #390/#391 text
+  PR; the `--json` refusal is Dugout-Standard-App's to find
+  (issues/393 issuecomment-7917914385). PR #394 opened for #376.
 - 2026-12-21: PRs #387, #386 and #381 merged as `92f5501`, `545d934`
   and `99337a4`, on Ben's buttons in the manager's chat (pull/386
   issuecomment-7915313303); #385 and #378 are closed. PR #377 (#346)
