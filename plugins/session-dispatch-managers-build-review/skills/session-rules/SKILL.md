@@ -596,17 +596,26 @@ No wait in minutes is written here: a project's default waits come out
 of its own measurements, on the owner's button.
 
 **The code review.** Before it posts the re-proof of a builder's PR that
-touches code (or, where the repo's ruleset asks, only rule or skill
-text), the manager starts a read-only reviewer with a packet,
-and posts what it finds. One reviewer reads a PR, never two. For
-blocking findings one round follows: the builder answers each once
-(fixed at a commit, or disputed with a reason), a fresh reviewer
-re-checks, and the manager decides each one still open, asking the
-planner on a design question. Only when they disagree does it
-go to the owner, as a Decision. Green then has one more item: no
-blocking finding the manager upheld is still open. Findings that are not
-blocking are posted once, get no answer round and never hold a merge. Read
-`references/code-review.md` for which PRs, the packet, the effort per
+touches code or gate text (or, where the repo's ruleset asks, only
+other rule or skill text), the manager starts a read-only reviewer with
+a packet, and posts what it finds. A planner's or a manager's own PR
+that changes rule text gets one document review before the owner's
+merge question, and the other role rules its findings. One pass by
+default. Two fresh passes, cold and started together, when the
+ticket's tier is high, the PR is 600 lines or more, the ticket carries
+a `Review: two` line, or the owner says so (a document review only by
+the line or the owner's word); only the owner drops the
+second pass, for one named PR. The manager merges both passes into
+one list and rules each finding against the code. For blocking
+findings one round follows: the builder answers each once (fixed at a
+commit, or disputed with a reason), a fresh reviewer re-checks, and the
+manager decides each one still open, asking the planner on a design
+question. Only when they disagree does it go to the owner, as a
+Decision; a product choice goes to the planner for the owner. Green
+then has one more item: no blocking finding the manager upheld is
+still open. Findings that are not blocking are posted once, get no
+answer round and never hold a merge. Read `references/code-review.md`
+for which PRs, two passes and the bypass, the packet, the effort per
 tier, the finding classes and the record.
 
 ## Messages between sessions
