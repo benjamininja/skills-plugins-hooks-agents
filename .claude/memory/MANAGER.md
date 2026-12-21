@@ -45,13 +45,15 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
    Python 3.15.** Filed 2026-12-21. Dry run passed (`t385-py315`, base
    `f21d444`); Ben's go by button, "Go, after release" (issues/385
    issuecomment-7913099570). The brief carries the #363 line (8 of 10).
-   **Held by the planner** until it sends Ben's answer on R4. `tools/reproof.py` fails on this machine's Python
+   **Held by the planner:** Ben's R4 answer is to redo the #204 switch
+   first; the planner sends the release after Ben's redo and its live
+   check on #204. `tools/reproof.py` fails on this machine's Python
    3.15.3, so **no re-proof runs until its PR merges**. Ask Ben's go for
    the dispatch; the PR keeps Ben's word (a workflow file and the
    re-proof script).
 4. **R4, before the first builder:** the rebuild lost both credentials
-   of #204 (issues/204 issuecomment-7912287588). The planner asks Ben
-   whether the redo comes before the first builder, and sends his answer.
+   of #204 (issues/204 issuecomment-7912287588). Ben, in the planner's
+   chat: redo first. The planner gives Ben the steps and posts the check.
 5. **R5, the open PRs:**
    - **PR #381** (#378) at `5dbd6a8`: CI green, `CLEAN`, review at high
      with no blocking finding (pull/381 issuecomment-7260809604). Ready
@@ -91,7 +93,8 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
 ### Waiting
 
 - On Ben: nothing in the queue.
-- On the planner: Ben's answer on R4, which releases #385.
+- On the planner: the release of #385, after Ben's #204 redo and its
+  live check.
 - Coming later for Ben: the merge word for PR #381; the go for each
   dispatch from 2026-12-21.
 - On the planner: #295's new plan;
