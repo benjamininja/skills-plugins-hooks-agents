@@ -19,7 +19,7 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T16:00Z, after R5, by session
+2026-12-21T16:30Z, after R7, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
 the clear of 2026-12-20). Compacts since the last clear: 1.
 
@@ -88,8 +88,14 @@ items below it stand as of 2026-11-29 and are read through it.**
   and (c) #262's re-measure both take the window 2026-12-21 to
   2027-01-04 on Ben's buttons (issues/317 issuecomment-7914791072,
   issues/262 issuecomment-7915005114); see Reads and checks due.
-- **R7, to decide with Ben:** where the owner's untracked set-up files
-  are kept, so a rebuild can't lose them (#217, B6).
+- **R7, decided 2026-12-21:** Ben chose by button to track the five
+  set-up files (dispatch-projects.json, statusline.ps1, and this
+  project's dispatch.json, builders.settings.json, settings.local.json)
+  and dotclaude's 10 uncommitted lines in dotclaude, by Ben's own
+  session there (issues/217 issuecomment-7915545188). The ready Action
+  went to the manager for the queue (queued, not yet confirmed). Next:
+  check the Action is in the queue file; when Ben ticks it, check the
+  files are tracked there and note it on #217.
 - **R8:** then #376 from point 7, and the planner's text PR (6a).
 
 1. **#111 (high): dispatched on 2026-11-29 as `t111-askplanner`,**
@@ -550,11 +556,14 @@ is a hand step for Ben, not a thing to try again.
 
 ### Waiting
 
-- On Ben: nothing. If tools-builder-manager is cleared or
+- On Ben: the Action Track the five set-up files in dotclaude (#217
+  B6), Session: 7bdc81d9-a799-44f5-8a46-64aae3499c6b, sent to the
+  manager for the queue; the merge words for PRs #386 and #381, asked
+  in the manager's chat. If tools-builder-manager is cleared or
   restarted, he invokes `session-dispatch` there again.
-- Coming later for Ben: the merge word for PR #381; the steps of R4; the
-  buttons of R6, R7 and #376 (points 7, 2, 6, 1, 5, 8); #379's plugin
-  trim, which the assistant asks; the goes for #351 and #380.
+- Coming later for Ben: the buttons of #376 (points 7, 2, 6, 1, 5, 8);
+  #379's plugin trim, which the assistant asks; the goes for #351 and
+  #380; the Jan 4 buttons (#300, #262).
 - On the manager: #289's timing table and #368's timings;
   the count of the ten briefs on #363 (7 of 10 at 2026-11-29).
 - On the dynasty planner: its reads of PR #372 and of #351's PR.
@@ -667,6 +676,8 @@ dugout-standard-builder-manager, recovery-and-research.
   2026-12-21 to 2027-01-04 (issues/317 issuecomment-7914791072).
 - 2026-12-21, Ben by button: #262's re-measure takes the same window
   (issues/262 issuecomment-7915005114).
+- 2026-12-21, Ben by button: #217 B6, the set-up files are tracked in
+  dotclaude (issues/217 issuecomment-7915545188).
 
 - 2026-12-20, Ben in the planner's chat: the CI of this repository moves
   to Python 3.15, so long as it causes no trouble on GitHub (R3; its
