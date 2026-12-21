@@ -12,37 +12,42 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-21, the #390 trim of the Current block. Read
+Last state-back: 2026-12-21, clear prep on Ben's word. Read
 "After the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-21T15:33Z, #376's last three points answered, by session
-d184a7f4-40f5-4e8c-9a89-093e596dcdad (started from the start line after
-the clear of 2026-12-21; the queue entries are re-keyed to it).
-Compacts since the last clear: 0. Current block at the trim: 449
+2026-12-21T15:47Z, clear prep on Ben's word ("Prepare for a lossless
+clear"), by session d184a7f4-40f5-4e8c-9a89-093e596dcdad (started from
+the start line after the clear of 2026-12-21; the queue entries are
+re-keyed to it). Compacts since the last clear: 0. **A clear is due
+anyway:** PR #377 changed the owner-queue mod, and the manager pulled
+both checkouts to `b29ac4e`. Current block at the #390 trim: 449
 lines, 25,563 bytes, of them 222 lines in Decided, which empties when
 state PR #383 merges (909 lines, 54,438 bytes before;
 issues/390 issuecomment-7916991010).
 
 **The machine was rebuilt on 2026-12-18.** Every session id, worktree
 and queue entry from before then is gone; the planner's worktree is now
-the one on this branch. `main` is at `99337a4`: PRs #387, #386 and #381
-merged on 2026-12-21.
+the one on this branch. `main` is at `b29ac4e`: PRs #387, #386, #381
+and #377 merged on 2026-12-21.
+
+**First thing after the clear:** the open step is R8's PR (below).
+Then set the tier of #393.
 
 ### Next
 
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **R5, the merge order, handed to the manager:** #386 and #381 have
-  merged (`545d934`, `99337a4`). Next, the manager's: PR #377 (#346) at
-  `7cd0767`, CI green and clean, its `reproof.py` run, then Ben's word;
-  then PR #372 (#111) at `3516fd2`, conflicting: its builder takes main
-  in after #377, on Ben's go, tier high. Merge words are Ben's in the
-  manager's chat. Next for the planner: plan #295 again once #372 is in.
+- **R5, the merge order, handed to the manager:** #386, #381 and #377
+  have merged (`545d934`, `99337a4`, `b29ac4e`; pull/377
+  issuecomment-7917689308). Next, the manager's: PR #372 (#111) at
+  `3516fd2`, conflicting: its builder takes main in, on Ben's go, tier
+  high. Merge words are Ben's in the manager's chat. Next for the
+  planner: plan #295 again once #372 is in.
 - **R7, #217 B6** (issues/217 issuecomment-7915545188): the five set-up
   files and dotclaude's 10 uncommitted lines are tracked in dotclaude,
   by Ben's own session there. The Action is in the queue file, unticked
@@ -51,13 +56,25 @@ items below stand as of 2026-11-29 and are read through them.
 - **R8, #376 (owner-led): all eight points answered** by Ben's buttons
   (Decided, below; the last three: point 1 issuecomment-7917123089,
   point 5 issuecomment-7917140731, point 8 with the kept/changed list
-  issuecomment-7917345228). **Next:** the plan gate with Ben for the
-  planner's PR: Revision 3 of ADR-0015, `references/code-review.md`,
-  the review paragraph of `session-rules`, and point 6's `model: opus`
-  in `.claude/agents/pr-code-reviewer.md`; it keeps Ben's word. Today's
-  one-reviewer rule stands until it merges; the three planners get the
-  merge commit; the first ten two-pass PRs are counted with their
-  token cost.
+  issuecomment-7917345228). The plan gate passed, Ben by button, with
+  pass two of an auditor-listed PR a fresh run of the same auditor
+  (issuecomment-7917534973). **The text is written and pushed, no PR
+  yet:** branch `docs/review-rev3-376`, head `48423e1`, cut from
+  `99337a4`; eight files; touched tests pass, catalog unchanged
+  (issuecomment-7917726570). **Next, in order:** in this worktree,
+  `git switch docs/review-rev3-376`, `git fetch origin`,
+  `git merge origin/main` (PR #377 merged since the cut; pass the
+  noreply email); push; run `/security-review` on the committed diff;
+  open the PR with a body file (closes nothing; `Refs #376`); switch
+  back to `state/tools-central-planner`. Tell the manager: one document
+  review before Ben's merge word (point 7), and Ben's word is needed
+  (gate text). Today's one-reviewer rule stands until it merges; then
+  the three planners get the merge commit, and the first ten two-pass
+  PRs and ten role PRs are counted with their token cost.
+- **#393 (Tier: unset), filed 2026-12-21 by the Dugout Standard planner
+  on Ben's word:** `session-rules`' builder read form
+  `gh issue view <n> --comments` prints no body when piped. Read it, set
+  its tier, label and milestone, and tell that planner the tier.
 - **#388 (medium, skills catalog):** vendor the `intent` plugin for
   Dugout Standard, filed on that planner's report of Ben's button; the
   number is sent back. Dispatch keeps Ben's go.
@@ -68,7 +85,8 @@ items below stand as of 2026-11-29 and are read through them.
 - **#390 (low, the planner's text PR):** a role self-trims its Current
   block to a budget at every clear, with a measured baseline in Saved,
   and the personal-assistant sweeps weekly (issuecomment-7916486833).
-  This trim is its first step; its before and after sizes go on #390.
+  This trim was its first step; its sizes are posted
+  (issuecomment-7916991010).
 - **#391 (low, the planner's text PR, with #390):** clear by default,
   one compact at most as a bridge, prep at about 200K, re-read after a
   compact. Ben's backstop at 300K is an Action in the queue file; the
@@ -184,20 +202,19 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben, in the queue file (Session:
-  d184a7f4-40f5-4e8c-9a89-093e596dcdad), both unticked at this save:
-  Set the auto-compact backstop to 300K (#391); Track the five set-up
-  files in dotclaude (#217 B6).
-- On Ben, sent to the manager for the queue 2026-12-21 (not yet
-  confirmed in the file): Check the dynasty bot reads GitHub with its
-  new token (#204), by `/cap` in Discord (issues/204
-  issuecomment-7913923792). Next: read the queue file for it.
+- On Ben, three Actions in the queue file, unticked at this save, each
+  with Session: d184a7f4-40f5-4e8c-9a89-093e596dcdad (after the clear
+  the mod re-keys them; check the queue file for the new id): Check
+  the dynasty bot reads GitHub with its new token (#204, by `/cap`;
+  queued by the manager, its report); Set the auto-compact backstop to
+  300K (#391); Track the five set-up files in dotclaude (#217 B6).
 - If tools-builder-manager is cleared or restarted, Ben invokes
   `session-dispatch` there again.
-- Coming for Ben: the plan gate of #376's PR (Revision 3); #379's plugin trim,
+- Coming for Ben: his merge word on #376's PR (Revision 3), once it is
+  opened and reviewed; #379's plugin trim,
   which the assistant asks; the goes for #351, #380, #388 and #389, and
   #389's first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #377's `reproof.py` run, then PR #372's builder;
+- On the manager: PR #372's builder (takes main in);
   #289's timing table and #368's timings; the count of the ten briefs
   on #363. The worktree `trial-again-300` (PR #387 merged) is left for
   the manager's closeout or Ben's word.
@@ -247,7 +264,12 @@ dugout-standard-builder-manager, recovery-and-research.
 
 - 2026-12-21: PRs #387, #386 and #381 merged as `92f5501`, `545d934`
   and `99337a4`, on Ben's buttons in the manager's chat (pull/386
-  issuecomment-7915313303); #385 and #378 are closed.
+  issuecomment-7915313303); #385 and #378 are closed. PR #377 (#346)
+  merged as `b29ac4e` on Ben's word (pull/377 issuecomment-7917689308,
+  the manager's report).
+- 2026-12-21, Ben by button in the planner's chat (#376): the plan gate
+  of Revision 3 passed, pass two of an auditor-listed PR is a fresh run
+  of the same auditor (issuecomment-7917534973).
 - 2026-12-21, Ben by button in the planner's chat (#376): review is
   organised by the manager, plus four fixes (issuecomment-7916129520);
   point 6, the reviewer is pinned to Opus (issuecomment-7916167652).
