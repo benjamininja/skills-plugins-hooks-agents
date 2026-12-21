@@ -35,14 +35,15 @@ Ben invoked `session-dispatch`. #385 dispatched, PR #386 merged
 (`545d934`), PR #381 merged (`99337a4`), builder closed out, both
 checkouts at `99337a4`. PR #377 re-proved Green (pull/377 issuecomment-7917670174) and merged as
 `b29ac4e` on Ben's word; both checkouts at `b29ac4e`; `main`'s run at
-`b29ac4e` was in progress at the merge (read it). **Next:** #372: Ben's go given
+`b29ac4e` green (run 50837328625). **Next:** #372: Ben's go given
 (issues/111 issuecomment-7917756182); builder `t111-askplanner`
 dispatched; on its green report: new code review (high), `tools/reproof.py`,
 the dynasty planner's read, Ben's merge word. Then #392.
 **Also:** PR #394 (#376, ADR-0015 Revision 3; the planner's own gate PR)
 at `9719ab8`: one document review (low) running from detached worktree
-`review-394`, on the planner's point 7; the planner answers its
-findings; then Ben's merge word for that head.
+`review-394`: no blocking, F1-F5 advisory (pull/394
+issuecomment-7918012812); the planner answers; Green again at the head;
+then Ben's merge word. Remove `review-394` after.
 
 The order is "After the rebuild" in the planner's state (R1 to R8).
 
@@ -133,7 +134,6 @@ The order is "After the rebuild" in the planner's state (R1 to R8).
   the reviewer-limits text (issues/363 issuecomment-7259067509). Until
   that merges, a ticket read by a reviewer is recorded as a stray and
   holds no merge.
-- **Read due:** `main`'s `test` run at `b29ac4e` (run 50837328625).
 
 ### In flight
 
@@ -146,7 +146,7 @@ its state-back on #385 stands. #363 trial: it did not stop at the review.
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `3516fd2` | builder `t111-askplanner` at work |
-| #394 | #376 | `9719ab8` | document review running; then Ben's word |
+| #394 | #376 | `9719ab8` | the planner's answer to F1-F5; then Ben's word |
 | #383 | planner state | draft | not for merge or re-proof |
 
 Leftover worktrees (`closeout.py <main checkout> --list`, 2026-12-20):
