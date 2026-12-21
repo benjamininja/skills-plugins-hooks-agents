@@ -19,7 +19,7 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T16:30Z, after R7, by session
+2026-12-21T17:15Z, during R8, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
 the clear of 2026-12-20). Compacts since the last clear: 1. **A clear is due at the next
 boundary:** the manager's closeout notice of 2026-12-21 says #381
@@ -101,7 +101,24 @@ items below it stand as of 2026-11-29 and are read through it.**
   went to the manager for the queue (queued, not yet confirmed). Next:
   check the Action is in the queue file; when Ben ticks it, check the
   files are tracked there and note it on #217.
-- **R8:** then #376 from point 7, and the planner's text PR (6a).
+- **R8, in progress 2026-12-21: #376.** Point 7 decided, Ben by
+  button: option 3, role PRs also get one light review
+  (issuecomment-7915792512). Point 2 decided: A, same packet, both
+  passes together, bar on `--comments` (issuecomment-7915964317).
+  **Paused on Ben's wider question:** who organises review (each
+  manager, or a reviewing offshoot of the manager per planner scope,
+  where Ben leans). Views posted: the Tools planner's
+  (issuecomment-7916038563: a review lead that starts fresh subagents,
+  as a trial); the dynasty planner's (issuecomment-7916023749: keep
+  fresh subagents in the manager; fixed short finding form, recurring
+  rulings into the ruleset, the other role rules a role PR; dynasty
+  had 2 builder reviews from 2026-11-30 to 2026-12-21). **Waiting:**
+  the Dugout Standard planner's view, asked 2026-12-21. Then one
+  button to Ben; then points 6, 1, 5, 8; then the planner's text PR
+  (6a).
+- **#388 filed 2026-12-21** (medium, skills catalog): vendor the intent
+  plugin for Dugout Standard, on that planner's report of Ben's button.
+  Number sent back. Dispatch keeps Ben's go.
 
 1. **#111 (high): dispatched on 2026-11-29 as `t111-askplanner`,**
    after PR #348 merged as `7bbe295`. It is the one writer on the
@@ -571,6 +588,8 @@ is a hand step for Ben, not a thing to try again.
 - On the manager: #289's timing table and #368's timings;
   the count of the ten briefs on #363 (7 of 10 at 2026-11-29).
 - On the dynasty planner: its reads of PR #372 and of #351's PR.
+- On the Dugout Standard planner: its view on who organises review,
+  for #376, asked 2026-12-21.
 
 ### Peers
 
@@ -680,6 +699,8 @@ dugout-standard-builder-manager, recovery-and-research.
   2026-12-21 to 2027-01-04 (issues/317 issuecomment-7914791072).
 - 2026-12-21, Ben by button: #262's re-measure takes the same window
   (issues/262 issuecomment-7915005114).
+- 2026-12-21, Ben by button: #376 point 7, option 3
+  (issuecomment-7915792512); point 2, A (issuecomment-7915964317).
 - 2026-12-21, Ben by button: #217 B6, the set-up files are tracked in
   dotclaude (issues/217 issuecomment-7915545188).
 
