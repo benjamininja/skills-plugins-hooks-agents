@@ -3,8 +3,9 @@ import type { EngineInterface, Register, RenderSurface } from 'claude-code'
 
 import type {
   OwnerAnswers,
-  OwnerAsk,
-  OwnerAsks,
+  OwnerBring,
+  OwnerBrings,
+  OwnerBrought,
   OwnerComments,
   OwnerHeld,
   OwnerItem,
@@ -86,11 +87,18 @@ const HALF =
 const ANSWERS = 'answers'
 const NOTES = 'notes'
 const LOGGED = 'logged'
-/** Ask planner requests, one record per planner session id (#111). */
-const ASK = 'ask:'
+/** Bring to chat requests, one record per receiving session id (#111). */
+const BRING = 'bring:'
 /** The outer key of a request no registered planner can take yet. */
 const HELD = 'held'
 const PLANNERS = 'planners'
+/** What the pane draws on an entry with a Bring to chat request. */
+const BROUGHT: Record<OwnerBrought, string> = {
+  brought: 'Brought to chat',
+  away: 'Waiting for its session',
+  sent: 'Sent to the planner',
+  held: 'Waiting for the planner',
+}
 const ROLE_HINT = 'type /owner role planner in the planner\'s chat'
 
 /**
@@ -104,7 +112,7 @@ const PATHED = [
   ANSWERS,
   NOTES,
   LOGGED,
-  ASK,
+  BRING,
   PLANNERS,
 ] as const
 
@@ -588,6 +596,25 @@ async function shift<T>(
 }
 
 /**
+ * Bring to chat requests sent to a session because an entry's `Session:` line
+ * names it move to its new id at a clear, as that line does. A request sent
+ * to the planner stays: the registration does not move.
+ */
+async function follow($: EngineInterface, from: string, to: string): Promise<void> {
+  const was = await kept<OwnerBrings>($, `${BRING}${from}`, {})
+  const moving = Object.entries(was).filter(([, one]) => one.isNamed === true)
+  if (moving.length === 0) return
+  const left = Object.fromEntries(Object.entries(was).filter(([, one]) => one.isNamed !== true))
+  await $.store.set(`${BRING}${to}`, {
+    ...(await kept<OwnerBrings>($, `${BRING}${to}`, {})),
+    ...Object.fromEntries(moving),
+  })
+  await (Object.keys(left).length === 0
+    ? $.store.delete(`${BRING}${from}`)
+    : $.store.set(`${BRING}${from}`, left))
+}
+
+/**
  * After a `/clear`: at the first read where `$.session.id()` answers an id
  * other than the one the clear ended, the records of the old id move to the
  * new one and each queue's `Session:` lines that name the old id are
@@ -628,6 +655,7 @@ async function rekey($: EngineInterface): Promise<void> {
     await shift<string[]>($, 'done', from, to, [], (into, was) => [
       ...new Set([...into, ...was]),
     ])
+    await follow($, from, to)
     await moveStartLine($, from, to)
     let count = 0
     let left = 0
@@ -834,14 +862,14 @@ async function plannerOf(
   return Object.entries(all).find(([key]) => sameFile(pathOf(key), file))?.[1]
 }
 
-/** Every Ask planner record's store key; without a key list, held and this session's. */
-async function askKeys($: EngineInterface): Promise<string[]> {
+/** Every Bring to chat record's store key; without a key list, held and this session's. */
+async function bringKeys($: EngineInterface): Promise<string[]> {
   try {
-    return (await $.store.keys()).filter(key => key.startsWith(ASK))
+    return (await $.store.keys()).filter(key => key.startsWith(BRING))
   } catch {
     const mine = await me($)
 
-    return [`${ASK}${HELD}`, ...(mine === undefined ? [] : [`${ASK}${mine}`])]
+    return [`${BRING}${HELD}`, ...(mine === undefined ? [] : [`${BRING}${mine}`])]
   }
 }
 
@@ -865,8 +893,9 @@ function placeOf(items: OwnerItem[], item: OwnerItem): string {
 /**
  * `/owner role <kind>`: `planner` registers this session as the planner of
  * the queue it reads as its own, in place of any earlier one, and takes
- * every request for that queue that waits elsewhere (held, or under an
- * earlier planner). Any other kind registers nothing.
+ * every request for that queue that waits for a planner (held, or under an
+ * earlier planner), never one sent to the session an entry names. Any other
+ * kind registers nothing.
  */
 async function enlist($: EngineInterface, kind: string): Promise<string> {
   if (kind.toLowerCase() !== 'planner') {
@@ -884,14 +913,14 @@ async function enlist($: EngineInterface, kind: string): Promise<string> {
   )
   now[`${file}|planner`] = { id: mine, at: await stamp($) }
   await $.store.set(PLANNERS, now)
-  const into = `${ASK}${mine}`
-  const taken: OwnerAsks = {}
-  for (const key of await askKeys($)) {
+  const into = `${BRING}${mine}`
+  const taken: OwnerBrings = {}
+  for (const key of await bringKeys($)) {
     if (key === into) continue
-    const was = await kept<OwnerAsks>($, key, {})
-    const left: OwnerAsks = {}
+    const was = await kept<OwnerBrings>($, key, {})
+    const left: OwnerBrings = {}
     for (const [place, one] of Object.entries(was)) {
-      if (!sameFile(pathOf(place), file)) {
+      if (one.isNamed === true || !sameFile(pathOf(place), file)) {
         left[place] = one
         continue
       }
@@ -904,7 +933,7 @@ async function enlist($: EngineInterface, kind: string): Promise<string> {
       : $.store.set(key, left))
   }
   if (Object.keys(taken).length > 0)
-    await $.store.set(into, { ...(await kept<OwnerAsks>($, into, {})), ...taken })
+    await $.store.set(into, { ...(await kept<OwnerBrings>($, into, {})), ...taken })
   const text = `This session is now the planner of ${file}. Type /owner role planner again after a /clear.`
   $.ui.toast(
     `Registered as the planner${Object.keys(taken).length > 0 ? `; ${Object.keys(taken).length} waiting request(s) taken` : ''}`,
@@ -914,19 +943,25 @@ async function enlist($: EngineInterface, kind: string): Promise<string> {
 }
 
 /**
- * The Ask planner button: a request for the entry goes into the store under
- * the planner's session id, or under `held` when no planner is registered.
+ * The Bring to chat button: a request for the entry goes into the store under
+ * the id of the session its `Session:` line names, unless the roster draws
+ * that session as not running (`isDown`, the test Submit's hold uses); then
+ * under the planner's id, or under `held` when no planner is registered.
  * Nothing is written to the queue file, and nothing waits for Submit.
  */
-async function askPlanner($: EngineInterface, item: OwnerItem): Promise<void> {
+async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
   const file = item.queue ?? (await source($)).file
-  const planner = await plannerOf($, file)
-  const into = `${ASK}${planner?.id ?? HELD}`
+  const { value: known = NO_ROSTER } = await $.state.get(rosterRef)
+  const named = sessionOf(item)
+  const namedRow = known.sessions.find(session => session.id === named)
+  const isNamed = named !== undefined && !(namedRow !== undefined && isDown(namedRow.seen))
+  const planner = isNamed ? undefined : await plannerOf($, file)
+  const into = `${BRING}${isNamed ? named : (planner?.id ?? HELD)}`
   const place = at(item, file)
   // One request per entry: a press again replaces any earlier one.
-  for (const key of await askKeys($)) {
+  for (const key of await bringKeys($)) {
     if (key === into) continue
-    const was = await kept<OwnerAsks>($, key, {})
+    const was = await kept<OwnerBrings>($, key, {})
     if (was[place] === undefined) continue
     const left = { ...was }
     delete left[place]
@@ -935,34 +970,52 @@ async function askPlanner($: EngineInterface, item: OwnerItem): Promise<void> {
       : $.store.set(key, left))
   }
   const { day, time } = await clock($)
-  const one: OwnerAsk = { kind: item.kind, title: item.title, time: `${day} ${time.slice(0, 5)}` }
-  await $.store.set(into, { ...(await kept<OwnerAsks>($, into, {})), [place]: one })
-  const { value: known = NO_ROSTER } = await $.state.get(rosterRef)
+  const one: OwnerBring = {
+    kind: item.kind,
+    title: item.title,
+    time: `${day} ${time.slice(0, 5)}`,
+    ...(isNamed ? { isNamed: true } : {}),
+  }
+  await $.store.set(into, { ...(await kept<OwnerBrings>($, into, {})), [place]: one })
   const row = known.sessions.find(session => session.id === planner?.id)
+  const why =
+    named === undefined
+      ? 'the entry names no session'
+      : `the entry's session is ${namedRow?.seen ?? 'not running'}`
   $.ui.toast(
-    planner === undefined
-      ? `Held for the planner: no planner is registered for this queue; ${ROLE_HINT}`
-      : row !== undefined && isDown(row.seen)
-        ? `Held for the planner: its session is ${row.seen}; it is sent when that session reads the queue again`
-        : 'Sent to the planner',
+    isNamed
+      ? named === (await me($))
+        ? 'Brought to this chat'
+        : `Brought to the chat of ${namedRow?.name ?? `session ${named}`}`
+      : planner === undefined
+        ? `Held for the planner (${why}): no planner is registered for this queue; ${ROLE_HINT}`
+        : row !== undefined && isDown(row.seen)
+          ? `Held for the planner (${why}): its session is ${row.seen}; it is sent when that session reads the queue again`
+          : `Sent to the planner: ${why}`,
   )
   await refresh($)
 }
 
-/** By item key, each entry with a request: held, or sent to a running planner. */
-async function askedOf(
+/**
+ * By item key, each entry with a request: `brought` to the running session
+ * it names, `away` while that session is not running, `sent` to a running
+ * planner, or `held` for a planner.
+ */
+async function bringsOf(
   $: EngineInterface,
   items: OwnerItem[],
-): Promise<Record<string, 'held' | 'sent'>> {
+): Promise<Record<string, OwnerBrought>> {
   const { value: known = NO_ROSTER } = await $.state.get(rosterRef)
-  const out: Record<string, 'held' | 'sent'> = {}
-  for (const key of await askKeys($)) {
-    const id = key.slice(ASK.length)
+  const out: Record<string, OwnerBrought> = {}
+  for (const key of await bringKeys($)) {
+    const id = key.slice(BRING.length)
     const row = known.sessions.find(session => session.id === id)
-    const isHeld = id === HELD || (row !== undefined && isDown(row.seen))
-    for (const place of Object.keys(await kept<OwnerAsks>($, key, {}))) {
+    const isUp = id !== HELD && !(row !== undefined && isDown(row.seen))
+    for (const [place, one] of Object.entries(await kept<OwnerBrings>($, key, {}))) {
       const item = itemOf(items, place)
-      if (item !== undefined) out[keyOf(item)] = isHeld ? 'held' : 'sent'
+      if (item === undefined) continue
+      out[keyOf(item)] =
+        one.isNamed === true ? (isUp ? 'brought' : 'away') : isUp ? 'sent' : 'held'
     }
   }
 
@@ -970,7 +1023,7 @@ async function askedOf(
 }
 
 /**
- * The text of each Ask planner prompt this copy is submitting, and what the
+ * The text of each Bring to chat prompt this copy is submitting, and what the
  * mod's `classic.UserPromptSubmit` hook hands the model beside it: the quoted
  * entry and the mod's instructions, which are not the owner's words.
  */
@@ -1027,7 +1080,7 @@ function briefing(item: OwnerItem, place: string, penned: string[]): string {
       : 'Its two options are labelled exactly "Mark done" and "Keep open".'
 
   return [
-    `owner-queue: the owner pressed Ask planner on entry ${place} of the queue ${labelOf(item.queue ?? own ?? FILE)}. The request line above is the owner's; this block is the owner-queue mod's.`,
+    `owner-queue: the owner pressed Bring to chat on entry ${place} of the queue ${labelOf(item.queue ?? own ?? FILE)}. The request line above is the owner's; this block is the owner-queue mod's.`,
     '1. Read the entry\'s Note lines below and the comments on its ticket first.',
     '2. Work the entry through with the owner in AskUserQuestion pop-ups. Above each question put a short summary, the pros, the cons, then the recommendation.',
     `3. End on one final question, asked alone in its AskUserQuestion call and single-select, with the header "${place}". ${final} Give no other question that header.`,
@@ -1041,7 +1094,8 @@ function briefing(item: OwnerItem, place: string, penned: string[]): string {
 let isPicking = false
 
 /**
- * The planner's copy: each request under this session's id that was not yet
+ * The receiving copy (the named session's, or the planner's): each request
+ * under this session's id that was not yet
  * sent becomes one prompt. A request whose entry is no longer open is
  * dropped. An entry whose Session id the copy is still re-keying waits.
  */
@@ -1055,16 +1109,16 @@ async function pickup(
   try {
     const mine = await me($)
     if (mine === undefined) return
-    const key = `${ASK}${mine}`
-    const held = await kept<OwnerAsks>($, key, {})
+    const key = `${BRING}${mine}`
+    const held = await kept<OwnerBrings>($, key, {})
     const now = { ...held }
-    const due: { item: OwnerItem; place: string; one: OwnerAsk }[] = []
+    const due: { item: OwnerItem; place: string; one: OwnerBring }[] = []
     for (const [place, one] of Object.entries(held)) {
       if (one.isSent) continue
       const item = itemOf(items, place)
       if (item === undefined) {
         delete now[place]
-        $.ui.toast(`Ask planner: ${one.title} is no longer open; nothing was sent`)
+        $.ui.toast(`Bring to chat: ${one.title} is no longer open; nothing was sent`)
         continue
       }
       if (cleared !== undefined && sessionOf(item) === cleared.from) continue
@@ -1082,11 +1136,11 @@ async function pickup(
         .find(field => field.label.toLowerCase() === 'id')
         ?.value.trim()
       const named = id !== undefined && /^[da]\d+$/i.test(id) ? `, entry ${id}` : ''
-      const text = `Ask planner: ${spot}, queue ${labelOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
+      const text = `Bring to chat: ${spot}, queue ${labelOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
       outgoing.set(text, briefing(item, spot, wrote[place] ?? []))
       $.prompt.submit({ text, asUser: true }).catch(async () => {
         outgoing.delete(text)
-        const back = await kept<OwnerAsks>($, key, {})
+        const back = await kept<OwnerBrings>($, key, {})
         if (back[place] !== undefined)
           await $.store.set(key, { ...back, [place]: one })
       })
@@ -1128,8 +1182,8 @@ async function settle(
 ): Promise<void> {
   const mine = await me($)
   if (mine === undefined) return
-  const key = `${ASK}${mine}`
-  const held = await kept<OwnerAsks>($, key, {})
+  const key = `${BRING}${mine}`
+  const held = await kept<OwnerBrings>($, key, {})
   const norm = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '')
   const hits = Object.entries(held).filter(
     ([, one]) =>
@@ -1144,7 +1198,7 @@ async function settle(
   const [[place, one]] = hits
   const spot = one.place ?? ''
   const none = (why: string) =>
-    $.ui.toast(`Ask planner, ${spot}: nothing was staged, ${why}. Press Ask planner again if wanted.`)
+    $.ui.toast(`Bring to chat, ${spot}: nothing was staged, ${why}. Press Bring to chat again if wanted.`)
   const done = (ran ?? {}) as { deny?: unknown; isError?: unknown; result?: unknown }
   const result = (done.result ?? {}) as {
     answers?: Record<string, unknown>
@@ -1193,13 +1247,13 @@ async function settle(
   const staging = `staged; it is written when the owner presses Submit in this session's pane`
   if (item.kind === 'action') {
     if (label === 'Keep open') {
-      $.ui.toast(`Ask planner, ${spot}: kept open; nothing was staged`)
+      $.ui.toast(`Bring to chat, ${spot}: kept open; nothing was staged`)
 
       return
     }
     if (label === 'Mark done') {
       await put($, item, 'done')
-      $.ui.toast(`Ask planner, ${spot}: done mark ${staging}`)
+      $.ui.toast(`Bring to chat, ${spot}: done mark ${staging}`)
 
       return
     }
@@ -1212,13 +1266,13 @@ async function settle(
       ...list,
       [keyOf(item)]: [...(list[keyOf(item)] ?? []), clean(answer)],
     }))
-    $.ui.toast(`Ask planner, ${spot}: comment ${staging}`)
+    $.ui.toast(`Bring to chat, ${spot}: comment ${staging}`)
 
     return
   }
   if (label === undefined) {
     await put($, item, { key: OTHER, text: clean(answer) })
-    $.ui.toast(`Ask planner, ${spot}: typed answer ${staging}`)
+    $.ui.toast(`Bring to chat, ${spot}: typed answer ${staging}`)
 
     return
   }
@@ -1230,7 +1284,7 @@ async function settle(
     return
   }
   await put($, item, option)
-  $.ui.toast(`Ask planner, ${spot}: (${option.key}) ${staging}`)
+  $.ui.toast(`Bring to chat, ${spot}: (${option.key}) ${staging}`)
 }
 
 /** True once this session has said its own queue file is missing. */
@@ -1267,7 +1321,7 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   const answered = await penned($)
   const wrote = await kept<OwnerNotes>($, NOTES, {})
   if (canPrep) await pickup($, items, wrote)
-  const asked = await askedOf($, items)
+  const brought = await bringsOf($, items)
   const now: OwnerQueue = {
     isLoaded: true,
     hasFile: queues.some(one => one.hasFile),
@@ -1294,7 +1348,7 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
         })
         .filter(([, lines]) => lines.length > 0),
     ),
-    ...(Object.keys(asked).length > 0 ? { asked } : {}),
+    ...(Object.keys(brought).length > 0 ? { brought } : {}),
   }
   $.ui.status(summary(now.items))
   await log($, items)
@@ -2254,7 +2308,7 @@ export const register: Register = (on, settings) => {
     )
   })
 
-  // The prompt Ask planner submits carries the quoted entry and the mod's
+  // The prompt Bring to chat submits carries the quoted entry and the mod's
   // instructions beside the owner's request line, not inside it. The mod's
   // own `prompt.submit` hook does not hear its own submit; the settings
   // event core raises for it does.
@@ -2272,7 +2326,7 @@ export const register: Register = (on, settings) => {
     // A fault here must not reach the hook's catch, which would run the call again.
     if (e.tool === 'AskUserQuestion' && e.agentId === undefined)
       await settle($, e.questions as Asked[], ran).catch(() =>
-        $.ui.toast('Ask planner: the final answer could not be read; nothing was staged'),
+        $.ui.toast('Bring to chat: the final answer could not be read; nothing was staged'),
       )
     void refresh($)
 
@@ -2295,7 +2349,7 @@ export const register: Register = (on, settings) => {
     const tracked = await read($, roster)
     const all = now.items.map(keyOf)
     const foreign = new Set(now.foreign ?? [])
-    const asked = now.asked ?? {}
+    const brought = now.brought ?? {}
     const isAnswered = (item: OwnerItem) => answerOf(item) !== undefined
 
     const row = (item: OwnerItem, at: number) => {
@@ -2333,12 +2387,12 @@ export const register: Register = (on, settings) => {
           copyCode(code, `code:${id}:${choice.key}:${n}`),
         ),
       )
-      // Ask planner (#111): on a decision's row of options, else on the last row.
-      const askButton = (
+      // Bring to chat (#111): on a decision's row of options, else on the last row.
+      const bringButton = (
         <Button
-          key={`ask:${id}`}
-          label="Ask planner"
-          onPress={() => askPlanner($, item)}
+          key={`bring:${id}`}
+          label="Bring to chat"
+          onPress={() => bringToChat($, item)}
         />
       )
       // A line between the groups of an open entry.
@@ -2379,11 +2433,9 @@ export const register: Register = (on, settings) => {
               </Text>
             </Box>
           )}
-          {given === undefined && asked[id] !== undefined && (
+          {given === undefined && brought[id] !== undefined && (
             <Box paddingLeft={4}>
-              <Text color="yellow">
-                {asked[id] === 'held' ? 'Waiting for the planner' : 'Sent to the planner'}
-              </Text>
+              <Text color="yellow">{BROUGHT[brought[id]]}</Text>
             </Box>
           )}
           {notesOf(item).map(one => {
@@ -2507,7 +2559,7 @@ export const register: Register = (on, settings) => {
                         onPress={() => stage($, item, choice)}
                       />
                     ))}
-                    {askButton}
+                    {bringButton}
                   </Box>
                   {optionCodes.length > 0 && (
                     <Box flexDirection="row" flexWrap="wrap" columnGap={2}>
@@ -2556,7 +2608,7 @@ export const register: Register = (on, settings) => {
                     onPress={() => stage($, item, 'done')}
                   />
                 )}
-                {given === undefined && choices.length === 0 && askButton}
+                {given === undefined && choices.length === 0 && bringButton}
               </Box>
               {boxes.has(id) && (
                 <Box flexDirection="column">

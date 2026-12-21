@@ -56,28 +56,35 @@ export type OwnerQueue = {
   unpenned?: Record<string, string[]>
   /** False when the main checkout was not found and the session's copy is read. */
   isMain?: boolean
-  /**
-   * By item id, the entries sent with Ask planner and not yet answered:
-   * `held` while no running planner can take it, else `sent`.
-   */
-  asked?: Record<string, 'held' | 'sent'>
+  /** By item id, the entries sent with Bring to chat and not yet answered. */
+  brought?: Record<string, OwnerBrought>
 }
 
 /**
- * One Ask planner request, in the store under `ask:<planner session id>` (or
- * `ask:held`), keyed `<file>|<kind:title>`. It holds no absolute path.
+ * Where a Bring to chat request stands: `brought` to the running session the
+ * entry's `Session:` line names, `away` while that session is not running,
+ * `sent` to a running planner, `held` while no running planner can take it.
  */
-export type OwnerAsk = {
+export type OwnerBrought = 'brought' | 'away' | 'sent' | 'held'
+
+/**
+ * One Bring to chat request, in the store under `bring:<receiving session
+ * id>` (or `bring:held`), keyed `<file>|<kind:title>`. It holds no absolute
+ * path.
+ */
+export type OwnerBring = {
   kind: OwnerItem['kind']
   title: string
   /** When the owner pressed, as `YYYY-MM-DD HH:MM`. */
   time: string
-  /** The entry's place (`d2`) the planner's prompt named, once it was sent. */
+  /** Sent to the session the entry's `Session:` line names, not to the planner. */
+  isNamed?: boolean
+  /** The entry's place (`d2`) the prompt named, once it was sent. */
   place?: string
   isSent?: boolean
 }
 
-export type OwnerAsks = Record<string, OwnerAsk>
+export type OwnerBrings = Record<string, OwnerBring>
 
 /**
  * The mod's store, key `planners`: the session registered by

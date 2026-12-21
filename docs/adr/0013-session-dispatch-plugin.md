@@ -165,9 +165,10 @@ repository has had a builder manager of its own,
 the manager role this ADR decides. `stage-builder` is the builder role it
 decides. Neither needed an ADR of its own. The decision is unchanged.
 
-## Revision 2 (2026-11-29): the planner takes the owner's questions on an entry
+## Revision 2 (2026-11-29, revised 2026-12-21): the owner's questions on an entry
 
-Ticket: tools #111. ADR-0014 amends the roles: the planner also takes the
-owner's questions on any entry of its project's queue, sent from the
-owner-queue pane's `Ask planner` button. The rest of the decision is
-unchanged.
+Ticket: tools #111. ADR-0014 amends the roles: the owner-queue pane's
+`Bring to chat` button sends an entry to the session its `Session:` line
+names, and the planner takes the owner's questions on any entry of its
+project's queue whose session names none or is not running. The rest of
+the decision is unchanged.

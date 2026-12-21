@@ -120,35 +120,49 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
 - A session loads the mod once, at launch. A session started before an
   update keeps the old copy; the version line shows which one is drawing.
 
-## Ask planner (0.13.0)
+## Bring to chat (0.13.0)
 
-The owner's questions on an entry go to the project's planner (#111,
-ADR-0014). The planner works the entry through with the owner in pop-ups
-and ends on one final question; the mod stages its answer for `Submit`.
+The owner's questions on an entry go to the chat of the session the entry's
+`Session:` line names, and to the project's planner when it names none or
+that session is not running (#111, ADR-0014). The receiving session works
+the entry through with the owner in pop-ups and ends on one final question;
+the mod stages its answer for `Submit`.
 
+- **Where a press goes.** To the session the `Session:` line names, unless
+  the pane's roster draws that session as stopped or closed (the test
+  Submit's hold uses). A session the roster does not draw, one started with
+  no tracked role, counts as running. Otherwise to the registered planner,
+  and with none registered the request is held. The toast says which:
+  `Brought to the chat of <session>` (or `Brought to this chat`), or
+  `Sent to the planner` with the reason.
 - **The planner registers itself.** Type `/owner role planner` in the
   planner's chat. That session becomes the planner of the queue it reads as
   its own; a later registration replaces an earlier one. `/owner role` with
   any other word, or none, registers nothing: `planner` is the one kind this
   version takes. **A `/clear` does not carry the registration**: type the
   command again in the cleared session.
-- **The button.** `Ask planner` is on every open entry: on a decision's row
-  of `Choose (x)` buttons, on an action's last row (and there on a decision
-  with no options drawn). An answered entry has none. A press writes
-  nothing to the queue file and does not wait for `Submit`: it puts a
-  request in the mod's store and toasts `Sent to the planner`. A second
-  press sends the entry again.
-- **The hold.** With no planner registered, the request is held and the
-  toast says to type `/owner role planner` in the planner's chat. With the
-  planner's session drawn as stopped or closed, the toast says it is held
+- **The button.** `Bring to chat` is on every open entry: on a decision's
+  row of `Choose (x)` buttons, on an action's last row (and there on a
+  decision with no options drawn). An answered entry has none. A press
+  writes nothing to the queue file and does not wait for `Submit`: it puts
+  a request in the mod's store and toasts where it went. A second press
+  sends the entry again.
+- **The hold.** With no planner registered, a request for the planner is
+  held and the toast says to type `/owner role planner` in the planner's
+  chat. With the receiving session drawn as stopped or closed, it waits
   until that session reads the queue again. Every pane draws
-  `Waiting for the planner` on a held entry and `Sent to the planner` on
-  one a running planner has. A planner that registers takes every request
-  for its queue, held or left with an earlier planner.
-- **The planner's prompt.** The planner's own copy of the mod picks a
+  `Brought to chat` on an entry a running named session has,
+  `Waiting for its session` when that session stopped after the press,
+  `Sent to the planner` on one a running planner has, and
+  `Waiting for the planner` on one held for a planner. A planner that
+  registers takes every request for its queue that waits for a planner,
+  held or left with an earlier planner, never one sent to a named session.
+  At a `/clear` of a named session, its requests move to its new id with
+  its `Session:` lines.
+- **The prompt.** The receiving session's own copy of the mod picks a
   request up at its next read and submits one prompt. Only its text, the
   request line and its `Time:` line, is the owner's words, and it holds no
-  agent-written text: `Ask planner: d2, queue <repo folder>`, with
+  agent-written text: `Bring to chat: d2, queue <repo folder>`, with
   `, entry d14` when the entry has an `Id:` line of that form. Beside it
   the model reads, from the mod and not as the owner's words, what to do
   and the entry quoted as queue content: its title, its fields, its `Note:`
@@ -162,16 +176,16 @@ and ends on one final question; the mod stages its answer for `Submit`.
   entry's options, each label starting with its key, and for an action
   `Mark done` and `Keep open`. While the mod is still re-keying the entry's
   `Session:` id after a `/clear`, the request waits.
-- **The final answer.** The planner's copy reads the answer to the question
+- **The final answer.** The receiving copy reads the answer to the question
   headed with that place. Typed text (or an answer that is no label) is
   `(other)` text on a decision and a comment on an action; an answer equal
   to a label is that option, `Mark done` a done mark, `Keep open` nothing.
-  It is staged in the planner session's pane, as a press there would stage
+  It is staged in the receiving session's pane, as a press there would stage
   it; nothing is written until the owner presses `Submit`. Nothing is
   staged, and a toast says why, when the pop-up timed out, asked for a
   follow-up, was refused or failed, or the final call held more than one
   question or was multi-select. Either way the request is spent; press
-  `Ask planner` again for another round.
+  `Bring to chat` again for another round.
 - **A pane comment** sent to a session is answered in full, in its next
   reply and on the ticket (`session-rules`, `references/parking.md`).
 
@@ -400,7 +414,7 @@ only when none of the files exists.
   engine keeps for the mod) holds seven records keyed by a queue file's
   path: `answers` and `notes` (the lines the pane wrote), `delivered:<id>`
   and `noted:<id>` (what each session was already told), `logged`, and,
-  since 0.13.0, `ask:<id>` (the Ask planner requests) and `planners`.
+  since 0.13.0, `bring:<id>` (the Bring to chat requests) and `planners`.
   When a checkout moves, a record's path names a file that is gone, and
   without a move every pane-written line would read as not the pane's and
   would never be carried. So at each read the mod moves them: a path is
@@ -408,7 +422,7 @@ only when none of the files exists.
   is not there. Its new path is the one queue read now with the same repo
   folder name that holds an entry found under the old path. The records of
   every session move first, then `answers` and `notes`, then `logged`
-  (then the Ask planner records), so
+  (then the Bring to chat records), so
   a stop part way never says an Answer twice, and the next read finishes
   the move. A key already at the new path keeps its line, and Note lines
   are joined. A record whose entry has left the file moves with the rest;

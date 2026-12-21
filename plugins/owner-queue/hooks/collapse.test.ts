@@ -50,7 +50,7 @@ async function setup($: any, on: any) {
   }))
   on('session.id', () => ({ value: 'session-1' }))
   on('prompt.submit', ($$: any, e: any) => ({ text: e.text }))
-  // The owner's answer to the planner's final question, for the Ask planner case.
+  // The owner's answer to the final question, for the Bring to chat case.
   on('tool.call', () => ({
     result: { answers: { 'Which one?': '(b) Two-key merge' } },
   }))
@@ -108,7 +108,7 @@ test('a press on Mark done closes the entry; Not done after all leaves it as it 
 test('an entry that starts closed stays closed when the planner\'s question stages its answer', async ($, on) => {
   const { ui, writes } = await setup($, on)
   await $.command.run({ command: 'owner', args: 'role planner' })
-  await ui.press({ key: `ask:${A}` })
+  await ui.press({ key: `bring:${A}` })
   await ui.press({ key: `row:${A}` })
   expect(await ui.find({ key: `pick:${A}:b` })).toBe(undefined)
 
