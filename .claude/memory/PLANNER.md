@@ -19,7 +19,7 @@ Last state-back: 2026-12-21, R4 closed (Next kept current). Read
 
 ### Saved
 
-2026-12-21T15:00Z, after R6(b), by session
+2026-12-21T15:30Z, after R6, by session
 7bdc81d9-a799-44f5-8a46-64aae3499c6b (started from the start line after
 the clear of 2026-12-20). Compacts since the last clear: 1.
 
@@ -76,18 +76,15 @@ items below it stand as of 2026-11-29 and are read through it.**
   `tools/reproof.py`, so it waits for R3. #372 at `3516fd2` conflicts
   with `main` in two `plugin.json` version lines, and then waits for R3
   as well. #295 follows.
-- **R6, in progress on Ben's go of 2026-12-21.** **(a) done:** the
-  count is on #300 (issuecomment-7914307505): 13 low dispatches, 12
-  merged and 1 open, 0 outgrew their tier, 0 breaches in 3 reads, 1
-  blocking finding upheld and fixed in review (PR #335), 0 reverts.
-  Ben chose by button: Run it again (issuecomment-7914573921). **PR
-  #387** sets 2026-12-21 to 2027-01-04 and keeps Ben's merge word; if
-  it merges later, both dates move to the merge day first. The manager
-  is told. Until #387 merges, every dispatch keeps Ben's go. **(b)
-  done:** Ben chose a new window, 2026-12-21 to 2027-01-04, run on
-  2027-01-04 (issues/317 issuecomment-7914791072); see Reads and
-  checks due. **Next: (c)** the re-measure of #262 with model and effort per
-  role (#258): read each ticket for what it needs, then one button each.
+- **R6, done 2026-12-21.** (a) the count is on #300
+  (issuecomment-7914307505); Ben chose Run it again
+  (issuecomment-7914573921); PR #387 merged as `92f5501` on Ben's
+  button in the manager's chat, so the second run, 2026-12-21 to
+  2027-01-04, is live. Branch `docs/trial-again-300` and its worktree
+  are left; removing them is the manager's or Ben's. (b) #317's run
+  and (c) #262's re-measure both take the window 2026-12-21 to
+  2027-01-04 on Ben's buttons (issues/317 issuecomment-7914791072,
+  issues/262 issuecomment-7915005114); see Reads and checks due.
 - **R7, to decide with Ben:** where the owner's untracked set-up files
   are kept, so a rebuild can't lose them (#217, B6).
 - **R8:** then #376 from point 7, and the planner's text PR (6a).
@@ -574,8 +571,12 @@ dugout-standard-builder-manager, recovery-and-research.
 
 - 2027-01-04: run `tools/usage.py tags --only manager` over 2026-12-21
   to 2027-01-04 and post the shares on #317 beside #263's; the same
-  day, the trial's second count on #300 and Ben's button (if #387 has
-  merged; its dates move with its merge day).
+  day, the trial's second count on #300 and Ben's button (#387 merged
+  as `92f5501`).
+- 2027-01-04: run `tools/usage.py ledger` and `compacts` over
+  2026-12-21 to 2027-01-04; post on #262 beside #258's baseline (by
+  role, split by model; clears, compacts and replies per role per
+  day); then one button to Ben on model and effort per role.
 - When #111's PR merges: lift #334.
 - When #334's PR merges: #351's build is next; the manager asks Ben's
   go.
@@ -661,6 +662,8 @@ dugout-standard-builder-manager, recovery-and-research.
   again (issues/300 issuecomment-7914573921); PR #387.
 - 2026-12-21, Ben by button: #317's re-measure takes a new window,
   2026-12-21 to 2027-01-04 (issues/317 issuecomment-7914791072).
+- 2026-12-21, Ben by button: #262's re-measure takes the same window
+  (issues/262 issuecomment-7915005114).
 
 - 2026-12-20, Ben in the planner's chat: the CI of this repository moves
   to Python 3.15, so long as it causes no trouble on GitHub (R3; its
