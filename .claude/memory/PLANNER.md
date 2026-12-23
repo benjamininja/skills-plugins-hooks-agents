@@ -22,7 +22,7 @@ under Next first: it overrides the older items.
 2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
 compacted twice since its clear (one typed, one automatic at 267,503), so
 the boundary is a clear.
-The Current block is 265 lines and about 15,123 bytes (budget 300 / 18,000).
+The Current block is 267 lines and about 15,267 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -34,11 +34,13 @@ items below stand as of 2026-11-29 and are read through them.
 
 - **First: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial:** at the tools manager's next prep it says "ready" with
-    its pushed head. Compare that head with `git ls-remote`, clear it with
-    the app's clear tool, send its start line, check, post on #391
-    (issuecomment-7993601784). Not run yet: Ben cleared it by hand twice.
-    If Ben has not invoked `session-dispatch` in it, he does so once.
+  - **The trial is due now.** The tools manager is prepared (head `2633f4b`)
+    and waits for the end of PR #372's re-proof, started 07:07 local on
+    2026-12-23; a clear would stop it. It then sends "ready" with a new
+    head. Check that head with `git ls-remote`, clear it with the app's
+    clear tool, send its start line, check its size, its read list and its
+    builders, post on #391 (issuecomment-7993601784). Nobody clears it
+    before "ready". Ben's `session-dispatch` word carries over.
     After the trial, this planner's own clear is restarted by that manager.
   - **#404 (owner-led): the rule PR,** after the trial, ahead of 6a. First
     #323's figures to Ben, and a read of #363's stop check. It also needs
@@ -212,9 +214,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: `session-dispatch` typed in the tools manager's chat (it was
-  cleared by hand and only reads until then); one Decision in the queue on
-  #400's refused Node script, which blocks nothing.
+- On Ben: the order of #401 and #404 (his button); two Decisions in the
+  queue, #400's refused Node script and the start of #402. Neither blocks.
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
   assistant asks; the goes for #142, #351, #392 and #402,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
