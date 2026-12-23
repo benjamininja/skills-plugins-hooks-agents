@@ -22,7 +22,7 @@ under Next first: it overrides the older items.
 2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
 compacted twice since its clear (one typed, one automatic at 267,503), so
 the boundary is a clear.
-The Current block is 263 lines and about 15,039 bytes (budget 300 / 18,000).
+The Current block is 262 lines and about 14,953 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -46,10 +46,9 @@ items below stand as of 2026-11-29 and are read through them.
     compact and clear), by his hand.
   - **Read less, from now on:** a ticket's body, brief and last
     state-back, not every comment; anything wider goes to a subagent.
-- **Start-up size (Ben's ask of 2026-12-23):** the baseline and one
-  proposed ceiling, 90K at the first reply, are at issues/396
-  issuecomment-7993828472. Ben's button on it is open. On a yes:
-  one line in #404's PR, and the assistant is told before 2026-12-30.
+- **Start-up size:** Ben set a ceiling of 90K at a role's first reply
+  (#396, 2026-12-23). The rule line goes in #404's PR; the assistant has it
+  for the report due 2026-12-30.
 - **#388: unblock it.** Ben asked the Dugout Standard planner that this be
   done now (issues/388 issuecomment-7993505746; the manager's finding is
   issuecomment-7993223561). Owed by the planner: a route by which the
