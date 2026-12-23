@@ -12,11 +12,11 @@ this file is state. History is git's.
 **tools-builder-manager**, after a clear. Compacts since the last clear:
 0. Ben invoked `session-dispatch` in this session. The queue id was sent
 to dff-builder-manager, dff-planner and tools-owner-queue-manager;
-tools-planner has it from the session's report. Sizes: this block 164 lines, 8352 bytes (budget
-300 / 18,000); the read list about 40,000 bytes.
+tools-planner has it from the session's report. Sizes: this block 151 lines,
+7757 bytes (budget 300 / 18,000); the read list about 40,000 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
-`9999fd7` (session-dispatch plugin 0.9.0). Start check (role file,
+`ccd5d23` (session-dispatch plugin 0.9.0). Start check (role file,
 Start 7): the setup file and the interpreter are present; the hand-over
 is recorded (issues/228 issuecomment-7017901725).
 
@@ -30,21 +30,15 @@ re-proves, merges or closes out the lane's PRs. #407 has the rules while
 two managers work here: each tells the other in one line before a merge
 or a closeout pull.
 
-1. **CI on `main` at `9999fd7`** is green (run 51359093841).
-2. **PR #408** (#402, low), reviewed at `98d709c`: nothing blocking, F1
-   sent back to the builder, one test to fix (pull/408
-   issuecomment-7997084522). Next: at the new head read the diff since
-   `98d709c`, CI once and hygiene, post the re-proof, one line to
-   tools-owner-queue-manager, merge on Green with no word from Ben
-   (only `tools/` and `tests/`), read `main`'s CI, pulls, closeout of
-   `t402-modelshape`. Before 2027-01-04. #403 is held until that day's
-   figures.
-3. **PR #409** (#241, low), head `bae84f0`, under the #300 trial. The
-   hook was run by hand: it prints nothing for a JSON-escaped Windows
-   path (issues/241 issuecomment-7997054764). Waits for the planner's
-   ruling: that fix in this PR or in its own ticket. Then CI, hygiene,
-   one full review at `low`, the hand run again at the final head, and
-   Ben's word (it changes `hooks/`).
+1. **CI on `main` at `ccd5d23`** (PR #409's merge) was running at the
+   save. Read it: red is a revert PR and an Action for Ben.
+2. **No merge and no pull here until PR #372 is merged,** or its manager
+   says it is stuck (the lane's ask of 2026-12-23: each merge costs PR
+   #372 a new CI run). No PR of this manager's is open.
+3. **#241's live check** (the planner's ruling, issues/241
+   issuecomment-7997138743): at the next real edit of a root memory file
+   in any session, read whether the hook's reminder printed, and note it
+   on #241. PR #409 is merged; the ticket closed with it.
 4. **#400's desktop check** (the ticket is reopened; its Proof): each of
    the three events of the context alarm seen in one desktop role session,
    and in a builder. The hook loads only in a session started after the
@@ -78,37 +72,26 @@ or a closeout pull.
 ### Waiting
 
 - On Ben: nothing, in the queue or by button.
-- On the planner: the ruling on #241's path match (issues/241
-  issuecomment-7997054764); a new brief for #388 (issues/388
-  issuecomment-7996811374);
-  the reviewer-limits text (issues/363 issuecomment-7259067509). Until that
-  merges, a ticket read by a reviewer is recorded as a stray and holds no
-  merge.
+- On the planner: a new brief for #388 (issues/388
+  issuecomment-7996811374); the reviewer-limits text (issues/363
+  issuecomment-7259067509). Until that merges, a ticket read by a
+  reviewer is recorded as a stray and holds no merge.
 - On the builders: each messages the manager by its name,
   tools-builder-manager. #111's builder is the lane's: a message from it
   is passed on in one line.
 
 ### In flight
 
-| Builder | Session | Ticket | Tier | From |
-|---|---|---|---|---|
-| `t402-modelshape` | 217d82ca-e784-491b-8962-dfa70c4d8f26 | #402 (PR #408) | low | `505169e` |
-| `t241-registry` | f998c128-aa21-4bda-ba60-55be33858c8e | #241 (PR #409) | low | `9999fd7` |
-
-| PR | Ticket | Head | Gate it waits at |
-|---|---|---|---|
-| #408 | #402 | `98d709c` | the builder's fix of F1, then the re-proof |
-| #409 | #241 | `bae84f0` | the planner's ruling, the review, then Ben's word |
+No builder of this manager's is running, and it has no open PR.
 
 PR #372 and `t111-askplanner` are the lane's.
 
-Worktrees (`closeout.py --list`, 2026-12-23, 08:45): merged and still
-there 0, no commit of its own 1 (`t241-registry`), open PR 1 (the
-lane's), locked 2, refused for another reason 2 (the state branches).
-Loose branches: 0.
+Worktrees (`closeout.py --list`, 2026-12-23, after PR #409's closeout):
+merged and still there 0, locked 1 (the lane's `t111-askplanner`),
+refused for another reason 3 (the state branches). Loose branches: 0.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373 and
-#241 (both 2026-12-23). None went wrong so far. The first trial's list
+#241 (both 2026-12-23, both merged). None went wrong so far. The first trial's list
 and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
@@ -133,12 +116,16 @@ personal-assistant, recovery-and-research.
   PR #399's full review at low, 53,931 (one pass, not in the count);
   PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
   PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814;
-  PR #408's full review at low, 50,899 (one pass, not in the count).
+  PR #408's and PR #409's full reviews at low, 50,899 and 48,191 (one
+  pass each, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #409 merged at `6e465a1`
+  (`ccd5d23`; pull/409 issuecomment-7997584846). PR #408 merged on Green
+  at `77e3c81` (`cfccafe`; pull/408 issuecomment-7997350209).
 - 2026-12-23, Ben by button here: PR #406 merged at `fad30df`
   (`9999fd7`), ahead of PR #372 (pull/406 issuecomment-7996743123).
 - 2026-12-23, Ben by button here: the go for #388, after PR #372's full
