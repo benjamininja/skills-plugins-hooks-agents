@@ -185,6 +185,39 @@ test('a first prompt that is a start line claims; another first prompt, and a st
   expect(one?.project).toBe(OWN)
 })
 
+test('an agent role claims at its first prompt, with the branch of the start line; nothing of another manager moves', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('first-1')]]), { 'delivered:first-1': { x: 'given' } })
+  w.other('first-1', { branch: 'state/branch-a' })
+  w.ids.now = 'second-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'second-1', agent_type: 'tools:tools-central-builder-manager' })
+  // The start claims nothing: the first one's record, entries and store stay.
+  expect(w.record('second-1')).toBe(undefined)
+  expect(w.record('first-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('first-1'))
+  expect(w.store.has('delivered:first-1')).toBe(true)
+
+  await say($, 'Act as the builder manager of x. State branch: `state/branch-b`. Act on the Next list.')
+  expect(w.record('second-1')?.kind).toBe('manager')
+  expect(w.record('second-1')?.role).toBe('tools-central-builder-manager')
+  expect(w.record('second-1')?.branch).toBe('state/branch-b')
+  expect(w.record('first-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('first-1'))
+  expect(w.store.has('delivered:first-1')).toBe(true)
+  expect(w.store.has('delivered:second-1')).toBe(false)
+})
+
+test('an agent role whose first prompt is no start line claims with no branch named', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', {})
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'new-1', agent_type: 'tools-central-builder-manager' })
+  expect(w.record('new-1')).toBe(undefined)
+  await say($, 'What is open today?')
+  expect(w.record('new-1')?.kind).toBe('manager')
+  expect(w.record('new-1')?.branch).toBe(BRANCH)
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
 test('/owner role claims with each kind; any other word is refused', async ($, on) => {
   const w = world(on)
   for (const kind of ['planner', 'manager', 'assistant']) {

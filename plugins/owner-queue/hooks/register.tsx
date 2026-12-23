@@ -481,8 +481,8 @@ let stopped: { kind: Kind; branch?: string; missed: string[] } | undefined
 /** When a later claim by another session ended this session's role (item 10 of #351). */
 let lost: { kind: Kind; branch?: string; at: number } | undefined
 
-/** The kind of an agent role whose claim at the start was refused: the first prompt's branch claims it. */
-let pending: Kind | undefined
+/** An agent role's kind and name, held from the start: the first prompt claims it, with the branch of a start line. */
+let pending: { kind: Kind; name: string } | undefined
 
 /** The title the start gave, for a record a claim writes. */
 let titled: string | undefined
@@ -781,9 +781,8 @@ async function claim(
   kind: Kind,
   named: string | undefined,
   label?: string,
-  given?: string,
 ): Promise<string> {
-  const id = given ?? (await me($))
+  const id = await me($)
   if (id === undefined) return 'Nothing was claimed: this session has no id.'
   if (isClaiming) return 'A claim is already running.'
   isClaiming = true
@@ -902,13 +901,14 @@ async function reclaim($: EngineInterface): Promise<void> {
   if (self?.kind === undefined || self.state !== 'cleared' || isClaiming) return
   const id = await me($)
   if (id === undefined || id === self.id) return
-  await claim($, self.kind, self.branch)
+  await claim($, self.kind, self.branch, self.role)
 }
 
 /**
  * The session's first prompt, on the main loop and only that one, while it
  * holds no role: a start line claims its kind and branch. An agent role's kind
- * waits for it, for the branch. A slash command is not a prompt here.
+ * is claimed here too, with the start line's branch, or with none named when
+ * the prompt is no start line. A slash command is not a prompt here.
  */
 async function firstPrompt($: EngineInterface, text: string): Promise<void> {
   if (self !== undefined) return
@@ -916,9 +916,9 @@ async function firstPrompt($: EngineInterface, text: string): Promise<void> {
   if (id === undefined || firstRead === id) return
   firstRead = id
   const line = startLineOf(text)
-  const kind = pending ?? line?.kind
+  const kind = pending?.kind ?? line?.kind
   if (kind === undefined) return
-  await claim($, kind, line?.branch)
+  await claim($, kind, line?.branch, pending?.name)
 }
 
 /** `/owner role <kind> [<state branch>]`: any other word is refused. */
@@ -2453,13 +2453,11 @@ async function enroll(
   titled = title?.trim() || titled
   if (!id) return
   if (source !== 'compact' && source !== 'resume') {
-    // An agent role with a kind claims at once, with no branch named; when the
-    // project's records name several, the first prompt's start line claims.
+    // An agent role's kind is held, not claimed: the first prompt claims it,
+    // so a start line there can name the branch (ADR-0021).
     const name = agent?.split(':').at(-1)
     const kind = name === undefined ? undefined : kindOf(name)
-    if (kind === undefined) return
-    await claim($, kind, undefined, name, id)
-    if (self?.id !== id) pending = kind
+    if (kind !== undefined && name !== undefined) pending = { kind, name }
 
     return
   }

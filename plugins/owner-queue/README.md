@@ -284,8 +284,10 @@ another (#161, the planner's ruling).
     the project's records of that kind name is taken; with more than one,
     nothing is claimed and the toast lists them;
   - its main thread was started with an `--agent` role whose name (after a
-    `plugin:` prefix) gives a kind. It claims at start with no branch
-    named; when that is refused, its first prompt's start line claims.
+    `plugin:` prefix) gives a kind. The start claims nothing: it keeps the
+    kind, and the first prompt claims it, with the branch of a start line,
+    or with no branch named (as for `/owner role`) when the prompt is no
+    start line.
 
   A start line with no kind, such as the consultant's, claims nothing.
   Stage builders and sessions with no role are never tracked and write

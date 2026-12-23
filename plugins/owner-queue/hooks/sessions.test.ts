@@ -87,7 +87,7 @@ function world(on: On) {
   on('session.measure', ($$, e) => ({ changed: e.changed }))
   on('classic.SessionStart', () => ({}))
   on('prompt.submit', ($$, e) => {
-    sent.push(e.text)
+    if (e.text !== FIRST) sent.push(e.text)
 
     return { text: e.text }
   })
@@ -139,17 +139,22 @@ function world(on: On) {
   return { files, sent, toasts, copied, time, ids, faults, find, record, root, other, lineOf }
 }
 
-const enroll = (
+/** The owner's first prompt, no start line: an agent role claims at it. */
+const FIRST = 'What is open today?'
+
+const enroll = async (
   $: Engine,
   id = 'planner-1',
   agentType: string | null = 'central-planner',
   source: 'startup' | 'clear' = 'startup',
-) =>
-  $.classic.SessionStart({
+) => {
+  await $.classic.SessionStart({
     source,
     session_id: id,
     ...(agentType === null ? {} : { agent_type: agentType }),
   })
+  await $.prompt.submit({ text: FIRST, wait: false, origin: { kind: 'composer' } } as never)
+}
 
 const start = ($: Engine, turnId: string) => $.turn.start({ text: '', turnId })
 const end = ($: Engine, turnId: string) =>
@@ -261,7 +266,7 @@ test('a tracked role registers, and its id prints its start line path', async ($
   expect(one?.kind).toBe('planner')
 })
 
-test('an agent role with a kind word claims; one without, and a role a plugin names with no kind, claim nothing', async ($, on) => {
+test('an agent role with a kind word claims at its first prompt; one without, and a role a plugin names with no kind, claim nothing', async ($, on) => {
   const w = world(on)
   w.ids.now = 'manager-1'
   await enroll($, 'manager-1', 'tools:tools-central-builder-manager')
