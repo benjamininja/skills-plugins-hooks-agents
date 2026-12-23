@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1c671320-943e-4069-b1ff-17192a6a1932, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 296 lines and 17061 bytes (budget 300 / 18,000).
+The Current block is 297 lines and 17121 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -38,8 +38,9 @@ items below stand as of 2026-11-29 and are read through them.
      session on 2026-12-23 (tools-owner-queue-manager). Tickets labelled
      `lane:owner-queue` are its own; the general manager keeps the queue
      file. Check its state branch, and that Ben typed `session-dispatch`
-     there. PR #372's full run timed out at 74% (issues/407
-     issuecomment-7996678536), and it must take `main` in after PR #406.
+     there. PR #372: the ruling on its timed-out run is pull/372
+     issuecomment-7996910102; Ben's button is in that chat. #392 follows
+     #142 on the line (issuecomment-7996910998).
   2. **#388, the intent skills:** Ben answered (issues/388
      issuecomment-7996811374). Read the 18 upstream, put a shortlist to him in
      two groups (app: Dugout Standard and dynasty; documentation: every
@@ -195,7 +196,7 @@ items below stand as of 2026-11-29 and are read through them.
     re-keys after a clear).
 12. **The one-writer line on the mod's file**
     (`plugins/owner-queue/hooks/register.tsx`), in order: #111 (PR
-    #372), #142, #351's build, #262's mod half (held; now the session card,
+    #372), #142, #392, #351's build, #262's mod half (held; now the session card,
     issues/262 issuecomment-7993603602; lift when #351's PR merges), #334
     (held), #350 (held), #185 (check its three questions of 2026-11-14
     before its brief), #343, #344, #347 (held).
