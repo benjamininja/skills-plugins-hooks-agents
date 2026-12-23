@@ -10,32 +10,36 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-23, the save at 215K; the session goes on. Read
-"Since the rebuild" under Next first: it overrides the older items.
+Last state-back: 2026-12-23, the end of the day, before a clear. Read "Since
+the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, 19:53 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
-Compacts since its last clear: 0. Saved at 215K and again here, at about
-275K: Ben gets the `/compact` line now, and after it the boundary is a clear.
-The Current block is 287 lines and 17321 bytes (budget 300 / 18,000); the
+2026-12-23, 20:07 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
+Compacts since its last clear: 0. Boundary: a clear, at Ben's end of the day.
+The Current block is 291 lines and 17526 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **At the start:** if `/owner role planner` has not run since the clear,
-  end the turn at this line so that it can (#405 issuecomment-8000365536).
-- **PR #421, the text of Ben's trial,** is at `392f94c` with `main` in
-  (PR #422 is merged). It is with the tools manager: the re-proof, then Ben's
-  merge word, with the three points of pull/421 issuecomment-8005838539.
-  **Next,** when it is merged: PR #424 (#389) takes `main` in, each planner
-  gets one line, and the worktree `trial-404` can go.
+- **The morning after Ben's end of the day (#427, the draft of the routine).**
+  In this order: read what the two managers and the builders `t351-claim`,
+  `t368-pytest-step` and `t289-starts` left (states, tickets, heads); give Ben
+  one short morning list; send each manager with work its start line by its app
+  id, once its chat is cleared (the tools manager's stands in its role file,
+  the queue manager's in issues/407 issuecomment-8007066865); Ben types
+  `session-dispatch` there. Note the times on #427, add Dugout's draft
+  (Dugout-Standard-App issues/30 issuecomment-8007003442), then plan the
+  routine with him.
+- **PR #421 is merged** (`742f659`, plugin 0.9.6). Next: PR #424 (#389) takes
+  `main` in, by its builder; the worktree `trial-404` can go. The other two
+  planners were told on 2026-12-23.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
-  count of ten manager starts begins when PR #421 has merged.
+  count of ten manager starts runs from 2026-12-24.
 - **Ben's two settings numbers** (lines 73 and 172 of his user settings
   file) are an Action in the queue; at 18:55 UTC both were unchanged. When it
   is done: read both lines back, offer the commit of that tracked file, and
@@ -48,8 +52,8 @@ read list is about 41,300 bytes with it.
   1. **The reading rule's PR, the rest of #404: its plan gate has passed**
      (Ben: "As drafted", "Same PR"; #404 issuecomment-8006595680). The text
      is in #404 issuecomment-8005955263, with what is cut for it. **Next:**
-     rewrite #404's body as the current plan; when PR #421 is merged, the
-     branch. It also carries the "CI for good" text (`PROJECT-RULES.md`, the
+     rewrite #404's body as the current plan, then the branch from `main`.
+     It also carries the "CI for good" text (`PROJECT-RULES.md`, the
      tools manager's role file), the read list's issue command, and the detail
      on a role with no project, moved to the assistant's role file. It merges
      after #368's PR. Then the memory floors (#379, #380), once the sampler
@@ -161,12 +165,10 @@ read list is about 41,300 bytes with it.
    two notes of the dynasty planner's read (pull/414
    issuecomment-8001663674); the floor per project or per manager is
    Ben's button (dynasty runs three managers since 2026-12-23). PR
-   #414 is merged (`be32eef`, plugin 0.9.4). **Not done:** tell the other
-   two planners that every brief now carries a `Heavy:` line. The manager
+   #414 is merged; the other two planners know of the `Heavy:` line. The manager
    posts the figure at the first ten dispatches, then one tune by button.
 8. **#363 is ruled** (issuecomment-8004478161): the subagent line goes into
-   6a's PR, no nudge on uncommitted files. **Owed:** one line to the other
-   two planners with #380's `Heavy:` line (7): their briefs carry both.
+   6a's PR, no nudge on uncommitted files. The other planners get it then.
 9. **#357, boards:** board 4 is set up and grouped. When #366 has
    merged: one line to the Dugout Standard planner (its ticket 76) and
    to the dynasty planner. **Standing:** the planner sets a milestone on
@@ -221,13 +223,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
   guard's limit and the automatic compact" and "Turn off the Claude app's
   Browser tools switch". The tools manager re-keys both to this session's id
   (asked 19:26 UTC); after a clear give it the new id (#354).
-- Coming for Ben: his merge word on PR #421
-  and #424, asked by the manager;
+- Coming for Ben: his merge word on PR #424, #368 and
+  #351, asked by the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
-- On the tools manager: PR #421, PR #424, #289 step 2 (Ben's go is given),
-  #368. On the queue manager: #351's build, with a second builder; its four
-  points are ruled (issues/351 issuecomment-8006637179).
+- On the tools manager: PR #424; #368 and #289 step 2, both dispatched on
+  2026-12-23. On the queue manager: #351's build; its four points are ruled
+  (issues/351 issuecomment-8006637179).
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
@@ -268,6 +270,8 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben: the day ends with every session prepared for a clear; the
+  shutdown and the wake routine are planned on #427.
 - 2026-12-23, Ben: the reading rule as drafted, with "CI for good" in the same
   PR (#404 issuecomment-8006595680).
 - 2026-12-23, the planner: the restart after a clear leaves #351's build and is
