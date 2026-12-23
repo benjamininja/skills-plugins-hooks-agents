@@ -41,7 +41,8 @@ async function setup($: any, on: any) {
     return { value: FILE }
   })
   on('fs.write', ($$: any, e: any) => {
-    writes.push(e.text)
+    // A claim writes the session's own record; only queue writes count here.
+    if (!String(e.path).replaceAll('\\', '/').includes('/sessions/')) writes.push(e.text)
 
     return { value: undefined }
   })

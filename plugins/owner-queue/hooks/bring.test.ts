@@ -120,7 +120,11 @@ function world(
     return { value: text }
   })
   on('fs.write', ($$, e) => {
-    files.set(key(e.path), e.text)
+    const slashed = e.path.replaceAll('\\', '/')
+    const cut = slashed.lastIndexOf('/sessions/')
+    // A record the mod writes is listed and read back as the others are.
+    if (cut >= 0) records.set(slashed.slice(cut + '/sessions/'.length), e.text)
+    else files.set(key(e.path), e.text)
 
     return { value: undefined }
   })
@@ -207,7 +211,7 @@ test('/owner role planner registers; another word does not; a later one replaces
   const { store, toasts } = world(on, files, ids)
 
   const made = await $.command.run({ command: 'owner', args: 'role planner' })
-  expect(JSON.stringify(made)).toContain('now the planner')
+  expect(JSON.stringify(made)).toContain('It is the planner of that queue')
   expect(store.get('planners')).toEqual({
     [`${OWN}|planner`]: { id: 'planner-1', at: Date.UTC(2026, 10, 29, 12, 0, 0) },
   })
@@ -215,9 +219,9 @@ test('/owner role planner registers; another word does not; a later one replaces
   ids.now = 'builder-1'
   for (const word of ['role builder', 'role']) {
     const refused = await $.command.run({ command: 'owner', args: word })
-    expect(JSON.stringify(refused)).toContain('planner is the one kind')
+    expect(JSON.stringify(refused)).toContain('takes planner, manager or assistant')
   }
-  expect(toasts.filter(one => one.includes('planner is the one kind'))).toHaveLength(2)
+  expect(toasts.filter(one => one.includes('takes planner, manager or assistant'))).toHaveLength(2)
   expect(store.get('planners')).toEqual({
     [`${OWN}|planner`]: { id: 'planner-1', at: Date.UTC(2026, 10, 29, 12, 0, 0) },
   })
@@ -443,28 +447,25 @@ test('F10: a read of the queue that shows the entry closed drops the request and
   await ui.unmount()
 })
 
-test('F11: after the planner clears and has not registered again, a press claims no delivery', async ($, on) => {
+test('F22 of #372: after a clear the planner claims again by itself, and its registration moves to the new id', async ($, on) => {
   const files = new Map([[OWN, FILE]])
   const ids = { now: 'planner-1' }
-  const { sent, toasts } = world(on, files, ids)
+  const { sent, store, toasts } = world(on, files, ids)
   await $.command.run({ command: 'owner', args: 'role planner' })
   await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
 
-  ids.now = 'raiser'
+  // The same process, under its new id: the first read claims the role.
+  ids.now = 'planner-2'
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   await ui.press({ key: 'refresh' })
+  expect(Object.values(store.get('planners') as object)).toEqual([
+    { id: 'planner-2', at: Date.UTC(2026, 10, 29, 12, 0, 0) },
+  ])
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${A}` })
-  expect(toasts.at(-1)).toContain('Waiting for the planner (the entry names no session)')
-  expect(toasts.some(one => one.startsWith('Sent'))).toBe(false)
-  expect(await ui.find({ text: 'Waiting for the planner' })).toBeDefined()
-  expect(await ui.find({ text: 'Sent to the planner' })).toBe(undefined)
-
-  // The cleared planner's new id reads: the request is not its own, so still waiting.
-  ids.now = 'planner-2'
-  await ui.press({ key: 'refresh' })
-  expect(sent).toHaveLength(0)
-  expect(await ui.find({ text: 'Sent to the planner' })).toBe(undefined)
+  expect(toasts.some(one => one.includes('/owner role planner'))).toBe(false)
+  expect(sent).toHaveLength(1)
+  expect(sent[0].text.startsWith('Bring to chat: a1, ')).toBe(true)
   await ui.unmount()
 })
 
@@ -803,36 +804,34 @@ test('nothing is staged on a timeout, a follow-up, a deny, an error, two questio
   await ui.unmount()
 })
 
-test('no pick-up while the entry\'s Session id is being re-keyed; then the request follows the session to its new id', async ($, on) => {
+test('F15 of #372: a request the earlier session was sent follows the claim with its sent mark off, and is sent again', async ($, on) => {
   const own = FILE.replace('- Session: raiser', '- Session: planner-1')
   const files = new Map([[OWN, own]])
   const ids = { now: 'planner-1' }
   const { sent, store } = world(on, files, ids)
-  ids.now = 'raiser'
-  await $.command.run({ command: 'owner', args: '' })
+  await $.command.run({ command: 'owner', args: 'role manager state/manager' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
-  await ui.press({ key: 'refresh' })
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${D}` })
-  expect(Object.keys(store.get('bring:planner-1') as object)).toEqual([`${OWN}|${D}`])
-
-  // The named session clears; its old id still answers, so the re-key waits.
-  await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
-  ids.now = 'planner-1'
+  // The session the entry names picks it up: sent once, and marked sent.
   await ui.press({ key: 'refresh' })
-  expect(sent).toHaveLength(0)
+  expect(sent).toHaveLength(1)
+  const was = (store.get('bring:planner-1') as Record<string, { isSent?: boolean }>)[`${OWN}|${D}`]
+  expect(was.isSent).toBe(true)
 
-  // The new id re-keys the Session line and the request with it.
+  // A clear: the new id claims the role, and the request with it.
+  await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
   ids.now = 'planner-2'
   await ui.press({ key: 'refresh' })
   expect(store.has('bring:planner-1')).toBe(false)
   expect(Object.keys(store.get('bring:planner-2') as object)).toEqual([`${OWN}|${D}`])
-  expect(sent).toHaveLength(1)
-  expect(sent[0].text).toMatch(REQUEST)
+  expect(files.get(OWN)).toContain('- Session: planner-2')
+  expect(sent).toHaveLength(2)
+  expect(sent[1].text).toMatch(REQUEST)
   await ui.unmount()
 })
 
-test('a request sent to the planner stays at a clear; the planner registers again', async ($, on) => {
+test('a request sent to the planner follows the planner through a clear, with no command', async ($, on) => {
   const files = new Map([[OWN, FILE]])
   const ids = { now: 'planner-1' }
   const { sent, store } = world(on, files, ids)
@@ -847,9 +846,7 @@ test('a request sent to the planner stays at a clear; the planner registers agai
   await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
   ids.now = 'planner-2'
   await ui.press({ key: 'refresh' })
-  expect(sent).toHaveLength(0)
-  expect(Object.keys(store.get('bring:planner-1') as object)).toEqual([`${OWN}|${A}`])
-  await $.command.run({ command: 'owner', args: 'role planner' })
+  expect(store.has('bring:planner-1')).toBe(false)
   expect(Object.keys(store.get('bring:planner-2') as object)).toEqual([`${OWN}|${A}`])
   await ui.press({ key: 'refresh' })
   expect(sent).toHaveLength(1)

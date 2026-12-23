@@ -20,23 +20,24 @@ import type {
 } from '../types'
 import type { Committed } from './parse'
 import { guarded, why } from './queue-guard'
-import type { PrepRequest, SessionRecord } from './sessions'
+import type { Kind, PrepRequest, SessionRecord } from './sessions'
 import {
   HEARTBEAT_MS,
+  KINDS,
   START_LINES,
   REQUESTS,
   SESSIONS,
   WHY,
   fileName,
   instruction,
-  isContextDue,
   isDown,
   isFresh,
   isIdleDue,
   isUsed,
+  kindOf,
   recordOf,
-  roleOf,
   seenOf,
+  startLineOf,
   wordOf,
 } from './sessions'
 import {
@@ -72,7 +73,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.13.3'
+const VERSION = '0.14.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -80,11 +81,6 @@ const PROBLEMS = '.claude/owner-queue/problems.log'
 const PROBLEM_KIND = 'Options line: a key appears twice'
 const PROBLEM_KIND_FEW = 'Options line: fewer than two options'
 const EVERY_MS = 5000
-const GIVE_UP_MS = 60000
-const BY_HAND =
-  'The queue was not re-keyed after the /clear: change the Session lines by hand (session-rules, parking.md, "The Session line across a clear")'
-const HALF =
-  'The re-key stopped part way after the /clear: some records or queue files may still name the old id; check the Session lines by hand (session-rules, parking.md, "The Session line across a clear")'
 const ANSWERS = 'answers'
 const NOTES = 'notes'
 const LOGGED = 'logged'
@@ -168,9 +164,6 @@ const cutShort = new Map<string, string[]>()
 
 /** True while a Submit runs: a second press waits for the first. */
 let isSubmitting = false
-
-/** A start line the `/clear` re-key moved, waiting for the new id's record. */
-let moved: { to: string; at: number } | undefined
 
 /**
  * What is typed in each open comment box, by item id. Kept here and not in
@@ -482,15 +475,27 @@ async function slurp($: EngineInterface, file: string): Promise<string | undefin
   }
 }
 
-/**
- * The id a `/clear` ended in this session, and when. Kept here and not in the
- * store, which every session's copy of the mod shares. A clear neither
- * reloads the mod nor fires `session.start`, so the variable lives on; the
- * next read that finds another id under `$.session.id()` re-keys from it.
- */
-let cleared: { from: string; at: number } | undefined
+/** A take-over that stopped part way, until the next claim: the composed prompt says so (#345). */
+let stopped: { kind: Kind; branch?: string; missed: string[] } | undefined
 
-let isRekeying = false
+/** When a later claim by another session ended this session's role (item 10 of #351). */
+let lost: { kind: Kind; branch?: string; at: number } | undefined
+
+/** The kind of an agent role whose claim at the start was refused: the first prompt's branch claims it. */
+let pending: Kind | undefined
+
+/** The title the start gave, for a record a claim writes. */
+let titled: string | undefined
+
+/** The id whose first prompt was read: no later prompt of that id is read. */
+let firstRead: string | undefined
+
+let isClaiming = false
+
+/** A store record the claim must read: a failed read throws, and is never taken for an empty one. */
+async function held<T>($: EngineInterface, key: string, none: T): Promise<T> {
+  return ((await $.store.get(key)) as T | undefined) ?? none
+}
 
 /** The engine's time in milliseconds; the environment's will do. */
 async function stamp($: EngineInterface): Promise<number> {
@@ -602,64 +607,135 @@ async function shift<T>(
   none: T,
   join: (into: T, was: T) => T,
 ): Promise<void> {
-  const was = await kept<T>($, `${name}:${from}`, none)
+  const was = await held<T>($, `${name}:${from}`, none)
   if (JSON.stringify(was) === JSON.stringify(none)) return
   await $.store.set(
     `${name}:${to}`,
-    join(await kept<T>($, `${name}:${to}`, none), was),
+    join(await held<T>($, `${name}:${to}`, none), was),
   )
   await $.store.delete(`${name}:${from}`)
 }
 
 /**
- * Bring to chat requests sent to a session because an entry's `Session:` line
- * names it move to its new id at a clear, as that line does. A request sent
- * to the planner stays: the registration does not move.
+ * Every Bring to chat request under the earlier session's id moves to the new
+ * one, the sent mark taken off each, so the new chat is sent it again (F15 of
+ * #372). The new record is written before the old one goes.
  */
 async function follow($: EngineInterface, from: string, to: string): Promise<void> {
-  const was = await kept<OwnerBrings>($, `${BRING}${from}`, {})
-  const moving = Object.entries(was).filter(([, one]) => one.isNamed === true)
-  if (moving.length === 0) return
-  const left = Object.fromEntries(Object.entries(was).filter(([, one]) => one.isNamed !== true))
+  const was = await held<OwnerBrings>($, `${BRING}${from}`, {})
+  if (Object.keys(was).length === 0) return
+  const moving: OwnerBrings = Object.fromEntries(
+    Object.entries(was).map(([place, one]) => [
+      place,
+      {
+        kind: one.kind,
+        title: one.title,
+        time: one.time,
+        ...(one.isNamed === true ? { isNamed: true } : {}),
+      },
+    ]),
+  )
   await $.store.set(`${BRING}${to}`, {
-    ...(await kept<OwnerBrings>($, `${BRING}${to}`, {})),
-    ...Object.fromEntries(moving),
+    ...(await held<OwnerBrings>($, `${BRING}${to}`, {})),
+    ...moving,
   })
-  await (Object.keys(left).length === 0
-    ? $.store.delete(`${BRING}${from}`)
-    : $.store.set(`${BRING}${from}`, left))
+  await $.store.delete(`${BRING}${from}`)
+}
+
+/** The state branch as a line says it. */
+function branchWords(branch: string | undefined): string {
+  return branch === undefined ? 'no state branch' : `state branch ${branch}`
 }
 
 /**
- * After a `/clear`: at the first read where `$.session.id()` answers an id
- * other than the one the clear ended, the records of the old id move to the
- * new one and each queue's `Session:` lines that name the old id are
- * rewritten to it. With no clear seen it does nothing, since a resume also
- * moves the process to another id. If the old id still answers, or no id
- * does, after `GIVE_UP_MS`, it gives up and says the manual rule applies.
+ * Every session record in the mod's data folder. No folder is no record; a
+ * listed record that cannot be read throws, so the claim says it stopped.
  */
-async function rekey($: EngineInterface): Promise<void> {
-  if (cleared === undefined || isRekeying) return
-  isRekeying = true
-  let isStarted = false
+async function records($: EngineInterface): Promise<SessionRecord[]> {
+  const folder = `${dataDir($)}/${SESSIONS}`
+  let entries: { name: string; kind: string }[] = []
   try {
-    const { from, at: since } = cleared
-    const to = await me($)
-    if (to === undefined || to === from) {
-      if ((await stamp($)) - since >= GIVE_UP_MS) {
-        cleared = undefined
-        $.ui.toast(BY_HAND)
-      }
+    entries = [...(await $.fs.list(folder))]
+  } catch {
+    return []
+  }
+  const out: SessionRecord[] = []
+  for (const entry of entries) {
+    if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
+    const one = recordOf(await $.fs.read(`${folder}/${entry.name}`))
+    if (one !== undefined) out.push(one)
+  }
 
-      return
+  return out
+}
+
+/**
+ * The planner of a queue is the session that holds the planner role in its
+ * project (#111, #351): this session is registered in place of any earlier
+ * one, and takes every request for that queue that waits for a planner (held,
+ * or under an earlier planner), never one sent to the session an entry names.
+ * Each one taken is sent again. Returns how many it took.
+ */
+async function registerPlanner($: EngineInterface, mine: string, file: string): Promise<number> {
+  const all = await held<OwnerPlanners>($, PLANNERS, {})
+  const now: OwnerPlanners = Object.fromEntries(
+    Object.entries(all).filter(([key]) => !sameFile(pathOf(key), file)),
+  )
+  now[`${file}|planner`] = { id: mine, at: await stamp($) }
+  await $.store.set(PLANNERS, now)
+  const into = `${BRING}${mine}`
+  const taken: OwnerBrings = {}
+  const lefts: [string, OwnerBrings][] = []
+  for (const key of await bringKeys($)) {
+    if (key === into) continue
+    const was = await held<OwnerBrings>($, key, {})
+    const left: OwnerBrings = {}
+    for (const [place, one] of Object.entries(was)) {
+      if (one.isNamed === true || !sameFile(pathOf(place), file)) {
+        left[place] = one
+        continue
+      }
+      taken[place] = { kind: one.kind, title: one.title, time: one.time }
     }
-    cleared = undefined
-    isStarted = true
-    await shift<OwnerAnswers>($, 'delivered', from, to, {}, (into, was) => ({
+    if (Object.keys(left).length !== Object.keys(was).length) lefts.push([key, left])
+  }
+  // The new record first, then the old ones go (F17 of #372).
+  if (Object.keys(taken).length > 0)
+    await $.store.set(into, { ...(await held<OwnerBrings>($, into, {})), ...taken })
+  for (const [key, left] of lefts)
+    await (Object.keys(left).length === 0 ? $.store.delete(key) : $.store.set(key, left))
+
+  return Object.keys(taken).length
+}
+
+/**
+ * What was the earlier session's moves to this one: its `Session:` lines in
+ * each queue the pane reads, its delivered, noted and done records, its Bring
+ * to chat requests and its start line. Each part that fails is named in
+ * `missed`; the rest still moves. Returns how many entries were re-keyed.
+ */
+async function takeOver(
+  $: EngineInterface,
+  from: string,
+  to: string,
+  missed: string[],
+): Promise<number> {
+  const step = async (what: string, run: () => Promise<void>) => {
+    try {
+      await run()
+    } catch {
+      if (!missed.includes(what)) missed.push(what)
+    }
+  }
+  let count = 0
+  await step('the delivered records', () =>
+    shift<OwnerAnswers>($, 'delivered', from, to, {}, (into, was) => ({
       ...into,
       ...was,
-    }))
-    await shift<OwnerNotes>($, 'noted', from, to, {}, (into, was) => ({
+    })),
+  )
+  await step('the noted records', () =>
+    shift<OwnerNotes>($, 'noted', from, to, {}, (into, was) => ({
       ...into,
       ...Object.fromEntries(
         Object.entries(was).map(([place, lines]) => [
@@ -667,15 +743,15 @@ async function rekey($: EngineInterface): Promise<void> {
           [...new Set([...(into[place] ?? []), ...lines])],
         ]),
       ),
-    }))
-    await shift<string[]>($, 'done', from, to, [], (into, was) => [
-      ...new Set([...into, ...was]),
-    ])
-    await follow($, from, to)
-    await moveStartLine($, from, to)
-    let count = 0
-    let left = 0
-    for (const one of await every($)) {
+    })),
+  )
+  await step('the done marks', () =>
+    shift<string[]>($, 'done', from, to, [], (into, was) => [...new Set([...into, ...was])]),
+  )
+  await step('the Bring to chat requests', () => follow($, from, to))
+  await step('the start line', () => moveStartLine($, from, to))
+  for (const one of await every($))
+    await step(`the Session lines in ${labelOf(one.file)}`, async () => {
       // One guarded write: a file that changed meanwhile is made again from its
       // newest text, so an Answer line a Submit just wrote is never written over.
       const done = await guarded($, one.file, text => {
@@ -683,27 +759,180 @@ async function rekey($: EngineInterface): Promise<void> {
 
         return { text: made.count > 0 ? made.text : undefined, result: made }
       })
-      if (done.kind === 'missing') continue
-      // A refused or failed write stops the re-key: the toast says so.
+      if (done.kind === 'missing') return
       if (done.kind === 'busy' || done.kind === 'failed')
         throw new Error(done.kind === 'busy' ? 'the queue file kept changing' : done.why)
       count += done.result.count
-      left += parse(done.result.text).filter(item => sessionOf(item) === from).length
+    })
+
+  return count
+}
+
+/**
+ * A claim of a role (#351): this session holds `kind` in its project, by the
+ * state branch named, or with none named by the one branch the project's
+ * running records of that kind name (with more, nothing is claimed). Every
+ * earlier record of the same kind, project and branch that no claim has
+ * ended is taken over, oldest first, then marked ended. A take-over that
+ * stops leaves its record as it is and says what it did not move.
+ */
+async function claim(
+  $: EngineInterface,
+  kind: Kind,
+  named: string | undefined,
+  label?: string,
+  given?: string,
+): Promise<string> {
+  const id = given ?? (await me($))
+  if (id === undefined) return 'Nothing was claimed: this session has no id.'
+  if (isClaiming) return 'A claim is already running.'
+  isClaiming = true
+  try {
+    const project = (await source($)).file
+    const now = await stamp($)
+    const missed: string[] = []
+    let all: SessionRecord[] = []
+    try {
+      all = await records($)
+    } catch {
+      missed.push('the session records')
     }
+    const isSame = (one: SessionRecord) =>
+      one.id !== id &&
+      one.kind === kind &&
+      one.state !== 'ended' &&
+      one.project !== undefined &&
+      sameFile(one.project, project)
+    let branch = named
+    if (branch === undefined) {
+      // Every record no claim has ended counts: a clear in the desktop app
+      // ends a record as closed, and it is still the role's last session.
+      const running = [
+        ...new Set(
+          all
+            .filter(one => isSame(one) && one.branch !== undefined)
+            .map(one => one.branch as string),
+        ),
+      ].sort()
+      if (running.length > 1) {
+        const text = `Nothing was claimed: the ${kind} sessions of this project name ${running.length} state branches (${running.join(', ')}). Name one: /owner role ${kind} <state branch>.`
+        $.ui.toast(text)
+
+        return text
+      }
+      branch = running[0]
+    }
+    const earlier = all
+      .filter(one => isSame(one) && one.branch === branch)
+      .sort((a, b) => a.beat - b.beat)
+    const was = self?.id === id ? self : await readRecord($, id)
+    self = {
+      id,
+      role: label ?? (was?.kind === kind ? was.role : kind),
+      kind,
+      project,
+      ...(branch === undefined ? {} : { branch }),
+      name: titled || was?.name || kind,
+      state: was?.state === 'busy' ? 'busy' : 'idle',
+      turnStart: was?.turnStart ?? 0,
+      turnEnd: was?.turnEnd ?? 0,
+      workStart: was?.workStart ?? 0,
+      tokens: was?.tokens ?? 0,
+      beat: now,
+      ran: Math.max(was?.ran ?? 0, now),
+      sent: was?.sent ?? {},
+      ...(was?.movedAt === undefined ? {} : { movedAt: was.movedAt }),
+    }
+    pending = undefined
+    lost = undefined
+    await save($)
+    let count = 0
+    for (const one of earlier) {
+      const before = missed.length
+      count += await takeOver($, one.id, id, missed)
+      if (missed.length > before) continue
+      try {
+        await $.fs.write(
+          recordPath($, one.id),
+          `${JSON.stringify({ ...one, state: 'ended', endedAt: now }, null, 2)}\n`,
+        )
+      } catch {
+        missed.push(`the end mark of the earlier session ${one.id}`)
+      }
+    }
+    let taken = 0
+    if (kind === 'planner')
+      try {
+        taken = await registerPlanner($, id, project)
+      } catch {
+        missed.push('the planner registration')
+      }
+    stopped = missed.length > 0 ? { kind, branch, missed } : undefined
     if (count > 0)
       $.ui.toast(
-        `Re-keyed ${count} ${count === 1 ? 'entry' : 'entries'} to this session's new id`,
+        `Re-keyed ${count} ${count === 1 ? 'entry' : 'entries'} to this session's id`,
       )
-    if (left > 0)
-      $.ui.toast(
-        `${left} ${left === 1 ? 'entry still names' : 'entries still name'} the old id: change ${left === 1 ? 'its' : 'their'} Session ${left === 1 ? 'line' : 'lines'} by hand (session-rules, parking.md, "The Session line across a clear")`,
-      )
-  } catch {
-    cleared = undefined
-    $.ui.toast(isStarted ? HALF : BY_HAND)
+    if (stopped !== undefined) $.ui.toast(stoppedLine(stopped))
+
+    return [
+      `This session holds the ${kind} role of ${project}, ${branchWords(branch)}.`,
+      ...(earlier.length > 0
+        ? [`It took over from ${earlier.length} earlier ${earlier.length === 1 ? 'session' : 'sessions'}.`]
+        : []),
+      ...(kind === 'planner'
+        ? [`It is the planner of that queue${taken > 0 ? `; ${taken} waiting request(s) taken` : ''}.`]
+        : []),
+    ].join(' ')
   } finally {
-    isRekeying = false
+    isClaiming = false
   }
+}
+
+/** The line the composed prompt holds after a take-over that stopped (#345). */
+function stoppedLine(one: { kind: Kind; branch?: string; missed: string[] }): string {
+  return `owner-queue: the take-over of this session's ${one.kind} role (${branchWords(one.branch)}) stopped part way; not moved: ${one.missed.join('; ')}. Send this session's id to the manager, and check the Session lines by hand (session-rules, parking.md, "The Session line across a clear").`
+}
+
+/**
+ * An id that changed inside one process at a `/clear`: the session claims
+ * again by itself from the kind and branch it holds. Any other end (a resume
+ * into another conversation) dropped the role, so no other id claims it.
+ */
+async function reclaim($: EngineInterface): Promise<void> {
+  if (self?.kind === undefined || self.state !== 'cleared' || isClaiming) return
+  const id = await me($)
+  if (id === undefined || id === self.id) return
+  await claim($, self.kind, self.branch)
+}
+
+/**
+ * The session's first prompt, on the main loop and only that one, while it
+ * holds no role: a start line claims its kind and branch. An agent role's kind
+ * waits for it, for the branch. A slash command is not a prompt here.
+ */
+async function firstPrompt($: EngineInterface, text: string): Promise<void> {
+  if (self !== undefined) return
+  const id = await me($)
+  if (id === undefined || firstRead === id) return
+  firstRead = id
+  const line = startLineOf(text)
+  const kind = pending ?? line?.kind
+  if (kind === undefined) return
+  await claim($, kind, line?.branch)
+}
+
+/** `/owner role <kind> [<state branch>]`: any other word is refused. */
+async function roleCommand($: EngineInterface, args: string): Promise<string> {
+  const [word = '', branch] = args.split(/\s+/).filter(Boolean)
+  const kind = KINDS.find(one => one === word.toLowerCase())
+  if (kind === undefined) {
+    const text = `Nothing was claimed: /owner role takes planner, manager or assistant${word === '' ? '' : `, not "${word}"`}.`
+    $.ui.toast(text)
+
+    return text
+  }
+
+  return claim($, kind, branch?.replace(/^`+|`+$/g, ''))
 }
 
 /** The queue path a store key, or a `logged` mark, starts with: the text before its first `|`. */
@@ -914,58 +1143,6 @@ function placeOf(items: OwnerItem[], item: OwnerItem): string {
 }
 
 /**
- * `/owner role <kind>`: `planner` registers this session as the planner of
- * the queue it reads as its own, in place of any earlier one, and takes
- * every request for that queue that waits for a planner (held, or under an
- * earlier planner), never one sent to the session an entry names. Any other
- * kind registers nothing.
- */
-async function enlist($: EngineInterface, kind: string): Promise<string> {
-  if (kind.toLowerCase() !== 'planner') {
-    const text = `Nothing was registered: planner is the one kind /owner role takes in this version${kind === '' ? '' : `, not "${kind}"`}.`
-    $.ui.toast(text)
-
-    return text
-  }
-  const mine = await me($)
-  if (mine === undefined) return 'Nothing was registered: this session has no id.'
-  const file = (await source($)).file
-  const all = await kept<OwnerPlanners>($, PLANNERS, {})
-  const now: OwnerPlanners = Object.fromEntries(
-    Object.entries(all).filter(([key]) => !sameFile(pathOf(key), file)),
-  )
-  now[`${file}|planner`] = { id: mine, at: await stamp($) }
-  await $.store.set(PLANNERS, now)
-  const into = `${BRING}${mine}`
-  const taken: OwnerBrings = {}
-  for (const key of await bringKeys($)) {
-    if (key === into) continue
-    const was = await kept<OwnerBrings>($, key, {})
-    const left: OwnerBrings = {}
-    for (const [place, one] of Object.entries(was)) {
-      if (one.isNamed === true || !sameFile(pathOf(place), file)) {
-        left[place] = one
-        continue
-      }
-      // A new planner is sent it again.
-      taken[place] = { kind: one.kind, title: one.title, time: one.time }
-    }
-    if (Object.keys(left).length === Object.keys(was).length) continue
-    await (Object.keys(left).length === 0
-      ? $.store.delete(key)
-      : $.store.set(key, left))
-  }
-  if (Object.keys(taken).length > 0)
-    await $.store.set(into, { ...(await kept<OwnerBrings>($, into, {})), ...taken })
-  const text = `This session is now the planner of ${file}. Type /owner role planner again after a /clear.`
-  $.ui.toast(
-    `Registered as the planner${Object.keys(taken).length > 0 ? `; ${Object.keys(taken).length} waiting request(s) taken` : ''}`,
-  )
-
-  return text
-}
-
-/**
  * The Bring to chat button: a request for the entry goes into the store under
  * the id of the session its `Session:` line names, unless the roster draws
  * that session as not running (`isDown`, the test Submit's hold uses); then
@@ -1167,7 +1344,6 @@ async function pickup(
         continue
       }
       absent.delete(seen)
-      if (cleared !== undefined && sessionOf(item) === cleared.from) continue
       const spot = placeOf(items, item)
       // The options as the prompt quoted them, for settle's check (F12 of #372).
       const sent = options(item).map(({ key, text }) => ({ key, text }))
@@ -1378,7 +1554,7 @@ let isWarned = false
  * prompt would wait on the hook itself; the next read takes the triggers.
  */
 async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> {
-  await rekey($)
+  await reclaim($)
   const sources = await every($)
   const { file, isMain } = sources[0]
   const queues: OwnerQueueFile[] = []
@@ -2212,6 +2388,16 @@ let isUnsaved = false
  */
 async function save($: EngineInterface): Promise<void> {
   if (self === undefined) return
+  // A later claim of this role by another session ended this record: stop
+  // tracking, and say so in the composed prompt (item 10 of #351).
+  const was = await readRecord($, self.id)
+  if (was?.state === 'ended') {
+    lost = { kind: self.kind ?? 'planner', branch: self.branch, at: was.endedAt ?? (await stamp($)) }
+    self = undefined
+    $.ui.toast('owner-queue: another session claimed this role; this session is no longer tracked')
+
+    return
+  }
   try {
     await $.fs.write(recordPath($, self.id), `${JSON.stringify(self, null, 2)}\n`)
     isUnsaved = false
@@ -2250,47 +2436,46 @@ async function startLineStat(
 }
 
 /**
- * Tracks this session when it was started with a tracked role, at
- * `classic.SessionStart`, and after a `/clear` under the new id. A compaction
- * keeps the record as it was. A start or a resume takes no request older
- * than itself, and its idle time counts from its first turn in this process,
- * not from a turn before it was resumed (F5 of PR #197's review).
+ * At `classic.SessionStart`. A compact or a resume keeps the id, so it claims
+ * nothing: a known record is kept, with its kind, project and branch, and no
+ * start with no agent role drops it (#354). A compaction keeps the record as
+ * it was; a resume takes no request older than itself, and its idle time
+ * counts from its first turn in this process (F5 of PR #197's review). Any
+ * other start: an agent role's kind waits for the first prompt's claim.
  */
 async function enroll(
   $: EngineInterface,
   id: string | undefined,
-  role: string | undefined,
+  agent: string | undefined,
   title: string | undefined,
   source: string,
 ): Promise<void> {
-  if (!id || role === undefined) {
-    self = undefined
+  titled = title?.trim() || titled
+  if (!id) return
+  if (source !== 'compact' && source !== 'resume') {
+    // An agent role with a kind claims at once, with no branch named; when the
+    // project's records name several, the first prompt's start line claims.
+    const name = agent?.split(':').at(-1)
+    const kind = name === undefined ? undefined : kindOf(name)
+    if (kind === undefined) return
+    await claim($, kind, undefined, name, id)
+    if (self?.id !== id) pending = kind
 
     return
   }
+  const was = self?.id === id ? self : await readRecord($, id)
+  if (was?.kind === undefined || was.state === 'ended' || was.state === 'cleared') return
   const now = await stamp($)
-  const was = await readRecord($, id)
   const isCompact = source === 'compact'
   self = {
-    id,
-    role,
-    name: title?.trim() || was?.name || role,
+    ...was,
+    name: title?.trim() || was.name,
     // A compaction can come mid-turn: it keeps the state it found.
-    state: isCompact && was?.state === 'busy' ? 'busy' : 'idle',
-    turnStart: was?.turnStart ?? 0,
-    turnEnd: isCompact ? (was?.turnEnd ?? 0) : 0,
-    workStart: was?.workStart ?? 0,
-    tokens: was?.tokens ?? 0,
+    state: isCompact && was.state === 'busy' ? 'busy' : 'idle',
+    turnEnd: isCompact ? was.turnEnd : 0,
     beat: now,
-    ran: isCompact ? (was?.ran ?? now) : Math.max(was?.ran ?? 0, now),
-    sent: was?.sent ?? {},
-    ...(moved?.to === id
-      ? { movedAt: moved.at }
-      : was?.movedAt === undefined
-        ? {}
-        : { movedAt: was.movedAt }),
+    ran: isCompact ? was.ran : Math.max(was.ran, now),
   }
-  if (moved?.to === id) moved = undefined
   await save($)
 }
 
@@ -2309,7 +2494,7 @@ async function prep(
   const one = self
   const was = { sent: one.sent, ran: one.ran }
   // One prep answers every trigger until a new turn starts after it.
-  one.sent = { ...one.sent, context: now, idle: now }
+  one.sent = { ...one.sent, idle: now }
   if (ran !== undefined) one.ran = ran
   isQueued = true
   await save($)
@@ -2348,9 +2533,7 @@ async function tend($: EngineInterface): Promise<void> {
       self.ran = asked.at
       await save($)
     }
-    if (isContextDue(self, isLineFresh))
-      await prep($, WHY.context(self.tokens), now)
-    else if (isIdleDue(self, now, isLineFresh)) await prep($, WHY.idle(), now)
+    if (isIdleDue(self, now, isLineFresh)) await prep($, WHY.idle(), now)
   } finally {
     isTending = false
   }
@@ -2365,24 +2548,33 @@ async function beat($: EngineInterface): Promise<void> {
 }
 
 /**
- * After a `/clear`: the start line moves to the new id. The new file takes
- * the text and the old one is emptied, since the API removes no file. The
- * new id's record marks it used.
+ * At a claim: the earlier session's start line moves to this one. The new
+ * file takes the text and the old one is emptied, since the API removes no
+ * file. This session's record marks it used. A failed write throws.
  */
 async function moveStartLine($: EngineInterface, from: string, to: string): Promise<void> {
-  try {
-    const text = await slurp($, startLinePath($, from))
-    if (text === undefined || text === '') return
-    await $.fs.write(startLinePath($, to), text)
-    await $.fs.write(startLinePath($, from), '')
-    const at = (await startLineStat($, to))?.mtimeMs ?? (await stamp($))
-    if (self?.id === to) {
-      self.movedAt = at
-      await save($)
-    } else moved = { to, at }
-  } catch {
-    $.ui.toast("The start line was not moved to this session's new id")
+  const text = await slurp($, startLinePath($, from))
+  if (text === undefined || text === '') return
+  await $.fs.write(startLinePath($, to), text)
+  await $.fs.write(startLinePath($, from), '')
+  const at = (await startLineStat($, to))?.mtimeMs ?? (await stamp($))
+  if (self?.id === to) {
+    self.movedAt = at
+    await save($)
   }
+}
+
+/**
+ * Whether the session has saved its state: its prep's last step wrote its
+ * start line, so the file is fresh, and it is not the copy a claim moved here
+ * and the session has not written since. Returns that text, or undefined.
+ */
+async function savedLine($: EngineInterface, one: SessionRecord): Promise<string | undefined> {
+  const stat = await startLineStat($, one.id)
+  if (!isFresh(stat, one) || isUsed(stat, one)) return undefined
+  const text = await slurp($, startLinePath($, one.id))
+
+  return text === undefined || text.trim() === '' ? undefined : text
 }
 
 /**
@@ -2512,12 +2704,16 @@ export const register: Register = (on, settings) => {
   found = undefined
   own = undefined
   listed = queuesOf(settings?.queues)
-  cleared = undefined
   self = undefined
+  stopped = undefined
+  lost = undefined
+  pending = undefined
+  titled = undefined
+  firstRead = undefined
+  isClaiming = false
   isQueued = false
   isTending = false
   isUnsaved = false
-  moved = undefined
   isWarned = false
   unmoved.clear()
   gone.clear()
@@ -2533,7 +2729,10 @@ export const register: Register = (on, settings) => {
     if (self === undefined) {
       const id = await me($)
       const was = id === undefined ? undefined : await readRecord($, id)
-      if (was !== undefined && (was.state === 'busy' || was.state === 'idle'))
+      if (
+        was?.kind !== undefined &&
+        (was.state === 'busy' || was.state === 'idle')
+      )
         self = was
     }
     await refresh($)
@@ -2543,16 +2742,28 @@ export const register: Register = (on, settings) => {
     return next(e)
   })
 
-  // Tracked sessions (#161, Q3): the main thread of a session started with a
-  // tracked `--agent` role. A subagent's start (`agent_id`) is not one.
+  // Tracked sessions (#161, #351): the main thread only. A subagent's start
+  // (`agent_id`) is not one. An agent role's name gives a kind by rule 2.
   on('classic.SessionStart', async ($, e, next) => {
     if (e.agent_id === undefined)
-      await enroll($, e.session_id, roleOf(e.agent_type), e.session_title, e.source)
+      await enroll($, e.session_id, e.agent_type, e.session_title, e.source)
+
+    return next(e)
+  }).catch(($, e, next) => next(e))
+
+  // The first prompt of a session with no role, before its turn: a start line
+  // claims the role, so a take-over that stopped is said in the first request.
+  on('prompt.submit', async ($, e, next) => {
+    if (e.command === undefined)
+      await firstPrompt($, e.text).catch(() =>
+        $.ui.toast('owner-queue: the start line could not be read for a claim'),
+      )
 
     return next(e)
   }).catch(($, e, next) => next(e))
 
   on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) await reclaim($).catch(() => undefined)
     if (e.agentId === undefined && self !== undefined) {
       self.state = 'busy'
       self.turnStart = await stamp($)
@@ -2587,20 +2798,36 @@ export const register: Register = (on, settings) => {
     return next(e)
   }).catch(($, e, next) => next(e))
 
-  // A `/clear` ends the session's id and fires no `session.start` for the new
-  // one. The hook reads no id and writes no store: it keeps the ending id, and
-  // the next read re-keys once `$.session.id()` answers another. Any other end
-  // (a resume into an older conversation) drops it, so that id is never taken
-  // for the cleared session's. A tracked session's record says `cleared` at a
-  // `/clear` and `closed` at any other end.
+  // A tracked session's record says `cleared` at a `/clear` and `closed` at
+  // any other end; either is taken over by the role's next claim. A `/clear`
+  // keeps the role in this process, and the next id claims it again by
+  // itself. An id a second clear ends before any read gets a record of its
+  // own, so the next claim takes it over too (#225). A session that saved
+  // its state before the clear is sent its own start line, as the mod's words.
   on('session.end', async ($, e, next) => {
-    if (e.reason !== 'clear') cleared = undefined
-    else if (e.sessionId)
-      cleared = { from: cleared?.from ?? e.sessionId, at: await stamp($) }
-    if (self !== undefined && self.id === e.sessionId) {
-      self.state = e.reason === 'clear' ? 'cleared' : 'closed'
-      await save($)
-      if (e.reason !== 'clear') self = undefined
+    if (self !== undefined && e.sessionId) {
+      const isClear = e.reason === 'clear'
+      if (self.id === e.sessionId) {
+        const line = isClear ? await savedLine($, self).catch(() => undefined) : undefined
+        self.state = isClear ? 'cleared' : 'closed'
+        await save($)
+        if (!isClear) self = undefined
+        else if (line !== undefined)
+          void $.prompt
+            .submit({
+              text: `owner-queue: this chat was cleared after its prep. The session's own start line, as it wrote it:\n\n${line}`,
+              wait: false,
+            })
+            .catch(() => $.ui.toast('owner-queue: the start line was not sent after the clear'))
+      } else if (isClear) {
+        const now = await stamp($)
+        await $.fs
+          .write(
+            recordPath($, e.sessionId),
+            `${JSON.stringify({ ...self, id: e.sessionId, state: 'cleared', beat: now, sent: {} }, null, 2)}\n`,
+          )
+          .catch(() => $.ui.toast('owner-queue: the record of an id a second clear ended was not written'))
+      } else self = undefined
     }
 
     return next(e)
@@ -2612,9 +2839,9 @@ export const register: Register = (on, settings) => {
     // where the mouse can select them.
     const asked = /^show\b(.*)$/i.exec((e.args ?? '').trim())
     if (asked) return { text: printed(now.items, asked[1]) }
-    // `/owner role planner`: this session becomes its queue's planner (#111).
+    // `/owner role <kind> [<state branch>]`: this session claims the role (#351).
     const role = /^role\b(.*)$/i.exec((e.args ?? '').trim())
-    if (role) return { text: await enlist($, role[1].trim()) }
+    if (role) return { text: await roleCommand($, role[1].trim()) }
     // `/owner id`: the id an entry's Session field names for this session.
     if (/^id$/i.test((e.args ?? '').trim()))
       return {
@@ -2631,6 +2858,7 @@ export const register: Register = (on, settings) => {
   // A session in a project with a queue is told its own id, so it can name
   // itself in the Session field of an entry it raises.
   on('prompt.compose', async ($, e, next) => {
+    await reclaim($).catch(() => undefined)
     const made = await next(e)
     const mine = await me($)
     const { value: now = EMPTY } = await $.state.get(ref)
@@ -2651,7 +2879,19 @@ export const register: Register = (on, settings) => {
         : [
             {
               id: 'owner-queue:start-line',
-              text: `owner-queue: this session is tracked as ${self.role}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
+              text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
+              scope: 'session' as const,
+            },
+          ]),
+      ...(stopped === undefined
+        ? []
+        : [{ id: 'owner-queue:stopped', text: stoppedLine(stopped), scope: 'session' as const }]),
+      ...(lost === undefined
+        ? []
+        : [
+            {
+              id: 'owner-queue:lost',
+              text: `owner-queue: another session claimed the ${lost.kind} role of this project, ${branchWords(lost.branch)}, at ${new Date(lost.at).toISOString()}. This session is no longer tracked: its queue entries and records went to that session. Tell the owner before acting as that role.`,
               scope: 'session' as const,
             },
           ]),

@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { Engine, On } from 'claude-code/testing'
-import { WHY, instruction, roleOf } from './sessions'
+import { WHY, instruction, kindOf, startLineOf } from './sessions'
 
 const QUEUE_PATH = '.claude/memory/NEEDS-OWNER.md'
 const QUEUE = `# NEEDS-OWNER
@@ -175,7 +175,7 @@ test('the instruction names the rule, the path and the reason, and no kind of bo
   expect(text).toBe(
     "owner-queue: prepare now (idle 45 minutes). Follow the session-rules skill, \"A role session's clear boundary\", in order. In its last step, write the start line, whole, to /data/start-lines/planner-1.md, with your file tool: replace the file, never append.",
   )
-  for (const why of [WHY.context(260000), WHY.idle(), WHY.request()]) {
+  for (const why of [WHY.idle(), WHY.request()]) {
     const one = instruction(why, '/data/start-lines/planner-1.md').toLowerCase()
     expect(one).not.toContain('reset prompt')
     expect(one).not.toContain('for a clear')
@@ -186,14 +186,65 @@ test('the instruction names the rule, the path and the reason, and no kind of bo
   }
 })
 
-test('roleOf tracks the Tools manager and no longer the retired dispatch role', () => {
-  expect(roleOf('tools-central-builder-manager')).toBe('tools-central-builder-manager')
-  expect(roleOf('tools:tools-central-builder-manager')).toBe('tools-central-builder-manager')
-  expect(roleOf('supabase-consultant-dispatch')).toBe(undefined)
-  expect(roleOf('tools:supabase-consultant-dispatch')).toBe(undefined)
-  expect(roleOf('central-planner')).toBe('central-planner')
-  expect(roleOf('central-builder-manager')).toBe('central-builder-manager')
-  expect(roleOf('supabase-consultant')).toBe('supabase-consultant')
+test('rule 2: a text gives a kind only when it holds exactly one of the three words', () => {
+  expect(kindOf('central-planner')).toBe('planner')
+  expect(kindOf('tools-central-builder-manager')).toBe('manager')
+  expect(kindOf('personal-assistant')).toBe('assistant')
+  // No kind word.
+  expect(kindOf('supabase-consultant')).toBe(undefined)
+  expect(kindOf('stage-builder')).toBe(undefined)
+  // Two kinds.
+  expect(kindOf('planner-manager')).toBe(undefined)
+  expect(kindOf('the planner asks the assistant')).toBe(undefined)
+  // One kind, twice, is still one kind; a word that only holds a kind is not it.
+  expect(kindOf('the planner, the planner')).toBe('planner')
+  expect(kindOf('managers')).toBe(undefined)
+})
+
+const LINES = {
+  toolsManager:
+    '> Act as the builder manager of `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and yourself Claude.\n> Load the session-rules skill and follow the role\'s read list. State branch:\n> `state/tools-central-builder-manager`. Act on the state file\'s Next list.',
+  toolsPlanner:
+    'Act as the central-planner of `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role\'s read list. State branch: `state/tools-central-planner`. Act on the state file\'s Next list.',
+  assistant:
+    'Act as the personal-assistant. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role\'s read list. State branch: `assistant/state` in root. Act on the state file\'s Next list.',
+  consultant:
+    'Act as the supabase-consultant. Call the owner Ben and yourself Claude. Load the session-rules skill. No state branch: the role keeps no state file.',
+  dugoutPlanner:
+    'Act as the planner of `benjamininja/Dugout-Standard-App`. Call the owner Ben and yourself Claude. Load the session-rules skill. State branch: `state/planner`. Act on the Next list.',
+  dugoutManager:
+    'Act as the builder manager of `benjamininja/Dugout-Standard-App`. Load the session-rules skill. State branch: `state/manager`. Act on the Next list.',
+  dugoutDocs:
+    'Act as the docs manager of `benjamininja/Dugout-Standard-App`. Load the session-rules skill. State branch: `state/docs-manager`. Act on the Next list.',
+  dynastyPlanner:
+    'Act as the dff-central-planner of the dynasty repository. Load the session-rules skill. State branch: `state/dff-planner`. Act on the Next list.',
+  dynastyManager:
+    'Act as the dff-central-builder-manager of the dynasty repository. Load the session-rules skill. State branch: `state/dff-builder-manager`. Act on the Next list.',
+}
+
+test('the start lines of 2026-11-29 give their kind and branch; the consultant gives no kind', () => {
+  expect(startLineOf(LINES.toolsManager)).toEqual({ kind: 'manager', branch: 'state/tools-central-builder-manager' })
+  expect(startLineOf(LINES.toolsPlanner)).toEqual({ kind: 'planner', branch: 'state/tools-central-planner' })
+  expect(startLineOf(LINES.assistant)).toEqual({ kind: 'assistant', branch: 'assistant/state' })
+  expect(startLineOf(LINES.consultant)?.kind).toBe(undefined)
+  expect(startLineOf(LINES.dugoutPlanner)).toEqual({ kind: 'planner', branch: 'state/planner' })
+  expect(startLineOf(LINES.dugoutManager)).toEqual({ kind: 'manager', branch: 'state/manager' })
+  expect(startLineOf(LINES.dugoutDocs)).toEqual({ kind: 'manager', branch: 'state/docs-manager' })
+  expect(startLineOf(LINES.dynastyPlanner)).toEqual({ kind: 'planner', branch: 'state/dff-planner' })
+  expect(startLineOf(LINES.dynastyManager)).toEqual({ kind: 'manager', branch: 'state/dff-builder-manager' })
+})
+
+test('a branch is read with code marks and without', () => {
+  expect(startLineOf('Act as the planner of x. State branch: `state/planner`.')?.branch).toBe('state/planner')
+  expect(startLineOf('Act as the planner of x. State branch: state/planner.')?.branch).toBe('state/planner')
+})
+
+test('a start line sent by another session in its frame is one; a message that quotes one is not', () => {
+  const framed = `Another Claude session sent a message:\n<cross-session-message from="x">\n${LINES.toolsPlanner}\n</cross-session-message>`
+  expect(startLineOf(framed)).toEqual({ kind: 'planner', branch: 'state/tools-central-planner' })
+  const quoting = `Here is the start line I would use:\n\n${LINES.toolsPlanner}`
+  expect(startLineOf(quoting)).toBe(undefined)
+  expect(startLineOf(`Another Claude session sent a message:\n<cross-session-message from="x">\nPlease check this one: ${LINES.toolsPlanner}\n</cross-session-message>`)).toBe(undefined)
 })
 
 test('a tracked role registers, and its id prints its start line path', async ($, on) => {
@@ -207,9 +258,18 @@ test('a tracked role registers, and its id prints its start line path', async ($
   expect(JSON.stringify(named)).toContain('Start line: ')
   expect(JSON.stringify(named)).toContain('/start-lines/planner-1.md')
 
-  // A role a plugin provides is named with its prefix.
+  expect(one?.kind).toBe('planner')
+})
+
+test('an agent role with a kind word claims; one without, and a role a plugin names with no kind, claim nothing', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'manager-1'
+  await enroll($, 'manager-1', 'tools:tools-central-builder-manager')
+  expect(w.record('manager-1')?.kind).toBe('manager')
+  expect(w.record('manager-1')?.role).toBe('tools-central-builder-manager')
+  w.ids.now = 'consult-1'
   await enroll($, 'consult-1', 'tools:supabase-consultant')
-  expect(w.record('consult-1')?.role).toBe('supabase-consultant')
+  expect(w.record('consult-1')).toBe(undefined)
 })
 
 test('a role that is not tracked, no role, or a subagent writes no record', async ($, on) => {
@@ -235,60 +295,15 @@ test('a role that is not tracked, no role, or a subagent writes no record', asyn
   expect(JSON.stringify(named)).not.toContain('start-lines')
 })
 
-test('the context trigger fires once, after the turn, and again only after a new turn', async ($, on) => {
+test('no context trigger: a session far past any limit is sent nothing (#395)', async ($, on) => {
   const w = world(on)
   await enroll($)
-
   await start($, 't1')
   await w.time.advance(1000)
-  await measure($, 260000)
-  // Busy: nothing is sent mid-turn.
-  expect(w.sent).toHaveLength(0)
+  await measure($, 900000)
   await end($, 't1')
-  expect(w.sent).toHaveLength(1)
-  expect(w.sent[0]).toContain('prepare now (context at 260000 tokens')
-  expect(w.sent[0]).toContain("A role session's clear boundary")
-  expect(w.sent[0]).toContain('/start-lines/planner-1.md')
-  expect(w.sent[0]).toContain('replace the file, never append')
-
-  // Once: another measurement with no new turn sends nothing.
-  await measure($, 261000)
   await read($)
-  expect(w.sent).toHaveLength(1)
-
-  // The prep turn ends with no start line (Esc on it, a denied write, a question
-  // back): it re-arms nothing, so the instruction is not sent again (F1).
-  await w.time.advance(1000)
-  await start($, 't2')
-  await w.time.advance(1000)
-  await $.turn.complete({
-    answer: '',
-    durationMs: 1,
-    isAborted: true,
-    turnId: 't2',
-    reason: 'aborted',
-  })
-  await measure($, 262000)
-  await read($)
-  expect(w.sent).toHaveLength(1)
-
-  // A turn of work after it, still with no start line: armed again, sent once.
-  await w.time.advance(1000)
-  await start($, 't3')
-  await w.time.advance(1000)
-  await end($, 't3')
-  await measure($, 263000)
-  expect(w.sent).toHaveLength(2)
-
-  // The prep turn writes the start line and leaves it fresh; a turn of work
-  // after it makes it stale and arms the trigger once more.
-  await w.time.advance(1000)
-  await start($, 't4')
-  await w.time.advance(1000)
-  w.files.set(w.lineOf('planner-1'), { text: 'the start line', mtime: w.time.now() })
-  await end($, 't4')
-  await measure($, 264000)
-  expect(w.sent).toHaveLength(2)
+  expect(w.sent).toHaveLength(0)
 })
 
 test('a prep turn with no start line does not bring the idle trigger back (F1)', async ($, on) => {
@@ -484,7 +499,7 @@ test('a start line is read whole, and Copy start line copies the newest text', a
   await ui.unmount()
 })
 
-test('a /clear moves the start line to the new id and marks it used', async ($, on) => {
+test('a claim moves the start line to the new id and marks it used; the earlier record is ended', async ($, on) => {
   const w = world(on)
   await enroll($)
   w.files.set(w.lineOf('planner-1'), { text: 'the start line', mtime: w.time.now() })
@@ -493,18 +508,56 @@ test('a /clear moves the start line to the new id and marks it used', async ($, 
   await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
   expect(w.record('planner-1')?.state).toBe('cleared')
   await w.time.advance(1000)
-  await enroll($, 'planner-2', 'central-planner', 'clear')
   w.ids.now = 'planner-2'
+  await enroll($, 'planner-2', 'central-planner', 'clear')
   await read($)
 
   expect(w.files.get(w.lineOf('planner-2'))?.text).toBe('the start line')
   expect(w.files.get(w.lineOf('planner-1'))?.text).toBe('')
+  expect(w.record('planner-1')?.state).toBe('ended')
+  expect(w.record('planner-2')?.kind).toBe('planner')
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(await ui.find({ text: /Start line .*: used/ })).toBeDefined()
   expect(await ui.find({ key: 'start-line:planner-2' })).toBeDefined()
   expect(await ui.find({ key: 'start-line:planner-1' })).toBe(undefined)
   expect(await ui.findAll({ type: 'Text', text: /\(central-planner\)/ })).toHaveLength(1)
   await ui.unmount()
+})
+
+test('a clear, a start-up and the next clear cannot loop: a saved session is sent its start line once', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await start($, 't1')
+  await w.time.advance(1000)
+  // The prep's last step writes the start line: fresh, so the state is saved.
+  w.files.set(w.lineOf('planner-1'), { text: 'Act as the central-planner. State branch: state/central-planner.', mtime: w.time.now() })
+  await end($, 't1')
+
+  await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
+  const restarts = () => w.sent.filter(one => one.startsWith('owner-queue: this chat was cleared'))
+  expect(restarts()).toHaveLength(1)
+  expect(restarts()[0]).toContain('Act as the central-planner. State branch: state/central-planner.')
+
+  // The restart's turn, under the new id: the claim moves the start line, marked used.
+  await w.time.advance(1000)
+  w.ids.now = 'planner-2'
+  await start($, 't2')
+  await w.time.advance(1000)
+  await end($, 't2')
+  expect(w.record('planner-2')?.kind).toBe('planner')
+
+  // The next clear, with no new prep: nothing is sent.
+  await $.session.end({ reason: 'clear', sessionId: 'planner-2', resume: { id: 'planner-2' } })
+  expect(restarts()).toHaveLength(1)
+})
+
+test('a clear of a session that has not saved its state sends nothing', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await start($, 't1')
+  await end($, 't1')
+  await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
+  expect(w.sent).toHaveLength(0)
 })
 
 test('Submit to a closed tracked session says the item is held, and the pane lists it', async ($, on) => {
