@@ -21,28 +21,20 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session 8a8e666d-2144-4858-97bc-2f3379474c42, named
-**tools-owner-queue-manager**, at the prep for a clear, on the context
-alarm (220K tokens). Compacts since the last clear: 0. Ben invoked
-`session-dispatch` here; after the clear he types it again. Sizes: this block
-120 lines, 5794 bytes (budget 300 / 18,000).
+2026-12-23, by session 419893b9-0f60-4516-a63b-cd296c82169f, named
+**tools-owner-queue-manager**, after the dispatch of #392. Compacts since the
+last clear: 0. Ben has invoked `session-dispatch` in this session. Sizes: this
+block 114 lines, 5385 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`efa9ba6` (PR #415), with `main`'s CI green there (run 51397921301).
-tools-builder-manager was merging PR #419 and pulling right after, so read
-the new heads first.
+`27eb7a1` (PR #419), with `main`'s CI green there (run 51399397479).
 
 ### Next
 
-1. **#392** (medium, Profile none, venv light): **dispatch it.** Ben's go is
-   given ("Start after merge", by button here on 2026-12-23) and recorded with
-   the brief on issues/392 issuecomment-8002623101. Make the prompt file from
-   the quoted brief there (take off the leading `> `; no double quote in it).
-   Before it: `main` green, the main checkout level with `origin/main`, 7 GB
-   of memory free (10.8 GB at 17:41 UTC). Dry run, then `-Apply`, proposed name
-   `t392-options`. The builder stops after part 1, its plan; the Tools planner
-   reads that plan, and the manager relays the read with its link. Then it
-   builds. The PR keeps Ben's merge word.
+1. **#392** (medium): **the builder runs part 1, its plan** (In flight). When
+   its message comes: send the plan's link to tools-planner for the read,
+   relay the answer to the builder with its link, and it builds. Then
+   re-proof, the code review and Ben's merge word.
 2. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
    corrected in issuecomment-7992535504 and issuecomment-7993602965); its PR
    also closes #354, #225 and #345. F15 and F22 of #411 moved here. Then
@@ -59,25 +51,27 @@ the new heads first.
 
 ### Waiting
 
-- On Ben: nothing but the clear. No queue entry and no open button of this
-  lane.
+- On Ben: nothing. No queue entry and no open button of this lane.
 - On the planner: the rule text for "CI for good" and #368's future
-  (issues/368 issuecomment-7997624638).
+  (issues/368 issuecomment-7997624638). Later, its read of #392's plan.
 
 ### In flight
 
-No builder and no open PR of this lane. #142 is closed: PR #415 merged at
-`c6597be` as `efa9ba6`, pulled to both checkouts, its worktree, local branch
-and session removed. The remote branch `worktree-t142-writeguard` still
-stands; remote branches of merged PRs are #389's sweep.
+**`t392-options`**, #392: medium, Profile none, venv light, session
+c2c493ec-435c-4bc3-9f7e-692cd23c9547, on `worktree-t392-options` from
+`27eb7a1`, dispatched 2026-12-23 (issues/392 issuecomment-8003137230). It
+stops after its plan. No open PR of this lane.
 
-Worktrees (`closeout.py --list`, 2026-12-23, before that removal): merged and
-still there 0, locked 3 (one was the lane's, now gone), refused for another
-reason 4 (three state branches and the planner's `lanes-401`). Loose
-branches: 0.
+The remote branch `worktree-t142-writeguard` still stands; remote branches of
+merged PRs are #389's sweep.
+
+Worktrees (`closeout.py --list`, 2026-12-23, after the dispatch): merged and
+still there 0, open PR 1, locked 2 (one is `t392-options`), refused for
+another reason 4. Loose branches: 0.
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
-merged as PR #413; nothing went wrong.
+merged as PR #413; nothing went wrong. #392 is medium, on Ben's go, so it does
+not count.
 
 ### Peers
 
@@ -85,8 +79,8 @@ Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
 file; queue id 9de5ef15-7045-42ad-9211-788d6997ec75), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
-recovery-and-research. After the clear, send this session's new queue id to
-the first four.
+recovery-and-research. The first four have this session's queue id
+(2026-12-23). After a clear, send them the new one.
 
 ### Reads and checks due
 
