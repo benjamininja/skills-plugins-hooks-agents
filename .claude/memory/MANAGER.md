@@ -8,21 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 13:40 local time, by session
-7630699d-582d-4372-a15b-c1f677d67f9a, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 240,000 tokens).
-Compacts since the last clear: 0. After the clear Ben
-invokes `session-dispatch` again, and the new queue id goes to
-dff-builder-manager, dff-planner, tools-planner and
-tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 195 lines and 10580 bytes (budget 300 / 18,000);
-the read list about 40595 bytes with it and `CLAUDE.md`, the skill and the role
-file not counted.
+2026-12-23, about 15:10 local time, by session
+380800ca-7edc-4378-9813-f9897c0c8f9a, named **tools-builder-manager**,
+at the save the context alarm asked for (about 216,000 tokens).
+Compacts since the last clear: 0. The next boundary is one automatic
+compact, then a clear. Ben has invoked `session-dispatch` in this
+session. The peers have the queue id. No queue entry names this session.
+Sizes: this block 190 lines and 10162 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`fd743b0` (PR #422; session-dispatch plugin 0.9.5). Start
-check (role file, Start 7): the setup file and the interpreter are
-present; the hand-over is recorded (issues/228 issuecomment-7017901725).
+`742f659` (PR #421; session-dispatch plugin 0.9.6). Start
+check (role file, Start 7): all three points hold; the hand-over is
+recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -33,38 +30,34 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. **Read CI on `main` at `fd743b0`** (PR #422's merge): it was still
-   running at this prep. Red there is a revert PR and an Action.
-1. **#380:** post the memory figure at each of the first ten dispatches;
-   1 of 10 is posted (issues/380 issuecomment-8003507934). The floors are
-   tuned once from the ten. A refusal under `-Apply` is still to be seen.
-2. **PR #421** (the planner's, #404), version 0.9.6: the planner was told to
-   take `main` in, since PR #422 is merged (`fd743b0`) and its builder is
-   closed out. The version pin becomes a floor there (pull/421
-   issuecomment-8004478402). Its document review is done at `12702b4`; read
-   Green at the new head, then Ben's word at that head, and that question
-   names the loosened test. **#420 stays open** for one record: an
-   automatic compact whose summary follows the Keep text.
-   PR #422's four advisories are #425, tier unset, the planner's.
-3. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7, last of the
-   three. It has reported: at `8bb176e` only the version pin fails. The
-   builder waits to be told to take `main` in, once PR #421 is merged.
-   Then: the review, the re-proof with the dry run of
-   `--branches` on this repository (the manager runs it and posts the
-   count line), Ben's merge word. The first real sweep on GitHub keeps
+0. **Read CI on `main` at `742f659`** (PR #421's merge): it was running at
+   this save. Red there is a revert PR and an Action.
+1. **#368** (tier low, builder t368-pytest-step): built, 66 tests pass,
+   uncommitted. Its security review read nothing: the work was not
+   committed, so the skill's own diff was empty, and the review agent's
+   chained `git -C` diff was refused. **To ask Ben by button:** the
+   builder commits, takes `main` in and runs the review again, whose diff
+   then comes from the skill or from the plain `git diff origin/main`,
+   which its settings allow. Then the PR (closes #368 and #167), the
+   review, the re-proof and Ben's merge word: `tools/reproof.py` keeps it
+   (#353), and the question says that the script no longer runs the tests.
+2. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7: resumed
+   and told to take `main` in. Then: the review, the re-proof with the dry
+   run of `--branches` on this repository (the manager runs it and posts
+   the count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
-4. **#289, step 2** (tier high), the next work on the guard hook's file.
-   The brief, corrected in place: issues/289 issuecomment-8005418659.
-   **Ben's go is given** (issues/289 issuecomment-8005499047) and its one
-   condition is met: the planner took the pytest option --guard-baseline
-   into the brief. The planner places it after PR #421. Dispatch as
-   `t289-starts`, with the two additions Ben's-go comment names; dry run
-   first. At re-proof the manager runs the whole test file with the switch
-   set, and the timing rows on a busy machine. The quiet table is not
-   needed. Two review passes (tier high).
-5. **#368 is not dispatched** before the Tools planner's answer
-   (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
-   ends the full local run on owner-queue PRs.
+3. **#289, step 2** (tier high, builder t289-starts): dispatched from
+   `742f659` (issues/289 issuecomment-8006995230). At re-proof the manager
+   runs the whole test file with `--guard-baseline`, and the timing rows
+   on a busy machine. Two review passes (tier high). The hook's file
+   parks for Ben's merge word.
+4. **#380:** post the memory figure at each of the first ten dispatches;
+   3 of 10 are posted (issues/380 issuecomment-8006995238). The floors are
+   tuned once from the ten. A refusal under `-Apply` is still to be seen.
+   **#420 stays open** for one record: an automatic compact whose summary
+   follows the Keep text. This session's own compact can give it.
+5. **#425** is tier low, held until Ben's answer to the count of
+   2027-01-04. Nothing to do now.
 6. **#400's desktop check:** the role half is met (issues/400
    issuecomment-7998815280). A builder's `Stop` and `SessionStart` are still
    to be seen.
@@ -84,18 +77,15 @@ closeout pull (#407 has the rules).
 ### Waiting
 
 - On Ben: two Actions, both the planner's (Session
-  10acadfb-2a40-4f15-b67c-307671c8ff70): "Two numbers in the user settings
+  580c6aaf-6ca1-4eda-88a6-66371bd8fee2): "Two numbers in the user settings
   file: the git guard's limit and the automatic compact" and "Turn off the
   Claude app's Browser tools switch".
-- On the planner (tools-planner was about to be cleared at this prep, so
-  ask the new one whether it saw the #421 message): #425's tier;
-  PR #421 with `main` taken in; #363's text PR (ruled in issues/363
+- On the planner: #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
-  the review carries the subagent line of issuecomment-7258333936);
-  #368's answer; the reviewer-limits text (issues/363
-  issuecomment-7259067509). Until that
+  the review carries the subagent line of issuecomment-7258333936); the
+  reviewer-limits text (issues/363 issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
-  merge. #363's count is posted (issues/363 issuecomment-7998154262).
+  merge.
 - On dff-planner: which dynasty manager gets the pull notices, now that
   dff-app-manager and dff-etl-manager run beside an idle
   dff-builder-manager (asked by message, 2026-12-23).
@@ -104,19 +94,20 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PRs #421 (Next 2) and #424 (Next 3). One builder, dispatched 2026-12-23:
+PR #424 (Next 2). Three builders:
 
+- **t368-pytest-step,** #368, low, from `fd743b0`, session
+  90471bb0-9a79-486f-bfbc-d70032f93202.
 - **t389-sweep,** #389, low, from `be32eef`, session
-  0b7a508f-217c-4b26-a460-e67dc2733338. Ben's go: issues/389
-  issuecomment-7993340889.
+  0b7a508f-217c-4b26-a460-e67dc2733338.
+- **t289-starts,** #289, high, from `742f659`, session
+  5de0bbdd-5ee8-4a66-8b11-d7a054541590.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this prep): merged and
-still there 0; no commit of its own 0; unknown 0; open PR 1; locked 1
-(t389-sweep); no readable HEAD 0; refused for another reason 4; outside
-the folder 0. Loose branches: 0 in every bucket.
+The planner's branch `docs/trial-404` (PR #421, merged) is not deleted
+yet; the next branch sweep takes it.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
-#241 and #353 and #420 (all merged). None went wrong. The first
+#241, #353 and #420 (all merged) and #368 (running). None went wrong. The first
 trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
@@ -153,6 +144,10 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #421 merged at `392f94c` (`742f659`;
+  pull/421 issuecomment-8006955833), the assistant's unasked pushes and the
+  loosened version test named; #368 started; the planner's two queue
+  entries re-keyed, after auto mode had refused the edit.
 - 2026-12-23, Ben by button here: PR #422 merged at `d639808` (`fd743b0`;
   pull/422 issuecomment-8005498375); the go for #289's step 2, its
   condition met (Next 4).
