@@ -74,6 +74,9 @@ function world(on: On, files: Map<string, string>) {
     failWith: undefined as string | undefined,
     attempts: 0,
     isStoreFailing: false,
+    /** Holds the next read of the pane at its status line until this settles. */
+    gate: undefined as Promise<void> | undefined,
+    reachedStatus: undefined as (() => void) | undefined,
   }
   const reads = new Map<string, number>()
   const key = (path: string) => {
@@ -155,7 +158,17 @@ function world(on: On, files: Map<string, string>) {
 
     return { text: e.text }
   })
-  on('ui.status', () => ({ value: undefined }))
+  on('ui.status', async () => {
+    // The first status call after `gate` is set waits for it: a read held in the middle.
+    const held = w.gate
+    if (held !== undefined) {
+      w.gate = undefined
+      w.reachedStatus?.()
+      await held
+    }
+
+    return { value: undefined }
+  })
   on('ui.toast', ($$, e) => {
     toasts.push(e.text)
 
@@ -650,5 +663,190 @@ test('F2: a second Submit with the file put back but not read yet keeps the word
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'submit' })
   expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+// The last round of PR #415 (the planner's ruling on the re-check at 3e15b16):
+// F1 a and b, F2 a and b, and the limit on what a kept choice may replace.
+
+// The mod stamps in the machine's local time, from the mocked clock.
+const two = (n: number) => String(n).padStart(2, '0')
+const NOW = new Date(Date.UTC(2026, 11, 23, 12, 0, 0))
+const LINE = `(b) Two-key merge | pane, ${NOW.getFullYear()}-${two(NOW.getMonth() + 1)}-${two(NOW.getDate())} ${two(NOW.getHours())}:${two(NOW.getMinutes())}:${two(NOW.getSeconds())}, session session-1`
+
+/** The file as a write left it that died inside the Answer line it was making. */
+const HALF = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Who merges
+- Options: (a) The builder; (b) Two-key merge
+- Session: session-1
+- Answer: ${LINE.slice(0, 40)}`
+
+const FOREIGN_B =
+  '- Answer: (b) Two-key merge | pane, 2026-12-23 11:59:00, session session-7'
+
+/** The pane with one choice staged on the decision. */
+async function staged($: Parameters<Parameters<typeof test>[1]>[0], on: On) {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+
+  return { files, w, ui }
+}
+
+test('F1 a: a choice changed on an entry this Submit answered is named in a toast that points to Change answer', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+
+  // The owner presses (a) on the same entry after Submit took its copy.
+  w.beforeWrite = async () => {
+    w.beforeWrite = undefined
+    await ui.press({ key: `row:${WHO}` })
+    await ui.press({ key: `pick:${WHO}:a` })
+  }
+  await ui.press({ key: 'submit' })
+
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(
+    w.toasts.some(
+      one => one.includes('Who merges') && one.includes('not written') && one.includes('Change answer'),
+    ),
+  ).toBe(true)
+})
+
+test('F1 b: a comment added to an action this Submit ticked is named in a toast', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+  await ui.press({ key: `row:${FIRE}` })
+  await ui.press({ key: `done:${FIRE}` })
+
+  w.beforeWrite = async () => {
+    w.beforeWrite = undefined
+    // Marking it done closed the row: open it again to type.
+    await ui.press({ key: `row:${FIRE}` })
+    await ui.press({ key: `post:${FIRE}` })
+    await ui.input({ key: `text:${FIRE}`, text: 'one more thing', kind: 'change' })
+    await ui.press({ key: `send:${FIRE}` })
+  }
+  await ui.press({ key: 'submit' })
+
+  expect(files.get(OWN)).toContain('### [x] Fire the first login')
+  expect(files.get(OWN)).not.toContain('one more thing')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(
+    w.toasts.some(
+      one => one.includes('Fire the first login') && one.includes('comment') && one.includes('not written'),
+    ),
+  ).toBe(true)
+})
+
+test('F2 a: a write that rejects after half its Answer line keeps the staged choice, and the next Submit writes the whole line over the half', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+
+  w.beforeWrite = path => {
+    w.touch(path, HALF)
+    w.failWith = 'the disk is full'
+  }
+  await ui.press({ key: 'submit' })
+  w.beforeWrite = undefined
+  w.failWith = undefined
+
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+  expect(w.toasts.some(one => one.includes('1 staged item is kept'))).toBe(true)
+  await ui.press({ key: 'refresh' })
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+
+  await ui.press({ key: 'submit' })
+  const lines = (files.get(OWN) ?? '').split('\n').filter(one => one.startsWith('- Answer:'))
+  expect(lines).toHaveLength(1)
+  expect(lines[0]).toMatch(/^- Answer: \(b\) Two-key merge \| pane, .*, session session-1$/)
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+test('F2 b: a read that took the whole file and ends after the failed write does not take the key out of the kept set', async ($, on) => {
+  const { w, ui } = await staged($, on)
+
+  // A read of the whole file stops at its status line ...
+  let release!: () => void
+  w.gate = new Promise<void>(done => {
+    release = done
+  })
+  const reached = new Promise<void>(done => {
+    w.reachedStatus = done
+  })
+  const slow = ui.press({ key: 'refresh' })
+  await reached
+  // ... the write cuts the file short and rejects, and the read ends as the next one begins.
+  w.beforeWrite = path => {
+    w.touch(path, '# NEEDS-OWNER\n')
+    w.failWith = 'the disk is full'
+    w.onRead = readPath => {
+      if (readPath !== path) return
+      w.onRead = undefined
+      release()
+    }
+  }
+  await ui.press({ key: 'submit' })
+  await slow
+
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+  expect(w.toasts.some(one => one.includes('1 staged item is kept'))).toBe(true)
+})
+
+test('F2 b: a read that takes the short file while the failed write is still running keeps the staged words', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+
+  w.beforeWrite = async path => {
+    w.beforeWrite = undefined
+    w.touch(path, '# NEEDS-OWNER\n')
+    w.failWith = 'the disk is full'
+    await ui.press({ key: 'refresh' })
+  }
+  await ui.press({ key: 'submit' })
+  w.failWith = undefined
+
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+  expect(w.toasts.some(one => one.includes('1 staged item is kept'))).toBe(true)
+
+  files.set(OWN, OWN_FILE)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+})
+
+test('limit: an answer another pane gave after the failed write still stands after the next Submit, and a toast names the entry', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+
+  w.beforeWrite = path => {
+    w.touch(path, HALF)
+    w.failWith = 'the disk is full'
+  }
+  await ui.press({ key: 'submit' })
+  w.beforeWrite = undefined
+  w.failWith = undefined
+
+  // Another pane answers the same option, with its own stamp and session.
+  files.set(
+    OWN,
+    OWN_FILE.replace('- Session: session-1\n\n## Actions', `- Session: session-1\n${FOREIGN_B}\n\n## Actions`),
+  )
+  await ui.press({ key: 'refresh' })
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+  w.toasts.length = 0
+  w.attempts = 0
+
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain(FOREIGN_B)
+  expect(files.get(OWN)).not.toContain('session session-1\n')
+  expect(w.attempts).toBe(0)
+  expect(
+    w.toasts.some(
+      one => one.includes('Who merges') && one.includes('Change answer') && one.includes('not saved'),
+    ),
+  ).toBe(true)
   expect(await ui.find({ key: 'submit' })).toBe(undefined)
 })

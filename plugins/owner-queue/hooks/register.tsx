@@ -155,12 +155,16 @@ let isTending = false
 let changed = new Set<string>()
 
 /**
- * The keys of what was staged for a file whose write rejected. That write can
- * leave the file cut short, so those entries may be missing from the next
- * reads; the staged items are kept while they are, and the key goes when the
- * entry is back or nothing is staged under it. Held in memory only.
+ * The keys of what is staged for a file whose write may reject, each with the
+ * Answer lines that write was making (none for a comment or a done mark). A
+ * key goes in right before the write call to its file, so no read can race it;
+ * a write that rejects can leave the file cut short or part written, and the
+ * staged items are then kept through every read. A key goes out when a write to
+ * its file has succeeded, when nothing is staged under it any more, or when an
+ * answer that is not its own stands in its entry. No read takes one out. Held
+ * in memory only.
  */
-const cutShort = new Set<string>()
+const cutShort = new Map<string, string[]>()
 
 /** True while a Submit runs: a second press waits for the first. */
 let isSubmitting = false
@@ -1415,10 +1419,9 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   if (canPrep) await tend($)
   await $.state.set(readAtRef, (await clock($)).time)
   // What was staged for an entry that has left the list is dropped, except
-  // what a write that rejected left staged for entries that are missing from
-  // a file that write may have cut short: that waits until they are back.
+  // what is staged for a file whose write may have rejected (`cutShort`): a
+  // read never lets that go, only a write that succeeded does.
   const present = new Set(items.map(keyOf))
-  for (const id of cutShort) if (present.has(id)) cutShort.delete(id)
   const live = new Set(
     items.filter(item => answerOf(item) === undefined).map(keyOf),
   )
@@ -1441,7 +1444,8 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   if (cutShort.size > 0) {
     const { value: nowHeld = NONE } = await $.state.get(stagedRef)
     const { value: nowTyped = NO_COMMENTS } = await $.state.get(commentsRef)
-    for (const id of cutShort) if (!(id in nowHeld) && !(id in nowTyped)) cutShort.delete(id)
+    for (const id of [...cutShort.keys()])
+      if (!(id in nowHeld) && !(id in nowTyped)) cutShort.delete(id)
   }
   const { value: was = EMPTY } = await $.state.get(ref)
   if (JSON.stringify(was) === JSON.stringify(now)) return now
@@ -1513,6 +1517,11 @@ type Wrote = {
   to: string[]
   /** The ids of the entries whose staged option no longer fits them. */
   changed: string[]
+  /** The ids of the kept choices not written: another answer stands in the entry. */
+  skipped: string[]
+  /** The ids of the entries this write answered, and of those it marked done. */
+  answeredIds: string[]
+  tickedIds: string[]
   /**
    * Set when nothing was written to the file: it kept changing (`busy`), or
    * the write itself rejected (`failed`, with its reason in `why`). What was
@@ -1538,6 +1547,8 @@ async function write1(
   by: string,
   mine: string | undefined,
   stamp: string,
+  /** The key the pane draws an id of this file under. */
+  paneKey: (id: string) => string | undefined,
 ): Promise<Wrote> {
   const none: Committed = {
     text: '',
@@ -1547,27 +1558,72 @@ async function write1(
     missing: [],
     changed: [],
   }
-  const wrote = await guarded($, file, text => {
-    const made = commit(
-      text,
-      held,
-      chosen => `(${chosen.key}) ${chosen.text} | ${by}`,
-      typed,
-      words => `${words} | ${by}`,
-    )
+  const nothing = { skipped: [], answeredIds: [], tickedIds: [] }
+  const ids = [...new Set([...Object.keys(held), ...Object.keys(typed)])]
+  // What the kept set held before this write, for the compare and for a miss.
+  const before = new Map(cutShort)
+  const wording = (chosen: OwnerOption) => `(${chosen.key}) ${chosen.text} | ${by}`
+  const wrote = await guarded(
+    $,
+    file,
+    text => {
+      // A kept choice never replaces an answer that is not its own: an Answer
+      // line that is the beginning of one a failed write was making is that
+      // write's half line, and the whole answer replaces it; any other stands.
+      const skipped: string[] = []
+      const use: OwnerStaged = {}
+      for (const [id, what] of Object.entries(held)) {
+        const earlier = before.get(paneKey(id) ?? '')
+        const item = parse(text).find(one => idOf(one) === id)
+        const given = item === undefined ? undefined : answerOf(item)?.trim()
+        if (
+          what !== 'done' &&
+          earlier !== undefined &&
+          given &&
+          !earlier.some(line => line.startsWith(given))
+        )
+          skipped.push(id)
+        else use[id] = what
+      }
+      const made = commit(text, use, wording, typed, words => `${words} | ${by}`)
 
-    return {
-      text:
-        made.answered.length + made.noted.length + made.done.length > 0
-          ? made.text
-          : undefined,
-      result: made,
-    }
-  })
+      return {
+        text:
+          made.answered.length + made.noted.length + made.done.length > 0
+            ? made.text
+            : undefined,
+        result: { made, skipped },
+      }
+    },
+    {
+      // The keys of this file are kept right before the write call.
+      before: ({ made }) => {
+        for (const id of ids) {
+          const key = paneKey(id)
+          if (key === undefined) continue
+          const line = made.answered.find(one => idOf(one.item) === id)?.line
+          cutShort.set(key, [
+            ...(before.get(key) ?? []),
+            ...(line === undefined ? [] : [line]),
+          ])
+        }
+      },
+      // A miss leaves no key that was not there before this Submit.
+      missed: () => {
+        for (const id of ids) {
+          const key = paneKey(id)
+          if (key === undefined) continue
+          const was = before.get(key)
+          if (was === undefined) cutShort.delete(key)
+          else cutShort.set(key, was)
+        }
+      },
+    },
+  )
   if (wrote.kind === 'missing') {
     const lost = new Set([...Object.keys(held), ...Object.keys(typed)]).size
 
-    return { count: 0, away: 0, said: none, lost, to: [], changed: [] }
+    return { count: 0, away: 0, said: none, lost, to: [], changed: [], ...nothing }
   }
   if (wrote.kind === 'busy' || wrote.kind === 'failed')
     return {
@@ -1577,10 +1633,17 @@ async function write1(
       lost: 0,
       to: [],
       changed: [],
+      ...nothing,
       refused: wrote.kind,
       why: wrote.kind === 'failed' ? wrote.why : undefined,
     }
-  const made = wrote.result
+  // A write to the file has succeeded, or there was nothing to write: its
+  // keys leave the kept set.
+  for (const id of ids) {
+    const key = paneKey(id)
+    if (key !== undefined) cutShort.delete(key)
+  }
+  const { made, skipped } = wrote.result
   const count = made.answered.length + made.noted.length + made.done.length
   const said = here(made, mine)
   const away =
@@ -1657,6 +1720,9 @@ async function write1(
     lost: made.missing.length,
     to,
     changed: made.changed,
+    skipped,
+    answeredIds: made.answered.map(({ item }) => idOf(item)),
+    tickedIds: made.done.map(idOf),
     isRecordLost,
     why: lastWhy,
   }
@@ -1751,9 +1817,26 @@ async function submitOnce($: EngineInterface): Promise<void> {
     failed: { files: 0, held: new Set<string>(), typed: new Set<string>(), reasons: [] as string[] },
   }
   const lostRecords: string[] = []
+  // The pane keys of the entries this Submit answered or marked done, and of
+  // the kept choices it did not write because another answer stands.
+  const answeredKeys = new Set<string>()
+  const tickedKeys = new Set<string>()
+  const skippedKeys = new Set<string>()
   for (const [file, slot] of files) {
-    const one = await write1($, file, slot.held, slot.typed, by, mine, stamp)
+    const one = await write1(
+      $,
+      file,
+      slot.held,
+      slot.typed,
+      by,
+      mine,
+      stamp,
+      id => keys.get(`${file}|${id}`),
+    )
     if (one.isRecordLost) lostRecords.push(one.why ?? 'unknown reason')
+    for (const id of one.answeredIds) answeredKeys.add(keys.get(`${file}|${id}`) ?? id)
+    for (const id of one.tickedIds) tickedKeys.add(keys.get(`${file}|${id}`) ?? id)
+    for (const id of one.skipped) skippedKeys.add(keys.get(`${file}|${id}`) ?? id)
     if (one.refused !== undefined) {
       const then = refusals[one.refused]
       for (const id of Object.keys(slot.held)) {
@@ -1770,11 +1853,6 @@ async function submitOnce($: EngineInterface): Promise<void> {
       }
       then.files++
       if (one.why !== undefined) then.reasons.push(one.why)
-      // A write that rejects can leave the file cut short or part written. Its
-      // entries are then missing from the next read, and what was staged for
-      // them must outlive that read (F2 of the review of PR #415).
-      if (one.refused === 'failed')
-        for (const key of [...then.held, ...then.typed]) cutShort.add(key)
 
       continue
     }
@@ -1824,6 +1902,9 @@ async function submitOnce($: EngineInterface): Promise<void> {
       }),
     ),
   )
+  // What the owner staged during the run and what stands before the read.
+  const { value: during = NONE } = await $.state.get(stagedRef)
+  const { value: duringTyped = NO_COMMENTS } = await $.state.get(commentsRef)
   await refresh($)
   // What is really still staged for a refused file, counted after the read.
   const { value: nowHeld = NONE } = await $.state.get(stagedRef)
@@ -1840,6 +1921,25 @@ async function submitOnce($: EngineInterface): Promise<void> {
     $.ui.toast(`Submitted: ${count}${notFound}${moved}${gone}`)
   }
   const items = (n: number) => `${n} staged ${n === 1 ? 'item is' : 'items are'}`
+  const titled = (key: string) => `"${places.get(key)?.title ?? key}"`
+  // A kept choice was not written: another answer stands in its entry.
+  for (const key of skippedKeys)
+    $.ui.toast(
+      `Your answer for ${titled(key)} was not saved: another answer was given to it in the meantime, and it stands. Change answer replaces it`,
+    )
+  // Staged during the run, not written by it, and no longer staged after the read.
+  for (const key of answeredKeys)
+    if (key in during && !(key in nowHeld))
+      $.ui.toast(
+        `Your changed choice for ${titled(key)} was not written: this Submit answered the entry first. Change answer replaces that answer`,
+      )
+  for (const key of tickedKeys) {
+    const n = duringTyped[key]?.length ?? 0
+    if (n > 0 && !(key in nowTyped))
+      $.ui.toast(
+        `${n === 1 ? 'Your comment' : `${n} of your comments`} on ${titled(key)} ${n === 1 ? 'was' : 'were'} not written: this Submit marked the entry done and it has left the list`,
+      )
+  }
   if (waiting.size > 0) {
     const n = stillFor({ held: waiting, typed: waiting })
     if (n > 0)

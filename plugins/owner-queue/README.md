@@ -76,13 +76,25 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   for it stays staged, `Submit (N)` stays, and the toast says to press it
   again; a queue file that was written in the same `Submit` is cleared as
   usual. A write that rejects is not tried again (the file may be part
-  written): nothing is cleared and the toast names the failure, and what was
-  staged for that file is kept even when the next reads find its entries gone
-  (the file may be cut short), until they are back. `Submit` clears only
-  what it wrote and only where the staged value is still the one it wrote: a
-  choice staged, changed, taken back or cleared while it ran stands, and a
-  comment added meanwhile stays. The count in a toast is read after the next
-  read of the queue. The file is
+  written): nothing is cleared and the toast names the failure. What is
+  staged for a file is kept from right before the write call to that file
+  until a write to it has succeeded, and no read of the queue takes it out,
+  even when the next reads find its entries gone (the file may be cut short)
+  or answered (the write may have left half an `Answer:` line). A busy
+  refusal keeps nothing more than before. At the next `Submit` a kept
+  choice never replaces an answer that is not its own: an `Answer:` line that
+  is the beginning of the line the failed write was making is that write's
+  half line, and the whole answer replaces it; any other answer stands, that
+  entry gets no write, and a toast names it and points to `Change answer`. A
+  kept comment is added whole, and a half `Note:` line of the failed write
+  stays in the file. `Submit` clears only what it wrote and only where the
+  staged value is still the one it wrote: a choice staged on another entry,
+  or a comment added to an entry that stays in the list, while it ran stands.
+  Something staged during the run that was not written and is no longer
+  staged is named in a toast after the next read: a changed choice on an
+  entry this `Submit` answered (the toast points to `Change answer`), and a
+  comment on an action this `Submit` marked done. The count in a toast is
+  read after the next read of the queue. The file is
   written first, then this session's own records, then the pane's shared
   ones; if a record fails after the file landed, what was staged is cleared
   and the toast says the record failed. A re-key that is refused keeps its

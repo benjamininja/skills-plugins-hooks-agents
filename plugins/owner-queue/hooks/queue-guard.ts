@@ -39,6 +39,12 @@ export async function guarded<T>(
   $: EngineInterface,
   file: string,
   make: (text: string) => { text?: string; result: T },
+  around: {
+    /** Runs right before each call of `$.fs.write`, with what `make` gave. */
+    before?: (result: T) => void
+    /** Runs when that write was a miss and the next try starts over. */
+    missed?: () => void
+  } = {},
 ): Promise<Guarded<T>> {
   for (let tries = 0; tries < TRIES; tries++) {
     let version: number | undefined
@@ -63,11 +69,15 @@ export async function guarded<T>(
       again = undefined
     }
     if (again !== text) continue
+    around.before?.(made.result)
     try {
       if (version === undefined) await $.fs.write(file, made.text)
       else {
         const done = await $.fs.write(file, made.text, { ifVersion: version })
-        if (done?.isSet === false) continue
+        if (done?.isSet === false) {
+          around.missed?.()
+          continue
+        }
       }
     } catch (error) {
       return { kind: 'failed', why: why(error) }
