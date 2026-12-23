@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1c671320-943e-4069-b1ff-17192a6a1932, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 298 lines and 17174 bytes (budget 300 / 18,000).
+The Current block is 296 lines and 17061 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -184,11 +184,10 @@ items below stand as of 2026-11-29 and are read through them.
    to the dynasty planner. **Standing:** the planner sets a milestone on
    each ticket it files, and on a builder's ticket when it sets the tier
    (issues/357 issuecomment-7259066383).
-10. **#379 (owner-led): the machine's memory.** By the assistant's report
-    Ben switched off 18 plugins on 2026-12-23; 17 still load in desktop
-    sessions (issuecomment-7996013964). The next step is his, and the
-    assistant asks him. After it: record it, bring section J of the second
-    draft advisory up to date, and read the first-reply figure again.
+10. **#379 (owner-led): the machine's memory.** The plugin trim is done:
+    six off for desktop, 11 kept by Ben's button, by the assistant's report
+    (issuecomment-7996868977). Left: the first-reply figure of a desktop
+    session started after it, and section J of the second draft advisory.
 11. **#382 (medium, held): the baseball handoff.** Lift it when most of
     these have merged, or on Ben's word: #111 with #334, #351's build,
     6a's PR, #380, #376's Revision 3. Then the brief lists what merged
@@ -239,8 +238,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben: nothing. The queue is empty (read 2026-12-23).
-- Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
-  assistant asks; the goes for #142, #351 and #392,
+- Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the tools manager: #289's
   timing table and #368's timings; the count of the ten briefs on #363;
