@@ -17,9 +17,9 @@ the rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 20:07 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
+2026-12-23, 20:13 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
 Compacts since its last clear: 0. Boundary: a clear, at Ben's end of the day.
-The Current block is 291 lines and 17526 bytes (budget 300 / 18,000); the
+The Current block is 293 lines and 17635 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
@@ -35,8 +35,9 @@ read list is about 41,300 bytes with it.
   `session-dispatch` there. Note the times on #427, add Dugout's draft
   (Dugout-Standard-App issues/30 issuecomment-8007003442), then plan the
   routine with him.
-- **PR #421 is merged** (`742f659`, plugin 0.9.6). Next: PR #424 (#389) takes
-  `main` in, by its builder; the worktree `trial-404` can go. The other two
+- **PR #421 is merged** (`742f659`, plugin 0.9.6). PR #424 (#389) has
+  `main` in at `6c4c049`: CI, review and Ben's word are next. The worktree
+  `trial-404` can go. The other two
   planners were told on 2026-12-23.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24.
@@ -219,7 +220,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: two Actions, "Two numbers in the user settings file: the git
+- On Ben: a Decision of the tools manager's (how #368's security review is
+  run again) and two Actions, "Two numbers in the user settings file: the git
   guard's limit and the automatic compact" and "Turn off the Claude app's
   Browser tools switch". The tools manager re-keys both to this session's id
   (asked 19:26 UTC); after a clear give it the new id (#354).
