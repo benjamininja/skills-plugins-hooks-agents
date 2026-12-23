@@ -17,9 +17,10 @@ Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 18:29 UTC, by session a298d79a-a7da-48ad-8fd1-0035cea9c06e.
-Compacts since its last clear: 0. Boundary: a clear, on Ben's word in chat.
-The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
+2026-12-23, 18:47 UTC, by session 10acadfb-2a40-4f15-b67c-307671c8ff70.
+Compacts since its last clear: 0. Boundary: a clear, by the alarm at 217K.
+The Current block is 291 lines and 17470 bytes (budget 300 / 18,000); the
+read list is 41541 bytes with it.
 
 ### Next
 
@@ -27,16 +28,17 @@ The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
 
 - **At the start:** if `/owner role planner` has not run since the clear,
   end the turn at this line so that it can (#405 issuecomment-8000365536).
-- **#392 is ruled** (issuecomment-8003481920) and built: PR #423, the queue
-  manager's; it keeps Ben's word.
+- **#392's PR #423 is green** at `ee78d9e`. The queue manager was woken for
+  it at 18:46 UTC; it keeps Ben's word.
 - **PR #421, the text of Ben's trial,** open at `12702b4`, worktree
-  `trial-404`. Its review is ruled (pull/421 issuecomment-8003597446) and the
-  text is in, with `main` at `be32eef`, plugin 0.9.6 and 760 lines. **Next:**
-  once PR #422 (#420, plugin 0.9.5) is merged, take `main` in (only the
-  version line should conflict), push, tell the tools manager. Then Ben's
-  merge word, with F4 named (the assistant pushes its own state unasked at a
-  save).
-  After the merge: one line to each planner.
+  `trial-404`; its Windows check is red on one version pin, nothing else.
+  PR #422 (#420, plugin 0.9.5) is green at `d639808` and goes first. **Next,**
+  when it is merged: take `main` in (only the version line should conflict),
+  make the pin in `tests/test_session_dispatch.py` a floor (pull/421
+  issuecomment-8004478402), push, tell the tools manager. Then Ben's merge
+  word, with F4 (the assistant pushes its own state unasked at a save) and
+  the loosened test named. Then PR #424 (#389) takes `main` in, and each
+  planner gets one line.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts begins when PR #421 has merged.
 - **#289 is first in the line on the hook's file, by Ben's button**
@@ -46,30 +48,26 @@ The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
   file) are an Action in the queue. When it is done: read both lines back,
   offer the commit of that tracked file, and take the count the private
   note names.
-- **The Browser tools were still loaded** in a session started on 2026-12-23
-  after Ben's "off": find why (#405 issuecomment-7996676877).
+- **The Browser tools switch still reads On** after Ben's "Off now": an
+  Action in the queue. At the start, look whether the tools are gone.
 - **#395 becomes "remove the mod's context trigger"** and joins #351's build
   (F1 of PR #421): write it on both tickets.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
   (done, 2 below), then **back to planning the memory and token work.**
-  1. **That planning, with Ben, comes first.** Read #404's body and #405's
-     comments (the token research is done: no output cap, no limit on
-     reading tickets). Then one short proposal to him. Open in it:
-     - #404's second part: #323's figures (one `usage.py` run, on his
-       word), rule 8 and the 90K line;
-     - start-up size, 87K at the first reply. Left of the cuts: parts of
-       `session-rules` to reference files (#405 issuecomment-7996312130,
-       row 4);
-     - the memory floors (#379, #380), once the sampler has ended.
+  1. **That planning is ready to ask: do it first.** #405
+     issuecomment-8004565835 holds two questions with their pros and cons:
+     which rule PR follows PR #421, and when #323's figures are taken. Ask
+     them with #410's (3 below) in one pop-up; open no other ticket before
+     it. Then the memory floors (#379, #380), once the sampler has ended.
   2. **#388,** left: Dugout Standard's planner gets the link to the six
      trial reports (Dugout-Standard-App issues/30
      issuecomment-7997928527) with `lanes.md`.
-  3. **#410, `project-memory-template`: Ben's button, ready to ask.**
-     Retire it or keep it corrected: the pros and cons are in the ticket,
-     four more facts in issuecomment-7998815250. Until its fix, the
-     `check-in-hygiene` run at re-proof reads nothing. The tools manager
+  3. **#410, `project-memory-template`: Ben's button, ready to ask.** Three
+     choices: keep only the hook (advised, issuecomment-8004565801), retire
+     it, or keep all of it corrected (section 4 of the body). Until its fix,
+     the `check-in-hygiene` run at re-proof reads nothing. The tools manager
      has been told; the queue manager not yet.
   4. **#401's PR one,** branch `docs/lanes-401` (`317ae65`), no PR yet.
      Read the work notes first (issues/401 issuecomment-7998815336). PR
@@ -132,7 +130,6 @@ The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
 
 **Older items, as of 2026-11-29, still open.**
 
-1. **#111:** see above.
 2. **#351's build (high): the way in and the claim.** Brief issues/351
    issuecomment-7256996313 (Ben's round three: issuecomment-7256995875).
    Corrected on 2026-12-23: the claim also compares the state branch
@@ -173,7 +170,6 @@ The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
    is (issues/358 issuecomment-7260196237; read `session-dispatch`,
    Before a dispatch, first). After #351's build: `PROJECT-RULES.md`'s
    planner paragraph, if it needs the kind.
-6. Done.
 7. **#380 (medium): a memory check before a builder starts.** **To rule:**
    two notes of the dynasty planner's read (pull/414
    issuecomment-8001663674); the floor per project or per manager is
@@ -181,10 +177,9 @@ The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
    #414 is merged (`be32eef`, plugin 0.9.4). **Not done:** tell the other
    two planners that every brief now carries a `Heavy:` line. The manager
    posts the figure at the first ten dispatches, then one tune by button.
-8. **#363 (medium): rule the subagent line, due now.** The count is in: 0
-   of 10 builders stopped for good (issuecomment-7998154262). The line goes
-   in only if at most 1 of the ten stops (issuecomment-7258333936). Then
-   it is written into 6a's PR.
+8. **#363 is ruled** (issuecomment-8004478161): the subagent line goes into
+   6a's PR, no nudge on uncommitted files. **Owed:** one line to the other
+   two planners with #380's `Heavy:` line (7): their briefs carry both.
 9. **#357, boards:** board 4 is set up and grouped. When #366 has
    merged: one line to the Dugout Standard planner (its ticket 76) and
    to the dynasty planner. **Standing:** the planner sets a milestone on
@@ -212,10 +207,8 @@ The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
     that starts with the host's documentation (#233, #264) needs Ben's
     button first: the builders' file allows one web host,
     `docs.github.com`.
-14. **#323 (owner-led):** the wave manager trial in Dugout Standard has its
-    ten merged builder PRs (Dugout-Standard-App issues/49
-    issuecomment-7992917409). **Due now:** one `usage.py` run on Ben's
-    word, the figures on #323, a button; before #404 is final.
+14. **#323 (owner-led):** the wave manager trial has its ten merged builder
+    PRs. When its figures are taken is question 2 of #405's comment (Next).
 15. **Later Actions the planner writes:** #235 step 11 (remove the old
     folder; where the key file goes), after dynasty's prune and the
     Fabric clone check; #193's second ruleset, after #191 merges. A
@@ -241,24 +234,28 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: one Action, "Two numbers in the user settings file: the git
-  guard's limit and the automatic compact", `Session:`
-  a298d79a-a7da-48ad-8fd1-0035cea9c06e, sent to the tools manager for the
-  queue. The planning talk and #410's button are the planner's to start.
-- Coming for Ben: the buttons of #323, #343 and 2027-01-04 (#300, #262);
-  6a's plan gate; the goes for #351 and #392; #389's first delete run.
-- On the tools manager: #420's PR, #289's timing table, #368's timings. On
-  the queue manager: #392's PR.
+- On Ben: two Actions, both with `Session:` 10acadfb-2a40-4f15-b67c-307671c8ff70:
+  "Two numbers in the user settings file: the git guard's limit and the
+  automatic compact" and "Turn off the Claude app's Browser tools switch".
+  Sent to the tools manager, not read back. After the clear: send it the new
+  id for both, if the mod has not moved them.
+- Coming for Ben: the three buttons under Next; those of #343 and 2027-01-04
+  (#300, #262); 6a's plan gate; the go for #351; #389's first delete run.
+- On the tools manager: PR #422's re-proof, PR #424, #289's timing table,
+  #368's timings. On the queue manager: PR #423's re-proof.
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
 
-A peer is found by its title in the app's session list at the time of a
-send (issues/356 issuecomment-7259643554).
+A send to a session's app id reaches it and starts it when it is not running;
+a send by name does not (issues/356 issuecomment-8004565828). The app ids hold
+across a clear; the other managers are in the app's session list.
 
-Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager,
-personal-assistant, dff-planner, dff-builder-manager, recovery-and-research,
-dugout-standard-planner, -app-manager, -docs-manager, -builder-manager.
+- tools-builder-manager: `local_16fb63ef-dbeb-445a-8e53-894900befbd4`
+- tools-owner-queue-manager: `local_cebbdac0-e37f-4974-91ef-046c7178ad30`
+- dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
+- dugout-standard-planner: `local_c7832ab2-0100-4f84-8ce1-b1984368d05a`
+- personal-assistant: `local_28031f8d-7a44-45fd-be03-942abadaed2a`
 
 ### Reads and checks due
 
@@ -275,20 +272,19 @@ dugout-standard-planner, -app-manager, -docs-manager, -builder-manager.
   day the new rule starts; builders counted too (#402 is merged).
   Then lift #403.
 - When #392's PR merges: #351's build is next; the manager asks Ben's go.
-- When PR #421 merges: #417's count over the next ten manager starts.
 - When #351's PR merges: lift #262's mod half, then #334 after it; send each planner and
   manager the one line its brief names.
 - When #289 step 2's PR merges: lift #200.
-- When #289's timing table is in: rule the route on #289.
 - When #295's PR merges: tell the dynasty planner (Next 16).
 - When #368's times are posted: Ben's button on the limit.
 - When a head of a one-writer line changes: send the assistant the new
   Featured list.
-- The next time a peer is missing from the agent list: try a send by
-  its app id and post the result on #356.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: the version pin becomes a floor (pull/421
+  issuecomment-8004478402); #363's line goes in, no new nudge
+  (issuecomment-8004478161).
 - 2026-12-23, Ben: no hook for a waiting command, count first (#417); #289
   first in the hook's line (#289 issuecomment-8003962330).
 - 2026-12-23, Ben: one text PR for the trial, the short first turn and "a
