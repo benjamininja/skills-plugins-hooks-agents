@@ -8,14 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session bbb4cd57-0808-4f9a-9ad2-95ff97172033, named
+2026-12-23, by session f03ff23f-be77-4a05-8c5f-80b6fdc83a26, named
 **tools-builder-manager**. Compacts since the last clear: 0. Ben
 invoked `session-dispatch` in this session on 2026-12-23, after the
 clear; after the next clear he invokes it again. dff-planner and
 dff-builder-manager have this queue id by message, tools-planner by this
-session's report. Saved at a prep for **a clear**.
-Sizes: this block 177 lines, 9327 bytes (budget 300 / 18,000);
-the read list 39496 bytes.
+session's report. Saved during work, not at a prep.
+Sizes: this block 177 lines, about 9,300 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -26,14 +25,12 @@ is recorded (issues/228 issuecomment-7017901725).
 
 1. **PR #372** (#111, high), head `0ff94d6`. CI, `check-in-hygiene`, the
    code review and the dynasty planner's read are all good there
-   (pull/372 issuecomment-7993915452). **Do this first:** find the result
-   of the full `tools/reproof.py 372 <head>` run, started 2026-12-23 at
-   07:07 local time: the script keeps it as `result-372-0ff94d693dd4.txt`
-   beside its lock (its header names the folder). No result file and no
-   running `reproof.py`: the clear ended it, so run it again from the live
-   clone, with no builder testing (#368). A lock that is held means it
-   still runs. Then post the result on the PR, send dff-builder-manager
-   the end notice it asked for, and ask Ben for the merge word by button.
+   (pull/372 issuecomment-7993915452). The full `tools/reproof.py` run
+   started 2026-12-23 at 07:07 local time outlived the clear; it was
+   still going at this save. Its result is kept as
+   `result-372-0ff94d693dd4.txt` beside its lock (its header names the
+   folder). Then: post the result on the PR, send dff-builder-manager the
+   end notice, and ask Ben for the merge word by button.
    After the merge:
    - the notice gives Ben `/owner role planner` to type in each planner's
      chat, now and after each clear until #351;
@@ -46,14 +43,14 @@ is recorded (issues/228 issuecomment-7017901725).
    If it needs another round, a fresh builder starts on its branch: the
    present one is near 190K tokens (the planner's report). A head changed
    only for a review finding needs no second planner read.
-2. **PR #406** (#400, medium), head `223ce1c`, 1,022 lines in 5 files: CI
-   was running at the save; the builder's state-back is
-   issues/400 issuecomment-7993879796, and its message of a green PR had
-   not come. It builds the planner's ruling (issuecomment-7993602414).
-   Next: two cold review passes at high, started together (600 lines or
-   more), hygiene, one CI read, Ben's merge word (it adds a hook). No
-   review is started. After its merge: the desktop check in the ticket's
-   Proof, for a role session and a builder.
+2. **PR #406** (#400, medium), head `223ce1c`: two cold passes gave one
+   blocking finding, F1 (a compact does not clear the marks), upheld, and
+   six advisories (pull/406 issuecomment-7994224293). The builder has it to
+   answer once. Next: a fresh reviewer re-checks F1 only, then hygiene and
+   one CI read at the new head, then Ben's merge word (it adds a hook).
+   Hygiene passed at `223ce1c`. After its merge: reopen #400 if the PR
+   closed it, and make the desktop check in the ticket's Proof, for a role
+   session and a builder.
 3. The version line in session-dispatch's `plugin.json`: #372 has 0.8.2,
    #406 has 0.9.0 (main 0.8.1). The second to merge takes `main` in, and
    its CI and the merge word are read again at the new head.
@@ -66,9 +63,11 @@ is recorded (issues/228 issuecomment-7017901725).
 5. **Next dispatches, Ben's go given:** #380 after #372 and #400 merge
    (issues/380 issuecomment-7993340071; brief at issuecomment-7260678626),
    then #389 after #380 (issues/389 issuecomment-7993340889; its first
-   real sweep on GitHub keeps his word). **#388 went back to the
-   planner:** a builder has no route to the upstream files, and there is
-   no brief (issues/388 issuecomment-7993223561).
+   real sweep on GitHub keeps his word). **#388** (medium,
+   venv light): Ben's go is given, to start when the full run on PR #372
+   has ended (issues/388 issuecomment-7994459535); the brief is at
+   issuecomment-7994395497. It parks twice for Ben: the `--apply` run, and
+   which skills stay.
 6. **#289's timing table,** owed by this role before #368: twenty runs
    each, median and worst, as listed at issues/289
    issuecomment-7258662792; at a time when no builder is testing. Then
@@ -82,13 +81,11 @@ is recorded (issues/228 issuecomment-7017901725).
    mod half, then #334 (issues/351 issuecomment-7993602965); after them
    #350, #185, #343, #344, #347.
 10. #240's live check. #366 is the planner's text PR, no dispatch.
-11. **#402** (low, venv light; `tools/usage.py` and its test): Ben's go is
-    given, to start after the full run on PR #372 has ended, and he chose
-    the version-proof pattern over three more names (issues/402
-    issuecomment-7993976725). Dispatch once the planner has brought the
-    ticket's body in line with that. It must merge before 2027-01-04.
+11. **#402** (low, venv light): the body is in line with Ben's choice, and
+    his go is given, to start when the full run on PR #372 has ended
+    (issues/402 issuecomment-7993976725). It must merge before 2027-01-04.
     #403 is held until that day's figures. #404 and #405 are the
-    planner's.
+    planner's. The dry runs of #388 and #402 were good on 2026-12-23.
 12. **The next prep is at 215K tokens** (issues/405). At its end tell
     tools-planner "ready" with the pushed head: the first planner-run
     clear is tried on this session (result goes on #391). The rule text
@@ -100,15 +97,15 @@ is recorded (issues/228 issuecomment-7017901725).
   on #400 (issuecomment-7993977506: the Node script stays refused) and on
   #402 (Next 11), and both entries are removed.
 - Coming later for Ben: the merge words for #372 and #406.
-- On the planner: #402's body (Next 11); #295's new plan; #388's route and brief; the
+- On the planner: #295's new plan; the
   reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
 - On the two builders: each messages the manager by its name,
   tools-builder-manager. No idle notice is set on either, so after a
   clear read `claude agents --json`, PR #372 and #400 first.
-- Background tasks: one, the full `tools/reproof.py` run on PR #372
-  (Next 1). Not known: whether it outlives a clear.
+- Background tasks: one, a wait for the end of the full
+  `tools/reproof.py` run on PR #372 (Next 1). That run outlives a clear.
 
 ### In flight
 
@@ -120,7 +117,7 @@ is recorded (issues/228 issuecomment-7017901725).
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `0ff94d6` | the full re-proof, then Ben's word |
-| #406 | #400 | `223ce1c` | CI, two review passes, hygiene, then Ben's word |
+| #406 | #400 | `223ce1c` | the builder's answer to F1, the re-check, CI and hygiene, then Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
@@ -150,12 +147,15 @@ personal-assistant, recovery-and-research.
 - Free memory before each dispatch (#380 builds the check).
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
   PR #399's full review at low, 53,931 (one pass, not in the count);
-  PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837.
+  PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
+  PR #406's two passes, 85,488 and 76,552.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: the go for #388, after PR #372's full
+  run (issues/388 issuecomment-7994459535).
 - 2026-12-23, Ben in the pane: #402's go and its pattern; #400's Node
   script stays refused (records in Waiting and Next 11).
 - 2026-12-23, Ben by button here, after the clear: the goes for #380 and
