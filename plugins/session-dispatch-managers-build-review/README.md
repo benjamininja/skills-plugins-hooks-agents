@@ -320,8 +320,8 @@ the owner's word.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it
-is one reviewed file under one exact allow rule in the managers'
-settings file. The full rules are in
+is one reviewed file under one allow rule that names the script, with a
+wildcard only for its arguments, in the managers' settings file. The full rules are in
 `skills/session-dispatch/references/dispatch.md`, "The closeout
 script", and the decision in ADR-0020 of the tools repository.
 
