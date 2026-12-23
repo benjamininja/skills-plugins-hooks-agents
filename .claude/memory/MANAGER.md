@@ -8,14 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session 2de35077-a053-4566-b786-6db72bf8ee49, named
+2026-12-23, by session c48682b4-6981-465d-99d9-20ce89bf4095, named
 **tools-builder-manager**. Compacts since the last clear: 0. Ben
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
-he invokes it again. The peers have the new queue id.
-Saved at a prep for **a clear**, at 200,751 tokens, on the Tools
-planner's message; no new work is taken before it. Ben answers in the
-planner's chat how the clear is run (issues/391 issuecomment-7992881865).
-Sizes: this block 142 lines, 7026 bytes (budget 300 / 18,000).
+he invokes it again. tools-planner, dff-planner and dff-builder-manager
+have this queue id.
+Sizes: this block 145 lines, 7162 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -24,13 +22,12 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high): at `b7a75b5` CI and hygiene pass, and the two
-   cold passes are in: F10, F11 and F12 blocking, upheld (pull/372
-   issuecomment-7993006834). The builder has them for its one answer. On
-   its report, at the new head: a fresh reviewer re-checks those three
-   only, hygiene, `tools/reproof.py` from the live clone (tell the
-   dynasty manager first; the run at `b7a75b5` was stopped, no result),
-   the dynasty planner's read, Ben's merge word. After the merge:
+1. **PR #372** (#111, high): F10, F11 and F12 are answered as fixed at
+   `8c8793c` (pull/372 issuecomment-7993153027). At that head: hygiene
+   passes; a fresh reviewer re-checks those three (running); CI is
+   running; `tools/reproof.py` is running from the live clone (the dynasty
+   manager said the line is free). Then: post the round's table and the
+   re-proof, the dynasty planner's read, Ben's merge word. After the merge:
    closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
    advisories worth later work (F13 to F21); #334 and #395 stay held
    (#334 waits for #142, #395 for #400's desktop check); the planner
@@ -53,8 +50,12 @@ is recorded (issues/228 issuecomment-7017901725).
    mod).
 5. **Ben's go still to ask, medium or gate text:** #380 (brief at
    issues/380 issuecomment-7260678626; dry run passed on 2026-12-20),
-   #388, #389 (low, but its dispatch keeps Ben's go; its first real
-   `--apply` against GitHub keeps his word too).
+   #389 (low, but its dispatch keeps Ben's go; its first real `--apply`
+   against GitHub keeps his word too). Both share the plugin's README and
+   version line with #400, so they start after it, one at a time.
+   **#388 went back to the planner:** a builder has no route to the
+   upstream files, and there is no brief (issues/388
+   issuecomment-7993223561).
 6. **#289's timing table,** owed by this role before #368: twenty runs
    each, median and worst, as listed at issues/289
    issuecomment-7258662792; at a time when no builder is testing. Then
@@ -76,10 +77,12 @@ is recorded (issues/228 issuecomment-7017901725).
   by the planner (issues/204 issuecomment-7992246836).
 - Coming later for Ben: the merge words for #372 and #400; the goes of
   Next 4 and 5.
-- On the planner: #295's new plan; the reviewer-limits text (issues/363
+- On the planner: #295's new plan; #388's route and brief; the
+  reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
-- Background tasks: none.
+- Background tasks: on PR #372 at `8c8793c`, the re-check reviewer, the CI
+  watch and the full re-proof.
 
 ### In flight
 
@@ -90,7 +93,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `b7a75b5` | the builder's answer to F10, F11, F12 |
+| #372 | #111 | `8c8793c` | the re-check of F10, F11, F12; CI; the full re-proof |
 
 PR #399 (#373) is merged and its builder closed out.
 
