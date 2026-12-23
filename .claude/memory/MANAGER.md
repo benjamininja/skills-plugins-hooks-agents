@@ -8,11 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 10:35 local time, by session
+2026-12-23, about 10:50 local time, by session
 0fc2474a-0bc5-4634-8a48-77a61a45efa0, named **tools-builder-manager**,
-started after a clear. Compacts since the last clear: 0. **Ben has not yet
-invoked `session-dispatch` in this session**: until he does, nothing is
-relayed to a builder, re-proved, merged, pulled or dispatched. The new queue
+started after a clear. Compacts since the last clear: 0. **Ben invoked
+`session-dispatch` in this session** on 2026-12-23. The new queue
 id was sent to dff-planner, dff-builder-manager and
 tools-owner-queue-manager. No queue entry names this session.
 Sizes: this block about 167 lines and 8,600 bytes (budget 300 / 18,000); the
@@ -38,21 +37,17 @@ closeout pull (#407 has the rules).
    dynasty planner was asked for its read at about 10:00 and again after
    the clear; no answer on the PR yet.
    Next: its answer, then Ben's merge word by button.
-   **PR #414 (#380)** at `63c9a86`: F1, F2 and F3 closed. N1's fix was
-   read in the code by this session and closes it; that ruling is **not yet
-   posted on the PR**. Windows CI was still running at this save. Next: post
-   the N1 ruling; then the reads of the dynasty and
-   the Dugout planner, the re-proof and Ben's merge word. Both PRs change
+   **PR #414 (#380)** at `63c9a86` is Green; F1, F2, F3 and N1 are closed
+   (pull/414 issuecomment-8000142482). Next: the reads of the dynasty and
+   the Dugout planner, asked for at about 10:50; then Ben's merge word. Both PRs change
    the two skills, the README, the version line and
    `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
 4. **#388** (medium): Ben answered (issues/388 issuecomment-8000049501):
    the upstream descriptions come back, no flag, and a skill writes a file
-   only when asked. t388-intent has **not been told yet**. Next, once
-   `session-dispatch` is invoked: relay it word for word. The re-parked
-   question never was a queue entry, which a relay needs
-   (`references/parking.md`, "Relayed answers"): enter it first.
+   only when asked. Relayed to t388-intent at about 10:50. Next: its third
+   audit's table and its PR.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner and to dugout-standard-docs-manager.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
