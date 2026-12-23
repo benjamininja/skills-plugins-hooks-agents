@@ -727,3 +727,14 @@ def test_the_template_oneshot_profile_holds_one_fixed_path_rule(project):
     allowed = start_line(done.stdout).split("--allowedTools", 1)[1].split("--disallowedTools", 1)[0]
     assert "builder-state/oneshot.py" in allowed
     assert "builder-state/probe.py" not in allowed
+
+
+def test_the_managers_template_has_one_reproof_and_one_closeout_rule_with_a_last_argument_wildcard():
+    config = json.loads((PLUGIN / "templates" / "managers.settings.example.json").read_text(encoding="utf-8"))
+    allow = config["permissions"]["allow"]
+    deny = config["permissions"]["deny"]
+    assert all(isinstance(rule, str) for rule in allow + deny)
+    for script in ("reproof.py", "closeout.py"):
+        named = [rule for rule in allow if script in rule]
+        assert len(named) == 1, script
+        assert named[0].count("*") == 1 and named[0].endswith(" *)"), named[0]
