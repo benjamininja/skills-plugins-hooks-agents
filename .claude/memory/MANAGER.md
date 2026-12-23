@@ -9,15 +9,16 @@ this file is state. History is git's.
 ### Saved
 
 2026-12-23, by session bf00bd67-f089-46c6-a01c-b6d30117d4bd, named
-**tools-builder-manager**. Compacts since the last clear: 0. Ben
-invoked `session-dispatch` in this session on 2026-12-23; after the
-next clear he invokes it again. dff-planner and dff-builder-manager have
-this queue id by message, tools-planner by this session's report. Saved
-in mid-work, not at a prep. Sizes: this block about 153 lines, 7633 bytes
-(budget 300 / 18,000); the read list 39679 bytes at the last prep.
+**tools-builder-manager**, 08:47 local time, at a prep for **a clear**
+Ben asked for. Compacts since the last clear: 0. After the clear Ben
+invokes `session-dispatch` again (his word may carry over only once #404
+is merged). The new queue id goes to dff-builder-manager, dff-planner and
+tools-owner-queue-manager by message, and to tools-planner by the
+session's report. Sizes: this block 160 lines, 8173 bytes (budget 300 /
+18,000); the read list about 40,000 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
-`505169e` (session-dispatch plugin 0.8.1). Start check (role file,
+`9999fd7` (session-dispatch plugin 0.9.0). Start check (role file,
 Start 7): the setup file and the interpreter are present; the hand-over
 is recorded (issues/228 issuecomment-7017901725).
 
@@ -31,51 +32,54 @@ re-proves, merges or closes out the lane's PRs. #407 has the rules while
 two managers work here: each tells the other in one line before a merge
 or a closeout pull.
 
-1. **PR #406** (#400, medium), Green at `fad30df` (pull/406
-   issuecomment-7994801914; CI read 07:42). Next: Ben's merge word by
-   button (it adds a hook), one line to the lane's manager, the merge, the
-   closeout pull with its notice, closeout of `t400-clearhook`. Then
-   reopen #400 (the PR closes it) and make the desktop check in its Proof,
-   for a role session and a builder. If PR #372 merges first, #406 takes
-   `main` in (version line) and the word is asked again.
-2. **#402** (low, venv light): dispatched 2026-12-23 as
-   `t402-modelshape`. It must merge before 2027-01-04. #403 is held until
-   that day's figures.
-3. **#388** (medium): Ben names it a priority, but **no dispatch until the
+1. **CI on `main` at `9999fd7`** (PR #406's merge; run 51359093841) was
+   still running at 08:45. Read it first: no merge until it is green; red
+   is a revert PR and an Action for Ben.
+2. **PR #408** (#402, low), head `98d709c`, opened 08:40; the builder's
+   state-back is issues/402 issuecomment-7996692003. Next: one CI read,
+   hygiene, one full review at `low` (`tools/usage.py` is code), the
+   record on the PR. If it changes only `tools/` and `tests/`, it merges
+   on Green with no word from Ben. Before 2027-01-04. #403 is held until
+   that day's figures. Then closeout of `t402-modelshape`.
+3. **#241** (low): `t241-registry` was dispatched 2026-12-23 under the #300
+   trial. Its PR changes `hooks/`, so it keeps Ben's word. The manager
+   runs the hook once by hand at re-proof and posts the output. The
+   builder may not edit the auditor's agent file: it posts the sentence it
+   proposes, which goes to the planner.
+4. **#400's desktop check** (the ticket is reopened; its Proof): each of
+   the three events of the context alarm seen in one desktop role session,
+   and in a builder. The hook loads only in a session started after the
+   pull of 08:43, so a running session does not have it. Then
+   the planner closes #395. PR #406 is merged and its builder closed out.
+5. **#388** (medium): Ben names it a priority, but **no dispatch until the
    planner's line** on the route. His earlier go: issues/388
    issuecomment-7994459535. If the brief changes, write the prompt again.
-4. **#241** (low): its blocker PR #239 is merged. The planner is asked
-   whether it goes under the #300 trial.
-5. **#380** after #400's PR and PR #372 merge (issues/380
+6. **#380** after PR #372 merges (issues/380
    issuecomment-7993340071; brief at issuecomment-7260678626), then
    **#389** after #380 (issues/389 issuecomment-7993340889; its first real
    sweep on GitHub keeps Ben's word).
-6. **#353** (low) after PR #372; its PR changes gate text and the version
+7. **#353** (low) after PR #372; its PR changes gate text and the version
    line, and the dynasty planner reads its head.
-7. **#289's timing table,** before #368: twenty runs each, median and
+8. **#289's timing table,** before #368: twenty runs each, median and
    worst, as listed at issues/289 issuecomment-7258662792, with the two
    rows of issuecomment-7258695744; at a time when no builder is testing.
    Then **#368** (medium, venv light; Ben's go is on it). New evidence
    for it: PR #372's full run hit the 5400 s limit at about 74% on
    2026-12-23, no failure shown.
-8. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
+9. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
    ended, post the count on #363: how many ended the turn at the review,
    how many reports came back thin.
-9. **Next closeout:** the branch sweep runs without asking (issues/378
+10. **Next closeout:** the branch sweep runs without asking (issues/378
    issuecomment-7992572492).
-10. #240's live check. #366, #404 and #405 are the planner's.
-11. **The next prep is at 215K tokens** (issues/405). At its end tell
+11. #240's live check. #366, #404 and #405 are the planner's.
+12. **The next prep is at 215K tokens** (issues/405). At its end tell
     tools-planner "ready" with the pushed head: the first planner-run
     clear is tried on this session (result goes on #391).
 
 ### Waiting
 
-- On Ben: nothing in the queue. His two answers of 2026-12-23 are recorded
-  on #400 (issuecomment-7993977506: the Node script stays refused) and on
-  #402 (Next 11), and both entries are removed.
-- Asked of Ben by button in this chat: the merge word for PR #406 at
-  `fad30df`.
-- On the planner: the route for #388; the word on #241; the
+- On Ben: nothing, in the queue or by button.
+- On the planner: the route for #388 (Ben is choosing it there); the
   reviewer-limits text (issues/363 issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge.
@@ -87,22 +91,23 @@ or a closeout pull.
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t400-clearhook` | 35130232-0ced-4fa3-82e8-6761906a0442 | #400 (PR #406) | medium | `505169e` |
-| `t402-modelshape` | 217d82ca-e784-491b-8962-dfa70c4d8f26 | #402 | low | `505169e` |
+| `t402-modelshape` | 217d82ca-e784-491b-8962-dfa70c4d8f26 | #402 (PR #408) | low | `505169e` |
+| `t241-registry` | f998c128-aa21-4bda-ba60-55be33858c8e | #241 | low | `9999fd7` |
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #406 | #400 | `fad30df` | Ben's word |
+| #408 | #402 | `98d709c` | `main`'s CI, then the re-proof and the review |
 
-PR #399 (#373) is merged and its builder closed out.
+PR #372 and `t111-askplanner` are the lane's.
 
-Worktrees (`closeout.py --list`, 2026-12-23, after the closeout below):
-merged and still there 0, locked 2 (the two builders), refused for
-another reason 2 (the state branches). Loose branches: 0.
+Worktrees (`closeout.py --list`, 2026-12-23, 08:45): merged and still
+there 0, no commit of its own 1 (`t241-registry`), open PR 1 (the
+lane's), locked 2, refused for another reason 2 (the state branches).
+Loose branches: 0.
 
-**Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373
-(2026-12-23). None went wrong so far. #402 had Ben's word. The first trial's list and count
-are at issues/300 issuecomment-7914307505.
+**Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373 and
+#241 (both 2026-12-23). None went wrong so far. The first trial's list
+and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
 
@@ -130,6 +135,8 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #406 merged at `fad30df`
+  (`9999fd7`), ahead of PR #372 (pull/406 issuecomment-7996743123).
 - 2026-12-23, Ben by button here: the go for #388, after PR #372's full
   run (issues/388 issuecomment-7994459535).
 - 2026-12-23, Ben in the pane: #402's go and its pattern; #400's Node
