@@ -12,8 +12,8 @@ this file is state. History is git's.
 f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969, named **tools-builder-manager**,
 started by a clear. Compacts since the last clear: 0. Ben has invoked
 `session-dispatch` in it. The new queue id was sent to
-dff-builder-manager, dff-planner and tools-owner-queue-manager. One
-queue entry names this session (Waiting).
+dff-builder-manager, dff-planner and tools-owner-queue-manager. No
+queue entry names this session.
 Sizes at the last prep: this block 178 lines and 9,334 bytes (budget
 300 / 18,000); the read list about 42,910 bytes with it, the skill and
 the role file not counted.
@@ -52,9 +52,8 @@ closeout pull (#407 has the rules).
    first version's mark (`dispatch-heavy`; it is `dispatch-mark` now).
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** is merged (PR #418, `ea5ac65`; pull/418) and closed out. Next:
-   Ben's link step (Waiting); then the merge commit goes to the Dugout and
-   the dynasty planner and to dugout-standard-docs-manager.
+4. **#388** is done: merged (`ea5ac65`), linked and announced (issues/388
+   issuecomment-8001553625).
    After #416's merge the manager checks in a role session that the warning
    comes inside a turn (issues/416 issuecomment-8000954262), and in one
    subagent batch whether the input carries `agent_id` (pull/419).
@@ -79,8 +78,7 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: the queue Action "Link the five new intent skills so every
-  session can use them", Session f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969.
+- On Ben: nothing in the queue.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
