@@ -8,16 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 11:00 local time, by session
-0fc2474a-0bc5-4634-8a48-77a61a45efa0, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 222,700 tokens).
-Compacts since the last clear: 0. After the clear Ben invokes
-`session-dispatch` again (his word carries over only once #404 is merged),
-and the new queue id goes to dff-builder-manager, dff-planner and
-tools-owner-queue-manager by message, and to tools-planner by the session's
-report. No queue entry names this session; the queue is empty.
-Sizes: this block 171 lines and 9,002 bytes (budget 300 / 18,000); the
-read list about 42,581 bytes with it, the skill and the role file not counted.
+2026-12-23, 10:32 local time, by session
+6878ab64-6bcc-4223-ae90-72b6d019df3a, named **tools-builder-manager**,
+after its start from a clear. Compacts since the last clear: 0. Ben has
+invoked `session-dispatch` in it. The new queue id was sent to
+dff-builder-manager, dff-planner and tools-owner-queue-manager. No queue
+entry names this session; the queue is empty.
+Sizes: this block 170 lines and 8,910 bytes (budget 300 / 18,000); the
+read list about 42,490 bytes with it, the skill and the role file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
 `d135029` (PR #413, the lane's; session-dispatch plugin 0.9.1). Start check (role
@@ -36,12 +34,13 @@ closeout pull (#407 has the rules).
 1. CI on `main` at `d135029` passed (run 51371552419).
 2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
    issuecomment-7998607662, corrected in issuecomment-7998947234). The
-   dynasty planner was asked for its read at about 10:00 and again after
-   the clear; no answer on the PR at this save.
+   dynasty planner was asked for its read again at 10:30; no answer on the
+   PR at this save.
    Next: its answer, then Ben's merge word by button.
    **PR #414 (#380)** at `63c9a86` is Green; F1, F2, F3 and N1 are closed
    (pull/414 issuecomment-8000142482). Next: the reads of the dynasty and
-   the Dugout planner, asked for at about 10:50; then Ben's merge word. Both PRs change
+   the Dugout planner, asked for before the clear (the dynasty
+   planner again at 10:30); none on the PR at this save; then Ben's merge word. Both PRs change
    the two skills, the README, the version line and
    `tests/test_session_dispatch.py`: the second to merge takes `main` in,
    and its builder then also corrects PR #414's body, which still names the
@@ -50,8 +49,8 @@ closeout pull (#407 has the rules).
    first real sweep on GitHub keeps his word).
 4. **#388** (medium): Ben answered (issues/388 issuecomment-8000049501):
    the upstream descriptions come back, no flag, and a skill writes a file
-   only when asked. Relayed to t388-intent, which took up the work. Next:
-   its third audit's table and its PR. It parks again only on something
+   only when asked. Its third audit rates none unsafe and lets all five start
+   (issues/388 issuecomment-8000238840). Next: its PR. It parks again only on something
    unsafe, or an effect a self-started run can still have.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner and to dugout-standard-docs-manager.
