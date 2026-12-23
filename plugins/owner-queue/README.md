@@ -76,7 +76,13 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   for it stays staged, `Submit (N)` stays, and the toast says to press it
   again; a queue file that was written in the same `Submit` is cleared as
   usual. A write that rejects is not tried again (the file may be part
-  written): nothing is cleared and the toast names the failure. The file is
+  written): nothing is cleared and the toast names the failure, and what was
+  staged for that file is kept even when the next reads find its entries gone
+  (the file may be cut short), until they are back. `Submit` clears only
+  what it wrote and only where the staged value is still the one it wrote: a
+  choice staged, changed, taken back or cleared while it ran stands, and a
+  comment added meanwhile stays. The count in a toast is read after the next
+  read of the queue. The file is
   written first, then this session's own records, then the pane's shared
   ones; if a record fails after the file landed, what was staged is cleared
   and the toast says the record failed. A re-key that is refused keeps its

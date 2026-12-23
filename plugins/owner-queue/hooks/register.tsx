@@ -154,6 +154,17 @@ let isTending = false
  */
 let changed = new Set<string>()
 
+/**
+ * The keys of what was staged for a file whose write rejected. That write can
+ * leave the file cut short, so those entries may be missing from the next
+ * reads; the staged items are kept while they are, and the key goes when the
+ * entry is back or nothing is staged under it. Held in memory only.
+ */
+const cutShort = new Set<string>()
+
+/** True while a Submit runs: a second press waits for the first. */
+let isSubmitting = false
+
 /** A start line the `/clear` re-key moved, waiting for the new id's record. */
 let moved: { to: string; at: number } | undefined
 
@@ -1403,25 +1414,35 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   await roll($, items, answered, wrote)
   if (canPrep) await tend($)
   await $.state.set(readAtRef, (await clock($)).time)
-  // What was staged for an entry that has left the list is dropped.
-  const { value: held = NONE } = await $.state.get(stagedRef)
+  // What was staged for an entry that has left the list is dropped, except
+  // what a write that rejected left staged for entries that are missing from
+  // a file that write may have cut short: that waits until they are back.
+  const present = new Set(items.map(keyOf))
+  for (const id of cutShort) if (present.has(id)) cutShort.delete(id)
   const live = new Set(
     items.filter(item => answerOf(item) === undefined).map(keyOf),
   )
-  const still = Object.fromEntries(
-    Object.entries(held).filter(([id]) => live.has(id)),
-  )
-  if (Object.keys(still).length !== Object.keys(held).length)
-    await $.state.set(stagedRef, still)
+  const isKept = (id: string) => live.has(id) || cutShort.has(id)
+  const stays = (held: OwnerStaged) =>
+    Object.fromEntries(Object.entries(held).filter(([id]) => isKept(id)))
+  const { value: held = NONE } = await $.state.get(stagedRef)
+  if (Object.keys(stays(held)).length !== Object.keys(held).length)
+    await update($, staged, stays)
   // A staged comment stays on an answered entry; it goes with an entry that
   // has left the file.
+  const remains = (typed: OwnerComments) =>
+    Object.fromEntries(
+      Object.entries(typed).filter(([id]) => present.has(id) || cutShort.has(id)),
+    )
   const { value: typed = NO_COMMENTS } = await $.state.get(commentsRef)
-  const present = new Set(items.map(keyOf))
-  const remaining = Object.fromEntries(
-    Object.entries(typed).filter(([id]) => present.has(id)),
-  )
-  if (Object.keys(remaining).length !== Object.keys(typed).length)
-    await $.state.set(commentsRef, remaining)
+  if (Object.keys(remains(typed)).length !== Object.keys(typed).length)
+    await update($, comments, remains)
+  // A key nothing is staged under any more needs no exemption.
+  if (cutShort.size > 0) {
+    const { value: nowHeld = NONE } = await $.state.get(stagedRef)
+    const { value: nowTyped = NO_COMMENTS } = await $.state.get(commentsRef)
+    for (const id of cutShort) if (!(id in nowHeld) && !(id in nowTyped)) cutShort.delete(id)
+  }
   const { value: was = EMPTY } = await $.state.get(ref)
   if (JSON.stringify(was) === JSON.stringify(now)) return now
 
@@ -1651,6 +1672,20 @@ async function write1(
  * is cleared.
  */
 async function submit($: EngineInterface): Promise<void> {
+  if (isSubmitting) {
+    $.ui.toast('Submit is still running: press it again when it is done')
+
+    return
+  }
+  isSubmitting = true
+  try {
+    await submitOnce($)
+  } finally {
+    isSubmitting = false
+  }
+}
+
+async function submitOnce($: EngineInterface): Promise<void> {
   const { value: held = NONE } = await $.state.get(stagedRef)
   const { value: typed = NO_COMMENTS } = await $.state.get(commentsRef)
   if (Object.keys(held).length === 0 && Object.keys(typed).length === 0) return
@@ -1708,28 +1743,34 @@ async function submit($: EngineInterface): Promise<void> {
   // The pane keys of what a refused file still holds, and what the owner is told.
   const refused = { held: new Set<string>(), typed: new Set<string>() }
   const refusals = {
-    busy: { files: 0, items: 0, reasons: [] as string[] },
-    failed: { files: 0, items: 0, reasons: [] as string[] },
+    busy: { files: 0, held: new Set<string>(), typed: new Set<string>(), reasons: [] as string[] },
+    failed: { files: 0, held: new Set<string>(), typed: new Set<string>(), reasons: [] as string[] },
   }
   const lostRecords: string[] = []
   for (const [file, slot] of files) {
     const one = await write1($, file, slot.held, slot.typed, by, mine, stamp)
     if (one.isRecordLost) lostRecords.push(one.why ?? 'unknown reason')
     if (one.refused !== undefined) {
+      const then = refusals[one.refused]
       for (const id of Object.keys(slot.held)) {
         const key = keys.get(`${file}|${id}`)
-        if (key !== undefined) refused.held.add(key)
+        if (key === undefined) continue
+        refused.held.add(key)
+        then.held.add(key)
       }
       for (const id of Object.keys(slot.typed)) {
         const key = keys.get(`${file}|${id}`)
-        if (key !== undefined) refused.typed.add(key)
+        if (key === undefined) continue
+        refused.typed.add(key)
+        then.typed.add(key)
       }
-      const then = refusals[one.refused]
       then.files++
-      then.items +=
-        Object.keys(slot.held).length +
-        Object.values(slot.typed).reduce((sum, list) => sum + list.length, 0)
       if (one.why !== undefined) then.reasons.push(one.why)
+      // A write that rejects can leave the file cut short or part written. Its
+      // entries are then missing from the next read, and what was staged for
+      // them must outlive that read (F2 of the review of PR #415).
+      if (one.refused === 'failed')
+        for (const key of [...then.held, ...then.typed]) cutShort.add(key)
 
       continue
     }
@@ -1745,16 +1786,45 @@ async function submit($: EngineInterface): Promise<void> {
   changed = stale
   // The pane draws the line of a changed entry even when the queue is as read.
   if (stale.size > 0) await update($, strokes, n => n + 1)
-  // Staged for a file that was written is done; staged for a refused file stays.
-  await $.state.set(
-    stagedRef,
-    Object.fromEntries(Object.entries(held).filter(([key]) => refused.held.has(key))),
+  // What was submitted is done; what a refused file holds stays. Only what
+  // Submit took at its start is removed, and only where it is still as it was:
+  // what the owner staged, changed, took back or cleared during the run stands
+  // (F1 of the review of PR #415). Comments are lists: the submitted ones are
+  // the front of the list, and a comment added during the run is behind them.
+  await update($, staged, now =>
+    Object.fromEntries(
+      Object.entries(now).filter(
+        ([key, value]) =>
+          refused.held.has(key) ||
+          !(key in held) ||
+          JSON.stringify(value) !== JSON.stringify(held[key]),
+      ),
+    ),
   )
-  await $.state.set(
-    commentsRef,
-    Object.fromEntries(Object.entries(typed).filter(([key]) => refused.typed.has(key))),
+  await update($, comments, now =>
+    Object.fromEntries(
+      Object.entries(now).flatMap(([key, list]) => {
+        const sent = typed[key]
+        if (
+          refused.typed.has(key) ||
+          sent === undefined ||
+          sent.length > list.length ||
+          sent.some((words, at) => words !== list[at])
+        )
+          return [[key, list]]
+        const rest = list.slice(sent.length)
+
+        return rest.length === 0 ? [] : [[key, rest]]
+      }),
+    ),
   )
   await refresh($)
+  // What is really still staged for a refused file, counted after the read.
+  const { value: nowHeld = NONE } = await $.state.get(stagedRef)
+  const { value: nowTyped = NO_COMMENTS } = await $.state.get(commentsRef)
+  const stillFor = (one: { held: Set<string>; typed: Set<string> }) =>
+    [...one.held].filter(key => key in nowHeld).length +
+    [...one.typed].reduce((sum, key) => sum + (nowTyped[key]?.length ?? 0), 0)
   const refusedFiles = refusals.busy.files + refusals.failed.files
   if (refusedFiles < files.size || unplaced.size > 0) {
     const notFound = lost > 0 ? `; ${lost} not found` : ''
@@ -1764,14 +1834,18 @@ async function submit($: EngineInterface): Promise<void> {
     $.ui.toast(`Submitted: ${count}${notFound}${moved}${gone}`)
   }
   const items = (n: number) => `${n} staged ${n === 1 ? 'item is' : 'items are'}`
-  if (refusals.busy.files > 0)
+  if (refusals.busy.files > 0) {
+    const n = stillFor(refusals.busy)
     $.ui.toast(
-      `Not written: the queue file changed while Submit ran. ${items(refusals.busy.items)} kept: press Submit again`,
+      `Not written: the queue file changed while Submit ran. ${n === 0 ? 'Nothing staged for it is left' : `${items(n)} kept: press Submit again`}`,
     )
-  if (refusals.failed.files > 0)
+  }
+  if (refusals.failed.files > 0) {
+    const n = stillFor(refusals.failed)
     $.ui.toast(
-      `Not written: the queue file could not be written (${refusals.failed.reasons.join('; ')}). ${items(refusals.failed.items)} kept: check the file, then press Submit again`,
+      `Not written: the queue file could not be written (${refusals.failed.reasons.join('; ')}). ${n === 0 ? 'Nothing staged for it is left' : `${items(n)} kept: check the file, then press Submit again`}`,
     )
+  }
   if (lostRecords.length > 0)
     $.ui.toast(
       `Written, but the pane's record of it failed (${lostRecords.join('; ')}): the queue file is as submitted`,

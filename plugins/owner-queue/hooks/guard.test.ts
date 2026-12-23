@@ -45,6 +45,7 @@ const PANE = {
 const ENDED = { reason: 'clear', sessionId: 'session-1', resume: { id: 'session-1' } } as const
 
 const WHO = 'decision:Who merges'
+const FIRE = 'action:Fire the first login'
 const THEIRS = `${DYN}|decision:Their thing`
 
 /** The engine beneath the mod: files with versions, a store, and the places a foreign write can land. */
@@ -67,7 +68,7 @@ function world(on: On, files: Map<string, string>) {
       versions.set(path, (versions.get(path) ?? 1) + 1)
     },
     /** Runs before each write lands; it is where a foreign write beats ours. */
-    beforeWrite: undefined as ((path: string) => void) | undefined,
+    beforeWrite: undefined as ((path: string) => void | Promise<void>) | undefined,
     /** Runs before each read answers, with the file and how many reads it has had. */
     onRead: undefined as ((path: string, n: number) => void) | undefined,
     failWith: undefined as string | undefined,
@@ -121,7 +122,7 @@ function world(on: On, files: Map<string, string>) {
       },
     }
   })
-  on('fs.write', ($$, e) => {
+  on('fs.write', async ($$, e) => {
     const k = key(e.path)
     if (!files.has(k)) {
       files.set(k, e.text)
@@ -129,7 +130,7 @@ function world(on: On, files: Map<string, string>) {
       return { value: undefined }
     }
     w.attempts++
-    w.beforeWrite?.(k)
+    await w.beforeWrite?.(k)
     // A hook's `deny` makes the call reject; a throw would only skip the hook.
     if (w.failWith !== undefined) return { deny: w.failWith }
     const version = versions.get(k) ?? 1
@@ -450,3 +451,145 @@ test(
     expect(await ui.find({ key: 'submit' })).toBe(undefined)
   },
 )
+
+// F1 of the review of PR #415: what the owner does while Submit runs stands.
+
+test('F1: a choice staged while Submit runs is still staged after it', async ($, on) => {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+  await ui.press({ key: `row:${FIRE}` })
+
+  // The owner marks the action done after Submit has taken its copy.
+  w.beforeWrite = async () => {
+    w.beforeWrite = undefined
+    await ui.press({ key: `done:${FIRE}` })
+  }
+  await ui.press({ key: 'submit' })
+
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(files.get(OWN)).toContain('### [ ] Fire the first login')
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+
+  w.beforeWrite = undefined
+  await ui.press({ key: 'submit' })
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(files.get(OWN)).toContain('### [x] Fire the first login')
+})
+
+test('F1: a refused Submit does not bring back a choice the owner changed meanwhile', async ($, on) => {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+
+  // A command lands before every write; the first time, the owner takes (a).
+  let isFirst = true
+  w.beforeWrite = async path => {
+    w.touch(path, `${files.get(path) ?? ''}\n`)
+    if (isFirst) {
+      isFirst = false
+      await ui.press({ key: `row:${WHO}` })
+      await ui.press({ key: `pick:${WHO}:a` })
+    }
+  }
+  await ui.press({ key: 'submit' })
+  expect(w.toasts).toContain(
+    'Not written: the queue file changed while Submit ran. 1 staged item is kept: press Submit again',
+  )
+
+  w.beforeWrite = undefined
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain('- Answer: (a) The builder | pane, ')
+  expect(files.get(OWN)).not.toContain('- Answer: (b)')
+})
+
+test('F1: a refused Submit does not bring back a choice the owner cleared meanwhile', async ($, on) => {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+
+  let isFirst = true
+  w.beforeWrite = async path => {
+    w.touch(path, `${files.get(path) ?? ''}\n`)
+    if (isFirst) {
+      isFirst = false
+      await ui.press({ key: 'clear' })
+    }
+  }
+  await ui.press({ key: 'submit' })
+
+  expect(files.get(OWN)).not.toContain('- Answer:')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+// F2 of the review of PR #415: what is kept after a refusal is really kept.
+
+test('F2: a write that rejects after it cut the file short keeps the staged words through every read that follows', async ($, on) => {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+
+  // The write cuts the file to its title, then rejects.
+  w.beforeWrite = path => {
+    w.touch(path, '# NEEDS-OWNER\n')
+    w.failWith = 'the disk is full'
+  }
+  await ui.press({ key: 'submit' })
+
+  expect(w.attempts).toBe(1)
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+  expect(w.toasts.some(one => one.includes('1 staged item is kept'))).toBe(true)
+  // The reads that come every 5 seconds are the Refresh button's read.
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+
+  // The file is put back by hand: the words are still there to submit.
+  w.beforeWrite = undefined
+  w.failWith = undefined
+  files.set(OWN, OWN_FILE)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+test('F2: the toast counts what is still staged, not what was staged', async ($, on) => {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+  await ui.press({ key: `row:${FIRE}` })
+  await ui.press({ key: `done:${FIRE}` })
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (2)')
+
+  // Another pane answers the decision while Submit runs, and the file keeps changing.
+  w.beforeWrite = path => {
+    const text = files.get(path) ?? ''
+    w.touch(
+      path,
+      `${text.includes('- Answer:') ? text : text.replace('- Session: session-1\n\n## Actions', '- Session: session-1\n- Answer: (a) The builder | pane, 2026-12-23 11:59:00, session session-7\n\n## Actions')}\n`,
+    )
+  }
+  await ui.press({ key: 'submit' })
+
+  expect(w.toasts).toContain(
+    'Not written: the queue file changed while Submit ran. 1 staged item is kept: press Submit again',
+  )
+  expect(w.toasts.some(one => one.includes('2 staged items'))).toBe(false)
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+})
