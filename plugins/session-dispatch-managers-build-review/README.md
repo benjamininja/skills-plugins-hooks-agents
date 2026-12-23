@@ -58,7 +58,10 @@ the example settings files deny it.
 4. Write the builders' and the managers' settings files, starting from
    the two `*.settings.example.json` files. Add the project's proof
    commands to the builders' allow list. The managers' file needs an
-   allow rule for the script; the example has one.
+   allow rule for the script; the example has one. The builders'
+   example's `Stop` entry needs the `builder-stop-check` hook linked
+   first, as `hooks/builder-stop-check/README.md` says; a project
+   without the hook leaves the entry out.
 5. Add the line `builder-state/` to the project's `.gitignore`. A
    builder keeps its working notes there; its lasting state is its
    ticket and its commits.

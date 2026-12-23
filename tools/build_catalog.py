@@ -161,7 +161,7 @@ def main() -> int:
         "- **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately "
         "not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.",
         f"- **Hooks** ({len(hook_rows)}, all installed on this machine) — deterministic event-triggered "
-        "scripts under `hooks/`, registered in `~/.claude/settings.json`. See `hooks/README.md`.",
+        "scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.",
         "- **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for "
         "diffing. See ADR-0001.",
         (f"- **Agents** ({len(agent_names)} here: {', '.join(agent_names)}) — see "
