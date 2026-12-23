@@ -109,8 +109,7 @@ and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-ef55fc6e-261d-4a94-86a4-24e66b44c6d3 until its own clear, then the id it
-sends), dff-planner,
+24454e4b-01d3-4298-b6aa-e88ceae9df3c since its clear), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
