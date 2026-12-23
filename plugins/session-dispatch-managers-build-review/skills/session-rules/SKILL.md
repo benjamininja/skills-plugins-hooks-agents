@@ -565,7 +565,8 @@ checks it read, and that no exception below applied.
 
 - a PR that changes a gate: a workflow file, the text of
   `session-rules` or `session-dispatch`, a role file, a project rules
-  file, a hook, a review ruleset skill, a settings example;
+  file, a hook, a review ruleset skill, a settings example, a project's
+  re-proof script;
 - a PR with a changed path that no required check covers: that is no
   gate in place. A path is covered when the project's table of checks
   (line 5 of "CI as a gate", below) names a required check for it and
