@@ -133,8 +133,9 @@ the mod stages its answer for `Submit`.
   Submit's hold uses). A session the roster does not draw, one started with
   no tracked role, counts as running. Otherwise to the registered planner,
   and with none registered the request is held. The toast says which:
-  `Brought to the chat of <session>` (or `Brought to this chat`), or
-  `Sent to the planner` with the reason.
+  `Brought to the chat of <session>` (or `Brought to this chat`),
+  `Waiting for session <id>` for a named session the roster does not
+  draw, or `Sent to the planner` with the reason.
 - **The planner registers itself.** Type `/owner role planner` in the
   planner's chat. That session becomes the planner of the queue it reads as
   its own; a later registration replaces an earlier one. `/owner role` with
@@ -151,8 +152,8 @@ the mod stages its answer for `Submit`.
   held and the toast says to type `/owner role planner` in the planner's
   chat. With the receiving session drawn as stopped or closed, it waits
   until that session reads the queue again. Every pane draws
-  `Brought to chat` on an entry a running named session has,
-  `Waiting for its session` when that session stopped after the press,
+  `Brought to chat` on an entry its named session has picked up,
+  `Waiting for its session` on one that session has not picked up yet,
   `Sent to the planner` on one a running planner has, and
   `Waiting for the planner` on one held for a planner. A planner that
   registers takes every request for its queue that waits for a planner,

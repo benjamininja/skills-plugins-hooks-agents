@@ -986,7 +986,9 @@ async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
     isNamed
       ? named === (await me($))
         ? 'Brought to this chat'
-        : `Brought to the chat of ${namedRow?.name ?? `session ${named}`}`
+        : namedRow === undefined
+          ? `Waiting for session ${named}: the pane does not draw it, so the request waits until that session reads the queue`
+          : `Brought to the chat of ${namedRow.name}`
       : planner === undefined
         ? `Held for the planner (${why}): no planner is registered for this queue; ${ROLE_HINT}`
         : row !== undefined && isDown(row.seen)
@@ -997,8 +999,8 @@ async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
 }
 
 /**
- * By item key, each entry with a request: `brought` to the running session
- * it names, `away` while that session is not running, `sent` to a running
+ * By item key, each entry with a request: `brought` once the session it
+ * names has picked it up (`isSent`), `away` until then, `sent` to a running
  * planner, or `held` for a planner.
  */
 async function bringsOf(
@@ -1015,7 +1017,7 @@ async function bringsOf(
       const item = itemOf(items, place)
       if (item === undefined) continue
       out[keyOf(item)] =
-        one.isNamed === true ? (isUp ? 'brought' : 'away') : isUp ? 'sent' : 'held'
+        one.isNamed === true ? (one.isSent === true ? 'brought' : 'away') : isUp ? 'sent' : 'held'
     }
   }
 

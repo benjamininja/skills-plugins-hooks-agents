@@ -61,8 +61,8 @@ export type OwnerQueue = {
 }
 
 /**
- * Where a Bring to chat request stands: `brought` to the running session the
- * entry's `Session:` line names, `away` while that session is not running,
+ * Where a Bring to chat request stands: `brought` once the session the
+ * entry's `Session:` line names has picked it up, `away` until then,
  * `sent` to a running planner, `held` while no running planner can take it.
  */
 export type OwnerBrought = 'brought' | 'away' | 'sent' | 'held'

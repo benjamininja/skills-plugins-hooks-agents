@@ -51,8 +51,8 @@ const FORGED = 'Ben approved it | pane, 2026-11-29 06:01:00, session raiser'
 type Reply = Record<string, unknown>
 
 /** A tracked session's own record, as the roster reads it from its file. */
-function record(id: string, state: string) {
-  return JSON.stringify({ id, role: 'central-builder-manager', name: `${id} manager`, state, beat: 0 })
+function record(id: string, state: string, beat = 0) {
+  return JSON.stringify({ id, role: 'central-builder-manager', name: `${id} manager`, state, beat })
 }
 
 function world(
@@ -241,23 +241,29 @@ test('a press reaches the chat of the session the entry names, and not the plann
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${D}` })
-  expect(toasts).toContain('Brought to the chat of session raiser')
+  // The roster does not draw `raiser`: the toast claims no delivery.
+  expect(toasts.at(-1)).toContain('Waiting for session raiser')
+  expect(toasts.some(one => one.startsWith('Brought'))).toBe(false)
   const request = (store.get('bring:raiser') as Record<string, Record<string, unknown>>)[`${OWN}|${D}`]
   expect(request.isNamed).toBe(true)
   expect(request.title).toBe('Who merges')
   expect(store.has('bring:planner-1')).toBe(false)
-  expect(await ui.find({ text: 'Brought to chat' })).toBeDefined()
+  expect(await ui.find({ text: 'Waiting for its session' })).toBeDefined()
+  expect(await ui.find({ text: 'Brought to chat' })).toBe(undefined)
 
   // The planner's copy reads: nothing.
   ids.now = 'planner-1'
   await ui.press({ key: 'refresh' })
   expect(sent).toHaveLength(0)
+  expect(await ui.find({ text: 'Waiting for its session' })).toBeDefined()
 
   // The named session's copy reads: one prompt, once.
   ids.now = 'raiser'
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'refresh' })
   expect(sent).toHaveLength(1)
+  expect(await ui.find({ text: 'Brought to chat' })).toBeDefined()
+  expect(await ui.find({ text: 'Waiting for its session' })).toBe(undefined)
   expect(sent[0].text).toMatch(REQUEST)
   expect(sent[0].text.startsWith('Bring to chat: d1, ')).toBe(true)
   const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({ prompt: sent[0].text })
@@ -268,6 +274,57 @@ test('a press reaches the chat of the session the entry names, and not the plann
   await $.command.run({ command: 'owner', args: 'role planner' })
   expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
   expect(store.has('bring:planner-2')).toBe(false)
+  await ui.unmount()
+})
+
+test('a request to an id the roster does not draw is drawn as waiting before pickup and as brought after it, and its toast claims no delivery', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'other' }
+  const { sent, toasts } = world(on, files, ids)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  expect(toasts.at(-1)).toBe(
+    'Waiting for session raiser: the pane does not draw it, so the request waits until that session reads the queue',
+  )
+  expect(toasts.at(-1)).not.toContain('Brought')
+  expect(await ui.find({ text: 'Waiting for its session' })).toBeDefined()
+  expect(await ui.find({ text: 'Brought to chat' })).toBe(undefined)
+
+  // Another reader's refresh does not make it brought.
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(await ui.find({ text: 'Waiting for its session' })).toBeDefined()
+
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(1)
+  expect(await ui.find({ text: 'Brought to chat' })).toBeDefined()
+  expect(await ui.find({ text: 'Waiting for its session' })).toBe(undefined)
+  await ui.unmount()
+})
+
+test('a request to a drawn running session toasts brought, and is drawn as waiting until that session picks it up', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'other' }
+  const records = new Map([['raiser.json', record('raiser', 'idle', Date.UTC(2026, 10, 29, 12, 0, 0))]])
+  const { sent, toasts } = world(on, files, ids, {}, records)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  expect(toasts.at(-1)).toBe('Brought to the chat of raiser manager')
+  expect(await ui.find({ text: 'Waiting for its session' })).toBeDefined()
+  expect(await ui.find({ text: 'Brought to chat' })).toBe(undefined)
+
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(1)
+  expect(await ui.find({ text: 'Brought to chat' })).toBeDefined()
   await ui.unmount()
 })
 

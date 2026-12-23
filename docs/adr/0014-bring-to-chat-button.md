@@ -2,14 +2,16 @@
 
 - Status: accepted
 - Date: 2026-11-29; revised 2026-12-21, before its first merge (the
-  button is Bring to chat)
+  button is Bring to chat), and 2026-12-23 (what the pane draws before a
+  pickup)
 - Scope: `plugins/owner-queue/`,
   `plugins/session-dispatch-managers-build-review/skills/session-rules/references/parking.md`,
   `plugins/session-dispatch-managers-build-review/templates/NEEDS-OWNER.md`
 - Ticket: tools #111 (the owner's answers of 2026-11-09 in its body;
   amendments of 2026-11-09 and 2026-11-24; the rulings of 2026-11-24; the
   build brief of 2026-11-29 and its correction of the same day; the
-  owner's button of 2026-12-21, recorded there by the Tools planner)
+  owner's button of 2026-12-21, recorded there by the Tools planner; the
+  Tools planner's ruling of 2026-12-23)
 - Amends: ADR-0013's roles
 
 ## Context
@@ -39,6 +41,11 @@ on its answer, so it holds the entry's context.
   no session, or the pane's roster draws the named session as stopped or
   closed. That is the test Submit's hold already uses for the same
   question; a session the roster does not draw counts as running.
+- **The pane claims no delivery it has not seen.** It draws a named
+  request `Brought to chat` only once that session's copy has picked it
+  up, and `Waiting for its session` until then. For a named session the
+  roster does not draw, the toast says the request waits for that
+  session, not that it was brought.
 - **One route registers the planner in this version:** `/owner role planner`,
   typed in the planner's chat, for the queue that session reads as its own.
   A later registration replaces an earlier one, and takes the requests that
@@ -99,7 +106,7 @@ on its answer, so it holds the entry's context.
   questions on its own entries.
 - A session the roster does not draw (one started with no tracked role)
   counts as running. A request sent to such a session after it ended waits
-  under its id, drawn as brought to chat, until that session reads again;
+  under its id, drawn as waiting for its session, until that session reads again;
   the owner sees it and can press again once the `Session:` line is
   corrected.
 - A request can wait in the store for a planner who never registers; the
