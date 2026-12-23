@@ -14,8 +14,8 @@ invoked `session-dispatch` in this session on 2026-12-23, after the
 clear; after the next clear he invokes it again. dff-planner and
 dff-builder-manager have this queue id by message, tools-planner by this
 session's report. Saved at a prep for **a clear**.
-Sizes: this block 176 lines, 9270 bytes (budget 300 / 18,000);
-the read list 39439 bytes.
+Sizes: this block 177 lines, 9327 bytes (budget 300 / 18,000);
+the read list 39496 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -82,9 +82,13 @@ is recorded (issues/228 issuecomment-7017901725).
    mod half, then #334 (issues/351 issuecomment-7993602965); after them
    #350, #185, #343, #344, #347.
 10. #240's live check. #366 is the planner's text PR, no dispatch.
-11. **#402** (low, venv light; `tools/usage.py` and its test): must merge
-    before 2027-01-04. Dispatch on Ben's answer (Waiting). #403 is held
-    until that day's figures. #404 and the parent #405 are the planner's.
+11. **#402** (low, venv light; `tools/usage.py` and its test): Ben's go is
+    given, to start after the full run on PR #372 has ended, and he chose
+    the version-proof pattern over three more names (issues/402
+    issuecomment-7993976725). Dispatch once the planner has brought the
+    ticket's body in line with that. It must merge before 2027-01-04.
+    #403 is held until that day's figures. #404 and #405 are the
+    planner's.
 12. **The next prep is at 215K tokens** (issues/405). At its end tell
     tools-planner "ready" with the pushed head: the first planner-run
     clear is tried on this session (result goes on #391). The rule text
@@ -92,16 +96,11 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Waiting
 
-- On Ben: one Decision in the queue, "#400: leave the builder's refused
-  Node script refused, or allow one", Session
-  bbb4cd57-0808-4f9a-9ad2-95ff97172033 (re-keyed by hand after the
-  clear; the mod had not). It blocks nothing. On (a), record it on #400 and tell the
-  builder that the PR says Node and Python were not measured (its
-  state-back says so already).
-- On Ben: one more Decision in the queue, "#402: start the small builder
-  that adds three model names to usage.py", the same Session id.
+- On Ben: nothing in the queue. His two answers of 2026-12-23 are recorded
+  on #400 (issuecomment-7993977506: the Node script stays refused) and on
+  #402 (Next 11), and both entries are removed.
 - Coming later for Ben: the merge words for #372 and #406.
-- On the planner: #295's new plan; #388's route and brief; the
+- On the planner: #402's body (Next 11); #295's new plan; #388's route and brief; the
   reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
@@ -157,6 +156,8 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben in the pane: #402's go and its pattern; #400's Node
+  script stays refused (records in Waiting and Next 11).
 - 2026-12-23, Ben by button here, after the clear: the goes for #380 and
   #389 (Next 5); the planner's worktrees `clear-default-391` and
   `trial-again-300` removed with their branches (done by `closeout.py`).
