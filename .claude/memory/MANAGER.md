@@ -14,7 +14,7 @@ invoked `session-dispatch` in this session on 2026-12-23, after the
 clear; after the next clear he invokes it again. dff-planner and
 dff-builder-manager have this queue id by message, tools-planner by this
 session's report. Saved while work goes on, not at a prep.
-Sizes: this block 169 lines, 8870 bytes (budget 300 / 18,000);
+Sizes: this block 172 lines, 9100 bytes (budget 300 / 18,000);
 the read list 37785 bytes at the last prep.
 
 `origin/main`, the main checkout and the live clone are level at
@@ -31,8 +31,12 @@ is recorded (issues/228 issuecomment-7017901725).
    the full `tools/reproof.py` from the live clone
    (the dynasty manager said its side is free on 2026-12-23 and wants a
    notice at the end; it starts when the test run of #400's builder has
-   ended), the dynasty planner's read (asked), Ben's merge word. After
-   the merge: closeout of `t111-askplanner`; one ticket, `Tier: unset`,
+   ended), then Ben's merge word. The dynasty planner's read is in: no
+   breach (issuecomment-7993687967); a head changed only for a review
+   finding needs no second read. After the merge: the notice gives Ben
+   `/owner role planner` to type in each planner's chat, now and after
+   each clear until #351; Ben makes one live press of Bring to chat, and
+   its result goes on #111 before that closes; closeout of `t111-askplanner`; one ticket, `Tier: unset`,
    for the advisories worth later work (F13 to F22); #334 and #395 stay
    held (#334 waits for #142, #395 for #400's desktop check); the
    planner plans #295 again. If it needs another round, a fresh builder
@@ -101,7 +105,6 @@ is recorded (issues/228 issuecomment-7017901725).
 - On the two builders: each messages the manager by its name,
   tools-builder-manager. No idle notice is set on either, so after a
   clear read `claude agents --json`, PR #372 and #400 first.
-- On the dynasty planner: its read of PR #372 at `0ff94d6`.
 - Background tasks: one, which waits for the test run of #400's builder
   to end, so that #372's full re-proof can start.
 
@@ -114,7 +117,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `0ff94d6` | the full re-proof, the dynasty planner's read, then Ben's word |
+| #372 | #111 | `0ff94d6` | the full re-proof, then Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
