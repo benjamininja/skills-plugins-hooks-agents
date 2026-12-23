@@ -12,8 +12,9 @@ this file is state. History is git's.
 **tools-builder-manager**. Compacts since the last clear: 0. Ben
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
 he invokes it again. tools-planner, dff-planner and dff-builder-manager
-have this queue id.
-Sizes: this block 143 lines, 7141 bytes (budget 300 / 18,000).
+have this queue id. Saved at a prep for **a clear**, on Ben's word.
+Sizes: this block 149 lines, 7610 bytes (budget 300 / 18,000);
+the read list 37625 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -34,11 +35,11 @@ is recorded (issues/228 issuecomment-7017901725).
    (#334 waits for #142, #395 for #400's desktop check); the planner
    plans #295 again.
 2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
-   (issues/400 issuecomment-7992571881). It built before its plan comment
-   was posted and is asked to post it now. The start line of this session
-   is stored plain (the manager's comment on #400 of 2026-12-23); whether
-   the brief gains a line for a wrapped one is the planner's. On its
-   report: the plan comment is there, one review at high (two if 600
+   (issues/400 issuecomment-7992571881). Its plan comment is posted and
+   read (issuecomment-7993366712): bash, 0.23 to 0.55 s an event. One
+   denied call of it is parked (Waiting). The start line of this session
+   is stored plain (issuecomment-7993370642); whether the brief gains a
+   line for a wrapped one is the planner's. On its report: one review at high (two if 600
    lines or more), hygiene, Ben's merge word (it adds a hook). After its
    merge: the desktop check in the ticket's Proof.
 3. The version line in session-dispatch's `plugin.json`: of #372 and
@@ -70,13 +71,19 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Waiting
 
-- On Ben: nothing. The queue is empty; the #204 bot check was withdrawn
-  by the planner (issues/204 issuecomment-7992246836).
+- On Ben: one Decision in the queue, "#400: leave the builder's refused
+  Node script refused, or allow one", Session
+  c48682b4-6981-465d-99d9-20ce89bf4095 (re-key after the clear if the mod
+  did not). It blocks nothing. On (a), record it on #400 and tell the
+  builder that the PR says Node and Python were not measured.
 - Coming later for Ben: the merge words for #372 and #400.
 - On the planner: #295's new plan; #388's route and brief; the
   reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
+- On the two builders: each messages the manager by its name,
+  tools-builder-manager. The idle notices of this session end with it, so
+  after the clear read `claude agents --json`, PR #372 and #400 first.
 - Background tasks: none.
 
 ### In flight
