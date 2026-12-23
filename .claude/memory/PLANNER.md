@@ -12,17 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, prep for a clear. Read "After the rebuild"
+Last state-back: 2026-12-23, second prep for a clear. Read "After the rebuild"
 under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, by session 7d72ea50-4439-4927-981a-8ebaf22d5b0c, prep for a
-clear, after PR #383 merged as `e8d11a4`. It has compacted once since the
-last clear (automatic, at about 268K), so the boundary is a clear. The
-Current block is 231 lines and about 12,764 bytes (budget 300 / 18,000).
+2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has not
+compacted since its clear; at about 200K, so the boundary is a clear.
+The Current block is 237 lines and about 13,252 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -32,6 +31,14 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
+- **First: planner-run clears (Ben asked on 2026-12-23).** Each planner
+  tells its managers to prepare and pause, clears them, and restarts
+  them. Facts and limits: issues/391 issuecomment-7992881865. Open, Ben's
+  by button: who gives the `session-dispatch` command after such a
+  clear, and a first trial on the tools manager. Then the rule text, and
+  one line for #400's brief on a start line sent by a planner. The tools
+  manager was told to prepare and pause; nobody clears it before the
+  answer.
 - **#401 (owner-led): the lanes text PR,** the planner's, after 6a.
   Ben approved the design (issues/398 issuecomment-7992425143, by the
   dynasty planner's record; #398 is closed). Plan gate first: check
@@ -42,10 +49,11 @@ items below stand as of 2026-11-29 and are read through them.
 - **6a, the planner's next text PR** (item 5 below): its plan gate with
   Ben is next, since PR #397 merged as `22da752`. New for it: the app
   lets a session clear itself on the owner's ask, which `session-rules`
-  says it cannot (issues/391 issuecomment-7992175261).
-- **#400 (medium): the context alarm hook,** filed on Ben's "File it".
-  After PR #399 merges; dispatch keeps Ben's go, which is the manager's
-  to ask. When its desktop check passes: close #395 and take the
+  says it cannot (issues/391 issuecomment-7992175261). Notes from a first
+  read of `main`: issues/212 issuecomment-7992865054.
+- **#400 (medium): the context alarm hook.** PR #399 has merged and
+  Ben's go is given (issues/400 issuecomment-7992571881); the manager
+  dispatches. When its desktop check passes: close #395 and take the
   context trigger out of #351's brief.
 - **#390:** post the trimmed sizes there; it closes when the first
   weekly report is on #396. The assistant proposes
@@ -54,8 +62,7 @@ items below stand as of 2026-11-29 and are read through them.
   planner's ruling (issues/111 issuecomment-7991520822) and the version
   bump. Then two review passes, `reproof.py`, the dynasty planner's
   read, Ben's word. The planner reads it against the ruling when asked.
-- **#373 (low):** PR #399 is open, `t373-stoptext`, under the #300 trial. #374
-  and #353 wait for PR #372.
+- **#374 and #353** wait for PR #372. #373 is done (PR #399, `505169e`).
 - **#392 (medium):** the queue CLI refuses an unreadable Options line;
   the pane fails open. After PR #372; dispatch keeps Ben's go.
 - **#395 (low, held on #400):** the mod's context trigger to 200,000.
@@ -114,8 +121,8 @@ items below stand as of 2026-11-29 and are read through them.
    Before a dispatch, first). After #351's build: `PROJECT-RULES.md`'s
    planner paragraph, if it needs the kind.
 6. **Lifted, the manager's to dispatch:** #353 (low;
-   issuecomment-7260976258), #374 (low; issuecomment-7260977089), #373
-   (low, PR #369's three advisories), #380 (item 7).
+   issuecomment-7260976258), #374 (low; issuecomment-7260977089), #380
+   (item 7).
 7. **#380 (medium): a memory check before a builder starts.** Brief
    issues/380 issuecomment-7260678626; Ben's go is the manager's to ask;
    its PR keeps Ben's word. When it opens, tell the other two planners.
@@ -184,14 +191,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 - On Ben, nothing in the queue file. The `/cap` check (#204) moved to
   the bot's next start (dynasty #604); the manager was asked to remove
   its entry.
-- Coming for Ben: 6a's
-  plan gate; the merge word on PR #372; #379's plugin trim, which the
-  assistant asks; the goes for #142, #351, #380, #388, #389, #392 and #400,
+- Coming for Ben: the buttons on planner-run clears; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
+  assistant asks; the goes for #142, #351, #380, #388, #389 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #372's and #373's builders; #289's timing table
+- On the manager: PR #372's builder; #400's dispatch; #289's timing table
   and #368's timings; the count of the ten briefs on #363; the closeout
   of the worktrees of `docs/trial-again-300` (PR #387) and
-  `docs/clear-default-391` (PR #397), both merged.
+  `docs/clear-default-391` (PR #397), both merged (named to it on 2026-12-23).
 - On the dynasty planner: its reads of PR #372 (at
   its new head) and of #351's PR.
 
