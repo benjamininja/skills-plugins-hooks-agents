@@ -12,17 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, third prep for a clear. Read "After the rebuild"
+Last state-back: 2026-12-23, after a clear. Read "After the rebuild"
 under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
-compacted twice since its clear (one typed, one automatic at 267,503), so
-the boundary is a clear.
-The Current block is 268 lines and about 15,218 bytes (budget 300 / 18,000).
+2026-12-23, by session fa4936e7-49b3-43ec-b6dd-1423f06bc130. It has not
+compacted since its clear.
+The Current block is 267 lines and about 15,166 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -33,12 +32,13 @@ queue entries from before then are gone.
 items below stand as of 2026-11-29 and are read through them.
 
 - **First: #401 (owner-led), the lanes text PR.** Ben, 2026-12-23: "#401
-  first"; then #404, then 6a. He wants a focused manager or two beside a
-  generic one, for every planner. Start with its plan for his gate, before
-  any edit. Design: issues/398 issuecomment-7992425143; two points for the
-  gate: issues/401 issuecomment-7993944442. Check also whether each role's
-  settings let it run the queue command, and ask the dynasty planner once
-  which of its lanes have tickets ready.
+  first"; then #404, then 6a. Design: issues/398 issuecomment-7992425143.
+  Checked before the gate, with three findings:
+  issues/401 issuecomment-7994460259. Dynasty's ready lanes are in
+  issuecomment-7994425115. **Now at Ben's plan gate, in the planner's
+  chat:** first two buttons (one PR or two; this repository's lanes), then
+  the plan. No file is edited before his yes. PR #372 changes `parking.md`
+  and the plugin's version line, PR #406 the version line too.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **The trial is due now.** The tools manager is prepared (head `a3270e0`)
@@ -59,11 +59,10 @@ items below stand as of 2026-11-29 and are read through them.
 - **Start-up size:** Ben set a ceiling of 90K at a role's first reply
   (#396, 2026-12-23). The rule line goes in #404's PR; the assistant has it
   for the report due 2026-12-30.
-- **#388: unblock it.** Ben asked the Dugout Standard planner that this be
-  done now (issues/388 issuecomment-7993505746; the manager's finding is
-  issuecomment-7993223561). Owed by the planner: a route by which the
-  upstream files reach a worktree, and a brief. A route that needs Ben's
-  hand goes to him with exact steps.
+- **#388 (medium): route and brief are posted** (issues/388
+  issuecomment-7994395497), and the manager is told; it asks Ben's go. Two
+  parks inside: Ben runs the vendor tool in the builder's worktree, then
+  chooses which skills stay. After the merge: the link Action.
 - **#402 (low):** `usage.py` prints a model by the shape of its name; the
   body is ready and Ben's go is given (issues/402 issuecomment-7993976725).
   The manager starts it after PR #372's full run; merged before 2027-01-04.
@@ -216,12 +215,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: one Decision in the queue, #400's refused Node script; it
-  blocks nothing.
+- On Ben: #401's buttons and plan, in this chat. The queue is empty (read
+  2026-12-23); #400's Node script stays refused (issues/400
+  issuecomment-7993977506).
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
   assistant asks; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #372's re-proof; the relay of #400's ruling; #289's
+- On the manager: PR #372's re-proof; the go for #388; #289's
   timing table and #368's timings; the count of the ten briefs on #363;
   the closeout of the worktrees of `docs/trial-again-300` (PR #387) and
   `docs/clear-default-391` (PR #397), both merged.
