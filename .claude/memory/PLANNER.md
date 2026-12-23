@@ -22,7 +22,7 @@ under Next first: it overrides the older items.
 2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
 compacted twice since its clear (one typed, one automatic at 267,503), so
 the boundary is a clear.
-The Current block is 267 lines and about 15,267 bytes (budget 300 / 18,000).
+The Current block is 266 lines and about 15,206 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -32,7 +32,14 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First: context management, parent #405** (the order and Ben's answers
+- **First: #401 (owner-led), the lanes text PR.** Ben, 2026-12-23: "#401
+  first"; then #404, then 6a. He wants a focused manager or two beside a
+  generic one, for every planner. Start with its plan for his gate, before
+  any edit. Design: issues/398 issuecomment-7992425143; two points for the
+  gate: issues/401 issuecomment-7993944442. Check also whether each role's
+  settings let it run the queue command, and ask the dynasty planner once
+  which of its lanes have tickets ready.
+- **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **The trial is due now.** The tools manager is prepared (head `2633f4b`)
     and waits for the end of PR #372's re-proof, started 07:07 local on
@@ -42,7 +49,8 @@ items below stand as of 2026-11-29 and are read through them.
     builders, post on #391 (issuecomment-7993601784). Nobody clears it
     before "ready". Ben's `session-dispatch` word carries over.
     After the trial, this planner's own clear is restarted by that manager.
-  - **#404 (owner-led): the rule PR,** after the trial, ahead of 6a. First
+  - **#404 (owner-led): the rule PR,** after the trial and #401, ahead of
+    6a. First
     #323's figures to Ben, and a read of #363's stop check. It also needs
     one line in Ben's preferences file (the line that says he types every
     compact and clear), by his hand.
@@ -60,18 +68,11 @@ items below stand as of 2026-11-29 and are read through them.
   rule on the assistant's name pattern (issues/402
   issuecomment-7993675229); Ben's go is a Decision in the queue. **#403 (low, held):** the tiers move to the 5.6
   models; lift it when the 2027-01-04 figures are on #262.
-- **#401 (owner-led): the lanes text PR.** Ben raised its weight on
-  2026-12-23: a focused manager or two beside a generic one, for every
-  planner. Proposed order, his button open: #401, then #404, then 6a
-  (#401's newest comment of the planner, with two points for its plan
-  gate: when a lane opens, and this repository's lanes). Design:
-  issues/398 issuecomment-7992425143. Also check whether each role's
-  settings let it run the queue command.
 - **#142 (medium): one guard for every queue writer.** Next on the mod's
   file after PR #372; dispatch keeps Ben's go; the planner rules on the
   guard when the builder posts its find-out.
 - **6a, the planner's next text PR** (item 5 below): its plan gate with
-  Ben is next, since PR #397 merged as `22da752`. New for it: the app
+  Ben comes after #401 and #404. New for it: the app
   lets a session clear itself on the owner's ask, which `session-rules`
   says it cannot (issues/391 issuecomment-7992175261). Notes from a first
   read of `main`: issues/212 issuecomment-7992865054.
@@ -214,8 +215,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: the order of #401 and #404 (his button); two Decisions in the
-  queue, #400's refused Node script and the start of #402. Neither blocks.
+- On Ben: two Decisions in the queue, #400's refused Node script and the start of #402. Neither blocks.
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
   assistant asks; the goes for #142, #351, #392 and #402,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
