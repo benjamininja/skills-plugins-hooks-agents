@@ -13,8 +13,9 @@ this file is state. History is git's.
 invoked `session-dispatch` in this session on 2026-12-23, after the
 clear; after the next clear he invokes it again. dff-planner and
 dff-builder-manager have this queue id by message, tools-planner by this
-session's report. Saved during work, not at a prep.
-Sizes: this block 177 lines, about 9,300 bytes (budget 300 / 18,000).
+session's report. Saved 07:35 local time at a prep for **a clear**.
+Sizes: this block 184 lines, 9803 bytes (budget 300 / 18,000); the read
+list 39679 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -27,9 +28,10 @@ is recorded (issues/228 issuecomment-7017901725).
    code review and the dynasty planner's read are all good there
    (pull/372 issuecomment-7993915452). The full `tools/reproof.py` run
    started 2026-12-23 at 07:07 local time outlived the clear; it was
-   still going at this save. Its result is kept as
+   still going at 07:35. **Do this first:** look for its result, kept as
    `result-372-0ff94d693dd4.txt` beside its lock (its header names the
-   folder). Then: post the result on the PR, send dff-builder-manager the
+   folder). No result and no running `reproof.py`: run it again from the
+   live clone, with no builder testing (#368). Then: post the result on the PR, send dff-builder-manager the
    end notice, and ask Ben for the merge word by button.
    After the merge:
    - the notice gives Ben `/owner role planner` to type in each planner's
@@ -46,7 +48,7 @@ is recorded (issues/228 issuecomment-7017901725).
 2. **PR #406** (#400, medium), head `223ce1c`: two cold passes gave one
    blocking finding, F1 (a compact does not clear the marks), upheld, and
    six advisories (pull/406 issuecomment-7994224293). The builder has it to
-   answer once. Next: a fresh reviewer re-checks F1 only, then hygiene and
+   answer once and was working on it at the save. Next: a fresh reviewer re-checks F1 only, then hygiene and
    one CI read at the new head, then Ben's merge word (it adds a hook).
    Hygiene passed at `223ce1c`. After its merge: reopen #400 if the PR
    closed it, and make the desktop check in the ticket's Proof, for a role
@@ -85,7 +87,11 @@ is recorded (issues/228 issuecomment-7017901725).
     his go is given, to start when the full run on PR #372 has ended
     (issues/402 issuecomment-7993976725). It must merge before 2027-01-04.
     #403 is held until that day's figures. #404 and #405 are the
-    planner's. The dry runs of #388 and #402 were good on 2026-12-23.
+    planner's. The dry runs were good on 2026-12-23, as `t402-modelshape`
+    (low) and `t388-intent` (medium). Write the prompt files again: #402's
+    from its ticket, #388's from its brief; each with the line that the
+    turn goes on after the security review, and that `check-in-hygiene`
+    is the manager's.
 12. **The next prep is at 215K tokens** (issues/405). At its end tell
     tools-planner "ready" with the pushed head: the first planner-run
     clear is tried on this session (result goes on #391). The rule text
@@ -105,7 +111,8 @@ is recorded (issues/228 issuecomment-7017901725).
   tools-builder-manager. No idle notice is set on either, so after a
   clear read `claude agents --json`, PR #372 and #400 first.
 - Background tasks: one, a wait for the end of the full
-  `tools/reproof.py` run on PR #372 (Next 1). That run outlives a clear.
+  `tools/reproof.py` run on PR #372 (Next 1). The run outlives a clear;
+  the wait may not, so start it again on the running process.
 
 ### In flight
 
