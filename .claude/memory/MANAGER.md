@@ -8,12 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session 52730c8f-3c7c-4632-8812-04b1094cce34, named
-**tools-builder-manager**, after a clear. Compacts since the last clear:
-0. Ben invoked `session-dispatch` in this session. The queue id was sent
-to dff-builder-manager, dff-planner and tools-owner-queue-manager;
-tools-planner has it from the session's report. Sizes: this block 151 lines,
-7757 bytes (budget 300 / 18,000); the read list about 40,000 bytes.
+2026-12-23, 09:16 local time, by session
+52730c8f-3c7c-4632-8812-04b1094cce34, named **tools-builder-manager**, at
+a prep for **a clear** asked for in its chat. Compacts since the last
+clear: 0. After the clear Ben invokes `session-dispatch` again (his word
+carries over only once #404 is merged), and the new queue id goes to
+dff-builder-manager, dff-planner and tools-owner-queue-manager by
+message, and to tools-planner by the session's report.
+Sizes: this block 162 lines, 8430 bytes (budget 300 / 18,000); the read list about 40,000 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `ccd5d23` (session-dispatch plugin 0.9.0). Start check (role file,
@@ -30,23 +32,29 @@ re-proves, merges or closes out the lane's PRs. #407 has the rules while
 two managers work here: each tells the other in one line before a merge
 or a closeout pull.
 
-1. **CI on `main` at `ccd5d23`** (PR #409's merge) was running at the
-   save. Read it: red is a revert PR and an Action for Ben.
+1. **CI on `main` at `ccd5d23`** (PR #409's merge; run 51364836220) was
+   still running at 09:15. Read it first: red is a revert PR and an
+   Action for Ben, and tools-owner-queue-manager is told, since PR #372
+   merges next.
 2. **No merge and no pull here until PR #372 is merged,** or its manager
    says it is stuck (the lane's ask of 2026-12-23: each merge costs PR
-   #372 a new CI run). No PR of this manager's is open.
+   #372 a new CI run). At 09:15 it stood at `f17e6b1`, CI running. No PR
+   of this manager's is open.
 3. **#241's live check** (the planner's ruling, issues/241
    issuecomment-7997138743): at the next real edit of a root memory file
    in any session, read whether the hook's reminder printed, and note it
-   on #241. PR #409 is merged; the ticket closed with it.
+   on #241. PR #409 is merged; the ticket closed with it. The registry
+   line for `project-memory-template` may go later, by the planner
+   (issues/241 issuecomment-7997525418): nothing to do here now.
 4. **#400's desktop check** (the ticket is reopened; its Proof): each of
    the three events of the context alarm seen in one desktop role session,
    and in a builder. The hook loads only in a session started after the
    pull of 08:43, so a running session does not have it. Then
    the planner closes #395. PR #406 is merged and its builder closed out.
-5. **#388** (medium): Ben names it a priority, but **no dispatch until the
-   planner's line** on the route. His earlier go: issues/388
-   issuecomment-7994459535. If the brief changes, write the prompt again.
+5. **#388** (medium): Ben names it a priority, but **no dispatch until
+   the planner's new brief**. The planner runs its trial of three skills
+   again first (issues/388 issuecomment-7997524744). Ben's earlier go:
+   issues/388 issuecomment-7994459535. Write the prompt from the new brief.
 6. **#380** after PR #372 merges (issues/380
    issuecomment-7993340071; brief at issuecomment-7260678626), then
    **#389** after #380 (issues/389 issuecomment-7993340889; its first real
@@ -89,7 +97,8 @@ PR #372 and `t111-askplanner` are the lane's.
 
 Worktrees (`closeout.py --list`, 2026-12-23, after PR #409's closeout):
 merged and still there 0, locked 1 (the lane's `t111-askplanner`),
-refused for another reason 3 (the state branches). Loose branches: 0.
+refused for another reason 3 (the state branches). Since then the
+planner made `lanes-401` (branch `docs/lanes-401`). Loose branches: 0.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373 and
 #241 (both 2026-12-23, both merged). None went wrong so far. The first trial's list
@@ -100,7 +109,8 @@ and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-ef55fc6e-261d-4a94-86a4-24e66b44c6d3), dff-planner,
+ef55fc6e-261d-4a94-86a4-24e66b44c6d3 until its own clear, then the id it
+sends), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
