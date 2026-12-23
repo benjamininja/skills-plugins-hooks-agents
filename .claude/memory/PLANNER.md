@@ -12,17 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, before a clear Ben asked for. Read "After the
+Last state-back: 2026-12-23, at the 215K line. Read "After the
 rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, by session fa4936e7-49b3-43ec-b6dd-1423f06bc130, before a
-clear Ben asked for. It has compacted once since its last clear, so the
-boundary is a clear.
-The Current block is 290 lines and 16,609 bytes (budget 300 / 18,000).
+2026-12-23, by session 1c671320-943e-4069-b1ff-17192a6a1932, past the
+215K line. No compact since its last clear; the boundary is a clear.
+The Current block is 296 lines and 17045 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -32,7 +31,26 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First: #401's PR one. Ben approved the plan on 2026-12-23: write it.**
+- **Ben's order of 2026-12-23, ahead of everything below:** the queue
+  manager, the intent skills, then the token research (#405
+  issuecomment-7996676877).
+  1. **#407, the `owner-queue` lane and its manager.** The session is a card
+     in the planner's chat (task_4ed6f4ef); Ben clicks it. The app refuses a
+     start on a turn he did not open. Tickets labelled `lane:owner-queue` are
+     that manager's; the general manager keeps the queue file. Check that it
+     started, and that Ben typed `session-dispatch` there. PR #372's full run
+     timed out at 74% (issues/407 issuecomment-7996678536): it may ask the
+     planner about a second run.
+  2. **#388, the intent skills:** the route is open (issues/388
+     issuecomment-7996677729). Ben is asked by button; no answer yet when this was written.
+  3. **The research:** the three steps at the end of #405
+     issuecomment-7996676877, on the figures of issuecomment-7996312130.
+     Ben wants a critical pass before any settings line, and tickets that
+     hold only what helps. Then the PR order (this or #401 first), by button.
+     He turns the app's Browser tools off himself; read the first-reply
+     figure in a session started after it.
+- **#401's PR one. Ben approved the plan on 2026-12-23: write it,** unless
+  he puts the context PR first.
   The plan in full, his answers and the evidence: issues/401
   issuecomment-7995919245. No second plan gate, unless the design changes.
   The steps:
@@ -45,12 +63,9 @@ items below stand as of 2026-11-29 and are read through them.
      word in the manager's chat. It closes #232; #401 stays open for PR
      two (who writes the queue), after #142.
   4. File, each with a tier: the second pass on the lane templates, held on
-     #388; a parent ticket for the `owner-queue` build lane, with briefs for
-     at least three of its tickets. Ask Dugout Standard's planner to file a
+     #388; (the lane's parent is filed: #407). Ask Dugout Standard's planner to file a
      CI ticket for its browser suite. Add "managers open, and which are
      idle" to #396's weekly list.
-  5. After the merge: read the memory, then open the `owner-queue` manager
-     with Ben.
 - **The memory measurement (#379, issuecomment-7995920147).** A read-only
   sampler runs on Ben's PC from 2026-12-23 14:16 UTC and stops by itself
   after ten hours. Where its file is: the private memory note
@@ -77,18 +92,11 @@ items below stand as of 2026-11-29 and are read through them.
 - **Start-up size:** Ben set a ceiling of 90K at a role's first reply
   (#396, 2026-12-23). The rule line goes in #404's PR; the assistant has it
   for the report due 2026-12-30.
-- **#388 (medium):** brief at issues/388 issuecomment-7994395497; Ben's go
-  is given (issuecomment-7994459535). It starts when PR #372's full run
-  ends. Two parks inside: Ben runs the vendor tool in the builder's
-  worktree, then chooses which skills stay. After the merge: the link Action.
 - **#402 (low):** `usage.py` prints a model by the shape of its name; the
   body is ready and Ben's go is given (issues/402 issuecomment-7993976725).
   The manager starts it after PR #372's full run; merged before 2027-01-04.
 - **#403 (low, held):** the tiers move to the 5.6
   models; lift it when the 2027-01-04 figures are on #262.
-- **#142 (medium): one guard for every queue writer.** Next on the mod's
-  file after PR #372; dispatch keeps Ben's go; the planner rules on the
-  guard when the builder posts its find-out.
 - **6a, the planner's next text PR** (item 5 below): its plan gate with
   Ben comes after #401 and #404. New for it: the app
   lets a session clear itself on the owner's ask, which `session-rules`
@@ -100,13 +108,7 @@ items below stand as of 2026-11-29 and are read through them.
 - **#390:** post the trimmed sizes there; it closes when the first
   weekly report is on #396. The assistant proposes
   2026-12-30 as the first due date.
-- **PR #372** (#111) at `0ff94d6`: the dynasty planner found no breach;
-  the full re-proof runs, then Ben's word. The planner
-  reads it against the ruling (issues/111 issuecomment-7991520822) when
-  asked.
 - **#374 and #353** wait for PR #372. #373 is done (PR #399, `505169e`).
-- **#392 (medium):** the queue CLI refuses an unreadable Options line;
-  the pane fails open. After PR #372; dispatch keeps Ben's go.
 - **#395 (low, held on #400):** closed as not needed if #400's hook works.
 - **#396 (none):** the weekly sweep's record. The planner posts the
   assistant's counts there; a baseline up two weeks running goes to
@@ -238,7 +240,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
   assistant asks; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #372's re-proof; #289's
+- On the tools manager: #289's
   timing table and #368's timings; the count of the ten briefs on #363;
   the closeout of the worktrees of `docs/trial-again-300` (PR #387) and
   `docs/clear-default-391` (PR #397), both merged.
@@ -252,7 +254,8 @@ send (Ben's answer of 2026-11-29, issues/356 issuecomment-7259643554).
 This file holds names only. A name missing from the agent list is not
 proof that its session has ended (#356).
 
-Open on 2026-12-23: tools-builder-manager, personal-assistant,
+Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager
+(once Ben starts it), personal-assistant,
 dff-planner, dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 dugout-standard-builder-manager, recovery-and-research.
@@ -290,6 +293,9 @@ dugout-standard-builder-manager, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben: the queue manager now, ahead of #401's text (#407); the
+  settings lines wait for a critical pass; Browser tools off (#405
+  issuecomment-7996676877).
 - 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
   request, fold back; a small template table; 7 GB for now; an
   `owner-queue` build manager; each project owns its CI (issues/401
