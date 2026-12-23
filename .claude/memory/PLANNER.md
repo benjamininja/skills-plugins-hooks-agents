@@ -17,10 +17,10 @@ Last state-back: 2026-12-23, the save at 215K; the session goes on. Read
 
 ### Saved
 
-2026-12-23, 19:26 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
-Compacts since its last clear: 0. This is its first save at 215K: one compact
-by the app comes next, then a clear.
-The Current block is 280 lines and 16914 bytes (budget 300 / 18,000); the
+2026-12-23, 19:53 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
+Compacts since its last clear: 0. Saved at 215K and again here, at about
+275K: Ben gets the `/compact` line now, and after it the boundary is a clear.
+The Current block is 287 lines and 17321 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
@@ -45,13 +45,15 @@ read list is about 41,300 bytes with it.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
-  1. **The reading rule's PR, the rest of #404, comes next** (Ben,
-     2026-12-23: #405 issuecomment-8005262215). What it holds: question 1 of
-     issuecomment-8004565835, the 90K ceiling included. PR #421 brings
-     `session-rules` to 760 lines, its budget, so it cuts as many lines as it
-     adds. **Do first:** draft the exact text, then the plan gate with Ben by
-     button; the branch comes after PR #421's merge. Then the memory floors
-     (#379, #380), once the sampler has ended.
+  1. **The reading rule's PR, the rest of #404: its plan gate has passed**
+     (Ben: "As drafted", "Same PR"; #404 issuecomment-8006595680). The text
+     is in #404 issuecomment-8005955263, with what is cut for it. **Next:**
+     rewrite #404's body as the current plan; when PR #421 is merged, the
+     branch. It also carries the "CI for good" text (`PROJECT-RULES.md`, the
+     tools manager's role file), the read list's issue command, and the detail
+     on a role with no project, moved to the assistant's role file. It merges
+     after #368's PR. Then the memory floors (#379, #380), once the sampler
+     has ended.
   2. **#388,** left: Dugout Standard's planner gets the link to the six
      trial reports (Dugout-Standard-App issues/30
      issuecomment-7997928527) with `lanes.md`.
@@ -125,9 +127,8 @@ read list is about 41,300 bytes with it.
    issuecomment-7256996313, with every later planner comment there. Its PR
    closes #351, #354, #225, #345 and #395. The queue manager asks Ben's go.
 3. **#368 (low, ruled 2026-12-23):** `reproof.py` drops its pytest step;
-   plan and brief in its body, and its PR closes #167. **Left for the
-   planner:** the rule text in the next text PR (`PROJECT-RULES.md` and the
-   tools manager's role file: one full test run at a time goes).
+   plan and brief in its body, and its PR closes #167. The rule text is in
+   the reading rule's PR.
 4. **The one-writer line on the hook's file**
    (`hooks/git-guardrails/block-dangerous-git.sh`; issues/295
    issuecomment-7257522316): #289 step 2 (ruled, with its brief:
@@ -220,12 +221,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
   guard's limit and the automatic compact" and "Turn off the Claude app's
   Browser tools switch". The tools manager re-keys both to this session's id
   (asked 19:26 UTC); after a clear give it the new id (#354).
-- Coming for Ben: the plan gate of the reading rule; his merge word on PR #421
+- Coming for Ben: his merge word on PR #421
   and #424, asked by the manager;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
 - On the tools manager: PR #421, PR #424, #289 step 2 (Ben's go is given),
-  #368. On the queue manager: #351's build, running.
+  #368. On the queue manager: #351's build, with a second builder; its four
+  points are ruled (issues/351 issuecomment-8006637179).
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
@@ -251,6 +253,7 @@ across a clear; the other managers are in the app's session list.
   2026-12-21 to 2027-01-04; post on #262 beside #258's baseline (by
   role, split by model; clears, compacts and replies per role per
   day); then one button to Ben on the model only (#405).
+- 2027-01-04: #426 with the count: the restart after a clear, by button.
 - 2027-01-04: Ben's answer to that count goes into the rule and the alarm in
   one PR, with #425's four findings (held until then).
 - 2027-01-04: also the 215K line of #391, from the same run, split at the
@@ -265,6 +268,10 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben: the reading rule as drafted, with "CI for good" in the same
+  PR (#404 issuecomment-8006595680).
+- 2026-12-23, the planner: the restart after a clear leaves #351's build and is
+  #426 (issuecomment-8006637179).
 - 2026-12-23, the planner: #368 drops the pytest step (issuecomment-8005836336);
   #425 waits for 2027-01-04 (issuecomment-8005837066).
 - 2026-12-23, Ben: the reading rule's PR before the lanes, #323's figures on
