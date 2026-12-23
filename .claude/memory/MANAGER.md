@@ -8,14 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session bf00bd67-f089-46c6-a01c-b6d30117d4bd, named
-**tools-builder-manager**, 08:47 local time, at a prep for **a clear**
-Ben asked for. Compacts since the last clear: 0. After the clear Ben
-invokes `session-dispatch` again (his word may carry over only once #404
-is merged). The new queue id goes to dff-builder-manager, dff-planner and
-tools-owner-queue-manager by message, and to tools-planner by the
-session's report. Sizes: this block 160 lines, 8173 bytes (budget 300 /
-18,000); the read list about 40,000 bytes.
+2026-12-23, by session 52730c8f-3c7c-4632-8812-04b1094cce34, named
+**tools-builder-manager**, after a clear. Compacts since the last clear:
+0. Ben invoked `session-dispatch` in this session. The queue id was sent
+to dff-builder-manager, dff-planner and tools-owner-queue-manager;
+tools-planner has it from the session's report. Sizes: this block 164 lines, 8352 bytes (budget
+300 / 18,000); the read list about 40,000 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `9999fd7` (session-dispatch plugin 0.9.0). Start check (role file,
@@ -32,23 +30,21 @@ re-proves, merges or closes out the lane's PRs. #407 has the rules while
 two managers work here: each tells the other in one line before a merge
 or a closeout pull.
 
-1. **CI on `main` at `9999fd7`** (PR #406's merge; run 51359093841) was
-   still running at 08:45. Read it first: no merge until it is green; red
-   is a revert PR and an Action for Ben.
-2. **PR #408** (#402, low), head `98d709c`, opened 08:40; the builder's
-   state-back is issues/402 issuecomment-7996692003. Next: one CI read,
-   hygiene, one full review at `low` (`tools/usage.py` is code), the
-   record on the PR. If it changes only `tools/` and `tests/`, it merges
-   on Green with no word from Ben. Before 2027-01-04. #403 is held until
-   that day's figures. Then closeout of `t402-modelshape`.
-3. **PR #409** (#241, low), head `bae84f0`, by `t241-registry`, under the #300
-   trial; state-back at issues/241 issuecomment-7996899861: its security
-   review was a partial read, and it holds a question for the planner on
-   the hook's prefix match. Next: CI read, hygiene, one full review at
-   `low`, the planner's answer. Its PR changes `hooks/`, so it keeps Ben's word. The manager
-   runs the hook once by hand at re-proof and posts the output. The
-   builder may not edit the auditor's agent file: it posts the sentence it
-   proposes, which goes to the planner.
+1. **CI on `main` at `9999fd7`** is green (run 51359093841).
+2. **PR #408** (#402, low), reviewed at `98d709c`: nothing blocking, F1
+   sent back to the builder, one test to fix (pull/408
+   issuecomment-7997084522). Next: at the new head read the diff since
+   `98d709c`, CI once and hygiene, post the re-proof, one line to
+   tools-owner-queue-manager, merge on Green with no word from Ben
+   (only `tools/` and `tests/`), read `main`'s CI, pulls, closeout of
+   `t402-modelshape`. Before 2027-01-04. #403 is held until that day's
+   figures.
+3. **PR #409** (#241, low), head `bae84f0`, under the #300 trial. The
+   hook was run by hand: it prints nothing for a JSON-escaped Windows
+   path (issues/241 issuecomment-7997054764). Waits for the planner's
+   ruling: that fix in this PR or in its own ticket. Then CI, hygiene,
+   one full review at `low`, the hand run again at the final head, and
+   Ben's word (it changes `hooks/`).
 4. **#400's desktop check** (the ticket is reopened; its Proof): each of
    the three events of the context alarm seen in one desktop role session,
    and in a builder. The hook loads only in a session started after the
@@ -82,8 +78,10 @@ or a closeout pull.
 ### Waiting
 
 - On Ben: nothing, in the queue or by button.
-- On the planner: the route for #388 (Ben is choosing it there); the
-  reviewer-limits text (issues/363 issuecomment-7259067509). Until that
+- On the planner: the ruling on #241's path match (issues/241
+  issuecomment-7997054764); a new brief for #388 (issues/388
+  issuecomment-7996811374);
+  the reviewer-limits text (issues/363 issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge.
 - On the builders: each messages the manager by its name,
@@ -99,8 +97,8 @@ or a closeout pull.
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #408 | #402 | `98d709c` | `main`'s CI, then the re-proof and the review |
-| #409 | #241 | `bae84f0` | the re-proof, the review, then Ben's word |
+| #408 | #402 | `98d709c` | the builder's fix of F1, then the re-proof |
+| #409 | #241 | `bae84f0` | the planner's ruling, the review, then Ben's word |
 
 PR #372 and `t111-askplanner` are the lane's.
 
@@ -134,7 +132,8 @@ personal-assistant, recovery-and-research.
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
   PR #399's full review at low, 53,931 (one pass, not in the count);
   PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
-  PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814.
+  PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814;
+  PR #408's full review at low, 50,899 (one pass, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
