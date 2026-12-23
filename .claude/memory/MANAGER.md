@@ -14,7 +14,7 @@ invoked `session-dispatch` in this session on 2026-12-23, after the
 clear; after the next clear he invokes it again. dff-planner and
 dff-builder-manager have this queue id by message, tools-planner by this
 session's report. Saved while work goes on, not at a prep.
-Sizes: this block 153 lines, 7893 bytes (budget 300 / 18,000);
+Sizes: this block 169 lines, 8870 bytes (budget 300 / 18,000);
 the read list 37785 bytes at the last prep.
 
 `origin/main`, the main checkout and the live clone are level at
@@ -26,21 +26,27 @@ is recorded (issues/228 issuecomment-7017901725).
 
 1. **PR #372** (#111, high), head `0ff94d6`: no blocking finding is
    open; F10's fix is checked and closed (pull/372
-   issuecomment-7993570257), and `check-in-hygiene` passed there. Left:
-   the Windows check, the full `tools/reproof.py` from the live clone
+   issuecomment-7993570257), `check-in-hygiene` passed there, and CI is
+   green with merge state `CLEAN`. Left:
+   the full `tools/reproof.py` from the live clone
    (the dynasty manager said its side is free on 2026-12-23 and wants a
    notice at the end; it starts when the test run of #400's builder has
    ended), the dynasty planner's read (asked), Ben's merge word. After
    the merge: closeout of `t111-askplanner`; one ticket, `Tier: unset`,
    for the advisories worth later work (F13 to F22); #334 and #395 stay
    held (#334 waits for #142, #395 for #400's desktop check); the
-   planner plans #295 again.
+   planner plans #295 again. If it needs another round, a fresh builder
+   starts on its branch: the present one is near 190K tokens (the
+   planner's report).
 2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
    (issues/400 issuecomment-7992571881). Its plan comment is posted and
    read (issuecomment-7993366712): bash, 0.23 to 0.55 s an event. One
    denied call of it is parked (Waiting). The start line of this session
    is stored plain (issuecomment-7993370642); whether the brief gains a
-   line for a wrapped one is the planner's. On its report:
+   line for a wrapped one is ruled: yes. The planner's ruling with four
+   changes (limit 215,000, a second text at 250,000, builders covered, a
+   wrapped start line; issuecomment-7993602414) was relayed to it on
+   2026-12-23, before its PR. On its report:
    one review at high (two if 600 lines or more), hygiene, Ben's merge word (it adds a hook). After its
    merge: the desktop check in the ticket's Proof.
 3. The version line in session-dispatch's `plugin.json`: of #372 and
@@ -66,9 +72,17 @@ is recorded (issues/228 issuecomment-7017901725).
    how many reports came back thin.
 8. **Next closeout:** the branch sweep runs without asking (issues/378
    issuecomment-7992572492).
-9. The line on the mod's file: #111 (PR #372), #142, #334, then #351's
-   build; after them #262's mod half, #350, #185, #343, #344, #347.
+9. The line on the mod's file: #111 (PR #372), #142, #351's build, #262's
+   mod half, then #334 (issues/351 issuecomment-7993602965); after them
+   #350, #185, #343, #344, #347.
 10. #240's live check. #366 is the planner's text PR, no dispatch.
+11. **#402** (low, venv light; `tools/usage.py` and its test): must merge
+    before 2027-01-04. Dispatch on Ben's answer (Waiting). #403 is held
+    until that day's figures. #404 and the parent #405 are the planner's.
+12. **The next prep is at 215K tokens** (issues/405). At its end tell
+    tools-planner "ready" with the pushed head: the first planner-run
+    clear is tried on this session (result goes on #391). The rule text
+    for it, #404, is not merged.
 
 ### Waiting
 
@@ -77,6 +91,8 @@ is recorded (issues/228 issuecomment-7017901725).
   bbb4cd57-0808-4f9a-9ad2-95ff97172033 (re-keyed by hand after the
   clear; the mod had not). It blocks nothing. On (a), record it on #400 and tell the
   builder that the PR says Node and Python were not measured.
+- On Ben: one more Decision in the queue, "#402: start the small builder
+  that adds three model names to usage.py", the same Session id.
 - Coming later for Ben: the merge words for #372 and #400.
 - On the planner: #295's new plan; #388's route and brief; the
   reviewer-limits text (issues/363
@@ -98,7 +114,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `0ff94d6` | the Windows check, the full re-proof, the dynasty planner's read, then Ben's word |
+| #372 | #111 | `0ff94d6` | the full re-proof, the dynasty planner's read, then Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
