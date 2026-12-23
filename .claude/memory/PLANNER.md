@@ -17,10 +17,10 @@ Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 18:18 UTC, by session a298d79a-a7da-48ad-8fd1-0035cea9c06e.
+2026-12-23, 18:37 UTC, by session a298d79a-a7da-48ad-8fd1-0035cea9c06e.
 Compacts since its last clear: 0. The first save of Ben's trial: the session
 goes on, the app compacts it once, and the boundary after that is a clear.
-The Current block is 290 lines and 16997 bytes (budget 300 / 18,000).
+The Current block is 293 lines and 17167 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -28,14 +28,15 @@ The Current block is 290 lines and 16997 bytes (budget 300 / 18,000).
 
 - **At the start:** if `/owner role planner` has not run since the clear,
   end the turn at this line so that it can (#405 issuecomment-8000365536).
-- **#392 is ruled** (issuecomment-8003481920) and in its build; its PR keeps
-  Ben's word.
-- **PR #421, the text of Ben's trial,** open at `484c525`, worktree
-  `trial-404`. Its review is in and ruled, the exact words included (pull/421
-  issuecomment-8003597446). **Next:** write them there; once #420 (in its
-  build) is merged, take `main` in, the next free plugin version (0.9.4 is
-  taken), trim `session-rules` to 760 lines, push. Then Ben's merge word,
-  with F4 named (the assistant pushes its own state unasked at a save).
+- **#392 is ruled** (issuecomment-8003481920) and built: PR #423, the queue
+  manager's; it keeps Ben's word.
+- **PR #421, the text of Ben's trial,** open at `12702b4`, worktree
+  `trial-404`. Its review is ruled (pull/421 issuecomment-8003597446) and the
+  text is in, with `main` at `be32eef`, plugin 0.9.6 and 760 lines. **Next:**
+  once PR #422 (#420, plugin 0.9.5) is merged, take `main` in (only the
+  version line should conflict), push, tell the tools manager. Then Ben's
+  merge word, with F4 named (the assistant pushes its own state unasked at a
+  save).
   After the merge: one line to each planner.
 - **A button for Ben: does a hook also speak when something waits?** The
   facts are in (issues/417 issuecomment-8003061328): right 1 time in 5.
@@ -43,13 +44,15 @@ The Current block is 290 lines and 16997 bytes (budget 300 / 18,000).
   turn of PR #421.
 - **#416: the alarm spoke inside a turn** (its last comment). Now due: an
   Action for Ben, line 172 of his user settings file, `autoCompactWindow`
-  for Opus 5.6, 400000 to 300000.
+  for Opus 5.6, 400000 to 300000 (read on 2026-12-23: still 400000; the
+  general value, line 149, is 300000 already).
 - **The Browser tools were still loaded** in a session started on 2026-12-23
   after Ben's "off": find why (#405 issuecomment-7996676877).
 - **#395 becomes "remove the mod's context trigger"** and joins #351's build
   (F1 of PR #421): write it on both tickets.
-- **Read at start:** the private memory note `parked-messages-2026-12-23`,
-  two messages from other sessions that are not ruled on yet.
+- **Read at start:** the private memory note `parked-messages-2026-12-23`.
+  Its first item is counted now and is **the next button for Ben**; its
+  second goes with #390's five findings.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
   (done, 2 below), then **back to planning the memory and token work.**
   1. **That planning, with Ben, comes first.** Read #404's body and #405's
