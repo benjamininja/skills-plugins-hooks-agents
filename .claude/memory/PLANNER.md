@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1879b62d-402f-4644-b9c1-0ce2775d11de, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 300 lines and 17436 bytes (budget 300 / 18,000).
+The Current block is 300 lines and 17407 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -65,9 +65,11 @@ items below stand as of 2026-11-29 and are read through them.
      the lane templates, held on #388. Ask Dugout Standard's planner for a
      CI ticket for its browser suite. Add "managers open, and which are
      idle" to #396's weekly list. For 6a: this repository's own lane table.
-- **#407, the `owner-queue` lane:** its manager runs, and Ben's buttons for
-  PR #372 are in that chat (the ruling: pull/372 issuecomment-7996910102).
-  #392 follows #142 on the line (issuecomment-7996910998).
+- **PR #372 is merged (`cf60e83`), so these are due now:** the steps under
+  Reads, "When PR #372 merges" (#295 planned again, among them), and the
+  queue manager's question on #368: the "CI for good" rule text and #368's
+  future (issues/368 issuecomment-7997624638). #142 is next on the line,
+  then #392 (#407, issuecomment-7996910998).
 - **The token research is done** (#405 issuecomment-7997095388): no output
   cap, no limit on reading tickets. What it says for rule 8 goes in #404.
 - **The memory measurement (#379, issuecomment-7995920147).** A read-only
@@ -79,15 +81,13 @@ items below stand as of 2026-11-29 and are read through them.
   opening a manager is 7 GB available until then.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial is due: both managers report "ready"** (2026-12-23):
-    tools-builder-manager at `d6b4448`, tools-owner-queue-manager at
-    `9c731e2`, both read back from the remote. Ask the app first whether
-    Ben has cleared them himself. If not: check the head again, clear the
-    one with the app's clear tool, send its start line, check its size, its
-    read list and its builders, post on #391 (issuecomment-7993601784).
-    Ben's `session-dispatch` word carries over. PR #372 (`f17e6b1`) is next
-    to merge, on Ben's word in the queue manager's chat, and the tools
-    manager merges nothing before it.
+  - **The trial is due for tools-builder-manager,** which reported "ready"
+    at `d6b4448` (2026-12-23). The queue manager reports a new id, so it
+    seems to be cleared already. Ask the app first whether Ben has cleared
+    the tools manager himself. If not: check the head again, clear it with
+    the app's clear tool, send its start line, check its size, its read
+    list and its builders, post on #391 (issuecomment-7993601784). Ben's
+    `session-dispatch` word carries over.
   - **#404 (owner-led): the rule PR,** after the trial and #401, ahead of
     6a. First
     #323's figures to Ben, and a read of #363's stop check. It also needs
@@ -240,7 +240,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 - On Ben: nothing in the queue (read 2026-12-23). The buttons on #388
   and #410 (Next 1 and 2) are the planner's to ask.
-- Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; the goes for #142, #351 and #392,
+- Coming for Ben: #323's button; 6a's plan gate; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the tools manager: #289's
   timing table and #368's timings; the count of the ten briefs on #363;
