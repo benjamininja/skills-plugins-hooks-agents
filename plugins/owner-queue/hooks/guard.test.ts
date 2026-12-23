@@ -593,3 +593,62 @@ test('F2: the toast counts what is still staged, not what was staged', async ($,
   expect(w.toasts.some(one => one.includes('2 staged items'))).toBe(false)
   expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
 })
+
+/** A Submit whose write rejected after it cut the file short; the pane has read the short file. */
+async function cutShortSubmit(
+  $: Parameters<Parameters<typeof test>[1]>[0],
+  on: On,
+) {
+  const files = new Map([[OWN, OWN_FILE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+  w.beforeWrite = path => {
+    w.touch(path, '# NEEDS-OWNER\n')
+    w.failWith = 'the disk is full'
+  }
+  await ui.press({ key: 'submit' })
+  w.beforeWrite = undefined
+  w.failWith = undefined
+
+  return { files, w, ui }
+}
+
+test('F2: a second Submit with the file still cut keeps the words and says why', async ($, on) => {
+  const { files, w, ui } = await cutShortSubmit($, on)
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toBe('# NEEDS-OWNER\n')
+  expect(w.toasts.some(one => one.startsWith('Submitted'))).toBe(false)
+  expect(
+    w.toasts.some(
+      one => one.includes('1 staged item is kept, not written') && one.includes('not in the file'),
+    ),
+  ).toBe(true)
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+
+  files.set(OWN, OWN_FILE)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+test('F2: a second Submit with the file put back but not read yet keeps the words', async ($, on) => {
+  const { files, w, ui } = await cutShortSubmit($, on)
+
+  // The file is whole again, and the pane has not read it.
+  files.set(OWN, OWN_FILE)
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toBe(OWN_FILE)
+  expect(w.toasts.some(one => one.startsWith('Submitted'))).toBe(false)
+  expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
+
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})

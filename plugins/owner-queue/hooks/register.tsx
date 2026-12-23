@@ -1706,10 +1706,14 @@ async function submitOnce($: EngineInterface): Promise<void> {
   // Each file's id of an entry back to the key the pane draws it under.
   const keys = new Map<string, string>()
   const unplaced = new Set<string>()
+  // Staged for an entry that a write which rejected may have cut out of its
+  // file: neither written nor removed, until the pane has the entry again.
+  const waiting = new Set<string>()
   const into = (key: string) => {
     const item = places.get(key)
     if (item?.queue === undefined) {
-      unplaced.add(key)
+      if (item === undefined && cutShort.has(key)) waiting.add(key)
+      else unplaced.add(key)
 
       return undefined
     }
@@ -1796,6 +1800,7 @@ async function submitOnce($: EngineInterface): Promise<void> {
       Object.entries(now).filter(
         ([key, value]) =>
           refused.held.has(key) ||
+          waiting.has(key) ||
           !(key in held) ||
           JSON.stringify(value) !== JSON.stringify(held[key]),
       ),
@@ -1807,6 +1812,7 @@ async function submitOnce($: EngineInterface): Promise<void> {
         const sent = typed[key]
         if (
           refused.typed.has(key) ||
+          waiting.has(key) ||
           sent === undefined ||
           sent.length > list.length ||
           sent.some((words, at) => words !== list[at])
@@ -1834,6 +1840,13 @@ async function submitOnce($: EngineInterface): Promise<void> {
     $.ui.toast(`Submitted: ${count}${notFound}${moved}${gone}`)
   }
   const items = (n: number) => `${n} staged ${n === 1 ? 'item is' : 'items are'}`
+  if (waiting.size > 0) {
+    const n = stillFor({ held: waiting, typed: waiting })
+    if (n > 0)
+      $.ui.toast(
+        `${items(n)} kept, not written: ${n === 1 ? 'its entry is' : 'their entries are'} not in the file (it may be cut short). Check the file, then press Submit again`,
+      )
+  }
   if (refusals.busy.files > 0) {
     const n = stillFor(refusals.busy)
     $.ui.toast(
