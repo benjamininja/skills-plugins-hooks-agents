@@ -113,7 +113,27 @@ $tiers = @{
 }
 $mode = 'dontAsk'
 
+# The mark this run wrote (step 5a), or $null. Close-Mark ends the run's claim
+# on it: it drops the process lines, keeps heavy= and name=, so a run that has
+# ended no longer counts as in flight even when the window it ran in stays open
+# (there $PID is the window's process, not this run's). It runs on every refusal,
+# on an uncaught error (the trap below) and at the end of a good run.
+$script:ownMark = $null
+function Close-Mark {
+    if (-not $script:ownMark) { return }
+    $path = $script:ownMark
+    $script:ownMark = $null
+    try {
+        $kept = @(Get-Content -LiteralPath $path -Encoding UTF8 | Where-Object { "$_" -match '^(heavy|name)=' })
+        Set-Content -LiteralPath $path -Value $kept -Encoding ascii
+    } catch {
+        # A mark that cannot be closed stays; its writer's end or the worktree's removal clears it.
+    }
+}
+trap { Close-Mark; break }
+
 function Refuse([string]$Why) {
+    Close-Mark
     [Console]::Error.WriteLine("dispatch refused: $Why")
     exit 2
 }
@@ -685,6 +705,7 @@ if ($admin) {
         $started = (Get-Process -Id $PID).StartTime.ToFileTimeUtc()
         $markLines = @("heavy=$(if ($Heavy) { 'yes' } else { 'no' })", "name=$Name", "pid=$PID", "started=$started")
         Set-Content -LiteralPath (Join-Path $admin $markFile) -Value $markLines -Encoding ascii
+        $script:ownMark = Join-Path $admin $markFile
         Write-Output "mark:      $(if ($Heavy) { 'heavy' } else { 'not heavy' }), written in $admin"
     }
 } else {
@@ -772,6 +793,9 @@ if (-not $session) {
     Refuse "the session is not running in its worktree after $waitSeconds seconds ($seen).$lastLook $($results -join '; '). Look before a second try"
 }
 
+# The session has a row in its worktree: the row now says it is live, and this
+# run's claim on the mark ends.
+Close-Mark
 $copies = @($fresh | Where-Object { (Get-ShortId $_) -ne (Get-ShortId $session) })
 Write-Output ''
 if ($copies.Count) {

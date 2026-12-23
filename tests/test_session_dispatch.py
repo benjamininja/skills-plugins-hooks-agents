@@ -1006,6 +1006,44 @@ def test_a_mark_whose_writer_has_ended_or_whose_pid_was_reused_holds_nothing(pro
     assert "(this project has 0 live builders)" in memory_line(out)
 
 
+def test_a_run_that_has_ended_holds_nothing_even_when_its_window_process_lives(project):
+    # N1: run from an open window, $PID is the window's process, which stays
+    # alive after the script ends. The ended run's mark has lost its process
+    # lines (Close-Mark), so the live process counts for nothing.
+    make_builder(project, "pbi-3")
+    write_mark(project / ".git" / "worktrees" / "pbi-3", True, "pbi-3")
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert "(this project has 0 live builders)" in memory_line(out)
+
+
+def test_close_mark_drops_the_process_lines_and_keeps_the_rest(tmp_path):
+    text = SCRIPT.read_text(encoding="utf-8")
+    function = re.search(r"function Close-Mark \{.*?\n\}\n", text, re.S).group(0)
+    mark = tmp_path / "dispatch-mark"
+    write_mark(tmp_path, True, "pbi-3", 1234, 5678)
+    harness = tmp_path / "close.ps1"
+    harness.write_text(f"{function}\n$script:ownMark = '{mark}'\nClose-Mark\nClose-Mark\n", encoding="utf-8")
+    done = subprocess.run(
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(harness)],
+        capture_output=True, text=True, timeout=60,
+    )
+
+    assert done.returncode == 0, done.stderr
+    assert mark.read_text(encoding="ascii").split() == ["heavy=yes", "name=pbi-3"]
+
+
+def test_every_way_a_run_ends_closes_its_mark():
+    text = SCRIPT.read_text(encoding="utf-8")
+    refuse = text[text.index("function Refuse"):text.index("if ($Name -notmatch")]
+
+    assert "Close-Mark" in refuse and refuse.index("Close-Mark") < refuse.index("exit 2")
+    assert "trap { Close-Mark; break }" in text
+    assert text.index("$script:ownMark = Join-Path $admin $markFile") > text.index("Set-Content -LiteralPath (Join-Path $admin $markFile)")
+    assert text.index("Close-Mark\n$copies") > text.index("Refuse \"the session is not running in its worktree")
+
+
 def test_a_dispatch_still_in_its_setup_counts_toward_the_floor_once(project, running_process):
     pid, started = running_process
     make_builder(project, "setup-1")

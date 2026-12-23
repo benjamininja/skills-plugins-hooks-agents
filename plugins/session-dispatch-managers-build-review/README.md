@@ -332,7 +332,12 @@ only by the floor.
   session has a row: a second `-Heavy` dispatch is held by a heavy one
   that is still setting up, and the builder count behind the floor
   includes a dispatch in setup. A mark whose writer has ended and that
-  has no row holds nothing.
+  has no row holds nothing. Run from an open window, the writer's
+  process is the window's and outlives the run, so each run closes its
+  own mark when it ends (on a refusal, on an uncaught error and when
+  its session has a row): the process lines go, `heavy=` and `name=`
+  stay. A run killed hard, such as Ctrl-C, cannot close its mark; it
+  counts until its window closes.
 - **How it is found for another project.** A linked worktree's top
   holds a `.git` file whose one line is `gitdir: <admin folder>`. From a
   live row's working folder, or from each folder under a listed
