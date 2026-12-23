@@ -13,7 +13,7 @@ this file is state. History is git's.
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
 he invokes it again. tools-planner, dff-planner and dff-builder-manager
 have this queue id.
-Sizes: this block 145 lines, 7162 bytes (budget 300 / 18,000).
+Sizes: this block 143 lines, 7141 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -22,24 +22,25 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high): F10, F11 and F12 are answered as fixed at
-   `8c8793c` (pull/372 issuecomment-7993153027). At that head: hygiene
-   passes; a fresh reviewer re-checks those three (running); CI is
-   running; `tools/reproof.py` is running from the live clone (the dynasty
-   manager said the line is free). Then: post the round's table and the
-   re-proof, the dynasty planner's read, Ben's merge word. After the merge:
+1. **PR #372** (#111, high): the round is over at `8c8793c`: F11 and F12
+   closed, F10 upheld in part (an empty or cut-off read drops an open
+   request; pull/372 issuecomment-7993322957). The builder has it. On its
+   answer, at the new head: check F10's done condition, hygiene, CI, the
+   full `tools/reproof.py` from the live clone (ask the dynasty manager
+   again first; the run at `8c8793c` was stopped, no result), the dynasty
+   planner's read, Ben's merge word. After the merge:
    closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
-   advisories worth later work (F13 to F21); #334 and #395 stay held
+   advisories worth later work (F13 to F22); #334 and #395 stay held
    (#334 waits for #142, #395 for #400's desktop check); the planner
    plans #295 again.
 2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
-   (issues/400 issuecomment-7992571881). Its brief was given before
-   issues/391 issuecomment-7992881865, which says a start line sent by a
-   planner arrives wrapped, so `Act as the` may not start the message;
-   whether the brief gains a line is the planner's. On its report:
-   one review at high (two if 600 lines or more), hygiene, Ben's merge
-   word (it adds a hook). After its merge: the desktop check in the
-   ticket's Proof.
+   (issues/400 issuecomment-7992571881). It built before its plan comment
+   was posted and is asked to post it now. The start line of this session
+   is stored plain (the manager's comment on #400 of 2026-12-23); whether
+   the brief gains a line for a wrapped one is the planner's. On its
+   report: the plan comment is there, one review at high (two if 600
+   lines or more), hygiene, Ben's merge word (it adds a hook). After its
+   merge: the desktop check in the ticket's Proof.
 3. The version line in session-dispatch's `plugin.json`: of #372 and
    #400, the second to merge bumps again.
 4. **After #372 merges:** #142 (medium, next on the mod's file, Ben's
@@ -48,14 +49,12 @@ is recorded (issues/228 issuecomment-7017901725).
    gate text and the session-dispatch version line, and the dynasty
    planner reads its head), #392 (medium, Ben's go; one writer on the
    mod).
-5. **Ben's go still to ask, medium or gate text:** #380 (brief at
-   issues/380 issuecomment-7260678626; dry run passed on 2026-12-20),
-   #389 (low, but its dispatch keeps Ben's go; its first real `--apply`
-   against GitHub keeps his word too). Both share the plugin's README and
-   version line with #400, so they start after it, one at a time.
-   **#388 went back to the planner:** a builder has no route to the
-   upstream files, and there is no brief (issues/388
-   issuecomment-7993223561).
+5. **Next dispatches, Ben's go given:** #380 after #372 and #400 merge
+   (issues/380 issuecomment-7993340071; brief at issuecomment-7260678626),
+   then #389 after #380 (issues/389 issuecomment-7993340889; its first
+   real sweep on GitHub keeps his word). **#388 went back to the
+   planner:** a builder has no route to the upstream files, and there is
+   no brief (issues/388 issuecomment-7993223561).
 6. **#289's timing table,** owed by this role before #368: twenty runs
    each, median and worst, as listed at issues/289
    issuecomment-7258662792; at a time when no builder is testing. Then
@@ -64,9 +63,7 @@ is recorded (issues/228 issuecomment-7017901725).
    ended, post the count on #363: how many ended the turn at the review,
    how many reports came back thin.
 8. **Next closeout:** the branch sweep runs without asking (issues/378
-   issuecomment-7992572492). The planner releases its two merged
-   worktrees, `clear-default-391` (PR #397) and `trial-again-300`
-   (PR #387): remove them by `closeout.py`, dry run first.
+   issuecomment-7992572492).
 9. The line on the mod's file: #111 (PR #372), #142, #334, then #351's
    build; after them #262's mod half, #350, #185, #343, #344, #347.
 10. #240's live check. #366 is the planner's text PR, no dispatch.
@@ -75,14 +72,12 @@ is recorded (issues/228 issuecomment-7017901725).
 
 - On Ben: nothing. The queue is empty; the #204 bot check was withdrawn
   by the planner (issues/204 issuecomment-7992246836).
-- Coming later for Ben: the merge words for #372 and #400; the goes of
-  Next 4 and 5.
+- Coming later for Ben: the merge words for #372 and #400.
 - On the planner: #295's new plan; #388's route and brief; the
   reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
-- Background tasks: on PR #372 at `8c8793c`, the re-check reviewer, the CI
-  watch and the full re-proof.
+- Background tasks: none.
 
 ### In flight
 
@@ -93,13 +88,13 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `8c8793c` | the re-check of F10, F11, F12; CI; the full re-proof |
+| #372 | #111 | `8c8793c` | the builder's fix for what is left of F10 |
 
 PR #399 (#373) is merged and its builder closed out.
 
-Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 2,
-locked 2 (the two builders), refused for another reason 2 (the state
-branches). Loose branches: 0 after the sweep.
+Worktrees (`closeout.py --list`, 2026-12-23, after the closeout below):
+merged and still there 0, locked 2 (the two builders), refused for
+another reason 2 (the state branches). Loose branches: 0.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373
 (2026-12-23). None went wrong so far. The first trial's list and count
@@ -123,12 +118,15 @@ personal-assistant, recovery-and-research.
 - Free memory before each dispatch (#380 builds the check).
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
   PR #399's full review at low, 53,931 (one pass, not in the count);
-  PR #372's two passes, 145,842 and 137,215.
+  PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here, after the clear: the goes for #380 and
+  #389 (Next 5); the planner's worktrees `clear-default-391` and
+  `trial-again-300` removed with their branches (done by `closeout.py`).
 - 2026-12-23, Ben by button here: the go for #400; the first branch
   sweep, and later ones without asking (records in Next 1 and 8).
 - 2026-12-23, Ben by button here: PR #397 merged at `683d202`
