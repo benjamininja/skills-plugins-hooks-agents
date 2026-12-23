@@ -51,9 +51,9 @@ That is the whole list, and it keeps the start-up read budget of
 rest of the state file; root's list of projects; a project's planner
 state (Current block) and its project rules file; the owner's queues.
 
-A clear is this role's default: with this read list it costs about
-what a compact does. A prep gives the owner what to type for a clear,
-and for a compact only when the owner asks for one.
+The boundary is the skill's: a save and one compact by the app, then a
+clear. A prep gives the owner what to type for the clear, and for a
+compact only when the app has not made it or the owner asks for one.
 
 In the start-up turn run only the Next items the state file marks as
 always. Reading the weekly sweep's due date (§5) is always one of them.

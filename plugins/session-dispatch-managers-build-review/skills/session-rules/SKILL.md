@@ -21,6 +21,20 @@ deletes nothing. Starting a builder, merging a PR and closing a builder
 out are in the `session-dispatch` skill of this plugin, which no
 session loads on its own: the owner invokes it in a manager's session.
 
+## A role session's first turn
+
+Claude Code holds a typed command until the running turn ends. So a
+role session that still needs one from the owner (a manager
+`session-dispatch`, a planner `/owner role planner` where the project
+uses the `owner-queue` mod) ends its first turn as soon as this skill is
+loaded. It reads nothing else first, and writes one line, for example:
+"Rules loaded. A session-dispatch command that was already sent runs
+now. If none was sent, please type it." It does not ask again.
+
+The start-up reads are done in the turn that command opens. `/owner`
+opens none, so there the line also asks for a word to go on. A start
+line that came as a message from another session has no such stop.
+
 ## Tiers
 
 | Tier | Model and effort | For | Turn cap |
@@ -254,9 +268,14 @@ writes no file under `.claude/`.
 
 - Its lasting state is its ticket and its commits. Before it builds, it
   posts its plan as a comment on its ticket; the PR body repeats it.
-- At every PR seam and before every compact it pushes its commits, then
-  posts one comment on its ticket: what is done, what is next, what is
-  open.
+- At every PR seam and at 215K tokens it saves: it pushes its commits,
+  then posts one comment on its ticket: what is done, what is next, what
+  is open. The `context-alarm` hook of this plugin tells it the size.
+- **One compact, then a fresh builder** (the owner's trial, "A role
+  session's clear boundary", below). After its first save at 215K it
+  goes on, and the app compacts it by itself. At the next 215K it saves,
+  tells its manager and ends its turn. The manager starts a fresh
+  builder on the same branch, on the same go.
 - After a compact or a new dispatch it reads its ticket's comments and
   its branch's log. That is enough to resume.
 - Working notes and the body files of its commits and comments go in
@@ -266,47 +285,47 @@ writes no file under `.claude/`.
 ### A role session's clear boundary
 
 A session run with a main-agent role (planner, manager, consultant)
-prepares before every compact or clear. A stage builder keeps the rules
-above instead.
+saves before a compact and prepares before a clear. A stage builder
+keeps the rules above instead.
 
-**When.** Any of four triggers: it has been idle about 45 minutes; its
-context nears about 200K tokens; the owner asks, in chat or from the
-`owner-queue` pane; or the owner announces an absence of more than
-about an hour. The mod measures the first two and sends the
-instruction. At about 200K the prep is a must, whether or not the mod
-has sent it: the session finishes its current step and prepares before
-it takes new work. The 200K is a first setting (tools #391).
+**The boundary: save, one compact, then a clear** (the owner's trial,
+tools #405; it stands until his answer to the count of 2027-01-04).
 
-**The boundary is a clear by default.** A compact is only a bridge, for
-a step that cannot close at the boundary (for example, a background run
-that must outlive it), and the boundary after a compact is always a
-clear: at most one compact between clears. A session cannot compact or
-clear itself: after the prep it hands the owner the command to type
-(step 5). Until the owner types it, a session past about 200K takes no
-new work. If the owner is away, the session stays prepared and nothing
-is lost.
+- **At 215K tokens, the first time since its last clear or start,** the
+  session finishes its step, saves (steps 1 to 4 of the prep) and goes
+  on. The app compacts it by itself a little later. If the alarm still
+  speaks past 275K, no compact has come: the session hands the owner
+  the `/compact` line (step 5) and takes no new work until it has run.
+- **After that compact,** at the next 215K or when the work in hand
+  ends, whichever is first, it does the whole prep and the owner types
+  the clear. Until then it takes no new work. If the owner is away it
+  stays prepared, and nothing is lost.
+- **A compact with no save before it is a fault.** The session saves at
+  once, notes the fault in Saved, and clears at its next step.
+- **A prepared session stays prepared.** A message from another session
+  gets one line and no work; only the owner's own words reopen it. A
+  sender that knows the session is prepared puts what it has on the
+  ticket, where the next start reads it. A hand-over asks the owner
+  nothing but the clear: an open question waits in the state file or
+  the queue.
 
-**When the owner will be away** for more than about an hour, each role
-session does its prep before the owner goes. The owner types the
-clear then, or leaves the session and clears it on return. For an
-absence of less than about an hour, sessions are left as they are. A
-session left unprepared is not asked for its prep on the owner's return
-if that can be helped: the owner clears it and starts from the pushed
-state.
+The `context-alarm` hook of this plugin tells the session its size, and
+whether it has compacted since its last clear; Saved says so too. No
+session compacts or clears itself or another one: the app compacts by
+itself, and the owner types the rest.
 
-**A compact is never the boundary** when any of these holds, and the
-boundary is a clear:
+**A clear, compacted or not,** at the session's next step, when:
 
-- the session has compacted since its last clear. An automatic compact
-  counts;
-- the owner asks for a clear. End of Day is a clear;
+- it has been idle about 45 minutes (the `owner-queue` mod measures it);
+- the owner asks, in chat or from the `owner-queue` pane. End of Day is
+  a clear;
 - a closeout pull's notice says that `session-rules`,
   `session-dispatch`, the session's role file, a hook or the
-  `owner-queue` mod changed.
-
-**The count.** Saved says whether the session has compacted since its
-last clear. Where the `owner-queue` mod counts a role's compacts, its
-count stands.
+  `owner-queue` mod changed. This one waits for the next 215K or the
+  end of the work in hand;
+- the owner will be away for more than about an hour: the prep before
+  the owner goes, the clear then or on return. A session left unprepared
+  is cleared on return and starts from the pushed state.
 
 **The prep, in order:**
 
@@ -323,8 +342,8 @@ count stands.
 5. **Hand over, last.** The session tells the owner in its chat that it
    is ready. In one message it gives what the owner types, each in a
    code block of its own, so each can be copied alone:
-   - **for a compact, only as a bridge:** the whole `/compact` line with its Keep text,
-     which names what must survive (the role, the session's id, where the
+   - **for a compact, only when the app has not made it (above):** the
+     whole `/compact` line with its Keep text, which names what must survive (the role, the session's id, where the
      state is, open buttons, what is waited on); and the role's start
      line, as the fallback if the compact fails or a clear is typed
      instead;
@@ -383,8 +402,8 @@ file, an ADR, a brief) is read when a step needs it. The five and the
 Which files make up a role's five is the project's choice, written in
 its role file.
 
-**Budgets and the self-heal** (tools #390). With a clear at every
-boundary, a start that grows a little each time is the leak to stop.
+**Budgets and the self-heal** (tools #390). A start that grows a
+little at each clear is the leak to stop.
 First settings, in lines and bytes: a state file's Current block 300 /
 18,000, its Decided section included; a project rules file 320 /
 20,000; a role file 250 / 14,000; this skill 760 / 42,000. Bytes are
@@ -456,7 +475,7 @@ file, and the role file names it. The usual form is
 save, with these sections in this order:
 
 - **Saved:** the time and the session's id; whether the session has
-  compacted since its last clear ("The count", above); the block's
+  compacted since its last clear; the block's
   lines and bytes and the read list's bytes ("Budgets and the
   self-heal", above).
 - **Next:** the ordered list. Each item says what, its record (issue,
