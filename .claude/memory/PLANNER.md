@@ -19,9 +19,9 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 16:42 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
+2026-12-23, 16:49 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
 Compacts since its last clear: 2 (automatic, 16:04 and 16:34 UTC). The
-boundary is a clear. The Current block is 299 lines and 17656 bytes (budget 300 / 18,000).
+boundary is a clear. The Current block is 299 lines and 17725 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -41,8 +41,7 @@ boundary is a clear. The Current block is 299 lines and 17656 bytes (budget 300 
   trace a hook can read, but few do (#417, "Found after Ben's answer"):
   settle that, then ask him by button whether #416 takes it in. Widen
   nothing he approved without his word.
-- **#416 (medium), the alarm after every step:** Ben's go is on it. The tools
-  manager was told at 16:41 UTC.
+- **#416 (medium), the alarm after every step:** at the tools manager.
 - **Ben's hand steps:** he set the automatic compact to 400K for Opus 5.6 at
   16:40 UTC (the general `autoCompactWindow` is still 300000). Open: the
   app's Browser tools switch off (#405); as an Action if not done.
@@ -82,7 +81,9 @@ boundary is a clear. The Current block is 299 lines and 17656 bytes (budget 300 
      #396's weekly list; this repository's lane table for 6a.
 - **The mod's line.** #111 stays open until Ben's live press of Bring to
   chat is recorded (the queue manager's). PR #415 (#142) is in its review
-  round; F6 and F2 are ruled there (pull/415 issuecomment-8000448772). Then #392.
+  round: F2 has one gap left, F6 went to #343 (pull/415
+  issuecomment-8000929486). Then #392. Weigh #343's place in the order: it
+  now holds an `Answer:` line that is replaced without a word.
   - #295: plan it again. Send the assistant the new Featured list.
   - #368: the "CI for good" rule text and the ticket's future (issues/368
     issuecomment-7997624638).
@@ -246,8 +247,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 - On Ben: the Browser tools switch (Next, above). The planning
   talk and #410's button (Next 1 and 3) are the planner's to start.
-- Coming for Ben: #323's button; 6a's plan gate; the goes for #351 and
-  #392, and #389's first delete run; the 2027-01-04 buttons (#300, #262).
+- Coming for Ben: the buttons of #323, #343 and 2027-01-04 (#300, #262);
+  6a's plan gate; the goes for #351 and #392; #389's first delete run.
 - On the tools manager: #289's timing table and #368's timings.
 - On the dynasty planner: its read of #351's PR.
 
@@ -300,8 +301,7 @@ dugout-standard-planner, -app-manager, -docs-manager, -builder-manager.
 - 2026-12-23, Ben: #401's PR before #404's (#405
   issuecomment-7997465730); the queue manager first (#407); Browser tools
   off (#405 issuecomment-7996676877).
-- 2026-12-23, the planner: no output cap (#405
-  issuecomment-7997095388).
+- 2026-12-23, the planner: no output cap (#405 issuecomment-7997095388).
 - 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
   request, fold back; a small template table; 7 GB for now; an
   `owner-queue` build manager; each project owns its CI (issues/401
