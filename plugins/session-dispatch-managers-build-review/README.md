@@ -16,6 +16,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
 | `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
+| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 215,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
 | `skills/session-dispatch` | The manager's procedures that change things: dispatch, merging a builder's PR, closeout. Manual only (`disable-model-invocation: true`): the owner invokes it in a manager's session. |
 | `templates/` | Blank files for a new project: three role files and the code reviewer agent, the config, the queue file, the project rules file, two state files, three example settings files, an example profiles file, a brief and a gap ticket. |
@@ -397,6 +398,85 @@ allow list under `dontAsk`; a settings-file deny beats an exact
 `--allowedTools` allow; a relative `Edit(builder-state/**)` passed by
 flag anchors at the working directory.
 
+## The context alarm
+
+`hooks/hooks.json` registers one script, `hooks/context-alarm.sh`, on three
+events. It loads with the plugin, by either route (the owner's plugin
+folders, or `dispatch.ps1 --plugin-dir`), and needs no settings edit. It is
+bash, which Claude Code on Windows already needs (Git Bash).
+
+| Event | When | A role session is told | A builder is told |
+|---|---|---|---|
+| `UserPromptSubmit` | context at or past 215,000 tokens | the size; finish the current step, take no new work, then prepare for a clear (`session-rules`, "A role session's clear boundary") | the size; finish this step, commit, push, post your state on your ticket, tell your manager, end the turn; a fresh builder goes on from your branch |
+| `Stop` | the same, and `stop_hook_active` is false | the same, as the reason to continue the turn once | the same |
+| `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; the next boundary is a clear | read your ticket's last state-back comment and your branch's log first |
+
+At 250,000 tokens each gets a firmer text, once: stop now, save and hand over
+(automatic compacts came at about 268,000 tokens). It has a mark of its own,
+so the 20,000 step alone, which would give 235,000 and 255,000, does not
+decide when it comes.
+
+- **Two kinds of session get output, each with its own text.** A role session
+  is one whose transcript holds a user message that starts with `Act as the`,
+  typed, or sent by another session (such a message is stored under a first
+  line `Another Claude session sent a message:`, a `<cross-session-message>`
+  tag, then the text, with an origin of kind peer; a peer message that only
+  quotes the words further down does not count). A builder is a session
+  whose transcript's agent record (`agent-setting`) names `stage-builder`,
+  the `agent` the config template names; the name is a constant at the top of
+  the script, and a project that names another builder agent gets no builder
+  text until it is changed. The role test comes first. A subagent and any
+  other session get no output. The worktree folder is not used: the planner's
+  and the manager's state sessions and a subagent with worktree isolation sit
+  in worktrees too.
+- **A builder that stops at the limit** may have no PR yet, and
+  `builder-stop-check` (a separate hook, in the builders' settings file) then
+  refuses its first stop once. The alarm's `Stop` is silent once
+  `stop_hook_active` is true, so the two never loop: one extra turn at most.
+  How the host combines two `Stop` hooks that both refuse at once is not
+  tested.
+- **The size** is the last main-chain assistant message's `input_tokens` +
+  `cache_creation_input_tokens` + `cache_read_input_tokens`, read from the end
+  of the session's transcript. A reading from before the last compact does
+  not count.
+- **No nagging.** After a warning the next comes only when the size has grown
+  by 20,000 more. The size at the last warning, and the size at the firm
+  text, are kept in one small file each per session id (`<id>` and
+  `<id>.firm`), under `claude-context-alarm` in the system's temp folder:
+  never in a repository, and nothing a session has to clean up. A session's
+  first warning removes marks older than 30 days.
+- **A compact clears the marks.** A compact keeps the session id, so the hook
+  removes that session's two marks when it sees one: at the `SessionStart`
+  event, at a compact marker in the transcript, and at any reading under the
+  limit. The next warning and the firm text then come as new, and a small
+  drop in size with no compact does not warn again.
+- **It never blocks work by failing.** A missing or unreadable transcript, bad
+  JSON, a changed format or any error exits 0 with no output. A mark that
+  cannot be written means no warning.
+- **It only reads,** apart from its own mark: no network call, no git call,
+  and none of the transcript's text in its output.
+- The limit (`LIMIT`), the firm limit (`FIRM`), the step (`STEP`) and the
+  builder agent's name (`BUILDER_AGENT`) are named constants at the top of the
+  script.
+
+**What it rests on, and what it does not prove.** The transcript's format is
+not documented: the hook reads the line fields `isSidechain`, `type`,
+`usage`, the compact marker, the agent record, the origin of a message from
+another session and the wrapper text of such a message as the desktop app
+writes them today. A format change silences it, and it fails silent, not
+loud. **The automatic
+compact is the backstop**, at the `autoCompactWindow` the owner sets (300,000
+tokens at the time of writing). The hook also does not replace the
+`owner-queue` mod's idle trigger, End of Day or a stored start line, and it
+cannot type `/clear`. Its tests run on made-up transcripts under Git Bash;
+whether each of the three events reaches a desktop role session is checked by
+hand after the merge.
+
+**Speed.** Under Git Bash every external program costs about 0.15 s, so the
+script starts one (`tail -c`, which seeks to the end of the file) and does the
+rest with bash itself. On a made-up transcript of 15 MB the three events took
+0.25 to 0.5 s here; `tests/test_context_alarm.py` prints the times.
+
 ## The owner's queue
 
 Every session leaves what waits on the owner in a project's
@@ -419,6 +499,10 @@ the owner has not listed, and a profile's rules, base file and header.
 `closeout.py` against them on every platform: each refusal, a removal,
 the dry run and list-only mode changing nothing, and what git itself
 does with ignored files, an open file and a link out of a worktree.
+
+`tests/test_context_alarm.py` runs the context alarm under Git Bash (or bash)
+on made-up transcripts: each row of its table, each rule, and the time per
+event on a transcript of 15 MB.
 
 ## Not proven
 

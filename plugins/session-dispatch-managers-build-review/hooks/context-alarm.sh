@@ -1,0 +1,272 @@
+#!/bin/bash
+# context-alarm: one command hook for role and builder sessions (tools #400).
+#
+# It tells a role session to prepare for a clear, and a builder to save its
+# state and end its turn, when its context is at or past LIMIT tokens, and
+# tells each to read its record first after a compact.
+#
+# The rules (the ticket's six, as the planner's ruling on it changed them):
+#   1. Two kinds of session get output, each with a text of its own:
+#      - a role session: a user message in the transcript starts with
+#        "Act as the", typed or sent as a message from another session;
+#      - a builder: the transcript's agent record names BUILDER_AGENT.
+#      A subagent and any other session get no output.
+#   2. The size is the last main-chain assistant message's input_tokens +
+#      cache_creation_input_tokens + cache_read_input_tokens. A reading from
+#      before the last compact does not count.
+#   3. No nagging: after a warning the next comes only when the size has grown
+#      by STEP more. A firmer text comes once, at FIRM, with a mark of its
+#      own. The marks (the size at the last warning) are small files per
+#      session id in the system's temp folder: not in a repository, and
+#      nothing the session has to clean up. A compact keeps the session id, so
+#      the marks are removed when a compact is seen (see clear_marks).
+#   4. Any missing or unreadable transcript, bad JSON or error: exit 0, no
+#      output. The script never exits with another code.
+#   5. It only reads, apart from its own marks: no network call, no git call,
+#      and none of the transcript's text in its output.
+#   6. LIMIT, FIRM and STEP are the named constants below.
+#
+# The events (hook_event_name on stdin):
+#   UserPromptSubmit  size >= LIMIT: context for Claude.
+#   Stop              the same, when stop_hook_active is not true: a block
+#                     whose reason continues the turn once.
+#   SessionStart      registered with the matcher compact (hooks.json): a
+#                     role is told to read its state file first, a builder
+#                     its ticket's last state-back and its branch's log.
+#
+# Speed: under Git Bash a process start costs about 0.15 s, so the common path
+# runs one program (tail, for the end of the transcript) and does the rest in
+# bash itself, with the C locale and string cuts that cost no more than the
+# length of the text. The transcript is read from its end, a window at a time.
+
+LIMIT=215000
+FIRM=250000
+STEP=20000
+BUILDER_AGENT=stage-builder
+
+# The windows read from the end of the transcript for the size: the first is
+# enough unless the last lines are huge, then the second is tried once. The
+# start of the transcript is read to tell the kind of session.
+TAIL_WINDOWS=(262144 4194304)
+MAX_LINES=60
+HEAD_BYTES=1048576
+MARK_KEEP_DAYS=30
+
+# Every path out of the script is exit 0, and nothing goes to stderr.
+trap 'exit 0' EXIT
+exec 2>/dev/null
+set -u
+LC_ALL=C
+
+IFS= read -r -d '' INPUT || true
+
+# The hook's JSON. A key written inside a string (last_assistant_message,
+# prompt) arrives with its quotes escaped, so the plain "key": form below is a
+# real key.
+re_event='"hook_event_name"[[:space:]]*:[[:space:]]*"([A-Za-z]+)"'
+re_session='"session_id"[[:space:]]*:[[:space:]]*"([A-Za-z0-9_-]{1,100})"'
+re_path='"transcript_path"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)"'
+re_active='"stop_hook_active"[[:space:]]*:[[:space:]]*true'
+EVENT='' SESSION='' TRANSCRIPT=''
+[[ $INPUT =~ $re_event ]] && EVENT=${BASH_REMATCH[1]}
+[[ $INPUT =~ $re_session ]] && SESSION=${BASH_REMATCH[1]}
+[[ $INPUT =~ $re_path ]] && TRANSCRIPT=${BASH_REMATCH[1]}
+
+[[ "$EVENT" == "UserPromptSubmit" || "$EVENT" == "Stop" || "$EVENT" == "SessionStart" ]] || exit 0
+if [[ "$EVENT" == "Stop" ]]; then
+  [[ $INPUT =~ $re_active ]] && exit 0
+fi
+
+# Rule 3: the marks. The soft mark holds the size at the last warning, the firm
+# mark the size at the firm text. A compact keeps the session id, so a compact
+# must clear both: it is seen at the SessionStart event (matcher compact), at a
+# compact marker in the transcript, and at any reading under LIMIT (a session
+# that has warned and then reads less than LIMIT has been compacted or cleared).
+# Only this session's own two files are ever removed.
+MARK_DIR="${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/claude-context-alarm"
+MARK_FILE="$MARK_DIR/$SESSION"
+FIRM_FILE="$MARK_DIR/$SESSION.firm"
+clear_marks() {
+  [[ -n "$SESSION" ]] || return 0
+  [[ ! -e "$MARK_FILE" ]] || rm -f -- "$MARK_FILE"
+  [[ ! -e "$FIRM_FILE" ]] || rm -f -- "$FIRM_FILE"
+  return 0
+}
+if [[ "$EVENT" == "SessionStart" ]]; then
+  clear_marks
+fi
+
+# JSON escapes: \\ and \/ both stand for a separator in a path. Git Bash reads
+# C:/dir/file as well as the native form.
+BS='\'
+TRANSCRIPT=${TRANSCRIPT//"$BS$BS"//}
+TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
+[[ -n "$TRANSCRIPT" && -f "$TRANSCRIPT" && -r "$TRANSCRIPT" ]] || exit 0
+
+# Rule 1: the kind of session. Sets KIND to "role", "builder", or '' (and
+# returns 1) for any other session. The role test comes first.
+#  - role: a user message that starts with "Act as the", typed, or sent by
+#    another session. A message from another session is stored with its own
+#    first line, "Another Claude session sent a message:", then a
+#    <cross-session-message ...> tag, then the message, and the record says
+#    origin kind peer. A tool result that happens to start so does not count,
+#    and neither does a peer message that only quotes the words further down.
+#  - builder: the agent record near the top names BUILDER_AGENT. A string of
+#    that shape inside a message arrives with its quotes escaped, so only a
+#    real record matches.
+# Each place a phrase occurs is checked with the whole of its line, and the
+# first 20 are enough.
+PEER_MARKER='Another Claude session sent a message:'
+re_peer='Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
+role_line() {
+  [[ $1 == *'"type":"user"'* && $1 != *tool_result* ]] || return 1
+  [[ $2 != "$PEER_MARKER" ]] && return 0
+  [[ $1 == *'"kind":"peer"'* && $1 =~ $re_peer ]]
+}
+session_kind() {
+  local data rest marker before after line_start line_end line n=0
+  KIND=''
+  # The start of the file is read by bash itself (a read at the end of the file
+  # returns non-zero with the data already in place).
+  IFS= read -r -N "$HEAD_BYTES" data <"$TRANSCRIPT"
+  [[ -n "$data" ]] || return 1
+  for marker in '"content":"Act as the ' '"text":"Act as the ' "$PEER_MARKER"; do
+    rest=$data
+    while [[ $rest == *"$marker"* ]] && (( n++ < 20 )); do
+      before=${rest%%"$marker"*}
+      after=${rest:${#before}+${#marker}}
+      line_start=${before%$'\n'*}
+      [[ $line_start == "$before" ]] || line_start=${before:${#line_start}+1}
+      line_end=${after%%$'\n'*}
+      line=$line_start$marker$line_end
+      if role_line "$line" "$marker"; then
+        KIND=role
+        return 0
+      fi
+      rest=$after
+    done
+  done
+  if [[ $data == *'"agentSetting":"'"$BUILDER_AGENT"'"'* ]]; then
+    KIND=builder
+    return 0
+  fi
+  return 1
+}
+
+# Rule 2: sets SIZE to the number, "compact" when a compact is the latest
+# thing in the window (no reading since), or '' when the window holds no
+# reading. Lines are read from the end: the reading is usually in the last few.
+re_in='"usage":\{[^}]*"input_tokens":([0-9]+)'
+re_created='"usage":\{[^}]*"cache_creation_input_tokens":([0-9]+)'
+re_read='"usage":\{[^}]*"cache_read_input_tokens":([0-9]+)'
+read_size() {
+  local data rest before line a b c n=0
+  SIZE=''
+  data=$(tail -c "$1" -- "$TRANSCRIPT") || return 0
+  rest=$data
+  while [[ -n $rest ]] && (( n++ < MAX_LINES )); do
+    before=${rest%$'\n'*}
+    if [[ $before == "$rest" ]]; then
+      line=$rest
+      rest=''
+    else
+      line=${rest:${#before}+1}
+      rest=$before
+    fi
+    if [[ $line == *'"subtype":"compact_boundary"'* || $line == *'"isCompactSummary":true'* ]]; then
+      SIZE=compact
+      return 0
+    fi
+    [[ $line == *'"isSidechain":false'* && $line == *'"type":"assistant"'* ]] || continue
+    [[ $line =~ $re_in ]] || continue
+    a=${BASH_REMATCH[1]}
+    [[ $line =~ $re_created ]] || continue
+    b=${BASH_REMATCH[1]}
+    [[ $line =~ $re_read ]] || continue
+    c=${BASH_REMATCH[1]}
+    # 10# keeps a leading zero from reading as octal. A message whose usage is
+    # all zero (a synthetic one) is no reading.
+    if (( 10#$a + 10#$b + 10#$c > 0 )); then
+      SIZE=$(( 10#$a + 10#$b + 10#$c ))
+      return 0
+    fi
+  done
+}
+
+if [[ "$EVENT" == "SessionStart" ]]; then
+  session_kind || exit 0
+  if [[ "$KIND" == "builder" ]]; then
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win."}}'
+  else
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. The next boundary is a clear, not a second compact (session-rules, A role session'"'"'s clear boundary)."}}'
+  fi
+  exit 0
+fi
+
+for window in "${TAIL_WINDOWS[@]}"; do
+  read_size "$window"
+  [[ -n "$SIZE" ]] && break
+done
+if [[ "$SIZE" == compact ]]; then
+  clear_marks
+  exit 0
+fi
+[[ "$SIZE" =~ ^[0-9]+$ ]] || exit 0
+if (( SIZE < LIMIT )); then
+  clear_marks
+  exit 0
+fi
+
+# The soft text comes when the size has grown STEP past the soft mark (or there
+# is none), the firm text once, when there is no firm mark.
+[[ -n "$SESSION" ]] || exit 0
+MARK='' MARK_AT='' FIRM_MARK='' FIRM_AT=''
+[[ -r "$MARK_FILE" ]] && IFS=' ' read -r MARK MARK_AT <"$MARK_FILE"
+LEVEL=soft
+if (( SIZE >= FIRM )); then
+  [[ -r "$FIRM_FILE" ]] && IFS=' ' read -r FIRM_MARK FIRM_AT <"$FIRM_FILE"
+  [[ "$FIRM_MARK" =~ ^[0-9]+$ ]] || LEVEL=firm
+fi
+if [[ "$LEVEL" == soft && "$MARK" =~ ^[0-9]+$ ]] && (( SIZE - 10#$MARK < STEP )); then
+  exit 0
+fi
+
+session_kind || exit 0
+
+# A warning without a mark would repeat at every message, so a mark that cannot
+# be written means no warning.
+[[ -d "$MARK_DIR" ]] || mkdir -p "$MARK_DIR" || exit 0
+printf -v NOW '%(%s)T' -1
+if [[ -z "$MARK" ]]; then
+  # A session's first warning clears the marks of sessions long gone: each
+  # holds "<size> <time written>", read here without starting a process.
+  for old in "$MARK_DIR"/*; do
+    [[ -f "$old" ]] || continue
+    OLD_SIZE='' OLD_AT=''
+    IFS=' ' read -r OLD_SIZE OLD_AT <"$old"
+    [[ "$OLD_AT" =~ ^[0-9]+$ ]] && (( NOW - 10#$OLD_AT > MARK_KEEP_DAYS * 86400 )) && rm -f -- "$old"
+  done
+fi
+if [[ "$LEVEL" == firm ]]; then
+  printf '%s %s\n' "$SIZE" "$NOW" >"$FIRM_FILE" || exit 0
+fi
+printf '%s %s\n' "$SIZE" "$NOW" >"$MARK_FILE" || exit 0
+
+# The texts: one per kind and level. They hold no quote and no backslash, and
+# none of the transcript.
+if [[ "$KIND" == builder && "$LEVEL" == firm ]]; then
+  TEXT="context-alarm: this builder context is about $SIZE tokens, past the firm limit of $FIRM. Stop now. Commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. Automatic compacts came at about 268000 tokens. If all of that is already done, say so in one line."
+elif [[ "$KIND" == builder ]]; then
+  TEXT="context-alarm: this builder context is about $SIZE tokens, past the limit of $LIMIT. Finish this step, then commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
+elif [[ "$LEVEL" == firm ]]; then
+  TEXT="context-alarm: this session context is about $SIZE tokens, past the firm limit of $FIRM. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary): state-back, then the clear and the start line for the owner. Automatic compacts came at about 268000 tokens, and a compact loses detail. If the hand-over is already done, say so in one line."
+else
+  TEXT="context-alarm: this session context is about $SIZE tokens, past the limit of $LIMIT in session-rules. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand the owner the clear and the start line. If the prep is already done and handed over, say so in one line."
+fi
+
+if [[ "$EVENT" == "Stop" ]]; then
+  printf '{"decision":"block","reason":"%s"}\n' "$TEXT"
+else
+  printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}\n' "$TEXT"
+fi
+exit 0
