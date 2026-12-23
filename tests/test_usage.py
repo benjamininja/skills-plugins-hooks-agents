@@ -964,12 +964,16 @@ def test_short_model_prints_other_for_anything_off_the_shape():
 
 
 def test_the_off_shape_models_print_other_with_their_count(tmp_path, capsys):
-    p = write(tmp_path / "s.jsonl", [
-        user(PROMPT, T(21)),
+    s = tmp_path / "store"
+    write(s / "C--x" / "ssss0001-0000.jsonl", [
+        title("a planner"), user(PROMPT, T(21)),
         reply("a", T(21), model="claude-opus-5-6"), reply("b", T(21), model="claude-opus-123"),
         reply("c", T(21), model="claude-opus-5-6\nx")])
-    out = run(capsys, "turns", str(p))
-    assert "model opus-5-6" in out and "claude-opus-123" not in out
+    out = run(capsys, "ledger", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    lines = out.splitlines()
+    assert "claude-opus-123" not in out
+    assert "replies=     2" in next(ln for ln in lines if ln.startswith("other "))
+    assert "replies=     1" in next(ln for ln in lines if ln.startswith("opus-5-6 "))
 
 
 def test_reads_prints_only_a_known_extension(tmp_path, capsys):
