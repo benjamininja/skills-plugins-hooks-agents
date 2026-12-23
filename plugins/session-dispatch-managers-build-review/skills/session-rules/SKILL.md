@@ -387,7 +387,9 @@ its role file.
 boundary, a start that grows a little each time is the leak to stop.
 First settings, in lines and bytes: a state file's Current block 300 /
 18,000, its Decided section included; a project rules file 320 /
-20,000; a role file 250 / 14,000; this skill 760 / 42,000.
+20,000; a role file 250 / 14,000; this skill 760 / 42,000. Bytes are
+those of the committed file (`git show <ref>:<path>`), not of a Windows
+working copy, whose line endings can add one byte a line.
 
 - At the state-back before every clear the session trims its Current
   block: a done item leaves once its GitHub record exists, linked by
@@ -453,9 +455,10 @@ file, and the role file names it. The usual form is
 **A state file holds** one Current block, rewritten whole at every
 save, with these sections in this order:
 
-- **Saved:** the time and the session's id; for a role the
-  `owner-queue` mod does not count, the number of compacts since its
-  last clear ("The count", above).
+- **Saved:** the time and the session's id; whether the session has
+  compacted since its last clear ("The count", above); the block's
+  lines and bytes and the read list's bytes ("Budgets and the
+  self-heal", above).
 - **Next:** the ordered list. Each item says what, its record (issue,
   PR or comment) and the next action.
 - **Waiting:** on the owner, each queue entry the session raised, by

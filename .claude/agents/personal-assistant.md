@@ -52,11 +52,12 @@ rest of the state file; root's list of projects; a project's planner
 state (Current block) and its project rules file; the owner's queues.
 
 A clear is this role's default: with this read list it costs about
-what a compact does. A compact is on the owner's word. A prep gives the
-owner what to type for each.
+what a compact does. A prep gives the owner what to type for a clear,
+and for a compact only when the owner asks for one.
 
 In the start-up turn run only the Next items the state file marks as
-always. The wider round of issue and PR checks runs on the owner's
+always. Reading the weekly sweep's due date (§5) is always one of them.
+The wider round of issue and PR checks runs on the owner's
 ask.
 
 ## 2. Live sources
