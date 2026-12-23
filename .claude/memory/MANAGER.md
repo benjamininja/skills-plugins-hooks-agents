@@ -15,7 +15,7 @@ he invokes it again. The peers have the new queue id.
 Saved at a prep for **a clear**, at 200,751 tokens, on the Tools
 planner's message; no new work is taken before it. Ben answers in the
 planner's chat how the clear is run (issues/391 issuecomment-7992881865).
-Sizes: this block 144 lines, 7216 bytes (budget 300 / 18,000).
+Sizes: this block 142 lines, 7026 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -24,18 +24,17 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high) at `b7a75b5`: re-proof in progress
-   (the PR's newest comment by this role). CI and hygiene pass; the
-   builder is idle, its turn ended. Two cold review passes at high and
-   `tools/reproof.py` were started at 12:38Z. For each: if its result is
-   on the PR, go on; if not, and it is no longer running, start it again
-   at this head. A finished re-proof also leaves
-   `result-372-b7a75b53b503.txt` beside the lock. The dynasty manager was
-   told that this role holds the test line; the result on the PR frees it.
-   Then: one merged list of findings and the round, the dynasty planner's
-   read, Ben's merge word. After the merge: closeout of
-   `t111-askplanner`; #334 and #395 stay held (#334 waits for #142, #395
-   for #400's desktop check); the planner plans #295 again.
+1. **PR #372** (#111, high): at `b7a75b5` CI and hygiene pass, and the two
+   cold passes are in: F10, F11 and F12 blocking, upheld (pull/372
+   issuecomment-7993006834). The builder has them for its one answer. On
+   its report, at the new head: a fresh reviewer re-checks those three
+   only, hygiene, `tools/reproof.py` from the live clone (tell the
+   dynasty manager first; the run at `b7a75b5` was stopped, no result),
+   the dynasty planner's read, Ben's merge word. After the merge:
+   closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
+   advisories worth later work (F13 to F21); #334 and #395 stay held
+   (#334 waits for #142, #395 for #400's desktop check); the planner
+   plans #295 again.
 2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
    (issues/400 issuecomment-7992571881). Its brief was given before
    issues/391 issuecomment-7992881865, which says a start line sent by a
@@ -60,9 +59,9 @@ is recorded (issues/228 issuecomment-7017901725).
    each, median and worst, as listed at issues/289
    issuecomment-7258662792; at a time when no builder is testing. Then
    **#368** (medium, venv light; Ben's go is on it).
-7. **#363:** the trial line is in 10 of 10 briefs, and #372's builder has
-   ended its round. Post the count on #363: how many ended the turn at
-   the review, how many reports came back thin.
+7. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
+   ended, post the count on #363: how many ended the turn at the review,
+   how many reports came back thin.
 8. **Next closeout:** the branch sweep runs without asking (issues/378
    issuecomment-7992572492). The planner releases its two merged
    worktrees, `clear-default-391` (PR #397) and `trial-again-300`
@@ -80,9 +79,7 @@ is recorded (issues/228 issuecomment-7017901725).
 - On the planner: #295's new plan; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
-- Background tasks, started 12:38Z: two `pr-code-reviewer` passes on
-  PR #372, and `tools/reproof.py 372` at `b7a75b5` (up to about 80
-  minutes). A clear may stop all three.
+- Background tasks: none.
 
 ### In flight
 
@@ -93,7 +90,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `b7a75b5` | reviews and re-proof running |
+| #372 | #111 | `b7a75b5` | the builder's answer to F10, F11, F12 |
 
 PR #399 (#373) is merged and its builder closed out.
 
@@ -122,7 +119,8 @@ personal-assistant, recovery-and-research.
   `pre-commit` 4.7.0 works on the rebuilt machine.
 - Free memory before each dispatch (#380 builds the check).
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
-  PR #399's full review at low, 53,931 (one pass, not in the count).
+  PR #399's full review at low, 53,931 (one pass, not in the count);
+  PR #372's two passes, 145,842 and 137,215.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
