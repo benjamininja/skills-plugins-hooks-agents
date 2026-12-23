@@ -22,24 +22,28 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session db1990f3-e59e-4b90-bdef-d5f634443d29, named
-**tools-owner-queue-manager**. Compacts since the last clear: 0. Ben
-invoked `session-dispatch` in it. Sizes: this block 106 lines, 4855 bytes
-(budget 300 / 18,000); the read list was 29055 bytes on 2026-12-23, not
-measured again.
+**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
+the prep for a clear, on the context alarm (215K tokens). Ben invoked
+`session-dispatch` here; after the clear he types it again. Sizes: this
+block 110 lines, 5215 bytes (budget 300 / 18,000); the read list was 29055
+bytes on 2026-12-23, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
-(PR #413). `main`'s CI there was still running at this save (run
-51371552419): read it before the next merge. The start check holds.
+(PR #413), and `main`'s CI there is green (run 51371552419). The start
+check holds but for the command, which a clear takes away.
 
 ### Next
 
-1. **#142** (medium): builder `t142-writeguard` is running (record:
-   issues/142 issuecomment-7998644020). It stops after its find-out: send
-   the finding to tools-planner for the ruling, then relay the ruling's link
-   to the builder. Its PR then gets one full review at effort high, CI, the
-   plugin test on a head that holds `main`, `check-in-hygiene`, and Ben's
-   merge word by button. No full local run ("CI for good", issues/368
-   issuecomment-7997624638).
+1. **#142** (medium): builder `t142-writeguard` posted its find-out and is
+   idle, waiting (issues/142 issuecomment-7998793736; the manager's check of
+   it: issuecomment-7998837717). Five points are with tools-planner since
+   2026-12-23. **Look first** for the ruling on #142: its message may not
+   have arrived across the clear. Then relay the ruling's link to the
+   builder by SendMessage, or by `resume_plain.ps1` if it is not listed,
+   and tell it that `main` is at mod 0.13.1. Its PR gets one full review at
+   effort high, CI, the plugin test on a head that holds `main`,
+   `check-in-hygiene`, and Ben's merge word by button. No full local run
+   ("CI for good", issues/368 issuecomment-7997624638).
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
    (issues/407 issuecomment-7996910998).
 3. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
@@ -65,12 +69,12 @@ measured again.
 ### Waiting
 
 - On Ben: nothing in the queue, no open button.
-- On the builder: #142's finding.
-- On the planner: the rule text for "CI for good" and #368's future
+- On the planner: the ruling on #142 (Next 1); the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #411's tier and place; #295 planned
   again. All sent on 2026-12-23.
-- tools-builder-manager was told the pull line is free and `main`'s CI is
-  still running. Its PR #412 (#353) is open; it says so before it merges.
+- Nothing on tools-builder-manager: it was told the pull line is free. Its
+  PR #412 (#353) and any other PR outside the lane are its own; it says so
+  before it merges.
 
 ### In flight
 
