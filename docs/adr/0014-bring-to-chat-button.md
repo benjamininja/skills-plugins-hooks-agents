@@ -43,9 +43,11 @@ on its answer, so it holds the entry's context.
   question; a session the roster does not draw counts as running.
 - **The pane claims no delivery it has not seen.** It draws a named
   request `Brought to chat` only once that session's copy has picked it
-  up, and `Waiting for its session` until then. For a named session the
-  roster does not draw, the toast says the request waits for that
-  session, not that it was brought.
+  up, and `Waiting for its session` until then; a request for the planner
+  is drawn `Sent to the planner` only once the planner's copy has picked
+  it up, and `Waiting for the planner` until then. For a named session the
+  roster does not draw, and for a planner, the toast says the request
+  waits, not that it was brought or sent.
 - **One route registers the planner in this version:** `/owner role planner`,
   typed in the planner's chat, for the queue that session reads as its own.
   A later registration replaces an earlier one, and takes the requests that
@@ -76,7 +78,12 @@ on its answer, so it holds the entry's context.
   receiving session's pane. Nothing is written before the owner presses
   Submit. Only the owner's own answer is staged: a pop-up that timed out,
   asked for a follow-up, was refused or failed stages nothing, nor does a
-  final call with more than one question or with multi-select.
+  final call with more than one question or with multi-select, nor a
+  picked option whose text changed after the prompt quoted it.
+- **A request is dropped only on a read that shows its entry closed:** its
+  own queue file was read and the entry is not open there. A file that
+  could not be read, or is not among the receiving session's queues,
+  keeps the request waiting.
 - **A session that receives a pane comment answers it in full,** in its
   next reply and on the ticket (`session-rules`, `references/parking.md`).
 

@@ -135,7 +135,8 @@ the mod stages its answer for `Submit`.
   and with none registered the request is held. The toast says which:
   `Brought to the chat of <session>` (or `Brought to this chat`),
   `Waiting for session <id>` for a named session the roster does not
-  draw, or `Sent to the planner` with the reason.
+  draw, or `Waiting for the planner` (or `Held for the planner`) with the
+  reason.
 - **The planner registers itself.** Type `/owner role planner` in the
   planner's chat. That session becomes the planner of the queue it reads as
   its own; a later registration replaces an earlier one. `/owner role` with
@@ -154,8 +155,11 @@ the mod stages its answer for `Submit`.
   until that session reads the queue again. Every pane draws
   `Brought to chat` on an entry its named session has picked up,
   `Waiting for its session` on one that session has not picked up yet,
-  `Sent to the planner` on one a running planner has, and
-  `Waiting for the planner` on one held for a planner. A planner that
+  `Sent to the planner` on one the planner has picked up, and
+  `Waiting for the planner` on one it has not picked up yet. A request
+  whose queue file could not be read is kept, not dropped, until a read
+  finds its entry closed. An option changed after the prompt went out
+  stages nothing when the final answer picks it. A planner that
   registers takes every request for its queue that waits for a planner,
   held or left with an earlier planner, never one sent to a named session.
   At a `/clear` of a named session, its requests move to its new id with

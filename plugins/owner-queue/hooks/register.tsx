@@ -993,31 +993,29 @@ async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
         ? `Held for the planner (${why}): no planner is registered for this queue; ${ROLE_HINT}`
         : row !== undefined && isDown(row.seen)
           ? `Held for the planner (${why}): its session is ${row.seen}; it is sent when that session reads the queue again`
-          : `Sent to the planner: ${why}`,
+          : `Waiting for the planner (${why}): it is sent when the planner's session reads the queue`,
   )
   await refresh($)
 }
 
 /**
- * By item key, each entry with a request: `brought` once the session it
- * names has picked it up (`isSent`), `away` until then, `sent` to a running
- * planner, or `held` for a planner.
+ * By item key, each entry with a request. The pane claims no delivery it has
+ * not seen: `brought` once the session it names has picked it up (`isSent`),
+ * `away` until then; `sent` once the planner has picked it up, `held` until
+ * then (F11 of #372).
  */
 async function bringsOf(
   $: EngineInterface,
   items: OwnerItem[],
 ): Promise<Record<string, OwnerBrought>> {
-  const { value: known = NO_ROSTER } = await $.state.get(rosterRef)
   const out: Record<string, OwnerBrought> = {}
   for (const key of await bringKeys($)) {
-    const id = key.slice(BRING.length)
-    const row = known.sessions.find(session => session.id === id)
-    const isUp = id !== HELD && !(row !== undefined && isDown(row.seen))
     for (const [place, one] of Object.entries(await kept<OwnerBrings>($, key, {}))) {
       const item = itemOf(items, place)
       if (item === undefined) continue
+      const isSent = one.isSent === true
       out[keyOf(item)] =
-        one.isNamed === true ? (one.isSent === true ? 'brought' : 'away') : isUp ? 'sent' : 'held'
+        one.isNamed === true ? (isSent ? 'brought' : 'away') : isSent ? 'sent' : 'held'
     }
   }
 
@@ -1098,13 +1096,16 @@ let isPicking = false
 /**
  * The receiving copy (the named session's, or the planner's): each request
  * under this session's id that was not yet
- * sent becomes one prompt. A request whose entry is no longer open is
- * dropped. An entry whose Session id the copy is still re-keying waits.
+ * sent becomes one prompt. A request is dropped only when its own queue file
+ * was read in this refresh (`read`) and its entry is not open there; one
+ * whose file was not read waits (F10 of #372). An entry whose Session id the
+ * copy is still re-keying waits.
  */
 async function pickup(
   $: EngineInterface,
   items: OwnerItem[],
   wrote: OwnerNotes,
+  read: string[],
 ): Promise<void> {
   if (isPicking) return
   isPicking = true
@@ -1119,13 +1120,16 @@ async function pickup(
       if (one.isSent) continue
       const item = itemOf(items, place)
       if (item === undefined) {
+        if (!read.some(file => sameFile(file, pathOf(place)))) continue
         delete now[place]
         $.ui.toast(`Bring to chat: ${one.title} is no longer open; nothing was sent`)
         continue
       }
       if (cleared !== undefined && sessionOf(item) === cleared.from) continue
       const spot = placeOf(items, item)
-      now[place] = { ...one, place: spot, isSent: true }
+      // The options as the prompt quoted them, for settle's check (F12 of #372).
+      const sent = options(item).map(({ key, text }) => ({ key, text }))
+      now[place] = { ...one, place: spot, isSent: true, options: sent }
       due.push({ item, place, one })
     }
     if (JSON.stringify(now) === JSON.stringify(held)) return
@@ -1285,6 +1289,14 @@ async function settle(
 
     return
   }
+  // The key is read against the options as the prompt quoted them: an option
+  // changed since then stages nothing (F12 of #372).
+  const quotedOption = one.options?.find(choice => choice.key === chosen)
+  if (quotedOption === undefined || quotedOption.text.trim() !== option.text.trim()) {
+    none(`option (${option.key}) changed after the prompt was sent`)
+
+    return
+  }
   await put($, item, option)
   $.ui.toast(`Bring to chat, ${spot}: (${option.key}) ${staging}`)
 }
@@ -1322,7 +1334,13 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   await pull($)
   const answered = await penned($)
   const wrote = await kept<OwnerNotes>($, NOTES, {})
-  if (canPrep) await pickup($, items, wrote)
+  if (canPrep)
+    await pickup(
+      $,
+      items,
+      wrote,
+      queues.filter(one => one.hasFile).map(one => one.file),
+    )
   const brought = await bringsOf($, items)
   const now: OwnerQueue = {
     isLoaded: true,

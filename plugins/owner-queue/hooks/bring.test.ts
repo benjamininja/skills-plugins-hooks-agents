@@ -328,6 +328,108 @@ test('a request to a drawn running session toasts brought, and is drawn as waiti
   await ui.unmount()
 })
 
+test('F10: a request whose queue file could not be read is kept, and sent once the file reads again', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'other' }
+  const { sent, toasts, store } = world(on, files, ids)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+
+  // The receiving copy's read finds the queue file locked: nothing is dropped.
+  files.delete(OWN)
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(toasts.some(one => one.includes('no longer open'))).toBe(false)
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+
+  // The file reads again: the request is sent.
+  files.set(OWN, FILE)
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(1)
+  await ui.unmount()
+})
+
+test('F10: a request for a queue the receiving session does not read is kept, with no toast', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const request = { kind: 'decision', title: 'Who merges', time: '2026-11-29 11:00', isNamed: true }
+  const { sent, toasts, store } = world(on, files, { now: 'raiser' }, {
+    'bring:raiser': { [`${NEW}|${D}`]: request },
+  })
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(toasts.some(one => one.includes('no longer open'))).toBe(false)
+  expect(store.get('bring:raiser')).toEqual({ [`${NEW}|${D}`]: request })
+  await ui.unmount()
+})
+
+test('F10: a read of the queue that shows the entry closed drops the request and says so', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'other' }
+  const { sent, toasts, store } = world(on, files, ids)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+
+  files.set(OWN, FILE.replace('- Session: raiser\n', '- Session: raiser\n- Answer: (a) The builder | pane, 2026-11-29 06:30:00, session other\n'))
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(toasts).toContain('Bring to chat: Who merges is no longer open; nothing was sent')
+  expect(store.get('bring:raiser') ?? {}).toEqual({})
+  await ui.unmount()
+})
+
+test('F11: after the planner clears and has not registered again, a press claims no delivery', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'planner-1' }
+  const { sent, toasts } = world(on, files, ids)
+  await $.command.run({ command: 'owner', args: 'role planner' })
+  await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
+
+  ids.now = 'raiser'
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${A}` })
+  expect(toasts.at(-1)).toContain('Waiting for the planner (the entry names no session)')
+  expect(toasts.some(one => one.startsWith('Sent'))).toBe(false)
+  expect(await ui.find({ text: 'Waiting for the planner' })).toBeDefined()
+  expect(await ui.find({ text: 'Sent to the planner' })).toBe(undefined)
+
+  // The cleared planner's new id reads: the request is not its own, so still waiting.
+  ids.now = 'planner-2'
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(await ui.find({ text: 'Sent to the planner' })).toBe(undefined)
+  await ui.unmount()
+})
+
+test('F12: an option changed after the prompt was sent stages nothing, even when its key is picked', async ($, on) => {
+  const { reply, files, ui, toasts, store, held } = await brought($, on, D)
+  expect((store.get(held) as Record<string, { options?: unknown }>)[`${OWN}|${D}`].options).toEqual([
+    { key: 'a', text: 'The builder' },
+    { key: 'b', text: 'Two-key merge' },
+  ])
+  // The entry's options are swapped while the pop-up is worked.
+  files.set(OWN, FILE.replace('(a) The builder; (b) Two-key merge', '(a) Two-key merge; (b) The builder'))
+  await ui.press({ key: 'refresh' })
+
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(toasts.at(-1)).toContain('option (a) changed after the prompt was sent')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(store.has(held)).toBe(false)
+  await ui.unmount()
+})
+
 test('a press on an entry whose session the roster draws as not running goes to the planner', async ($, on) => {
   const files = new Map([[OWN, FILE]])
   const ids = { now: 'planner-1' }
@@ -340,15 +442,20 @@ test('a press on an entry whose session the roster draws as not running goes to 
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${D}` })
-  expect(toasts).toContain("Sent to the planner: the entry's session is closed")
+  // No delivery is claimed before the planner's copy picks it up (F11).
+  expect(toasts.at(-1)).toContain("Waiting for the planner (the entry's session is closed)")
+  expect(toasts.some(one => one.startsWith('Sent'))).toBe(false)
   expect(store.has('bring:raiser')).toBe(false)
   expect(Object.keys(store.get('bring:planner-1') as object)).toEqual([`${OWN}|${D}`])
-  expect(await ui.find({ text: 'Sent to the planner' })).toBeDefined()
+  expect(await ui.find({ text: 'Waiting for the planner' })).toBeDefined()
+  expect(await ui.find({ text: 'Sent to the planner' })).toBe(undefined)
 
   ids.now = 'planner-1'
   await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
   expect(sent).toHaveLength(1)
   expect(sent[0].text).toMatch(REQUEST)
+  expect(await ui.find({ text: 'Sent to the planner' })).toBeDefined()
   await ui.unmount()
 })
 
@@ -372,10 +479,11 @@ test('a press on an entry that names no session reaches the registered planner o
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${D}` })
-  expect(toasts).toContain('Sent to the planner: the entry names no session')
+  expect(toasts.at(-1)).toContain('Waiting for the planner (the entry names no session)')
   expect(Object.keys(store.get('bring:planner-1') as object)).toEqual([`${OWN}|${D}`])
   expect(JSON.stringify(store.get('bring:planner-1'))).not.toContain('C:/')
-  expect(await ui.find({ text: 'Sent to the planner' })).toBeDefined()
+  expect(await ui.find({ text: 'Waiting for the planner' })).toBeDefined()
+  expect(await ui.find({ text: 'Sent to the planner' })).toBe(undefined)
   expect(sent).toHaveLength(0)
 
   // A third session reads: nothing.
@@ -388,6 +496,7 @@ test('a press on an entry that names no session reaches the registered planner o
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'refresh' })
   expect(sent).toHaveLength(1)
+  expect(await ui.find({ text: 'Sent to the planner' })).toBeDefined()
   const [{ text }] = sent
   // No agent-written text in the owner's words: not even the title (F1).
   expect(text).toMatch(REQUEST)

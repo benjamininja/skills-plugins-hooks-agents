@@ -63,7 +63,7 @@ export type OwnerQueue = {
 /**
  * Where a Bring to chat request stands: `brought` once the session the
  * entry's `Session:` line names has picked it up, `away` until then,
- * `sent` to a running planner, `held` while no running planner can take it.
+ * `sent` once the planner has picked it up, `held` until then.
  */
 export type OwnerBrought = 'brought' | 'away' | 'sent' | 'held'
 
@@ -82,6 +82,8 @@ export type OwnerBring = {
   /** The entry's place (`d2`) the prompt named, once it was sent. */
   place?: string
   isSent?: boolean
+  /** The entry's options as the prompt quoted them, once it was sent. */
+  options?: OwnerOption[]
 }
 
 export type OwnerBrings = Record<string, OwnerBring>
