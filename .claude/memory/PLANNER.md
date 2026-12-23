@@ -10,16 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-23, before a clear. Read "Since the rebuild" under
+Last state-back: 2026-12-23, the first save at 215K. Read "Since the rebuild" under
 Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, 17:58 UTC, by session cc248ef6-9f4c-422d-84da-99c5d02cd327.
-Compacts since its last clear: 0. Boundary: a clear (PR #419 changed a hook).
-The Current block is 303 lines and 17591 bytes (budget 300 / 18,000).
+2026-12-23, 18:18 UTC, by session a298d79a-a7da-48ad-8fd1-0035cea9c06e.
+Compacts since its last clear: 0. The first save of Ben's trial: the session
+goes on, the app compacts it once, and the boundary after that is a clear.
+The Current block is 290 lines and 16997 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -27,23 +28,26 @@ The Current block is 303 lines and 17591 bytes (budget 300 / 18,000).
 
 - **At the start:** if `/owner role planner` has not run since the clear,
   end the turn at this line so that it can (#405 issuecomment-8000365536).
-- **First: read #392's plan** (issues/392 issuecomment-8003186076) and post
-  three rulings there. Its builder waits for them.
-- **PR #421, the text of Ben's trial,** open at `484c525` (plan gate: #404
-  issuecomment-8003078643). Asked of the tools manager: its one document
-  review. Rule the findings, with the line on Stop (pull/421
-  issuecomment-8003195204). #420 (low: the alarm's texts, what the app's
-  compact keeps; dispatched on the low-tier exception) merges first, then
-  Ben's merge word; take the next free plugin version (#414 is open too).
+- **#392 is ruled** (issuecomment-8003481920) and in its build; its PR keeps
+  Ben's word.
+- **PR #421, the text of Ben's trial,** open at `484c525`, worktree
+  `trial-404`. Its review is in and ruled, the exact words included (pull/421
+  issuecomment-8003597446). **Next:** write them there; once #420 (in its
+  build) is merged, take `main` in, the next free plugin version (0.9.4 is
+  taken), trim `session-rules` to 760 lines, push. Then Ben's merge word,
+  with F4 named (the assistant pushes its own state unasked at a save).
   After the merge: one line to each planner.
 - **A button for Ben: does a hook also speak when something waits?** The
   facts are in (issues/417 issuecomment-8003061328): right 1 time in 5.
   Claude's pick: no; first count ten manager starts with the short first
   turn of PR #421.
-- **#416 is merged** (PR #419, `27eb7a1`). Once the manager records that the
-  alarm spoke inside a turn: an Action for Ben, line 172 of his user
-  settings file, `autoCompactWindow` for Opus 5.6, 400000 to 300000.
-- **At the start,** check that the Browser tools are gone (Ben: off, #405).
+- **#416: the alarm spoke inside a turn** (its last comment). Now due: an
+  Action for Ben, line 172 of his user settings file, `autoCompactWindow`
+  for Opus 5.6, 400000 to 300000.
+- **The Browser tools were still loaded** in a session started on 2026-12-23
+  after Ben's "off": find why (#405 issuecomment-7996676877).
+- **#395 becomes "remove the mod's context trigger"** and joins #351's build
+  (F1 of PR #421): write it on both tickets.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`,
   two messages from other sessions that are not ruled on yet.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
@@ -111,8 +115,7 @@ The Current block is 303 lines and 17591 bytes (budget 300 / 18,000).
 - **#400 (medium): the context alarm hook:** PR #406 is merged. The role
   half of its desktop check is met (issuecomment-7998815280). **To rule:**
   what the builder half still needs, against the ticket's Proof and the
-  ruling in issuecomment-7993602414. Then close #395 and take the context
-  trigger out of #351's brief.
+  ruling in issuecomment-7993602414.
 - **#390:** answer the assistant's five findings, a ticket or "rejected"
   each (issuecomment-7998097579). Post the trimmed sizes there; it closes
   when the first weekly report is on #396 (proposed for 2026-12-30).
@@ -173,9 +176,8 @@ The Current block is 303 lines and 17591 bytes (budget 300 / 18,000).
    two notes of the dynasty planner's read (pull/414
    issuecomment-8001663674); the floor per project or per manager is
    Ben's button (dynasty runs three managers since 2026-12-23). PR
-   #414 is open, in its review round; it keeps Ben's word. Not done: tell
-   the other two planners.
-   From its merge on, every brief carries a `Heavy:` line; the manager
+   #414 is merged (`be32eef`, plugin 0.9.4). **Not done:** tell the other
+   two planners that every brief now carries a `Heavy:` line. The manager
    posts the figure at the first ten dispatches, then one tune by button.
 8. **#363 (medium): rule the subagent line, due now.** The count is in: 0
    of 10 builders stopped for good (issuecomment-7998154262). The line goes
@@ -241,8 +243,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
   and #417 are the planner's to start.
 - Coming for Ben: the buttons of #323, #343 and 2027-01-04 (#300, #262);
   6a's plan gate; the goes for #351 and #392; #389's first delete run.
-- On the tools manager: PR #421's review, #420's dispatch, #289's timing
-  table, #368's timings. On the queue manager: #392's plan.
+- On the tools manager: #420's PR, #289's timing table, #368's timings. On
+  the queue manager: #392's PR.
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
