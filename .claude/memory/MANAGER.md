@@ -8,20 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 11:50 local time, by session
-f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 229,500 tokens).
-Compacts since the last clear: 0. After the clear Ben invokes
-`session-dispatch` again, and the new queue id goes to dff-builder-manager,
-dff-planner and tools-owner-queue-manager. No queue entry names this
-session.
-Sizes: this block 171 lines and 8,921 bytes (budget 300 / 18,000); the
-read list about 39,488 bytes with it, the skill and the role file not counted.
+2026-12-23, about 11:47 local time, by session
+9de5ef15-7045-42ad-9211-788d6997ec75, named **tools-builder-manager**,
+after its clear. Compacts since the last clear: 0. `session-dispatch` is
+invoked in this session. The new queue id is with dff-builder-manager and
+tools-owner-queue-manager; the first message to dff-planner was dropped at
+its inbox and went again with the ask on PR #414. No queue entry names
+this session.
+Sizes: about those of the save before (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`9a42d6e` (PR #412; session-dispatch plugin 0.9.2). Start check (role
-file, Start 7): the setup file and the interpreter are present; the
-hand-over is recorded (issues/228 issuecomment-7017901725).
+`efa9ba6` (PR #415, the lane's; session-dispatch plugin 0.9.2). Start
+check (role file, Start 7): the setup file and the interpreter are
+present; the hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -32,19 +31,20 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main` at `9a42d6e`: run 51396348814, still running at this save;
-   its watch ended with the clear. No merge before it has passed.
-1. **PR #419 (#416):** F1 is closed and F2 fixed at `7d75024` (pull/419
-   issuecomment-8002499226). Its builder was told to take `main` in with
-   version 0.9.3 and nothing else. Next: its head; the re-proof there (CI,
-   hygiene on the staged diff); Ben's merge word (a hook), with the figure
-   0.528 s for one cold warning run against the ticket's 0.5 s.
-2. **PR #414 (#380)** at `f2d0de6`: the plan breach the dynasty planner read
-   (pull/414 issuecomment-8001663674) is fixed; the Dugout planner reads no
-   breach. The builder was told to take `main` in with version 0.9.4 and to
-   write `Refs #380`. Next: its head; the dynasty planner's read of that
-   change only; the re-proof; Ben's merge word. After the merge: the figure
-   read at each of the first ten dispatches goes on #380.
+0. CI on `main`: `9a42d6e` passed (run 51396348814); `efa9ba6` was still
+   running at this save. No merge before it has passed.
+1. **PR #419 (#416)** at `80c58f1`: `main` is in at version 0.9.3 and
+   nothing else changed since the re-check at `7d75024` (pull/419
+   issuecomment-8002499226). Hygiene passed there. Next: its CI; post the
+   re-proof; Ben's merge word (a hook), with the figure 0.528 s for one
+   cold warning run against the ticket's 0.5 s.
+2. **PR #414 (#380)** at `e9ca8db`: `main` is in at version 0.9.4 and the
+   body says `Refs #380`. The plan breach (pull/414
+   issuecomment-8001663674) is fixed at `f2d0de6`; hygiene passed. Next:
+   the dynasty planner's read of that fix, asked for by message; after
+   #419's merge it takes `main` in again; the re-proof at that head; Ben's
+   merge word. After the merge: the figure read at each of the first ten
+   dispatches goes on #380.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
 4. **#388** is done: merged (`ea5ac65`), linked and announced (issues/388
