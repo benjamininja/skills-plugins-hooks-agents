@@ -8,12 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 09:28 local time, by session
-3db15678-f6e3-4afb-bd1a-ea68774185c5, named **tools-builder-manager**, at
-a prep for **a clear** (the context alarm, 220,192 tokens). Compacts since
-the last clear: 0. After the clear Ben invokes `session-dispatch` again
-(his word carries over only once #404 is merged), and the new queue id
-goes to dff-builder-manager, dff-planner and tools-owner-queue-manager by
+2026-12-23, about 09:33 local time, by session
+28056c53-3643-4be2-8673-5809a4bad9ae, named **tools-builder-manager**,
+just after its start from a clear. Compacts since the last clear: 0.
+**Ben has not yet invoked `session-dispatch` in it**, so it reads only:
+no dispatch, re-proof, merge or closeout. Its queue id went to
+dff-builder-manager, dff-planner and tools-owner-queue-manager by
 message, and to tools-planner by the session's report.
 Sizes: this block 153 lines, 7832 bytes (budget 300 / 18,000); the read list was about
 40,000 bytes at the save before this one, not measured again.
@@ -32,9 +32,8 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **CI on `main` at `cf60e83`** (run 51367702314) was still running at
-   the last read. Read it before any merge: red is a revert PR and an
-   Action for Ben.
+1. **Ben invokes `session-dispatch`** in this session. CI on `main` at
+   `cf60e83` passed on every check (run 51367702314).
 2. **#353 and #380 are running** (In flight). At each one's green message:
    the code review, the re-proof, then Ben's merge word by button. #353's
    head is read by the dynasty planner first; #380's by the dynasty and
@@ -67,7 +66,7 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing, in the queue or by button.
+- On Ben: the `session-dispatch` command (Next 1). Nothing in the queue.
 - On the planner: #388's new brief; #368's answer; #400's ruling; the
   reviewer-limits text (issues/363 issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
@@ -77,7 +76,8 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-No open PR. Two builders, both from `cf60e83`, dispatched 2026-12-23:
+One open PR: **#412** (#353), opened 2026-12-23 at `f3ca30a`; CI not read
+yet, and the builder's green message has not come. Two builders, both from `cf60e83`, dispatched 2026-12-23:
 
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
