@@ -22,9 +22,9 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session a7b20232-f302-4f52-8825-0f0e11df6df9, named
-**tools-owner-queue-manager**, after the start-up from a clear. Compacts
+**tools-owner-queue-manager**, after the relay on #142. Compacts
 since the last clear: 0. Ben invoked `session-dispatch` in this session.
-Sizes: this block 108 lines, 5056 bytes (budget 300 / 18,000); the read
+Sizes: this block 108 lines, 4915 bytes (budget 300 / 18,000); the read
 list was 29055 bytes on 2026-12-23, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
@@ -33,16 +33,13 @@ check holds in full.
 
 ### Next
 
-1. **#142** (medium): builder `t142-writeguard` posted its find-out and is
-   idle, waiting (issues/142 issuecomment-7998793736; the manager's check of
-   it: issuecomment-7998837717). Five points are with tools-planner since
-   2026-12-23, asked again at 15:55 UTC because tools-planner had restarted;
-   no ruling was on #142 then. When it is there, relay the ruling's link to the
-   builder by SendMessage, or by `resume_plain.ps1` if it is not listed,
-   and tell it that `main` is at mod 0.13.1. Its PR gets one full review at
-   effort high, CI, the plugin test on a head that holds `main`,
-   `check-in-hygiene`, and Ben's merge word by button. No full local run
-   ("CI for good", issues/368 issuecomment-7997624638).
+1. **#142** (medium): the planner has ruled (issues/142
+   issuecomment-7999283400) and the ruling is relayed; builder
+   `t142-writeguard` is on part 2, the build. It reports its PR here. The
+   PR gets one full review at effort high, CI, the plugin test on a head
+   that holds `main`, `check-in-hygiene`, and Ben's merge word by button.
+   No full local run ("CI for good", issues/368
+   issuecomment-7997624638).
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
    (issues/407 issuecomment-7996910998).
 3. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
@@ -68,7 +65,8 @@ check holds in full.
 ### Waiting
 
 - On Ben: nothing in the queue, no open button.
-- On the planner: the ruling on #142 (Next 1); the rule text for "CI for good" and #368's future
+- On the builder `t142-writeguard`: the PR for #142 (Next 1).
+- On the planner: the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #411's tier and place; #295 planned
   again. All sent on 2026-12-23.
 - Nothing on tools-builder-manager: it was told the pull line is free. Its
@@ -96,7 +94,7 @@ merged as PR #413; nothing went wrong.
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file; queue id 28056c53-3643-4be2-8673-5809a4bad9ae), tools-planner,
+file; queue id b6618c62-9588-43ee-8df5-ccb2bd90ee1a), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
 recovery-and-research. This session's queue id went to the first four by
 message on 2026-12-23.
@@ -111,6 +109,8 @@ message on 2026-12-23.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: the guard for #142, no lock file, the file
+  written before the store records (issues/142 issuecomment-7999283400).
 - 2026-12-23, Ben by button here: PR #413 merged at `7deb533` (`d135029`;
   pull/413 issuecomment-7998685094).
 - 2026-12-23, Ben by button here: the go for #142, beside PR #413 (issues/142
