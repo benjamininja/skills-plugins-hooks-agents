@@ -14,21 +14,17 @@ invoked `session-dispatch` in this session on 2026-12-23; after a clear
 he invokes it again. The peers have the new queue id.
 Sizes: under the budget of 300 / 18,000; counted at the next prep.
 
-`origin/main` is at `505169e` (PR #399, documents only); the main
-checkout and the live clone are at `e8d11a4` until its CI is green and
-they are pulled (session-dispatch plugin 0.8.1). Start check (role file,
+`origin/main`, the main checkout and the live clone are level at
+`505169e` (session-dispatch plugin 0.8.1). Start check (role file,
 Start 7): the setup file and the interpreter are present; the hand-over
 is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #399** is merged (`505169e`). When `main`'s `test` run there is
-   green: pull both checkouts, close out `t373-stoptext`
-   (`claude stop 52b68f9d`, `closeout.py` dry run and `--apply`,
-   `claude rm 52b68f9d`), then **dispatch #400** (medium, venv light,
-   no profile) as `t400-clearhook`: Ben's go is at issues/400
-   issuecomment-7992571881 and the dry run passed. After its merge:
-   the desktop check in the ticket's Proof.
+1. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
+   (issues/400 issuecomment-7992571881). On its report: review, hygiene,
+   Ben's merge word (it adds a hook). After its merge: the desktop check
+   in the ticket's Proof.
 2. **PR #372** (#111, high): builder `t111-askplanner` is on one more
    round, on Ben's go. On its report, at the new head: two cold review
    passes at high (`references/code-review.md`; the high tier and the
@@ -79,14 +75,13 @@ is recorded (issues/228 issuecomment-7017901725).
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
 | `t111-askplanner` | 0105a444-5cf9-400d-970b-88bd3f5affc5 | #111 (PR #372) | high | `2c0e460` |
-| `t373-stoptext` | 52b68f9d-441f-413e-aa11-0817288c7876 | #373 | low | `9033610` |
+| `t400-clearhook` | 35130232-0ced-4fa3-82e8-6761906a0442 | #400 | medium | `505169e` |
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `2c0e460` | builder at work |
+| #372 | #111 | `b7a75b5` | builder at work |
 
-`t373-stoptext` is idle, its work done; `t111-askplanner` was busy at
-12:20Z.
+PR #399 (#373) is merged and its builder closed out.
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 2,
 locked 2 (the two builders), refused for another reason 2 (the state
