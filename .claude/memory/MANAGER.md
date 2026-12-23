@@ -8,14 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 10:09 local time, by session
-b6618c62-9588-43ee-8df5-ccb2bd90ee1a, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 227,600 tokens).
-Compacts since the last clear: 0. After the clear Ben invokes
-`session-dispatch` again (his word carries over only once #404 is merged),
-and the new queue id goes to dff-builder-manager, dff-planner and
-tools-owner-queue-manager by message, and to tools-planner by the session's
-report. No queue entry names this session.
+2026-12-23, about 10:35 local time, by session
+0fc2474a-0bc5-4634-8a48-77a61a45efa0, named **tools-builder-manager**,
+started after a clear. Compacts since the last clear: 0. **Ben has not yet
+invoked `session-dispatch` in this session**: until he does, nothing is
+relayed to a builder, re-proved, merged, pulled or dispatched. The new queue
+id was sent to dff-planner, dff-builder-manager and
+tools-owner-queue-manager. No queue entry names this session.
 Sizes: this block about 167 lines and 8,600 bytes (budget 300 / 18,000); the
 read list about 40,000 bytes at an earlier save, not measured again.
 
@@ -36,22 +35,24 @@ closeout pull (#407 has the rules).
 1. CI on `main` at `d135029` passed (run 51371552419).
 2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
    issuecomment-7998607662, corrected in issuecomment-7998947234). The
-   dynasty planner was asked for its read on 2026-12-23 at about 10:00.
+   dynasty planner was asked for its read at about 10:00 and again after
+   the clear; no answer on the PR yet.
    Next: its answer, then Ben's merge word by button.
-   **PR #414 (#380)** at `f0f9551`: F1, F2 and F3 closed; one new blocking
-   finding, N1, upheld and sent back to t380-memcheck (pull/414
-   issuecomment-7999528628). Next: its fix and a new head; the manager checks
-   N1 in the code itself (no second round); then the reads of the dynasty and
+   **PR #414 (#380)** at `63c9a86`: F1, F2 and F3 closed. N1's fix was
+   read in the code by this session and closes it; that ruling is **not yet
+   posted on the PR**. Windows CI was still running at this save. Next: post
+   the N1 ruling; then the reads of the dynasty and
    the Dugout planner, the re-proof and Ben's merge word. Both PRs change
    the two skills, the README, the version line and
    `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium): the second audit still says manual for all five
-   (issues/388 issuecomment-7999611937). t388-intent parked the question
-   again; its options, and one fact to add, are kept at issues/388
-   issuecomment-7999672188. **Not in Ben's queue yet.** Next: put it to
-   Ben, record the answer and relay it word for word to t388-intent.
+4. **#388** (medium): Ben answered (issues/388 issuecomment-8000049501):
+   the upstream descriptions come back, no flag, and a skill writes a file
+   only when asked. t388-intent has **not been told yet**. Next, once
+   `session-dispatch` is invoked: relay it word for word. The re-parked
+   question never was a queue entry, which a relay needs
+   (`references/parking.md`, "Relayed answers"): enter it first.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner and to dugout-standard-docs-manager.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
@@ -139,8 +140,9 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
-- 2026-12-23, Ben by button here and in the pane: #388's five skills get a
-  narrow trigger and a second audit (issues/388 issuecomment-7999527826).
+- 2026-12-23, Ben by button here: #388's five skills start on their own as
+  designed and write a file only when asked (issues/388
+  issuecomment-8000049501). It replaces the narrow trigger of the same day.
 - 2026-12-23, Ben by button here: PR #409 merged at `6e465a1`
   (`ccd5d23`; pull/409 issuecomment-7997584846). PR #408 merged on Green
   at `77e3c81` (`cfccafe`; pull/408 issuecomment-7997350209).
