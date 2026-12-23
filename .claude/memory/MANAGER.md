@@ -8,15 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 09:55 local time, by session
-28056c53-3643-4be2-8673-5809a4bad9ae, named **tools-builder-manager**,
-at its prep for **a clear** (Ben asked; 249,312 tokens). Compacts since the last clear: 0.
-After the clear Ben invokes `session-dispatch` again (his word carries over
-only once #404 is merged), and the new queue id goes to
-dff-builder-manager, dff-planner and tools-owner-queue-manager by message,
-and to tools-planner by the session's report.
-Sizes: this block 166 lines, about 8,300 bytes (budget 300 / 18,000); the
-read list was about 40,000 bytes at an earlier save, not measured again.
+2026-12-23, about 10:05 local time, by session
+b6618c62-9588-43ee-8df5-ccb2bd90ee1a, named **tools-builder-manager**,
+after its clear. Compacts since the last clear: 0. Ben has invoked
+`session-dispatch` in this session. The new queue id was sent to
+dff-builder-manager, dff-planner and tools-owner-queue-manager; tools-planner
+got it by the session's report.
+Sizes at the last measure: this block 166 lines, about 8,300 bytes (budget
+300 / 18,000); the read list about 40,000 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `d135029` (PR #413, the lane's; session-dispatch plugin 0.9.1). Start check (role
@@ -34,9 +33,9 @@ closeout pull (#407 has the rules).
 
 1. CI on `main` at `d135029` passed (run 51371552419).
 2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
-   issuecomment-7998607662, corrected in issuecomment-7998947234). Next: the
-   dynasty planner's read, due after its clear, then Ben's merge word by
-   button.
+   issuecomment-7998607662, corrected in issuecomment-7998947234). The
+   dynasty planner was asked for its read on 2026-12-23 at about 10:00.
+   Next: its answer, then Ben's merge word by button.
    **PR #414 (#380)** at `2efa674`: two passes done, three blocking findings
    (pull/414 issuecomment-7999096739), sent to t380-memcheck. Next: its
    answer and a new head; one fresh reviewer re-checks F1, F2 and F3 only
@@ -46,9 +45,10 @@ closeout pull (#407 has the rules).
    `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium) is running (In flight). Ben ran the download; the
-   builder was told at 09:57 to go on with step 3. Next: its Decision after
-   the safety audit, into the queue.
+4. **#388** (medium) waits on Ben's Decision in the queue: the tier of the
+   five skills (audit: issues/388 issuecomment-7999260866). Next: record the
+   answer on #388 and relay it word for word to t388-intent. With the narrow
+   trigger the audit runs again before the PR.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
@@ -72,7 +72,9 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing, in the queue or by button.
+- On Ben, in the queue: "Tier of the five intent skills: typed by Ben only,
+  or started by sessions too" (#388), Session
+  b6618c62-9588-43ee-8df5-ccb2bd90ee1a.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
