@@ -10,12 +10,14 @@ this file is state. History is git's.
 
 2026-12-23, about 10:55 local time, by session
 6878ab64-6bcc-4223-ae90-72b6d019df3a, named **tools-builder-manager**,
-after its start from a clear. Compacts since the last clear: 0. Ben has
+at its prep for **a clear** (the context alarm: about 243,300 tokens).
+Compacts since the last clear: 0. After the clear Ben invokes
+`session-dispatch` again and the new queue id goes to the same peers. Ben had
 invoked `session-dispatch` in it. The new queue id was sent to
 dff-builder-manager, dff-planner and tools-owner-queue-manager. One
 queue entry names this session (Waiting).
-Sizes: this block 175 lines and 9,142 bytes (budget 300 / 18,000); the
-read list about 42,490 bytes with it, the skill and the role file not counted.
+Sizes: this block 178 lines and 9,334 bytes (budget 300 / 18,000); the
+read list about 42,910 bytes with it, the skill and the role file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
 `ea5ac65` (PR #418; session-dispatch plugin 0.9.1). Start check (role
@@ -32,7 +34,8 @@ the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
 1. CI on `main` at `ea5ac65`: run 51387551786, still running at this save.
-   No merge before it has passed.
+   Read it first: no merge before it has passed, and its watch ended with
+   the clear.
 2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
    issuecomment-7998607662, corrected in issuecomment-7998947234). The
    dynasty planner was asked for its read again at 10:30; no answer on the
