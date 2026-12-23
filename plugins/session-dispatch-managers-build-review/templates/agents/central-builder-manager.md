@@ -28,8 +28,9 @@ the owner's queue file. Then run the open issue list, the open PR list and
 `claude agents --json`. Act on the state file's Next list. The state
 file's Reference part is read when a step needs it.
 
-After a compact the session reads the short list in `session-rules`,
-"After a compact, not a clear".
+After a compact the session reads its state file's Current block first,
+before it acts, then the short list in `session-rules`, "After a
+compact, not a clear".
 
 ## What you answer for
 
