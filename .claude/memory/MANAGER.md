@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 11:47 local time, by session
+2026-12-23, about 11:58 local time, by session
 9de5ef15-7045-42ad-9211-788d6997ec75, named **tools-builder-manager**,
 after its clear. Compacts since the last clear: 0. `session-dispatch` is
 invoked in this session. The new queue id is with dff-builder-manager and
@@ -18,7 +18,7 @@ this session.
 Sizes: about those of the save before (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`efa9ba6` (PR #415, the lane's; session-dispatch plugin 0.9.2). Start
+`27eb7a1` (PR #419; session-dispatch plugin 0.9.3). Start
 check (role file, Start 7): the setup file and the interpreter are
 present; the hand-over is recorded (issues/228 issuecomment-7017901725).
 
@@ -31,27 +31,23 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main`: `9a42d6e` passed (run 51396348814); `efa9ba6` was still
+0. CI on `main`: `efa9ba6` passed (run 51397921301); `27eb7a1` was still
    running at this save. No merge before it has passed.
-1. **PR #419 (#416)** at `80c58f1`: `main` is in at version 0.9.3 and
-   nothing else changed since the re-check at `7d75024` (pull/419
-   issuecomment-8002499226). Hygiene passed there. Next: its CI; post the
-   re-proof; Ben's merge word (a hook), with the figure 0.528 s for one
-   cold warning run against the ticket's 0.5 s.
-2. **PR #414 (#380)** at `e9ca8db`: `main` is in at version 0.9.4 and the
-   body says `Refs #380`. The plan breach (pull/414
-   issuecomment-8001663674) is fixed at `f2d0de6`; hygiene passed. Next:
-   the dynasty planner's read of that fix, asked for by message; after
-   #419's merge it takes `main` in again; the re-proof at that head; Ben's
-   merge word. After the merge: the figure read at each of the first ten
-   dispatches goes on #380.
+1. **#416** is merged (PR #419, `27eb7a1`) and its builder closed out.
+   Still owed, though the merge closed the ticket: a role session started
+   after the pull in which the warning came inside a turn (issues/416
+   issuecomment-8000954262), and one subagent batch read for `agent_id`
+   (pull/419 issuecomment-8002786306).
+2. **PR #414 (#380)**: conflicts with #419's merge at `e9ca8db`; its
+   builder was told to take `main` in, version 0.9.4, and to report the
+   head. The plan breach (pull/414 issuecomment-8001663674) is fixed at
+   `f2d0de6`. Next: the dynasty planner's read of that fix, asked for by
+   message; the re-proof at the new head; Ben's merge word. After the
+   merge: the figure read at each of the first ten dispatches goes on #380.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
 4. **#388** is done: merged (`ea5ac65`), linked and announced (issues/388
    issuecomment-8001553625).
-   After #416's merge the manager checks in a role session that the warning
-   comes inside a turn (issues/416 issuecomment-8000954262), and in one
-   subagent batch whether the input carries `agent_id` (pull/419).
 5. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
@@ -83,20 +79,16 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PRs #419 (Next 1) and #414 (Next 2). Two builders, dispatched 2026-12-23:
+PR #414 (Next 2). One builder, dispatched 2026-12-23:
 
-- **t416-alarm,** #416, medium, from `d135029`, session
-  1c9ea6ca-09c3-48c4-9739-2691e5b16e53. Ben's go: issues/416
-  issuecomment-8000954262.
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
   issuecomment-7993340071.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 0;
-locked 3; no readable HEAD 0; refused for another reason 4; outside the
-folder 0. Loose branches: merged 0; open PR 0; tip differs from its
-merged PR's head 0; PR closed without a merge 0; no PR 0; could not be
-checked 0.
+Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 1; unknown 0; open PR 0;
+locked 1; no readable HEAD 0; refused for another reason 4; outside the
+folder 0. The one with no commit is the planner's `trial-404`, with
+uncommitted work. Loose branches: 0 in every bucket.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241 and #353 (all merged). None went wrong. The first
@@ -136,6 +128,8 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #419 merged at `80c58f1` (`27eb7a1`;
+  pull/419 issuecomment-8002914984), with the 0.528 s cold run accepted.
 - 2026-12-23, Ben by button here: PR #412 merged at `f3ca30a` (`9a42d6e`;
   pull/412 issuecomment-8002439912).
 - 2026-12-23, Ben by button here: PR #418 merged at `7235082` (`ea5ac65`;
