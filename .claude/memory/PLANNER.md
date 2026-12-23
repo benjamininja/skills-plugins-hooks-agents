@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1c671320-943e-4069-b1ff-17192a6a1932, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 296 lines and 17045 bytes (budget 300 / 18,000).
+The Current block is 298 lines and 17172 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -41,8 +41,10 @@ items below stand as of 2026-11-29 and are read through them.
      started, and that Ben typed `session-dispatch` there. PR #372's full run
      timed out at 74% (issues/407 issuecomment-7996678536): it may ask the
      planner about a second run.
-  2. **#388, the intent skills:** the route is open (issues/388
-     issuecomment-7996677729). Ben is asked by button; no answer yet when this was written.
+  2. **#388, the intent skills:** Ben answered (issues/388
+     issuecomment-7996811374). Read the 18 upstream, put a shortlist to him in
+     two groups (app: Dugout Standard and dynasty; documentation: every
+     session), then rewrite the brief. The manager waits for one line.
   3. **The research:** the three steps at the end of #405
      issuecomment-7996676877, on the figures of issuecomment-7996312130.
      Ben wants a critical pass before any settings line, and tickets that
@@ -102,7 +104,7 @@ items below stand as of 2026-11-29 and are read through them.
   lets a session clear itself on the owner's ask, which `session-rules`
   says it cannot (issues/391 issuecomment-7992175261). Notes from a first
   read of `main`: issues/212 issuecomment-7992865054.
-- **#400 (medium): the context alarm hook:** PR #406 is open. Ruling of
+- **#400 (medium): the context alarm hook:** PR #406 is merged. Ruling of
   2026-12-23: issues/400 issuecomment-7993602414. When its desktop check
   passes: close #395 and take the context trigger out of #351's brief.
 - **#390:** post the trimmed sizes there; it closes when the first
