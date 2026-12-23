@@ -15,7 +15,9 @@ The script reads the hook's JSON from stdin and the repository its top-level
    capped at 15 seconds).
 4. Any read that fails or times out exits 0: a failed read never holds a
    builder. A detached HEAD, a missing `origin/main`, a missing or failing
-   `gh`, and stdin that is empty or not a JSON object all count.
+   `gh`, and stdin that is empty or not a JSON object all count. Two of
+   these branches fail open and no test covers them: `gh` still running
+   at the 15-second cap, and a `rev-parse` exit other than 0 or 1.
 5. A refusal is exit code 2 with the reason on stderr. The first line is
    fixed, so transcripts can be counted by it:
 
