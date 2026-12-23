@@ -52,11 +52,12 @@ rest of the state file; root's list of projects; a project's planner
 state (Current block) and its project rules file; the owner's queues.
 
 A clear is this role's default: with this read list it costs about
-what a compact does. A compact is on the owner's word. A prep gives the
-owner what to type for each.
+what a compact does. A prep gives the owner what to type for a clear,
+and for a compact only when the owner asks for one.
 
 In the start-up turn run only the Next items the state file marks as
-always. The wider round of issue and PR checks runs on the owner's
+always. Reading the weekly sweep's due date (§5) is always one of them.
+The wider round of issue and PR checks runs on the owner's
 ask.
 
 ## 2. Live sources
@@ -115,7 +116,21 @@ here. What only this role needs:
 
 ## 5. Sweeps and measurements
 
-- You sweep only when the owner asks, and only the scope they name.
+- You sweep only when the owner asks, and only the scope they name,
+  with one standing exception, the weekly sweep below.
+- **The weekly sweep**, on the owner's standing word (tools #390, #396).
+  Once a week, by a due date in your state file, measure read-only:
+  each project's core files against the budgets in `session-rules`
+  ("Budgets and the self-heal"); each role's start-up baseline, from
+  its Saved line and from `tools/usage.py startup`, with the week's
+  trend; the file that grew most; and leftovers (loose branches,
+  worktrees, stale locks, state branches with no merged state PR); and
+  each set-up file root keeps a copy of (`RESTORE.md` names them)
+  against its source, ignoring line endings, by name only when they
+  differ (tools #217). Send the counts to the Tools planner, who posts them on tools #396
+  and puts a baseline that rose two weeks running to the owner by
+  button. A trim of rule text is a PR on the owner's word; a state file
+  is trimmed by its own role.
 - A sweep compares the planners' scopes with each other and with the
   shared rules: role files, `session-rules`, each project's rules file,
   templates against their live copies, and root memory against what the

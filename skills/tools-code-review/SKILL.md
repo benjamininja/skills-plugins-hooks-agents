@@ -34,12 +34,22 @@ templates, READMEs and `docs/`.
   tier's effort. The reviewer reads the diff and the code each hunk
   calls; for a script, the whole step it edits. Rule and skill text in
   the same PR is checked against P10 and P2.
-- **A builder PR that changes only rule or skill text:** the light
-  review, at `low`, checked only against P10 (a contradiction, or a
-  loosened Never or denied-call line) and P2 (a tool a body asks for but
-  is not given).
-- **Skipped:** planner and manager PRs (state-backs, syncs) and
-  docs-only state-backs.
+- **A builder PR that changes gate text** (any file under `skills/`,
+  `plugins/`, `hooks/`, `.claude/agents/`, `docs/adr/` or
+  `.github/workflows/`, or `.claude/memory/PROJECT-RULES.md`: the gates
+  of `session-rules` "Merging on Green" and the paths that keep the
+  owner's merge word in `PROJECT-RULES.md`): the full review, as code
+  (ADR-0015, Revision 3).
+- **A builder PR that changes only other rule or skill text:** the
+  document review (the light review, before Revision 3), at `low`,
+  checked only against P10 (a contradiction, or a loosened Never or
+  denied-call line) and P2 (a tool a body asks for but is not given).
+- **A planner's or a manager's own PR that changes rule text:** one
+  document review, against P10 and P2; the other role rules its
+  findings.
+- **Two passes:** when `session-rules` `references/code-review.md`,
+  "Two passes", says so.
+- **Skipped:** state-backs, syncs and docs-only state-backs.
 
 ## 2. Blocking and advisory
 
