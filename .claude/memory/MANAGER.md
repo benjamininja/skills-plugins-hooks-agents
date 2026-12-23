@@ -8,14 +8,16 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 10:12 local time, by session
+2026-12-23, about 10:09 local time, by session
 b6618c62-9588-43ee-8df5-ccb2bd90ee1a, named **tools-builder-manager**,
-after its clear. Compacts since the last clear: 0. Ben has invoked
-`session-dispatch` in this session. The new queue id was sent to
-dff-builder-manager, dff-planner and tools-owner-queue-manager; tools-planner
-got it by the session's report.
-Sizes at the last measure: this block 166 lines, about 8,300 bytes (budget
-300 / 18,000); the read list about 40,000 bytes.
+at its prep for **a clear** (the context alarm: about 227,600 tokens).
+Compacts since the last clear: 0. After the clear Ben invokes
+`session-dispatch` again (his word carries over only once #404 is merged),
+and the new queue id goes to dff-builder-manager, dff-planner and
+tools-owner-queue-manager by message, and to tools-planner by the session's
+report. No queue entry names this session.
+Sizes: this block about 167 lines and 8,600 bytes (budget 300 / 18,000); the
+read list about 40,000 bytes at an earlier save, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at
 `d135029` (PR #413, the lane's; session-dispatch plugin 0.9.1). Start check (role
