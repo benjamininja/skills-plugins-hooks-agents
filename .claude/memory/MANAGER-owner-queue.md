@@ -22,11 +22,11 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 7c9089b2-f849-4af0-87d6-5c0e658d01bf, named
-**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved
-after the start from a clear and the dispatch of #142's review round. Ben
-invoked `session-dispatch` here after the clear. Sizes: this block 117
-lines, 5589 bytes (budget 300 / 18,000); the read list was not measured
-again (29704 bytes at the last prep).
+**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
+the prep for a clear, on the context alarm (217K tokens). Ben invoked
+`session-dispatch` here; after the clear he types it again. Sizes: this
+block 120 lines, 5819 bytes (budget 300 / 18,000); the read list 32902 bytes
+(preferences, PROJECT-RULES, this block, the queue file).
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
 (PR #413), and `main`'s CI there is green (run 51371552419).
@@ -37,7 +37,10 @@ again (29704 bytes at the last prep).
    `t142-writeguard` (the second one) runs on the branch
    `worktree-t142-writeguard` from `452953d`; brief issues/142
    issuecomment-8000195099, go issuecomment-8000297539. It answers F1 and F2
-   once (pull/415 issuecomment-8000000003) and messages this session.
+   once (pull/415 issuecomment-8000000003) and messages the session named
+   tools-owner-queue-manager. After a clear, read its state first (`claude
+   agents --json`, the PR's head and its last comments): its message or its
+   idle notice may have come before the clear.
    **Then:** a fresh `pr-code-reviewer` re-checks F1 and F2 only; the
    manager rules; the plugin test on a clean export of the new head,
    `check-in-hygiene`, CI; the re-proof table on the PR (the one at
@@ -147,5 +150,9 @@ Ben has invoked `session-dispatch` in its new session.
   `( cd <worktree> && ... )`. A plain `cd` moves the whole session there.
 - The lane's files: `plugins/owner-queue/` and its tests. Every other
   file is the general manager's.
+- A fresh builder on an open PR's branch: stop the old session by its short
+  id, then dispatch with the same `-Name`. The script keeps the worktree and
+  the branch as they are, and the new session takes over the stale lock
+  (proven on PR #415, 2026-12-23).
 - The mod's version stands in three places: `plugin.json`, `VERSION` in
   `register.tsx`, and its assertion in `answer.test.ts`.
