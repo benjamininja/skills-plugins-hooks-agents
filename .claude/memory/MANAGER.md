@@ -8,28 +8,27 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session 89da42e4-cbad-40b2-a04b-4be66d9073d5, named
-**tools-builder-manager**. Compacts since the last clear: 1. Ben
+2026-12-23, by session 2de35077-a053-4566-b786-6db72bf8ee49, named
+**tools-builder-manager**. Compacts since the last clear: 0. Ben
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
-he invokes it again. Saved at a prep for **a clear**, asked by Ben
-through the Tools planner; PR #397 also makes one due.
-Sizes: this block 135 lines, 6502 bytes (budget 300 / 18,000); the read
-list about 40145 bytes, this block included.
+he invokes it again. The peers have the new queue id.
+Sizes: under the budget of 300 / 18,000; counted at the next prep.
 
-`origin/main`, the main checkout and the live clone are level at
-`e8d11a4` (session-dispatch plugin 0.8.1). Start check (role file,
+`origin/main` is at `505169e` (PR #399, documents only); the main
+checkout and the live clone are at `e8d11a4` until its CI is green and
+they are pulled (session-dispatch plugin 0.8.1). Start check (role file,
 Start 7): the setup file and the interpreter are present; the hand-over
 is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #399** (#373, low) at `f87775b`: reviewed clean, re-proved
-   (pull/399 issuecomment-7992293073), and Ben's merge word is given and
-   recorded on the PR. Read `main`'s `test` run at `e8d11a4`; when it is
-   green and the PR is still `CLEAN` at that head, merge it head-pinned.
-   Then read `main`'s CI, pull both checkouts, and close out
-   `t373-stoptext` (idle, turn ended): `claude stop 52b68f9d`, then
-   `closeout.py`, dry run and `--apply`, then `claude rm 52b68f9d`.
+1. **PR #399** is merged (`505169e`). When `main`'s `test` run there is
+   green: pull both checkouts, close out `t373-stoptext`
+   (`claude stop 52b68f9d`, `closeout.py` dry run and `--apply`,
+   `claude rm 52b68f9d`), then **dispatch #400** (medium, venv light,
+   no profile) as `t400-clearhook`: Ben's go is at issues/400
+   issuecomment-7992571881 and the dry run passed. After its merge:
+   the desktop check in the ticket's Proof.
 2. **PR #372** (#111, high): builder `t111-askplanner` is on one more
    round, on Ben's go. On its report, at the new head: two cold review
    passes at high (`references/code-review.md`; the high tier and the
@@ -38,8 +37,8 @@ is recorded (issues/228 issuecomment-7017901725).
    #368; tell the dynasty manager first), the dynasty planner's read,
    Ben's merge word. At its merge the planner lifts #334 and #395 and
    plans #295 again.
-3. After a clear: send the peers this session's new queue id. The queue
-   file is empty, so nothing is re-keyed.
+3. The version line in session-dispatch's `plugin.json`: of #372 and
+   #400, the second to merge bumps again.
 4. **After #372 merges:** #374 (low, trial of #300; shares the mod's
    README and version line), #353 (low; its PR changes gate text and
    the session-dispatch version line, and the dynasty planner reads its
@@ -56,10 +55,10 @@ is recorded (issues/228 issuecomment-7017901725).
    round of 2026-12-23). When that builder ends, post the count on #363:
    how many ended the turn at the review, how many reports came back
    thin.
-8. **First `closeout.py --branches --apply` run,** on Ben's word: one
-   loose merged branch on 2026-12-23. The worktree `trial-again-300`
-   (PR #387, the planner's) reads as merged; it is the planner's or
-   Ben's to name.
+8. The branch sweep (`closeout.py --branches --apply`) runs at each
+   closeout without asking (issues/378 issuecomment-7992572492). Two
+   merged worktrees, `trial-again-300` (PR #387) and
+   `clear-default-391` (PR #397), are the planner's or Ben's to name.
 9. The one-writer line on the mod's file: #111 (PR #372), #334, #351's
    build, #262's mod half, #350, #185, #343, #344, #347.
 10. #240's live check. #366 is the planner's text PR, no dispatch.
@@ -85,14 +84,13 @@ is recorded (issues/228 issuecomment-7017901725).
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `2c0e460` | builder at work |
-| #399 | #373 | `f87775b` | `main`'s CI at `e8d11a4`, then merge |
 
 `t373-stoptext` is idle, its work done; `t111-askplanner` was busy at
 12:20Z.
 
-Worktrees (`closeout.py --list`, 2026-12-23, before #397 merged): merged
-and still there 1 (`trial-again-300`), open PR 3, locked 1, refused for
-another reason 1 (this role's own). Loose branches: merged 1.
+Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 2,
+locked 2 (the two builders), refused for another reason 2 (the state
+branches). Loose branches: 0 after the sweep.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373
 (2026-12-23). None went wrong so far. The first trial's list and count
@@ -121,6 +119,8 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: the go for #400; the first branch
+  sweep, and later ones without asking (records in Next 1 and 8).
 - 2026-12-23, Ben by button here: PR #397 merged at `683d202`
   (`22da752`); PR #383 merged at `ad91351` (`e8d11a4`);
   PR #399's merge word at `f87775b`, after #383; the go for #372's
