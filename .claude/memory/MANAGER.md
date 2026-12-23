@@ -74,10 +74,11 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-One open PR: **#412** (#353), opened 2026-12-23 at `f3ca30a`; CI not read
-yet, and the builder's green message has not come. At that head the code
-review (one pass, low) was started and the dynasty planner was asked for
-its read, both at about 09:35. Two builders, both from `cf60e83`, dispatched 2026-12-23:
+One open PR: **#412** (#353) at `f3ca30a`. Code review done, nothing
+blocking (pull/412 issuecomment-7998513754); hygiene passed. Still to come:
+the Windows checks, the builder's green message and the dynasty planner's
+read. Then the re-proof comment and Ben's merge word by button.
+Two builders, both from `cf60e83`, dispatched 2026-12-23:
 
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
@@ -101,7 +102,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-24454e4b-01d3-4298-b6aa-e88ceae9df3c since its clear), dff-planner,
+db1990f3-e59e-4b90-bdef-d5f634443d29 since its last clear), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
@@ -119,7 +120,8 @@ personal-assistant, recovery-and-research.
   PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
   PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814;
   PR #408's and PR #409's full reviews at low, 50,899 and 48,191 (one
-  pass each, not in the count).
+  pass each, not in the count);
+  PR #412's full review at low, 63,163 (one pass, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
