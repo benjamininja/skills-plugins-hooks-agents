@@ -19,7 +19,7 @@ Next first: it overrides the older items.
 
 2026-12-23, 17:58 UTC, by session cc248ef6-9f4c-422d-84da-99c5d02cd327.
 Compacts since its last clear: 0. Boundary: a clear (PR #419 changed a hook).
-The Current block is 300 lines and 17441 bytes (budget 300 / 18,000).
+The Current block is 303 lines and 17591 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -27,9 +27,12 @@ The Current block is 300 lines and 17441 bytes (budget 300 / 18,000).
 
 - **At the start:** if `/owner role planner` has not run since the clear,
   end the turn at this line so that it can (#405 issuecomment-8000365536).
+- **First: read #392's plan** (issues/392 issuecomment-8003186076) and post
+  three rulings there. Its builder waits for them.
 - **PR #421, the text of Ben's trial,** open at `484c525` (plan gate: #404
   issuecomment-8003078643). Asked of the tools manager: its one document
-  review. Rule the findings. #420 (low: the alarm's texts, what the app's
+  review. Rule the findings, with the line on Stop (pull/421
+  issuecomment-8003195204). #420 (low: the alarm's texts, what the app's
   compact keeps; dispatched on the low-tier exception) merges first, then
   Ben's merge word; take the next free plugin version (#414 is open too).
   After the merge: one line to each planner.
@@ -75,8 +78,8 @@ The Current block is 300 lines and 17441 bytes (budget 300 / 18,000).
      #396's weekly list; this repository's lane table for 6a.
 - **The mod's line.** #111 stays open until Ben's live press of Bring to
   chat is recorded (the queue manager's). #142 is merged (PR #415,
-  `efa9ba6`). **#392 is next:** its builder stops after part 1 and the
-  link to its plan comes here for the read. Weigh #343's place in the
+  `efa9ba6`). #392 is above.
+  Weigh #343's place in the
   order: it now holds an `Answer:` line that is replaced without a word,
   and #142's two leftovers (issuecomment-8002569138).
   - #295: plan it again. Send the assistant the new Featured list.
@@ -169,7 +172,7 @@ The Current block is 300 lines and 17441 bytes (budget 300 / 18,000).
 7. **#380 (medium): a memory check before a builder starts.** **To rule:**
    two notes of the dynasty planner's read (pull/414
    issuecomment-8001663674); the floor per project or per manager is
-   Ben's button. PR
+   Ben's button (dynasty runs three managers since 2026-12-23). PR
    #414 is open, in its review round; it keeps Ben's word. Not done: tell
    the other two planners.
    From its merge on, every brief carries a `Heavy:` line; the manager
