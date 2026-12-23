@@ -312,12 +312,9 @@ another (#161, the planner's ruling).
   is not counted as moved: the earlier record is not ended, and the
   session's prompt says what was not moved and to send its id to the
   manager. The next claim tries again.
-- **The start line after a clear.** A session that saved its state before
-  a `/clear` (its start line is fresh, and is not the copy a claim moved
-  in) is sent its own start line in the same chat, as the mod's words.
-  The claim that follows moves it and marks it used, so the next clear
-  sends nothing until a new prep. Whether the desktop app starts a turn
-  for it in a just-cleared chat is not yet checked there.
+- **The start line after a clear.** The mod sends nothing into a
+  just-cleared chat: after a clear the owner types the start line, and
+  the claim runs from it.
 - **The store.** Three folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
   The plugin's `.gitignore` names all three, so they are never committed:

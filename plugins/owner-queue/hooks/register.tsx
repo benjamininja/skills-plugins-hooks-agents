@@ -2563,19 +2563,6 @@ async function moveStartLine($: EngineInterface, from: string, to: string): Prom
 }
 
 /**
- * Whether the session has saved its state: its prep's last step wrote its
- * start line, so the file is fresh, and it is not the copy a claim moved here
- * and the session has not written since. Returns that text, or undefined.
- */
-async function savedLine($: EngineInterface, one: SessionRecord): Promise<string | undefined> {
-  const stat = await startLineStat($, one.id)
-  if (!isFresh(stat, one) || isUsed(stat, one)) return undefined
-  const text = await slurp($, startLinePath($, one.id))
-
-  return text === undefined || text.trim() === '' ? undefined : text
-}
-
-/**
  * Reads every tracked session's record and start line, and what is held
  * for each one that is not running: pane-written answers and Notes it has
  * not been told, and done marks waiting in the store.
@@ -2800,23 +2787,14 @@ export const register: Register = (on, settings) => {
   // any other end; either is taken over by the role's next claim. A `/clear`
   // keeps the role in this process, and the next id claims it again by
   // itself. An id a second clear ends before any read gets a record of its
-  // own, so the next claim takes it over too (#225). A session that saved
-  // its state before the clear is sent its own start line, as the mod's words.
+  // own, so the next claim takes it over too (#225).
   on('session.end', async ($, e, next) => {
     if (self !== undefined && e.sessionId) {
       const isClear = e.reason === 'clear'
       if (self.id === e.sessionId) {
-        const line = isClear ? await savedLine($, self).catch(() => undefined) : undefined
         self.state = isClear ? 'cleared' : 'closed'
         await save($)
         if (!isClear) self = undefined
-        else if (line !== undefined)
-          void $.prompt
-            .submit({
-              text: `owner-queue: this chat was cleared after its prep. The session's own start line, as it wrote it:\n\n${line}`,
-              wait: false,
-            })
-            .catch(() => $.ui.toast('owner-queue: the start line was not sent after the clear'))
       } else if (isClear) {
         const now = await stamp($)
         await $.fs

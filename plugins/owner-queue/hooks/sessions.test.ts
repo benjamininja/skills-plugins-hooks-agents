@@ -221,13 +221,16 @@ const LINES = {
     'Act as the builder manager of `benjamininja/Dugout-Standard-App`. Load the session-rules skill. State branch: `state/manager`. Act on the Next list.',
   dugoutDocs:
     'Act as the docs manager of `benjamininja/Dugout-Standard-App`. Load the session-rules skill. State branch: `state/docs-manager`. Act on the Next list.',
-  dynastyPlanner:
-    'Act as the dff-central-planner of the dynasty repository. Load the session-rules skill. State branch: `state/dff-planner`. Act on the Next list.',
+  // The dynasty lines as committed on its main, by the planner's ruling on #351.
   dynastyManager:
-    'Act as the dff-central-builder-manager of the dynasty repository. Load the session-rules skill. State branch: `state/dff-builder-manager`. Act on the Next list.',
+    "Act as the dff-builder-manager of benjamininja/Python-PowerBI-DynastyFantasyFootball. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role's read list. State branch: state/dff-builder-manager. Act on the state file's Next list.",
+  dynastyEtlManager:
+    "Act as the dff-etl-manager of benjamininja/Python-PowerBI-DynastyFantasyFootball, lane etl, role file .claude/agents/dff-builder-manager.md. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role's read list. State branch: state/dff-etl-manager. Act on the state file's Next list.",
+  dynastyPlanner:
+    "Act as the dff-planner of benjamininja/Python-PowerBI-DynastyFantasyFootball. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role's read list. State branch: state/dff-planner. Act on the state file's Next list.",
 }
 
-test('the start lines of 2026-11-29 give their kind and branch; the consultant gives no kind', () => {
+test('the committed start lines, the dynasty ones as on its main, give their kind and branch; the consultant gives no kind', () => {
   expect(startLineOf(LINES.toolsManager)).toEqual({ kind: 'manager', branch: 'state/tools-central-builder-manager' })
   expect(startLineOf(LINES.toolsPlanner)).toEqual({ kind: 'planner', branch: 'state/tools-central-planner' })
   expect(startLineOf(LINES.assistant)).toEqual({ kind: 'assistant', branch: 'assistant/state' })
@@ -235,8 +238,9 @@ test('the start lines of 2026-11-29 give their kind and branch; the consultant g
   expect(startLineOf(LINES.dugoutPlanner)).toEqual({ kind: 'planner', branch: 'state/planner' })
   expect(startLineOf(LINES.dugoutManager)).toEqual({ kind: 'manager', branch: 'state/manager' })
   expect(startLineOf(LINES.dugoutDocs)).toEqual({ kind: 'manager', branch: 'state/docs-manager' })
-  expect(startLineOf(LINES.dynastyPlanner)).toEqual({ kind: 'planner', branch: 'state/dff-planner' })
   expect(startLineOf(LINES.dynastyManager)).toEqual({ kind: 'manager', branch: 'state/dff-builder-manager' })
+  expect(startLineOf(LINES.dynastyEtlManager)).toEqual({ kind: 'manager', branch: 'state/dff-etl-manager' })
+  expect(startLineOf(LINES.dynastyPlanner)).toEqual({ kind: 'planner', branch: 'state/dff-planner' })
 })
 
 test('a branch is read with code marks and without', () => {
@@ -529,39 +533,21 @@ test('a claim moves the start line to the new id and marks it used; the earlier 
   await ui.unmount()
 })
 
-test('a clear, a start-up and the next clear cannot loop: a saved session is sent its start line once', async ($, on) => {
+test('a clear sends nothing into the chat, even after a prep; the owner types the start line', async ($, on) => {
   const w = world(on)
   await enroll($)
   await start($, 't1')
   await w.time.advance(1000)
-  // The prep's last step writes the start line: fresh, so the state is saved.
+  // The prep's last step writes the start line: fresh.
   w.files.set(w.lineOf('planner-1'), { text: 'Act as the central-planner. State branch: state/central-planner.', mtime: w.time.now() })
   await end($, 't1')
 
   await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
-  const restarts = () => w.sent.filter(one => one.startsWith('owner-queue: this chat was cleared'))
-  expect(restarts()).toHaveLength(1)
-  expect(restarts()[0]).toContain('Act as the central-planner. State branch: state/central-planner.')
-
-  // The restart's turn, under the new id: the claim moves the start line, marked used.
-  await w.time.advance(1000)
+  expect(w.sent).toHaveLength(0)
+  // The next id still claims again by itself, in the same process.
   w.ids.now = 'planner-2'
   await start($, 't2')
-  await w.time.advance(1000)
-  await end($, 't2')
   expect(w.record('planner-2')?.kind).toBe('planner')
-
-  // The next clear, with no new prep: nothing is sent.
-  await $.session.end({ reason: 'clear', sessionId: 'planner-2', resume: { id: 'planner-2' } })
-  expect(restarts()).toHaveLength(1)
-})
-
-test('a clear of a session that has not saved its state sends nothing', async ($, on) => {
-  const w = world(on)
-  await enroll($)
-  await start($, 't1')
-  await end($, 't1')
-  await $.session.end({ reason: 'clear', sessionId: 'planner-1', resume: { id: 'planner-1' } })
   expect(w.sent).toHaveLength(0)
 })
 

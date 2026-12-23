@@ -335,6 +335,38 @@ test('two managers with different branches in one project do not touch each othe
   expect(w.files.get(OWN)).toBe(queue('new-2', 'docs-1'))
 })
 
+test('two lane managers in one project: a start line takes over only the record with its own state branch', async ($, on) => {
+  const ETL =
+    "Act as the dff-etl-manager of benjamininja/Python-PowerBI-DynastyFantasyFootball, lane etl, role file .claude/agents/dff-builder-manager.md. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role's read list. State branch: state/dff-etl-manager. Act on the state file's Next list."
+  const w = world(on, new Map([[OWN, queue('bm-1', 'etl-1')]]))
+  w.other('bm-1', { branch: 'state/dff-builder-manager' })
+  w.other('etl-1', { branch: 'state/dff-etl-manager' })
+  w.ids.now = 'etl-2'
+  await say($, ETL)
+  expect(w.record('etl-2')?.branch).toBe('state/dff-etl-manager')
+  expect(w.record('etl-1')?.state).toBe('ended')
+  expect(w.record('bm-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('bm-1', 'etl-2'))
+})
+
+test('the assistant: a claim from a folder with no queue file takes over the record and the start line, and reports no fault', async ($, on) => {
+  const ASSISTANT =
+    "Act as the personal-assistant. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role's read list. State branch: `assistant/state`. Act on the state file's Next list."
+  const w = world(on, new Map())
+  w.other('asst-1', { kind: 'assistant', role: 'personal-assistant', branch: 'assistant/state' })
+  w.lines.set('asst-1.md', { text: 'the start line', mtime: 0 })
+  w.ids.now = 'asst-2'
+  await say($, ASSISTANT)
+  expect(w.record('asst-2')?.kind).toBe('assistant')
+  expect(w.record('asst-1')?.state).toBe('ended')
+  expect(w.lines.get('asst-2.md')?.text).toBe('the start line')
+  expect(w.lines.get('asst-1.md')?.text).toBe('')
+  // No queue file, so no Session line moved, and none was written.
+  expect(w.files.size).toBe(0)
+  expect(w.toasts.filter(one => one.includes('stopped part way'))).toEqual([])
+  expect(await composed($)).not.toContain('stopped part way')
+})
+
 test('a claim with no branch works with one manager in the project and is refused with two', async ($, on) => {
   const w = world(on)
   w.other('old-1', {})

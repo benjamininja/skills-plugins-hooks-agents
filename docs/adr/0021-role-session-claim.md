@@ -44,9 +44,11 @@ failed re-key was a toast the session never read).
   what was not moved; a failed read counts as stopped.
 - **The re-key by a previous id is retired,** with its wait and its toasts. A
   session with no role is no longer moved at a clear.
-- **A cleared session that has saved its state is sent its own start line**
-  into the same chat, as the mod's message. Saved means its start line file is
-  fresh and not the copy a claim moved there.
+- **After a clear the owner types the start line, and the claim runs from
+  it.** The mod sends nothing into a just-cleared chat: in the desktop app a
+  clear ends the old session with reason `other` and the new one starts only
+  at its first message, so no route the mod has could send it there (the
+  planner's ruling on #351, 2026-12-23).
 
 ## Not built, and why
 
@@ -66,6 +68,5 @@ failed re-key was a toast the session never read).
   new step for the owner.
 - The match is loose by design: any first prompt of the start line's shape
   claims the role. A message that only quotes a start line does not.
-- Whether a text the mod sends into a just-cleared desktop chat starts a turn
-  is checked in the app after the merge; until then the restart is proven
-  only where the engine reports a clear as `clear`.
+- A cleared session restarts only when the owner types its start line. A
+  restart by the mod is a ticket of its own, with the routes that are left.
