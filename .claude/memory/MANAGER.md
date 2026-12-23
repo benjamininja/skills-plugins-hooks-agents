@@ -8,14 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session f03ff23f-be77-4a05-8c5f-80b6fdc83a26, named
+2026-12-23, by session bf00bd67-f089-46c6-a01c-b6d30117d4bd, named
 **tools-builder-manager**. Compacts since the last clear: 0. Ben
-invoked `session-dispatch` in this session on 2026-12-23, after the
-clear; after the next clear he invokes it again. dff-planner and
-dff-builder-manager have this queue id by message, tools-planner by this
-session's report. Saved 07:35 local time at a prep for **a clear**.
-Sizes: this block 184 lines, 9803 bytes (budget 300 / 18,000); the read
-list 39679 bytes.
+invoked `session-dispatch` in this session on 2026-12-23; after the
+next clear he invokes it again. dff-planner and dff-builder-manager have
+this queue id by message, tools-planner by this session's report. Saved
+in mid-work, not at a prep. Sizes at the last prep: this block 184
+lines, 9803 bytes (budget 300 / 18,000); the read list 39679 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -28,7 +27,7 @@ is recorded (issues/228 issuecomment-7017901725).
    code review and the dynasty planner's read are all good there
    (pull/372 issuecomment-7993915452). The full `tools/reproof.py` run
    started 2026-12-23 at 07:07 local time outlived the clear; it was
-   still going at 07:35. **Do this first:** look for its result, kept as
+   still going at 07:38. **Do this first:** look for its result, kept as
    `result-372-0ff94d693dd4.txt` beside its lock (its header names the
    folder). No result and no running `reproof.py`: run it again from the
    live clone, with no builder testing (#368). Then: post the result on the PR, send dff-builder-manager the
@@ -45,12 +44,10 @@ is recorded (issues/228 issuecomment-7017901725).
    If it needs another round, a fresh builder starts on its branch: the
    present one is near 190K tokens (the planner's report). A head changed
    only for a review finding needs no second planner read.
-2. **PR #406** (#400, medium), head `223ce1c`: two cold passes gave one
-   blocking finding, F1 (a compact does not clear the marks), upheld, and
-   six advisories (pull/406 issuecomment-7994224293). The builder has it to
-   answer once and was working on it at the save. Next: a fresh reviewer re-checks F1 only, then hygiene and
-   one CI read at the new head, then Ben's merge word (it adds a hook).
-   Hygiene passed at `223ce1c`. After its merge: reopen #400 if the PR
+2. **PR #406** (#400, medium), head `fad30df`: F1 is fixed there and the
+   re-check accepted it (2026-12-23); hygiene passed at that head. Next:
+   post the round's record and one CI read on the PR, then ask Ben for
+   the merge word (it adds a hook). After its merge: reopen #400 if the PR
    closed it, and make the desktop check in the ticket's Proof, for a role
    session and a builder.
 3. The version line in session-dispatch's `plugin.json`: #372 has 0.8.2,
@@ -124,7 +121,7 @@ is recorded (issues/228 issuecomment-7017901725).
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `0ff94d6` | the full re-proof, then Ben's word |
-| #406 | #400 | `223ce1c` | the builder's answer to F1, the re-check, CI and hygiene, then Ben's word |
+| #406 | #400 | `fad30df` | one CI read, then Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
@@ -155,7 +152,7 @@ personal-assistant, recovery-and-research.
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
   PR #399's full review at low, 53,931 (one pass, not in the count);
   PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
-  PR #406's two passes, 85,488 and 76,552.
+  PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
