@@ -15,8 +15,8 @@ Compacts since the last clear: 0. After the clear Ben
 invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 180 lines and 9595 bytes (budget 300 / 18,000);
-the read list about 44417 bytes with it, the skill and the role file not
+Sizes: this block 184 lines and 9837 bytes (budget 300 / 18,000);
+the read list about 44659 bytes with it, the skill and the role file not
 counted.
 
 `origin/main`, the main checkout and the live clone are level at
@@ -47,7 +47,9 @@ closeout pull (#407 has the rules).
    version 0.9.6: the planner takes `main` in after #422 and rules the pin
    (pull/421 issuecomment-8004112988); then Ben's word at that head.
 3. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7, after #420 and
-   PR #421. At its report: the review, the re-proof with the dry run of
+   PR #421. It has reported: at `8bb176e` only the version pin fails, and
+   the builder waits to be told to take `main` in (after #422, or after
+   PR #421 if the pin goes there). Then: the review, the re-proof with the dry run of
    `--branches` on this repository (the manager runs it and posts the
    count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
