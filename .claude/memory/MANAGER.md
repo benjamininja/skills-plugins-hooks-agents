@@ -8,14 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 09:53 local time, by session
+2026-12-23, about 09:55 local time, by session
 28056c53-3643-4be2-8673-5809a4bad9ae, named **tools-builder-manager**,
-started from a clear at 09:30. Compacts since the last clear: 0.
-**Ben invoked `session-dispatch` in it** at about 09:32. Its queue id went to
-dff-builder-manager, dff-planner and tools-owner-queue-manager by
-message, and to tools-planner by the session's report.
-Sizes: this block 153 lines, 7832 bytes (budget 300 / 18,000); the read list was about
-40,000 bytes at the save before this one, not measured again.
+at its prep for **a clear** (Ben asked; 249,312 tokens). Compacts since the last clear: 0.
+After the clear Ben invokes `session-dispatch` again (his word carries over
+only once #404 is merged), and the new queue id goes to
+dff-builder-manager, dff-planner and tools-owner-queue-manager by message,
+and to tools-planner by the session's report.
+Sizes: this block 166 lines, about 8,300 bytes (budget 300 / 18,000); the
+read list was about 40,000 bytes at an earlier save, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at
 `d135029` (PR #413, the lane's; session-dispatch plugin 0.9.1). Start check (role
@@ -36,12 +37,13 @@ closeout pull (#407 has the rules).
    issuecomment-7998607662, corrected in issuecomment-7998947234). Next: the
    dynasty planner's read, due after its clear, then Ben's merge word by
    button.
-   **PR #414 (#380)** at `2efa674`: two cold review passes (931 lines)
-   started at 09:50. Next: one merged list on the PR, the builder's green
-   message, the reads of the dynasty and the Dugout planner (ask once the
-   review is clear), the re-proof, Ben's merge word. Both PRs change the two
-   skills, the README, the version line and `tests/test_session_dispatch.py`:
-   the second to merge takes `main` in.
+   **PR #414 (#380)** at `2efa674`: two passes done, three blocking findings
+   (pull/414 issuecomment-7999096739), sent to t380-memcheck. Next: its
+   answer and a new head; one fresh reviewer re-checks F1, F2 and F3 only
+   (full, effort high); the ruling table; then the reads of the dynasty and
+   the Dugout planner, the re-proof and Ben's merge word. Both PRs change
+   the two skills, the README, the version line and
+   `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
 4. **#388** (medium) is running (In flight). Parked on Ben's Action in the
@@ -74,10 +76,6 @@ closeout pull (#407 has the rules).
 - On Ben, in the queue: the Action "#388: download the five intent skills
   into the builder's worktree", `Session:`
   28056c53-3643-4be2-8673-5809a4bad9ae.
-- **A clear is due** (context alarm at 224,197 tokens, 09:51). It waits only
-  for the two review passes on PR #414, which end with the session: post
-  their one list, then hand over. No new work before the clear. If the
-  clear came first, start both passes again.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
@@ -101,7 +99,7 @@ first two from `cf60e83`, waiting on their PRs:
   of #300.
 
 Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 0;
-locked 2; no readable HEAD 0; refused for another reason 4; outside the
+locked 4; no readable HEAD 0; refused for another reason 4; outside the
 folder 0. Loose branches: merged 0; open PR 0; tip differs from its
 merged PR's head 0; PR closed without a merge 0; no PR 0; could not be
 checked 0.
@@ -134,7 +132,8 @@ personal-assistant, recovery-and-research.
   PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814;
   PR #408's and PR #409's full reviews at low, 50,899 and 48,191 (one
   pass each, not in the count);
-  PR #412's full review at low, 63,163 (one pass, not in the count).
+  PR #412's full review at low, 63,163 (one pass, not in the count);
+  PR #414's two passes, 106,795 and 103,145.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
