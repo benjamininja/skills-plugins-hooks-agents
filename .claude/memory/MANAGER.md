@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 10:05 local time, by session
+2026-12-23, about 10:12 local time, by session
 b6618c62-9588-43ee-8df5-ccb2bd90ee1a, named **tools-builder-manager**,
 after its clear. Compacts since the last clear: 0. Ben has invoked
 `session-dispatch` in this session. The new queue id was sent to
@@ -36,21 +36,21 @@ closeout pull (#407 has the rules).
    issuecomment-7998607662, corrected in issuecomment-7998947234). The
    dynasty planner was asked for its read on 2026-12-23 at about 10:00.
    Next: its answer, then Ben's merge word by button.
-   **PR #414 (#380)** at `2efa674`: two passes done, three blocking findings
-   (pull/414 issuecomment-7999096739), sent to t380-memcheck. Next: its
-   answer and a new head; one fresh reviewer re-checks F1, F2 and F3 only
-   (full, effort high); the ruling table; then the reads of the dynasty and
+   **PR #414 (#380)** at `f0f9551`: F1, F2 and F3 closed; one new blocking
+   finding, N1, upheld and sent back to t380-memcheck (pull/414
+   issuecomment-7999528628). Next: its fix and a new head; the manager checks
+   N1 in the code itself (no second round); then the reads of the dynasty and
    the Dugout planner, the re-proof and Ben's merge word. Both PRs change
    the two skills, the README, the version line and
    `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium) waits on Ben's Decision in the queue: the tier of the
-   five skills (audit: issues/388 issuecomment-7999260866). Next: record the
-   answer on #388 and relay it word for word to t388-intent. With the narrow
-   trigger the audit runs again before the PR.
+4. **#388** (medium): Ben chose the narrow trigger (issues/388
+   issuecomment-7999527826), relayed to t388-intent. Next: the second audit's
+   table. If it lets the model start all five, the PR follows; if not, it is
+   parked again.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
-   the Dugout and the dynasty planner.
+   the Dugout and the dynasty planner and to dugout-standard-docs-manager.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
@@ -72,9 +72,7 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben, in the queue: "Tier of the five intent skills: typed by Ben only,
-  or started by sessions too" (#388), Session
-  b6618c62-9588-43ee-8df5-ccb2bd90ee1a.
+- On Ben: nothing, in the queue or by button.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
@@ -132,12 +130,14 @@ personal-assistant, recovery-and-research.
   PR #408's and PR #409's full reviews at low, 50,899 and 48,191 (one
   pass each, not in the count);
   PR #412's full review at low, 63,163 (one pass, not in the count);
-  PR #414's two passes, 106,795 and 103,145.
+  PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here and in the pane: #388's five skills get a
+  narrow trigger and a second audit (issues/388 issuecomment-7999527826).
 - 2026-12-23, Ben by button here: PR #409 merged at `6e465a1`
   (`ccd5d23`; pull/409 issuecomment-7997584846). PR #408 merged on Green
   at `77e3c81` (`cfccafe`; pull/408 issuecomment-7997350209).
