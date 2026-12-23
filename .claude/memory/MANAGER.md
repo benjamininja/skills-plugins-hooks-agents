@@ -15,8 +15,8 @@ Compacts since the last clear: 0. After the clear Ben
 invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 184 lines and 9837 bytes (budget 300 / 18,000);
-the read list about 44659 bytes with it, the skill and the role file not
+Sizes: this block 184 lines and 9815 bytes (budget 300 / 18,000);
+the read list about 44637 bytes with it, the skill and the role file not
 counted.
 
 `origin/main`, the main checkout and the live clone are level at
@@ -37,10 +37,10 @@ closeout pull (#407 has the rules).
 1. **#380:** post the memory figure at each of the first ten dispatches;
    1 of 10 is posted (issues/380 issuecomment-8003507934). The floors are
    tuned once from the ten. A refusal under `-Apply` is still to be seen.
-2. **PR #422 (#420)**, version 0.9.5: its Windows check failed on one test
-   that pins the plugin version (tests/test_session_dispatch.py). The
-   builder has the manager's word for that one line (issues/420
-   issuecomment-8004113039). At its report: the full review at low, the
+2. **PR #422 (#420)**, version 0.9.5: reported green at `d639808`; the
+   builder waits. It also changes one version line in
+   tests/test_session_dispatch.py, on the manager's word (issues/420
+   issuecomment-8004113039). Do now: the full review at low, the
    re-proof, Ben's merge word (a hook), and the planner is told on the PR
    of the added file. After the merge, one automatic compact recorded on
    the ticket. Then **PR #421** (the planner's, #404) at `12702b4`,
