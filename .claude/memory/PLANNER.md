@@ -22,7 +22,7 @@ under Next first: it overrides the older items.
 2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
 compacted twice since its clear (one typed, one automatic at 267,503), so
 the boundary is a clear.
-The Current block is 266 lines and about 15,206 bytes (budget 300 / 18,000).
+The Current block is 268 lines and about 15,218 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -41,7 +41,7 @@ items below stand as of 2026-11-29 and are read through them.
   which of its lanes have tickets ready.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial is due now.** The tools manager is prepared (head `2633f4b`)
+  - **The trial is due now.** The tools manager is prepared (head `a3270e0`)
     and waits for the end of PR #372's re-proof, started 07:07 local on
     2026-12-23; a clear would stop it. It then sends "ready" with a new
     head. Check that head with `git ls-remote`, clear it with the app's
@@ -64,9 +64,10 @@ items below stand as of 2026-11-29 and are read through them.
   issuecomment-7993223561). Owed by the planner: a route by which the
   upstream files reach a worktree, and a brief. A route that needs Ben's
   hand goes to him with exact steps.
-- **#402 (low):** `usage.py`'s model names, merged before 2027-01-04. First
-  rule on the assistant's name pattern (issues/402
-  issuecomment-7993675229); Ben's go is a Decision in the queue. **#403 (low, held):** the tiers move to the 5.6
+- **#402 (low):** `usage.py` prints a model by the shape of its name; the
+  body is ready and Ben's go is given (issues/402 issuecomment-7993976725).
+  The manager starts it after PR #372's full run; merged before 2027-01-04.
+- **#403 (low, held):** the tiers move to the 5.6
   models; lift it when the 2027-01-04 figures are on #262.
 - **#142 (medium): one guard for every queue writer.** Next on the mod's
   file after PR #372; dispatch keeps Ben's go; the planner rules on the
@@ -215,9 +216,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: two Decisions in the queue, #400's refused Node script and the start of #402. Neither blocks.
+- On Ben: one Decision in the queue, #400's refused Node script; it
+  blocks nothing.
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
-  assistant asks; the goes for #142, #351, #392 and #402,
+  assistant asks; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the manager: PR #372's re-proof; the relay of #400's ruling; #289's
   timing table and #368's timings; the count of the ten briefs on #363;
