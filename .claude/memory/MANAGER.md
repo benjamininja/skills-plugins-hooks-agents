@@ -8,13 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, by session c48682b4-6981-465d-99d9-20ce89bf4095, named
+2026-12-23, by session bbb4cd57-0808-4f9a-9ad2-95ff97172033, named
 **tools-builder-manager**. Compacts since the last clear: 0. Ben
-invoked `session-dispatch` in this session on 2026-12-23; after a clear
-he invokes it again. tools-planner, dff-planner and dff-builder-manager
-have this queue id. Saved at a prep for **a clear**, on Ben's word.
-Sizes: this block 151 lines, 7770 bytes (budget 300 / 18,000);
-the read list 37785 bytes.
+invoked `session-dispatch` in this session on 2026-12-23, after the
+clear; after the next clear he invokes it again. dff-planner and
+dff-builder-manager have this queue id by message, tools-planner by this
+session's report. Saved while work goes on, not at a prep.
+Sizes: this block 153 lines, 7893 bytes (budget 300 / 18,000);
+the read list 37785 bytes at the last prep.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -23,18 +24,17 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high): the round is over at `8c8793c`: F11 and F12
-   closed, F10 upheld in part (an empty or cut-off read drops an open
-   request; pull/372 issuecomment-7993322957). The builder answered it as
-   fixed at `0ff94d6` (issuecomment-7993412680); nothing is checked at
-   that head yet. **Do this first:** check F10's done condition in the
-   diff `8c8793c..0ff94d6`, hygiene, CI, the full `tools/reproof.py` from the live clone (ask the dynasty manager
-   again first; the run at `8c8793c` was stopped, no result), the dynasty
-   planner's read, Ben's merge word. After the merge:
-   closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
-   advisories worth later work (F13 to F22); #334 and #395 stay held
-   (#334 waits for #142, #395 for #400's desktop check); the planner
-   plans #295 again.
+1. **PR #372** (#111, high), head `0ff94d6`: no blocking finding is
+   open; F10's fix is checked and closed (pull/372
+   issuecomment-7993570257), and `check-in-hygiene` passed there. Left:
+   the Windows check, the full `tools/reproof.py` from the live clone
+   (the dynasty manager said its side is free on 2026-12-23 and wants a
+   notice at the end; it starts when the test run of #400's builder has
+   ended), the dynasty planner's read (asked), Ben's merge word. After
+   the merge: closeout of `t111-askplanner`; one ticket, `Tier: unset`,
+   for the advisories worth later work (F13 to F22); #334 and #395 stay
+   held (#334 waits for #142, #395 for #400's desktop check); the
+   planner plans #295 again.
 2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
    (issues/400 issuecomment-7992571881). Its plan comment is posted and
    read (issuecomment-7993366712): bash, 0.23 to 0.55 s an event. One
@@ -74,8 +74,8 @@ is recorded (issues/228 issuecomment-7017901725).
 
 - On Ben: one Decision in the queue, "#400: leave the builder's refused
   Node script refused, or allow one", Session
-  c48682b4-6981-465d-99d9-20ce89bf4095 (re-key after the clear if the mod
-  did not). It blocks nothing. On (a), record it on #400 and tell the
+  bbb4cd57-0808-4f9a-9ad2-95ff97172033 (re-keyed by hand after the
+  clear; the mod had not). It blocks nothing. On (a), record it on #400 and tell the
   builder that the PR says Node and Python were not measured.
 - Coming later for Ben: the merge words for #372 and #400.
 - On the planner: #295's new plan; #388's route and brief; the
@@ -83,9 +83,11 @@ is recorded (issues/228 issuecomment-7017901725).
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
 - On the two builders: each messages the manager by its name,
-  tools-builder-manager. The idle notices of this session end with it, so
-  after the clear read `claude agents --json`, PR #372 and #400 first.
-- Background tasks: none.
+  tools-builder-manager. No idle notice is set on either, so after a
+  clear read `claude agents --json`, PR #372 and #400 first.
+- On the dynasty planner: its read of PR #372 at `0ff94d6`.
+- Background tasks: one, which waits for the test run of #400's builder
+  to end, so that #372's full re-proof can start.
 
 ### In flight
 
@@ -96,7 +98,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `0ff94d6` | the manager's check of F10's fix, then CI and the full re-proof |
+| #372 | #111 | `0ff94d6` | the Windows check, the full re-proof, the dynasty planner's read, then Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
