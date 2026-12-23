@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 11:58 local time, by session
+2026-12-23, about 12:15 local time, by session
 9de5ef15-7045-42ad-9211-788d6997ec75, named **tools-builder-manager**,
 after its clear. Compacts since the last clear: 0. `session-dispatch` is
 invoked in this session. The new queue id is with dff-builder-manager and
@@ -31,19 +31,25 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main`: `efa9ba6` passed (run 51397921301); `27eb7a1` was still
-   running at this save. No merge before it has passed.
+0. CI on `main` passed at `27eb7a1`.
 1. **#416** is merged (PR #419, `27eb7a1`) and its builder closed out.
    Still owed, though the merge closed the ticket: a role session started
    after the pull in which the warning came inside a turn (issues/416
    issuecomment-8000954262), and one subagent batch read for `agent_id`
    (pull/419 issuecomment-8002786306).
-2. **PR #414 (#380)**: conflicts with #419's merge at `e9ca8db`; its
-   builder was told to take `main` in, version 0.9.4, and to report the
-   head. The plan breach (pull/414 issuecomment-8001663674) is fixed at
-   `f2d0de6`. Next: the dynasty planner's read of that fix, asked for by
-   message; the re-proof at the new head; Ben's merge word. After the
-   merge: the figure read at each of the first ten dispatches goes on #380.
+2. **PR #414 (#380)**: its builder was told to take `main` in after #419,
+   version 0.9.4, and to report the head. Both planners read no breach
+   (the dynasty planner: pull/414 issuecomment-8002823814; it holds while
+   the blob of `scripts/read-memory.ps1` is `99b0150fd5`). Next: the
+   re-proof at the new head; Ben's merge word. After the merge: the figure
+   read at each of the first ten dispatches goes on #380.
+   - **#420** (low, dispatched under #300's trial): the alarm's texts and
+     the compact's Keep text, version 0.9.5. Its review, re-proof and
+     Ben's merge word (a hook); after the merge, one automatic compact
+     recorded on the ticket.
+   - **PR #421** (the planner's, #404) at `484c525`: its one document
+     review is running. Post the findings; the planner rules them. It
+     merges after #420, on Ben's word, with a new version number.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
 4. **#388** is done: merged (`ea5ac65`), linked and announced (issues/388
@@ -79,11 +85,13 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PR #414 (Next 2). One builder, dispatched 2026-12-23:
+PRs #414 and #421 (Next 2). Two builders, dispatched 2026-12-23:
 
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
   issuecomment-7993340071.
+- **t420-alarm,** #420, low, from `27eb7a1`, session
+  698027d5-5ab1-4377-b81d-14f376c27d71.
 
 Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 1; unknown 0; open PR 0;
 locked 1; no readable HEAD 0; refused for another reason 4; outside the
@@ -91,7 +99,7 @@ folder 0. The one with no commit is the planner's `trial-404`, with
 uncommitted work. Loose branches: 0 in every bucket.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
-#241 and #353 (all merged). None went wrong. The first
+#241 and #353 (all merged) and #420 (running). None went wrong. The first
 trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
@@ -99,7 +107,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-8a8e666d-2144-4858-97bc-2f3379474c42 since its last clear), dff-planner,
+419893b9-0f60-4516-a63b-cd296c82169f since its last clear), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
