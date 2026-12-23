@@ -7,7 +7,7 @@
 
 ## What's in this repo
 
-- **Skills** (39 loadable: 5 authored, 33 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
+- **Skills** (44 loadable: 5 authored, 38 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
 - **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
 - **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.
 - **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for diffing. See ADR-0001.
@@ -19,14 +19,17 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 
 | Skill | Stage | Domain | Invocation | Source | Summary |
 |---|---|---|---|---|---|
+| **articulate** | cross-cutting | comms | model | [ghaida/intent](https://github.com/ghaida/intent) | Design the words in a product — labels, instructions, errors, confirmations, empty states, onboarding copy, tooltips, voice and tone frameworks, and content models. |
 | **ask-matt** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Ask which skill or flow fits your situation. |
 | **azure-resource-manager-playwright-dotnet** | execute | powerbi-fabric | model | [microsoft/skills](https://github.com/microsoft/skills) | Azure Resource Manager SDK for Microsoft Playwright Testing in .NET. |
 | **caveman** | cross-cutting | comms | model | authored here | Token-compression communication skill. |
 | **codebase-design** | crystallize | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Shared vocabulary for designing deep modules. |
 | **diagnosing-bugs** | execute | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Diagnosis loop for hard bugs and performance regressions. |
 | **domain-modeling** | crystallize | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Build and sharpen a project's domain model. |
+| **evaluate** | execute | frontend | model | [ghaida/intent](https://github.com/ghaida/intent) | Structured UX evaluation that ranks specific issues by severity and states the change that fixes each. |
 | **everything-claude-code** | cross-cutting | reference | model | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Development conventions and patterns for everything-claude-code. |
 | **fantasy-football-python** | cross-cutting | dynasty | model | authored here | Expert Python Data Engineer and Fantasy Sports Architect for a 28-team, dual-conference dynasty fantasy football league. |
+| **fortify** | plan | frontend | model | [ghaida/intent](https://github.com/ghaida/intent) | Harden designs for real-world use by systematically identifying and designing for every condition outside the happy path. |
 | **frontend-design** | execute | frontend | model | [anthropics/claude-code](https://github.com/anthropics/claude-code) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. |
 | **grill-me** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | A relentless interview to sharpen a plan or design. |
 | **grill-with-docs** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
@@ -34,6 +37,8 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **handoff** | crystallize | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Compact the current conversation into a handoff document for another agent to pick up. |
 | **implement** | execute | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Implement a piece of work based on a spec or set of tickets. |
 | **improve-codebase-architecture** | plan | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. |
+| **investigate** | plan | frontend | model | [ghaida/intent](https://github.com/ghaida/intent) | Guide and conduct user research — from planning through synthesis. |
+| **journey** | plan | frontend | model | [ghaida/intent](https://github.com/ghaida/intent) | Design any user-facing experience end-to-end: task flows, multi-step workflows, navigation structures, onboarding, settings, search, content creation, collaboration, signup, checkout, dashboards, notifications, error re… |
 | **microsoft-docs** | cross-cutting | powerbi-fabric | model | [microsoft/skills](https://github.com/microsoft/skills) | Understand Microsoft technologies by querying official documentation. |
 | **ponytail** | execute | engineering-flow | model | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Lazy senior dev mode for any coding task: the smallest change that fully solves it, and a reply a busy human understands in one read. |
 | **ponytail-debt** | execute | engineering-flow | model | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Harvest every shortcut: comment into one debt ledger, so deferrals get tracked instead of forgotten. |
