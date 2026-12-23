@@ -12,16 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, at the 215K line. Read "After the
+Last state-back: 2026-12-23, at the context alarm. Read "After the
 rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, by session 1c671320-943e-4069-b1ff-17192a6a1932, past the
+2026-12-23, by session a4e19d56-fc50-461e-ab5f-1903c8a7af9a, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 297 lines and 17121 bytes (budget 300 / 18,000).
+The Current block is 297 lines and 17296 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -31,43 +31,40 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **Ben's order of 2026-12-23, ahead of everything below:** the queue
-  manager, the intent skills, then the token research (#405
-  issuecomment-7996676877).
-  1. **#407, the `owner-queue` lane and its manager.** Ben started the
-     session on 2026-12-23 (tools-owner-queue-manager). Tickets labelled
-     `lane:owner-queue` are its own; the general manager keeps the queue
-     file. Check its state branch, and that Ben typed `session-dispatch`
-     there. PR #372: the ruling on its timed-out run is pull/372
-     issuecomment-7996910102; Ben's button is in that chat. #392 follows
-     #142 on the line (issuecomment-7996910998).
-  2. **#388, the intent skills:** Ben answered (issues/388
-     issuecomment-7996811374). Read the 18 upstream, put a shortlist to him in
-     two groups (app: Dugout Standard and dynasty; documentation: every
-     session), then rewrite the brief. The manager waits for one line.
-  3. **The research:** the three steps at the end of #405
-     issuecomment-7996676877, on the figures of issuecomment-7996312130.
-     Ben wants a critical pass before any settings line, and tickets that
-     hold only what helps. Then the PR order (this or #401 first), by button.
-     He turns the app's Browser tools off himself; read the first-reply
-     figure in a session started after it.
-- **#401's PR one. Ben approved the plan on 2026-12-23: write it,** unless
-  he puts the context PR first.
-  The plan in full, his answers and the evidence: issues/401
-  issuecomment-7995919245. No second plan gate, unless the design changes.
-  The steps:
-  1. A worktree branch of its own from `main`. Write the eight changes the
-     comment lists; the new file is `references/lanes.md`, the ADR is 0021.
-  2. Send the draft of `lanes.md` to the dynasty and Dugout Standard
-     planners, to read against their own lane text (dynasty: branch
-     `docs/lanes`, #884).
-  3. The proof commands, the PR, one document review, then Ben's merge
-     word in the manager's chat. It closes #232; #401 stays open for PR
-     two (who writes the queue), after #142.
-  4. File, each with a tier: the second pass on the lane templates, held on
-     #388; (the lane's parent is filed: #407). Ask Dugout Standard's planner to file a
-     CI ticket for its browser suite. Add "managers open, and which are
-     idle" to #396's weekly list.
+- **Ben's order of 2026-12-23:** the intent skills, then #401's PR.
+  1. **#388, the intent skills. Ben has a choice to make next.** The
+     shortlist is four: `journey`, `fortify`, `evaluate`, `articulate`, as
+     loose skills (issuecomment-7997192433). Ben is fine with it, but wants
+     `investigate`, `intent`, `blueprint` and `organize` pushed harder, and
+     asks why a skill of our own would beat the ones we have
+     (issuecomment-7997464709). **First step: run the trial of three of
+     them** by the table in issuecomment-7997524744 (six subagents on
+     Sonnet; the first run is void). Launch it from the main checkout and
+     do not enter a worktree until all have reported. The same comment has
+     the case on `intent` and on a skill of our own. Then one button to
+     Ben, the brief rewritten (the audit and his two stops stay), and one
+     line to the manager, who waits for it.
+  2. **`project-memory-template`:** Ben is open to an overhaul or removal
+     (issues/241 issuecomment-7997525418). A Sonnet subagent reads what
+     still depends on it, `check-in-hygiene` first; it can run beside the
+     trial. Then a button.
+  3. **#401's PR one: write it.** Ben chose it ahead of #404 (#405
+     issuecomment-7997465730). The approved plan, his answers and the
+     evidence: issues/401 issuecomment-7995919245. No second plan gate,
+     unless the design changes. A worktree branch of its own from `main`;
+     eight changes; the new file is `references/lanes.md`, the ADR is 0021.
+     Send the draft of `lanes.md` to the dynasty and Dugout Standard
+     planners (dynasty: branch `docs/lanes`, #884). Then the proof, the PR,
+     one document review, and Ben's merge word in the manager's chat. It
+     closes #232; #401 stays open for PR two (who writes the queue), after
+     #142. File, with a tier: the second pass on the lane templates, held on
+     #388. Ask Dugout Standard's planner for a CI ticket for its browser
+     suite. Add "managers open, and which are idle" to #396's weekly list.
+- **#407, the `owner-queue` lane:** its manager runs, and Ben's buttons for
+  PR #372 are in that chat (the ruling: pull/372 issuecomment-7996910102).
+  #392 follows #142 on the line (issuecomment-7996910998).
+- **The token research is done** (#405 issuecomment-7997095388): no output
+  cap, no limit on reading tickets. What it says for rule 8 goes in #404.
 - **The memory measurement (#379, issuecomment-7995920147).** A read-only
   sampler runs on Ben's PC from 2026-12-23 14:16 UTC and stops by itself
   after ten hours. Where its file is: the private memory note
@@ -89,8 +86,6 @@ items below stand as of 2026-11-29 and are read through them.
     #323's figures to Ben, and a read of #363's stop check. It also needs
     one line in Ben's preferences file (the line that says he types every
     compact and clear), by his hand.
-  - **Read less, from now on:** a ticket's body, brief and last
-    state-back, not every comment; anything wider goes to a subagent.
 - **Start-up size:** Ben set a ceiling of 90K at a role's first reply
   (#396, 2026-12-23). The rule line goes in #404's PR; the assistant has it
   for the report due 2026-12-30.
@@ -157,7 +152,8 @@ items below stand as of 2026-11-29 and are read through them.
    (issuecomment-7259067509); #366's rule text, its milestone sentence
    (issuecomment-7259066799), PR #370's F4 and the lines on maps and
    sub-issues (issues/357 issuecomment-7259561413); the assistant's
-   role file, line 193, three boards (issuecomment-7258082335); PR
+   role file, line 193, three boards (issuecomment-7258082335); the
+   auditor's sentence (issues/241 issuecomment-7997138743); PR
    #381's F1 (the Closeout text and a Never line follow Ben's sweep,
    read by Ben) and F6 (ADR-0020's `--list` line) (pull/381
    issuecomment-7260809604), and one sentence on where a worktree may
@@ -238,7 +234,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: nothing. The queue is empty (read 2026-12-23).
+- On Ben: nothing in the queue (read 2026-12-23). The button on #388
+  (Next 1) is the planner's to ask.
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the tools manager: #289's
@@ -294,9 +291,12 @@ dugout-standard-builder-manager, recovery-and-research.
 
 ### Decided since the last merged state PR
 
-- 2026-12-23, Ben: the queue manager now, ahead of #401's text (#407); the
-  settings lines wait for a critical pass; Browser tools off (#405
-  issuecomment-7996676877).
+- 2026-12-23, Ben: #401's PR before #404's (#405
+  issuecomment-7997465730); the queue manager first (#407); Browser tools
+  off (#405 issuecomment-7996676877).
+- 2026-12-23, the planner: the hook's path match is fixed in PR #409
+  (issues/241 issuecomment-7997138743); no output cap (#405
+  issuecomment-7997095388).
 - 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
   request, fold back; a small template table; 7 GB for now; an
   `owner-queue` build manager; each project owns its CI (issues/401
