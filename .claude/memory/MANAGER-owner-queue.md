@@ -23,31 +23,36 @@ This file stands in for `MANAGER.md` in that read list.
 
 2026-12-23, by session ef55fc6e-261d-4a94-86a4-24e66b44c6d3, named
 **tools-owner-queue-manager**; the lane's first start. Compacts since
-the last clear: 0. Saved in mid-work, not at a prep. Ben invoked
-`session-dispatch` in this session on 2026-12-23; after the next clear he
-types it again. Sizes: this block 107 lines, 4939 bytes
-(budget 300 / 18,000); the read list 32463 bytes, `CLAUDE.md` and
+the last clear: 0. Saved at the prep for a clear, asked by Ben. He
+invoked `session-dispatch` here on 2026-12-23; after the clear he
+types it again. Sizes: this block 121 lines, 5827 bytes
+(budget 300 / 18,000); the read list 33351 bytes, `CLAUDE.md` and
 the role file not counted.
 
-`origin/main`, the main checkout and the live clone are level at
-`9999fd7` (session-dispatch plugin 0.9.0, owner-queue 0.12.4). Start
-check (role file, Start 7): all of it holds; the hand-over is recorded
+`origin/main` is at `ccd5d23` (PR #409). tools-builder-manager pulls the
+main checkout and the live clone to it and sends the heads; read both
+before any dispatch. Start check (role file, Start 7): all of it holds
+but the command, which a clear takes away; the hand-over is recorded
 (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high): one short round is running on Ben's go
-   (issues/111 issuecomment-7997027940). Builder `t111-askplanner` takes
-   `main` in at session-dispatch 0.9.1. Its message gives the new head.
-   Then, there:
-   - one CI read, `check-in-hygiene`, `claude plugin test
-     plugins/owner-queue` and the catalog check, with the branch holding
-     `main`'s newest commit; the plugin.json version line is the only
-     change since the review, or the planner reads again;
-   - **the pytest item waits on Ben's button** (Waiting). The full run at
-     `0ff94d6` hit its time limit (pull/372 issuecomment-7996794893); the
-     planner agrees that CI stands for it (issuecomment-7996910102);
-   - one line to tools-builder-manager, then Ben's merge word by button.
+1. **PR #372** (#111, high): next to merge. Where it stands: pull/372
+   issuecomment-7997647212. Builder `t111-askplanner` was asked to take
+   `main` in at `ccd5d23` and to message this session's name with the new
+   head and CI. **Look first** at the PR's head, its CI and that builder;
+   no message may have arrived across the clear. Then, at the head that
+   holds `main`'s newest commit:
+   - one read of CI and the merge state; `main`'s run on `ccd5d23` green;
+   - the PR's diff against `main` is the one at `0ff94d6`, but for the
+     session-dispatch version line (0.9.1). If so, the review and the
+     planner's read stand;
+   - `check-in-hygiene` over `origin/main..HEAD` in a detached worktree of
+     the head, `claude plugin test plugins/owner-queue`, the catalog
+     check. **No full local run:** Ben, "CI for good" (issues/368
+     issuecomment-7997624638);
+   - post it on the PR, send tools-builder-manager one line, and ask Ben
+     for the merge word by button at that head.
 2. **After PR #372 merges:**
    - the closeout pull of the two checkouts, one manager at a time, with
      the notice before and both heads after to tools-builder-manager,
@@ -59,7 +64,7 @@ check (role file, Start 7): all of it holds; the hand-over is recorded
    - closeout of `t111-askplanner`; what its builder's turn showed for
      #363 goes to tools-builder-manager, who keeps that ticket;
    - one ticket, `Tier: unset`, for the advisories worth later work (F13
-     to F22 of the review);
+     to F22, pull/372 issuecomment-7993006834);
    - tell the planner, who plans #295 again. #334 and #395 stay held.
 3. **#142** (medium, Profile none, venv light): next on `register.tsx`.
    The dispatch keeps Ben's go and the PR his merge word (issues/142
@@ -71,21 +76,27 @@ check (role file, Start 7): all of it holds; the hand-over is recorded
    also closes #354, #225 and #345. Then **#262**'s half in the mod.
 5. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`.
-6. **Beside the line, after PR #372:** #374 (low, no hold: the second
+6. **The rule text for "CI for good"** is the Tools planner's: asked on
+   #368 (issuecomment-7997624638), with whether #368 is still worth
+   building. Read there for its answer.
+7. **Beside the line, after PR #372:** #374 (low, no hold: the second
    trial of #300 may cover it, so read its labels and body first).
-7. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
+8. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
    passes its desktop check, which tools-builder-manager makes.
-8. **The next prep is at 215K tokens,** cleared by 250K (this lane's
+9. **The next prep is at 215K tokens,** cleared by 250K (this lane's
    first brief, from the planner).
 
 ### Waiting
 
-- On Ben, by button in this chat: whether CI stands for the full local run
-  on owner-queue PRs, for good, until #368 or for #372 only. He asked for
-  advice, then for the reason a 90-minute run exists; both are answered.
-  No queue entry is raised by this session.
-- On the builder: PR #372's new head.
-- Coming later for Ben: PR #372's merge word, the go for #142.
+- On Ben: nothing. The merge word for PR #372 is coming later, at its
+  final head, and so is the go for #142. No queue entry is raised by this
+  session.
+- On the builder: PR #372's head that holds `ccd5d23`.
+- On tools-builder-manager: the heads of both checkouts after PR #409.
+  Until they arrive the lane merges and pulls nothing. It was asked to
+  merge nothing more until PR #372 is in, and not to dispatch #368 before
+  the planner's answer; it has not confirmed either.
+- On the planner: Next 6.
 
 ### In flight
 
@@ -95,10 +106,10 @@ check (role file, Start 7): all of it holds; the hand-over is recorded
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `0ff94d6` | takes `main` in, then Green at the new head, then Ben's word |
+| #372 | #111 | `608fc03` (holds `cfccafe`) | takes `ccd5d23` in, then Green there, then Ben's word |
 
-Worktrees of the lane: `t111-askplanner` and this state branch's own. The count of all worktrees is in the
-general manager's file.
+Worktrees of the lane: `t111-askplanner` and this state branch's own. The
+count of all worktrees is in the general manager's file.
 
 **Second-trial dispatches of #300** by this manager: none.
 
@@ -106,8 +117,9 @@ general manager's file.
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file), tools-planner, dff-planner, dff-builder-manager,
-personal-assistant, recovery-and-research.
+file; queue id 52730c8f-3c7c-4632-8812-04b1094cce34), tools-planner, dff-planner, dff-builder-manager,
+personal-assistant, recovery-and-research. After the clear, send
+tools-builder-manager and tools-planner this session's new queue id.
 
 ### Reads and checks due
 
@@ -123,6 +135,8 @@ personal-assistant, recovery-and-research.
   lane (#407).
 - 2026-12-23, Ben by button here: the go for PR #372's round (issues/111
   issuecomment-7997027940).
+- 2026-12-23, Ben here: "CI for good" in place of the full local run on
+  owner-queue PRs (issues/368 issuecomment-7997624638).
 
 ## Reference
 
