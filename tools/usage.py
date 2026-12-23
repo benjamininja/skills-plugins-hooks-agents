@@ -125,7 +125,9 @@ DEFAULT_TAGS = [
 START_UP, MESSAGE_IN, UNTAGGED = "start-up", "message in", "untagged"
 # What may print from the store (#312): words the outputs posted on #258 and #263 show, or
 # that this script names itself. A list grows only from a posted output.
-KNOWN_MODELS = frozenset({"claude-opus-5-5", "claude-fable-5-2", "claude-sonnet-5-5"})
+# The model prints by shape, not from a list, on the owner's choice in #402: the shape holds
+# only a family name and version numbers, so no free text from the store can print.
+MODEL_RE = re.compile(r"claude-(fable|opus|sonnet|haiku)-[0-9]{1,2}(-[0-9]{1,2})?")
 KNOWN_TRIGGERS = frozenset({"manual", "auto"})
 KNOWN_COMPACT_KEYS = frozenset({"trigger", "preTokens", "pre_tokens", "postTokens", "durationMs"})
 KNOWN_SHAPE_KEYS = frozenset({"model", "tools"})
@@ -622,11 +624,13 @@ def count_of(v) -> str:
 
 def short_model(m: str | None) -> str:
     """None (a session with no counted reply) prints as the mark; a model read from the store
-    prints only when known (#325), so the mark's own text stored as a model prints other."""
+    prints only when it has the shape of a model name (#402), so the mark's own text stored as
+    a model prints other."""
     if m is None:
         return NO_REPLIES
-    m = known(m, KNOWN_MODELS)
-    return m[len("claude-"):] if m.startswith("claude-") else m
+    if isinstance(m, str) and MODEL_RE.fullmatch(m):
+        return m[len("claude-"):]
+    return "other"
 
 
 def med(xs) -> float:
