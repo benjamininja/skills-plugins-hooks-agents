@@ -21,24 +21,23 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session db1990f3-e59e-4b90-bdef-d5f634443d29, named
-**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
-the prep for a clear, on the context alarm (215K tokens). Ben invoked
-`session-dispatch` here; after the clear he types it again. Sizes: this
-block 110 lines, 5215 bytes (budget 300 / 18,000); the read list was 29055
-bytes on 2026-12-23, not measured again.
+2026-12-23, by session a7b20232-f302-4f52-8825-0f0e11df6df9, named
+**tools-owner-queue-manager**, after the start-up from a clear. Compacts
+since the last clear: 0. Ben invoked `session-dispatch` in this session.
+Sizes: this block 108 lines, 5056 bytes (budget 300 / 18,000); the read
+list was 29055 bytes on 2026-12-23, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
 (PR #413), and `main`'s CI there is green (run 51371552419). The start
-check holds but for the command, which a clear takes away.
+check holds in full.
 
 ### Next
 
 1. **#142** (medium): builder `t142-writeguard` posted its find-out and is
    idle, waiting (issues/142 issuecomment-7998793736; the manager's check of
    it: issuecomment-7998837717). Five points are with tools-planner since
-   2026-12-23. **Look first** for the ruling on #142: its message may not
-   have arrived across the clear. Then relay the ruling's link to the
+   2026-12-23, asked again at 15:55 UTC because tools-planner had restarted;
+   no ruling was on #142 then. When it is there, relay the ruling's link to the
    builder by SendMessage, or by `resume_plain.ps1` if it is not listed,
    and tell it that `main` is at mod 0.13.1. Its PR gets one full review at
    effort high, CI, the plugin test on a head that holds `main`,
@@ -99,9 +98,8 @@ Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
 file; queue id 28056c53-3643-4be2-8673-5809a4bad9ae), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
-recovery-and-research. This session's queue id went to
-tools-builder-manager, dff-planner and dff-builder-manager by message, and
-to tools-planner by the session's report.
+recovery-and-research. This session's queue id went to the first four by
+message on 2026-12-23.
 
 ### Reads and checks due
 
