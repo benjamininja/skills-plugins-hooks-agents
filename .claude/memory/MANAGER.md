@@ -8,17 +8,17 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, 10:32 local time, by session
+2026-12-23, about 10:55 local time, by session
 6878ab64-6bcc-4223-ae90-72b6d019df3a, named **tools-builder-manager**,
 after its start from a clear. Compacts since the last clear: 0. Ben has
 invoked `session-dispatch` in it. The new queue id was sent to
-dff-builder-manager, dff-planner and tools-owner-queue-manager. No queue
-entry names this session; the queue is empty.
-Sizes: this block 170 lines and 8,910 bytes (budget 300 / 18,000); the
+dff-builder-manager, dff-planner and tools-owner-queue-manager. One
+queue entry names this session (Waiting).
+Sizes: this block 175 lines and 9,142 bytes (budget 300 / 18,000); the
 read list about 42,490 bytes with it, the skill and the role file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
-`d135029` (PR #413, the lane's; session-dispatch plugin 0.9.1). Start check (role
+`ea5ac65` (PR #418; session-dispatch plugin 0.9.1). Start check (role
 file, Start 7): the setup file and the interpreter are present; the
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
@@ -31,7 +31,8 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. CI on `main` at `d135029` passed (run 51371552419).
+1. CI on `main` at `ea5ac65`: run 51387551786, still running at this save.
+   No merge before it has passed.
 2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
    issuecomment-7998607662, corrected in issuecomment-7998947234). The
    dynasty planner was asked for its read again at 10:30; no answer on the
@@ -47,13 +48,12 @@ closeout pull (#407 has the rules).
    first version's mark (`dispatch-heavy`; it is `dispatch-mark` now).
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium): Ben answered (issues/388 issuecomment-8000049501):
-   the upstream descriptions come back, no flag, and a skill writes a file
-   only when asked. Its third audit rates none unsafe and lets all five start
-   (issues/388 issuecomment-8000238840). Next: its PR. It parks again only on something
-   unsafe, or an effect a self-started run can still have.
-   After its merge: an Action for `tools/relink_live.ps1`, and the commit to
-   the Dugout and the dynasty planner and to dugout-standard-docs-manager.
+4. **#388** is merged (PR #418, `ea5ac65`; pull/418) and closed out. Next:
+   Ben's link step (Waiting); then the merge commit goes to the Dugout and
+   the dynasty planner and to dugout-standard-docs-manager.
+   **#416** (medium) is running. Next: its PR. After its merge the manager
+   checks in a role session that the warning comes inside a turn
+   (issues/416 issuecomment-8000954262).
 5. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
@@ -75,7 +75,8 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing, in the queue or by button.
+- On Ben: the queue Action "Link the five new intent skills so every
+  session can use them", Session 6878ab64-6bcc-4223-ae90-72b6d019df3a.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
@@ -86,20 +87,21 @@ closeout pull (#407 has the rules).
 ### In flight
 
 PRs #412 and #414 (Next 2). Three builders, dispatched 2026-12-23; the
-first two from `cf60e83`, waiting on their PRs:
+last two from `cf60e83`, waiting on their PRs:
 
-- **t388-intent,** #388, medium, from `d135029`, session
-  9bf5b9e6-601a-4db3-8402-46169be7867d. Ben's go: issues/388
-  issuecomment-7994459535. 9.7 GB available before the start.
+- **t416-alarm,** #416, medium, from `d135029`, session
+  1c9ea6ca-09c3-48c4-9739-2691e5b16e53. Ben's go: issues/416
+  issuecomment-8000954262.
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
   issuecomment-7993340071.
 - **t353-reprooftext,** #353, low, session
   f202d9ea-2c1f-4e29-89e8-287c7f655270. No word asked: the second trial
-  of #300.
+  of #300. Not in the session list at this save: follow up with
+  `resume_plain.ps1`.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 0;
-locked 4; no readable HEAD 0; refused for another reason 4; outside the
+Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 1;
+locked 3; no readable HEAD 0; refused for another reason 4; outside the
 folder 0. Loose branches: merged 0; open PR 0; tip differs from its
 merged PR's head 0; PR closed without a merge 0; no PR 0; could not be
 checked 0.
@@ -113,7 +115,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-7c9089b2-f849-4af0-87d6-5c0e658d01bf since its last clear), dff-planner,
+48c6f1f6-657c-493c-9ebb-5e264db7213c since its last clear), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
@@ -133,12 +135,15 @@ personal-assistant, recovery-and-research.
   PR #408's and PR #409's full reviews at low, 50,899 and 48,191 (one
   pass each, not in the count);
   PR #412's full review at low, 63,163 (one pass, not in the count);
-  PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407.
+  PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407;
+  PR #418's two passes, 114,129 and 111,500.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #418 merged at `7235082` (`ea5ac65`;
+  pull/418); the go for #416 confirmed (issues/416 issuecomment-8000954262).
 - 2026-12-23, Ben by button here: #388's five skills start on their own as
   designed and write a file only when asked (issues/388
   issuecomment-8000049501). It replaces the narrow trigger of the same day.
