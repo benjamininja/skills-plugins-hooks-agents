@@ -8,19 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 12:50 local time, by session
-c9c663f4-bc5d-400a-bdab-8a25f152435f, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 238,600 tokens).
+2026-12-23, about 13:25 local time, by session
+7630699d-582d-4372-a15b-c1f677d67f9a, named **tools-builder-manager**,
+at its prep for **a clear** (the context alarm: about 216,700 tokens).
 Compacts since the last clear: 0. After the clear Ben
 invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 186 lines and 9839 bytes (budget 300 / 18,000);
-the read list about 45439 bytes with it, the skill and the role file not
-counted.
+Sizes: this block 196 lines and 10759 bytes (budget 300 / 18,000);
+the read list about 24772 bytes with it and `CLAUDE.md`, the skill and the role
+file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
-`be32eef` (PR #414; session-dispatch plugin 0.9.4). Start
+`c65d18c` (PR #423, the lane's; session-dispatch plugin 0.9.4). Start
 check (role file, Start 7): the setup file and the interpreter are
 present; the hand-over is recorded (issues/228 issuecomment-7017901725).
 
@@ -33,21 +33,22 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main` passed at `be32eef`.
+0. CI on `main` passed at `c65d18c`.
 1. **#380:** post the memory figure at each of the first ten dispatches;
    1 of 10 is posted (issues/380 issuecomment-8003507934). The floors are
    tuned once from the ten. A refusal under `-Apply` is still to be seen.
-2. **PR #422 (#420)**, version 0.9.5: reported green at `d639808`; the
-   builder waits. It also changes one version line in
-   tests/test_session_dispatch.py, on the manager's word (issues/420
-   issuecomment-8004113039). Do now: the full review at low, the
-   re-proof, Ben's merge word (a hook), and the planner is told on the PR
-   of the added file. After the merge, one automatic compact recorded on
-   the ticket. Tell tools-planner when it is merged. Then **PR #421** (the
-   planner's, #404), version 0.9.6: the planner takes `main` in after
-   #422 and makes the version pin a floor there (pull/421
-   issuecomment-8004478402); Ben's word at that head, and the merge
-   question names that loosened test.
+2. **PR #422 (#420)**, version 0.9.5: Green at `d639808` (pull/422
+   issuecomment-8005368148), the review has no blocking finding, and **Ben
+   gave the merge word at that head** (pull/422 issuecomment-8005498375).
+   It waits for one thing: the planner's "no breach" on the PR for the
+   version line in tests/test_session_dispatch.py (asked twice by message).
+   When it is there: read Green and `main` again, merge, pull both
+   checkouts with the notices (a hook), close out t420-alarm. Then one line
+   to tools-planner, who takes `main` into **PR #421** (0.9.6; the version
+   pin becomes a floor, pull/421 issuecomment-8004478402). Ben's word at
+   #421's new head, and that question names the loosened test. After the
+   merge of #422, one automatic compact is recorded on #420.
+   The review's four advisories are #425, tier unset, the planner's.
 3. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7, last of the
    three. It has reported: at `8bb176e` only the version pin fails. The
    builder waits to be told to take `main` in, once PR #421 is merged.
@@ -55,10 +56,15 @@ closeout pull (#407 has the rules).
    `--branches` on this repository (the manager runs it and posts the
    count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
-4. **#289's timing table,** first on the hook's file by Ben's button
-   (issues/289 issuecomment-8003962330): the busy table is posted
-   (issuecomment-8004362676). Owed: the same five rows on a quiet
-   machine, when no builder is testing. The planner rules the route.
+4. **#289, step 2** (tier high), the next work on the guard hook's file.
+   The route and the brief: issues/289 issuecomment-8005418659. **Ben's go
+   is given** (issues/289 issuecomment-8005499047), on one condition: the
+   planner first rules how the builder sets the test switch (proposed
+   there: a pytest option in tests/conftest.py). Then dispatch as
+   `t289-starts`, with the two additions that comment names; the dry run
+   passed. At re-proof the manager runs the whole test file with the switch
+   set, and the timing rows on a busy machine. The quiet table is not
+   needed. Two review passes (tier high).
 5. **#368 is not dispatched** before the Tools planner's answer
    (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
    ends the full local run on owner-queue PRs.
@@ -84,13 +90,17 @@ closeout pull (#407 has the rules).
   10acadfb-2a40-4f15-b67c-307671c8ff70): "Two numbers in the user settings
   file: the git guard's limit and the automatic compact" and "Turn off the
   Claude app's Browser tools switch".
-- On the planner: PR #421 after #422; #363's text PR (ruled in issues/363
+- On the planner: the read of PR #422's version line (Next 2); the switch
+  in #289's brief (Next 4); #425's tier; PR #421 after #422; #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936);
   #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge. #363's count is posted (issues/363 issuecomment-7998154262).
+- On dff-planner: which dynasty manager gets the pull notices, now that
+  dff-app-manager and dff-etl-manager run beside an idle
+  dff-builder-manager (asked by message, 2026-12-23).
 - On the builders: each messages the manager by its name,
   tools-builder-manager.
 
@@ -104,11 +114,10 @@ PRs #422 and #421 (Next 2) and #424 (Next 3). Two builders, dispatched 2026-12-2
   0b7a508f-217c-4b26-a460-e67dc2733338. Ben's go: issues/389
   issuecomment-7993340889.
 
-Worktrees (`closeout.py --list`, 2026-12-23, before t389-sweep's
-dispatch): merged and still there 0; no commit of its own 0; unknown 0;
-open PR 1; locked 2 (one is the lane's t392-options); no readable HEAD 0;
-refused for another reason 4; outside the folder 0. Loose branches: 0 in
-every bucket.
+Worktrees (`closeout.py --list`, 2026-12-23, at this prep): merged and
+still there 0; no commit of its own 0; unknown 0; open PR 1; locked 2 (the
+two builders); no readable HEAD 0; refused for another reason 4; outside
+the folder 0. Loose branches: 0 in every bucket.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241 and #353 (all merged) and #420 (running). None went wrong. The first
@@ -120,7 +129,7 @@ Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
 542a76d7-c3fa-4736-94c3-6103c2ae4ffe since its last clear), dff-planner,
-dff-builder-manager, dugout-standard-planner,
+dff-builder-manager, dff-app-manager, dff-etl-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
 
@@ -141,12 +150,15 @@ personal-assistant, recovery-and-research.
   PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407;
   PR #418's two passes, 114,129 and 111,500;
   PR #419's full review at high, 67,324, and its re-check, 52,723 (one
-  pass, not in the count); PR #421's document review, 108,695.
+  pass, not in the count); PR #421's document review, 108,695;
+  PR #422's full review at low, 69,271 (one pass, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: the merge word for PR #422 at `d639808`,
+  and the go for #289's step 2, each on one condition (Next 2 and 4).
 - 2026-12-23, Ben by button here: PR #414 merged at `697ba56` (`be32eef`;
   pull/414 issuecomment-8003450456).
 - 2026-12-23, Ben by button here: PR #419 merged at `80c58f1` (`27eb7a1`;
