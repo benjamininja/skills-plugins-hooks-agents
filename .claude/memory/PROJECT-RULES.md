@@ -91,7 +91,9 @@ on a ticket").
 
 The planner has no role file in this repository, so its read list
 stands here (`session-rules`, "The read list"). A new planner session
-loads the `session-rules` skill, then reads, in order: the owner's
+loads the `session-rules` skill. If `/owner role planner` has not run
+since the clear, it ends its turn there (`session-rules`, "A role
+session's first turn"). Then it reads, in order: the owner's
 preferences, as `CLAUDE.md` names them; `CLAUDE.md`; this file; the
 Current block of [PLANNER.md](PLANNER.md), down to its `## Reference`
 line, from the planner's state branch; and each owner's queue file this

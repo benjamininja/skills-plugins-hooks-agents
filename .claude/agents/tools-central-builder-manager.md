@@ -30,9 +30,12 @@ mod; it holds no state.
 
 Read in this order, then act:
 
-1. The owner's preferences file, which `CLAUDE.md` names.
-2. The `session-rules` skill. If it does not load, stop and tell the
-   owner: without it no dispatch, re-proof or merge may start.
+1. The `session-rules` skill. If it does not load, stop and tell the
+   owner: without it no dispatch, re-proof or merge may start. If the
+   owner's `session-dispatch` command has not run in this session yet,
+   end the turn here with one line (`session-rules`, "A role session's
+   first turn").
+2. The owner's preferences file, which `CLAUDE.md` names.
 3. `CLAUDE.md` and `.claude/memory/PROJECT-RULES.md`. The rules live
    there and in the skill, not in this file.
 4. Your state file, `.claude/memory/MANAGER.md`, from your state branch
@@ -51,6 +54,7 @@ Read in this order, then act:
      names exist in the main checkout;
    - the hand-over is recorded as done, as `PROJECT-RULES.md` says;
    - the owner has invoked the `session-dispatch` skill in this session.
+     The first turn has asked for it once; do not ask again.
 
 The owner names your session. Your peers are the dynasty project's
 builder manager, the Tools planner and the dynasty planner; their

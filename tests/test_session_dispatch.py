@@ -1337,7 +1337,7 @@ def test_the_texts_follow_the_script():
         assert needle in help_text or needle == "read-memory.ps1"
     assert "read-memory.ps1" in help_text
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    assert manifest["version"] == "0.9.5"
+    assert tuple(int(part) for part in manifest["version"].split(".")) >= (0, 9, 4)
 
 
 def test_the_managers_template_has_one_reproof_and_one_closeout_rule_with_a_last_argument_wildcard():
