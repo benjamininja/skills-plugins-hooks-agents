@@ -13,8 +13,8 @@ this file is state. History is git's.
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
 he invokes it again. tools-planner, dff-planner and dff-builder-manager
 have this queue id. Saved at a prep for **a clear**, on Ben's word.
-Sizes: this block 149 lines, 7610 bytes (budget 300 / 18,000);
-the read list 37625 bytes.
+Sizes: this block 151 lines, 7770 bytes (budget 300 / 18,000);
+the read list 37785 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -25,9 +25,10 @@ is recorded (issues/228 issuecomment-7017901725).
 
 1. **PR #372** (#111, high): the round is over at `8c8793c`: F11 and F12
    closed, F10 upheld in part (an empty or cut-off read drops an open
-   request; pull/372 issuecomment-7993322957). The builder has it. On its
-   answer, at the new head: check F10's done condition, hygiene, CI, the
-   full `tools/reproof.py` from the live clone (ask the dynasty manager
+   request; pull/372 issuecomment-7993322957). The builder answered it as
+   fixed at `0ff94d6` (issuecomment-7993412680); nothing is checked at
+   that head yet. **Do this first:** check F10's done condition in the
+   diff `8c8793c..0ff94d6`, hygiene, CI, the full `tools/reproof.py` from the live clone (ask the dynasty manager
    again first; the run at `8c8793c` was stopped, no result), the dynasty
    planner's read, Ben's merge word. After the merge:
    closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
@@ -39,8 +40,8 @@ is recorded (issues/228 issuecomment-7017901725).
    read (issuecomment-7993366712): bash, 0.23 to 0.55 s an event. One
    denied call of it is parked (Waiting). The start line of this session
    is stored plain (issuecomment-7993370642); whether the brief gains a
-   line for a wrapped one is the planner's. On its report: one review at high (two if 600
-   lines or more), hygiene, Ben's merge word (it adds a hook). After its
+   line for a wrapped one is the planner's. On its report:
+   one review at high (two if 600 lines or more), hygiene, Ben's merge word (it adds a hook). After its
    merge: the desktop check in the ticket's Proof.
 3. The version line in session-dispatch's `plugin.json`: of #372 and
    #400, the second to merge bumps again.
@@ -95,7 +96,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `8c8793c` | the builder's fix for what is left of F10 |
+| #372 | #111 | `0ff94d6` | the manager's check of F10's fix, then CI and the full re-proof |
 
 PR #399 (#373) is merged and its builder closed out.
 
