@@ -19,16 +19,17 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 16:36 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
+2026-12-23, 16:38 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
 Compacts since its last clear: 2 (automatic, 16:04 and 16:34 UTC). The
-boundary is a clear. The Current block is 299 lines and 17503 bytes (budget 300 / 18,000).
+boundary is a clear. The Current block is 299 lines and 17573 bytes (budget 300 / 18,000).
 
 ### Next
 
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First, #417's text PR, approved by Ben ("Short first turn"):** the text
+- **First, the trial clear of tools-builder-manager** ("Beside it", below).
+- **Then #417's text PR, approved by Ben ("Short first turn"):** the text
   is on the ticket. Version 0.9.2, as in PR #412; one bump after that
   merges. Document review, then Ben's merge word.
 - **Beside it: a session must notice a command Ben typed and make room for
@@ -89,12 +90,12 @@ items below stand as of 2026-11-29 and are read through them.
   floor for opening a manager is 7 GB available.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial waits for a manager's "ready"** (tools-builder-manager said
-    so at 16:28 UTC, pushed at `195f73b`; Ben may clear it himself). Then:
-    check the head, clear it with the app's clear tool (refused while the
-    session is pinned, open on screen or busy), send its start line, check
-    its size, its read list and its builders, post on #391
-    (issuecomment-7993601784). Ben's `session-dispatch` word carries over.
+  - **The trial is due:** tools-builder-manager is ready (`195f73b`) and
+    takes no new work, unless Ben has cleared it himself. Check the head,
+    clear it with the app's clear tool (refused while it is pinned, open on
+    screen or busy), send its start line, check its size, read list and
+    builders, post on #391 (issuecomment-7993601784). Ben's word carries
+    over. tools-owner-queue-manager is ready too (`c96275f`).
   - **#404 (owner-led): the rule PR,** after the trial and #401, ahead of
     6a. It also needs two lines by Ben's hand: in his preferences file (he
     types every compact and clear) and in his root `CLAUDE.md` (it says to
@@ -254,8 +255,7 @@ This file holds names only. A name missing from the agent list is not
 proof that its session has ended (#356).
 
 Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager,
-personal-assistant, dff-planner,
-dff-builder-manager, dugout-standard-planner,
+personal-assistant, dff-planner, dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 dugout-standard-builder-manager, recovery-and-research.
 
