@@ -22,21 +22,31 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session a7b20232-f302-4f52-8825-0f0e11df6df9, named
-**tools-owner-queue-manager**, after #111 closed. Compacts
-since the last clear: 0. Ben invoked `session-dispatch` in this session.
-Sizes: this block 104 lines, 4723 bytes (budget 300 / 18,000); the read
-list was 29055 bytes on 2026-12-23, not measured again.
+**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
+the prep for a clear, on the context alarm (255K tokens). Ben invoked
+`session-dispatch` here; after the clear he types it again. Sizes: this
+block 114 lines, 5633 bytes (budget 300 / 18,000); the read list 29704 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
 (PR #413), and `main`'s CI there is green (run 51371552419). The start
-check holds in full.
+check holds but for the command, which a clear takes away.
 
 ### Next
 
-1. **#142** (medium): PR #415, head `452953d`, CI green by the builder's
-   report. Now the re-proof: one full review at effort high, the plugin
-   test on the merged tree, `check-in-hygiene`, then Ben's merge word by
-   button. No full local run ("CI for good", issues/368
+1. **#142** (medium), PR #415, reviewed at `452953d`: two cold passes, two
+   blocking findings upheld, F1 and F2 (pull/415 issuecomment-8000000003).
+   Builder `t142-writeguard` stopped at its context limit before the round.
+   **First:** a fresh builder on the branch `worktree-t142-writeguard` at
+   `452953d`, medium, Profile none, venv light; task and pointers in
+   issues/142 issuecomment-8000044994. Close out the stopped session's
+   hold on the worktree first if the script asks for it (`dispatch.md`),
+   dry run, then Ben's go by button. After its answer: a fresh `pr-code-reviewer`
+   re-checks F1 and F2 only; the manager rules; the plugin test on a clean
+   export of the new head, `check-in-hygiene`, CI; the re-proof table on the
+   PR (the one at `452953d`: pull/415 issuecomment-7999899438); Ben's merge
+   word by button. F6 is a design question with tools-planner, advisory. If
+   the builder says F2 needs a new place in the pane, that goes to
+   tools-planner too. No full local run ("CI for good", issues/368
    issuecomment-7997624638). At closeout, two untracked scratch tests stand
    in the builder's worktree (probe142 and zz142); they are not in the PR.
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
@@ -57,9 +67,9 @@ check holds in full.
 
 ### Waiting
 
-- On Ben: `/owner role planner` in tools-planner, if it did not take (Next 5); no queue entry and
-  no open button of this lane.
-- On the planner: the rule text for "CI for good" and #368's future
+- On Ben: `/owner role planner` in tools-planner, if it did not take
+  (Next 5). No queue entry and no open button of this lane.
+- On the planner: F6 of PR #415; the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #411's tier and place; #295 planned
   again. All sent on 2026-12-23.
 - Nothing on tools-builder-manager: it was told the pull line is free. Its
@@ -70,10 +80,9 @@ check holds in full.
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t142-writeguard` | ded6b471-8021-4290-901e-724c52a3c162 | #142 | medium, cap 80 | `cf60e83` |
+| `t142-writeguard` | ded6b471-8021-4290-901e-724c52a3c162 | #142 | medium, cap 80; stopped, not closed out | `cf60e83` |
 
-PR #415 (#142) is open at `452953d`, at the re-proof. `t374-placeholder` is closed out (worktree,
-branch and session removed).
+PR #415 (#142) is open at `452953d`, in the review round.
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
 locked 3 (running builders, one of them the lane's), refused for another
@@ -87,10 +96,11 @@ merged as PR #413; nothing went wrong.
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file; queue id b6618c62-9588-43ee-8df5-ccb2bd90ee1a), tools-planner,
+file; queue id 0fc2474a-0bc5-4634-8a48-77a61a45efa0), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
 recovery-and-research. This session's queue id went to the first four by
-message on 2026-12-23.
+message on 2026-12-23. tools-builder-manager merges and pulls nothing until
+Ben has invoked `session-dispatch` in its new session.
 
 ### Reads and checks due
 
@@ -130,6 +140,8 @@ message on 2026-12-23.
   `EnterWorktree` with that worktree's path. A worktree made by
   `git worktree add` alone is refused. While inside it, git in the main
   checkout or another worktree is refused: `ExitWorktree` with keep first.
+- A command that must run inside a builder's worktree goes in a subshell,
+  `( cd <worktree> && ... )`. A plain `cd` moves the whole session there.
 - The lane's files: `plugins/owner-queue/` and its tests. Every other
   file is the general manager's.
 - The mod's version stands in three places: `plugin.json`, `VERSION` in
