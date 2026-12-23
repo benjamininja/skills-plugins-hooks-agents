@@ -46,10 +46,9 @@ closeout pull (#407 has the rules).
    `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium) is running (In flight). Parked on Ben's Action in the
-   queue (the vendor tool's `--apply`; issues/388 issuecomment-7999015628).
-   When it ran: message t388-intent to go on with step 3. Then the Decision
-   after the audit.
+4. **#388** (medium) is running (In flight). Ben ran the download; the
+   builder was told at 09:57 to go on with step 3. Next: its Decision after
+   the safety audit, into the queue.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
@@ -73,9 +72,7 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben, in the queue: the Action "#388: download the five intent skills
-  into the builder's worktree", `Session:`
-  28056c53-3643-4be2-8673-5809a4bad9ae.
+- On Ben: nothing, in the queue or by button.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
