@@ -8,16 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 10:55 local time, by session
-6878ab64-6bcc-4223-ae90-72b6d019df3a, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 243,300 tokens).
-Compacts since the last clear: 0. After the clear Ben invokes
-`session-dispatch` again and the new queue id goes to the same peers. Ben had
-invoked `session-dispatch` in it. The new queue id was sent to
+2026-12-23, about 11:20 local time, by session
+f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969, named **tools-builder-manager**,
+started by a clear. Compacts since the last clear: 0. Ben has invoked
+`session-dispatch` in it. The new queue id was sent to
 dff-builder-manager, dff-planner and tools-owner-queue-manager. One
 queue entry names this session (Waiting).
-Sizes: this block 178 lines and 9,334 bytes (budget 300 / 18,000); the
-read list about 42,910 bytes with it, the skill and the role file not counted.
+Sizes at the last prep: this block 178 lines and 9,334 bytes (budget
+300 / 18,000); the read list about 42,910 bytes with it, the skill and
+the role file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
 `ea5ac65` (PR #418; session-dispatch plugin 0.9.1). Start check (role
@@ -33,13 +32,15 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. CI on `main` at `ea5ac65`: run 51387551786, still running at this save.
-   Read it first: no merge before it has passed, and its watch ended with
-   the clear.
+1. **PR #419 (#416)** went back to its builder at `0b24c50`: F1 blocking,
+   upheld; F2 asked for in the same commit (pull/419
+   issuecomment-8001499881). Next: its answer and new head, a fresh
+   re-check of F1, the re-proof, then Ben's merge word (a hook). `main`'s
+   CI at `ea5ac65` passed (run 51387551786).
 2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
    issuecomment-7998607662, corrected in issuecomment-7998947234). The
-   dynasty planner was asked for its read again at 10:30; no answer on the
-   PR at this save.
+   dynasty planner was asked for its read a third time at about 11:05; no
+   answer on the PR at this save.
    Next: its answer, then Ben's merge word by button.
    **PR #414 (#380)** at `63c9a86` is Green; F1, F2, F3 and N1 are closed
    (pull/414 issuecomment-8000142482). Next: the reads of the dynasty and
@@ -54,9 +55,9 @@ closeout pull (#407 has the rules).
 4. **#388** is merged (PR #418, `ea5ac65`; pull/418) and closed out. Next:
    Ben's link step (Waiting); then the merge commit goes to the Dugout and
    the dynasty planner and to dugout-standard-docs-manager.
-   **#416** (medium) is running. Next: its PR. After its merge the manager
-   checks in a role session that the warning comes inside a turn
-   (issues/416 issuecomment-8000954262).
+   After #416's merge the manager checks in a role session that the warning
+   comes inside a turn (issues/416 issuecomment-8000954262), and in one
+   subagent batch whether the input carries `agent_id` (pull/419).
 5. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
@@ -79,7 +80,7 @@ closeout pull (#407 has the rules).
 ### Waiting
 
 - On Ben: the queue Action "Link the five new intent skills so every
-  session can use them", Session 6878ab64-6bcc-4223-ae90-72b6d019df3a.
+  session can use them", Session f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
@@ -89,7 +90,7 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PRs #412 and #414 (Next 2). Three builders, dispatched 2026-12-23; the
+PRs #412 and #414 (Next 2) and #419 (Next 1). Three builders, dispatched 2026-12-23; the
 last two from `cf60e83`, waiting on their PRs:
 
 - **t416-alarm,** #416, medium, from `d135029`, session
@@ -139,7 +140,8 @@ personal-assistant, recovery-and-research.
   pass each, not in the count);
   PR #412's full review at low, 63,163 (one pass, not in the count);
   PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407;
-  PR #418's two passes, 114,129 and 111,500.
+  PR #418's two passes, 114,129 and 111,500;
+  PR #419's full review at high, 67,324 (one pass, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
