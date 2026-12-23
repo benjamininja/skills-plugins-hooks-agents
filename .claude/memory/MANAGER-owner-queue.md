@@ -22,19 +22,21 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 419893b9-0f60-4516-a63b-cd296c82169f, named
-**tools-owner-queue-manager**, after the dispatch of #392. Compacts since the
+**tools-owner-queue-manager**, with #392's plan posted. Compacts since the
 last clear: 0. Ben has invoked `session-dispatch` in this session. Sizes: this
-block 114 lines, 5385 bytes (budget 300 / 18,000).
+block 116 lines, 5508 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
 `27eb7a1` (PR #419), with `main`'s CI green there (run 51399397479).
 
 ### Next
 
-1. **#392** (medium): **the builder runs part 1, its plan** (In flight). When
-   its message comes: send the plan's link to tools-planner for the read,
-   relay the answer to the builder with its link, and it builds. Then
-   re-proof, the code review and Ben's merge word.
+1. **#392** (medium): **waits for the planner's read of the builder's plan**
+   (plan: issues/392 issuecomment-8003186076; this manager's notes:
+   issuecomment-8003231721). It is the first read of the cleared
+   tools-planner's next session. When the rulings are on #392, send the
+   builder their link; it then builds. Then re-proof, the code review and
+   Ben's merge word.
 2. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
    corrected in issuecomment-7992535504 and issuecomment-7993602965); its PR
    also closes #354, #225 and #345. F15 and F22 of #411 moved here. Then
@@ -53,14 +55,14 @@ At this save `main`, the main checkout and the live clone stood level at
 
 - On Ben: nothing. No queue entry and no open button of this lane.
 - On the planner: the rule text for "CI for good" and #368's future
-  (issues/368 issuecomment-7997624638). Later, its read of #392's plan.
+  (issues/368 issuecomment-7997624638), and its read of #392's plan.
 
 ### In flight
 
 **`t392-options`**, #392: medium, Profile none, venv light, session
 c2c493ec-435c-4bc3-9f7e-692cd23c9547, on `worktree-t392-options` from
-`27eb7a1`, dispatched 2026-12-23 (issues/392 issuecomment-8003137230). It
-stops after its plan. No open PR of this lane.
+`27eb7a1`, dispatched 2026-12-23 (issues/392 issuecomment-8003137230). Its
+plan is posted; it is idle until the rulings. No open PR of this lane.
 
 The remote branch `worktree-t142-writeguard` still stands; remote branches of
 merged PRs are #389's sweep.
