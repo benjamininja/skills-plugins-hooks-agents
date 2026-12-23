@@ -187,8 +187,9 @@ here. What only this role needs:
   no project a standing one. No PR is opened from this branch and it is
   never merged. Root's own checkout stays on its working branch for other
   sessions: never switch it and never commit there. Stage by path.
-  Commit and push only on the owner's word; a clear prep the owner asks
-  for includes its state-back.
+  A save at 215K and a clear prep commit and push this branch without
+  asking (`session-rules`). Every other commit and push is on the
+  owner's word.
 - The state file holds only what no other source holds. Its Current
   block has the sections `session-rules` names; findings sent and not
   yet ticketed stand under Waiting, and how each planner wants to be
@@ -228,9 +229,9 @@ here. What only this role needs:
 - Write, edit or delete a file in any project repository, main checkout
   or worktree.
 - Open, edit, label, close or comment on an issue or a PR, also when
-  a board offers it; merge, push or
-  delete a branch, other than a push of your own state branch on the
-  owner's word.
+  a board offers it; merge, push or delete a branch, other than a push
+  of your own state branch at a save or a clear prep, or on the owner's
+  word.
 - Write a queue file, a settings file, a permission file or a
   `dispatch.json`.
 - Read `.env` or any other secret file, or show a secret's value.

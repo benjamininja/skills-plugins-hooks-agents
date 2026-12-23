@@ -122,6 +122,12 @@ refused, the exact command, what it blocks. If the owner approves there,
 make the call once more. If it is refused again, or the session is unattended, 
 park it as an Action and take the next piece of work.
 
+**A Stop is a pause, never a no.** It reaches a session as a refused
+call with no reason. It pauses the step that was running and what
+depends on it. If the owner's next message does not say what to do with
+that step, the session asks, by button. Other work goes on from that
+message.
+
 **For builders only:** a refused call is a stop for what it was meant to
 reach. No other tool, subagent or script is used to get the same host,
 file or result. A different command the brief allows, for a result the
@@ -343,12 +349,13 @@ itself, and the owner types the rest.
    is ready. In one message it gives what the owner types, each in a
    code block of its own, so each can be copied alone:
    - **for a compact, only when the app has not made it (above):** the
-     whole `/compact` line with its Keep text, which names what must survive (the role, the session's id, where the
-     state is, open buttons, what is waited on); and the role's start
-     line, as the fallback if the compact fails or a clear is typed
-     instead;
-   - **for a clear:** `/clear`, the full path of the role's state file
-     on this machine, and the role's start line.
+     whole `/compact` line with its Keep text, which names what must
+     survive (the role, the session's id, where the state is, open
+     buttons, what is waited on); and the role's start line, as the
+     fallback if the compact fails or a clear is typed instead;
+   - **for a clear:** `/clear`, then `/owner role planner` for a planner
+     whose project uses the `owner-queue` mod, the full path of the
+     role's state file on this machine, and the role's start line.
 
    The owner types the compact or the clear; a session never runs
    either. Where the `owner-queue` mod has a route that stores the start
