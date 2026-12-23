@@ -10,17 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-23, before a clear. Read "Since the rebuild" under
-Next first: it overrides the older items.
+Last state-back: 2026-12-23, the save at 215K; the session goes on. Read
+"Since the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, 19:13 UTC, by session e07f801a-02be-4d3e-ae96-3ca81c72231a.
-Compacts since its last clear: 0. Boundary: a clear, by the alarm at 220K.
-The Current block is 284 lines and 17179 bytes (budget 300 / 18,000); the
-read list is 41250 bytes with it.
+2026-12-23, 19:26 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
+Compacts since its last clear: 0. This is its first save at 215K: one compact
+by the app comes next, then a clear.
+The Current block is 280 lines and 16914 bytes (budget 300 / 18,000); the
+read list is about 41,300 bytes with it.
 
 ### Next
 
@@ -28,15 +29,11 @@ read list is 41250 bytes with it.
 
 - **At the start:** if `/owner role planner` has not run since the clear,
   end the turn at this line so that it can (#405 issuecomment-8000365536).
-- **PR #421, the text of Ben's trial,** open at `12702b4`, worktree
-  `trial-404`. It waits for PR #422 (#420, plugin 0.9.5), green at `d639808`
-  and at Ben's merge word. **Next,** when that is merged: take `main` in (only
-  the version line should conflict), make the pin in
-  `tests/test_session_dispatch.py` a floor (pull/421
-  issuecomment-8004478402), push, tell the tools manager. Then Ben's merge
-  word, with F4 (the assistant pushes its own state unasked at a save) and
-  the loosened test named. Then PR #424 (#389) takes `main` in, and each
-  planner gets one line.
+- **PR #421, the text of Ben's trial,** is at `392f94c` with `main` in
+  (PR #422 is merged). It is with the tools manager: the re-proof, then Ben's
+  merge word, with the three points of pull/421 issuecomment-8005838539.
+  **Next,** when it is merged: PR #424 (#389) takes `main` in, each planner
+  gets one line, and the worktree `trial-404` can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts begins when PR #421 has merged.
 - **Ben's two settings numbers** (lines 73 and 172 of his user settings
@@ -83,8 +80,6 @@ read list is 41250 bytes with it.
   replaced without a word, and #142's two leftovers
   (issuecomment-8002569138).
   - #295: plan it again. Send the assistant the new Featured list.
-  - #368: the "CI for good" rule text and the ticket's future (issues/368
-    issuecomment-7997624638).
 - **The memory measurement (#379, issuecomment-7995920147).** The sampler
   stops by itself on 2026-12-24 at 00:16 UTC; its file: the memory note
   `memory-sampler-2026-12-23`. Then the peak per role and per test run on
@@ -129,10 +124,10 @@ read list is 41250 bytes with it.
 2. **#351's build (high): the way in and the claim.** Brief issues/351
    issuecomment-7256996313, with every later planner comment there. Its PR
    closes #351, #354, #225, #345 and #395. The queue manager asks Ben's go.
-3. **#368 (medium): `reproof.py`'s pytest item hits its 5400 s
-   limit.** Ben's go is on it; the manager dispatches once at most two
-   builders are testing, after #289's timings (issuecomment-7258669765):
-   a find-out, Ben's button, then the build, before #167 (same file).
+3. **#368 (low, ruled 2026-12-23):** `reproof.py` drops its pytest step;
+   plan and brief in its body, and its PR closes #167. **Left for the
+   planner:** the rule text in the next text PR (`PROJECT-RULES.md` and the
+   tools manager's role file: one full test run at a time goes).
 4. **The one-writer line on the hook's file**
    (`hooks/git-guardrails/block-dangerous-git.sh`; issues/295
    issuecomment-7257522316): #289 step 2 (ruled, with its brief:
@@ -207,8 +202,7 @@ read list is 41250 bytes with it.
     goes in GHSA-rmcm-hp7c-7x2x. The dynasty planner's pointer is
     dynasty #564 issuecomment-7239843007; no date yet. No detail of an
     open gap goes on a public record.
-17. The ADR index sentence; #167 (it changes `tools/reproof.py`, so it
-    keeps Ben's word).
+17. The ADR index sentence.
 
 **Rules learned, kept.** A ruling that only narrows what is written, in
 the safe direction, is the planner's; a choice with two defensible
@@ -222,17 +216,16 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: two Actions, both with `Session:` 10acadfb-2a40-4f15-b67c-307671c8ff70
-  (an ended session; the mod moves no desktop session's entries, #354):
-  "Two numbers in the user settings file: the git guard's limit and the
-  automatic compact" and "Turn off the Claude app's Browser tools switch".
-  Give the tools manager the new id with the next message it gets.
-- Coming for Ben: the plan gate of the reading rule; his merge word on PR #422,
-  #421 and #424; the go for #289 step 2 and #351, asked by the managers;
+- On Ben: two Actions, "Two numbers in the user settings file: the git
+  guard's limit and the automatic compact" and "Turn off the Claude app's
+  Browser tools switch". The tools manager re-keys both to this session's id
+  (asked 19:26 UTC); after a clear give it the new id (#354).
+- Coming for Ben: the plan gate of the reading rule; his merge word on PR #421
+  and #424, asked by the manager;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
-- On the tools manager: PR #422's merge, then one line here; PR #424; #289
-  step 2; #368's timings. On the queue manager: #351's build.
+- On the tools manager: PR #421, PR #424, #289 step 2 (Ben's go is given),
+  #368. On the queue manager: #351's build, running.
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
@@ -258,6 +251,8 @@ across a clear; the other managers are in the app's session list.
   2026-12-21 to 2027-01-04; post on #262 beside #258's baseline (by
   role, split by model; clears, compacts and replies per role per
   day); then one button to Ben on the model only (#405).
+- 2027-01-04: Ben's answer to that count goes into the rule and the alarm in
+  one PR, with #425's four findings (held until then).
 - 2027-01-04: also the 215K line of #391, from the same run, split at the
   day the new rule starts; builders counted too (#402 is merged).
   Then lift #403.
@@ -265,12 +260,13 @@ across a clear; the other managers are in the app's session list.
   manager the one line its brief names.
 - When #289 step 2's PR merges: lift #200.
 - When #295's PR merges: tell the dynasty planner (Next 16).
-- When #368's times are posted: Ben's button on the limit.
 - When a head of a one-writer line changes: send the assistant the new
   Featured list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: #368 drops the pytest step (issuecomment-8005836336);
+  #425 waits for 2027-01-04 (issuecomment-8005837066).
 - 2026-12-23, Ben: the reading rule's PR before the lanes, #323's figures on
   2027-01-04 (#405 issuecomment-8005262215); `project-memory-template` keeps
   only its hook (#410 issuecomment-8005265081).
