@@ -19,9 +19,9 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 16:40 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
+2026-12-23, 16:42 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
 Compacts since its last clear: 2 (automatic, 16:04 and 16:34 UTC). The
-boundary is a clear. The Current block is 299 lines and 17655 bytes (budget 300 / 18,000).
+boundary is a clear. The Current block is 299 lines and 17656 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -30,8 +30,8 @@ boundary is a clear. The Current block is 299 lines and 17655 bytes (budget 300 
 - **At the start:** if `/owner role planner` has not run since the clear,
   end the turn at this line so that it can (#405 issuecomment-8000365536).
 - **First, one button to Ben:** he took back the dynasty planner's self-clear
-  (same record). Does that hold for this planner too, and does the trial
-  clear of tools-builder-manager ("Beside it", below) still stand?
+  (same record). Does that hold for this planner too, and does the trial, in
+  which this planner clears a manager ("Beside it", below), still stand?
 - **Then #417's text PR, approved by Ben ("Short first turn"):** the text
   is on the ticket. Version 0.9.2, as in PR #412; one bump after that
   merges. Document review, then Ben's merge word.
@@ -41,11 +41,11 @@ boundary is a clear. The Current block is 299 lines and 17655 bytes (budget 300 
   trace a hook can read, but few do (#417, "Found after Ben's answer"):
   settle that, then ask him by button whether #416 takes it in. Widen
   nothing he approved without his word.
-- **#416 (medium), the alarm after every step:** Ben's go is on it. Tell the
-  tools manager in one line after its restart.
-- **Ben's two hand steps** (in chat, open at the save): `autoCompactWindow`
-  to 400000, and the app's Browser tools switch off (#405). Check both at
-  the start; an open one goes to the tools manager as an Action.
+- **#416 (medium), the alarm after every step:** Ben's go is on it. The tools
+  manager was told at 16:41 UTC.
+- **Ben's hand steps:** he set the automatic compact to 400K for Opus 5.6 at
+  16:40 UTC (the general `autoCompactWindow` is still 300000). Open: the
+  app's Browser tools switch off (#405); as an Action if not done.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`,
   two messages from other sessions that are not ruled on yet.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
@@ -93,13 +93,13 @@ boundary is a clear. The Current block is 299 lines and 17655 bytes (budget 300 
   floor for opening a manager is 7 GB available.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial, once Ben has said so:** tools-builder-manager is ready
-    (`195f73b`) and takes no new work, unless he has cleared it himself.
-    Check the head, clear it with the app's clear tool (refused while it is
+  - **The trial, once Ben has said so, at a manager's next "ready".** He
+    cleared tools-builder-manager himself at 16:29 UTC;
+    tools-owner-queue-manager stood ready at 16:34 UTC (`c96275f`). Check
+    the head, clear it with the app's clear tool (refused while it is
     pinned, open on screen or busy), send its start line in the same step,
     check its size, read list and builders, post on #391
-    (issuecomment-7993601784). tools-owner-queue-manager is ready too
-    (`c96275f`).
+    (issuecomment-7993601784).
   - **#404 (owner-led): the rule PR,** after the trial and #401, ahead of
     6a. Held in it: rule 2's planner that clears itself (the button above).
     To solve there: another session's message can reach a cleared chat before
@@ -244,7 +244,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: his two hand steps (Next, above). The planning
+- On Ben: the Browser tools switch (Next, above). The planning
   talk and #410's button (Next 1 and 3) are the planner's to start.
 - Coming for Ben: #323's button; 6a's plan gate; the goes for #351 and
   #392, and #389's first delete run; the 2027-01-04 buttons (#300, #262).
