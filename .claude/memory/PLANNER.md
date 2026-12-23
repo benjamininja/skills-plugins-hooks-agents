@@ -19,9 +19,10 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, by session fa4936e7-49b3-43ec-b6dd-1423f06bc130. It has not
-compacted since its clear.
-The Current block is 267 lines and about 15,166 bytes (budget 300 / 18,000).
+2026-12-23, by session fa4936e7-49b3-43ec-b6dd-1423f06bc130, before a
+compact Ben asked for, to keep the lane talk. No compact since its clear
+before this one, so the next boundary after it is a clear.
+The Current block is 277 lines and about 15,760 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -31,24 +32,30 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First: #401 (owner-led), the lanes text PR.** Ben, 2026-12-23: "#401
-  first"; then #404, then 6a. Design: issues/398 issuecomment-7992425143.
-  Checked before the gate, with three findings:
-  issues/401 issuecomment-7994460259. Dynasty's ready lanes are in
-  issuecomment-7994425115. **Now at Ben's plan gate, in the planner's
-  chat:** first two buttons (one PR or two; this repository's lanes), then
-  the plan. No file is edited before his yes. PR #372 changes `parking.md`
-  and the plugin's version line, PR #406 the version line too.
+- **First: #401 (owner-led). An open talk with Ben, in plan mode: finish it
+  first.** Everything is in issues/401 issuecomment-7994711772: his answers,
+  the evidence, two draft tables (which constraint a manager solves; one
+  mechanism with three uses: general, area, build), and how the reviewer
+  fits. Design: issues/398 issuecomment-7992425143. Checks:
+  issues/401 issuecomment-7994460259. The steps:
+  1. Read the dynasty and Dugout Standard planners' answers on #401 (asked
+     2026-12-23).
+  2. Take the draft, with their answers, back to Ben: which uses, the
+     "three tickets" setting, and a line for the merge wait where a project
+     has no CI. One button per open choice.
+  3. Then the plan for PR one, for his gate. No file is edited before it.
+  Decided: two PRs. PR one is the lanes, the merge wait, the dispatch line
+  a manager posts, #232's leftovers and a new ADR (0021), as a reference
+  file. PR two is who writes the queue, after #142.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial is due now.** The tools manager is prepared (head `a3270e0`)
-    and waits for the end of PR #372's re-proof, started 07:07 local on
-    2026-12-23; a clear would stop it. It then sends "ready" with a new
-    head. Check that head with `git ls-remote`, clear it with the app's
-    clear tool, send its start line, check its size, its read list and its
-    builders, post on #391 (issuecomment-7993601784). Nobody clears it
-    before "ready". Ben's `session-dispatch` word carries over.
-    After the trial, this planner's own clear is restarted by that manager.
+  - **The trial waits for the tools manager's "ready".** It was cleared on
+    2026-12-23 and is far from 215K (its head `29e54e4`), so none is due
+    yet. On "ready": check the head with `git ls-remote`, clear it with the
+    app's clear tool, send its start line, check its size, its read list and
+    its builders, post on #391 (issuecomment-7993601784). Nobody clears it
+    before "ready". Ben's `session-dispatch` word carries over. After the
+    trial, this planner's own clear is restarted by that manager.
   - **#404 (owner-led): the rule PR,** after the trial and #401, ahead of
     6a. First
     #323's figures to Ben, and a read of #363's stop check. It also needs
@@ -59,10 +66,10 @@ items below stand as of 2026-11-29 and are read through them.
 - **Start-up size:** Ben set a ceiling of 90K at a role's first reply
   (#396, 2026-12-23). The rule line goes in #404's PR; the assistant has it
   for the report due 2026-12-30.
-- **#388 (medium): route and brief are posted** (issues/388
-  issuecomment-7994395497), and the manager is told; it asks Ben's go. Two
-  parks inside: Ben runs the vendor tool in the builder's worktree, then
-  chooses which skills stay. After the merge: the link Action.
+- **#388 (medium):** brief at issues/388 issuecomment-7994395497; Ben's go
+  is given (issuecomment-7994459535). It starts when PR #372's full run
+  ends. Two parks inside: Ben runs the vendor tool in the builder's
+  worktree, then chooses which skills stay. After the merge: the link Action.
 - **#402 (low):** `usage.py` prints a model by the shape of its name; the
   body is ready and Ben's go is given (issues/402 issuecomment-7993976725).
   The manager starts it after PR #372's full run; merged before 2027-01-04.
@@ -215,13 +222,13 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: #401's buttons and plan, in this chat. The queue is empty (read
-  2026-12-23); #400's Node script stays refused (issues/400
-  issuecomment-7993977506).
+- On Ben: the lane talk on #401, in this chat. The queue is empty (read
+  2026-12-23).
+- On the dynasty and Dugout Standard planners: their read of #401's draft.
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
   assistant asks; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #372's re-proof; the go for #388; #289's
+- On the manager: PR #372's re-proof; #289's
   timing table and #368's timings; the count of the ten briefs on #363;
   the closeout of the worktrees of `docs/trial-again-300` (PR #387) and
   `docs/clear-default-391` (PR #397), both merged.
@@ -272,6 +279,8 @@ recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben: #401 goes in as two PRs (issues/401
+  issuecomment-7994711772).
 - 2026-12-23, Ben: planner-run clears, 215K and 250K, his
   `session-dispatch` word carries over, builders included, both messages
   on the session card (#405).
