@@ -22,10 +22,10 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 542a76d7-c3fa-4736-94c3-6103c2ae4ffe, named
-**tools-owner-queue-manager**, after the closeout of PR #423. Not a prep: a
-save between two builds. Compacts since the last clear: 0. Ben has typed
-`session-dispatch` in this session. Sizes: this block 122 lines, 5757 bytes
-(budget 300 / 18,000).
+**tools-owner-queue-manager**, at the prep for a clear, on the context
+alarm (215K tokens), after the closeout of PR #423. Compacts since the last
+clear: 0. Ben types `session-dispatch` again after the clear. Sizes: this
+block 122 lines, 5793 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
 `c65d18c` (PR #423, owner-queue mod 0.13.3). `main`'s CI at `c65d18c` was
@@ -33,7 +33,7 @@ still running: read it before anything else merges.
 
 ### Next
 
-1. **`main`'s CI at `c65d18c`:** read it. Red is a revert PR and an Action for
+1. **`main`'s CI at `c65d18c`** (run 51414513969): read it. Red is a revert PR and an Action for
    Ben.
 2. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
    corrected in issuecomment-7992535504, issuecomment-7993602965,
@@ -56,7 +56,7 @@ still running: read it before anything else merges.
 
 - On Ben: nothing. No queue entry and no open button of this lane.
 - On the planner: whether #351's build needs #334's fix first (asked
-  2026-12-23, after issues/351 issuecomment-7993602965); and the rule text for
+  2026-12-23, issues/351 issuecomment-8005361836); and the rule text for
   "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
