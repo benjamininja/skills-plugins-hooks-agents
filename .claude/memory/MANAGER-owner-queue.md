@@ -22,24 +22,29 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 6d372e7e-138b-4383-a014-86ee7e8958d8, named
-**tools-owner-queue-manager**, at the prep for a clear, on the context alarm
-(220K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
-again after the clear. Sizes: this block 134 lines, 6611 bytes (budget 300 /
+**tools-owner-queue-manager**, at the end of the day, ready for a clear
+(about 250K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
+again after the clear. Sizes: this block 139 lines, 6991 bytes (budget 300 /
 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`fd743b0` (PR #422), and `main`'s CI there had passed.
+`742f659` (PR #421, new session-rules and role files, by the general
+manager's report). `main`'s CI there was still running: read it before
+anything merges.
 
 ### Next
 
-1. **#351's build.** A fresh builder `t351-claim` finishes the branch
-   `worktree-t351-claim` from `081b282`. It does the early claim of an agent role
-   (point 2 of issues/351 issuecomment-8006436588), the rule text and the
-   proofs, then builds the planner's ruling, which is on the ticket
-   (issuecomment-8006637179). If it is idle without a PR, send it that link and
-   tell it to go on. When its PR is green:
-   re-proof with two review passes (high tier), the dynasty planner's read,
-   then Ben's merge word.
+1. **#351's build.** Builder `t351-claim` was told on 2026-12-23 at about 20:05
+   UTC to finish its step, push, post its state on #351 and end its turn (Ben
+   ended the day). At this save its branch `worktree-t351-claim` stood at
+   `7d60ab3`: the early claim and the rule text are done. Read the ticket's
+   last state-back and the branch's log first. Then:
+   - no PR yet: send it on, by a message while it is listed, else by a fresh
+     dispatch on the same branch. Left at this save: take `main` in (PR #421
+     changed the version line), build the planner's ruling (issues/351
+     issuecomment-8006637179), the proofs, the security review, the PR;
+   - a green PR: re-proof with two review passes (high tier), the dynasty
+     planner's read, then Ben's merge word.
 2. **After its merge and the pulls:** one new role session's prompt says that it
    is tracked. The check of issuecomment-8002443859 is dropped: the restart
    left this build and gets a ticket of its own, the planner's to file.
@@ -62,8 +67,8 @@ At this save `main`, the main checkout and the live clone stood level at
 ### In flight
 
 - Builder `t351-claim`, session b8a7b36d-8d4a-46d2-81bf-426d4983cb3c, ticket
-  #351, high, no profile, on `081b282`. No PR yet. PRs #421 and #424 share
-  the session-dispatch version line with it. The first builder on this branch
+  #351, high, no profile, from `081b282`, at `7d60ab3` at this save. No PR
+  yet. PR #424 shares the session-dispatch version line with it. The first builder on this branch
   handed over at its context limit and was stopped.
 
 The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
