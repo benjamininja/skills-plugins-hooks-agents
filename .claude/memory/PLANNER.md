@@ -22,7 +22,7 @@ under Next first: it overrides the older items.
 2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
 compacted twice since its clear (one typed, one automatic at 267,503), so
 the boundary is a clear.
-The Current block is 262 lines and about 14,953 bytes (budget 300 / 18,000).
+The Current block is 265 lines and about 15,123 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -58,10 +58,13 @@ items below stand as of 2026-11-29 and are read through them.
   rule on the assistant's name pattern (issues/402
   issuecomment-7993675229); Ben's go is a Decision in the queue. **#403 (low, held):** the tiers move to the 5.6
   models; lift it when the 2027-01-04 figures are on #262.
-- **#401 (owner-led): the lanes text PR,** the planner's, after 6a.
-  Ben approved the design (issues/398 issuecomment-7992425143, by the
-  dynasty planner's record; #398 is closed). Plan gate first: check
-  whether each role's settings let it run the queue command.
+- **#401 (owner-led): the lanes text PR.** Ben raised its weight on
+  2026-12-23: a focused manager or two beside a generic one, for every
+  planner. Proposed order, his button open: #401, then #404, then 6a
+  (#401's newest comment of the planner, with two points for its plan
+  gate: when a lane opens, and this repository's lanes). Design:
+  issues/398 issuecomment-7992425143. Also check whether each role's
+  settings let it run the queue command.
 - **#142 (medium): one guard for every queue writer.** Next on the mod's
   file after PR #372; dispatch keeps Ben's go; the planner rules on the
   guard when the builder posts its find-out.
@@ -70,14 +73,14 @@ items below stand as of 2026-11-29 and are read through them.
   lets a session clear itself on the owner's ask, which `session-rules`
   says it cannot (issues/391 issuecomment-7992175261). Notes from a first
   read of `main`: issues/212 issuecomment-7992865054.
-- **#400 (medium): the context alarm hook** is being built. Ruling of
+- **#400 (medium): the context alarm hook:** PR #406 is open. Ruling of
   2026-12-23: issues/400 issuecomment-7993602414. When its desktop check
   passes: close #395 and take the context trigger out of #351's brief.
 - **#390:** post the trimmed sizes there; it closes when the first
   weekly report is on #396. The assistant proposes
   2026-12-30 as the first due date.
-- **PR #372** (#111) at `0ff94d6`: F10 to F12 are answered; the manager
-  re-proves, then the dynasty planner's read and Ben's word. The planner
+- **PR #372** (#111) at `0ff94d6`: the dynasty planner found no breach;
+  the full re-proof runs, then Ben's word. The planner
   reads it against the ruling (issues/111 issuecomment-7991520822) when
   asked.
 - **#374 and #353** wait for PR #372. #373 is done (PR #399, `505169e`).
