@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1c671320-943e-4069-b1ff-17192a6a1932, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 298 lines and 17172 bytes (budget 300 / 18,000).
+The Current block is 298 lines and 17174 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -34,13 +34,12 @@ items below stand as of 2026-11-29 and are read through them.
 - **Ben's order of 2026-12-23, ahead of everything below:** the queue
   manager, the intent skills, then the token research (#405
   issuecomment-7996676877).
-  1. **#407, the `owner-queue` lane and its manager.** The session is a card
-     in the planner's chat (task_4ed6f4ef); Ben clicks it. The app refuses a
-     start on a turn he did not open. Tickets labelled `lane:owner-queue` are
-     that manager's; the general manager keeps the queue file. Check that it
-     started, and that Ben typed `session-dispatch` there. PR #372's full run
-     timed out at 74% (issues/407 issuecomment-7996678536): it may ask the
-     planner about a second run.
+  1. **#407, the `owner-queue` lane and its manager.** Ben started the
+     session on 2026-12-23 (tools-owner-queue-manager). Tickets labelled
+     `lane:owner-queue` are its own; the general manager keeps the queue
+     file. Check its state branch, and that Ben typed `session-dispatch`
+     there. PR #372's full run timed out at 74% (issues/407
+     issuecomment-7996678536), and it must take `main` in after PR #406.
   2. **#388, the intent skills:** Ben answered (issues/388
      issuecomment-7996811374). Read the 18 upstream, put a shortlist to him in
      two groups (app: Dugout Standard and dynasty; documentation: every
@@ -201,7 +200,8 @@ items below stand as of 2026-11-29 and are read through them.
     issues/262 issuecomment-7993603602; lift when #351's PR merges), #334
     (held), #350 (held), #185 (check its three questions of 2026-11-14
     before its brief), #343, #344, #347 (held).
-13. **Owed briefs:** #191, #192 and #203 cite ADR-0018 and take #190's
+13. **Owed:** ask dynasty whether #209 can go. **Briefs** (#192 and #203
+    first, the manager can run them now): #191, #192 and #203 cite ADR-0018 and take #190's
     leftovers (issues/190 issuecomment-7244329463); #51, #52 and #53
     take the vendored skill updates (Ben chose Hold on #43). A find-out
     that starts with the host's documentation (#233, #264) needs Ben's
@@ -256,8 +256,8 @@ send (Ben's answer of 2026-11-29, issues/356 issuecomment-7259643554).
 This file holds names only. A name missing from the agent list is not
 proof that its session has ended (#356).
 
-Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager
-(once Ben starts it), personal-assistant,
+Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager,
+ personal-assistant,
 dff-planner, dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 dugout-standard-builder-manager, recovery-and-research.
