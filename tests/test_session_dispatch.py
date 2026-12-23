@@ -1212,6 +1212,27 @@ def test_the_real_reader_gives_an_available_figure():
         assert figure[key] is None or figure[key] >= 0
 
 
+@pytest.mark.parametrize("counter", ["\\Memory\\Pages Input/sec", "\\Memory\\% Committed Bytes In Use"])
+def test_the_real_reader_keeps_available_memory_when_the_second_read_fails(tmp_path, counter):
+    # The plan: the paging and commit figures decide nothing, so a failure of
+    # either leaves only those two null and the available figure stands. The
+    # failure is made in a copy of the reader (a counter name that does not
+    # exist); the real script has no route for it.
+    text = (PLUGIN / "scripts" / "read-memory.ps1").read_text(encoding="utf-8")
+    assert text.count(counter) == 1
+    broken = tmp_path / "read-memory.ps1"
+    broken.write_text(text.replace(counter, "\\Memory\\No Such Counter For The Test"), encoding="utf-8")
+    done = subprocess.run(
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(broken)],
+        capture_output=True, text=True, timeout=60,
+    )
+    figure = json.loads(done.stdout)
+
+    assert done.returncode == 0, done.stderr
+    assert figure["availableMB"] > 0
+    assert figure["pagesInPerSec"] is None and figure["commitPercent"] is None
+
+
 def test_the_real_script_dry_run_reads_the_real_memory(project):
     out = dispatch(project, "-Tier", "low", real=True).stdout
     line = memory_line(out)

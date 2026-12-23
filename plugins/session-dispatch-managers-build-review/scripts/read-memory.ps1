@@ -13,26 +13,38 @@
   elsewhere, so a real run reads the installed plugin's copy and no session
   can feed the script a figure of its own.
 
-  One counter sample takes about 2 s: the paging rate needs two readings.
+  Two reads, so that a failure of the figures that decide nothing never
+  costs the one that does: available memory is read in a call of its own,
+  and the paging rate and commit share in a second call. If the second
+  fails, only those two are null. The second takes about 2 s: the paging
+  rate needs two readings.
 #>
 $ErrorActionPreference = 'Stop'
 
 $figure = [ordered]@{ availableMB = $null; pagesInPerSec = $null; commitPercent = $null }
-$paths = [ordered]@{
-    availableMB   = '\Memory\Available MBytes'
-    pagesInPerSec = '\Memory\Pages Input/sec'
-    commitPercent = '\Memory\% Committed Bytes In Use'
+
+function Read-Counters([string[]]$Paths) {
+    $sample = Get-Counter -Counter $Paths -SampleInterval 1 -MaxSamples 1 -ErrorAction Stop
+    foreach ($path in $Paths) {
+        $hit = $sample.CounterSamples | Where-Object { $_.Path -like "*$($path.ToLowerInvariant())" } | Select-Object -First 1
+        if ($hit -and $null -ne $hit.CookedValue) { [math]::Round([double]$hit.CookedValue, 1) } else { $null }
+    }
 }
 
+# Read one: available memory, the figure that can hold a dispatch.
 try {
-    $sample = Get-Counter -Counter @($paths.Values) -SampleInterval 1 -MaxSamples 1 -ErrorAction Stop
-    foreach ($key in $paths.Keys) {
-        $hit = $sample.CounterSamples | Where-Object { $_.Path -like "*$($paths[$key].ToLowerInvariant())" } | Select-Object -First 1
-        if ($hit -and $null -ne $hit.CookedValue) { $figure[$key] = [math]::Round([double]$hit.CookedValue, 1) }
-    }
+    $figure.availableMB = @(Read-Counters @('\Memory\Available MBytes'))[0]
 } catch {
-    # All three stay null: the caller refuses on a missing availableMB and
-    # prints "not read" for the other two.
+    # Stays null: the caller refuses on a missing availableMB.
+}
+
+# Read two: the paging rate and the commit share. A failure leaves only
+# these two null, and the caller prints "not read" for them.
+try {
+    $pair = @(Read-Counters @('\Memory\Pages Input/sec', '\Memory\% Committed Bytes In Use'))
+    $figure.pagesInPerSec = $pair[0]
+    $figure.commitPercent = $pair[1]
+} catch {
 }
 
 $figure | ConvertTo-Json -Compress

@@ -299,9 +299,11 @@ is not a code change. The script reads the key and never writes it.
   the line names the figure read, the floor and the count, and says that
   nothing was made. A memory read that fails refuses too, and says so.
 - **The paging rate** (pages read in a second) and **the share of the
-  commit limit in use** are read in the same sample and printed on the
-  same `memory:` line. They decide nothing. A figure that cannot be read
-  prints `not read` and the run goes on.
+  commit limit in use** are read in a second call, after the available
+  figure has been read in a call of its own, and printed on the same
+  `memory:` line. They decide nothing. If the second call fails, only
+  those two figures are `not read` and the run goes on with the available
+  figure; they fail together, since one call reads both.
 - **A dry run** prints the same line and a `hold:` line that says
   whether an apply run would hold. It refuses nothing on memory and
   changes nothing. In a listed project it reads the session rows with
