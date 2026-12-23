@@ -80,10 +80,11 @@ on its answer, so it holds the entry's context.
   asked for a follow-up, was refused or failed stages nothing, nor does a
   final call with more than one question or with multi-select, nor a
   picked option whose text changed after the prompt quoted it.
-- **A request is dropped only on a read that shows its entry closed:** its
-  own queue file was read and the entry is not open there. A file that
-  could not be read, or is not among the receiving session's queues,
-  keeps the request waiting.
+- **A request is dropped only on reads that show its entry closed:** its
+  own queue file was read and the entry is answered there, or is absent
+  there on two reads in a row (a read during an in-place rewrite can be
+  empty or cut off). A file that could not be read, or is not among the
+  receiving session's queues, keeps the request waiting.
 - **A session that receives a pane comment answers it in full,** in its
   next reply and on the ticket (`session-rules`, `references/parking.md`).
 

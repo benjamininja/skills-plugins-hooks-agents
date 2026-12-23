@@ -158,7 +158,7 @@ the mod stages its answer for `Submit`.
   `Sent to the planner` on one the planner has picked up, and
   `Waiting for the planner` on one it has not picked up yet. A request
   whose queue file could not be read is kept, not dropped, until a read
-  finds its entry closed. An option changed after the prompt went out
+  finds its entry answered, or two reads in a row find it gone. An option changed after the prompt went out
   stages nothing when the final answer picks it. A planner that
   registers takes every request for its queue that waits for a planner,
   held or left with an earlier planner, never one sent to a named session.

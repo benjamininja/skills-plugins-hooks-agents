@@ -352,6 +352,64 @@ test('F10: a request whose queue file could not be read is kept, and sent once t
   await ui.unmount()
 })
 
+/**
+ * A request waits for `raiser`; its copy's read meets the queue file mid
+ * rewrite (`short`), then whole: nothing is dropped, nothing is toasted, and
+ * the request is sent.
+ */
+async function midRewrite($: any, on: On, short: string) {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'other' }
+  const { sent, toasts, store } = world(on, files, ids)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+
+  files.set(OWN, short)
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(toasts.some(one => one.includes('no longer open'))).toBe(false)
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+
+  files.set(OWN, FILE)
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(1)
+  expect(toasts.some(one => one.includes('no longer open'))).toBe(false)
+  await ui.unmount()
+}
+
+test('F10: an empty read during a rewrite drops no request and shows no toast', async ($, on) => {
+  await midRewrite($, on, '')
+})
+
+test('F10: a cut-off read during a rewrite drops no request and shows no toast', async ($, on) => {
+  await midRewrite($, on, FILE.slice(0, FILE.indexOf('### [ ] Who merges') + 6))
+})
+
+test('F10: an entry removed from its queue is dropped, with its toast, on the second read that lacks it', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'other' }
+  const { sent, toasts, store } = world(on, files, ids)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+
+  const start = FILE.indexOf('### [ ] Who merges')
+  files.set(OWN, FILE.slice(0, start) + FILE.slice(FILE.indexOf('### [ ] Already decided')))
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  expect(toasts.some(one => one.includes('no longer open'))).toBe(false)
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(0)
+  expect(toasts).toContain('Bring to chat: Who merges is no longer open; nothing was sent')
+  expect(store.get('bring:raiser') ?? {}).toEqual({})
+  await ui.unmount()
+})
+
 test('F10: a request for a queue the receiving session does not read is kept, with no toast', async ($, on) => {
   const files = new Map([[OWN, FILE]])
   const request = { kind: 'decision', title: 'Who merges', time: '2026-11-29 11:00', isNamed: true }

@@ -1092,14 +1092,17 @@ function briefing(item: OwnerItem, place: string, penned: string[]): string {
 }
 
 let isPicking = false
+/** Requests whose entry the last read of its queue file did not hold (F10). */
+const absent = new Set<string>()
 
 /**
  * The receiving copy (the named session's, or the planner's): each request
  * under this session's id that was not yet
  * sent becomes one prompt. A request is dropped only when its own queue file
- * was read in this refresh (`read`) and its entry is not open there; one
- * whose file was not read waits (F10 of #372). An entry whose Session id the
- * copy is still re-keying waits.
+ * was read in this refresh (`read`) and its entry is answered there, or is
+ * absent there on two reads in a row: a read during an in-place rewrite can
+ * be empty or cut off. One whose file was not read waits (F10 of #372). An
+ * entry whose Session id the copy is still re-keying waits.
  */
 async function pickup(
   $: EngineInterface,
@@ -1119,12 +1122,28 @@ async function pickup(
     for (const [place, one] of Object.entries(held)) {
       if (one.isSent) continue
       const item = itemOf(items, place)
+      const seen = `${key}|${place}`
       if (item === undefined) {
-        if (!read.some(file => sameFile(file, pathOf(place)))) continue
+        if (!read.some(file => sameFile(file, pathOf(place)))) {
+          absent.delete(seen)
+          continue
+        }
+        const isAnswered = items.some(
+          other =>
+            answerOf(other) !== undefined &&
+            sameFile(other.queue ?? own ?? FILE, pathOf(place)) &&
+            idOf(other) === entryOf(place, false),
+        )
+        if (!isAnswered && !absent.has(seen)) {
+          absent.add(seen)
+          continue
+        }
+        absent.delete(seen)
         delete now[place]
         $.ui.toast(`Bring to chat: ${one.title} is no longer open; nothing was sent`)
         continue
       }
+      absent.delete(seen)
       if (cleared !== undefined && sessionOf(item) === cleared.from) continue
       const spot = placeOf(items, item)
       // The options as the prompt quoted them, for settle's check (F12 of #372).
