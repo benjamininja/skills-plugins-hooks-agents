@@ -25,7 +25,7 @@ This file stands in for `MANAGER.md` in that read list.
 **tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
 the prep for a clear, on the context alarm (217K tokens). Ben invoked
 `session-dispatch` here; after the clear he types it again. Sizes: this
-block 120 lines, 5819 bytes (budget 300 / 18,000); the read list 32902 bytes
+block 125 lines, 6299 bytes (budget 300 / 18,000); the read list 33382 bytes
 (preferences, PROJECT-RULES, this block, the queue file).
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
@@ -33,23 +33,22 @@ block 120 lines, 5819 bytes (budget 300 / 18,000); the read list 32902 bytes
 
 ### Next
 
-1. **#142** (medium), PR #415, in the review round. Builder
-   `t142-writeguard` (the second one) runs on the branch
-   `worktree-t142-writeguard` from `452953d`; brief issues/142
-   issuecomment-8000195099, go issuecomment-8000297539. It answers F1 and F2
-   once (pull/415 issuecomment-8000000003) and messages the session named
-   tools-owner-queue-manager. After a clear, read its state first (`claude
-   agents --json`, the PR's head and its last comments): its message or its
-   idle notice may have come before the clear.
-   **Then:** a fresh `pr-code-reviewer` re-checks F1 and F2 only; the
-   manager rules; the plugin test on a clean export of the new head,
-   `check-in-hygiene`, CI; the re-proof table on the PR (the one at
-   `452953d`: pull/415 issuecomment-7999899438); Ben's merge word by button.
-   If the builder says F2 needs a new place in the pane, that goes to
-   tools-planner. No full local run ("CI for good", issues/368
-   issuecomment-7997624638). At closeout, two untracked scratch tests stand
-   in the builder's worktree (probe142 and zz142); they are not in the PR,
-   and the closeout script refuses while they are there.
+1. **#142** (medium), PR #415, answered at `073845a`: F1, F2 and F3 fixed
+   (pull/415 issuecomment-8000530424), CI green and `CLEAN` there. Read by
+   the manager; not re-checked, not re-proved yet. **First:** a fresh
+   `pr-code-reviewer` re-checks F1 and F2 only (findings: pull/415
+   issuecomment-8000000003; packet: `references/code-review.md`, round
+   re-check, effort high); the manager rules. Give it the planner's F2
+   ruling (issuecomment-8000448772) and the builder's narrower build with
+   its reason (issuecomment-8000756330); the planner is asked whether that
+   is accepted (Waiting). **Then:** the plugin test on a clean export of
+   `073845a` (161 expected), `check-in-hygiene`, CI; run the new F1 and F2
+   tests once against the `register.tsx` of `452953d` in a scratch export,
+   since the builder could not run the split Clear test there; the re-proof
+   table on the PR; Ben's merge word by button. No full local run ("CI for
+   good", issues/368 issuecomment-7997624638). At closeout, two untracked
+   scratch tests stand in the builder's worktree (probe142 and zz142); they
+   are not in the PR, and the closeout script refuses while they are there.
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
    (issues/407 issuecomment-7996910998).
 3. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
@@ -67,7 +66,10 @@ block 120 lines, 5819 bytes (budget 300 / 18,000); the read list 32902 bytes
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner: F6 of PR #415 (advisory, a design question); the rule
+- On the planner, asked by message on 2026-12-23: is F2 as built (words kept
+  after a rejected write only) accepted for PR #415; F6 and the wider F2 as
+  the first item of #343; the place in the pane for kept words whose entry
+  is missing, a choice for Ben (pull/415 issuecomment-8000756330). Also the rule
   text for "CI for good" and #368's future (issues/368
   issuecomment-7997624638); #295 planned again. All sent on 2026-12-23.
 - Nothing on tools-builder-manager: it was told the pull line is free. Its
@@ -78,12 +80,12 @@ block 120 lines, 5819 bytes (budget 300 / 18,000); the read list 32902 bytes
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t142-writeguard` | dadf86f1-8afc-45cc-b9db-ef7de122ee7a | #142 | medium, cap 80; running | `452953d` |
+| `t142-writeguard` | dadf86f1-8afc-45cc-b9db-ef7de122ee7a | #142 | medium, cap 80; idle, its round is done; not closed out | `452953d` |
 
 The first builder of that name (ded6b471-8021-4290-901e-724c52a3c162) was
 stopped before the start; the worktree and the branch are the same.
 
-PR #415 (#142) is open at `452953d`, in the review round.
+PR #415 (#142) is open at `073845a`, waiting for the re-check.
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
 locked 4 (running builders, one of them the lane's), refused for another
@@ -113,6 +115,9 @@ Ben has invoked `session-dispatch` in its new session.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: F6, no write replaces an `Answer:` line the pane
+  has not shown Ben (pull/415 issuecomment-8000448772); not built in PR #415,
+  so the first item of #343.
 - 2026-12-23, Ben by button here: the go for the F1 and F2 round of PR #415
   with a fresh builder, not waiting for F6 (issues/142
   issuecomment-8000297539).
