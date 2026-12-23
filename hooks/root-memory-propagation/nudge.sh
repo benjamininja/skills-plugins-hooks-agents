@@ -30,8 +30,10 @@ FILE_PATH=$(printf '%s' "$INPUT" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:
 # Normalize backslashes to forward slashes and lowercase for a reliable
 # prefix match (tool_input paths on Windows arrive with either separator,
 # and drive-letter casing isn't guaranteed).
-NORMALIZED=$(printf '%s' "$FILE_PATH" | tr '\\' '/' | tr '[:upper:]' '[:lower:]')
-ROOT=$(printf '%s' "${USERPROFILE:-$HOME}/.claude" | tr '\\' '/' | tr '[:upper:]' '[:lower:]')
+# A JSON-escaped Windows path carries each backslash doubled, so a run of
+# separators is squeezed to one (#241).
+NORMALIZED=$(printf '%s' "$FILE_PATH" | tr '\\' '/' | tr -s '/' | tr '[:upper:]' '[:lower:]')
+ROOT=$(printf '%s' "${USERPROFILE:-$HOME}/.claude" | tr '\\' '/' | tr -s '/' | tr '[:upper:]' '[:lower:]')
 
 # Anchor on $ROOT specifically — every project repo also has its own
 # .claude/memory/ for project-local memory, which this hook must NOT fire

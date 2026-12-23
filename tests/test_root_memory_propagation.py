@@ -49,10 +49,12 @@ def write_registry(hook_copy, paths):
         json.dumps({"_comment": "test", "repos": paths}, indent=2), encoding="utf-8")
 
 
-def run(hook_copy, home, file_path):
-    # Forward slashes: the hook's prefix match does not collapse the doubled
-    # backslashes a JSON-escaped Windows path carries (not changed here, #241).
-    payload = json.dumps({"tool_input": {"file_path": Path(file_path).as_posix()}})
+def run(hook_copy, home, file_path, escaped=False):
+    path = Path(file_path).as_posix()
+    if escaped:
+        # A Windows path as the app writes it: backslashes, JSON-escaped to two each.
+        path = path.replace("/", "\\")
+    payload = json.dumps({"tool_input": {"file_path": path}})
     e = dict(os.environ, USERPROFILE=str(home), HOME=str(home))
     return subprocess.run([BASH, str(hook_copy / "nudge.sh")], input=payload.encode(),
                           capture_output=True, timeout=30, env=e)
@@ -89,6 +91,25 @@ def test_project_local_memory_prints_nothing(env, tmp_path):
     write_registry(hook_copy, [str(tmp_path / "gone-repo")])
     local = tmp_path / "some-repo" / ".claude" / "memory" / "MEMORY.md"
     r = run(hook_copy, home, local)
+    assert r.returncode == 0
+    assert r.stdout.decode() == ""
+
+
+def test_escaped_windows_path_prints_nudge_and_missing_line(env, tmp_path):
+    hook_copy, home = env
+    write_registry(hook_copy, [str(tmp_path / "gone-repo")])
+    r = run(hook_copy, home, root_file(home), escaped=True)
+    out = r.stdout.decode()
+    assert r.returncode == 0
+    assert "Root memory changed" in out
+    assert "gone-repo" in out
+
+
+def test_escaped_path_to_project_local_memory_prints_nothing(env, tmp_path):
+    hook_copy, home = env
+    write_registry(hook_copy, [str(tmp_path / "gone-repo")])
+    local = tmp_path / "some-repo" / ".claude" / "memory" / "MEMORY.md"
+    r = run(hook_copy, home, local, escaped=True)
     assert r.returncode == 0
     assert r.stdout.decode() == ""
 
