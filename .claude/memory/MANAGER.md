@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 15:10 local time, by session
+2026-12-23, about 14:20 local time, by session
 380800ca-7edc-4378-9813-f9897c0c8f9a, named **tools-builder-manager**,
-at the save the context alarm asked for (about 216,000 tokens).
-Compacts since the last clear: 0. The next boundary is one automatic
-compact, then a clear. Ben has invoked `session-dispatch` in this
-session. The peers have the queue id. No queue entry names this session.
-Sizes: this block 190 lines and 10162 bytes (budget 300 / 18,000).
+at its prep for **a clear**: Ben ended the day (#427). Compacts since the
+last clear: 0. After the clear Ben invokes `session-dispatch` again, and
+the new queue id goes to dff-builder-manager, dff-planner, tools-planner
+and tools-owner-queue-manager. One queue entry names this session (Waiting).
+Sizes: this block 197 lines and 10791 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (PR #421; session-dispatch plugin 0.9.6). Start
@@ -30,27 +30,27 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. **Read CI on `main` at `742f659`** (PR #421's merge): it was running at
-   this save. Red there is a revert PR and an Action.
-1. **#368** (tier low, builder t368-pytest-step): built, 66 tests pass,
-   uncommitted. Its security review read nothing: the work was not
-   committed, so the skill's own diff was empty, and the review agent's
-   chained `git -C` diff was refused. **To ask Ben by button:** the
-   builder commits, takes `main` in and runs the review again, whose diff
-   then comes from the skill or from the plain `git diff origin/main`,
-   which its settings allow. Then the PR (closes #368 and #167), the
-   review, the re-proof and Ben's merge word: `tools/reproof.py` keeps it
-   (#353), and the question says that the script no longer runs the tests.
-2. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7: resumed
-   and told to take `main` in. Then: the review, the re-proof with the dry
-   run of `--branches` on this repository (the manager runs it and posts
-   the count line), Ben's merge word. The first real sweep on GitHub keeps
-   his word (issues/389 issuecomment-8003508087).
-3. **#289, step 2** (tier high, builder t289-starts): dispatched from
-   `742f659` (issues/289 issuecomment-8006995230). At re-proof the manager
-   runs the whole test file with `--guard-baseline`, and the timing rows
-   on a busy machine. Two review passes (tier high). The hook's file
-   parks for Ben's merge word.
+0. CI on `main` at `742f659` is read: success (run of PR #421's merge).
+   No new builder and no merge ran after Ben ended the day.
+1. **PR #424 (#389)** (low), version 0.9.7, head `6c4c049` with `main` in;
+   its CI was running at this save. Next: CI at the head, the review (low),
+   the re-proof with the dry run of `--branches` on this repository (the
+   manager runs it and posts the count line), Ben's merge word. The first
+   real sweep on GitHub keeps his word (issues/389
+   issuecomment-8003508087). State-back: issues/389 issuecomment-8007168194.
+2. **#368** (low): pushed at `abced89`, 66 tests pass, no PR. Its security
+   review read nothing (issues/368 issuecomment-8007059832). Ben's answer
+   to the queue entry says how the review is run; relay it word for word.
+   The branch is from `fd743b0`, so it takes `main` in first. Then the PR
+   (closes #368 and #167), the review, the re-proof and Ben's merge word:
+   `tools/reproof.py` keeps it (#353), and the question says that the
+   script no longer runs the tests.
+3. **#289, step 2** (high): stopped before its first commit; the plan and
+   two open points are at issues/289 issuecomment-8007082643. Next: resume
+   it (`resume_plain.ps1` if it is not listed) to go on from that plan;
+   Ben's go holds (issues/289 issuecomment-8005499047). At re-proof the
+   manager runs the whole test file with `--guard-baseline`, and the timing
+   rows on a busy machine. Two review passes. Ben's merge word.
 4. **#380:** post the memory figure at each of the first ten dispatches;
    3 of 10 are posted (issues/380 issuecomment-8006995238). The floors are
    tuned once from the ten. A refusal under `-Apply` is still to be seen.
@@ -76,7 +76,9 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: two Actions, both the planner's (Session
+- On Ben: one Decision of this manager (Session
+  380800ca-7edc-4378-9813-f9897c0c8f9a): "Run #368's security review again,
+  now on committed work". Two Actions, both the planner's (Session
   580c6aaf-6ca1-4eda-88a6-66371bd8fee2): "Two numbers in the user settings
   file: the git guard's limit and the automatic compact" and "Turn off the
   Claude app's Browser tools switch".
@@ -94,17 +96,22 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PR #424 (Next 2). Three builders:
+PR #424 (Next 1), head `6c4c049`, waits at CI and the review. Three
+builders, each at the end of its turn, worktree clean:
 
-- **t368-pytest-step,** #368, low, from `fd743b0`, session
-  90471bb0-9a79-486f-bfbc-d70032f93202.
-- **t389-sweep,** #389, low, from `be32eef`, session
-  0b7a508f-217c-4b26-a460-e67dc2733338.
-- **t289-starts,** #289, high, from `742f659`, session
+- **t389-sweep,** #389, low, branch `worktree-t389-sweep` at `6c4c049`
+  (pushed), session 0b7a508f-217c-4b26-a460-e67dc2733338.
+- **t368-pytest-step,** #368, low, branch `worktree-t368-pytest-step` at
+  `abced89` (pushed), session 90471bb0-9a79-486f-bfbc-d70032f93202.
+- **t289-starts,** #289, high, branch `worktree-t289-starts` at `742f659`
+  (no commit of its own, not pushed), session
   5de0bbdd-5ee8-4a66-8b11-d7a054541590.
 
-The planner's branch `docs/trial-404` (PR #421, merged) is not deleted
-yet; the next branch sweep takes it.
+Worktrees (`closeout.py --list`, at this prep): merged and still there 1;
+no commit of its own 0; unknown 0; open PR 1; locked 3; no readable
+HEAD 0; refused for another reason 4; outside the folder 0. Loose
+branches: 0 in every bucket. The planner's `docs/trial-404` (PR #421,
+merged) is not deleted yet.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241, #353 and #420 (all merged) and #368 (running). None went wrong. The first
