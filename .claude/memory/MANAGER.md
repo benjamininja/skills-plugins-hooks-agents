@@ -9,25 +9,27 @@ this file is state. History is git's.
 ### Saved
 
 2026-12-23, by session 89da42e4-cbad-40b2-a04b-4be66d9073d5, named
-**tools-builder-manager**. Compacted since the last clear: no. Ben
+**tools-builder-manager**. Compacts since the last clear: 1. Ben
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
-he invokes it again. A clear is due at the next boundary: PR #397
-changed `session-rules`.
-Sizes: this block 129 lines, 6240 bytes (budget 300 / 18,000); the read
-list about 40868 bytes, this block included.
+he invokes it again. Saved at a prep for **a clear**, asked by Ben
+through the Tools planner; PR #397 also makes one due.
+Sizes: this block 135 lines, 6502 bytes (budget 300 / 18,000); the read
+list about 40145 bytes, this block included.
 
 `origin/main`, the main checkout and the live clone are level at
-`22da752` (session-dispatch plugin 0.8.1). Start check (role file,
+`e8d11a4` (session-dispatch plugin 0.8.1). Start check (role file,
 Start 7): the setup file and the interpreter are present; the hand-over
 is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #383** (planner state) at `ad91351`: Ben's merge word is given
-   (button here, 2026-12-23) and its re-proof is posted
-   (pull/383 issuecomment-7991889556). Merge it once `main`'s `test` run
-   at `22da752` is green, head-pinned, and keep its branch. Then read
-   `main`'s CI and pull both checkouts.
+1. **PR #399** (#373, low) at `f87775b`: reviewed clean, re-proved
+   (pull/399 issuecomment-7992293073), and Ben's merge word is given and
+   recorded on the PR. Read `main`'s `test` run at `e8d11a4`; when it is
+   green and the PR is still `CLEAN` at that head, merge it head-pinned.
+   Then read `main`'s CI, pull both checkouts, and close out
+   `t373-stoptext` (idle, turn ended): `claude stop 52b68f9d`, then
+   `closeout.py`, dry run and `--apply`, then `claude rm 52b68f9d`.
 2. **PR #372** (#111, high): builder `t111-askplanner` is on one more
    round, on Ben's go. On its report, at the new head: two cold review
    passes at high (`references/code-review.md`; the high tier and the
@@ -36,8 +38,8 @@ is recorded (issues/228 issuecomment-7017901725).
    #368; tell the dynasty manager first), the dynasty planner's read,
    Ben's merge word. At its merge the planner lifts #334 and #395 and
    plans #295 again.
-3. **#373** (low): builder `t373-stoptext`. On its report: the review at
-   low, hygiene, Ben's merge word (paths under `plugins/` and `hooks/`).
+3. After a clear: send the peers this session's new queue id. The queue
+   file is empty, so nothing is re-keyed.
 4. **After #372 merges:** #374 (low, trial of #300; shares the mod's
    README and version line), #353 (low; its PR changes gate text and
    the session-dispatch version line, and the dynasty planner reads its
@@ -64,14 +66,14 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Waiting
 
-- On Ben: "Check the dynasty bot reads GitHub with its new token
-  (#204)", Session 7d72ea50-4439-4927-981a-8ebaf22d5b0c (the planner).
-- Coming later for Ben: the merge words for #372 and #373's PR; the
+- On Ben: nothing. The queue is empty; the #204 bot check was withdrawn
+  by the planner (issues/204 issuecomment-7992246836).
+- Coming later for Ben: the merge word for #372; the
   goes of Next 5.
 - On the planner: #295's new plan; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
-- Background: a watch on `main`'s `test` run at `22da752`.
+- Background tasks: none.
 
 ### In flight
 
@@ -83,8 +85,10 @@ is recorded (issues/228 issuecomment-7017901725).
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `2c0e460` | builder at work |
-| #399 | #373 | `f87775b` | builder's report, then review |
-| #383 | planner state | `ad91351` | `main`'s CI, then merge |
+| #399 | #373 | `f87775b` | `main`'s CI at `e8d11a4`, then merge |
+
+`t373-stoptext` is idle, its work done; `t111-askplanner` was busy at
+12:20Z.
 
 Worktrees (`closeout.py --list`, 2026-12-23, before #397 merged): merged
 and still there 1 (`trial-again-300`), open PR 3, locked 1, refused for
@@ -110,14 +114,16 @@ personal-assistant, recovery-and-research.
   --to-ref HEAD` in a temporary detached worktree of the head;
   `pre-commit` 4.7.0 works on the rebuilt machine.
 - Free memory before each dispatch (#380 builds the check).
-- Reviewer tokens for #376's count: PR #397's document review, 91,107.
+- Reviewer tokens for #376's count: PR #397's document review, 91,107;
+  PR #399's full review at low, 53,931 (one pass, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
 - 2026-12-23, Ben by button here: PR #397 merged at `683d202`
-  (`22da752`); PR #383's merge word at `ad91351`; the go for #372's
+  (`22da752`); PR #383 merged at `ad91351` (`e8d11a4`);
+  PR #399's merge word at `f87775b`, after #383; the go for #372's
   round (issues/111, the manager's comment of that day).
 - 2026-12-21, Ben by button here: PRs #387 (`92f5501`), #386
   (`545d934`), #381 (`99337a4`), #377 (`b29ac4e`) and #394 (`9033610`)
