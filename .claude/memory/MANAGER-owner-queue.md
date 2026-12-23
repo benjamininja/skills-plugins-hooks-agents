@@ -25,13 +25,12 @@ This file stands in for `MANAGER.md` in that read list.
 **tools-owner-queue-manager**; the lane's first start. Compacts since
 the last clear: 0. Saved at the prep for a clear, asked by Ben. He
 invoked `session-dispatch` here on 2026-12-23; after the clear he
-types it again. Sizes: this block 121 lines, 5827 bytes
-(budget 300 / 18,000); the read list 33351 bytes, `CLAUDE.md` and
+types it again. Sizes: this block 119 lines, 5734 bytes
+(budget 300 / 18,000); the read list 33258 bytes, `CLAUDE.md` and
 the role file not counted.
 
-`origin/main` is at `ccd5d23` (PR #409). tools-builder-manager pulls the
-main checkout and the live clone to it and sends the heads; read both
-before any dispatch. Start check (role file, Start 7): all of it holds
+`origin/main`, the main checkout and the live clone are level at `ccd5d23`
+(PR #409), by tools-builder-manager's message. Start check (role file, Start 7): all of it holds
 but the command, which a clear takes away; the hand-over is recorded
 (issues/228 issuecomment-7017901725).
 
@@ -92,10 +91,9 @@ but the command, which a clear takes away; the hand-over is recorded
   final head, and so is the go for #142. No queue entry is raised by this
   session.
 - On the builder: PR #372's head that holds `ccd5d23`.
-- On tools-builder-manager: the heads of both checkouts after PR #409.
-  Until they arrive the lane merges and pulls nothing. It was asked to
-  merge nothing more until PR #372 is in, and not to dispatch #368 before
-  the planner's answer; it has not confirmed either.
+- On nobody for the merge line: it is PR #372's now. tools-builder-manager
+  merges and pulls nothing until #372 is merged or it hears from this
+  session that #372 is stuck, so tell it either way.
 - On the planner: Next 6.
 
 ### In flight
