@@ -25,7 +25,7 @@ This file stands in for `MANAGER.md` in that read list.
 **tools-owner-queue-manager**, at the prep for a clear, on the context
 alarm (215K tokens), after the closeout of PR #423. Compacts since the last
 clear: 0. Ben types `session-dispatch` again after the clear. Sizes: this
-block 122 lines, 5793 bytes (budget 300 / 18,000).
+block 124 lines, 5878 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
 `c65d18c` (PR #423, owner-queue mod 0.13.3). `main`'s CI at `c65d18c` was
@@ -37,27 +37,26 @@ still running: read it before anything else merges.
    Ben.
 2. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
    corrected in issuecomment-7992535504, issuecomment-7993602965,
-   issuecomment-7999695724 and issuecomment-8002443859); its PR also closes
-   #354, #225 and #345. It waits for the planner's check that it does not need
-   #334's fix first. Then: write the brief file with a `Heavy:` line, ask Ben's
-   go by button, dry run, dispatch. Two review passes at re-proof (high tier).
-3. **#411** (medium), then **#262**'s half in the mod (held).
-4. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
+   issuecomment-7999695724, issuecomment-8002443859 and
+   issuecomment-8005392106); its PR also closes #354, #225, #345 and #395. The
+   planner has checked that it does not need #334's fix first, so it is ready:
+   write the brief file with a `Heavy:` line, ask Ben's go by button, dry run,
+   dispatch. Two review passes at re-proof (high tier).
+3. **#411** (medium), then **#262**'s half in the mod (held), then **#334**
+   (issues/351 issuecomment-8005392106).
+4. **#350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`. Two narrow leftovers of PR #415 are on #343
    (issuecomment-8002569138), for its item 2.
 5. **`/owner role planner`:** read the mod's store again for the three
    planners, which have been cleared since the last read. Again after each
    clear, until #351.
-6. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
-   passes its desktop check, which tools-builder-manager makes.
+6. Not ordered: #147, #202, #226, #229, #234.
 7. **The next prep is at 215K tokens,** cleared by 250K.
 
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner: whether #351's build needs #334's fix first (asked
-  2026-12-23, issues/351 issuecomment-8005361836); and the rule text for
-  "CI for good" and #368's future (issues/368 issuecomment-7997624638).
+- On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
@@ -95,6 +94,9 @@ one.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: #351's build does not need #334's fix first, a
+  failed read in the claim is a take-over that stopped, and #395 goes into this
+  build (issues/351 issuecomment-8005392106).
 - 2026-12-23, Ben by button here: PR #423 merged at `970fcae` (`c65d18c`;
   pull/423 issuecomment-8005244938).
 - 2026-12-23, the planner: three rulings on #392's plan; the "Type an answer"
