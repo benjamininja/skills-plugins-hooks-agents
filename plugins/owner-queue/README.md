@@ -453,7 +453,8 @@ An entry's `- Session:` line is required: the id of the session that acts on
 the answer (for a builder's park, the manager), as `/owner id` prints it in
 that session. A wrong id sends the answer to another session. The queue CLI's
 `add` refuses a block with no `Session:` line or an empty one, and writes
-nothing (0.12.4). The pane still reads an older entry without one as before:
+nothing (0.12.4). It also refuses a `Session:` value that starts with `<`, the
+template's placeholder `<id>`, and writes nothing (0.13.1). The pane still reads an older entry without one as before:
 its answer is said in the session whose pane was pressed.
 
 ## Develop

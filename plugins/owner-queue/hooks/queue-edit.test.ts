@@ -174,6 +174,20 @@ test('#349: add refuses a block with no Session line, or an empty one, and write
   expect(done.text).toContain('- Session: abc-123\n')
 })
 
+test('#374: add refuses a Session value that starts with the template placeholder', () => {
+  const block = '### [ ] New\n- Context: y\n- Session: <id>'
+  expect(failure(() => add(SMALL, 'decision', block))).toContain('placeholder "<id>"')
+})
+
+test('#374: a refused placeholder Session writes nothing', () => {
+  const block = '### [ ] New\n- Context: y\n- Session: <id>'
+  const m = memory({ 'q.md': SMALL, 'b.md': block })
+  expect(run(['q.md', 'add', 'action', '--block-file', 'b.md'], m.io)).toBe(1)
+  expect(m.out[0]).toContain('placeholder')
+  expect(m.writes).toEqual([])
+  expect(m.files['q.md']).toBe(SMALL)
+})
+
 test('remove takes one entry and nothing around it', () => {
   const done = remove(FILE, 'Open action')
 
