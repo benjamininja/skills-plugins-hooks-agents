@@ -37,17 +37,19 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **PR #397** (closes #391 and #393, refs #390), head `ef933c0`: the
-  manager's one document review is running; keep the head still. Then
-  the planner answers its findings, the manager rules, and Ben gives
-  his merge word. When it merges: the three planners and the managers
+- **PR #397** (closes #391 and #393, refs #390), head `683d202`: the
+  document review found nothing blocking; its five advisory points are
+  fixed (pull/397 issuecomment-7991761530). Next: Ben's merge word, in
+  the manager's chat. When it merges: remove the local worktree of
+  `docs/clear-default-391`; the three planners and the managers
   get the merge commit; tell the personal-assistant its weekly sweep
   starts (#396).
 - **State PR #383:** ready; Ben's merge word, in the manager's chat.
   After the squash merge, take `main` in here and empty Decided.
 - **PR #372** (#111), head `2c0e460`: the planner ruled the two parked
   items and one correction to the pane's wording into the PR
-  (issues/111 issuecomment-7991520822). Next, the manager's: a builder
+  (issues/111 issuecomment-7991520822, and the version bump in
+  issuecomment-7991762335). Next, the manager's: a builder
   on the branch, two review passes, `reproof.py`, the dynasty planner's
   read, Ben's word. The planner reads it against that ruling when asked.
 - **6a, the planner's next text PR** (item 5 below): its plan gate with
@@ -187,11 +189,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 - On Ben: he invokes `session-dispatch` in the manager's session
   (cleared; its queue id is 89da42e4-cbad-40b2-a04b-4be66d9073d5). Until
   then nothing is posted, dispatched or merged here.
-- Coming for Ben: his merge words on PR #383, PR #397 (after its
-  document review) and PR #372; #379's plugin trim, which the assistant
+- Coming for Ben: his merge words on PR #383, PR #397 and PR #372; #379's plugin trim, which the assistant
   asks; the goes for #351, #380, #388, #389, #392 and #395, and #389's
   first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #397's findings; PR #372's builder; #289's timing
+- On the manager: PR #397's review comment; PR #372's builder; #289's timing
   table and #368's timings; the count of the ten briefs on #363. The
   worktree of `docs/trial-again-300` (PR #387 merged) is left for its
   closeout.
