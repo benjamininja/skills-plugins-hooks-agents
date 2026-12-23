@@ -22,25 +22,31 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 419893b9-0f60-4516-a63b-cd296c82169f, named
-**tools-owner-queue-manager**, with #392's build started. Compacts since the
-last clear: 0. Ben has invoked `session-dispatch` in this session. Sizes: this
-block 119 lines, 5748 bytes (budget 300 / 18,000).
+**tools-owner-queue-manager**, at the prep for a clear, on the context
+alarm (241K tokens). Compacts since the last clear: 0. Ben types
+`session-dispatch` again after the clear. Sizes: this
+block 125 lines, 6157 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`be32eef` (PR #414). CI on `main` there, run 51402744306: still running at this save.
-PR #414 changed `session-rules`, `session-dispatch` and `dispatch.ps1` after
-this session loaded them, so its next boundary is a clear.
+`be32eef` (PR #414), with `main`'s CI green there (run 51402744306). PR #414
+changed `session-rules`, `session-dispatch` and `dispatch.ps1`.
 
 ### Next
 
-1. **#392** (medium): **the builder runs part 2, the build**, on the planner's
-   rulings (issues/392 issuecomment-8003481920). When it reports its PR green:
-   re-proof, the code review and Ben's merge word.
+1. **PR #423** (#392, medium): **the builder answers F1 and F2**, the one round
+   (pull/423 issuecomment-8004666048, with the re-proof at `ee78d9e`). When its
+   answer is on the PR and CI is green at the new head: a fresh reviewer
+   re-checks F1 and F2 only, the manager rules, then the re-proof again at that
+   head (clean export for the plugin test, hygiene, one read of CI). Then
+   Ben's merge word by button, the merge, both pulls and the closeout. The
+   builder's message may not arrive while this session is down, so read the PR
+   first.
 2. **#351's build** (first read the memory floor and `-Heavy` in the
-   session-dispatch plugin's README, new with PR #414; high; brief issues/351 issuecomment-7256996313, as
-   corrected in issuecomment-7992535504 and issuecomment-7993602965); its PR
+   session-dispatch plugin's README, new with PR #414; high; brief issues/351
+   issuecomment-7256996313, as corrected in issuecomment-7992535504 and issuecomment-7993602965); its PR
    also closes #354, #225 and #345. F15 and F22 of #411 moved here. Then
-   **#411** (medium), then **#262**'s half in the mod (held).
+   **#411** (medium; PR #423's advisory F3 is noted there for the planner,
+   issuecomment-8004666856), then **#262**'s half in the mod (held).
 3. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`. Two narrow leftovers of PR #415 are on #343
    (issuecomment-8002569138), for its item 2.
@@ -53,22 +59,22 @@ this session loaded them, so its next boundary is a clear.
 
 ### Waiting
 
-- On Ben: nothing. No queue entry and no open button of this lane.
+- On Ben: the clear, then the `session-dispatch` command. No queue entry and no open button of this lane.
 - On the planner: the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638).
 
 ### In flight
 
 **`t392-options`**, #392: medium, Profile none, venv light, session
-c2c493ec-435c-4bc3-9f7e-692cd23c9547, on `worktree-t392-options` from
-`27eb7a1`, dispatched 2026-12-23 (issues/392 issuecomment-8003137230). It
-builds since the relay of the rulings, 2026-12-23. No open PR of this lane.
+c2c493ec-435c-4bc3-9f7e-692cd23c9547, on `worktree-t392-options`, dispatched
+2026-12-23 (issues/392 issuecomment-8003137230); it works on the round.
+**PR #423**, reviewed at `ee78d9e`, waits at the code review's round.
 
 The remote branch `worktree-t142-writeguard` still stands; remote branches of
 merged PRs are #389's sweep.
 
-Worktrees (`closeout.py --list`, 2026-12-23, after the dispatch): merged and
-still there 0, open PR 1, locked 2 (one is `t392-options`), refused for
+Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and
+still there 0, open PR 1, locked 3 (one is `t392-options`), refused for
 another reason 4. Loose branches: 0.
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
