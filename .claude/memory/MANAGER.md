@@ -8,9 +8,9 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 09:33 local time, by session
+2026-12-23, about 09:52 local time, by session
 28056c53-3643-4be2-8673-5809a4bad9ae, named **tools-builder-manager**,
-just after its start from a clear. Compacts since the last clear: 0.
+started from a clear at 09:30. Compacts since the last clear: 0.
 **Ben invoked `session-dispatch` in it** at about 09:32. Its queue id went to
 dff-builder-manager, dff-planner and tools-owner-queue-manager by
 message, and to tools-planner by the session's report.
@@ -18,7 +18,7 @@ Sizes: this block 153 lines, 7832 bytes (budget 300 / 18,000); the read list was
 40,000 bytes at the save before this one, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at
-`cf60e83` (PR #372; session-dispatch plugin 0.9.1). Start check (role
+`d135029` (PR #413, the lane's; session-dispatch plugin 0.9.1). Start check (role
 file, Start 7): the setup file and the interpreter are present; the
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
@@ -31,17 +31,23 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. CI on `main` at `cf60e83` passed on every check (run 51367702314).
-2. **#353 and #380 are running** (In flight). At each one's green message:
-   the code review, the re-proof, then Ben's merge word by button. #353's
-   head is read by the dynasty planner first; #380's by the dynasty and
-   the Dugout planner (its ticket says the other two planners read it).
-   Both change the two skills, the README, the plugin's version line and
-   `tests/test_session_dispatch.py`: the second to merge takes `main` in.
+1. CI on `main` at `d135029` passed (run 51371552419).
+2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
+   issuecomment-7998607662, corrected in issuecomment-7998947234). Next: the
+   dynasty planner's read, due after its clear, then Ben's merge word by
+   button.
+   **PR #414 (#380)** at `2efa674`: two cold review passes (931 lines)
+   started at 09:52. Next: one merged list on the PR, the builder's green
+   message, the reads of the dynasty and the Dugout planner (ask once the
+   review is clear), the re-proof, Ben's merge word. Both PRs change the two
+   skills, the README, the version line and `tests/test_session_dispatch.py`:
+   the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium): no dispatch until Ben's answer on the five skills
-   and the planner's new brief (issues/388 issuecomment-7998016615).
+4. **#388** (medium) is running (In flight). It parks twice: an Action for
+   Ben (the vendor tool's `--apply`), then the Decision after the audit.
+   After its merge: an Action for `tools/relink_live.ps1`, and the commit to
+   the Dugout and the dynasty planner.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
@@ -49,10 +55,9 @@ closeout pull (#407 has the rules).
 6. **#368 is not dispatched** before the Tools planner's answer
    (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
    ends the full local run on owner-queue PRs.
-7. **#400's desktop check:** the finding is posted (issues/400
-   issuecomment-7998061038); the planner rules whether the role half is
-   met. A builder's `Stop` and `SessionStart` are still to be seen. This
-   session's own prompt alarm came at 220,192 tokens.
+7. **#400's desktop check:** the role half is met (issues/400
+   issuecomment-7998815280). A builder's `Stop` and `SessionStart` are still
+   to be seen.
 8. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    real edit of a root memory file in any session, read whether the hook's
    reminder printed, and note it on #241.
@@ -65,8 +70,8 @@ closeout pull (#407 has the rules).
 ### Waiting
 
 - On Ben: nothing, in the queue or by button.
-- On the planner: #388's new brief; #368's answer; #400's ruling; the
-  reviewer-limits text (issues/363 issuecomment-7259067509). Until that
+- On the planner: #368's answer; the reviewer-limits text (issues/363
+  issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge. #363's count is posted (issues/363 issuecomment-7998154262).
 - On the builders: each messages the manager by its name,
@@ -74,12 +79,12 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-One open PR: **#412** (#353) at `f3ca30a`. Code review done, nothing
-blocking (pull/412 issuecomment-7998513754); hygiene passed. Still to come:
-the Windows checks, the builder's green message and the dynasty planner's
-read. Then the re-proof comment and Ben's merge word by button.
-Two builders, both from `cf60e83`, dispatched 2026-12-23:
+PRs #412 and #414 (Next 2). Three builders, dispatched 2026-12-23; the
+first two from `cf60e83`, waiting on their PRs:
 
+- **t388-intent,** #388, medium, from `d135029`, session
+  9bf5b9e6-601a-4db3-8402-46169be7867d. Ben's go: issues/388
+  issuecomment-7994459535. 9.7 GB available before the start.
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
   issuecomment-7993340071.
@@ -111,9 +116,9 @@ personal-assistant, recovery-and-research.
 
 - Before each merge `main`'s last finished run; after it, CI on `main`'s
   new commit.
-- Hygiene: `pre_commit run check-in-hygiene --from-ref origin/main
-  --to-ref HEAD` in a temporary detached worktree of the head;
-  `pre-commit` 4.7.0 works on the rebuilt machine.
+- Hygiene: the hook reads staged changes only (#410). In a temporary
+  detached worktree of the head: `git reset --soft <merge base>`, run
+  `pre_commit run check-in-hygiene`, `git reset --soft <head>`, remove it.
 - Free memory before each dispatch (#380 builds the check).
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
   PR #399's full review at low, 53,931 (one pass, not in the count);
