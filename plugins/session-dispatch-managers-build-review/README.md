@@ -13,6 +13,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | Part | What it is |
 |---|---|
 | `scripts/dispatch.ps1` | Starts one builder. A dry run unless `-Apply` is given. Holds a dispatch the machine has no memory for. |
+| `scripts/read-rows.ps1` | Prints `claude agents --json` for `dispatch.ps1`'s first read of the session rows, and only when given the config's `claude` command (a listed project). Found beside the script; nothing points it elsewhere. |
 | `scripts/read-memory.ps1` | Prints the machine's available memory, paging rate and commit share as one JSON line, for `dispatch.ps1`. Found beside the script; nothing points it elsewhere. |
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
 | `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR. A dry run unless `--apply` is given. See [Closeout](#closeout). |
@@ -153,8 +154,12 @@ is named in `<user profile>/.claude/dispatch-projects.json`:
 ```
 
 The script takes the profile folder from the system, not from an
-environment variable. A dry run works in any project, since it runs
-nothing, and says whether `-Apply` would be refused there.
+environment variable. A dry run works in any project and says whether
+`-Apply` would be refused there. In a project that is not on the list it
+runs nothing from that project's config: the first read of the session
+rows runs the config's `claude` command only for a listed project, and
+the dry run elsewhere says the rows were not read. In a listed project
+the dry run runs `claude agents --json` once, a read.
 
 ## Server-side rulesets
 
@@ -299,9 +304,9 @@ is not a code change. The script reads the key and never writes it.
   prints `not read` and the run goes on.
 - **A dry run** prints the same line and a `hold:` line that says
   whether an apply run would hold. It refuses nothing on memory and
-  changes nothing. It reads the session rows with the `claude` command
-  of the config, as `-Apply` does; if they cannot be read it says so and
-  exits 0.
+  changes nothing. In a listed project it reads the session rows with
+  the `claude` command of the config, as `-Apply` does; in any other
+  folder, or if they cannot be read, it says so and exits 0.
 - **The count over-counts** one kind of row: a role session rooted in a
   worktree of the project (a state worktree, for example) is a row
   under `.claude\worktrees` and counts as a builder. The first floors
@@ -313,23 +318,35 @@ any project on the owner's list (or this project) is marked heavy, and
 names it. A dispatch without `-Heavy` is never held by a heavy builder,
 only by the floor.
 
-- **Where the mark is kept.** A file `dispatch-heavy` in the worktree's
-  own admin folder, `<main checkout>\.git\worktrees\<id>\`. The script
-  writes it after the worktree exists and before the session starts, and
-  only the script does. It is not under any `.claude` folder, and git
-  deletes it with the worktree (`git worktree remove`, or `git worktree
-  prune` after the folder is gone).
+- **Where the mark is kept.** A file `dispatch-mark` in the worktree's
+  own admin folder, `<main checkout>\.git\worktrees\<id>\`, of four
+  lines: `heavy=yes` or `no`, the name, and the process id and start
+  time of the `dispatch.ps1` that wrote it. The script writes it for
+  every `-Apply` dispatch, after the worktree exists and before the
+  setup list runs, and only the script does. It is not under any
+  `.claude` folder, and git deletes it with the worktree (`git worktree
+  remove`, or `git worktree prune` after the folder is gone).
+- **When a worktree counts as live.** When a session row is in it, or
+  when the process that wrote its mark still runs (the pid and the start
+  time both match). The second case covers the setup list, before the
+  session has a row: a second `-Heavy` dispatch is held by a heavy one
+  that is still setting up, and the builder count behind the floor
+  includes a dispatch in setup. A mark whose writer has ended and that
+  has no row holds nothing.
 - **How it is found for another project.** A linked worktree's top
   holds a `.git` file whose one line is `gitdir: <admin folder>`. From a
-  live row's working folder the script reads that line, so it needs no
-  other project's main checkout. A row whose `.git` file cannot be read
-  counts as not heavy, and the printed line says how many.
-- A dispatch without `-Heavy` into a worktree already there removes an
-  old mark.
-- **Known limit.** Two heavy dispatches started within the same few
-  seconds can both pass: each reads before the other has written. Heavy
-  dispatches are rare and the harm is a slow machine for a while, so no
-  lock is built for it.
+  live row's working folder, or from each folder under a listed
+  project's `.claude\worktrees`, the script reads that line, so it needs
+  no other project's main checkout. A row whose `.git` file cannot be
+  read counts as not heavy, and the printed line says how many.
+- A dispatch without `-Heavy` into a worktree where a heavy builder is
+  live (a row, or a dispatch still running) leaves the heavy mark as it
+  is. Otherwise a dispatch writes its own mark over the old one.
+- **Known limit.** Two heavy dispatches whose reads of the rows come
+  before either has written its mark can both pass: the window is the
+  few seconds from one script's read to its mark, not its setup list.
+  Heavy dispatches are rare and the harm is a slow machine for a while,
+  so no lock is built for it.
 
 **`-OverrideReason <text>`** lets both holds pass. With a non-empty
 reason the script prints the figures it read, the word `override` and
@@ -337,11 +354,11 @@ the reason, and goes on. An empty reason is refused. It changes nothing
 else: every other refusal stands, and it is passed only on the owner's
 word (`skills/session-dispatch`, "Before a dispatch").
 
-**Why no test route.** The memory figures come from `read-memory.ps1`,
-found beside `dispatch.ps1`, with no parameter, config key or
-environment variable that names another. A test runs a copy of the
-script next to a stub reader, and gives the session rows through the
-`claude` key of its own `dispatch.json`. A real run has neither route.
+**Why no test route.** The memory figures come from `read-memory.ps1`
+and the first read of the session rows from `read-rows.ps1`, both found
+beside `dispatch.ps1`, with no parameter, config key or environment
+variable that names another. A test runs a copy of the script next to
+two stub readers. A real run has no such route.
 
 `-Base` is for a stacked brief: the brief's `Base:` line names
 `origin/<branch>` of an open PR in the same repository, and the manager
@@ -593,7 +610,11 @@ A real start with `-Apply` has not been run from this plugin's tests.
 Nor has the `-Apply` refusal of a hold: `-Apply` reads the owner's real
 list of projects, so a test reaches the same verdict through the dry
 run, and a text test checks that `-Apply` refuses on it after the first
-read of the rows and before the fetch. The heavy mark of another listed
+read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
+without `-Heavy`, also run only under `-Apply`: text tests pin their
+order and the missing `Remove-Item`, and the reading of a mark, live by
+a row or by its writer's process, is run by the tests through the dry
+run. The heavy mark of another listed
 project is read by the code the tests run for this project's own
 builders, but a test cannot list a second project, so the first apply run
 with another listed project's builder live is its check: read the

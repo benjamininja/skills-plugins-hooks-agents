@@ -41,13 +41,19 @@
        are printed on the same line and decide nothing
    10. the heavy hold, with -Heavy: refuse when a live builder of any
        project on the owner's list (or this one) is marked heavy. The mark
-       is the file dispatch-heavy in the builder's worktree admin folder,
+       is the file dispatch-mark in the builder's worktree admin folder,
        the folder named by the worktree's own .git file (under the main
        checkout's .git\worktrees, never under a .claude folder). With
-       -Heavy and -Apply the script writes it after step 5 and before
-       step 7; git deletes it with the worktree; a dispatch into a
-       worktree already there without -Heavy removes an old one. A
-       dispatch without -Heavy is never held by a heavy builder
+       -Apply the script writes it for every dispatch, heavy=yes or no,
+       after step 5 and before the setup list, with its own process id; a
+       worktree is live when a session row is in it or when that process
+       still runs, so a second dispatch sees one that is still setting up.
+       Git deletes the mark with the worktree. A dispatch without -Heavy
+       into a worktree where a heavy builder is live leaves its mark as it
+       is. A dispatch without -Heavy is never held by a heavy builder.
+       The first read of the rows (read-rows.ps1, beside this script) runs
+       the config's claude command only for a project on the owner's list,
+       so a dry run elsewhere runs nothing from that folder's config
 
   -OverrideReason <text>: with a non-empty reason, the memory hold and the
   heavy hold do not refuse. The script prints the figures it read, the word
@@ -384,6 +390,15 @@ if ($Apply -and -not $isListed) {
     Refuse "this project is not on the owner's list. The owner adds $main to $listPath"
 }
 
+function ConvertTo-RowResult([string]$Text) {
+    if (-not $Text.Trim()) {
+        return [pscustomobject]@{ Ok = $false; Why = 'claude agents --json printed nothing'; Rows = @(); All = @() }
+    }
+    $parsed = $Text | ConvertFrom-Json
+    $parsed = @($parsed | ForEach-Object { $_ })
+    $rows = @($parsed | Where-Object { $_.name -eq $Name })
+    return [pscustomobject]@{ Ok = $true; Why = ''; Rows = $rows; All = $parsed }
+}
 function Get-Rows {
     $listArgs = $check[1..($check.Count - 1)]
     try {
@@ -391,13 +406,19 @@ function Get-Rows {
         if ($LASTEXITCODE -ne 0) {
             return [pscustomobject]@{ Ok = $false; Why = "claude agents --json exited $LASTEXITCODE"; Rows = @(); All = @() }
         }
-        if (-not $text.Trim()) {
-            return [pscustomobject]@{ Ok = $false; Why = 'claude agents --json printed nothing'; Rows = @(); All = @() }
-        }
-        $parsed = $text | ConvertFrom-Json
-        $parsed = @($parsed | ForEach-Object { $_ })
-        $rows = @($parsed | Where-Object { $_.name -eq $Name })
-        return [pscustomobject]@{ Ok = $true; Why = ''; Rows = $rows; All = $parsed }
+        return ConvertTo-RowResult $text
+    } catch {
+        return [pscustomobject]@{ Ok = $false; Why = "claude agents --json could not be read: $($_.Exception.Message)"; Rows = @(); All = @() }
+    }
+}
+# The first read of the rows, from the reader beside this script (no
+# parameter, key or variable names another). It is given the config's claude
+# command only for a project on the owner's list: a dry run in any other
+# folder runs nothing from that folder's config.
+function Get-FirstRows([string]$Command) {
+    try {
+        $text = (& (Join-Path $PSScriptRoot 'read-rows.ps1') -Claude $Command) -join "`n"
+        return ConvertTo-RowResult $text
     } catch {
         return [pscustomobject]@{ Ok = $false; Why = "claude agents --json could not be read: $($_.Exception.Message)"; Rows = @(); All = @() }
     }
@@ -440,7 +461,34 @@ function Get-AdminDir([string]$Top) {
     if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return $null }
     return $dir
 }
-$heavyMark = 'dispatch-heavy'
+
+# The mark: a file of four lines in the admin folder, written by this script for
+# every -Apply dispatch (heavy=yes|no, name, the script's process id and start
+# time). A worktree counts as live when a session row is in it, or when the
+# process that wrote its mark still runs: that covers the setup list, before
+# the session has a row. A dead writer with no row is not live, so a stale
+# mark holds nothing.
+$markFile = 'dispatch-mark'
+function Read-Mark([string]$Admin) {
+    $path = Join-Path $Admin $markFile
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $null }
+    $fields = @{}
+    try {
+        foreach ($line in (Get-Content -LiteralPath $path -Encoding UTF8)) {
+            if ("$line" -match '^(\w+)=(.*)$') { $fields[$Matches[1]] = $Matches[2].Trim() }
+        }
+    } catch {
+        return $null
+    }
+    $inFlight = $false
+    if ($fields['pid'] -match '^\d+$' -and $fields['started'] -match '^\d+$') {
+        $proc = Get-Process -Id ([int]$fields['pid']) -ErrorAction SilentlyContinue
+        if ($proc) {
+            try { $inFlight = ($proc.StartTime.ToFileTimeUtc().ToString() -eq $fields['started']) } catch { $inFlight = $false }
+        }
+    }
+    return [pscustomobject]@{ Heavy = ($fields['heavy'] -eq 'yes'); InFlight = $inFlight; Name = "$($fields['name'])" }
+}
 
 # The machine's memory, from the reader beside this script. No parameter,
 # config key or environment variable points it elsewhere.
@@ -473,36 +521,59 @@ function Format-Builders([int]$Count) {
 }
 
 # The first read of the rows, then everything the holds judge, in both modes.
-$first = Get-Rows
+$first = Get-FirstRows $(if ($isListed) { $claude } else { '' })
 $memory = Read-Memory
 $roots = @(@($listed | Where-Object { $_ } | ForEach-Object { Get-Folder "$_" }) + $main | Select-Object -Unique)
 $liveRows = @($first.All | Where-Object { $_.state -ne 'stopped' -and $_.cwd })
 $mine = @($liveRows | Where-Object { Get-WorktreeTop ([string]$_.cwd) $main })
-$heavyLive = @()
-$markUnread = 0
+
+# Every worktree of every project read: those with a live row, and those a
+# dispatch is still setting up (a mark whose writer runs).
+$tops = @{}
+foreach ($root in $roots) {
+    $dir = (Get-Folder $root) + '\.claude\worktrees'
+    if (Test-Path -LiteralPath $dir -PathType Container) {
+        foreach ($d in @(Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue)) {
+            $tops[$d.FullName.ToLowerInvariant()] = [pscustomobject]@{ Top = $d.FullName; Root = $root; Rows = @() }
+        }
+    }
+}
 foreach ($row in $liveRows) {
     foreach ($root in $roots) {
         $top = Get-WorktreeTop ([string]$row.cwd) $root
         if (-not $top) { continue }
-        $admin = Get-AdminDir $top
-        if (-not $admin) { $markUnread++ }
-        elseif (Test-Path -LiteralPath (Join-Path $admin $heavyMark) -PathType Leaf) {
-            $heavyLive += [pscustomobject]@{ Name = [string]$row.name; Top = $top }
-        }
+        $key = $top.ToLowerInvariant()
+        if (-not $tops.ContainsKey($key)) { $tops[$key] = [pscustomobject]@{ Top = $top; Root = $root; Rows = @() } }
+        $tops[$key].Rows += $row
         break
     }
 }
+$heavyLive = @()
+$markUnread = 0
+$starting = 0
+foreach ($entry in $tops.Values) {
+    $admin = Get-AdminDir $entry.Top
+    $mark = if ($admin) { Read-Mark $admin } else { $null }
+    if ($entry.Rows.Count -gt 0 -and -not $admin) { $markUnread++ }
+    $running = $mark -and $mark.InFlight
+    if ($running -and $entry.Rows.Count -eq 0 -and (Get-Folder $entry.Root) -ieq $main) { $starting++ }
+    if ($mark -and $mark.Heavy -and ($entry.Rows.Count -gt 0 -or $running)) {
+        $who = if ($entry.Rows.Count -gt 0) { [string]$entry.Rows[0].name } else { $mark.Name }
+        $heavyLive += [pscustomobject]@{ Name = $who; Top = $entry.Top }
+    }
+}
+$liveCount = $mine.Count + $starting
 $worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
 
 $holds = @()
 $floor = $null
 $figureText = if ($memory.Ok) { "available $([int][math]::Round($memory.Available)) MB" } else { "available memory not read ($($memory.Why))" }
 if ($first.Ok) {
-    $floor = [int][math]::Round((Get-Floor $mine.Count))
+    $floor = [int][math]::Round((Get-Floor $liveCount))
     if (-not $memory.Ok) {
-        $holds += "memory hold: $($memory.Why), so the floor of $floor MB for a project with $(Format-Builders $mine.Count) could not be checked"
+        $holds += "memory hold: $($memory.Why), so the floor of $floor MB for a project with $(Format-Builders $liveCount) could not be checked"
     } elseif ($memory.Available -lt $floor) {
-        $holds += "memory hold: available memory is $([int][math]::Round($memory.Available)) MB, below the floor of $floor MB for a project with $(Format-Builders $mine.Count)"
+        $holds += "memory hold: available memory is $([int][math]::Round($memory.Available)) MB, below the floor of $floor MB for a project with $(Format-Builders $liveCount)"
     }
     if ($Heavy -and $heavyLive.Count -gt 0) {
         $holds += "heavy hold: the builder $($heavyLive[0].Name) ($($heavyLive[0].Top)) is live and marked heavy$(if ($heavyLive.Count -gt 1) { " (and $($heavyLive.Count - 1) more)" })"
@@ -510,7 +581,7 @@ if ($first.Ok) {
 }
 $pagesText = if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
 $commitText = if ($null -ne $memory.Commit -and $memory.Commit -is [ValueType]) { "commit in use $($memory.Commit) %" } else { 'commit in use not read' }
-$floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $mine.Count))" } else { 'floor not known (the session rows were not read)' }
+$floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $liveCount))" } else { 'floor not known (the session rows were not read)' }
 Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
 if ($Heavy) {
     if ($heavyLive.Count -gt 0) {
@@ -593,17 +664,31 @@ if (-not $hasWorktree) {
     if ($LASTEXITCODE -ne 0) { Refuse "git could not make the worktree $worktree" }
 }
 
-# 5a. The heavy mark: a file in the worktree's own admin folder, written only
-# here, never under .claude, and removed by git with the worktree. A dispatch
-# without -Heavy into a worktree already there takes an old mark away.
+# 5a. The mark: a file in the worktree's own admin folder, written only here,
+# never under .claude, and removed by git with the worktree. It is written
+# before the setup list runs, and it names this process, so a second dispatch
+# sees this one while it sets up. A live heavy mark is never taken down: a
+# dispatch without -Heavy into a worktree where a heavy builder runs, or is
+# being set up, leaves the mark as it is.
 $admin = Get-AdminDir $worktree
-if ($Heavy) {
-    if (-not $admin) { Refuse "the worktree $worktree names no admin folder in its .git file, so the heavy mark cannot be kept; the session was not started" }
-    Set-Content -LiteralPath (Join-Path $admin $heavyMark) -Value $Name -Encoding ascii
-    Write-Output "heavy:     marked in $admin"
-} elseif ($admin -and (Test-Path -LiteralPath (Join-Path $admin $heavyMark) -PathType Leaf)) {
-    Remove-Item -LiteralPath (Join-Path $admin $heavyMark)
-    Write-Output "heavy:     an old heavy mark of this worktree was removed"
+if ($Heavy -and -not $admin) {
+    Refuse "the worktree $worktree names no admin folder in its .git file, so the heavy mark cannot be kept; the session was not started"
+}
+if ($admin) {
+    $existing = Read-Mark $admin
+    $liveHere = @($first.All | Where-Object {
+        $_.state -ne 'stopped' -and $_.cwd -and (Get-WorktreeTop ([string]$_.cwd) $main) -ieq (Get-Folder $worktree)
+    }).Count -gt 0
+    if (-not $Heavy -and $existing -and $existing.Heavy -and ($liveHere -or $existing.InFlight)) {
+        Write-Output 'heavy:     the heavy mark of this worktree is live and is left as it is'
+    } else {
+        $started = (Get-Process -Id $PID).StartTime.ToFileTimeUtc()
+        $markLines = @("heavy=$(if ($Heavy) { 'yes' } else { 'no' })", "name=$Name", "pid=$PID", "started=$started")
+        Set-Content -LiteralPath (Join-Path $admin $markFile) -Value $markLines -Encoding ascii
+        Write-Output "mark:      $(if ($Heavy) { 'heavy' } else { 'not heavy' }), written in $admin"
+    }
+} else {
+    Write-Output 'mark:      the worktree names no admin folder in its .git file, so this dispatch is not recorded'
 }
 
 # 6. Setup.

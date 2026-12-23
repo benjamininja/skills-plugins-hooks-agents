@@ -76,7 +76,8 @@ Read `references/dispatch.md` before the first dispatch of a session.
    ticket needs. A brief with no `Profile:` line gets no profile. A
    profile the script does not know is refused: ask the owner to add it,
    never widen the shared settings file instead. A session never writes
-   the profiles file or a base settings file.2. Only if the dry run shows what the ticket asked for: the same command
+   the profiles file or a base settings file.
+2. Only if the dry run shows what the ticket asked for: the same command
    with `-Apply`.
 3. Watch by events, not by polling. A follow-up (`stop`, then
    `--resume`) is only for a builder this session dispatched, on the

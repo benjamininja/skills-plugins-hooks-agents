@@ -26,19 +26,18 @@ pytestmark = pytest.mark.skipif(
 DENY = ["PowerShell", "Bash(gh pr merge*)", "Edit(.claude/settings.json)"]
 
 # How a test gives the script session rows and a memory figure with no route
-# in a real run. The rows come through the `claude` key of the project's
-# dispatch.json (the owner's file): a stub .cmd that prints rows.json. The
-# memory figures come from read-memory.ps1 beside the script, and a test runs
-# a COPY of dispatch.ps1 in a temporary folder beside a stub reader that
-# prints memory.json. The real script has no parameter, key or variable for
-# either, and the tests that need the real reader or the real folder run the
-# real script (dispatch(..., real=True)).
+# in a real run. Both come from a file beside the script (read-memory.ps1 and
+# read-rows.ps1), and a test runs a COPY of dispatch.ps1 in a temporary folder
+# beside two stub readers that print memory.json and rows.json. The real
+# script has no parameter, config key or variable for either, and the tests
+# that need the real readers or the real folder run the real script
+# (dispatch(..., real=True)).
 STUB_READER = (
     "$path = Join-Path $PSScriptRoot 'memory.json'\n"
     "if (-not (Test-Path -LiteralPath $path)) { throw 'no reading' }\n"
     "Get-Content -LiteralPath $path -Raw\n"
 )
-STUB_CLAUDE = '@echo off\r\ntype "%~dp0rows.json"\r\n'
+STUB_ROWS = "param([string]$Claude)\nGet-Content -LiteralPath (Join-Path $PSScriptRoot 'rows.json') -Raw\n"
 FIGURE = {"availableMB": 20000, "pagesInPerSec": 120.5, "commitPercent": 55.2}
 _PLUGINS = {}
 
@@ -48,7 +47,7 @@ def stub_dir(project):
 
 
 def set_memory(project, **figure):
-    """Write the figures the stub reader prints; availableMB=None removes the file."""
+    """Write the figures the stub reader prints; availableMB="unreadable" removes the file."""
     path = stub_dir(project) / "scripts" / "memory.json"
     if figure.get("availableMB", 0) == "unreadable":
         path.unlink()
@@ -57,14 +56,14 @@ def set_memory(project, **figure):
 
 
 def set_rows(project, rows):
-    (stub_dir(project) / "rows.json").write_text(json.dumps(rows), encoding="utf-8")
+    (stub_dir(project) / "scripts" / "rows.json").write_text(json.dumps(rows), encoding="utf-8")
 
 
-def set_claude_stub(project):
-    path = project / ".claude" / "dispatch.json"
-    config = json.loads(path.read_text(encoding="utf-8"))
-    config["claude"] = str(stub_dir(project) / "claude.cmd")
-    path.write_text(json.dumps(config), encoding="utf-8")
+def write_mark(admin, heavy, name, pid=None, started=None):
+    lines = [f"heavy={'yes' if heavy else 'no'}", f"name={name}"]
+    if pid is not None:
+        lines += [f"pid={pid}", f"started={started}"]
+    (admin / "dispatch-mark").write_text("\n".join(lines) + "\n", encoding="ascii")
 
 
 def make_builder(project, name, heavy=False, rows=True):
@@ -75,8 +74,24 @@ def make_builder(project, name, heavy=False, rows=True):
     admin.mkdir(parents=True)
     (top / ".git").write_text(f"gitdir: {admin.as_posix()}\n", encoding="utf-8")
     if heavy:
-        (admin / "dispatch-heavy").write_text(name, encoding="ascii")
+        write_mark(admin, True, name)
     return {"name": name, "cwd": str(top), "pid": 100, "status": "idle", "id": name[:8].ljust(8, "0")}
+
+
+@pytest.fixture
+def running_process():
+    """A process that runs for the test, with its pid and start time as the script writes them."""
+    child = subprocess.Popen([POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", "Start-Sleep -Seconds 120"])
+    try:
+        started = subprocess.run(
+            [POWERSHELL, "-NoProfile", "-NonInteractive", "-Command",
+             f"[Diagnostics.Process]::GetProcessById({child.pid}).StartTime.ToFileTimeUtc()"],
+            capture_output=True, text=True, timeout=60, check=True,
+        ).stdout.strip()
+        yield child.pid, started
+    finally:
+        child.kill()
+        child.wait()
 
 
 @pytest.fixture
@@ -87,7 +102,7 @@ def project(tmp_path, tmp_path_factory):
     (plugin / "scripts").mkdir()
     shutil.copy(SCRIPT, plugin / "scripts" / "dispatch.ps1")
     (plugin / "scripts" / "read-memory.ps1").write_text(STUB_READER, encoding="utf-8")
-    (plugin / "claude.cmd").write_text(STUB_CLAUDE, encoding="ascii")
+    (plugin / "scripts" / "read-rows.ps1").write_text(STUB_ROWS, encoding="utf-8")
     _PLUGINS[str(tmp_path)] = plugin
     claude = tmp_path / ".claude"
     claude.mkdir()
@@ -100,7 +115,6 @@ def project(tmp_path, tmp_path_factory):
                 "//agent": "a note, not a key",
                 "agent": "stage-builder",
                 "buildersSettings": ".claude/builders.settings.json",
-                "claude": str(plugin / "claude.cmd"),
                 "setup": ["python -m venv .venv"],
                 "readLine": "Read the project rules first.",
             }
@@ -514,7 +528,6 @@ def test_no_mode_can_be_passed_in(project):
 
 def test_the_template_config_is_read_by_the_script(project):
     shutil.copy(PLUGIN / "templates" / "dispatch.json", project / ".claude" / "dispatch.json")
-    set_claude_stub(project)
     done = dispatch(project, "-Tier", "low")
 
     assert done.returncode == 0, done.stderr
@@ -919,7 +932,7 @@ def test_a_paging_rate_never_holds(project):
 
 
 def test_unreadable_session_rows_make_the_dry_run_say_so_and_still_exit_zero(project):
-    (stub_dir(project) / "rows.json").write_text("", encoding="utf-8")
+    (stub_dir(project) / "scripts" / "rows.json").write_text("", encoding="utf-8")
     out = dispatch(project, "-Tier", "low")
 
     assert out.returncode == 0
@@ -965,6 +978,63 @@ def test_a_mark_with_no_live_row_holds_nothing(project):
     out = dispatch(project, "-Tier", "low", "-Heavy").stdout
 
     assert "would pass" in hold_line(out)
+
+
+def test_a_heavy_dispatch_still_in_its_setup_holds_a_second_one(project, running_process):
+    # F2: the first dispatch has written its mark and runs its setup list, so no
+    # session row names its worktree yet. Its writer process still runs.
+    pid, started = running_process
+    row = make_builder(project, "pbi-1")
+    write_mark(project / ".git" / "worktrees" / "pbi-1", True, "pbi-1", pid, started)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "held by pbi-1 in " in out
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert "would pass" in hold_line(dispatch(project, "-Tier", "low").stdout)
+    assert row["name"] == "pbi-1"
+
+
+def test_a_mark_whose_writer_has_ended_or_whose_pid_was_reused_holds_nothing(project, running_process):
+    pid, started = running_process
+    make_builder(project, "dead-1")
+    write_mark(project / ".git" / "worktrees" / "dead-1", True, "dead-1", 4000001, started)
+    make_builder(project, "reused-1")
+    write_mark(project / ".git" / "worktrees" / "reused-1", True, "reused-1", pid, int(started) + 1)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert "(this project has 0 live builders)" in memory_line(out)
+
+
+def test_a_dispatch_still_in_its_setup_counts_toward_the_floor_once(project, running_process):
+    pid, started = running_process
+    make_builder(project, "setup-1")
+    write_mark(project / ".git" / "worktrees" / "setup-1", False, "setup-1", pid, started)
+
+    assert "(this project has 1 live builder)" in memory_line(dispatch(project, "-Tier", "low").stdout)
+    # Once its session has a row, row and mark are one builder, not two.
+    set_rows(project, [{"name": "setup-1", "cwd": str(project / ".claude" / "worktrees" / "setup-1"),
+                        "pid": 7, "status": "idle", "id": "setup-10"}])
+    assert "(this project has 1 live builder)" in memory_line(dispatch(project, "-Tier", "low").stdout)
+
+
+def test_a_dry_run_in_a_project_off_the_owners_list_runs_nothing_from_its_config(project):
+    # F1: the config's claude command is run only for a project on the list. A
+    # test cannot be listed, so the real script and a marker program stand in.
+    marker = project / "ran.txt"
+    program = project / "claude.cmd"
+    program.write_text(f'@echo off\r\necho ran> "{marker}"\r\necho []\r\n', encoding="ascii")
+    path = project / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["claude"] = str(program)
+    path.write_text(json.dumps(config), encoding="utf-8")
+    done = dispatch(project, "-Tier", "low", real=True)
+
+    assert done.returncode == 0, done.stderr
+    assert not marker.exists()
+    assert "would be refused, this project is not on the list" in done.stdout
+    assert "floor not known (the session rows were not read)" in memory_line(done.stdout)
+    assert "not read: this project is not on the owner's list, so no command of its config was run" in hold_line(done.stdout)
 
 
 def test_a_row_whose_git_file_cannot_be_read_counts_as_not_heavy_and_is_named(project):
@@ -1045,9 +1115,9 @@ def test_an_override_does_not_lift_any_other_refusal(project):
 def test_the_apply_path_holds_after_the_first_read_and_before_anything_is_made():
     text = SCRIPT.read_text(encoding="utf-8")
     holds = text.index('Refuse "$($holds -join')
-    first_read = text.index("$first = Get-Rows")
+    first_read = text.index("$first = Get-FirstRows")
 
-    assert text.count("$first = Get-Rows") == 1
+    assert text.count("$first = Get-FirstRows") == 1
     assert text.count("Get-Rows") >= 2
     assert first_read < holds < text.index("$fetchArgs = $fetch[1..") < text.index("& git @addArgs")
     assert text.index("if (-not $first.Ok) { Refuse") < holds
@@ -1061,10 +1131,17 @@ def test_the_apply_path_holds_after_the_first_read_and_before_anything_is_made()
 def test_the_heavy_mark_is_written_beside_the_worktree_and_never_under_a_claude_folder():
     text = SCRIPT.read_text(encoding="utf-8")
 
-    assert "$heavyMark = 'dispatch-heavy'" in text
-    assert text.count("Set-Content -LiteralPath (Join-Path $admin $heavyMark)") == 1
-    assert text.index("& git @addArgs") < text.index("Set-Content -LiteralPath (Join-Path $admin $heavyMark)") < text.index("# 7. Start")
+    write = "Set-Content -LiteralPath (Join-Path $admin $markFile)"
+
+    assert "$markFile = 'dispatch-mark'" in text
+    assert text.count(write) == 1
+    # Written after the worktree exists and before the setup list runs, so a
+    # second dispatch sees this one while it sets up (F2 of the review).
+    assert text.index("& git @addArgs") < text.index(write) < text.index("# 6. Setup") < text.index("# 7. Start")
     assert "dispatch.json" not in text[text.index("# 5a."):text.index("# 6. Setup")]
+    # A live heavy mark is never taken down by a dispatch without -Heavy (F3).
+    assert "Remove-Item" not in text
+    assert "if (-not $Heavy -and $existing -and $existing.Heavy -and ($liveHere -or $existing.InFlight))" in text
 
 
 def test_the_memory_reader_is_found_beside_the_script_with_no_other_route():
@@ -1074,6 +1151,8 @@ def test_the_memory_reader_is_found_beside_the_script_with_no_other_route():
 
     assert code.count("read-memory.ps1") == 1
     assert "Join-Path $PSScriptRoot 'read-memory.ps1'" in code
+    assert code.count("read-rows.ps1") == 1
+    assert "Join-Path $PSScriptRoot 'read-rows.ps1'" in code
     for route in ("$env:", "GetEnvironmentVariable", "$memoryReader", "$MemoryFile", "$MemoryMB"):
         assert route not in code
     params = text[text.index("param("):text.index("$ErrorActionPreference")]
@@ -1194,7 +1273,7 @@ def test_the_texts_follow_the_script():
     flat = " ".join(dispatch_skill.split())
     for needle in ("-Heavy", "-OverrideReason", "1.1 GB", "is not tried again unchanged"):
         assert needle in flat
-    for needle in ("-Heavy", "-OverrideReason", "memoryFloors", "read-memory.ps1", "dispatch-heavy"):
+    for needle in ("-Heavy", "-OverrideReason", "memoryFloors", "read-memory.ps1", "read-rows.ps1", "dispatch-mark"):
         assert needle in readme
         assert needle in help_text or needle == "read-memory.ps1"
     assert "read-memory.ps1" in help_text
