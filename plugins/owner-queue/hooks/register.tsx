@@ -72,7 +72,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.13.2'
+const VERSION = '0.13.3'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -1099,7 +1099,7 @@ function briefing(item: OwnerItem, place: string, penned: string[]): string {
     item.kind === 'decision'
       ? keys.length > 0
         ? `Its options are the entry's options, as its Options line below gives them, one per key (${keys.join(', ')}), each label starting with its key.`
-        : 'The entry draws no options; ask the owner what to do.'
+        : 'The entry draws no options. Ask the owner what to do, and say in the question itself that only a typed answer counts (Other). A label the owner picks stages nothing and leaves this request open: ask the same question again.'
       : 'Its two options are labelled exactly "Mark done" and "Keep open".'
 
   return [
@@ -1231,6 +1231,9 @@ async function settle(
   const mine = await me($)
   if (mine === undefined) return
   const key = `${BRING}${mine}`
+  // The pane's state is read before the request store: nothing is awaited
+  // between reading that store and writing it (#392).
+  const { value: read = EMPTY } = await $.state.get(ref)
   const held = await kept<OwnerBrings>($, key, {})
   const norm = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '')
   const hits = Object.entries(held).filter(
@@ -1240,9 +1243,6 @@ async function settle(
       questions.some(asked => norm(asked.header) === one.place),
   )
   if (hits.length === 0) return
-  const left = { ...held }
-  for (const [place] of hits) delete left[place]
-  await (Object.keys(left).length === 0 ? $.store.delete(key) : $.store.set(key, left))
   const [[place, one]] = hits
   const spot = one.place ?? ''
   const none = (why: string) =>
@@ -1255,7 +1255,6 @@ async function settle(
     followUp?: unknown
   }
   const final = questions.find(asked => norm(asked.header) === spot)
-  const { value: read = EMPTY } = await $.state.get(ref)
   const item = itemOf(read.items, place)
   const why =
     hits.length > 1
@@ -1275,23 +1274,45 @@ async function settle(
                   : item === undefined
                     ? 'the entry is no longer open'
                     : undefined
+  const typed = typeof result.response === 'string' ? result.response.trim() : ''
+  const given =
+    typeof final?.question === 'string' ? result.answers?.[final.question] : undefined
+  const answer = typed !== '' ? typed : typeof given === 'string' ? given.trim() : ''
+  const offered = final?.options
+  const labels = (Array.isArray(offered) ? offered : [])
+    .map(option => (option as { label?: unknown }).label)
+    .filter((label): label is string => typeof label === 'string')
+  const label = labels.find(one => one === answer)
+  // F16 of #372: a label picked for a decision whose prompt had no options to
+  // pick from stages nothing and does not spend the request. Typed text does.
+  const isFree =
+    why === undefined &&
+    item?.kind === 'decision' &&
+    one.options?.length === 0 &&
+    label !== undefined &&
+    typed === ''
+  if (!isFree) {
+    const left = { ...held }
+    for (const [at] of hits) delete left[at]
+    await (Object.keys(left).length === 0 ? $.store.delete(key) : $.store.set(key, left))
+  }
   if (why !== undefined || item === undefined || final === undefined) {
     none(why ?? 'the entry is no longer open')
 
     return
   }
-  const typed = typeof result.response === 'string' ? result.response.trim() : ''
-  const given = typeof final.question === 'string' ? result.answers?.[final.question] : undefined
-  const answer = typed !== '' ? typed : typeof given === 'string' ? given.trim() : ''
   if (answer === '') {
     none('no answer was given')
 
     return
   }
-  const labels = (Array.isArray(final.options) ? final.options : [])
-    .map(option => (option as { label?: unknown }).label)
-    .filter((label): label is string => typeof label === 'string')
-  const label = labels.find(one => one === answer)
+  if (isFree) {
+    $.ui.toast(
+      `Bring to chat, ${spot}: nothing was staged. A label was picked, but the prompt had no options to pick from; only typed text counts. The request stays open.`,
+    )
+
+    return
+  }
   const staging = `staged; it is written when the owner presses Submit in this session's pane`
   if (item.kind === 'action') {
     if (label === 'Keep open') {
@@ -1985,6 +2006,12 @@ async function submitOnce($: EngineInterface): Promise<void> {
  */
 const editing = new Map<string, string>()
 
+/**
+ * The entries whose box "Type an answer" opened: Enter there stages an answer,
+ * where Enter in a box "Post comment" opened stages a comment (#392).
+ */
+const answering = new Set<string>()
+
 /** Reads again what the owner saved in each draft file. */
 async function pull($: EngineInterface): Promise<void> {
   let isChanged = false
@@ -2049,6 +2076,7 @@ async function write($: EngineInterface, id: string): Promise<void> {
 /** Opens an entry's comment box, or closes it and drops what was typed. */
 function compose($: EngineInterface, id: string, isOpen: boolean): Promise<void> {
   if (!isOpen) {
+    answering.delete(id)
     drafts.delete(id)
     const path = editing.get(id)
     editing.delete(id)
@@ -2096,6 +2124,16 @@ async function stageText(
   $.ui.toast(
     `${as === 'answer' ? 'Answer' : 'Comment'} staged; it is written on Submit`,
   )
+}
+
+/**
+ * "Type an answer": opens the entry's box with what was typed kept, and Enter
+ * there stages the typed text as the answer, not as a comment.
+ */
+async function typeAnswer($: EngineInterface, id: string): Promise<void> {
+  answering.add(id)
+  await compose($, id, true)
+  await update($, strokes, n => n + 1)
 }
 
 /** "Change answer": the Answer line and the pane's record of it are removed. */
@@ -2699,6 +2737,9 @@ export const register: Register = (on, settings) => {
         item.kind === 'decision' && given === undefined ? options(item) : []
       const broken =
         item.kind === 'decision' && given === undefined ? fault(item) : undefined
+      // An open Decision with no options drawn is answered by typing (#392).
+      const isFree =
+        item.kind === 'decision' && given === undefined && choices.length === 0
       // Every code span and block is copied from under the field or the
       // step that names it; an option's spans under the options.
       const blocks = item.blocks ?? []
@@ -2858,7 +2899,9 @@ export const register: Register = (on, settings) => {
                 <Box marginTop={1}>
                   <Text bold>
                     The Options line is malformed: a key appears twice. No
-                    options are drawn. Fix the line in the file.
+                    options are drawn. Fix the line in the file. Or press Type
+                    an answer: what you type is written as the Answer line on
+                    Submit.
                   </Text>
                 </Box>
               )}
@@ -2868,8 +2911,18 @@ export const register: Register = (on, settings) => {
                     The Options line is malformed: fewer than two options were
                     read. A key counts only at the start of the line or right
                     after a semicolon. No options are drawn. Fix the line in
-                    the file.
+                    the file. Or press Type an answer: what you type is
+                    written as the Answer line on Submit.
                   </Text>
+                </Box>
+              )}
+              {isFree && (
+                <Box marginTop={1}>
+                  <Button
+                    key={`type:${id}`}
+                    label="Type an answer"
+                    onPress={() => typeAnswer($, id)}
+                  />
                 </Box>
               )}
               {choices.length > 0 && (
@@ -2988,7 +3041,12 @@ export const register: Register = (on, settings) => {
                           void update($, strokes, n => n + 1)
                         }}
                         onSubmit={value => {
-                          void stageText($, item, value, 'comment')
+                          void stageText(
+                            $,
+                            item,
+                            value,
+                            answering.has(id) ? 'answer' : 'comment',
+                          )
                         }}
                       />
                       <Button
@@ -3031,9 +3089,9 @@ export const register: Register = (on, settings) => {
                   </Box>
                   <Box marginTop={1}>
                     <Text dimColor>
-                      Staged as one line; nothing is written or sent until
-                      Submit. A comment leaves the entry open. Enter stages a
-                      comment.
+                      {answering.has(id)
+                        ? 'Staged as one line; nothing is written or sent until Submit. Enter stages an answer, which closes the entry. Send comment stages a comment, which leaves it open.'
+                        : 'Staged as one line; nothing is written or sent until Submit. A comment leaves the entry open. Enter stages a comment.'}
                     </Text>
                   </Box>
                 </Box>

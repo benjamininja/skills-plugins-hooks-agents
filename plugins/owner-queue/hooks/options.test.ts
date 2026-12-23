@@ -92,8 +92,9 @@ const OWN = '.claude/memory/NEEDS-OWNER.md'
 const LOG = 'C:/home/.claude/owner-queue/problems.log'
 
 /** The pane mounted on FEW, every row open; `files` holds what was written. */
-async function mountFew($: Engine, on: On) {
-  const files = new Map([[OWN, FEW]])
+async function mountFew($: Engine, on: On, text = FEW) {
+  const files = new Map([[OWN, text]])
+  const toasts: string[] = []
   const key = (path: string) => {
     const slashed = path.replaceAll('\\', '/')
 
@@ -121,7 +122,11 @@ async function mountFew($: Engine, on: On) {
   on('session.id', () => ({ value: 'session-1' }))
   on('prompt.submit', ($$, e) => ({ text: e.text }))
   on('ui.status', () => ({ value: undefined }))
-  on('ui.toast', () => ({ value: undefined }))
+  on('ui.toast', ($$, e) => {
+    toasts.push(e.text)
+
+    return { value: undefined }
+  })
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('ui.log', () => ({ value: undefined }))
 
@@ -129,7 +134,7 @@ async function mountFew($: Engine, on: On) {
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   await ui.press({ key: 'expand-all' })
 
-  return { ui, files }
+  return { ui, files, toasts }
 }
 
 const FEW_NOTE = /fewer than two options were read/
@@ -190,6 +195,127 @@ test('one option alone is malformed; no Options, two options and a key twice are
     'One plain option | Options line: fewer than two options',
     'Key twice | Options line: a key appears twice',
   ])
+
+  await ui.unmount()
+})
+
+// #392: a Decision the pane draws no options for gives the owner one free-text
+// answer, beside the note, that writes the Answer line.
+const TYPED = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Full stops
+- Options: (a) Accept A. (b) Accept B. (c) Leave it.
+- Session: session-1
+
+### [ ] Empty options
+- Options:
+  - Option A: one
+  - Option B: two
+
+### [ ] No options line
+- Context: asked in words
+
+### [ ] Two plain
+- Options: One; Two
+
+### [ ] Already answered
+- Options: (a) one; (b) two
+- Answer: (a) one | pane, 2026-11-08 08:00:00, session session-1
+
+## Actions
+
+### [ ] Do it by hand
+- Steps: run it
+`
+
+const STOPS = 'decision:Full stops'
+const EMPTY = 'decision:Empty options'
+const NONE = 'decision:No options line'
+const PLAIN = 'decision:Two plain'
+const DONE = 'decision:Already answered'
+const HAND = 'action:Do it by hand'
+
+test('#392: the typed-answer button is on every open Decision with no options drawn, and nowhere else', async ($, on) => {
+  const { ui } = await mountFew($, on, TYPED)
+
+  for (const id of [STOPS, EMPTY, NONE])
+    expect((await ui.find({ key: `type:${id}` }))?.text).toBe('Type an answer')
+  for (const id of [PLAIN, DONE, HAND])
+    expect(await ui.find({ key: `type:${id}` })).toBe(undefined)
+  expect(await ui.findAll({ type: 'Button', text: 'Type an answer' })).toHaveLength(3)
+
+  await ui.unmount()
+})
+
+test('#392: the full-stop form shows its raw text and the note, and Type an answer writes the Answer line', async ($, on) => {
+  const { ui, files, toasts } = await mountFew($, on, TYPED)
+
+  // No option is drawn; the raw Options text is, and the note says what to do.
+  expect(await ui.find({ key: `pick:${STOPS}:a` })).toBe(undefined)
+  expect(
+    await ui.find({ text: /\(a\) Accept A\. \(b\) Accept B\. \(c\) Leave it\./ }),
+  ).toBeDefined()
+  const notes = await ui.findAll({ type: 'Text', text: FEW_NOTE })
+  expect(notes).toHaveLength(1)
+  expect(notes[0].text).toContain(
+    'Or press Type an answer: what you type is written as the Answer line on Submit.',
+  )
+
+  // The box is closed until the button is pressed; Enter then stages an answer.
+  expect(await ui.find({ key: `text:${STOPS}` })).toBe(undefined)
+  await ui.press({ key: `type:${STOPS}` })
+  expect(await ui.find({ key: `text:${STOPS}` })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Enter stages an answer/ })).toBeDefined()
+  await ui.input({ key: `text:${STOPS}`, text: 'Accept A, and tell the builder' })
+  expect(toasts.at(-1)).toBe('Answer staged; it is written on Submit')
+  expect(
+    await ui.find({ text: /Chosen, not submitted: \(other\) Accept A, and tell the builder/ }),
+  ).toBeDefined()
+  expect(files.get(OWN)).toBe(TYPED)
+
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain(
+    '- Answer: (other) Accept A, and tell the builder | pane,',
+  )
+
+  await ui.unmount()
+})
+
+test('#392: Enter stages a comment when the box was opened by Post comment, and an answer once Type an answer is pressed', async ($, on) => {
+  const { ui, toasts } = await mountFew($, on, TYPED)
+
+  // Post comment: Enter stages a comment, which leaves the entry open.
+  await ui.press({ key: `post:${NONE}` })
+  expect(await ui.find({ type: 'Text', text: /Enter stages an answer/ })).toBe(undefined)
+  await ui.input({ key: `text:${NONE}`, text: 'what is meant?' })
+  expect(toasts.at(-1)).toBe('Comment staged; it is written on Submit')
+  expect(await ui.find({ text: /Comment, not submitted: what is meant\?/ })).toBeDefined()
+  expect(await ui.find({ text: /Chosen, not submitted/ })).toBe(undefined)
+
+  // Type an answer while a draft is typed: the draft stays, and Enter answers.
+  await ui.press({ key: `post:${EMPTY}` })
+  await ui.input({ key: `text:${EMPTY}`, text: 'the first', kind: 'change' })
+  await ui.press({ key: `type:${EMPTY}` })
+  expect(await ui.find({ type: 'Text', text: /^the first$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Enter stages an answer/ })).toBeDefined()
+  await ui.input({ key: `text:${EMPTY}`, text: 'the first' })
+  expect(toasts.at(-1)).toBe('Answer staged; it is written on Submit')
+  expect(await ui.find({ text: /Chosen, not submitted: \(other\) the first/ })).toBeDefined()
+
+  await ui.unmount()
+})
+
+test('#392: a box closed by Cancel goes back to staging a comment on Enter', async ($, on) => {
+  const { ui, toasts } = await mountFew($, on, TYPED)
+
+  await ui.press({ key: `type:${NONE}` })
+  await ui.press({ key: `cancel:${NONE}` })
+  await ui.press({ key: `post:${NONE}` })
+  expect(await ui.find({ type: 'Text', text: /Enter stages an answer/ })).toBe(undefined)
+  await ui.input({ key: `text:${NONE}`, text: 'a question' })
+  expect(toasts.at(-1)).toBe('Comment staged; it is written on Submit')
 
   await ui.unmount()
 })

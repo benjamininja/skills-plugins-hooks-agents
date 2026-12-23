@@ -1,4 +1,4 @@
-import { answerOf, notesOf, parse, sessionOf } from './parse.ts'
+import { answerOf, fault, notesOf, options, parse, sessionOf } from './parse.ts'
 
 export type Kind = 'decision' | 'action'
 
@@ -215,6 +215,15 @@ export function add(text: string, kind: Kind, block: string): Added {
   if (sessionOf(made[0])?.startsWith('<'))
     throw new Error(
       'the "- Session:" line holds the template placeholder "<id>": put the id of the session that acts on the answer',
+    )
+  // The pane's own parser decides: an entry that has an Options field the pane
+  // cannot read to two options would leave the owner no button (#392).
+  const hasOptions = made[0].fields.some(field => field.label.toLowerCase() === 'options')
+  if (kind === 'decision' && hasOptions && options(made[0]).length < 2)
+    throw new Error(
+      fault(made[0]) === 'twice'
+        ? 'the "- Options:" line uses a key twice at an option boundary. Give each option its own key, separated with semicolons, as "(a) one; (b) two".'
+        : 'the "- Options:" line reads to fewer than two options. Separate the options with semicolons, as "(a) one; (b) two" or "One; Two": a key such as (a) counts only at the start of the line or right after a semicolon, and a full stop or a sub-bullet does not separate options.',
     )
 
   const eol = lines[0]?.endsWith('\r') ? '\r' : ''

@@ -188,6 +188,63 @@ test('#374: a refused placeholder Session writes nothing', () => {
   expect(m.files['q.md']).toBe(SMALL)
 })
 
+const withOptions = (...lines: string[]) =>
+  ['### [ ] New', '- Context: y', ...lines, '- Session: s1'].join('\n')
+
+test('#392: add refuses an Options line the pane cannot read, and names the semicolon form', () => {
+  const few = [
+    // The full-stop form of the ticket, and the form of #293 (no semicolon).
+    withOptions('- Options: (a) one. (b) two. (c) three.'),
+    withOptions('- Options: (a) one (b) two'),
+    withOptions('- Options: Accept A. Accept B.'),
+    withOptions('- Options: (a) only one'),
+    // Sub-bullets, with a key or a name, and an Options line with nothing in it.
+    withOptions('- Options:', '  - (a) one', '  - (b) two'),
+    withOptions('- Options:', '  - Option A: one', '  - Option B: two'),
+    withOptions('- Options:'),
+  ]
+  for (const block of few) {
+    const said = failure(() => add(SMALL, 'decision', block))
+    expect(said).toContain('fewer than two options')
+    expect(said).toContain('semicolons')
+    expect(said).toContain('"(a) one; (b) two"')
+    expect(said).toContain('a full stop or a sub-bullet does not separate options')
+    expect(said.startsWith('refused')).toBe(false)
+  }
+  const twice = failure(() =>
+    add(SMALL, 'decision', withOptions('- Options: (a) one; (a) two')),
+  )
+  expect(twice).toContain('uses a key twice')
+  expect(twice).toContain('"(a) one; (b) two"')
+})
+
+test('#392: add still takes a readable Options line, no Options line, and any Action', () => {
+  for (const block of [
+    withOptions('- Options: (a) one; (b) two'),
+    withOptions('- Options: One; Two'),
+    withOptions('- Options: (a) one, as in (b); (b) two'),
+    withOptions(),
+  ])
+    expect(titles(add(SMALL, 'decision', block).text)).toEqual(['New', 'Old', 'A'])
+  // An Action has no options to read: its Options line is not checked.
+  expect(
+    titles(add(SMALL, 'action', withOptions('- Options: one. two.')).text),
+  ).toEqual(['Old', 'New', 'A'])
+})
+
+test('#392: the command line prints the refusal once, and writes nothing', () => {
+  const m = memory({
+    'q.md': SMALL,
+    'b.md': withOptions('- Options: (a) one. (b) two.'),
+  })
+  expect(run(['q.md', 'add', 'decision', '--block-file', 'b.md'], m.io)).toBe(1)
+  expect(m.out).toHaveLength(1)
+  expect(m.out[0].startsWith('refused: the "- Options:" line reads to fewer')).toBe(true)
+  expect(m.out[0]).not.toContain('refused: refused')
+  expect(m.writes).toEqual([])
+  expect(m.files['q.md']).toBe(SMALL)
+})
+
 test('remove takes one entry and nothing around it', () => {
   const done = remove(FILE, 'Open action')
 
