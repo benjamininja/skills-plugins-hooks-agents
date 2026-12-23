@@ -57,7 +57,8 @@ closeout pull (#407 has the rules).
    The route and the brief: issues/289 issuecomment-8005418659. **Ben's go
    is given** (issues/289 issuecomment-8005499047), on one condition: the
    planner first rules how the builder sets the test switch (proposed
-   there: a pytest option in tests/conftest.py). Then dispatch as
+   there: a pytest option in tests/conftest.py). The planner places it after
+   PR #421 (its message of 2026-12-23). Then dispatch as
    `t289-starts`, with the two additions that comment names; the dry run
    passed. At re-proof the manager runs the whole test file with the switch
    set, and the timing rows on a busy machine. The quiet table is not
