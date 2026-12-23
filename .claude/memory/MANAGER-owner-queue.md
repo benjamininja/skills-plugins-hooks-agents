@@ -22,23 +22,27 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 6d372e7e-138b-4383-a014-86ee7e8958d8, named
-**tools-owner-queue-manager**, right after the dispatch of #351's build.
-Compacts since the last clear: 0. Ben typed `session-dispatch` in this
-session. Sizes: this block 124 lines, 5945 bytes (budget 300 / 18,000).
+**tools-owner-queue-manager**, at the prep for a clear, on the context alarm
+(220K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
+again after the clear. Sizes: this block 133 lines, 6525 bytes (budget 300 /
+18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`fd743b0` (PR #422, the general manager's). `main`'s CI at `fd743b0` was
-still running: read it before anything merges.
+`fd743b0` (PR #422), and `main`'s CI there had passed.
 
 ### Next
 
-1. **#351's build** runs as builder `t351-claim` (issues/351
-   issuecomment-8005689416). When it reports green: re-proof with two review
-   passes (high tier), the dynasty planner's read, then Ben's merge word. A
-   park or a refused call comes first.
-2. **After its merge and the pulls,** the desktop checks: a text sent into a
-   just-cleared chat starts a turn (issues/351 issuecomment-8002443859), and one
-   new role session's prompt says that it is tracked.
+1. **#351's build.** A fresh builder `t351-claim` finishes the branch
+   `worktree-t351-claim` from `081b282`. It does the early claim of an agent role
+   (point 2 of issues/351 issuecomment-8006436588), the rule text and the
+   proofs, then waits for the planner's ruling on points 1, 3 and 4 of that
+   comment, if it is not on the ticket yet. When the ruling is there and the
+   builder is idle without a PR, tell it to go on. When its PR is green:
+   re-proof with two review passes (high tier), the dynasty planner's read,
+   then Ben's merge word.
+2. **After its merge and the pulls:** one new role session's prompt says that it
+   is tracked; and the check of issues/351 issuecomment-8002443859, if the
+   ruling keeps the restart in this build.
 3. **#411** (medium), then **#262**'s half in the mod (held), then **#334**
    (issues/351 issuecomment-8005392106).
 4. **#350, #185, #343, #344, #347,** in that order; all but #185
@@ -53,19 +57,22 @@ still running: read it before anything merges.
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
+- On the planner: the ruling on three points of #351 (issues/351
+  issuecomment-8006436588), asked on 2026-12-23.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
-- Builder `t351-claim`, session 5d2cb45a-cdb6-4979-9726-1f5ea5a38b2f, ticket
-  #351, high, no profile, from `fd743b0`. No PR yet. PRs #421 and #424 share
-  the session-dispatch version line with it.
+- Builder `t351-claim`, session b8a7b36d-8d4a-46d2-81bf-426d4983cb3c, ticket
+  #351, high, no profile, on `081b282`. No PR yet. PRs #421 and #424 share
+  the session-dispatch version line with it. The first builder on this branch
+  handed over at its context limit and was stopped.
 
 The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
 still stand; remote branches of merged PRs are #389's sweep.
 
 Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and
-still there 0, open PR 1, locked 2, refused for another reason 4. Loose
+still there 0, open PR 2, locked 1, refused for another reason 4. Loose
 branches: 0.
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
@@ -92,6 +99,8 @@ report. After a clear, send them the new one.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, this manager: the fresh builder on #351's branch goes on Ben's
+  go for the ticket (issues/351 issuecomment-8006436588).
 - 2026-12-23, Ben by button here: the go for #351's build, beside PRs #421
   and #424 (issues/351 issuecomment-8005689416).
 - 2026-12-23, the planner: #351's build does not need #334's fix first, a
