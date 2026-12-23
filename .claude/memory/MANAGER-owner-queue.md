@@ -24,7 +24,7 @@ This file stands in for `MANAGER.md` in that read list.
 2026-12-23, by session a7b20232-f302-4f52-8825-0f0e11df6df9, named
 **tools-owner-queue-manager**, after #111 closed. Compacts
 since the last clear: 0. Ben invoked `session-dispatch` in this session.
-Sizes: this block 106 lines, 4795 bytes (budget 300 / 18,000); the read
+Sizes: this block 104 lines, 4723 bytes (budget 300 / 18,000); the read
 list was 29055 bytes on 2026-12-23, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
@@ -33,13 +33,12 @@ check holds in full.
 
 ### Next
 
-1. **#142** (medium): the planner has ruled (issues/142
-   issuecomment-7999283400) and the ruling is relayed; builder
-   `t142-writeguard` is on part 2, the build. It reports its PR here. The
-   PR gets one full review at effort high, CI, the plugin test on a head
-   that holds `main`, `check-in-hygiene`, and Ben's merge word by button.
-   No full local run ("CI for good", issues/368
-   issuecomment-7997624638).
+1. **#142** (medium): PR #415, head `452953d`, CI green by the builder's
+   report. Now the re-proof: one full review at effort high, the plugin
+   test on the merged tree, `check-in-hygiene`, then Ben's merge word by
+   button. No full local run ("CI for good", issues/368
+   issuecomment-7997624638). At closeout, two untracked scratch tests stand
+   in the builder's worktree (probe142 and zz142); they are not in the PR.
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
    (issues/407 issuecomment-7996910998).
 3. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
@@ -47,10 +46,10 @@ check holds in full.
    also closes #354, #225 and #345. Then **#262**'s half in the mod.
 4. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`.
-5. **`/owner role planner`:** dff-planner is registered (2026-12-23 15:50
-   UTC). tools-planner was not in the mod's store at 16:08 UTC, though Ben
-   said both are typed; its session was in a turn. Look again at the next
-   event. Again after each clear, until #351.
+5. **`/owner role planner`:** registered for dff-planner and
+   dugout-standard-planner. tools-planner was not in the mod's store at
+   16:14 UTC; a question was open in its chat then. Again after each clear,
+   until #351.
 6. Not ordered: #411 (the ten advisories of PR #372; the planner is asked
    for a tier and a place), #147, #202, #226, #229, #234. #395 closes if
    #400's hook passes its desktop check, which tools-builder-manager makes.
@@ -60,7 +59,6 @@ check holds in full.
 
 - On Ben: `/owner role planner` in tools-planner, if it did not take (Next 5); no queue entry and
   no open button of this lane.
-- On the builder `t142-writeguard`: the PR for #142 (Next 1).
 - On the planner: the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #411's tier and place; #295 planned
   again. All sent on 2026-12-23.
@@ -74,7 +72,7 @@ check holds in full.
 |---|---|---|---|---|
 | `t142-writeguard` | ded6b471-8021-4290-901e-724c52a3c162 | #142 | medium, cap 80 | `cf60e83` |
 
-No PR of the lane is open. `t374-placeholder` is closed out (worktree,
+PR #415 (#142) is open at `452953d`, at the re-proof. `t374-placeholder` is closed out (worktree,
 branch and session removed).
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
