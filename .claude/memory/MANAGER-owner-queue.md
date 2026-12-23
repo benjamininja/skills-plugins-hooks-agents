@@ -24,22 +24,24 @@ This file stands in for `MANAGER.md` in that read list.
 2026-12-23, by session 48c6f1f6-657c-493c-9ebb-5e264db7213c, named
 **tools-owner-queue-manager**, after a clear. Compacts since the last
 clear: 0. Ben has invoked `session-dispatch` here. Sizes: this block
-117 lines, 5675 bytes (budget 300 / 18,000).
+124 lines, 5954 bytes (budget 300 / 18,000).
 
-`origin/main`, the main checkout and the live clone were level at `d135029`
-at the start; tools-builder-manager merges PR #418 and pulls after it.
+`origin/main` and the main checkout are level at `ea5ac65` (PR #418, merged
+and pulled by tools-builder-manager).
 
 ### Next
 
-1. **#142** (medium), PR #415 at `3e15b16`. The re-check left F1 and F2 open
-   in four narrower cases, all true by the manager's read (pull/415
-   issuecomment-8001117634, with the re-proof results so far). **First:** the
-   planner's scope ruling, this PR or #343. If this PR: a brief, Ben's go by
-   button, a fresh builder of the same `-Name`, then the new lines are read,
-   not a new round. If #343: F1 and F2 are closed with that link. **Then:**
-   the plugin test on a clean export (163 at `3e15b16`), hygiene, CI, the
-   re-proof on the PR, Ben's merge word by button. The PR text still names
-   `073845a` and fifteen tests. No full local run ("CI for good", issues/368
+1. **#142** (medium), PR #415 at `3e15b16`: the last fix round runs (brief
+   issues/142 issuecomment-8001271443; ruling pull/415
+   issuecomment-8001223539; the four cases pull/415 issuecomment-8001117634).
+   **At the builder's message:** read the new diff against the ruling and the
+   brief, each toast text included; no second review round. A lost word as
+   on `main` today goes to #343 item 2; a regression, a wrong write or an
+   untrue toast holds the PR. The planner reads nothing more unless a design
+   point comes up. **Then:** the plugin test on a clean export (more than 163),
+   the new tests against the `register.tsx` of `3e15b16` (they must fail),
+   hygiene, CI, the ruling row and the re-proof on the PR, Ben's merge word
+   by button. No full local run ("CI for good", issues/368
    issuecomment-7997624638). At closeout, two untracked scratch tests stand
    in the builder's worktree (probe142 and zz142); the closeout script
    refuses while they are there.
@@ -60,22 +62,22 @@ at the start; tools-builder-manager merges PR #418 and pulls after it.
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner, asked on 2026-12-23: the scope of what is left of F1 and
-  F2 (above). Also the rule text for "CI for good" and #368's future
+- On the planner: the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #295 planned again.
-- On `main`'s run after PR #418: no merge of PR #415 before it has passed
+- On `main`'s run at `ea5ac65`: no merge of PR #415 before it has passed
   (asked by tools-builder-manager, 2026-12-23).
 
 ### In flight
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t142-writeguard` | dadf86f1-8afc-45cc-b9db-ef7de122ee7a | #142 | medium, cap 80, reached; idle; not closed out | `452953d` |
+| `t142-writeguard` | 029ffd29-c1e5-4fe7-8824-c1f327f3edc2 | #142 | medium, cap 80; running | `3e15b16` |
 
-The first builder of that name (ded6b471-8021-4290-901e-724c52a3c162) was
-stopped before the start; the worktree and the branch are the same.
+Two earlier builders of that name (ded6b471-8021-4290-901e-724c52a3c162 and
+dadf86f1-8afc-45cc-b9db-ef7de122ee7a) are stopped; the worktree and the
+branch are the same.
 
-PR #415 (#142) is open at `3e15b16`, waiting for the planner's scope ruling.
+PR #415 (#142) is open at `3e15b16`, in its last fix round.
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
 locked 4 (running builders, one of them the lane's), refused for another
@@ -104,6 +106,11 @@ tools-builder-manager, dff-planner and dff-builder-manager on 2026-12-23.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: the go for the last fix round of PR #415
+  (issues/142 issuecomment-8001323801).
+- 2026-12-23, the planner: the four cases left of F1 and F2 are fixed in PR
+  #415, in one last round, with two limits on F2 (pull/415
+  issuecomment-8001223539).
 - 2026-12-23, the planner: F2 as built is accepted once a second Submit keeps
   the kept words; F6 and the wider F2 are the first items of #343 (pull/415
   issuecomment-8000929486).
