@@ -52,8 +52,11 @@
 
 LIMIT=215000
 FIRM=250000
+LATE=275000
 STEP=20000
 BUILDER_AGENT=stage-builder
+KEEP_ROLE="Keep: the role and its start line; the session id; the state file, its state branch and the last pushed commit; every decision the owner made here, in the owner's own words; each open question; what is waited on, with its ticket or PR number; each running background task by what it runs; the step in hand and its next action. Leave out file contents, command output and ticket text: they are in the repository and on GitHub."
+KEEP_BUILDER="Keep: the ticket number, the branch, the done condition and the proof command of the brief; what is committed and pushed; each decision and each refused call; the step in hand and its next action. Leave out file contents and command output."
 
 # The windows read from the end of the transcript for the size: the first is
 # enough unless the last lines are huge, then the second is tried once. The
@@ -84,7 +87,8 @@ re_session='"session_id"[[:space:]]*:[[:space:]]*"([A-Za-z0-9_-]{1,100})"'
 re_path='"transcript_path"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)"'
 re_active='"stop_hook_active"[[:space:]]*:[[:space:]]*true'
 re_agent='"agent_id"[[:space:]]*:[[:space:]]*"[^"]'
-EVENT='' SESSION='' TRANSCRIPT='' ACTIVE=0 SUBAGENT=0
+re_custom='"custom_instructions"[[:space:]]*:[[:space:]]*"[^"]'
+EVENT='' SESSION='' TRANSCRIPT='' ACTIVE=0 SUBAGENT=0 CUSTOM=0
 # Looks for the fields in one piece of the input; a field found earlier stays.
 scan_input() {
   if [[ -z "$EVENT" && $1 =~ $re_event ]]; then EVENT=${BASH_REMATCH[1]}; fi
@@ -92,6 +96,7 @@ scan_input() {
   if [[ -z "$TRANSCRIPT" && $1 =~ $re_path ]]; then TRANSCRIPT=${BASH_REMATCH[1]}; fi
   [[ $1 =~ $re_active ]] && ACTIVE=1
   [[ $1 =~ $re_agent ]] && SUBAGENT=1
+  [[ $1 =~ $re_custom ]] && CUSTOM=1
   return 0
 }
 # The end of the input, read once, by one program: what follows the head.
@@ -107,7 +112,7 @@ scan_input "$INPUT"
 [[ -n "$EVENT" && -n "$SESSION" && -n "$TRANSCRIPT" ]] || load_tail
 
 case "$EVENT" in
-  UserPromptSubmit | Stop | SessionStart | PostToolBatch) ;;
+  UserPromptSubmit | Stop | SessionStart | PostToolBatch | PreCompact) ;;
   *) exit 0 ;;
 esac
 (( SUBAGENT )) && exit 0
@@ -266,6 +271,21 @@ if [[ "$EVENT" == "SessionStart" ]]; then
   exit 0
 fi
 
+# PreCompact: what the app's own compact keeps. A role session or a builder gets
+# one constant text as plain output; a typed compact with instructions of its own
+# gets nothing (the owner's words win), and so does any other session.
+if [[ "$EVENT" == "PreCompact" ]]; then
+  load_tail
+  (( CUSTOM )) && exit 0
+  session_kind || exit 0
+  if [[ "$KIND" == builder ]]; then
+    printf '%s\n' "$KEEP_BUILDER"
+  else
+    printf '%s\n' "$KEEP_ROLE"
+  fi
+  exit 0
+fi
+
 for window in "${TAIL_WINDOWS[@]}"; do
   read_size "$window"
   [[ -n "$SIZE" ]] && break
@@ -302,6 +322,19 @@ load_tail
 [[ "$EVENT" == "Stop" ]] && (( ACTIVE )) && exit 0
 session_kind || exit 0
 
+# Has the session compacted since its last clear? A clear starts a new
+# transcript, so a raw compact_boundary record anywhere in it says yes. The
+# same words quoted in a tool result are escaped there and do not match. One
+# program, and only now that a warning is about to be given.
+COMPACTED=0
+grep -qF -- '"subtype":"compact_boundary"' "$TRANSCRIPT" && COMPACTED=1
+# At Stop, a text that says to go on must not hold a finished session open: for
+# a session that has not compacted, the soft text comes once and then waits for
+# the firm one.
+if [[ "$EVENT" == "Stop" && "$LEVEL" == soft && "$COMPACTED" == 0 && "$MARK" =~ ^[0-9]+$ ]]; then
+  exit 0
+fi
+
 # A warning without a mark would repeat at every message, so a mark that cannot
 # be written means no warning.
 [[ -d "$MARK_DIR" ]] || mkdir -p "$MARK_DIR" || exit 0
@@ -323,14 +356,28 @@ printf '%s %s\n' "$SIZE" "$NOW" >"$MARK_FILE" || exit 0
 
 # The texts: one per kind and level. They hold no quote and no backslash, and
 # none of the transcript.
-if [[ "$KIND" == builder && "$LEVEL" == firm ]]; then
-  TEXT="context-alarm: this builder context is about $SIZE tokens, past the firm limit of $FIRM. Stop now. Commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. Automatic compacts came at about 268000 tokens. If all of that is already done, say so in one line."
-elif [[ "$KIND" == builder ]]; then
-  TEXT="context-alarm: this builder context is about $SIZE tokens, past the limit of $LIMIT. Finish this step, then commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
+P="context-alarm: this session context is about $SIZE tokens,"
+B="context-alarm: this builder context is about $SIZE tokens,"
+if [[ "$KIND" == builder ]]; then
+  if (( ! COMPACTED )); then
+    TEXT="$B past the limit of $LIMIT, and it has not compacted yet. Finish this step, then commit, push and post your state on your ticket, and go on; the app compacts you by itself. If that is already done, just go on."
+  elif [[ "$LEVEL" == firm ]]; then
+    TEXT="$B past the firm limit of $FIRM, and it has compacted once. Stop now. Commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
+  else
+    TEXT="$B past the limit of $LIMIT, and it has compacted once. Finish this step, then commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
+  fi
+elif (( ! COMPACTED )); then
+  if (( SIZE >= LATE )); then
+    TEXT="$P and the app has not compacted it. Hand the owner the /compact line now, as session-rules says (A role session's clear boundary), and take no new work until it has run."
+  elif [[ "$LEVEL" == firm ]]; then
+    TEXT="$P past the firm limit of $FIRM, and it has not compacted since its last clear. If the save is not pushed yet, stop and do it now (session-rules, A role session's clear boundary). A compact comes soon, and what is in chat alone is lost then."
+  else
+    TEXT="$P past the limit of $LIMIT, and it has not compacted since its last clear. Finish this step, then save as session-rules says (A role session's clear boundary) and go on; the app compacts it by itself. If the save is already pushed, just go on."
+  fi
 elif [[ "$LEVEL" == firm ]]; then
-  TEXT="context-alarm: this session context is about $SIZE tokens, past the firm limit of $FIRM. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary): state-back, then the clear and the start line for the owner. Automatic compacts came at about 268000 tokens, and a compact loses detail. If the hand-over is already done, say so in one line."
+  TEXT="$P past the firm limit of $FIRM, and it has compacted since its last clear. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary): state-back, then the clear and the start line for the owner. A compact loses detail. If the hand-over is already done, say so in one line."
 else
-  TEXT="context-alarm: this session context is about $SIZE tokens, past the limit of $LIMIT in session-rules. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand the owner the clear and the start line. If the prep is already done and handed over, say so in one line."
+  TEXT="$P past the limit of $LIMIT in session-rules, and it has compacted since its last clear. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand the owner the clear and the start line. If the prep is already done and handed over, say so in one line."
 fi
 
 if [[ "$EVENT" == "Stop" ]]; then
