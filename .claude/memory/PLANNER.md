@@ -12,16 +12,16 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, second prep for a clear. Read "After the rebuild"
+Last state-back: 2026-12-23, third prep for a clear. Read "After the rebuild"
 under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has not
-compacted since its clear; at about 200K, so the boundary is a clear.
-The Current block is 237 lines and about 13,252 bytes (budget 300 / 18,000).
+2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
+compacted once since its clear (a typed one), so the boundary is a clear.
+The Current block is 257 lines and about 14,656 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -31,14 +31,28 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First: planner-run clears (Ben asked on 2026-12-23).** Each planner
-  tells its managers to prepare and pause, clears them, and restarts
-  them. Facts and limits: issues/391 issuecomment-7992881865. Open, Ben's
-  by button: who gives the `session-dispatch` command after such a
-  clear, and a first trial on the tools manager. Then the rule text, and
-  one line for #400's brief on a start line sent by a planner. The tools
-  manager was told to prepare and pause; nobody clears it before the
-  answer.
+- **First: context management, parent #405** (the order and Ben's answers
+  of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
+  - **The trial:** at the tools manager's next prep it says "ready" with
+    its pushed head. Compare that head with `git ls-remote`, clear it with
+    the app's clear tool, send its start line, check, post on #391
+    (issuecomment-7993601784). Not run yet: Ben cleared it by hand twice.
+    If Ben has not invoked `session-dispatch` in it, he does so once.
+    After the trial, this planner's own clear is restarted by that manager.
+  - **#404 (owner-led): the rule PR,** after the trial, ahead of 6a. First
+    #323's figures to Ben, and a read of #363's stop check. It also needs
+    one line in Ben's preferences file (the line that says he types every
+    compact and clear), by his hand.
+  - **Read less, from now on:** a ticket's body, brief and last
+    state-back, not every comment; anything wider goes to a subagent.
+- **#388: unblock it.** Ben asked the Dugout Standard planner that this be
+  done now (issues/388 issuecomment-7993505746; the manager's finding is
+  issuecomment-7993223561). Owed by the planner: a route by which the
+  upstream files reach a worktree, and a brief. A route that needs Ben's
+  hand goes to him with exact steps.
+- **#402 (low):** `usage.py`'s model names, merged before 2027-01-04; the
+  manager asks Ben's go. **#403 (low, held):** the tiers move to the 5.6
+  models; lift it when the 2027-01-04 figures are on #262.
 - **#401 (owner-led): the lanes text PR,** the planner's, after 6a.
   Ben approved the design (issues/398 issuecomment-7992425143, by the
   dynasty planner's record; #398 is closed). Plan gate first: check
@@ -51,30 +65,29 @@ items below stand as of 2026-11-29 and are read through them.
   lets a session clear itself on the owner's ask, which `session-rules`
   says it cannot (issues/391 issuecomment-7992175261). Notes from a first
   read of `main`: issues/212 issuecomment-7992865054.
-- **#400 (medium): the context alarm hook.** PR #399 has merged and
-  Ben's go is given (issues/400 issuecomment-7992571881); the manager
-  dispatches. When its desktop check passes: close #395 and take the
-  context trigger out of #351's brief.
+- **#400 (medium): the context alarm hook** is being built. Ruling of
+  2026-12-23: issues/400 issuecomment-7993602414. When its desktop check
+  passes: close #395 and take the context trigger out of #351's brief.
 - **#390:** post the trimmed sizes there; it closes when the first
   weekly report is on #396. The assistant proposes
   2026-12-30 as the first due date.
-- **PR #372** (#111): a builder round runs on Ben's go, with the
-  planner's ruling (issues/111 issuecomment-7991520822) and the version
-  bump. Then two review passes, `reproof.py`, the dynasty planner's
-  read, Ben's word. The planner reads it against the ruling when asked.
+- **PR #372** (#111) at `0ff94d6`: F10 to F12 are answered; the manager
+  re-proves, then the dynasty planner's read and Ben's word. The planner
+  reads it against the ruling (issues/111 issuecomment-7991520822) when
+  asked.
 - **#374 and #353** wait for PR #372. #373 is done (PR #399, `505169e`).
 - **#392 (medium):** the queue CLI refuses an unreadable Options line;
   the pane fails open. After PR #372; dispatch keeps Ben's go.
-- **#395 (low, held on #400):** the mod's context trigger to 200,000.
-  Closed as not needed if #400's hook works.
+- **#395 (low, held on #400):** closed as not needed if #400's hook works.
 - **#396 (none):** the weekly sweep's record. The planner posts the
   assistant's counts there; a baseline up two weeks running goes to
   Ben by button.
 - **#376 (owner-led):** after the first ten two-pass PRs, and the first
   ten role PRs reviewed, post the manager's token counts and ask Ben
   again.
-- **#388 (medium, skills catalog)** and **#389 (low):** dispatch keeps
-  Ben's go; #389's first real delete run is on Ben's word.
+- **#380 and #389** have Ben's go (issues/380 issuecomment-7993340071,
+  issues/389 issuecomment-7993340889); #389's first real delete run is on
+  Ben's word.
 
 **Older items, as of 2026-11-29, still open.**
 
@@ -86,7 +99,9 @@ items below stand as of 2026-11-29 and are read through them.
    issuecomment-7256996313 (Ben's round three: issuecomment-7256995875).
    Corrected on 2026-12-23: the claim also compares the state branch
    (issuecomment-7992535504). Its PR closes #351, #354, #225 and #345.
-   After the PRs for #111, #142 and #334; Ben's go is the manager's to
+   After the PRs for #111 and #142 (order of 2026-12-23, with a wrapped
+   start line added: issuecomment-7993602965). When #142 merges, check
+   first that it does not need #334's fix. Ben's go is the manager's to
    ask.
 3. **#368 (medium): `reproof.py`'s pytest item hits its 5400 s
    limit.** Ben's go is on it; the manager dispatches once at most two
@@ -148,19 +163,20 @@ items below stand as of 2026-11-29 and are read through them.
     re-keys after a clear).
 12. **The one-writer line on the mod's file**
     (`plugins/owner-queue/hooks/register.tsx`), in order: #111 (PR
-    #372), #142, #334 (held), #351's build, #262's mod half (held; lift when
-    #351's PR merges, issues/262 issuecomment-7257001604; its trigger
-    now follows #391), #350 (held), #185 (check its three questions of
-    2026-11-14 before its brief), #343, #344, #347 (held).
+    #372), #142, #351's build, #262's mod half (held; now the session card,
+    issues/262 issuecomment-7993603602; lift when #351's PR merges), #334
+    (held), #350 (held), #185 (check its three questions of 2026-11-14
+    before its brief), #343, #344, #347 (held).
 13. **Owed briefs:** #191, #192 and #203 cite ADR-0018 and take #190's
     leftovers (issues/190 issuecomment-7244329463); #51, #52 and #53
     take the vendored skill updates (Ben chose Hold on #43). A find-out
     that starts with the host's documentation (#233, #264) needs Ben's
     button first: the builders' file allows one web host,
     `docs.github.com`.
-14. **#323 (owner-led):** the wave manager trial in Dugout Standard, to
-    its tenth merged builder PR or 2026-12-31. Then one `usage.py` run
-    on Ben's word, the figures on #323 and a button.
+14. **#323 (owner-led):** the wave manager trial in Dugout Standard has its
+    ten merged builder PRs (Dugout-Standard-App issues/49
+    issuecomment-7992917409). **Due now:** one `usage.py` run on Ben's
+    word, the figures on #323, a button; before #404 is final.
 15. **Later Actions the planner writes:** #235 step 11 (remove the old
     folder; where the key file goes), after dynasty's prune and the
     Fabric clone check; #193's second ruleset, after #191 merges. A
@@ -188,16 +204,16 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben, nothing in the queue file. The `/cap` check (#204) moved to
-  the bot's next start (dynasty #604); the manager was asked to remove
-  its entry.
-- Coming for Ben: the buttons on planner-run clears; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
-  assistant asks; the goes for #142, #351, #380, #388, #389 and #392,
+- On Ben: `session-dispatch` typed in the tools manager's chat (it was
+  cleared by hand and only reads until then); one Decision in the queue on
+  #400's refused Node script, which blocks nothing.
+- Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
+  assistant asks; the goes for #142, #351, #392 and #402,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #372's builder; #400's dispatch; #289's timing table
-  and #368's timings; the count of the ten briefs on #363; the closeout
-  of the worktrees of `docs/trial-again-300` (PR #387) and
-  `docs/clear-default-391` (PR #397), both merged (named to it on 2026-12-23).
+- On the manager: PR #372's re-proof; the relay of #400's ruling; #289's
+  timing table and #368's timings; the count of the ten briefs on #363;
+  the closeout of the worktrees of `docs/trial-again-300` (PR #387) and
+  `docs/clear-default-391` (PR #397), both merged.
 - On the dynasty planner: its reads of PR #372 (at
   its new head) and of #351's PR.
 
@@ -223,13 +239,13 @@ recovery-and-research.
   2026-12-21 to 2027-01-04; post on #262 beside #258's baseline (by
   role, split by model; clears, compacts and replies per role per
   day); then one button to Ben on model and effort per role.
-- 2027-01-04: also the 200K trigger of #391, from the same run.
+- 2027-01-04: also the 215K line of #391, from the same run, split at the
+  day the new rule starts; builders counted too. #402 must be merged first.
+  Then lift #403.
 - When PR #372 merges: #142 is next (ask the manager); plan #295 again, send the assistant
   the new Featured list, and read whether #374's PR must bump again.
-- When #142's PR merges: lift #334.
-- When #334's PR merges: #351's build is next; the manager asks Ben's
-  go.
-- When #351's PR merges: lift #262's mod half; send each planner and
+- When #142's PR merges: #351's build is next; the manager asks Ben's go.
+- When #351's PR merges: lift #262's mod half, then #334 after it; send each planner and
   manager the one line its brief names.
 - When #289 step 2's PR merges: lift #200.
 - When #289's timing table is in and #295's PR has merged: rule the
@@ -242,11 +258,15 @@ recovery-and-research.
   Featured list.
 - The next time a peer is missing from the agent list: try a send by
   its app id and post the result on #356.
-- 2026-12-31 or Dugout Standard's tenth merged builder PR: #323, with
-  the figures per manager, before and after 2026-12-21.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben: planner-run clears, 215K and 250K, his
+  `session-dispatch` word carries over, builders included, both messages
+  on the session card (#405).
+- 2026-12-23, Ben: exact models per builder tier, held (#403).
+- 2026-12-23, the planner: #334 moves behind #351 and #262's half
+  (issues/351 issuecomment-7993602965).
 - 2026-12-23, the planner: #142 goes ahead of #334 and #351 on the
   mod's file, at medium (issues/142 issuecomment-7992536192).
 - 2026-12-23, the planner: #232 is absorbed by #401 (issues/232
