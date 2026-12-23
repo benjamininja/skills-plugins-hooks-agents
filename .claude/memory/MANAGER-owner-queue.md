@@ -21,57 +21,55 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session a7b20232-f302-4f52-8825-0f0e11df6df9, named
-**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
-the prep for a clear, on the context alarm (255K tokens). Ben invoked
-`session-dispatch` here; after the clear he types it again. Sizes: this
-block 114 lines, 5633 bytes (budget 300 / 18,000); the read list 29704 bytes.
+2026-12-23, by session 7c9089b2-f849-4af0-87d6-5c0e658d01bf, named
+**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved
+after the start from a clear and the dispatch of #142's review round. Ben
+invoked `session-dispatch` here after the clear. Sizes: this block 120
+lines, 5733 bytes (budget 300 / 18,000); the read list was not measured
+again (29704 bytes at the last prep).
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
-(PR #413), and `main`'s CI there is green (run 51371552419). The start
-check holds but for the command, which a clear takes away.
+(PR #413), and `main`'s CI there is green (run 51371552419).
 
 ### Next
 
-1. **#142** (medium), PR #415, reviewed at `452953d`: two cold passes, two
-   blocking findings upheld, F1 and F2 (pull/415 issuecomment-8000000003).
-   Builder `t142-writeguard` stopped at its context limit before the round.
-   **First:** a fresh builder on the branch `worktree-t142-writeguard` at
-   `452953d`, medium, Profile none, venv light; task and pointers in
-   issues/142 issuecomment-8000044994. Close out the stopped session's
-   hold on the worktree first if the script asks for it (`dispatch.md`),
-   dry run, then Ben's go by button. After its answer: a fresh `pr-code-reviewer`
-   re-checks F1 and F2 only; the manager rules; the plugin test on a clean
-   export of the new head, `check-in-hygiene`, CI; the re-proof table on the
-   PR (the one at `452953d`: pull/415 issuecomment-7999899438); Ben's merge
-   word by button. F6 is a design question with tools-planner, advisory. If
-   the builder says F2 needs a new place in the pane, that goes to
-   tools-planner too. No full local run ("CI for good", issues/368
+1. **#142** (medium), PR #415, in the review round. Builder
+   `t142-writeguard` (the second one) runs on the branch
+   `worktree-t142-writeguard` from `452953d`; brief issues/142
+   issuecomment-8000195099, go issuecomment-8000297539. It answers F1 and F2
+   once (pull/415 issuecomment-8000000003) and messages this session.
+   **Then:** a fresh `pr-code-reviewer` re-checks F1 and F2 only; the
+   manager rules; the plugin test on a clean export of the new head,
+   `check-in-hygiene`, CI; the re-proof table on the PR (the one at
+   `452953d`: pull/415 issuecomment-7999899438); Ben's merge word by button.
+   If the builder says F2 needs a new place in the pane, that goes to
+   tools-planner. No full local run ("CI for good", issues/368
    issuecomment-7997624638). At closeout, two untracked scratch tests stand
-   in the builder's worktree (probe142 and zz142); they are not in the PR.
+   in the builder's worktree (probe142 and zz142); they are not in the PR,
+   and the closeout script refuses while they are there.
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
    (issues/407 issuecomment-7996910998).
 3. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
    corrected in issuecomment-7992535504 and issuecomment-7993602965); its PR
-   also closes #354, #225 and #345. Then **#262**'s half in the mod.
+   also closes #354, #225 and #345. F15 and F22 of #411 moved here. Then
+   **#411** (medium), then **#262**'s half in the mod (held).
 4. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`.
 5. **`/owner role planner`:** registered for dff-planner and
    dugout-standard-planner. tools-planner was not in the mod's store at
    16:14 UTC; a question was open in its chat then. Again after each clear,
    until #351.
-6. Not ordered: #411 (the ten advisories of PR #372; the planner is asked
-   for a tier and a place), #147, #202, #226, #229, #234. #395 closes if
-   #400's hook passes its desktop check, which tools-builder-manager makes.
+6. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
+   passes its desktop check, which tools-builder-manager makes.
 7. **The next prep is at 215K tokens,** cleared by 250K.
 
 ### Waiting
 
 - On Ben: `/owner role planner` in tools-planner, if it did not take
   (Next 5). No queue entry and no open button of this lane.
-- On the planner: F6 of PR #415; the rule text for "CI for good" and #368's future
-  (issues/368 issuecomment-7997624638); #411's tier and place; #295 planned
-  again. All sent on 2026-12-23.
+- On the planner: F6 of PR #415 (advisory, a design question); the rule
+  text for "CI for good" and #368's future (issues/368
+  issuecomment-7997624638); #295 planned again. All sent on 2026-12-23.
 - Nothing on tools-builder-manager: it was told the pull line is free. Its
   PR #412 (#353) and any other PR outside the lane are its own; it says so
   before it merges.
@@ -80,12 +78,15 @@ check holds but for the command, which a clear takes away.
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t142-writeguard` | ded6b471-8021-4290-901e-724c52a3c162 | #142 | medium, cap 80; stopped, not closed out | `cf60e83` |
+| `t142-writeguard` | dadf86f1-8afc-45cc-b9db-ef7de122ee7a | #142 | medium, cap 80; running | `452953d` |
+
+The first builder of that name (ded6b471-8021-4290-901e-724c52a3c162) was
+stopped before the start; the worktree and the branch are the same.
 
 PR #415 (#142) is open at `452953d`, in the review round.
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
-locked 3 (running builders, one of them the lane's), refused for another
+locked 4 (running builders, one of them the lane's), refused for another
 reason 4 (three state branches and the planner's `lanes-401`). Loose
 branches: 0.
 
@@ -106,12 +107,17 @@ Ben has invoked `session-dispatch` in its new session.
 
 - Before each merge `main`'s last finished run; after it, CI on `main`'s
   new commit.
-- Free memory before each dispatch: 9.4 GB after #142's start, floor 7 GB.
+- Free memory before each dispatch: 11.2 GB after the round's start, floor 7 GB.
   One full test run on the machine at a time.
 - 2027-01-04: the second trial of #300 ends.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: the go for the F1 and F2 round of PR #415
+  with a fresh builder, not waiting for F6 (issues/142
+  issuecomment-8000297539).
+- 2026-12-23, the planner: #411 is medium and stands after #351 (#407, its
+  last comment).
 - 2026-12-23: #111 is closed after Ben's live press; the staging of the
   pop-up's answer is still unseen live (issues/111 issuecomment-7999513682,
   issues/411 issuecomment-7999515654).
