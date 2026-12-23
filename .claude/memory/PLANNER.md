@@ -19,9 +19,9 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 15:55 UTC, by session 1879b62d-402f-4644-b9c1-0ce2775d11de.
-Compacts since its last clear: 1 (automatic, 15:26 UTC). The boundary is
-a clear. The Current block is 297 lines and 17281 bytes (budget 300 / 18,000).
+2026-12-23, 15:51 UTC, by session 1879b62d-402f-4644-b9c1-0ce2775d11de.
+Compacts since its last clear: 2 (automatic, 15:26 and 15:48 UTC). The
+boundary is a clear. The Current block is 299 lines and 17428 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -36,6 +36,8 @@ items below stand as of 2026-11-29 and are read through them.
   issuecomment-7998837717). What Ben sees on a refused Submit, and point
   4, may be product choices: those go to him by button. Post the ruling
   on #142 and send the queue manager its link.
+- **Read at start:** the private memory note `parked-messages-2026-12-23`,
+  two messages from other sessions that are not ruled on yet.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
   (done, 2 below), then **back to planning the memory and token work.**
   1. **That planning, with Ben, comes first.** Read #404's body and #405's
