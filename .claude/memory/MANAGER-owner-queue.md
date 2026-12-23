@@ -22,19 +22,23 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-23, by session 48c6f1f6-657c-493c-9ebb-5e264db7213c, named
-**tools-owner-queue-manager**, after a clear. Compacts since the last
-clear: 0. Ben has invoked `session-dispatch` here. Sizes: this block
-124 lines, 5954 bytes (budget 300 / 18,000).
+**tools-owner-queue-manager**, at the prep for a clear, on the context
+alarm (231K tokens). Compacts since the last clear: 0. Ben invoked
+`session-dispatch` here; after the clear he types it again. Sizes: this block
+128 lines, 6229 bytes (budget 300 / 18,000).
 
 `origin/main` and the main checkout are level at `ea5ac65` (PR #418, merged
-and pulled by tools-builder-manager).
+and pulled by tools-builder-manager); `main`'s CI is green there (run
+51387551786).
 
 ### Next
 
 1. **#142** (medium), PR #415 at `3e15b16`: the last fix round runs (brief
    issues/142 issuecomment-8001271443; ruling pull/415
    issuecomment-8001223539; the four cases pull/415 issuecomment-8001117634).
-   **At the builder's message:** read the new diff against the ruling and the
+   **First:** read PR #415's head and newest comments and `claude agents`;
+   the builder's message may have come during the clear. If it still runs,
+   wait for it. **When its round is done:** read the new diff against the ruling and the
    brief, each toast text included; no second review round. A lost word as
    on `main` today goes to #343 item 2; a regression, a wrong write or an
    untrue toast holds the PR. The planner reads nothing more unless a design
@@ -64,8 +68,7 @@ and pulled by tools-builder-manager).
 - On Ben: nothing. No queue entry and no open button of this lane.
 - On the planner: the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #295 planned again.
-- On `main`'s run at `ea5ac65`: no merge of PR #415 before it has passed
-  (asked by tools-builder-manager, 2026-12-23).
+- On the builder `t142-writeguard`: its message at the end of the round.
 
 ### In flight
 
@@ -91,10 +94,11 @@ merged as PR #413; nothing went wrong.
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file; queue id 6878ab64-6bcc-4223-ae90-72b6d019df3a), tools-planner,
+file; queue id f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
 recovery-and-research. This session's new queue id went to tools-planner,
-tools-builder-manager, dff-planner and dff-builder-manager on 2026-12-23.
+tools-builder-manager, dff-planner and dff-builder-manager on 2026-12-23;
+send them the new one after the clear.
 
 ### Reads and checks due
 
