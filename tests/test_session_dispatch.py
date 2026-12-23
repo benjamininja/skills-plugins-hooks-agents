@@ -5,6 +5,7 @@ A real start needs the Claude CLI and a login, so it is proven by hand
 (docs/adr/0013). Windows only: the script is Windows PowerShell.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -24,11 +25,70 @@ pytestmark = pytest.mark.skipif(
 
 DENY = ["PowerShell", "Bash(gh pr merge*)", "Edit(.claude/settings.json)"]
 
+# How a test gives the script session rows and a memory figure with no route
+# in a real run. The rows come through the `claude` key of the project's
+# dispatch.json (the owner's file): a stub .cmd that prints rows.json. The
+# memory figures come from read-memory.ps1 beside the script, and a test runs
+# a COPY of dispatch.ps1 in a temporary folder beside a stub reader that
+# prints memory.json. The real script has no parameter, key or variable for
+# either, and the tests that need the real reader or the real folder run the
+# real script (dispatch(..., real=True)).
+STUB_READER = (
+    "$path = Join-Path $PSScriptRoot 'memory.json'\n"
+    "if (-not (Test-Path -LiteralPath $path)) { throw 'no reading' }\n"
+    "Get-Content -LiteralPath $path -Raw\n"
+)
+STUB_CLAUDE = '@echo off\r\ntype "%~dp0rows.json"\r\n'
+FIGURE = {"availableMB": 20000, "pagesInPerSec": 120.5, "commitPercent": 55.2}
+_PLUGINS = {}
+
+
+def stub_dir(project):
+    return _PLUGINS[str(project)]
+
+
+def set_memory(project, **figure):
+    """Write the figures the stub reader prints; availableMB=None removes the file."""
+    path = stub_dir(project) / "scripts" / "memory.json"
+    if figure.get("availableMB", 0) == "unreadable":
+        path.unlink()
+        return
+    path.write_text(json.dumps({**FIGURE, **figure}), encoding="utf-8")
+
+
+def set_rows(project, rows):
+    (stub_dir(project) / "rows.json").write_text(json.dumps(rows), encoding="utf-8")
+
+
+def set_claude_stub(project):
+    path = project / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["claude"] = str(stub_dir(project) / "claude.cmd")
+    path.write_text(json.dumps(config), encoding="utf-8")
+
+
+def make_builder(project, name, heavy=False, rows=True):
+    """A builder worktree folder with a .git file naming an admin folder, as git writes them."""
+    top = project / ".claude" / "worktrees" / name
+    admin = project / ".git" / "worktrees" / name
+    top.mkdir(parents=True)
+    admin.mkdir(parents=True)
+    (top / ".git").write_text(f"gitdir: {admin.as_posix()}\n", encoding="utf-8")
+    if heavy:
+        (admin / "dispatch-heavy").write_text(name, encoding="ascii")
+    return {"name": name, "cwd": str(top), "pid": 100, "status": "idle", "id": name[:8].ljust(8, "0")}
+
 
 @pytest.fixture
-def project(tmp_path):
+def project(tmp_path, tmp_path_factory):
     """A git checkout with a config, a builders' settings file and a brief."""
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    plugin = tmp_path_factory.mktemp("plugin")
+    (plugin / "scripts").mkdir()
+    shutil.copy(SCRIPT, plugin / "scripts" / "dispatch.ps1")
+    (plugin / "scripts" / "read-memory.ps1").write_text(STUB_READER, encoding="utf-8")
+    (plugin / "claude.cmd").write_text(STUB_CLAUDE, encoding="ascii")
+    _PLUGINS[str(tmp_path)] = plugin
     claude = tmp_path / ".claude"
     claude.mkdir()
     (claude / "builders.settings.json").write_text(
@@ -40,6 +100,7 @@ def project(tmp_path):
                 "//agent": "a note, not a key",
                 "agent": "stage-builder",
                 "buildersSettings": ".claude/builders.settings.json",
+                "claude": str(plugin / "claude.cmd"),
                 "setup": ["python -m venv .venv"],
                 "readLine": "Read the project rules first.",
             }
@@ -47,14 +108,17 @@ def project(tmp_path):
         encoding="utf-8",
     )
     (tmp_path / "brief.txt").write_text("Fix the thing. Done when the test passes.", encoding="utf-8")
+    set_rows(tmp_path, [])
+    set_memory(tmp_path)
     return tmp_path
 
 
-def dispatch(project, *args, prompt="brief.txt"):
+def dispatch(project, *args, prompt="brief.txt", real=False):
+    script = SCRIPT if real else stub_dir(project) / "scripts" / "dispatch.ps1"
     return subprocess.run(
         [
             POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
-            "-File", str(SCRIPT),
+            "-File", str(script),
             "-Name", "fix-42", "-Project", str(project),
             "-PromptFile", str(project / prompt), *args,
         ],
@@ -89,7 +153,7 @@ def test_dry_run_prints_the_start_command_and_changes_nothing(project):
 def test_the_start_command_names_this_plugin(project):
     # A --bg session did not get the plugin from CLAUDE_CODE_PLUGIN_DIRS: its
     # transcript said "Unknown skill: session-rules".
-    out = dispatch(project, "-Tier", "medium").stdout
+    out = dispatch(project, "-Tier", "medium", real=True).stdout
     start = next(line for line in out.splitlines() if "--bg" in line)
     assert str(PLUGIN) in start.split("--plugin-dir", 1)[1].split("--agent", 1)[0]
 
@@ -450,6 +514,7 @@ def test_no_mode_can_be_passed_in(project):
 
 def test_the_template_config_is_read_by_the_script(project):
     shutil.copy(PLUGIN / "templates" / "dispatch.json", project / ".claude" / "dispatch.json")
+    set_claude_stub(project)
     done = dispatch(project, "-Tier", "low")
 
     assert done.returncode == 0, done.stderr
@@ -727,3 +792,411 @@ def test_the_template_oneshot_profile_holds_one_fixed_path_rule(project):
     allowed = start_line(done.stdout).split("--allowedTools", 1)[1].split("--disallowedTools", 1)[0]
     assert "builder-state/oneshot.py" in allowed
     assert "builder-state/probe.py" not in allowed
+
+
+# --- The memory hold, the heavy hold and the override (#380) ---------------
+#
+# -Apply cannot run in a test (the owner's list of projects is read from the
+# real user profile), so each hold is reached through the dry run's verdict.
+# The verdict and the -Apply refusal are built from the one `$holds` list, and
+# a text test below checks the order of the -Apply path.
+
+
+def memory_line(out):
+    return next(line for line in out.splitlines() if line.startswith("memory:"))
+
+
+def hold_line(out):
+    return next(line for line in out.splitlines() if line.startswith("hold:"))
+
+
+def test_the_dry_run_prints_the_reading_the_floor_and_its_verdict(project):
+    set_memory(project, availableMB=3000, pagesInPerSec=120.5, commitPercent=55.2)
+    before = sorted(p.name for p in (project / ".claude").iterdir())
+    done = dispatch(project, "-Tier", "low")
+
+    assert done.returncode == 0, done.stderr
+    assert memory_line(done.stdout) == (
+        "memory:    available 3000 MB, floor 4096 MB (this project has 0 live builders), "
+        "pages read in 120.5 /s, commit in use 55.2 %"
+    )
+    assert hold_line(done.stdout) == (
+        "hold:      an apply run would HOLD: memory hold: available memory is 3000 MB, "
+        "below the floor of 4096 MB for a project with 0 live builders"
+    )
+    assert sorted(p.name for p in (project / ".claude").iterdir()) == before
+    assert not (project / ".claude" / "worktrees").exists()
+
+
+def test_available_memory_at_or_above_the_floor_passes(project):
+    set_memory(project, availableMB=4096)
+    done = dispatch(project, "-Tier", "low")
+
+    assert done.returncode == 0
+    assert hold_line(done.stdout) == "hold:      an apply run would pass the memory and heavy holds"
+
+
+@pytest.mark.parametrize(
+    "count, floor",
+    [(0, 4096), (1, 5632), (2, 7168), (3, 8704), (4, 10240)],
+)
+def test_the_floor_rises_with_this_projects_live_builders_and_past_the_end_of_the_list(project, count, floor):
+    set_rows(project, [make_builder(project, f"other-{n}") for n in range(count)])
+    set_memory(project, availableMB=floor - 1)
+    out = dispatch(project, "-Tier", "low").stdout
+    noun = "live builder" if count == 1 else "live builders"
+
+    assert f"floor {floor} MB (this project has {count} {noun})" in memory_line(out)
+    assert "would HOLD" in hold_line(out)
+    set_memory(project, availableMB=floor)
+    assert "would pass" in hold_line(dispatch(project, "-Tier", "low").stdout)
+
+
+def test_only_rows_under_this_projects_worktrees_count_as_its_builders(project):
+    mine = make_builder(project, "mine-1")
+    elsewhere = {"name": "x", "cwd": str(project.parent / "elsewhere" / ".claude" / "worktrees" / "x"), "pid": 1,
+                 "status": "idle", "id": "x0000000"}
+    outside = {"name": "y", "cwd": str(project / "src"), "pid": 2, "status": "idle", "id": "y0000000"}
+    stopped = {**make_builder(project, "gone-1"), "state": "stopped"}
+    set_rows(project, [mine, elsewhere, outside, stopped])
+
+    assert "(this project has 1 live builder)" in memory_line(dispatch(project, "-Tier", "low").stdout)
+
+
+def test_a_projects_own_floor_list_is_used_and_extended_by_its_last_step(project):
+    path = project / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["memoryFloors"] = [1000, 2500]
+    path.write_text(json.dumps(config), encoding="utf-8")
+    seen = {}
+    for count in (0, 1, 2, 3):
+        set_rows(project, [make_builder(project, f"b{count}-{n}") for n in range(count)])
+        seen[count] = dispatch(project, "-Tier", "low").stdout
+
+    assert [f"floor {f} MB" in memory_line(seen[c]) for c, f in ((0, 1000), (1, 2500), (2, 4000), (3, 5500))] == [True] * 4
+
+
+@pytest.mark.parametrize("value", [[0], ["big"], [-5, 100], "4096", [True]])
+def test_a_floor_list_that_is_not_numbers_above_zero_is_refused(project, value):
+    path = project / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["memoryFloors"] = value
+    path.write_text(json.dumps(config), encoding="utf-8")
+    done = dispatch(project, "-Tier", "low")
+
+    assert done.returncode == 2
+    assert "dispatch refused: memoryFloors in the config file must be a list of numbers" in done.stderr
+
+
+def test_a_memory_read_that_fails_is_a_hold_that_says_so(project):
+    set_memory(project, availableMB="unreadable")
+    done = dispatch(project, "-Tier", "low")
+
+    assert done.returncode == 0
+    assert "available memory not read (the memory could not be read: no reading)" in memory_line(done.stdout)
+    assert "would HOLD: memory hold: the memory could not be read: no reading" in hold_line(done.stdout)
+
+
+def test_a_reading_without_an_available_figure_is_a_hold_too(project):
+    set_memory(project, availableMB=None)
+    out = dispatch(project, "-Tier", "low").stdout
+
+    assert "the memory reader gave no figure for available memory" in hold_line(out)
+
+
+def test_an_unread_paging_or_commit_figure_decides_nothing(project):
+    set_memory(project, availableMB=9000, pagesInPerSec=None, commitPercent=None)
+    out = dispatch(project, "-Tier", "low").stdout
+
+    assert memory_line(out).endswith("pages read in not read, commit in use not read")
+    assert "would pass" in hold_line(out)
+
+
+def test_a_paging_rate_never_holds(project):
+    set_memory(project, availableMB=9000, pagesInPerSec=99999, commitPercent=100)
+
+    assert "would pass" in hold_line(dispatch(project, "-Tier", "low").stdout)
+
+
+def test_unreadable_session_rows_make_the_dry_run_say_so_and_still_exit_zero(project):
+    (stub_dir(project) / "rows.json").write_text("", encoding="utf-8")
+    out = dispatch(project, "-Tier", "low")
+
+    assert out.returncode == 0
+    assert "floor not known (the session rows were not read)" in memory_line(out.stdout)
+    assert "an apply run would refuse" in hold_line(out.stdout)
+
+
+def heavy_project(project, *, heavy=True):
+    row = make_builder(project, "pbi-1", heavy=heavy)
+    set_rows(project, [row])
+    set_memory(project, availableMB=20000)
+    return row
+
+
+def test_a_heavy_dispatch_is_held_by_a_live_heavy_builder_and_names_it(project):
+    heavy_project(project)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "heavy:     this dispatch is heavy (-Heavy); held by pbi-1 in " in out
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert "is live and marked heavy" in hold_line(out)
+
+
+def test_a_dispatch_without_heavy_is_never_held_by_a_heavy_builder(project):
+    heavy_project(project)
+    out = dispatch(project, "-Tier", "low").stdout
+
+    assert "heavy:     this dispatch is not heavy; only the floor can hold it" in out
+    assert "would pass" in hold_line(out)
+
+
+def test_a_heavy_dispatch_passes_when_no_live_builder_is_marked(project):
+    heavy_project(project, heavy=False)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    # The projects read are this one and the owner's list, which a test cannot set.
+    assert re.search(r"no live builder of the \d+ project\(s\) read is marked heavy", out)
+    assert "would pass" in hold_line(out)
+
+
+def test_a_mark_with_no_live_row_holds_nothing(project):
+    make_builder(project, "pbi-1", heavy=True)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+
+
+def test_a_row_whose_git_file_cannot_be_read_counts_as_not_heavy_and_is_named(project):
+    row = heavy_project(project)
+    (Path(row["cwd"]) / ".git").unlink()
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "1 live builder(s) in a listed project had no readable .git file and count as not heavy" in out
+    assert "would pass" in hold_line(out)
+
+
+def test_a_relative_gitdir_line_is_resolved_from_the_worktrees_top(project):
+    row = heavy_project(project)
+    top = Path(row["cwd"])
+    (top / ".git").write_text("gitdir: ../../../.git/worktrees/pbi-1\n", encoding="utf-8")
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "held by pbi-1" in out
+
+
+def test_both_holds_are_named_together(project):
+    heavy_project(project)
+    set_memory(project, availableMB=100)
+    verdict = hold_line(dispatch(project, "-Tier", "low", "-Heavy").stdout)
+
+    assert "memory hold: available memory is 100 MB, below the floor of 5632 MB" in verdict
+    assert "heavy hold: the builder pbi-1" in verdict
+
+
+def test_the_dry_run_with_heavy_writes_no_mark(project):
+    row = heavy_project(project, heavy=False)
+    dispatch(project, "-Tier", "low", "-Heavy")
+
+    assert not (project / ".git" / "worktrees" / "pbi-1" / "dispatch-heavy").exists()
+    assert not (project / ".claude" / "worktrees" / "fix-42").exists()
+    assert row["name"] == "pbi-1"
+
+
+def test_an_override_with_a_reason_is_printed_and_lets_both_holds_pass(project):
+    heavy_project(project)
+    set_memory(project, availableMB=100)
+    done = dispatch(project, "-Tier", "low", "-Heavy", "-OverrideReason", "owner word for this dispatch")
+
+    assert done.returncode == 0, done.stderr
+    assert "override:  owner word for this dispatch" in done.stdout
+    assert "and the override would let it pass" in hold_line(done.stdout)
+    assert "available 100 MB, floor 5632 MB" in memory_line(done.stdout)
+
+
+def test_an_override_with_no_hold_standing_changes_nothing(project):
+    done = dispatch(project, "-Tier", "low", "-OverrideReason", "just in case")
+
+    assert done.returncode == 0
+    assert "would pass" in hold_line(done.stdout)
+
+
+@pytest.mark.parametrize("reason", ["", "   "])
+def test_an_empty_override_reason_is_refused_with_or_without_apply(project, reason):
+    for extra in ([], ["-Apply"]):
+        done = dispatch(project, "-Tier", "low", "-OverrideReason", reason, *extra)
+
+        assert done.returncode == 2
+        assert "dispatch refused: -OverrideReason is empty" in done.stderr
+    assert not (project / ".claude" / "worktrees").exists()
+
+
+def test_an_override_does_not_lift_any_other_refusal(project):
+    done = dispatch(project, "-OverrideReason", "owner word")
+
+    assert done.returncode == 2
+    assert "no tier, no dispatch" in done.stderr
+    done = dispatch(project, "-Tier", "low", "-Base", "main", "-OverrideReason", "owner word")
+    assert done.returncode == 2 and "-Base must be origin/<branch>" in done.stderr
+    done = dispatch(project, "-Tier", "low", "-NoSetup", "-Apply", "-OverrideReason", "owner word")
+    assert done.returncode == 2 and "not on the owner's list" in done.stderr
+
+
+def test_the_apply_path_holds_after_the_first_read_and_before_anything_is_made():
+    text = SCRIPT.read_text(encoding="utf-8")
+    holds = text.index('Refuse "$($holds -join')
+    first_read = text.index("$first = Get-Rows")
+
+    assert text.count("$first = Get-Rows") == 1
+    assert text.count("Get-Rows") >= 2
+    assert first_read < holds < text.index("$fetchArgs = $fetch[1..") < text.index("& git @addArgs")
+    assert text.index("if (-not $first.Ok) { Refuse") < holds
+    assert 'if ($Apply -and -not $isListed)' in text
+    assert text.index('if ($Apply -and -not $isListed)') < first_read
+    # The hold and the override share the one list, and the override skips only it.
+    assert "$holds.Count -gt 0" in text and "if ($overridden)" in text
+    assert text.count("Refuse") > 40
+
+
+def test_the_heavy_mark_is_written_beside_the_worktree_and_never_under_a_claude_folder():
+    text = SCRIPT.read_text(encoding="utf-8")
+
+    assert "$heavyMark = 'dispatch-heavy'" in text
+    assert text.count("Set-Content -LiteralPath (Join-Path $admin $heavyMark)") == 1
+    assert text.index("& git @addArgs") < text.index("Set-Content -LiteralPath (Join-Path $admin $heavyMark)") < text.index("# 7. Start")
+    assert "dispatch.json" not in text[text.index("# 5a."):text.index("# 6. Setup")]
+
+
+def test_the_memory_reader_is_found_beside_the_script_with_no_other_route():
+    text = SCRIPT.read_text(encoding="utf-8")
+    body = text.split("#>", 1)[1]
+    code = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith("#"))
+
+    assert code.count("read-memory.ps1") == 1
+    assert "Join-Path $PSScriptRoot 'read-memory.ps1'" in code
+    for route in ("$env:", "GetEnvironmentVariable", "$memoryReader", "$MemoryFile", "$MemoryMB"):
+        assert route not in code
+    params = text[text.index("param("):text.index("$ErrorActionPreference")]
+    assert "Memory" not in params.replace("MemoryFloors", "")
+
+
+def test_the_real_reader_gives_an_available_figure():
+    done = subprocess.run(
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File",
+         str(PLUGIN / "scripts" / "read-memory.ps1")],
+        capture_output=True, text=True, timeout=60,
+    )
+    figure = json.loads(done.stdout)
+
+    assert done.returncode == 0, done.stderr
+    assert set(figure) == {"availableMB", "pagesInPerSec", "commitPercent"}
+    assert figure["availableMB"] > 0
+    for key in ("pagesInPerSec", "commitPercent"):
+        assert figure[key] is None or figure[key] >= 0
+
+
+def test_the_real_script_dry_run_reads_the_real_memory(project):
+    out = dispatch(project, "-Tier", "low", real=True).stdout
+    line = memory_line(out)
+
+    assert line.startswith("memory:    available ") and " MB, floor " in line
+    assert "pages read in" in line and "commit in use" in line
+
+
+def git(*args, cwd):
+    return subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+        cwd=cwd, capture_output=True, text=True, check=True,
+    )
+
+
+def admin_of(top):
+    line = (top / ".git").read_text(encoding="utf-8").splitlines()[0]
+    return Path(line.split("gitdir:", 1)[1].strip())
+
+
+@pytest.fixture
+def repo_with_worktree(tmp_path):
+    repo = tmp_path / "main"
+    repo.mkdir()
+    git("init", "-q", cwd=repo)
+    (repo / "a.txt").write_text("a", encoding="utf-8")
+    git("add", "a.txt", cwd=repo)
+    git("commit", "-q", "-m", "first", cwd=repo)
+    top = repo / ".claude" / "worktrees" / "pbi-1"
+    git("worktree", "add", "-q", ".claude/worktrees/pbi-1", "-b", "worktree-pbi-1", cwd=repo)
+    return repo, top
+
+
+def test_the_worktrees_admin_folder_is_found_from_its_own_git_file(repo_with_worktree):
+    repo, top = repo_with_worktree
+    admin = admin_of(top)
+
+    assert admin.is_dir()
+    assert admin.parent == repo / ".git" / "worktrees" or admin.parent.samefile(repo / ".git" / "worktrees")
+    assert ".claude" not in admin.parts
+
+
+def test_git_removes_a_mark_in_the_admin_folder_with_the_worktree(repo_with_worktree):
+    repo, top = repo_with_worktree
+    admin = admin_of(top)
+    (admin / "dispatch-heavy").write_text("pbi-1", encoding="ascii")
+    git("worktree", "remove", ".claude/worktrees/pbi-1", cwd=repo)
+
+    assert not admin.exists()
+
+
+def test_git_prunes_a_mark_when_the_worktree_folder_is_gone(repo_with_worktree):
+    repo, top = repo_with_worktree
+    admin = admin_of(top)
+    (admin / "dispatch-heavy").write_text("pbi-1", encoding="ascii")
+    shutil.rmtree(top)
+    git("worktree", "prune", cwd=repo)
+
+    assert not admin.exists()
+
+
+def test_a_second_worktree_of_the_same_name_gets_its_own_admin_folder_so_the_id_is_read_not_made(repo_with_worktree):
+    repo, top = repo_with_worktree
+    other = repo / ".claude" / "worktrees" / "sub" / "pbi-1"
+    git("worktree", "add", "-q", ".claude/worktrees/sub/pbi-1", "-b", "worktree-sub-pbi-1", cwd=repo)
+
+    assert admin_of(other) != admin_of(top)
+
+
+def test_the_template_config_carries_the_floor_list_with_a_note():
+    config = json.loads((PLUGIN / "templates" / "dispatch.json").read_text(encoding="utf-8"))
+
+    assert config["memoryFloors"] == []
+    assert "4096, 5632, 7168" in config["//memoryFloors"]
+    assert "never writes it" in config["//memoryFloors"]
+
+
+def test_the_brief_template_has_the_heavy_line_with_its_four_cases():
+    lines = (PLUGIN / "templates" / "brief.md").read_text(encoding="utf-8").splitlines()
+    heavy = next(line for line in lines if line.startswith("Heavy:"))
+
+    assert "<yes | no" in heavy
+    for case in ("browser", "Power BI Desktop", "local database", "full Windows test run"):
+        assert case in heavy
+    assert '"' not in "\n".join(lines)
+
+
+def test_the_texts_follow_the_script():
+    skills = PLUGIN / "skills"
+    rules = (skills / "session-rules" / "SKILL.md").read_text(encoding="utf-8")
+    dispatch_skill = (skills / "session-dispatch" / "SKILL.md").read_text(encoding="utf-8")
+    readme = (PLUGIN / "README.md").read_text(encoding="utf-8")
+    help_text = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[0]
+
+    assert "no `Heavy:` line is read as not heavy" in " ".join(rules.split())
+    assert rules.count("Heavy:") == 2
+    flat = " ".join(dispatch_skill.split())
+    for needle in ("-Heavy", "-OverrideReason", "1.1 GB", "is not tried again unchanged"):
+        assert needle in flat
+    for needle in ("-Heavy", "-OverrideReason", "memoryFloors", "read-memory.ps1", "dispatch-heavy"):
+        assert needle in readme
+        assert needle in help_text or needle == "read-memory.ps1"
+    assert "read-memory.ps1" in help_text
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert manifest["version"] == "0.9.2"

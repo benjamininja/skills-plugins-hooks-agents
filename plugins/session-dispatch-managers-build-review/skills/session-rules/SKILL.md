@@ -64,7 +64,10 @@ its `venv:` line (`light`, `full` or `no`). A brief whose work changes
 the project's list of packages (`requirements.txt` or the file the
 project rules file names for it) always says `venv: full`: a light
 environment reads the main checkout's packages, so it can't prove a
-change to them. A brief holds no
+change to them. A brief names its `Heavy:` line (`yes` or `no`): heavy
+means the work starts a browser, Power BI Desktop, a local database or
+the full Windows test run, and a brief with no `Heavy:` line is read as
+not heavy. A brief holds no
 double quote. Template:
 `templates/brief.md` in this plugin.
 

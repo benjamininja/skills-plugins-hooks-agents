@@ -27,10 +27,40 @@
        with a pid, a status and the worktree as cwd; if not, stop each new
        row by its short id, wait up to 10 s for it to leave the list, and
        report what the list shows
+    9. the memory hold, right after the first read of step 8 and before
+       step 5: read the machine's available physical memory in MB (the
+       figures come from read-memory.ps1, beside this script) and count
+       this project's live builders, the rows of that read whose folder is
+       under <main checkout>\.claude\worktrees. The floor for the new
+       builder is the list's value at that count: memoryFloors of the
+       config (default 4096, 5632, 7168), the first with no live builder,
+       the second with one, and so on; past the end, each further builder
+       adds the list's last step. Available memory below the floor, or a
+       memory read that fails, refuses the run before anything is made.
+       The rate of pages read in and the share of the commit limit in use
+       are printed on the same line and decide nothing
+   10. the heavy hold, with -Heavy: refuse when a live builder of any
+       project on the owner's list (or this one) is marked heavy. The mark
+       is the file dispatch-heavy in the builder's worktree admin folder,
+       the folder named by the worktree's own .git file (under the main
+       checkout's .git\worktrees, never under a .claude folder). With
+       -Heavy and -Apply the script writes it after step 5 and before
+       step 7; git deletes it with the worktree; a dispatch into a
+       worktree already there without -Heavy removes an old one. A
+       dispatch without -Heavy is never held by a heavy builder
 
-  Dry run by default: steps 1 to 4 are done, every command of steps 5 to 8
-  is printed, and nothing is changed. The dry run does not fetch: it prints
-  the base with its commit as of the last fetch. Pass -Apply to act.
+  -OverrideReason <text>: with a non-empty reason, the memory hold and the
+  heavy hold do not refuse. The script prints the figures it read, the word
+  override and the reason, and goes on. An empty reason is refused. Every
+  other refusal stands. The owner's word for it is the manager's to carry:
+  the skill says when it may be passed.
+
+  Dry run by default: steps 1 to 4 are done, steps 8 (the first read), 9
+  and 10 are read and judged (the figures and whether an apply run would
+  hold are printed, and nothing is refused on memory), every command of
+  steps 5 to 8 is printed, and nothing is changed. The dry run does not
+  fetch: it prints the base with its commit as of the last fetch. Pass
+  -Apply to act.
 
   The permission mode is dontAsk. No parameter and no config key changes
   it, so a builder is never started in a mode that skips permission checks.
@@ -47,6 +77,8 @@
   .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt -Apply
   .\dispatch.ps1 -Name find-7 -Tier medium -PromptFile C:\briefs\find-7.txt -Profile research
   .\dispatch.ps1 -Name big-9 -Tier high -PromptFile C:\briefs\big-9.txt -FullSetup
+  .\dispatch.ps1 -Name pbi-3 -Tier medium -PromptFile C:\briefs\pbi-3.txt -Heavy
+  .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt -Apply -OverrideReason 'owner word, one more builder'
 #>
 [CmdletBinding()]
 param(
@@ -59,6 +91,8 @@ param(
     [string]$Project = (Get-Location).Path,
     [switch]$NoSetup,
     [switch]$FullSetup,
+    [switch]$Heavy,
+    [string]$OverrideReason,
     [switch]$Apply
 )
 
@@ -86,6 +120,10 @@ function Show([string[]]$Command) {
 if ($Name -notmatch '^[a-z0-9][a-z0-9-]{0,62}$') {
     Refuse "the name must be lower-case letters, digits and hyphens: $Name"
 }
+if ($PSBoundParameters.ContainsKey('OverrideReason') -and -not "$OverrideReason".Trim()) {
+    Refuse '-OverrideReason is empty. An override is passed with its reason, one line of text'
+}
+$overridden = [bool]"$OverrideReason".Trim()
 
 # 1. The main checkout and its config.
 $common = (& git -C $Project rev-parse --path-format=absolute --git-common-dir 2>$null)
@@ -121,6 +159,17 @@ $readLine = [string](Setting 'readLine' '')
 if (-not $agent) { Refuse 'the config file names no agent' }
 if (-not $settingsRel) { Refuse 'the config file names no buildersSettings file' }
 if ($readLine.Contains('"')) { Refuse 'the readLine of the config file holds a double quote' }
+
+# The floors of the memory hold, in MB, by the count of this project's live
+# builders. The script's own list is the default; the config may give its own
+# under memoryFloors. The script only reads the config, never writes it.
+$floors = @(Setting 'memoryFloors' @(4096, 5632, 7168))
+foreach ($floor in $floors) {
+    if ($floor -is [bool] -or $floor -isnot [ValueType] -or [double]$floor -le 0) {
+        Refuse "memoryFloors in the config file must be a list of numbers of MB above zero: $floor"
+    }
+}
+$floors = @($floors | ForEach-Object { [double]$_ })
 
 # The setup list: setup by default, setupFull with -FullSetup, none with
 # -NoSetup, which wins. In both lists a line that is empty after a trim is
@@ -331,6 +380,159 @@ if (Test-Path -LiteralPath $listPath -PathType Leaf) {
 $isListed = @($listed | Where-Object { $_ -and ("$_" -replace '/', '\').TrimEnd('\') -ieq $main }).Count -gt 0
 Write-Output "apply:     $(if ($isListed) { 'this project is on the list' } else { 'would be refused, this project is not on the list' }) ($listPath)"
 
+if ($Apply -and -not $isListed) {
+    Refuse "this project is not on the owner's list. The owner adds $main to $listPath"
+}
+
+function Get-Rows {
+    $listArgs = $check[1..($check.Count - 1)]
+    try {
+        $text = (& $claude @listArgs) -join "`n"
+        if ($LASTEXITCODE -ne 0) {
+            return [pscustomobject]@{ Ok = $false; Why = "claude agents --json exited $LASTEXITCODE"; Rows = @(); All = @() }
+        }
+        if (-not $text.Trim()) {
+            return [pscustomobject]@{ Ok = $false; Why = 'claude agents --json printed nothing'; Rows = @(); All = @() }
+        }
+        $parsed = $text | ConvertFrom-Json
+        $parsed = @($parsed | ForEach-Object { $_ })
+        $rows = @($parsed | Where-Object { $_.name -eq $Name })
+        return [pscustomobject]@{ Ok = $true; Why = ''; Rows = $rows; All = $parsed }
+    } catch {
+        return [pscustomobject]@{ Ok = $false; Why = "claude agents --json could not be read: $($_.Exception.Message)"; Rows = @(); All = @() }
+    }
+}
+function Get-ShortId($row) {
+    if ($row.id) { return [string]$row.id }
+    if ($row.sessionId -and ([string]$row.sessionId).Length -ge 8) { return ([string]$row.sessionId).Substring(0, 8) }
+    return ''
+}
+function Get-Folder([string]$Path) {
+    ($Path -replace '/', '\').TrimEnd('\')
+}
+function Test-Home($row) {
+    $row -and $row.pid -and $null -ne $row.status -and $row.state -ne 'stopped' -and
+        (Get-Folder ([string]$row.cwd)) -ieq (Get-Folder $worktree)
+}
+
+# The top of the builder worktree a folder is in, under <root>\.claude\worktrees,
+# or $null when the folder is not in one.
+function Get-WorktreeTop([string]$Cwd, [string]$Root) {
+    $prefix = (Get-Folder $Root) + '\.claude\worktrees\'
+    $folder = Get-Folder $Cwd
+    if ($folder.Length -le $prefix.Length -or -not $folder.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { return $null }
+    return $prefix + $folder.Substring($prefix.Length).Split('\')[0]
+}
+
+# The worktree's own admin folder (<main>\.git\worktrees\<id>), named by the
+# one line of the worktree's .git file. Git removes it with the worktree.
+function Get-AdminDir([string]$Top) {
+    $dotGit = Join-Path $Top '.git'
+    if (-not (Test-Path -LiteralPath $dotGit -PathType Leaf)) { return $null }
+    try {
+        $line = @(Get-Content -LiteralPath $dotGit -TotalCount 1 -Encoding UTF8)[0]
+    } catch {
+        return $null
+    }
+    if ("$line" -notmatch '^gitdir:\s*(.+?)\s*$') { return $null }
+    $dir = $Matches[1] -replace '/', '\'
+    if (-not [IO.Path]::IsPathRooted($dir)) { $dir = Join-Path $Top $dir }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return $null }
+    return $dir
+}
+$heavyMark = 'dispatch-heavy'
+
+# The machine's memory, from the reader beside this script. No parameter,
+# config key or environment variable points it elsewhere.
+function Read-Memory {
+    try {
+        $text = (& (Join-Path $PSScriptRoot 'read-memory.ps1')) -join "`n"
+        $figure = $text | ConvertFrom-Json
+        $available = $figure.availableMB
+        if ($null -eq $available -or $available -isnot [ValueType] -or $available -is [bool]) {
+            return [pscustomobject]@{ Ok = $false; Why = 'the memory reader gave no figure for available memory'; Available = $null; Pages = $figure.pagesInPerSec; Commit = $figure.commitPercent }
+        }
+        return [pscustomobject]@{ Ok = $true; Why = ''; Available = [double]$available; Pages = $figure.pagesInPerSec; Commit = $figure.commitPercent }
+    } catch {
+        return [pscustomobject]@{ Ok = $false; Why = "the memory could not be read: $($_.Exception.Message)"; Available = $null; Pages = $null; Commit = $null }
+    }
+}
+
+# The floor for the next builder, by the count of this project's live
+# builders: the list's value at that count; past its end, each further
+# builder adds the list's last step.
+function Get-Floor([int]$Count) {
+    $n = $floors.Count
+    if ($Count -lt $n) { return $floors[$Count] }
+    $step = if ($n -ge 2) { $floors[$n - 1] - $floors[$n - 2] } else { 0 }
+    return $floors[$n - 1] + ($Count - $n + 1) * $step
+}
+
+function Format-Builders([int]$Count) {
+    "$Count live builder$(if ($Count -ne 1) { 's' })"
+}
+
+# The first read of the rows, then everything the holds judge, in both modes.
+$first = Get-Rows
+$memory = Read-Memory
+$roots = @(@($listed | Where-Object { $_ } | ForEach-Object { Get-Folder "$_" }) + $main | Select-Object -Unique)
+$liveRows = @($first.All | Where-Object { $_.state -ne 'stopped' -and $_.cwd })
+$mine = @($liveRows | Where-Object { Get-WorktreeTop ([string]$_.cwd) $main })
+$heavyLive = @()
+$markUnread = 0
+foreach ($row in $liveRows) {
+    foreach ($root in $roots) {
+        $top = Get-WorktreeTop ([string]$row.cwd) $root
+        if (-not $top) { continue }
+        $admin = Get-AdminDir $top
+        if (-not $admin) { $markUnread++ }
+        elseif (Test-Path -LiteralPath (Join-Path $admin $heavyMark) -PathType Leaf) {
+            $heavyLive += [pscustomobject]@{ Name = [string]$row.name; Top = $top }
+        }
+        break
+    }
+}
+$worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
+
+$holds = @()
+$floor = $null
+$figureText = if ($memory.Ok) { "available $([int][math]::Round($memory.Available)) MB" } else { "available memory not read ($($memory.Why))" }
+if ($first.Ok) {
+    $floor = [int][math]::Round((Get-Floor $mine.Count))
+    if (-not $memory.Ok) {
+        $holds += "memory hold: $($memory.Why), so the floor of $floor MB for a project with $(Format-Builders $mine.Count) could not be checked"
+    } elseif ($memory.Available -lt $floor) {
+        $holds += "memory hold: available memory is $([int][math]::Round($memory.Available)) MB, below the floor of $floor MB for a project with $(Format-Builders $mine.Count)"
+    }
+    if ($Heavy -and $heavyLive.Count -gt 0) {
+        $holds += "heavy hold: the builder $($heavyLive[0].Name) ($($heavyLive[0].Top)) is live and marked heavy$(if ($heavyLive.Count -gt 1) { " (and $($heavyLive.Count - 1) more)" })"
+    }
+}
+$pagesText = if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
+$commitText = if ($null -ne $memory.Commit -and $memory.Commit -is [ValueType]) { "commit in use $($memory.Commit) %" } else { 'commit in use not read' }
+$floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $mine.Count))" } else { 'floor not known (the session rows were not read)' }
+Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
+if ($Heavy) {
+    if ($heavyLive.Count -gt 0) {
+        Write-Output "heavy:     this dispatch is heavy (-Heavy); held by $($heavyLive[0].Name) in $($heavyLive[0].Top)"
+    } else {
+        Write-Output "heavy:     this dispatch is heavy (-Heavy); no live builder of the $($roots.Count) project(s) read is marked heavy"
+    }
+} else {
+    Write-Output 'heavy:     this dispatch is not heavy; only the floor can hold it'
+}
+if ($markUnread -gt 0) {
+    Write-Output "heavy:     $markUnread live builder(s) in a listed project had no readable .git file and count as not heavy"
+}
+if (-not $Apply) {
+    $verdict = if (-not $first.Ok) { "not known: the session rows could not be read ($($first.Why)), so an apply run would refuse" }
+        elseif ($holds.Count -eq 0) { 'an apply run would pass the memory and heavy holds' }
+        elseif ($overridden) { "an apply run would HOLD ($($holds -join '; ')) and the override would let it pass" }
+        else { "an apply run would HOLD: $($holds -join '; ')" }
+    Write-Output "hold:      $verdict"
+    if ($overridden) { Write-Output "override:  $OverrideReason" }
+}
+
 if (-not $Apply) {
     Write-Output ''
     Write-Output 'DRY RUN. Nothing was changed. These would run, in this order:'
@@ -353,42 +555,27 @@ if (-not $Apply) {
     exit 0
 }
 
-if (-not $isListed) {
-    Refuse "this project is not on the owner's list. The owner adds $main to $listPath"
+if ($Heavy -and $hasWorktree -and -not $worktreeAdmin) {
+    # The mark can only be kept in the worktree's admin folder, and the one
+    # already there names none: nothing is made on a guess.
+    Refuse "-Heavy was passed, but the worktree $worktree names no admin folder in its .git file, so the heavy mark cannot be kept. Nothing was made"
 }
 
-function Get-Rows {
-    $listArgs = $check[1..($check.Count - 1)]
-    try {
-        $text = (& $claude @listArgs) -join "`n"
-        if ($LASTEXITCODE -ne 0) {
-            return [pscustomobject]@{ Ok = $false; Why = "claude agents --json exited $LASTEXITCODE"; Rows = @() }
-        }
-        if (-not $text.Trim()) {
-            return [pscustomobject]@{ Ok = $false; Why = 'claude agents --json printed nothing'; Rows = @() }
-        }
-        $parsed = $text | ConvertFrom-Json
-        $rows = @($parsed | Where-Object { $_.name -eq $Name })
-        return [pscustomobject]@{ Ok = $true; Why = ''; Rows = $rows }
-    } catch {
-        return [pscustomobject]@{ Ok = $false; Why = "claude agents --json could not be read: $($_.Exception.Message)"; Rows = @() }
-    }
-}
-function Get-ShortId($row) {
-    if ($row.id) { return [string]$row.id }
-    if ($row.sessionId -and ([string]$row.sessionId).Length -ge 8) { return ([string]$row.sessionId).Substring(0, 8) }
-    return ''
-}
-function Get-Folder([string]$Path) {
-    ($Path -replace '/', '\').TrimEnd('\')
-}
-function Test-Home($row) {
-    $row -and $row.pid -and $null -ne $row.status -and $row.state -ne 'stopped' -and
-        (Get-Folder ([string]$row.cwd)) -ieq (Get-Folder $worktree)
-}
-
-$first = Get-Rows
+# The memory hold and the heavy hold. The verdict was computed above, from
+# the first read of the rows and before anything is fetched or made. An
+# override with a reason lets both pass; every other refusal stands.
 if (-not $first.Ok) { Refuse "nothing was started: $($first.Why)" }
+if ($holds.Count -gt 0) {
+    if ($overridden) {
+        Write-Output "override:  $OverrideReason"
+        Write-Output "override:  the hold did not refuse: $($holds -join '; ')"
+    } else {
+        Refuse "$($holds -join '; '). Nothing was made"
+    }
+} elseif ($overridden) {
+    Write-Output "override:  $OverrideReason"
+    Write-Output 'override:  no hold stood, so nothing was overridden'
+}
 $before = @($first.Rows | ForEach-Object { Get-ShortId $_ })
 
 # 5. The base, fetched now, then the worktree at it. A base that cannot be
@@ -404,6 +591,19 @@ if (-not $hasWorktree) {
     $addArgs = $addWorktree[1..($addWorktree.Count - 1)]
     & git @addArgs
     if ($LASTEXITCODE -ne 0) { Refuse "git could not make the worktree $worktree" }
+}
+
+# 5a. The heavy mark: a file in the worktree's own admin folder, written only
+# here, never under .claude, and removed by git with the worktree. A dispatch
+# without -Heavy into a worktree already there takes an old mark away.
+$admin = Get-AdminDir $worktree
+if ($Heavy) {
+    if (-not $admin) { Refuse "the worktree $worktree names no admin folder in its .git file, so the heavy mark cannot be kept; the session was not started" }
+    Set-Content -LiteralPath (Join-Path $admin $heavyMark) -Value $Name -Encoding ascii
+    Write-Output "heavy:     marked in $admin"
+} elseif ($admin -and (Test-Path -LiteralPath (Join-Path $admin $heavyMark) -PathType Leaf)) {
+    Remove-Item -LiteralPath (Join-Path $admin $heavyMark)
+    Write-Output "heavy:     an old heavy mark of this worktree was removed"
 }
 
 # 6. Setup.

@@ -12,7 +12,8 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 
 | Part | What it is |
 |---|---|
-| `scripts/dispatch.ps1` | Starts one builder. A dry run unless `-Apply` is given. |
+| `scripts/dispatch.ps1` | Starts one builder. A dry run unless `-Apply` is given. Holds a dispatch the machine has no memory for. |
+| `scripts/read-memory.ps1` | Prints the machine's available memory, paging rate and commit share as one JSON line, for `dispatch.ps1`. Found beside the script; nothing points it elsewhere. |
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
 | `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
@@ -90,6 +91,7 @@ the example settings files deny it.
 | `claude` | The Claude CLI: a name on `PATH` or a full path. |
 | `setup` | PowerShell lines run in the new worktree before the session starts, by default. Meant to be the light list. They run as written, which is why only the owner writes this file. See [Setup](#setup). |
 | `setupFull` | Optional. The full list, run in place of `setup` only with `-FullSetup`. Empty or missing: `-FullSetup` is refused. |
+| `memoryFloors` | Optional. A list of numbers of MB, the floors of the memory hold, by the count of this project's live builders. Empty or missing: `4096, 5632, 7168`. See [The memory hold](#the-memory-hold). The script reads it and never writes it. |
 | `readLine` | The first lines of every builder's prompt. No double quote. |
 | `tiers` | Optional overrides of the tier table: `model`, `effort`, `turnCap` per tier. |
 
@@ -216,12 +218,15 @@ the config's `tiers`.
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
-             [-FullSetup] [-NoSetup] [-Project <folder>] [-Apply]
+             [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-Project <folder>] [-Apply]
 ```
 
 Without `-Apply` the script reads the config, the brief, the deny list
-and the profile, prints every command it would run, the setup list
-included by its name, and changes nothing.
+and the profile, reads the session rows and the machine's memory and
+says whether an apply run would hold (see
+[The memory hold](#the-memory-hold)), prints every command it would
+run, the setup list included by its name, and changes nothing.
 Read that output, then run the same line with `-Apply`.
 
 The script refuses, with exit code 2 and one line that begins
@@ -245,7 +250,12 @@ The script refuses, with exit code 2 and one line that begins
 - `-FullSetup` is given without `-NoSetup`, and the config's `setupFull`
   is empty or missing;
 - `-Base` is not `origin/<branch>`, or starts with a hyphen;
+- `-OverrideReason` is given empty (dry run or not);
 - `-Apply` is given and the project is not on the owner's list;
+- `-Apply` is given and the first read of the session rows fails;
+- `-Apply` is given and the memory hold or the heavy hold stands, with no
+  override (see [The memory hold](#the-memory-hold));
+- the config's `memoryFloors` is not a list of numbers above zero;
 - `-Apply` is given, the worktree is not there yet, and `git fetch origin`
   fails in the main checkout, or the base (`refs/remotes/<base>`, so a
   local branch or tag of the same name cannot stand in for it) does not
@@ -262,6 +272,76 @@ background, and checks that the session is alive and runs in its
 worktree. If the check fails it stops the session and says so. A worktree
 already there is left as it is, at whatever base it has, and no fetch is
 made for it.
+
+## The memory hold
+
+Right after the first read of the session rows, and before the fetch and
+the worktree, the script reads the machine's available physical memory
+in MB (`scripts/read-memory.ps1`) and counts this project's live
+builders: the rows of that same read whose working folder is under this
+main checkout's `.claude\worktrees`. The floor for the new builder is
+the value of the floor list at that count: the first with no live
+builder, the second with one, and so on. Past the end of the list each
+further builder adds the list's last step. The script's own list is
+`4096, 5632, 7168`; the config's `memoryFloors` replaces it, so tuning
+is not a code change. The script reads the key and never writes it.
+
+| Live builders | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Floor, default list (MB) | 4096 | 5632 | 7168 | 8704 | 10240 |
+
+- **With `-Apply`**, available memory below the floor refuses the run:
+  the line names the figure read, the floor and the count, and says that
+  nothing was made. A memory read that fails refuses too, and says so.
+- **The paging rate** (pages read in a second) and **the share of the
+  commit limit in use** are read in the same sample and printed on the
+  same `memory:` line. They decide nothing. A figure that cannot be read
+  prints `not read` and the run goes on.
+- **A dry run** prints the same line and a `hold:` line that says
+  whether an apply run would hold. It refuses nothing on memory and
+  changes nothing. It reads the session rows with the `claude` command
+  of the config, as `-Apply` does; if they cannot be read it says so and
+  exits 0.
+- **The count over-counts** one kind of row: a role session rooted in a
+  worktree of the project (a state worktree, for example) is a row
+  under `.claude\worktrees` and counts as a builder. The first floors
+  are guesses, tuned from the readings the manager posts.
+
+**`-Heavy`** marks the builder as heavy (the brief's `Heavy: yes`).
+With `-Heavy` and `-Apply` the script refuses when a live builder of
+any project on the owner's list (or this project) is marked heavy, and
+names it. A dispatch without `-Heavy` is never held by a heavy builder,
+only by the floor.
+
+- **Where the mark is kept.** A file `dispatch-heavy` in the worktree's
+  own admin folder, `<main checkout>\.git\worktrees\<id>\`. The script
+  writes it after the worktree exists and before the session starts, and
+  only the script does. It is not under any `.claude` folder, and git
+  deletes it with the worktree (`git worktree remove`, or `git worktree
+  prune` after the folder is gone).
+- **How it is found for another project.** A linked worktree's top
+  holds a `.git` file whose one line is `gitdir: <admin folder>`. From a
+  live row's working folder the script reads that line, so it needs no
+  other project's main checkout. A row whose `.git` file cannot be read
+  counts as not heavy, and the printed line says how many.
+- A dispatch without `-Heavy` into a worktree already there removes an
+  old mark.
+- **Known limit.** Two heavy dispatches started within the same few
+  seconds can both pass: each reads before the other has written. Heavy
+  dispatches are rare and the harm is a slow machine for a while, so no
+  lock is built for it.
+
+**`-OverrideReason <text>`** lets both holds pass. With a non-empty
+reason the script prints the figures it read, the word `override` and
+the reason, and goes on. An empty reason is refused. It changes nothing
+else: every other refusal stands, and it is passed only on the owner's
+word (`skills/session-dispatch`, "Before a dispatch").
+
+**Why no test route.** The memory figures come from `read-memory.ps1`,
+found beside `dispatch.ps1`, with no parameter, config key or
+environment variable that names another. A test runs a copy of the
+script next to a stub reader, and gives the session rows through the
+`claude` key of its own `dispatch.json`. A real run has neither route.
 
 `-Base` is for a stacked brief: the brief's `Base:` line names
 `origin/<branch>` of an open PR in the same repository, and the manager
@@ -493,7 +573,10 @@ queue is then read and answered in the file.
 script's dry run against a temporary project (Windows only; skipped
 elsewhere). It covers each refusal, the start command for each tier, that a
 dry run creates nothing, that `-Apply` is refused in a project
-the owner has not listed, and a profile's rules, base file and header.
+the owner has not listed, a profile's rules, base file and header, and
+the memory hold, the floor's rise, the heavy hold and the override, each
+through the dry run's `hold:` line, with a stub memory reader and stub
+session rows (see [The memory hold](#the-memory-hold)).
 
 `tests/test_closeout.py` builds throwaway repositories and runs
 `closeout.py` against them on every platform: each refusal, a removal,
@@ -507,6 +590,14 @@ event on a transcript of 15 MB.
 ## Not proven
 
 A real start with `-Apply` has not been run from this plugin's tests.
+Nor has the `-Apply` refusal of a hold: `-Apply` reads the owner's real
+list of projects, so a test reaches the same verdict through the dry
+run, and a text test checks that `-Apply` refuses on it after the first
+read of the rows and before the fetch. The heavy mark of another listed
+project is read by the code the tests run for this project's own
+builders, but a test cannot list a second project, so the first apply run
+with another listed project's builder live is its check: read the
+`heavy:` line.
 One point to watch at the first one: whether `--disallowedTools` takes
 path-scoped rules such as `Edit(.claude/settings.json)`. If it does not,
 those rules are still enforced by the builders' settings file.

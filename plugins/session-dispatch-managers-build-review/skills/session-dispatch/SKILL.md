@@ -44,7 +44,20 @@ All of these hold, or there is no dispatch:
 - the project's `.claude/dispatch.json` exists, and the project is on
   the owner's list (`<user profile>/.claude/dispatch-projects.json`).
   The owner writes both; a session never does, and never runs the
-  script in a folder it made itself.
+  script in a folder it made itself;
+- the machine has the memory for one more builder. The script holds
+  this itself: the manager passes `-Heavy` when the brief says
+  `Heavy: yes` (a brief with no `Heavy:` line is not heavy), and the
+  dry run prints the available memory, the floor, the project's live
+  builders and whether an apply run would hold. A held dispatch is not
+  tried again unchanged. At a hold the manager tells the owner the
+  figure, the floor and how many role sessions stand, since each
+  standing session holds about 1.1 GB before any builder runs; closing
+  or archiving one is the owner's. The override, `-OverrideReason
+  <reason>`, is passed only on the owner's word for that dispatch,
+  given in the manager's chat, and the manager then posts one line on
+  the ticket with the figure, the floor and the reason. It lifts the
+  memory hold and the heavy hold and nothing else.
 
 ## Dispatch
 
@@ -63,8 +76,7 @@ Read `references/dispatch.md` before the first dispatch of a session.
    ticket needs. A brief with no `Profile:` line gets no profile. A
    profile the script does not know is refused: ask the owner to add it,
    never widen the shared settings file instead. A session never writes
-   the profiles file or a base settings file.
-2. Only if the dry run shows what the ticket asked for: the same command
+   the profiles file or a base settings file.2. Only if the dry run shows what the ticket asked for: the same command
    with `-Apply`.
 3. Watch by events, not by polling. A follow-up (`stop`, then
    `--resume`) is only for a builder this session dispatched, on the
