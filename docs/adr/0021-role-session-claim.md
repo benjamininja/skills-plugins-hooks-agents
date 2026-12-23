@@ -1,0 +1,71 @@
+# A role session is known by its kind, its project and its state branch, and claims its role
+
+- Status: accepted
+- Date: 2026-12-23
+- Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
+  the README); the rule text on the Session line across a clear in
+  `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
+- Ticket: tools #351, with #354, #225, #345 and #395
+
+## Context
+
+The owner-queue mod tracked a session only when its start hook reported an
+agent role on a list of four names. In the desktop app, where every role
+session runs, no agent role is passed, so no role session was tracked (#354).
+After a `/clear` the mod moved a session's queue entries and records by a
+re-key: it kept the ended id in memory and moved everything to the next id
+the same process answered, giving up after 60 seconds. In the desktop app a
+clear reaches the hooks as a new start in what the mod sees as a new process,
+so that re-key never ran there (#351, the planner's research of 2026-11-29).
+Two tickets patched it: #225 (a second clear lost the middle id) and #345 (a
+failed re-key was a toast the session never read).
+
+## Decision
+
+- **Three kinds:** planner, manager, assistant. A text gives a kind when it
+  holds exactly one of the three words. The list of role names goes.
+- **A role is known by its kind, its project and its state branch.** The
+  project is the queue file path the mod already finds for the session's
+  folder. The state branch tells apart two roles of one kind in one project,
+  such as two managers (the owner's approval recorded on #398, 2026-12-23).
+- **Three ways in, each ending in one claim:** the session's first prompt,
+  when it is a start line (it begins `Act as the` and holds `state branch`,
+  typed or sent by another session in its frame); the command
+  `/owner role`, with a kind and, where needed, a state branch; an agent role at the start, which
+  gives the kind and waits for the first prompt for the branch.
+- **The claim takes over from the last session of that role:** every earlier
+  record of the same kind, project and branch that no claim has ended, with
+  its `Session:` lines, its delivered, noted and done records, its Bring to
+  chat requests (sent again), its start line and, for a planner, the queue's
+  planner registration. Each record taken over is marked ended. A running
+  session whose record was ended stops tracking and is told so.
+- **An id that changes inside one process** claims again by itself.
+- **A take-over that stops part way is said in the session's prompt,** with
+  what was not moved; a failed read counts as stopped.
+- **The re-key by a previous id is retired,** with its wait and its toasts. A
+  session with no role is no longer moved at a clear.
+- **A cleared session that has saved its state is sent its own start line**
+  into the same chat, as the mod's message. Saved means its start line file is
+  fresh and not the copy a claim moved there.
+
+## Not built, and why
+
+- **A boundary file written at the prep** (the ticket's first candidate): a
+  second copy beside the state file, which the owner had dropped once (#217,
+  #262), and it could not cover a clear with no prep.
+- **The previous id from the first line of the new session's transcript:**
+  the transcript's format is documented as internal, and the file does not
+  exist when the start hook runs.
+- **A listed name in every start line:** every project's start line would
+  change, and the mod would need a release for each new project. The shape
+  and kind match needs neither.
+
+## Consequences
+
+- A role session is tracked from its start line in the desktop app, with no
+  new step for the owner.
+- The match is loose by design: any first prompt of the start line's shape
+  claims the role. A message that only quotes a start line does not.
+- Whether a text the mod sends into a just-cleared desktop chat starts a turn
+  is checked in the app after the merge; until then the restart is proven
+  only where the engine reports a clear as `clear`.
