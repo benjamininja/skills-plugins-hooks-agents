@@ -24,8 +24,8 @@ This file stands in for `MANAGER.md` in that read list.
 2026-12-23, by session 7c9089b2-f849-4af0-87d6-5c0e658d01bf, named
 **tools-owner-queue-manager**. Compacts since the last clear: 0. Saved
 after the start from a clear and the dispatch of #142's review round. Ben
-invoked `session-dispatch` here after the clear. Sizes: this block 120
-lines, 5733 bytes (budget 300 / 18,000); the read list was not measured
+invoked `session-dispatch` here after the clear. Sizes: this block 117
+lines, 5589 bytes (budget 300 / 18,000); the read list was not measured
 again (29704 bytes at the last prep).
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
@@ -55,18 +55,15 @@ again (29704 bytes at the last prep).
    **#411** (medium), then **#262**'s half in the mod (held).
 4. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`.
-5. **`/owner role planner`:** registered for dff-planner and
-   dugout-standard-planner. tools-planner was not in the mod's store at
-   16:14 UTC; a question was open in its chat then. Again after each clear,
-   until #351.
+5. **`/owner role planner`:** registered for all three planners, read in the
+   mod's store on 2026-12-23. Again after each clear, until #351.
 6. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
    passes its desktop check, which tools-builder-manager makes.
 7. **The next prep is at 215K tokens,** cleared by 250K.
 
 ### Waiting
 
-- On Ben: `/owner role planner` in tools-planner, if it did not take
-  (Next 5). No queue entry and no open button of this lane.
+- On Ben: nothing. No queue entry and no open button of this lane.
 - On the planner: F6 of PR #415 (advisory, a design question); the rule
   text for "CI for good" and #368's future (issues/368
   issuecomment-7997624638); #295 planned again. All sent on 2026-12-23.
@@ -97,7 +94,7 @@ merged as PR #413; nothing went wrong.
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file; queue id 0fc2474a-0bc5-4634-8a48-77a61a45efa0), tools-planner,
+file; queue id 6878ab64-6bcc-4223-ae90-72b6d019df3a), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
 recovery-and-research. This session's queue id went to the first four by
 message on 2026-12-23. tools-builder-manager merges and pulls nothing until
