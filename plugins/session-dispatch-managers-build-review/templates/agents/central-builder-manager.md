@@ -19,7 +19,10 @@ every clear:
 
 ## Read list, after a clear or a new start
 
-In order: the owner's preferences, if `CLAUDE.md` names a file for
+First load the `session-rules` skill. If `session-dispatch`
+has not run in this session yet, end the turn there (`session-rules`,
+"A role session's first turn"). Then, in order: the owner's
+preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then
