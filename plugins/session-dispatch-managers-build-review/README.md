@@ -440,12 +440,16 @@ decide when it comes.
   of the session's transcript. A reading from before the last compact does
   not count.
 - **No nagging.** After a warning the next comes only when the size has grown
-  by 20,000 more, or has fallen (a compact or a clear came between). The size
-  at the last warning, and the size at the firm text, are kept in one small
-  file each per session id (`<id>` and `<id>.firm`), under
-  `claude-context-alarm` in the system's temp folder: never in a repository,
-  and nothing a session has to clean up. A session's first warning removes
-  marks older than 30 days.
+  by 20,000 more. The size at the last warning, and the size at the firm
+  text, are kept in one small file each per session id (`<id>` and
+  `<id>.firm`), under `claude-context-alarm` in the system's temp folder:
+  never in a repository, and nothing a session has to clean up. A session's
+  first warning removes marks older than 30 days.
+- **A compact clears the marks.** A compact keeps the session id, so the hook
+  removes that session's two marks when it sees one: at the `SessionStart`
+  event, at a compact marker in the transcript, and at any reading under the
+  limit. The next warning and the firm text then come as new, and a small
+  drop in size with no compact does not warn again.
 - **It never blocks work by failing.** A missing or unreadable transcript, bad
   JSON, a changed format or any error exits 0 with no output. A mark that
   cannot be written means no warning.

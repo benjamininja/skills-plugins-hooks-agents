@@ -18,7 +18,8 @@
 #      by STEP more. A firmer text comes once, at FIRM, with a mark of its
 #      own. The marks (the size at the last warning) are small files per
 #      session id in the system's temp folder: not in a repository, and
-#      nothing the session has to clean up.
+#      nothing the session has to clean up. A compact keeps the session id, so
+#      the marks are removed when a compact is seen (see clear_marks).
 #   4. Any missing or unreadable transcript, bad JSON or error: exit 0, no
 #      output. The script never exits with another code.
 #   5. It only reads, apart from its own marks: no network call, no git call,
@@ -74,6 +75,25 @@ EVENT='' SESSION='' TRANSCRIPT=''
 [[ "$EVENT" == "UserPromptSubmit" || "$EVENT" == "Stop" || "$EVENT" == "SessionStart" ]] || exit 0
 if [[ "$EVENT" == "Stop" ]]; then
   [[ $INPUT =~ $re_active ]] && exit 0
+fi
+
+# Rule 3: the marks. The soft mark holds the size at the last warning, the firm
+# mark the size at the firm text. A compact keeps the session id, so a compact
+# must clear both: it is seen at the SessionStart event (matcher compact), at a
+# compact marker in the transcript, and at any reading under LIMIT (a session
+# that has warned and then reads less than LIMIT has been compacted or cleared).
+# Only this session's own two files are ever removed.
+MARK_DIR="${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/claude-context-alarm"
+MARK_FILE="$MARK_DIR/$SESSION"
+FIRM_FILE="$MARK_DIR/$SESSION.firm"
+clear_marks() {
+  [[ -n "$SESSION" ]] || return 0
+  [[ ! -e "$MARK_FILE" ]] || rm -f -- "$MARK_FILE"
+  [[ ! -e "$FIRM_FILE" ]] || rm -f -- "$FIRM_FILE"
+  return 0
+}
+if [[ "$EVENT" == "SessionStart" ]]; then
+  clear_marks
 fi
 
 # JSON escapes: \\ and \/ both stand for a separator in a path. Git Bash reads
@@ -187,34 +207,34 @@ for window in "${TAIL_WINDOWS[@]}"; do
   read_size "$window"
   [[ -n "$SIZE" ]] && break
 done
+if [[ "$SIZE" == compact ]]; then
+  clear_marks
+  exit 0
+fi
 [[ "$SIZE" =~ ^[0-9]+$ ]] || exit 0
-(( SIZE >= LIMIT )) || exit 0
+if (( SIZE < LIMIT )); then
+  clear_marks
+  exit 0
+fi
 
-# Rule 3: the marks. The soft mark holds the size at the last warning. The firm
-# mark holds the size at the firm text; a size below it means a compact or a
-# clear came in between, so the firm text is new again.
+# The soft text comes when the size has grown STEP past the soft mark (or there
+# is none), the firm text once, when there is no firm mark.
 [[ -n "$SESSION" ]] || exit 0
-MARK_DIR="${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/claude-context-alarm"
-MARK_FILE="$MARK_DIR/$SESSION"
-FIRM_FILE="$MARK_DIR/$SESSION.firm"
 MARK='' MARK_AT='' FIRM_MARK='' FIRM_AT=''
 [[ -r "$MARK_FILE" ]] && IFS=' ' read -r MARK MARK_AT <"$MARK_FILE"
 LEVEL=soft
 if (( SIZE >= FIRM )); then
   [[ -r "$FIRM_FILE" ]] && IFS=' ' read -r FIRM_MARK FIRM_AT <"$FIRM_FILE"
-  if ! [[ "$FIRM_MARK" =~ ^[0-9]+$ ]] || (( SIZE < 10#$FIRM_MARK )); then
-    LEVEL=firm
-  fi
+  [[ "$FIRM_MARK" =~ ^[0-9]+$ ]] || LEVEL=firm
 fi
-if [[ "$LEVEL" == soft && "$MARK" =~ ^[0-9]+$ ]] && (( SIZE >= 10#$MARK && SIZE - 10#$MARK < STEP )); then
+if [[ "$LEVEL" == soft && "$MARK" =~ ^[0-9]+$ ]] && (( SIZE - 10#$MARK < STEP )); then
   exit 0
 fi
 
 session_kind || exit 0
 
-# A smaller size than the mark means a compact or a clear came in between: the
-# size is new again, so it warns. A warning without a mark would repeat at
-# every message, so a mark that cannot be written means no warning.
+# A warning without a mark would repeat at every message, so a mark that cannot
+# be written means no warning.
 [[ -d "$MARK_DIR" ]] || mkdir -p "$MARK_DIR" || exit 0
 printf -v NOW '%(%s)T' -1
 if [[ -z "$MARK" ]]; then
@@ -235,9 +255,9 @@ printf '%s %s\n' "$SIZE" "$NOW" >"$MARK_FILE" || exit 0
 # The texts: one per kind and level. They hold no quote and no backslash, and
 # none of the transcript.
 if [[ "$KIND" == builder && "$LEVEL" == firm ]]; then
-  TEXT="context-alarm: this builder context is about $SIZE tokens, past the firm limit of $FIRM. Stop now. Commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. Automatic compacts came at about 268000 tokens."
+  TEXT="context-alarm: this builder context is about $SIZE tokens, past the firm limit of $FIRM. Stop now. Commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. Automatic compacts came at about 268000 tokens. If all of that is already done, say so in one line."
 elif [[ "$KIND" == builder ]]; then
-  TEXT="context-alarm: this builder context is about $SIZE tokens, past the limit of $LIMIT. Finish this step, then commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch."
+  TEXT="context-alarm: this builder context is about $SIZE tokens, past the limit of $LIMIT. Finish this step, then commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
 elif [[ "$LEVEL" == firm ]]; then
   TEXT="context-alarm: this session context is about $SIZE tokens, past the firm limit of $FIRM. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary): state-back, then the clear and the start line for the owner. Automatic compacts came at about 268000 tokens, and a compact loses detail. If the hand-over is already done, say so in one line."
 else

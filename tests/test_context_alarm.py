@@ -419,11 +419,97 @@ def test_a_stop_warns_after_the_prompt_warning_only_with_growth(env):
     assert json.loads(out(env.run("Stop")))["decision"] == "block"
 
 
-def test_a_size_below_the_mark_after_a_compact_warns_again_past_the_limit(env):
+def compact(env, *before, grow_to):
+    """A compact as the host reports it: the SessionStart event, then the session
+    grows. The transcript keeps the old readings, a compact marker and the new one."""
+    role_transcript(env.transcript, *before, COMPACT, COMPACT_SUMMARY)
+    assert_silent_or_text(env.run("SessionStart"))
+    role_transcript(env.transcript, *before, COMPACT, COMPACT_SUMMARY, at(grow_to))
+
+
+def assert_silent_or_text(result):
+    assert out(result) == "" or "compacted" in out(result)
+
+
+def test_a_compact_clears_both_marks(env):
+    role_transcript(env.transcript, at(FIRM))
+    context_of(env.run())
+    assert env.marks() == ["sess-1", "sess-1.firm"]
+    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY)
+    context_of(env.run("SessionStart"))
+    assert env.marks() == []
+
+
+def test_trigger_a_a_warning_right_after_a_compact_is_not_held_by_the_old_mark(env):
+    # Warned at 216,000; compact; the next reading past the limit is 217,000.
+    role_transcript(env.transcript, at(216_000))
+    context_of(env.run())
+    compact(env, at(216_000), grow_to=217_000)
+    text, _ = context_of(env.run())
+    assert "217000 tokens" in text and not is_firm(text)
+
+
+def test_trigger_b_the_firm_text_comes_again_after_a_compact(env):
+    # Firm text at 250,000; compact; readings of 215,000, 235,000 and 251,000.
+    role_transcript(env.transcript, at(FIRM))
+    assert is_firm(context_of(env.run())[0])
+    compact(env, at(FIRM), grow_to=215_000)
+    assert not is_firm(context_of(env.run())[0])
+    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY, at(235_000))
+    assert not is_firm(context_of(env.run())[0])
+    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY, at(251_000))
+    text, _ = context_of(env.run())
+    assert is_firm(text) and "251000 tokens" in text
+
+
+def test_trigger_c_one_long_turn_past_both_marks_is_not_silent(env):
+    # Both marks at 255,000; compact; one long turn to 256,000.
+    role_transcript(env.transcript, at(255_000))
+    assert is_firm(context_of(env.run())[0])
+    compact(env, at(255_000), grow_to=256_000)
+    text, _ = context_of(env.run())
+    assert is_firm(text) and "256000 tokens" in text
+
+
+def test_a_compact_seen_only_in_the_transcript_clears_the_marks(env):
+    # The SessionStart event never reached the hook; the compact marker did.
     role_transcript(env.transcript, at(230_000))
     context_of(env.run())
-    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY, at(220_000))
+    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY)
+    assert_silent(env.run())
+    assert env.marks() == []
+    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY, at(231_000))
+    assert "231000 tokens" in context_of(env.run())[0]
+
+
+def test_a_small_reading_after_a_warning_clears_the_marks(env):
+    # A reading under the limit means the context was compacted or cleared.
+    role_transcript(env.transcript, at(230_000))
+    context_of(env.run())
+    role_transcript(env.transcript, at(100_000))
+    assert_silent(env.run())
+    assert env.marks() == []
+    role_transcript(env.transcript, at(220_000))
     assert "220000 tokens" in context_of(env.run())[0]
+
+
+def test_a_small_drop_with_no_compact_does_not_warn_again(env):
+    role_transcript(env.transcript, at(230_000))
+    context_of(env.run())
+    role_transcript(env.transcript, at(229_900))
+    assert_silent(env.run())
+    role_transcript(env.transcript, at(FIRM))
+    assert is_firm(context_of(env.run())[0])
+    role_transcript(env.transcript, at(FIRM - 100))
+    assert_silent(env.run())
+
+
+def test_session_start_clears_only_its_own_marks(env):
+    role_transcript(env.transcript, at(230_000))
+    context_of(env.run(session="a"))
+    context_of(env.run(session="b"))
+    env.run("SessionStart", session="a")
+    assert env.marks() == ["b"]
 
 
 def test_each_session_has_its_own_mark(env):
@@ -462,13 +548,6 @@ def test_the_step_alone_would_not_have_reached_the_firm_text(env):
     role_transcript(env.transcript, at(LIMIT + STEP))
     assert not is_firm(context_of(env.run())[0])
     role_transcript(env.transcript, at(FIRM))
-    assert is_firm(context_of(env.run())[0])
-
-
-def test_the_firm_text_comes_again_after_a_compact(env):
-    role_transcript(env.transcript, at(260_000))
-    assert is_firm(context_of(env.run())[0])
-    role_transcript(env.transcript, at(260_000), COMPACT, COMPACT_SUMMARY, at(FIRM))
     assert is_firm(context_of(env.run())[0])
 
 
