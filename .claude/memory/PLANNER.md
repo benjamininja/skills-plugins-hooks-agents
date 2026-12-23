@@ -20,8 +20,9 @@ under Next first: it overrides the older items.
 ### Saved
 
 2026-12-23, by session 074e5765-687d-4142-b0c8-5c1c3c6c06de. It has
-compacted once since its clear (a typed one), so the boundary is a clear.
-The Current block is 257 lines and about 14,656 bytes (budget 300 / 18,000).
+compacted twice since its clear (one typed, one automatic at 267,503), so
+the boundary is a clear.
+The Current block is 263 lines and about 15,039 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -45,13 +46,18 @@ items below stand as of 2026-11-29 and are read through them.
     compact and clear), by his hand.
   - **Read less, from now on:** a ticket's body, brief and last
     state-back, not every comment; anything wider goes to a subagent.
+- **Start-up size (Ben's ask of 2026-12-23):** the baseline and one
+  proposed ceiling, 90K at the first reply, are at issues/396
+  issuecomment-7993828472. Ben's button on it is open. On a yes:
+  one line in #404's PR, and the assistant is told before 2026-12-30.
 - **#388: unblock it.** Ben asked the Dugout Standard planner that this be
   done now (issues/388 issuecomment-7993505746; the manager's finding is
   issuecomment-7993223561). Owed by the planner: a route by which the
   upstream files reach a worktree, and a brief. A route that needs Ben's
   hand goes to him with exact steps.
-- **#402 (low):** `usage.py`'s model names, merged before 2027-01-04; the
-  manager asks Ben's go. **#403 (low, held):** the tiers move to the 5.6
+- **#402 (low):** `usage.py`'s model names, merged before 2027-01-04. First
+  rule on the assistant's name pattern (issues/402
+  issuecomment-7993675229); Ben's go is a Decision in the queue. **#403 (low, held):** the tiers move to the 5.6
   models; lift it when the 2027-01-04 figures are on #262.
 - **#401 (owner-led): the lanes text PR,** the planner's, after 6a.
   Ben approved the design (issues/398 issuecomment-7992425143, by the
