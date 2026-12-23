@@ -64,6 +64,25 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   counts it, and the entry's row says its options changed and to press
   again. The rest of the same `Submit` is written as before. A typed answer
   and a done mark are not checked this way.
+- **One guarded write to a queue file (0.13.2).** Every write the mod
+  makes to a queue file (`Submit`, the re-key after a `/clear`, and `Change
+  answer`) goes through one function. It takes the file's version, reads the
+  file, makes the new text from it, reads the file again and writes only if
+  the text is the one it started from, with the engine's `ifVersion`, which
+  takes turns with the same write in every session that shares the
+  configuration directory. A file that changed is made again from its newest
+  text, three tries in all. A `Submit` that is still refused after three
+  tries writes nothing to that file and stores no record: what was staged
+  for it stays staged, `Submit (N)` stays, and the toast says to press it
+  again; a queue file that was written in the same `Submit` is cleared as
+  usual. A write that rejects is not tried again (the file may be part
+  written): nothing is cleared and the toast names the failure. The file is
+  written first, then this session's own records, then the pane's shared
+  ones; if a record fails after the file landed, what was staged is cleared
+  and the toast says the record failed. A re-key that is refused keeps its
+  toast that it stopped part way. Left open: a plain write by another
+  process, such as the queue command, between the engine's version check and
+  its write (microseconds).
 - Every message the pane sends to a chat has a `Time:` line, the moment
   the owner pressed or typed. A message with an old time is a repeat.
 - An answered decision moves to "Answered, waiting for pickup", where
