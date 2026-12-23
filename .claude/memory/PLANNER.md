@@ -12,17 +12,17 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, after a clear. Read "After the rebuild"
-under Next first: it overrides the older items.
+Last state-back: 2026-12-23, before a clear Ben asked for. Read "After the
+rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
 2026-12-23, by session fa4936e7-49b3-43ec-b6dd-1423f06bc130, before a
-compact Ben asked for, to keep the lane talk. No compact since its clear
-before this one, so the next boundary after it is a clear.
-The Current block is 277 lines and about 15,760 bytes (budget 300 / 18,000).
+clear Ben asked for. It has compacted once since its last clear, so the
+boundary is a clear.
+The Current block is 289 lines and 16,562 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -32,21 +32,32 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First: #401 (owner-led). An open talk with Ben, in plan mode: finish it
-  first.** Everything is in issues/401 issuecomment-7994711772: his answers,
-  the evidence, two draft tables (which constraint a manager solves; one
-  mechanism with three uses: general, area, build), and how the reviewer
-  fits. Design: issues/398 issuecomment-7992425143. Checks:
-  issues/401 issuecomment-7994460259. The steps:
-  1. Read the dynasty and Dugout Standard planners' answers on #401 (asked
-     2026-12-23).
-  2. Take the draft, with their answers, back to Ben: which uses, the
-     "three tickets" setting, and a line for the merge wait where a project
-     has no CI. One button per open choice.
-  3. Then the plan for PR one, for his gate. No file is edited before it.
-  Decided: two PRs. PR one is the lanes, the merge wait, the dispatch line
-  a manager posts, #232's leftovers and a new ADR (0021), as a reference
-  file. PR two is who writes the queue, after #142.
+- **First: #401's PR one. Ben approved the plan on 2026-12-23: write it.**
+  The plan in full, his answers and the evidence: issues/401
+  issuecomment-7995919245. No second plan gate, unless the design changes.
+  The steps:
+  1. A worktree branch of its own from `main`. Write the eight changes the
+     comment lists; the new file is `references/lanes.md`, the ADR is 0021.
+  2. Send the draft of `lanes.md` to the dynasty and Dugout Standard
+     planners, to read against their own lane text (dynasty: branch
+     `docs/lanes`, #884).
+  3. The proof commands, the PR, one document review, then Ben's merge
+     word in the manager's chat. It closes #232; #401 stays open for PR
+     two (who writes the queue), after #142.
+  4. File, each with a tier: the second pass on the lane templates, held on
+     #388; a parent ticket for the `owner-queue` build lane, with briefs for
+     at least three of its tickets. Ask Dugout Standard's planner to file a
+     CI ticket for its browser suite. Add "managers open, and which are
+     idle" to #396's weekly list.
+  5. After the merge: read the memory, then open the `owner-queue` manager
+     with Ben.
+- **The memory measurement (#379, issuecomment-7995920147).** A read-only
+  sampler runs on Ben's PC from 2026-12-23 14:16 UTC and stops by itself
+  after ten hours. Where its file is: the private memory note
+  `memory-sampler-2026-12-23`. Then: the peak per role and per test run on
+  #379 and #380, and one button to Ben for the final floors. If no browser
+  suite and no full test run fell in it, run it again. The floor for
+  opening a manager is 7 GB available until then.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **The trial waits for the tools manager's "ready".** It was cleared on
@@ -171,8 +182,8 @@ items below stand as of 2026-11-29 and are read through them.
    each ticket it files, and on a builder's ticket when it sets the tier
    (issues/357 issuecomment-7259066383).
 10. **#379 (owner-led): the machine's memory.** Ben has chosen none of
-    its plugin-trim options; the assistant asks him. When it reports:
-    record it on #379, bring section J of the second draft advisory up
+    its plugin-trim options; the assistant asks him. Its report is on
+    #379 (issuecomment-7995920147). When he has chosen: record it, bring section J of the second draft advisory up
     to date, and ask the assistant for a new measurement.
 11. **#382 (medium, held): the baseball handoff.** Lift it when most of
     these have merged, or on Ben's word: #111 with #334, #351's build,
@@ -222,9 +233,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: the lane talk on #401, in this chat. The queue is empty (read
-  2026-12-23).
-- On the dynasty and Dugout Standard planners: their read of #401's draft.
+- On Ben: nothing. The queue is empty (read 2026-12-23).
 - Coming for Ben: #323's button; 6a's plan gate; the merge word on PR #372; #379's plugin trim, which the
   assistant asks; the goes for #142, #351 and #392,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
@@ -245,10 +254,11 @@ proof that its session has ended (#356).
 Open on 2026-12-23: tools-builder-manager, personal-assistant,
 dff-planner, dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
-recovery-and-research.
+dugout-standard-builder-manager, recovery-and-research.
 
 ### Reads and checks due
 
+- 2026-12-24: the memory sampler's file (Next, second item).
 - 2027-01-04: run `tools/usage.py tags --only manager` over 2026-12-21
   to 2027-01-04 and post the shares on #317 beside #263's; the same
   day, the trial's second count on #300 and Ben's button (#387 merged
@@ -279,8 +289,10 @@ recovery-and-research.
 
 ### Decided since the last merged state PR
 
-- 2026-12-23, Ben: #401 goes in as two PRs (issues/401
-  issuecomment-7994711772).
+- 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
+  request, fold back; a small template table; 7 GB for now; an
+  `owner-queue` build manager; each project owns its CI (issues/401
+  issuecomment-7995919245).
 - 2026-12-23, Ben: planner-run clears, 215K and 250K, his
   `session-dispatch` word carries over, builders included, both messages
   on the session card (#405).
@@ -341,11 +353,9 @@ recovery-and-research.
 - **Briefs:** nothing under `.claude/` in a builder brief. The proof line
   `pre-commit run --from-ref origin/main --to-ref HEAD` is the manager's,
   at re-proof.
-- **Planner PRs** come from the worktree whose first branch was
-  `t112-closeout-pulls` (`C:\source\Github\skills-plugins-hooks-agents`
-  is the main checkout). Use a fresh branch from `origin/main`, then
-  switch back to `docs/planner-state-1114c`. Run one plain git command
-  per call. Body text goes in a file made with Write. Commit with
+- **Planner PRs** come from a worktree of their own, on a fresh branch
+  from `origin/main`; the state worktree stays on the state branch. Run
+  one plain git command per call. Body text goes in a file made with Write. Commit with
   `git -c user.email=38588919+benjamininja@users.noreply.github.com commit -F <file>`.
   Run `/security-review` on the committed diff before the PR.
 - **pytest** runs with this repo's own `.venv` in the main checkout, in
