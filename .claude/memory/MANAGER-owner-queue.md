@@ -24,7 +24,7 @@ This file stands in for `MANAGER.md` in that read list.
 2026-12-23, by session 6d372e7e-138b-4383-a014-86ee7e8958d8, named
 **tools-owner-queue-manager**, at the prep for a clear, on the context alarm
 (220K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
-again after the clear. Sizes: this block 133 lines, 6525 bytes (budget 300 /
+again after the clear. Sizes: this block 134 lines, 6611 bytes (budget 300 /
 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
@@ -35,14 +35,14 @@ At this save `main`, the main checkout and the live clone stood level at
 1. **#351's build.** A fresh builder `t351-claim` finishes the branch
    `worktree-t351-claim` from `081b282`. It does the early claim of an agent role
    (point 2 of issues/351 issuecomment-8006436588), the rule text and the
-   proofs, then waits for the planner's ruling on points 1, 3 and 4 of that
-   comment, if it is not on the ticket yet. When the ruling is there and the
-   builder is idle without a PR, tell it to go on. When its PR is green:
+   proofs, then builds the planner's ruling, which is on the ticket
+   (issuecomment-8006637179). If it is idle without a PR, send it that link and
+   tell it to go on. When its PR is green:
    re-proof with two review passes (high tier), the dynasty planner's read,
    then Ben's merge word.
 2. **After its merge and the pulls:** one new role session's prompt says that it
-   is tracked; and the check of issues/351 issuecomment-8002443859, if the
-   ruling keeps the restart in this build.
+   is tracked. The check of issuecomment-8002443859 is dropped: the restart
+   left this build and gets a ticket of its own, the planner's to file.
 3. **#411** (medium), then **#262**'s half in the mod (held), then **#334**
    (issues/351 issuecomment-8005392106).
 4. **#350, #185, #343, #344, #347,** in that order; all but #185
@@ -57,8 +57,6 @@ At this save `main`, the main checkout and the live clone stood level at
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner: the ruling on three points of #351 (issues/351
-  issuecomment-8006436588), asked on 2026-12-23.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
@@ -99,6 +97,9 @@ report. After a clear, send them the new one.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: the restart after a clear leaves #351's build; the
+  assistant is enough as built; the dynasty start lines are used whole; two
+  tests more (issues/351 issuecomment-8006637179).
 - 2026-12-23, this manager: the fresh builder on #351's branch goes on Ben's
   go for the ticket (issues/351 issuecomment-8006436588).
 - 2026-12-23, Ben by button here: the go for #351's build, beside PRs #421
