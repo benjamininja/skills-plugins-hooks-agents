@@ -101,6 +101,20 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   toast that it stopped part way. Left open: a plain write by another
   process, such as the queue command, between the engine's version check and
   its write (microseconds).
+- **`Type an answer` (0.13.3).** An open decision the pane draws no options
+  for (its Options line is malformed, is empty, or the entry has none) shows
+  `Type an answer` under the options note, where the `Choose` buttons would
+  stand. It opens the same box `Post comment` opens, with what was typed kept,
+  and in that box Enter stages the typed text as the answer, not as a comment
+  (the line under the box says which), while the entry has no `Answer:` line;
+  once another pane has answered it, Enter stages a comment again, and the
+  line under the box says that. A box opened by `Post comment` or
+  `Write in editor` works as before: Enter stages a comment, which leaves the
+  entry open. The raw Options text stays drawn, and the note of a malformed
+  line ends with "Or press Type an answer: what you type is written as the
+  Answer line on Submit." On `Submit` the pane writes the `(other)` answer
+  line as for any typed answer. Nothing else is new: the entry is never left
+  with no control.
 - Every message the pane sends to a chat has a `Time:` line, the moment
   the owner pressed or typed. A message with an old time is a repeat.
 - An answered decision moves to "Answered, waiting for pickup", where
@@ -116,7 +130,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
     own `drafts` folder, outside any repository; a staged or cancelled
     draft is emptied. `Copy path` gives the file's path where no editor
     could be opened.
-  - `Send comment`, or Enter in the field: the comment is staged, drawn in
+  - `Send comment`, or Enter in the field (unless `Type an answer` opened
+    the box on a decision with no `Answer:` line yet, where Enter stages the
+    answer): the comment is staged, drawn in
     green as "Comment, not submitted: <text>", and the box closes. An entry
     may hold several, beside a chosen option or a done mark. On `Submit` the
     pane adds `- Note: <text> | pane, <day> <time>, session <id>` to the
@@ -216,18 +232,30 @@ the mod stages its answer for `Submit`.
   prompt asks for one final question, alone in its call and single-select,
   headed with the entry's place (`d2`); for a decision its options are the
   entry's options, each label starting with its key, and for an action
-  `Mark done` and `Keep open`. While the mod is still re-keying the entry's
+  `Mark done` and `Keep open`. For a decision the pane draws no options
+  for, the prompt says the entry draws no options, and that the final question
+  must say that only a typed answer counts (Other), since a label picked there
+  stages nothing (0.13.3). While the mod is still re-keying the entry's
   `Session:` id after a `/clear`, the request waits.
 - **The final answer.** The receiving copy reads the answer to the question
   headed with that place. Typed text (or an answer that is no label) is
   `(other)` text on a decision and a comment on an action; an answer equal
-  to a label is that option, `Mark done` a done mark, `Keep open` nothing.
+  to a label is that option, `Mark done` a done mark, `Keep open` nothing,
+  except that text the owner typed for a decision whose prompt had no
+  options is `(other)` text even when it equals a label (0.13.3).
   It is staged in the receiving session's pane, as a press there would stage
   it; nothing is written until the owner presses `Submit`. Nothing is
   staged, and a toast says why, when the pop-up timed out, asked for a
   follow-up, was refused or failed, or the final call held more than one
   question or was multi-select. Either way the request is spent; press
-  `Bring to chat` again for another round.
+  `Bring to chat` again for another round. **One case keeps the request
+  (0.13.3):** a label picked as the answer to the final question of a
+  decision whose prompt had no options to pick from. Nothing is staged, the
+  toast says that only typed text counts and that the request stays open, and
+  the receiving session asks the same question again; typed text is staged
+  as `(other)` and spends the request as before. The request is also spent,
+  as before, by every other reason above, and by a picked label on an action
+  or on a decision that had options.
 - **A pane comment** sent to a session is answered in full, in its next
   reply and on the ticket (`session-rules`, `references/parking.md`).
 
@@ -333,6 +361,9 @@ that it stands alone. An Options line that holds text but reads to fewer than
 two options is malformed too, and the pane says so with its own note: one
 option alone, or a second key after a `.` rather than a `;`, as in
 `(1) one. (2) two`. A decision with no Options line is not malformed.
+The queue command refuses to add a decision whose Options line reads this
+way (see "Edit the queue from a script"), and the pane gives such an entry
+`Type an answer`.
 
 Only the pane writes an `Answer:` or a `Note:` line; no agent writes, edits
 or removes one. (The queue command line below removes a whole entry, and its
@@ -357,7 +388,13 @@ node plugins/owner-queue/hooks/queue-cli.ts <queue file> prune --keep "<text>"
   refused if it holds an `Answer:` or `Note:` line, any `##` heading, an
   unclosed code fence, or a title already in that section, if that section
   holds text between its heading and its first entry, or if it has no
-  `- Session:` line with an id (0.12.4).
+  `- Session:` line with an id (0.12.4). A decision with an `Options` line
+  that the pane's own parser (`options()` of `hooks/parse.ts`) reads to
+  fewer than two options is refused too (0.13.3): `(a) one. (b) two.`, a
+  second key with no `;` before it, sub-bullets, one option alone, an empty
+  `Options:` line, or a key used twice. The refusal names the semicolon form,
+  `(a) one; (b) two` or `One; Two`. A decision with no `Options` line at all
+  is still added: the owner answers it by typing.
 - `remove --title "<title>"` removes one whole entry, from its title line to
   the next heading, whatever its box. It is refused if the title is missing or
   not unique (a title used in both sections needs `--kind decision` or
