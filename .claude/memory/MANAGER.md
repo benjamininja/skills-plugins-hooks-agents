@@ -47,10 +47,11 @@ closeout pull (#407 has the rules).
    `tests/test_session_dispatch.py`: the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium): Ben chose the narrow trigger (issues/388
-   issuecomment-7999527826), relayed to t388-intent. Next: the second audit's
-   table. If it lets the model start all five, the PR follows; if not, it is
-   parked again.
+4. **#388** (medium): the second audit still says manual for all five
+   (issues/388 issuecomment-7999611937). t388-intent parked the question
+   again; its options, and one fact to add, are kept at issues/388
+   issuecomment-7999672188. **Not in Ben's queue yet.** Next: put it to
+   Ben, record the answer and relay it word for word to t388-intent.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner and to dugout-standard-docs-manager.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
