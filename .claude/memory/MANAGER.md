@@ -41,8 +41,11 @@ or a closeout pull.
    record on the PR. If it changes only `tools/` and `tests/`, it merges
    on Green with no word from Ben. Before 2027-01-04. #403 is held until
    that day's figures. Then closeout of `t402-modelshape`.
-3. **#241** (low): `t241-registry` was dispatched 2026-12-23 under the #300
-   trial. Its PR changes `hooks/`, so it keeps Ben's word. The manager
+3. **PR #409** (#241, low), head `bae84f0`, by `t241-registry`, under the #300
+   trial; state-back at issues/241 issuecomment-7996899861: its security
+   review was a partial read, and it holds a question for the planner on
+   the hook's prefix match. Next: CI read, hygiene, one full review at
+   `low`, the planner's answer. Its PR changes `hooks/`, so it keeps Ben's word. The manager
    runs the hook once by hand at re-proof and posts the output. The
    builder may not edit the auditor's agent file: it posts the sentence it
    proposes, which goes to the planner.
@@ -92,11 +95,12 @@ or a closeout pull.
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
 | `t402-modelshape` | 217d82ca-e784-491b-8962-dfa70c4d8f26 | #402 (PR #408) | low | `505169e` |
-| `t241-registry` | f998c128-aa21-4bda-ba60-55be33858c8e | #241 | low | `9999fd7` |
+| `t241-registry` | f998c128-aa21-4bda-ba60-55be33858c8e | #241 (PR #409) | low | `9999fd7` |
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #408 | #402 | `98d709c` | `main`'s CI, then the re-proof and the review |
+| #409 | #241 | `bae84f0` | the re-proof, the review, then Ben's word |
 
 PR #372 and `t111-askplanner` are the lane's.
 
@@ -113,7 +117,8 @@ and count are at issues/300 issuecomment-7914307505.
 
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
-tools-owner-queue-manager (the lane, #407), dff-planner,
+tools-owner-queue-manager (the lane, #407; queue id
+ef55fc6e-261d-4a94-86a4-24e66b44c6d3), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
