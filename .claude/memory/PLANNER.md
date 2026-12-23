@@ -10,17 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-23, the first save at 215K. Read "Since the rebuild" under
+Last state-back: 2026-12-23, before a clear. Read "Since the rebuild" under
 Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, 18:37 UTC, by session a298d79a-a7da-48ad-8fd1-0035cea9c06e.
-Compacts since its last clear: 0. The first save of Ben's trial: the session
-goes on, the app compacts it once, and the boundary after that is a clear.
-The Current block is 293 lines and 17167 bytes (budget 300 / 18,000).
+2026-12-23, 18:29 UTC, by session a298d79a-a7da-48ad-8fd1-0035cea9c06e.
+Compacts since its last clear: 0. Boundary: a clear, on Ben's word in chat.
+The Current block is 295 lines and 17394 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -38,21 +37,21 @@ The Current block is 293 lines and 17167 bytes (budget 300 / 18,000).
   merge word, with F4 named (the assistant pushes its own state unasked at a
   save).
   After the merge: one line to each planner.
-- **A button for Ben: does a hook also speak when something waits?** The
-  facts are in (issues/417 issuecomment-8003061328): right 1 time in 5.
-  Claude's pick: no; first count ten manager starts with the short first
-  turn of PR #421.
-- **#416: the alarm spoke inside a turn** (its last comment). Now due: an
-  Action for Ben, line 172 of his user settings file, `autoCompactWindow`
-  for Opus 5.6, 400000 to 300000 (read on 2026-12-23: still 400000; the
-  general value, line 149, is 300000 already).
+- **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
+  count of ten manager starts begins when PR #421 has merged.
+- **#289 is first in the line on the hook's file, by Ben's button**
+  (issuecomment-8003962330): rule its route as soon as the timing table is
+  there; it no longer waits for #295. This overrides older item 4.
+- **Ben's two settings numbers** (lines 73 and 172 of his user settings
+  file) are an Action in the queue. When it is done: read both lines back,
+  offer the commit of that tracked file, and take the count the private
+  note names.
 - **The Browser tools were still loaded** in a session started on 2026-12-23
   after Ben's "off": find why (#405 issuecomment-7996676877).
 - **#395 becomes "remove the mod's context trigger"** and joins #351's build
   (F1 of PR #421): write it on both tickets.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
-  Its first item is counted now and is **the next button for Ben**; its
-  second goes with #390's five findings.
+  Its first item is answered; its second goes with #390's five findings.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
   (done, 2 below), then **back to planning the memory and token work.**
   1. **That planning, with Ben, comes first.** Read #404's body and #405's
@@ -242,8 +241,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: nothing in the queue. The planning talk and the buttons of #410
-  and #417 are the planner's to start.
+- On Ben: one Action, "Two numbers in the user settings file: the git
+  guard's limit and the automatic compact", `Session:`
+  a298d79a-a7da-48ad-8fd1-0035cea9c06e, sent to the tools manager for the
+  queue. The planning talk and #410's button are the planner's to start.
 - Coming for Ben: the buttons of #323, #343 and 2027-01-04 (#300, #262);
   6a's plan gate; the goes for #351 and #392; #389's first delete run.
 - On the tools manager: #420's PR, #289's timing table, #368's timings. On
@@ -278,8 +279,7 @@ dugout-standard-planner, -app-manager, -docs-manager, -builder-manager.
 - When #351's PR merges: lift #262's mod half, then #334 after it; send each planner and
   manager the one line its brief names.
 - When #289 step 2's PR merges: lift #200.
-- When #289's timing table is in and #295's PR has merged: rule the
-  route on #289.
+- When #289's timing table is in: rule the route on #289.
 - When #295's PR merges: tell the dynasty planner (Next 16).
 - When #368's times are posted: Ben's button on the limit.
 - When a head of a one-writer line changes: send the assistant the new
@@ -289,6 +289,8 @@ dugout-standard-planner, -app-manager, -docs-manager, -builder-manager.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben: no hook for a waiting command, count first (#417); #289
+  first in the hook's line (#289 issuecomment-8003962330).
 - 2026-12-23, Ben: one text PR for the trial, the short first turn and "a
   prepared session stays prepared" (#404 issuecomment-8003078643).
 - 2026-12-23, Ben: save, one compact, then a clear, a trial until 2027-01-04,
