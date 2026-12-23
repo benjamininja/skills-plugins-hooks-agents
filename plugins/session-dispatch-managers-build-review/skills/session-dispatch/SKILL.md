@@ -107,10 +107,15 @@ other PR (the manager's
 own, the planner's) is merged only after the owner has approved that PR.
 `references/manager.md` has those merges and the planner's read.
 
-A project's re-proof is a committed script, run as one plain command
-under one exact allow rule: never a chained line, never a `cd` prefix,
-never an untracked script. A change to that script is a PR that gets the
-code review, because the allow rule trusts everything inside it (#117).
+What a manager runs on its own machine at re-proof is a committed
+script, run as one plain command under one allow rule that names the
+script and whose only wildcard is the script's arguments: never a chained
+line, never a `cd` prefix, never an untracked script. What the project's
+Green list gives to CI, to a hook's report or to the code review is read,
+as the project rules file says. A change to that script is a PR that gets
+the code review and keeps the owner's word ("Merging on Green" of
+`session-rules`), because the allow rule trusts everything inside it
+(#117).
 
 ## Closeout
 
