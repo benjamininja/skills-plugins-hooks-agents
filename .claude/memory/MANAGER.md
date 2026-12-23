@@ -8,18 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 11:20 local time, by session
+2026-12-23, about 11:50 local time, by session
 f8e6c5b9-ab94-43e9-8cd2-2cbfb2432969, named **tools-builder-manager**,
-started by a clear. Compacts since the last clear: 0. Ben has invoked
-`session-dispatch` in it. The new queue id was sent to
-dff-builder-manager, dff-planner and tools-owner-queue-manager. No
-queue entry names this session.
-Sizes at the last prep: this block 178 lines and 9,334 bytes (budget
-300 / 18,000); the read list about 42,910 bytes with it, the skill and
-the role file not counted.
+at its prep for **a clear** (the context alarm: about 229,500 tokens).
+Compacts since the last clear: 0. After the clear Ben invokes
+`session-dispatch` again, and the new queue id goes to dff-builder-manager,
+dff-planner and tools-owner-queue-manager. No queue entry names this
+session.
+Sizes: this block 171 lines and 8,921 bytes (budget 300 / 18,000); the
+read list about 39,488 bytes with it, the skill and the role file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
-`ea5ac65` (PR #418; session-dispatch plugin 0.9.1). Start check (role
+`9a42d6e` (PR #412; session-dispatch plugin 0.9.2). Start check (role
 file, Start 7): the setup file and the interpreter are present; the
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
@@ -32,24 +32,19 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **PR #419 (#416)** went back to its builder at `0b24c50`: F1 blocking,
-   upheld; F2 asked for in the same commit (pull/419
-   issuecomment-8001499881). Next: its answer and new head, a fresh
-   re-check of F1, the re-proof, then Ben's merge word (a hook). `main`'s
-   CI at `ea5ac65` passed (run 51387551786).
-2. **PR #412 (#353)** at `f3ca30a` is Green (pull/412
-   issuecomment-7998607662, corrected in issuecomment-7998947234). The
-   dynasty planner was asked for its read a third time at about 11:05; no
-   answer on the PR at this save.
-   Next: its answer, then Ben's merge word by button.
-   **PR #414 (#380)** at `63c9a86` is Green; F1, F2, F3 and N1 are closed
-   (pull/414 issuecomment-8000142482). Next: the reads of the dynasty and
-   the Dugout planner, asked for before the clear (the dynasty
-   planner again at 10:30); none on the PR at this save; then Ben's merge word. Both PRs change
-   the two skills, the README, the version line and
-   `tests/test_session_dispatch.py`: the second to merge takes `main` in,
-   and its builder then also corrects PR #414's body, which still names the
-   first version's mark (`dispatch-heavy`; it is `dispatch-mark` now).
+0. CI on `main` at `9a42d6e`: run 51396348814, still running at this save;
+   its watch ended with the clear. No merge before it has passed.
+1. **PR #419 (#416):** F1 is closed and F2 fixed at `7d75024` (pull/419
+   issuecomment-8002499226). Its builder was told to take `main` in with
+   version 0.9.3 and nothing else. Next: its head; the re-proof there (CI,
+   hygiene on the staged diff); Ben's merge word (a hook), with the figure
+   0.528 s for one cold warning run against the ticket's 0.5 s.
+2. **PR #414 (#380)** at `f2d0de6`: the plan breach the dynasty planner read
+   (pull/414 issuecomment-8001663674) is fixed; the Dugout planner reads no
+   breach. The builder was told to take `main` in with version 0.9.4 and to
+   write `Refs #380`. Next: its head; the dynasty planner's read of that
+   change only; the re-proof; Ben's merge word. After the merge: the figure
+   read at each of the first ten dispatches goes on #380.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
 4. **#388** is done: merged (`ea5ac65`), linked and announced (issues/388
@@ -88,8 +83,7 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PRs #412 and #414 (Next 2) and #419 (Next 1). Three builders, dispatched 2026-12-23; the
-last two from `cf60e83`, waiting on their PRs:
+PRs #419 (Next 1) and #414 (Next 2). Two builders, dispatched 2026-12-23:
 
 - **t416-alarm,** #416, medium, from `d135029`, session
   1c9ea6ca-09c3-48c4-9739-2691e5b16e53. Ben's go: issues/416
@@ -97,19 +91,15 @@ last two from `cf60e83`, waiting on their PRs:
 - **t380-memcheck,** #380, medium, session
   731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
   issuecomment-7993340071.
-- **t353-reprooftext,** #353, low, session
-  f202d9ea-2c1f-4e29-89e8-287c7f655270. No word asked: the second trial
-  of #300. Not in the session list at this save: follow up with
-  `resume_plain.ps1`.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 1;
+Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 0;
 locked 3; no readable HEAD 0; refused for another reason 4; outside the
 folder 0. Loose branches: merged 0; open PR 0; tip differs from its
 merged PR's head 0; PR closed without a merge 0; no PR 0; could not be
 checked 0.
 
-**Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373 and
-#241 (both merged), #353 (running). None went wrong so far. The first
+**Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
+#241 and #353 (all merged). None went wrong. The first
 trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
@@ -117,7 +107,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-48c6f1f6-657c-493c-9ebb-5e264db7213c since its last clear), dff-planner,
+8a8e666d-2144-4858-97bc-2f3379474c42 since its last clear), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
@@ -139,12 +129,15 @@ personal-assistant, recovery-and-research.
   PR #412's full review at low, 63,163 (one pass, not in the count);
   PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407;
   PR #418's two passes, 114,129 and 111,500;
-  PR #419's full review at high, 67,324 (one pass, not in the count).
+  PR #419's full review at high, 67,324, and its re-check, 52,723 (one
+  pass, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #412 merged at `f3ca30a` (`9a42d6e`;
+  pull/412 issuecomment-8002439912).
 - 2026-12-23, Ben by button here: PR #418 merged at `7235082` (`ea5ac65`;
   pull/418); the go for #416 confirmed (issues/416 issuecomment-8000954262).
 - 2026-12-23, Ben by button here: #388's five skills start on their own as
