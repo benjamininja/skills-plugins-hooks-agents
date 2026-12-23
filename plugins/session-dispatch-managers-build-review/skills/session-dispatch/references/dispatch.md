@@ -7,7 +7,8 @@
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
-             [-FullSetup] [-NoSetup] [-Project <folder>] [-Apply]
+             [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-Project <folder>] [-Apply]
 ```
 
 It is a dry run unless `-Apply` is given. The dry run does not fetch: it
@@ -74,6 +75,23 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    nothing was stopped. Look before a second try.
    On a good dispatch it prints `started: <name>, pid <n>, session <id>`,
    and a `warning:` line if another new row has the same name.
+9. Right after that first read, and before step 5, the memory hold:
+   it reads the available memory (`scripts/read-memory.ps1`) and counts
+   the project's live builders (rows under its `.claude\worktrees`). The
+   floor is the config's `memoryFloors` value at that count (default
+   `4096, 5632, 7168`; past the end, each builder adds the last step).
+   With `-Apply`, available memory below the floor, or a failed read,
+   refuses and makes nothing; the paging rate and the commit share are
+   printed on the same `memory:` line and decide nothing. A dry run
+   prints the line and a `hold:` line, and refuses nothing on memory.
+10. With `-Heavy` (the brief's `Heavy: yes`), the heavy hold: it refuses
+    when a live builder of a listed project is marked heavy, and names
+    it. The mark is a file in the builder's worktree admin folder, which
+    the script writes and git removes with the worktree. With
+    `-OverrideReason <text>` (the owner's word, for that dispatch only)
+    both holds print the figures, `override` and the reason, and let the
+    run go on; every other refusal stands. See the plugin README, The
+    memory hold.
 
 Run it from PowerShell, never from Git Bash: Git Bash rewrites a prompt
 that starts with a slash into a path.
