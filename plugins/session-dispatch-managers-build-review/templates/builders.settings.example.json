@@ -18,6 +18,7 @@
       "Bash(git commit -F *)",
       "Bash(git push -u origin *)",
       "Bash(git push)",
+      "Bash(git restore --source origin/main -- *)",
       "Bash(gh pr create *)",
       "Bash(gh pr view *)",
       "Bash(gh pr checks *)",
@@ -69,6 +70,19 @@
       "Bash(gh pr merge*--auto*)",
       "Bash(gh workflow run*)",
       "Bash(gh secret *)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/builder-stop-check/builder-stop-check.sh",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

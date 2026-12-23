@@ -17,14 +17,19 @@ every clear:
 > follow the role's read list. State branch:
 > `state/central-builder-manager`. Act on the state file's Next list.
 
-## Read list, at the start of a session
+## Read list, after a clear or a new start
 
 In order: the owner's preferences, if `CLAUDE.md` names a file for
-them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file,
-read from your state branch with `git fetch origin`, then
+them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
+Current block, read from your state branch with `git fetch origin`,
+then
 `git show origin/state/central-builder-manager:.claude/memory/MANAGER.md`;
 the owner's queue file. Then run the open issue list, the open PR list and
-`claude agents --json`. Act on the state file's Next list.
+`claude agents --json`. Act on the state file's Next list. The state
+file's Reference part is read when a step needs it.
+
+After a compact the session reads the short list in `session-rules`,
+"After a compact, not a clear".
 
 ## What you answer for
 
@@ -32,7 +37,7 @@ the owner's queue file. Then run the open issue list, the open PR list and
   invokes in your session: `scripts/dispatch.ps1`, dry run first, then
   `-Apply`. You copy the tier; you never pick one.
 - The owner's queue, `.claude/memory/NEEDS-OWNER.md` in the main
-  checkout. You never write, edit or remove an `Answer:` or a `Note:` line.
+  checkout. It is never committed. You never write, edit or remove an `Answer:` or a `Note:` line.
 - The two-key merge: you re-prove Green yourself, post the output, then
   merge.
 - Closeout, only when a builder has stopped.

@@ -1,29 +1,46 @@
 """Login test: runs the calls #204 lists with the calling window's login and prints one table.
 
 Usage:  python tools/token_check.py <owner>/<repo> [--advisory <GHSA id>] [--stored-git-credential]
+                                    [--boards <login>/<number> [--boards-only]]
 
 Reads (A1 to A9) run against the newest open pull request, or the newest merged
 one. Writes (B1 to B9, C2, C4, C5) run on throwaway objects this run makes: an
 issue, a label, two branches, one commit and a pull request into the throwaway
 base branch, never the default branch. Every name starts with token-test- and a
-UTC timestamp, and a `finally` closes or deletes what is left.
+UTC timestamp, and a `finally` closes or deletes what is left. C4 workflow pushes
+a commit that adds a file under .github/workflows/ onto the throwaway base. A
+delete of the throwaway head that answers "remote ref does not exist" passes with
+a note: the repository deletes a head branch at merge.
 
 The script never reads a token or any environment variable. Its first row is
 `gh auth status`, which masks the token. Git calls that reach GitHub take their
 credential from `gh` for this window; --stored-git-credential leaves that out.
 Output is also scrubbed of token-shaped text, as a second guard.
+
+--boards <login>/<number> adds rows D1 and D2 for the boards-only token (#285):
+it reaches that board, and the queries of board.py's items, fields and views each
+answer with a count only (#328); it holds the project scope and no other, and is
+refused a read of the repository's Actions secrets. Those calls go through tools/board.py, which alone
+reads that token from the credential store; without --boards nothing reads it.
+--boards-only, with --boards, runs the D rows alone: no auth, A, B or C row, nothing
+is made on GitHub and the window's login is not used (#307).
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import importlib.util
 import re
 import shlex
+import shutil
 import subprocess
+import tempfile
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
+BOARD_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[0-9]{1,6}")
 REPO_RE = re.compile(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
 ADVISORY_RE = re.compile(r"GHSA(-[A-Za-z0-9]{4}){3}")
 NUMBER_RE = re.compile(r"/([0-9]+)\s*$")
@@ -33,6 +50,20 @@ TIMEOUT = 300
 PASS, FAIL = "PASS", "FAIL"
 NOT_RUN = "not run"
 NOTE = "note"
+GONE = "remote ref does not exist"
+GONE_NOTE = "already gone: the repository deletes a head branch at merge"
+IDENTITY = ["-c", "user.name=token-check", "-c", "user.email=token-check@example.invalid"]
+# Its one trigger is a manual dispatch, so a push never starts it.
+WORKFLOW = """\
+# Throwaway file from tools/token_check.py: it tests a push that changes a workflow.
+name: token-test
+on: workflow_dispatch
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
+"""
 
 
 def scrub(text: str) -> str:
@@ -69,12 +100,31 @@ def advisory_arg(text: str) -> str:
     return text
 
 
+def board_arg(text: str) -> str:
+    if not BOARD_RE.fullmatch(text):
+        raise argparse.ArgumentTypeError("expected <login>/<board number>")
+    return text
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="token_check.py", description=__doc__.splitlines()[0])
     parser.add_argument("repo", type=repo_arg)
     parser.add_argument("--advisory", type=advisory_arg, default=None)
     parser.add_argument("--stored-git-credential", action="store_true")
-    return parser.parse_args(argv)
+    parser.add_argument("--boards", type=board_arg, default=None)
+    parser.add_argument("--boards-only", action="store_true")
+    args = parser.parse_args(argv)
+    if args.boards_only and not args.boards:
+        parser.error("--boards-only needs --boards <login>/<number>")
+    return args
+
+
+def load_board():
+    """tools/board.py, loaded only when --boards is given."""
+    spec = importlib.util.spec_from_file_location("board", Path(__file__).with_name("board.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def first_line(text: str) -> str:
@@ -82,6 +132,18 @@ def first_line(text: str) -> str:
         if line.strip():
             return line.strip()
     return ""
+
+
+def error_line(text: str) -> str:
+    """The refusal in git's stderr: a `! ` line, else a non-empty `remote:` line, else the first line."""
+    lines = [line.strip() for line in text.splitlines()]
+    for line in lines:
+        if line.startswith("! "):
+            return line
+    for line in lines:
+        if line.startswith("remote:") and line[len("remote:"):].strip():
+            return line
+    return first_line(text)
 
 
 def cell(text: str) -> str:
@@ -108,16 +170,17 @@ class Check:
     # ---- one call -------------------------------------------------------
 
     def step(self, rid: str, argv: list[str], shown: list[str] | None = None,
-             ok_if: str | None = None) -> tuple[bool, str]:
+             ok_if: str | None = None,
+             note: str = "the call was answered") -> tuple[bool, str]:
         try:
             code, out, err = self.runner(argv)
         except Exception as exc:  # a runner that raises is a failed call, not a crash
             code, out, err = 1, "", f"{type(exc).__name__}: {exc}"
         ok = code == 0
-        detail = "" if ok else first_line(err) or first_line(out) or f"exit {code}"
+        detail = "" if ok else error_line(err) or first_line(out) or f"exit {code}"
         if not ok and ok_if and ok_if in f"{err}\n{out}":
             # the call worked and the answer is "nothing there", e.g. no check run yet
-            ok, detail = True, detail + " (the call was answered)"
+            ok, detail = True, f"{detail} ({note})"
         self.rows.append((rid, shlex.join(shown or argv), PASS if ok else FAIL, detail))
         return ok, out
 
@@ -127,9 +190,22 @@ class Check:
     def gh(self, rid: str, *args: str) -> tuple[bool, str]:
         return self.step(rid, ["gh", *args])
 
-    def git(self, rid: str, *args: str) -> tuple[bool, str]:
+    def git(self, rid: str, *args: str, **answered: str) -> tuple[bool, str]:
         argv = ["git", *([] if self.stored_git else GIT_CREDENTIAL), *args]
-        return self.step(rid, argv, ["git", *args])
+        return self.step(rid, argv, ["git", *args], **answered)
+
+    def local_git(self, *args: str) -> str | None:
+        """A git call that stays on this machine. Only a failure leaves a row."""
+        argv = ["git", *([] if self.stored_git else GIT_CREDENTIAL), *args]
+        try:
+            code, out, err = self.runner(argv)
+        except Exception as exc:
+            code, out, err = 1, "", f"{type(exc).__name__}: {exc}"
+        if code != 0:
+            detail = first_line(err) or first_line(out) or f"exit {code}"
+            self.rows.append(("C4 workflow", shlex.join(["git", *args]), FAIL, detail))
+            return None
+        return out.strip()
 
     def lookup(self, *args: str) -> str | None:
         """A call whose output later calls need. Only a failure leaves a row."""
@@ -218,6 +294,7 @@ class Check:
             if not ok:
                 return False
             self.branches.append(name)
+        self.workflow_push(sha)
         content = base64.b64encode(f"token test {self.stamp}\n".encode()).decode()
         ok, _ = self.gh("commit", "api", "-X", "PUT", f"repos/{r}/contents/{self.label}.txt",
                         "-f", f"message={self.label}", "-f", f"content={content}",
@@ -267,10 +344,51 @@ class Check:
         self.git("C2", "fetch", "--refmap=", "--no-tags", "--no-recurse-submodules",
                  "origin", f"refs/heads/{self.base}")
         for name in (self.head, self.base):  # one call each: one gone already must not hide the other
-            ok, _ = self.git("C5", "push", "origin", "--delete", name)
+            # A repository that deletes a head branch at merge has already removed it.
+            gone = {"ok_if": GONE, "note": GONE_NOTE} if name == self.head else {}
+            ok, _ = self.git("C5", "push", "origin", "--delete", name, **gone)
             if ok and name in self.branches:
                 self.branches.remove(name)
         return True
+
+    def workflow_push(self, sha: str) -> None:
+        """C4 workflow: a push of a commit that changes a file under .github/workflows/.
+
+        The commit is made in a temporary worktree with no checkout, so this
+        checkout is untouched, and by commit-tree, so no hook runs. It goes onto
+        the throwaway base branch, so the file never enters the throwaway pull
+        request, and that branch is deleted with the others. A refusal is a FAIL
+        row; the run goes on.
+        """
+        path = f".github/workflows/{self.label}.yml"
+        try:
+            tmp = tempfile.mkdtemp(prefix="token-test-")
+        except OSError as exc:
+            self.rows.append(("C4 workflow", "tempfile.mkdtemp", FAIL, f"{type(exc).__name__}: {exc}"))
+            return
+        made = False
+        try:
+            if self.local_git("worktree", "add", "--detach", "--no-checkout", tmp, sha) is None:
+                return
+            made = True
+            target = Path(tmp, path)
+            try:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(WORKFLOW, encoding="utf-8")
+            except OSError as exc:
+                self.rows.append(("C4 workflow", f"write {path}", FAIL, f"{type(exc).__name__}: {exc}"))
+                return
+            tree = (self.local_git("-C", tmp, "read-tree", sha) is not None
+                    and self.local_git("-C", tmp, "add", "--", path) is not None
+                    and self.local_git("-C", tmp, "write-tree"))
+            commit = tree and self.local_git(*IDENTITY, "commit-tree", tree, "-p", sha,
+                                             "-m", self.label)
+            if commit:
+                self.git("C4 workflow", "push", "origin", f"{commit}:refs/heads/{self.base}")
+        finally:
+            if made:
+                self.local_git("worktree", "remove", "--force", tmp)
+            shutil.rmtree(tmp, ignore_errors=True)
 
     # ---- cleanup --------------------------------------------------------
 
@@ -307,15 +425,22 @@ def main(argv: list[str], runner=run, now=None) -> int:
     moment = now() if now else datetime.now(timezone.utc)
     check = Check(args.repo, runner, moment.strftime("%Y%m%dT%H%M%SZ"),
                   args.stored_git_credential, args.advisory)
-    check.gh("auth", "auth", "status")
-    check.reads()
-    try:
-        if not check.writes():
-            check.skip("writes", "B1-B9, C2, C4, C5", "ended early: a call the rest needs failed")
-    finally:
-        check.cleanup()
-    check.skip("B10", "gh api -X PATCH repos/<repo>/security-advisories/<id>",
-               "not run: a write to a real draft advisory")
+    if not args.boards_only:
+        check.gh("auth", "auth", "status")
+        check.reads()
+        try:
+            if not check.writes():
+                check.skip("writes", "B1-B9, C2, C4, C5", "ended early: a call the rest needs failed")
+        finally:
+            check.cleanup()
+        check.skip("B10", "gh api -X PATCH repos/<repo>/security-advisories/<id>",
+                   "not run: a write to a real draft advisory")
+    if args.boards:
+        owner, number = args.boards.split("/")
+        try:
+            check.rows.extend(load_board().boards_rows(owner, number, args.repo))
+        except Exception as exc:
+            check.rows.append(("D", "tools/board.py", FAIL, f"{type(exc).__name__}: {exc}"))
     print(render(args.repo, check.rows))
     return 1 if any(row[2] == FAIL for row in check.rows) else 0
 

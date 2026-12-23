@@ -6,8 +6,8 @@
 
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
-             [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>] [-NoSetup]
-             [-Project <folder>] [-Apply]
+             [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
+             [-FullSetup] [-NoSetup] [-Project <folder>] [-Apply]
 ```
 
 It is a dry run unless `-Apply` is given. The dry run does not fetch: it
@@ -42,8 +42,15 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    repository. The base is read as `refs/remotes/<base>`. A failed fetch
    or a missing base refuses, and nothing is started. A worktree already
    there is left as it is, and no fetch is made for it.
-6. Runs the config's setup commands in the worktree. `-NoSetup` skips
-   them, for a read-only job whose brief says so.
+6. Runs one of the config's two setup lists in the worktree, by the
+   brief's `venv:` line. `setup`, the light list, runs by default, for
+   `venv: light`. The manager passes `-FullSetup` for `venv: full`: it
+   runs `setupFull` in place of `setup`, and an empty or missing
+   `setupFull` is refused before step 5, so nothing is made. The manager
+   passes `-NoSetup` for `venv: no`: no list runs, and it wins over
+   `-FullSetup`. The dry run prints the list's name and its lines. A
+   missed `-FullSetup` is not caught here: the builder's work fails at
+   the first missing package. See the plugin README, Setup.
 7. Starts the session in the background from the main checkout, in
    `dontAsk` mode, with the config's agent. The prompt is the config's
    read line, the brief, then "Or stop after N turns." That sentence is
@@ -85,9 +92,13 @@ Only for a builder this session dispatched, on the same ticket.
 While the builder is listed, use SendMessage. Otherwise, from the
 builder's worktree, run `claude --resume <sessionId> --bg <message>`
 with no flags, through `scripts/resume_plain.ps1 -Worktree <worktree>
--SessionId <sessionId> -MessageFile <file>` (it also takes an optional
-`-Claude <path>`; it refuses a missing worktree and a message with a
-double quote, and prints `exit: <code>`). Never resume a builder that is still running, and never
+-SessionId <sessionId> -MessageFile <file>` (it reads the CLI's path from
+the project's `.claude/dispatch.json` only when the owner has listed
+that project in `dispatch-projects.json`, as `dispatch.ps1 -Apply`
+requires, else it uses `claude` on PATH; it refuses a missing worktree,
+a session id that is not a session id or starts with a hyphen, and a
+message with a double quote, a leading hyphen or a trailing backslash,
+and prints `exit: <code>`). Never resume a builder that is still running, and never
 pass flags: either one starts a copy without the builder settings.
 The message holds no double quote.
 If a resume starts a copy anyway, stop that copy at once with
@@ -107,13 +118,24 @@ dispatched.
    is listed for the owner.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
-   `references/code-review.md`). Green waits for the round. The builder
-   answers through Follow up, above.
+   `references/code-review.md`). On a PR in the two-pass class (a high
+   tier, 600 lines or more, a `Review: two` line, or the owner's word;
+   a document review only by the last two),
+   start both passes at once and merge their findings into one list
+   first. Green waits for the round. The builder answers through Follow
+   up, above.
    For a builder dispatched with `-Profile probe`, first read its
    `builder-state/probe.py` against the hosts its brief names: its
    `ALLOWED_HOSTS` must hold no other host and be checked on every
    request and redirect hop, and the script must change no data.
    Anything else is listed for the owner.
+   For a builder dispatched with `-Profile oneshot`, first read its
+   `builder-state/oneshot.py` against the data its brief names and the
+   copy it posted on its ticket: the script that ran must be the one the
+   owner answered, and change nothing else. Anything else is listed for
+   the owner. The same read is made earlier too, before the run's entry
+   goes into the owner's queue and before the owner's answer is relayed
+   (`session-rules`, `references/parking.md`, Relayed answers).
 2. `git pull --ff-only` on the main checkout.
 3. Right after the merge and the pull, with no separate word from the
    owner, run the closeout script for that builder (below): the dry run,
@@ -123,7 +145,15 @@ dispatched.
 4. Only when the script printed `removed` for that builder, run
    `claude rm <id>`. A refused worktree keeps its session, so the owner
    can resume it to finish the work.
-5. State-back, then report to the owner with the commands and their
+5. Then run the branch sweep (below): `closeout.py <main checkout>
+   --branches`, the dry run, then the same line with `--apply`. It
+   deletes only a local branch no worktree holds whose tip is a merged
+   PR's, by the same merged test as step 3. A branch it keeps is reported
+   with its reason and is never deleted another way. The first apply run
+   of the sweep in a project is made on the owner's word; until that word
+   is given, the manager runs the dry run only and reports its count
+   line.
+6. State-back, then report to the owner with the commands and their
    output. The script's `refused, for the owner queue:` list goes to the
    queue as one entry.
 
@@ -140,6 +170,7 @@ with the project's interpreter as one plain command:
 ```
 closeout.py <main checkout> <builder name> [--branch <name>]... [--apply]
 closeout.py <main checkout> --list
+closeout.py <main checkout> --branches [--apply]
 ```
 
 Without `--apply` it is a dry run and changes nothing. Its first line
@@ -165,8 +196,20 @@ names the git version. It acts only on a worktree that
   `git restore --worktree`; if the status is then not empty, it refuses
   and removes nothing. A staged change, an untracked file that is not
   ignored, a real diff or a conflict refuses;
-- **not locked:** the refusal prints the lock's reason. The script never
-  unlocks. A lock left by a session that has ended is removed by hand;
+- **not locked, or a stale session lock:** a stale session lock is the
+  one Claude Code leaves on a builder's worktree after `claude stop` has
+  killed the session's process (#360). It counts only when its reason
+  is exactly `claude session <name> (pid <n>)`, with `<name>` the
+  worktree's own folder name, no process with that id is running (a
+  running process of any kind with that id refuses), and the process
+  check gave a clear answer. In an apply run, once every other check
+  has passed, it checks the process again, runs `git worktree unlock`
+  on that one worktree, and removes only if the lock is then gone; if
+  the unlock fails it prints git's line and removes nothing. A dry run
+  says it would release the lock and names the process id. Every other
+  lock refuses with its reason printed. Such a lock is removed by hand
+  only when the manager has checked that the session's process is gone;
+  a manager never unlocks a worktree whose session process is running;
 - **its HEAD can be read:** a record whose HEAD git cannot read is
   `no readable HEAD` and is never judged further. It is repaired outside
   the script;
@@ -182,8 +225,9 @@ names the git version. It acts only on a worktree that
 
 There is no force option. Its only deletes are `git worktree remove`
 without `--force`, then `git branch -D` of the builder's branches on the
-same merged test; its only other write is the restore above. It never
-fetches, pushes, unlocks, prunes or deletes a remote ref. It prints
+same merged test, and the branch sweep's `git branch -D` (below); its only other writes are the restore above and the
+unlock of a stale session lock. It never fetches, pushes, unlocks any
+other lock, prunes or deletes a remote ref. It prints
 `removed` only when the folder is gone and git no longer lists it,
 whatever git's exit code; otherwise it prints what is left and exits 3.
 When any git read it needs fails, the verdict is a refusal with that
@@ -201,10 +245,12 @@ not finish.
 with its verdict, whoever made it (a builder's, a planner's, a state
 branch, one the app made), every folder under `.claude/worktrees` that
 git does not know (never removed, scanned for links), and ends with one
-count line, one bucket per worktree:
+count line, one bucket per worktree, then the count line of loose
+branches (the branch sweep, below), read the same way:
 
 ```
 count of worktrees: merged and still there <n>; no commit of its own <n>; unknown <n>; open PR <n>; locked <n>; no readable HEAD <n>; refused for another reason <n>; outside the folder <n>
+count of loose branches: merged <n>; open PR <n>; tip differs from its merged PR's head <n>; PR closed without a merge <n>; no PR <n>; could not be checked <n>
 ```
 
 A worktree outside the folder is printed and counted, and never acted
@@ -217,3 +263,33 @@ record whose folder is gone, is listed for the owner; pruning stays the
 manager's command. Closeout itself stays only for a builder this
 session dispatched: for the first cleanup, the owner names from the
 list the worktrees no manager dispatched.
+
+**The branch sweep** (`--branches`, #378) acts on loose branches: local
+branches that no worktree holds, the main checkout included. It prints
+each with its verdict and a count line by verdict. Without `--apply` it
+changes nothing. With `--apply` it deletes, with `git branch -D`, each
+branch whose verdict is `merged`, one line per branch deleted, and only
+when all of these hold:
+
+1. no worktree holds it, by `git worktree list --porcelain` read in the
+   same run, and read again right before the deletes;
+2. it is not the main branch, read from `refs/remotes/origin/HEAD`;
+3. it is merged by the builder's test above, and no weaker one: its tip
+   is the head of a PR merged into the main branch or an ancestor of
+   one, or its tip is on the remote main branch and holds no commit of
+   its own. A PR merged into any other base does not count;
+4. it has no open PR;
+5. every read the verdict rests on gave a clear answer. One `gh pr list
+   --state all` call serves every branch. If `gh` fails, times out,
+   prints no JSON list, or prints a list as long as its limit (so it may
+   be cut short), no branch is deleted and each is `could not be
+   checked`. Nothing is read as merged because it was not found.
+
+A kept branch is printed with its verdict and reason: `open PR`, `tip
+differs from its merged PR's head`, `PR closed without a merge`, `no PR`
+(a PR merged into another base is reported here, by number and base) or
+`could not be checked`. A kept branch is reported, never deleted another
+way: it goes to the owner as its own ruling. If a delete fails, the
+script prints git's line, goes on with the others and exits 1; a branch
+that could not be checked also exits 1. A run that deleted nothing
+because nothing was merged exits 0.

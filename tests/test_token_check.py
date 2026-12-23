@@ -260,8 +260,9 @@ def test_a2_with_another_error_is_still_a_fail():
 
 
 def test_branches_are_deleted_one_call_each_so_one_gone_hides_nothing():
-    # F1: the head ref is already gone; the base must still be deleted
-    fake = Fake(fail={f"--delete {HEAD}": (1, "remote ref does not exist")})
+    # F1: the head delete is refused; the base must still be deleted
+    # ("remote ref does not exist" is a pass since #337; any other refusal serves here)
+    fake = Fake(fail={f"--delete {HEAD}": (1, "permission denied")})
     code, out = run_main(fake)
     deletes = [c[-1] for c in fake.calls if c[0] == "git" and "--delete" in c]
     assert HEAD in deletes and BASE in deletes
@@ -285,6 +286,237 @@ def test_a_checkout_without_the_default_head_stops_before_any_push():
     code, out = run_main(fake)
     assert not [c for c in fake.calls if c[0] == "git" and "push" in c]
     assert "run git fetch origin first" in out
+    assert code == 1
+
+
+D_ROWS = ["D1 board", "D1 items", "D1 fields", "D1 views", "D2 scopes", "D2 refused"]
+
+
+class FakeBoard:
+    """Stands in for tools/board.py; records what boards_rows was asked."""
+
+    def __init__(self, rows=None, raises=None):
+        self.asked = []
+        self.rows = rows if rows is not None else [
+            ("D1 board", "gh api graphql BOARD_QUERY number=3", "PASS", ""),
+            ("D1 items", "gh api graphql ITEMS_QUERY number=3 first=100", "PASS", "count: 4"),
+            ("D1 fields", "gh api graphql FIELDS_QUERY number=3", "PASS", "count: 9"),
+            ("D1 views", "gh api graphql VIEWS_QUERY number=3", "PASS", "count: 2"),
+            ("D2 scopes", "gh api -i rate_limit", "PASS", "scopes: project"),
+            ("D2 refused", f"gh api repos/{REPO}/actions/secrets", "PASS", "refused (HTTP 403)"),
+        ]
+        self.raises = raises
+
+    def boards_rows(self, owner, number, repo):
+        self.asked.append((owner, number, repo))
+        if self.raises:
+            raise self.raises
+        return self.rows
+
+
+def test_without_boards_the_board_script_is_not_loaded(monkeypatch):
+    def refuse():
+        raise AssertionError("board.py was loaded")
+
+    monkeypatch.setattr(token_check, "load_board", refuse)
+    code, out = run_main(Fake())
+    assert code == 0 and "| D" not in out
+
+
+def test_boards_adds_the_d_rows_for_that_board_and_repository(monkeypatch):
+    fake_board = FakeBoard()
+    monkeypatch.setattr(token_check, "load_board", lambda: fake_board)
+    code, out = run_main(Fake(), "--boards", "someone/3")
+    assert fake_board.asked == [("someone", "3", REPO)]
+    for rid in D_ROWS:
+        assert f"| {rid} |" in out
+    assert code == 0
+
+
+def test_a_failed_d_row_fails_the_run(monkeypatch):
+    rows = [("D2 refused", "gh api x", "FAIL", "the token was let through")]
+    monkeypatch.setattr(token_check, "load_board", lambda: FakeBoard(rows=rows))
+    code, out = run_main(Fake(), "--boards", "someone/3")
+    assert code == 1 and "the token was let through" in out
+
+
+def test_a_board_script_that_raises_is_a_fail_row(monkeypatch):
+    monkeypatch.setattr(token_check, "load_board",
+                        lambda: FakeBoard(raises=RuntimeError("store gone")))
+    code, out = run_main(Fake(), "--boards", "someone/3")
+    assert code == 1 and "RuntimeError: store gone" in out
+
+
+@pytest.mark.parametrize("arg", ["someone", "someone/x", "some one/3", "@me/3", "a/b/3", "someone/3;x"])
+def test_a_bad_boards_argument_is_refused_before_any_call(arg):
+    fake = Fake()
+    with pytest.raises(SystemExit):
+        token_check.main([REPO, "--boards", arg], runner=fake, now=fixed_now)
+    assert fake.calls == []
+
+
+def test_boards_only_runs_the_d_rows_and_no_other_call(monkeypatch):
+    fake_board = FakeBoard()
+    monkeypatch.setattr(token_check, "load_board", lambda: fake_board)
+    fake = Fake()
+    code, out = run_main(fake, "--boards", "someone/3", "--boards-only")
+    assert fake.calls == []
+    assert fake_board.asked == [("someone", "3", REPO)]
+    rows = [line.split("|")[1].strip() for line in out.splitlines() if line.startswith("| ")]
+    assert rows[1:] == D_ROWS
+    assert code == 0
+
+
+def test_boards_only_without_boards_is_refused_before_any_call(monkeypatch):
+    monkeypatch.setattr(token_check, "load_board", lambda: FakeBoard())
+    fake = Fake()
+    with pytest.raises(SystemExit) as exc:
+        token_check.main([REPO, "--boards-only"], runner=fake, now=fixed_now)
+    assert exc.value.code == 2
+    assert fake.calls == []
+
+
+def test_the_real_board_script_loads_and_names_the_rows():
+    module = token_check.load_board()
+    assert callable(module.boards_rows)
+    assert module.ENTRY == "skills-plugins-hooks-agents/boards-token"
+
+
+COMMIT = "c" * 40
+
+
+class WorkflowFake(Fake):
+    """Answers commit-tree with its own sha, so the workflow push can be told apart."""
+
+    def __call__(self, argv):
+        if "commit-tree" in argv:
+            self.calls.append(list(argv))
+            return 0, COMMIT + "\n", ""
+        return super().__call__(argv)
+
+
+def rows_of(out, rid):
+    return [l for l in out.splitlines() if l.startswith(f"| {rid} |")]
+
+
+def test_workflow_push_passes_when_accepted():
+    fake = WorkflowFake()
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| PASS |" in row
+    # a commit that adds a file under .github/workflows/, on the default head,
+    # pushed onto the throwaway base, never the default branch or the PR's head
+    (add,) = fake.has("add", "--", f".github/workflows/token-test-{STAMP}.yml")
+    (commit,) = fake.has("commit-tree")
+    assert commit[commit.index("-p") + 1] == SHA
+    (push,) = fake.has("push", "origin", f"{COMMIT}:refs/heads/{BASE}")
+    # it runs before the pull request, and the base is still deleted at the end
+    assert fake.calls.index(push) < fake.calls.index(fake.has("gh", "pr", "create")[0])
+    assert fake.has("push", "origin", "--delete", BASE)
+    # the temporary worktree is made without a checkout and removed
+    (made,) = fake.has("worktree", "add", "--no-checkout")
+    (removed,) = fake.has("worktree", "remove")
+    assert made[made.index(SHA) - 1] == removed[-1]
+    assert code == 0
+
+
+def test_workflow_push_fails_when_refused_and_the_run_goes_on():
+    refusal = "refusing to allow a Personal Access Token to create or update workflow"
+    # git's real stderr: the To line first, then the refusal, then its summary
+    err = (f"To https://github.com/{REPO}.git\n"
+           f" ! [remote rejected] {COMMIT} -> {BASE} ({refusal})\n"
+           f"error: failed to push some refs to 'https://github.com/{REPO}.git'\n")
+    fake = WorkflowFake(fail={f"{COMMIT}:refs/heads/{BASE}": (1, err)})
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | ! [remote rejected]" in row and refusal in row
+    assert "To https://" not in row
+    # the rows after it still ran, and the base is still cleaned up
+    assert fake.has("gh", "pr", "create") and fake.has("gh", "pr", "merge")
+    assert fake.has("push", "origin", "--delete", BASE)
+    assert fake.has("worktree", "remove")
+    assert code == 1
+
+
+def test_workflow_refusal_wins_over_an_earlier_remote_line():
+    refusal = "refusing to allow a Personal Access Token to create or update workflow"
+    err = ("remote: warning: File big.bin is 60.00 MB; this is larger than GitHub's recommended maximum\n"
+           f"To https://github.com/{REPO}.git\n"
+           f" ! [remote rejected] {COMMIT} -> {BASE} ({refusal})\n")
+    fake = WorkflowFake(fail={f"{COMMIT}:refs/heads/{BASE}": (1, err)})
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | ! [remote rejected]" in row and refusal in row
+    assert "remote: warning" not in row
+    assert code == 1
+
+
+def test_a_failed_local_step_is_a_fail_row_and_no_workflow_push():
+    fake = WorkflowFake(fail={"write-tree": (1, "fatal: index broken")})
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | fatal: index broken |" in row
+    assert not fake.has("push", "origin", f"{COMMIT}:refs/heads/{BASE}")
+    assert fake.has("worktree", "remove")
+    assert code == 1
+
+
+def test_a_temp_folder_that_cannot_be_made_is_a_fail_row_and_the_table_prints(monkeypatch):
+    def refuse(**_):
+        raise PermissionError("no TEMP")
+
+    monkeypatch.setattr(token_check.tempfile, "mkdtemp", refuse)
+    fake = WorkflowFake()
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | PermissionError: no TEMP |" in row
+    assert not fake.has("worktree", "add")
+    # the rest of the run still went and the table printed to its last row
+    assert fake.has("gh", "pr", "merge") and "| B10 |" in out
+    assert code == 1
+
+
+def test_a_workflow_file_that_cannot_be_written_is_a_fail_row_and_the_table_prints(monkeypatch):
+    def refuse(self, *_, **__):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(token_check.Path, "write_text", refuse)
+    fake = WorkflowFake()
+    code, out = run_main(fake)
+    (row,) = rows_of(out, "C4 workflow")
+    assert "| FAIL | OSError: disk full |" in row
+    assert not fake.has("commit-tree")
+    assert fake.has("worktree", "remove")
+    assert fake.has("gh", "pr", "merge") and "| B10 |" in out
+    assert code == 1
+
+
+def test_head_delete_that_is_already_gone_passes_with_a_note():
+    fake = Fake(fail={f"--delete {HEAD}": (1, f"error: unable to delete '{HEAD}': remote ref does not exist")})
+    code, out = run_main(fake)
+    (head_row, base_row) = rows_of(out, "C5")
+    assert HEAD in head_row and "| PASS |" in head_row
+    assert "already gone: the repository deletes a head branch at merge" in head_row
+    assert BASE in base_row and "| PASS |" in base_row
+    # nothing is left to clean up, and no cleanup repeats the delete
+    assert "cleanup branch" not in out
+    assert code == 0
+
+
+def test_head_delete_with_another_refusal_still_fails():
+    fake = Fake(fail={f"--delete {HEAD}": (1, "remote: Permission to x denied")})
+    code, out = run_main(fake)
+    (head_row, _) = rows_of(out, "C5")
+    assert "| FAIL | remote: Permission to x denied |" in head_row
+    assert code == 1
+
+
+def test_base_delete_that_answers_gone_still_fails():
+    # nothing deletes the base at merge, so that answer there is not expected
+    fake = Fake(fail={f"--delete {BASE}": (1, "remote ref does not exist")})
+    code, out = run_main(fake)
+    (_, base_row) = rows_of(out, "C5")
+    assert "| FAIL |" in base_row
     assert code == 1
 
 
