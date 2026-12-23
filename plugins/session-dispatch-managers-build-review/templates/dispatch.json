@@ -19,6 +19,9 @@
   "//setupFull": "Run only with dispatch.ps1 -FullSetup, in place of setup: the full list, for a brief that says venv: full. Same form as setup. Empty or missing: -FullSetup is refused before anything is made.",
   "setupFull": [],
 
+  "//memoryFloors": "Optional. The memory hold of dispatch.ps1 -Apply: the available memory in MB the machine must have for the next builder, by the number of this project's live builders. The first value is for a project with none, the second for one, and so on; past the end of the list each further builder adds the last step. Empty or missing: the script's own list, 4096, 5632, 7168. The first values are guesses, tuned from the readings the manager posts. The script reads this key and never writes it.",
+  "memoryFloors": [],
+
   "//readLine": "The first lines of every builder's prompt: what it reads before it works. No double quote.",
   "readLine": "Read .claude/memory/PROJECT-RULES.md and .claude/memory/NEEDS-OWNER.md, then load the session-rules skill.",
 
