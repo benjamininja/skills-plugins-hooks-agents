@@ -8,14 +8,16 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 12:35 local time, by session
+2026-12-23, about 12:40 local time, by session
 c9c663f4-bc5d-400a-bdab-8a25f152435f, named **tools-builder-manager**,
 at its prep for **a clear** (the context alarm: about 218,400 tokens).
 Compacts since the last clear: 0. After the clear Ben
 invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 180 lines and 9553 bytes (budget 300 / 18,000).
+Sizes: this block 180 lines and 9595 bytes (budget 300 / 18,000);
+the read list about 44417 bytes with it, the skill and the role file not
+counted.
 
 `origin/main`, the main checkout and the live clone are level at
 `be32eef` (PR #414; session-dispatch plugin 0.9.4). Start
@@ -50,9 +52,9 @@ closeout pull (#407 has the rules).
    count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
 4. **#289's timing table,** first on the hook's file by Ben's button
-   (issues/289 issuecomment-8003962330): the busy timing first, then a
-   quiet one when no builder is testing. The planner rules the route from
-   the table.
+   (issues/289 issuecomment-8003962330): the busy table is posted
+   (issuecomment-8004362676). Owed: the same five rows on a quiet
+   machine, when no builder is testing. The planner rules the route.
 5. **#368 is not dispatched** before the Tools planner's answer
    (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
    ends the full local run on owner-queue PRs.
