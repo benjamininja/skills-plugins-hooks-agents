@@ -177,7 +177,7 @@ def test_at_the_limit_warns_with_the_size(env):
     text, event = context_of(env.run())
     assert event == "UserPromptSubmit"
     assert f"{LIMIT} tokens" in text
-    assert "prepare for a clear" in text
+    assert "has not compacted since its last clear" in text
     assert "A role session's clear boundary" in text
     assert not is_firm(text)
 
@@ -235,7 +235,7 @@ def test_a_role_line_after_other_lines_counts(env):
 def test_a_start_line_sent_by_another_session_counts(env):
     write_transcript(env.transcript, j({"type": "mode", "mode": "normal"}), peer_line(ROLE_START), at(230_000))
     text, _ = context_of(env.run())
-    assert "prepare for a clear" in text
+    assert "has not compacted since its last clear" in text
 
 
 def test_a_peer_message_that_only_quotes_the_words_does_not_count(env):
@@ -260,7 +260,7 @@ def test_the_agent_record_alone_makes_a_builder(env):
 def test_a_role_line_wins_over_an_agent_record(env):
     write_transcript(env.transcript, AGENT_RECORD, user_line(ROLE_START), at(230_000))
     text, _ = context_of(env.run())
-    assert "prepare for a clear" in text
+    assert "has not compacted since its last clear" in text
     assert "builder" not in text
 
 
@@ -284,10 +284,10 @@ def test_a_builder_past_the_limit_is_told_to_save_and_end_the_turn(env):
     text, event = context_of(env.run())
     assert event == "UserPromptSubmit"
     assert f"{LIMIT} tokens" in text
-    for part in ("commit", "push", "post your state on your ticket", "tell your manager", "end the turn",
-                 "fresh builder"):
+    for part in ("commit", "push", "post your state on your ticket", "has not compacted yet", "and go on",
+                 "the app compacts you by itself"):
         assert part in text
-    assert "state file" not in text and "start line" not in text
+    assert "end the turn" not in text and "start line" not in text
     assert not is_firm(text)
 
 
@@ -298,11 +298,13 @@ def test_a_builder_below_the_limit_is_silent(env):
 
 
 def test_a_builder_past_the_firm_limit_gets_the_firm_text(env):
-    builder_transcript(env.transcript, at(FIRM))
+    builder_transcript(env.transcript, COMPACT, at(FIRM))
     text, _ = context_of(env.run())
     assert is_firm(text)
+    assert "has compacted once" in text
     assert "Stop now" in text
     assert "post your state on your ticket" in text
+    assert "268000" not in text
 
 
 def test_a_builder_stop_past_the_limit_blocks_with_the_builder_text(env):
@@ -334,7 +336,7 @@ def test_stop_past_the_limit_blocks_with_the_reason(env):
     data = json.loads(out(env.run("Stop")))
     assert data["decision"] == "block"
     assert "230000 tokens" in data["reason"]
-    assert "prepare for a clear" in data["reason"]
+    assert "has not compacted since its last clear" in data["reason"]
 
 
 def test_stop_below_the_limit_is_silent(env):
@@ -413,9 +415,9 @@ def test_growth_under_the_step_is_silent_and_the_step_warns_again(env):
 
 
 def test_a_stop_warns_after_the_prompt_warning_only_with_growth(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, COMPACT, at(220_000))
     context_of(env.run())
-    role_transcript(env.transcript, at(240_000))
+    role_transcript(env.transcript, COMPACT, at(240_000))
     assert json.loads(out(env.run("Stop")))["decision"] == "block"
 
 
@@ -525,7 +527,8 @@ def test_the_firm_text_comes_at_the_firm_limit(env):
     text, _ = context_of(env.run())
     assert is_firm(text)
     assert f"{FIRM} tokens" in text
-    assert "Stop now" in text and "hand over" in text
+    assert "stop and do it now" in text and "has not compacted since its last clear" in text
+    assert "268000" not in text
     assert env.marks() == ["sess-1", "sess-1.firm"]
 
 
@@ -672,9 +675,10 @@ def test_the_constants_are_named_at_the_top_of_the_script():
 # hooks.json
 
 
-def test_hooks_json_registers_the_four_events_on_one_script():
+def test_hooks_json_registers_the_five_events_on_one_script():
     data = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))["hooks"]
-    assert sorted(data) == ["PostToolBatch", "SessionStart", "Stop", "UserPromptSubmit"]
+    assert sorted(data) == ["PostToolBatch", "PreCompact", "SessionStart", "Stop", "UserPromptSubmit"]
+    assert "matcher" not in data["PreCompact"][0]
     assert [entry.get("matcher") for entry in data["SessionStart"]] == ["compact"]
     assert "matcher" not in data["PostToolBatch"][0]
     for event, entries in data.items():
@@ -772,7 +776,7 @@ def test_a_batch_at_the_limit_warns_once(env):
     role_transcript(env.transcript, at(LIMIT))
     text, event = context_of(batch(env))
     assert event == "PostToolBatch"
-    assert f"{LIMIT} tokens" in text and "prepare for a clear" in text and not is_firm(text)
+    assert f"{LIMIT} tokens" in text and "has not compacted since its last clear" in text and not is_firm(text)
     assert_silent(batch(env))
     assert env.mark() == LIMIT
 
@@ -1020,7 +1024,7 @@ def queued_peer_text(text):
 def test_a_start_line_as_the_argument_of_a_typed_command_counts(env):
     write_transcript(env.transcript, command_line(ROLE_START), at(230_000))
     text, _ = context_of(env.run())
-    assert "prepare for a clear" in text
+    assert "has not compacted since its last clear" in text
     assert env.mark() == 230_000
 
 
@@ -1042,17 +1046,17 @@ def test_a_command_argument_quoted_in_a_tool_result_does_not_count(env):
 def test_a_start_line_delivered_inside_a_turn_counts(env):
     write_transcript(env.transcript, user_line(BUILDER_START), queued_line(ROLE_START), at(230_000))
     text, _ = context_of(env.run())
-    assert "prepare for a clear" in text
+    assert "has not compacted since its last clear" in text
 
 
 def test_a_start_line_delivered_inside_a_turn_as_a_peer_message_counts(env):
     write_transcript(env.transcript, queued_line(queued_peer_text(ROLE_START)), at(230_000))
-    assert "prepare for a clear" in context_of(env.run())[0]
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
 
 
 def test_a_start_line_delivered_inside_a_turn_is_found_on_a_batch_and_a_stop(env):
     write_transcript(env.transcript, queued_line(ROLE_START), at(230_000))
-    assert "prepare for a clear" in context_of(batch(env))[0]
+    assert "has not compacted since its last clear" in context_of(batch(env))[0]
     write_transcript(env.transcript, queued_line(ROLE_START), at(260_000))
     assert json.loads(out(env.run("Stop")))["decision"] == "block"
 
@@ -1098,7 +1102,7 @@ def test_a_queued_peer_wrapper_quoted_further_down_does_not_make_a_role(env):
 def test_a_queued_message_that_is_the_command_form_counts(env):
     content = f"<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args>{ROLE_START}</command-args>"
     write_transcript(env.transcript, user_line(BUILDER_START), queued_line(content), at(230_000))
-    assert "prepare for a clear" in context_of(env.run())[0]
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
 
 
 def test_a_queue_record_quoted_in_a_tool_result_does_not_count(env):
@@ -1110,3 +1114,157 @@ def test_a_queue_record_quoted_in_a_tool_result_does_not_count(env):
 def test_a_queue_record_inside_a_user_message_does_not_count(env):
     write_transcript(env.transcript, user_line(queued_line(ROLE_START)), at(300_000))
     assert_silent(env.run())
+
+
+# Compacted or not (#420): the table's rows, the marker quoted, and PreCompact
+
+LATE = 275_000
+NOT_YET = "has not compacted since its last clear"
+DONE = "has compacted since its last clear"
+KEEP_ROLE_START = "Keep: the role and its start line; the session id;"
+KEEP_BUILDER_START = "Keep: the ticket number, the branch,"
+
+
+def test_role_not_compacted_at_the_limit_and_each_step(env):
+    role_transcript(env.transcript, at(LIMIT))
+    text, _ = context_of(env.run())
+    assert f"past the limit of {LIMIT}, and it {NOT_YET}. Finish this step, then save as session-rules says" in text
+    assert "and go on; the app compacts it by itself. If the save is already pushed, just go on." in text
+    role_transcript(env.transcript, at(LIMIT + STEP))
+    text, _ = context_of(env.run())
+    assert NOT_YET in text and not is_firm(text)
+
+
+def test_role_not_compacted_at_the_firm_limit_once(env):
+    role_transcript(env.transcript, at(FIRM))
+    text, _ = context_of(env.run())
+    assert f"past the firm limit of {FIRM}, and it {NOT_YET}. If the save is not pushed yet, stop and do it now" in text
+    assert "what is in chat alone is lost then." in text
+    assert_silent(env.run())
+
+
+def test_role_not_compacted_at_late_is_told_to_hand_over_the_compact_line(env):
+    role_transcript(env.transcript, at(LATE))
+    text, _ = context_of(env.run())
+    assert "and the app has not compacted it. Hand the owner the /compact line now" in text
+    assert "take no new work until it has run." in text and is_firm(text) is False
+    assert "268000" not in text
+
+
+def test_role_compacted_at_the_limit_and_the_firm_limit(env):
+    role_transcript(env.transcript, COMPACT, at(LIMIT))
+    text, _ = context_of(env.run())
+    assert f"past the limit of {LIMIT} in session-rules, and it {DONE}." in text
+    assert "prepare for a clear" in text
+    role_transcript(env.transcript, COMPACT, at(FIRM))
+    text, _ = context_of(env.run())
+    assert f"past the firm limit of {FIRM}, and it {DONE}. Stop now" in text
+    assert "268000" not in text
+
+
+def test_role_compacted_above_late_gets_no_late_text(env):
+    role_transcript(env.transcript, COMPACT, at(LATE))
+    text, _ = context_of(env.run())
+    assert DONE in text and "Hand the owner the /compact line" not in text
+
+
+def test_builder_not_compacted_at_the_limit_each_step_and_the_firm_limit(env):
+    expected = "and it has not compacted yet. Finish this step, then commit, push and post your state on your ticket, and go on; the app compacts you by itself. If that is already done, just go on."
+    builder_transcript(env.transcript, at(LIMIT))
+    assert expected in context_of(env.run())[0]
+    builder_transcript(env.transcript, at(LIMIT + STEP))
+    assert expected in context_of(env.run())[0]
+    builder_transcript(env.transcript, at(FIRM))
+    text, _ = context_of(env.run())
+    assert expected in text and f"past the limit of {LIMIT}" in text
+
+
+def test_builder_compacted_at_the_limit_and_the_firm_limit(env):
+    builder_transcript(env.transcript, COMPACT, at(LIMIT))
+    text, _ = context_of(env.run())
+    assert f"past the limit of {LIMIT}, and it has compacted once. Finish this step" in text
+    assert "end the turn" in text
+    builder_transcript(env.transcript, COMPACT, at(FIRM))
+    text, _ = context_of(env.run())
+    assert f"past the firm limit of {FIRM}, and it has compacted once. Stop now." in text
+
+
+def test_a_marker_quoted_in_a_tool_result_counts_as_not_compacted(env):
+    quoted = tool_result_line(COMPACT)
+    role_transcript(env.transcript, quoted, at(LIMIT))
+    assert NOT_YET in context_of(env.run())[0]
+
+
+def test_a_marker_far_back_in_the_transcript_counts(env):
+    lines = [COMPACT] + [at(150_000)] * 3 + [tool_result_line("x" * 300_000)] * 3 + [at(LIMIT)]
+    role_transcript(env.transcript, *lines)
+    assert DONE in context_of(env.run())[0]
+
+
+def test_stop_not_compacted_gives_the_limit_text_once_then_waits_for_the_firm_one(env):
+    role_transcript(env.transcript, at(LIMIT))
+    data = json.loads(out(env.run("Stop")))
+    assert data["decision"] == "block" and NOT_YET in data["reason"]
+    role_transcript(env.transcript, at(LIMIT + STEP))
+    assert_silent(env.run("Stop"))
+    role_transcript(env.transcript, at(FIRM))
+    assert is_firm(json.loads(out(env.run("Stop")))["reason"])
+
+
+def test_a_batch_not_compacted_gets_the_new_text_and_never_clears_a_mark(env):
+    role_transcript(env.transcript, at(LIMIT))
+    text, event = context_of(batch(env))
+    assert event == "PostToolBatch" and NOT_YET in text
+    assert env.mark() == LIMIT
+
+
+def test_a_subagent_batch_not_compacted_gets_no_text_and_no_mark(env):
+    role_transcript(env.transcript, at(LATE))
+    assert_silent(batch(env, agent_id="agent-1"))
+    assert env.marks() == []
+
+
+def precompact(env, session="sess-1", custom=None, **kwargs):
+    body = {"session_id": session, "transcript_path": str(env.transcript), "cwd": str(env.work),
+            "hook_event_name": "PreCompact", "trigger": "auto", "custom_instructions": custom}
+    body.update(kwargs)
+    return env.run(payload=json.dumps(body))
+
+
+def test_precompact_for_a_role_prints_the_role_keep_text(env):
+    role_transcript(env.transcript, at(100_000))
+    text = out(precompact(env))
+    assert text.startswith(KEEP_ROLE_START) and text.endswith("they are in the repository and on GitHub.\n")
+    assert "Leave out file contents, command output and ticket text" in text
+    assert env.marks() == []
+
+
+def test_precompact_for_a_builder_prints_the_builder_keep_text(env):
+    builder_transcript(env.transcript, at(100_000))
+    text = out(precompact(env))
+    assert text.startswith(KEEP_BUILDER_START) and text.endswith("Leave out file contents and command output.\n")
+    assert "ticket text" not in text
+
+
+def test_precompact_for_any_other_session_is_silent(env):
+    write_transcript(env.transcript, user_line("hello"), at(100_000))
+    assert_silent(precompact(env))
+
+
+def test_precompact_with_custom_instructions_is_silent_for_both_kinds(env):
+    role_transcript(env.transcript, at(100_000))
+    assert_silent(precompact(env, custom="keep the poems", trigger="manual"))
+    builder_transcript(env.transcript, at(100_000))
+    assert_silent(precompact(env, custom="keep the poems", trigger="manual"))
+
+
+def test_precompact_with_a_typed_compact_and_no_instructions_still_prints(env):
+    role_transcript(env.transcript, at(100_000))
+    assert out(precompact(env, trigger="manual")).startswith(KEEP_ROLE_START)
+
+
+def test_precompact_from_a_subagent_or_with_no_transcript_is_silent(env):
+    role_transcript(env.transcript, at(100_000))
+    assert_silent(precompact(env, agent_id="agent-1"))
+    env.transcript.unlink()
+    assert_silent(precompact(env))

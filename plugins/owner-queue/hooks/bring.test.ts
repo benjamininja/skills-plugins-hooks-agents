@@ -167,12 +167,12 @@ const A_LABELS = ['Mark done', 'Keep open']
  * presses Bring to chat in its own pane; the action names no session, so the
  * planner presses it. The receiving copy sends the prompt at once.
  */
-async function brought($: any, on: On, entry: string) {
-  const files = new Map([[OWN, FILE]])
+async function brought($: any, on: On, entry: string, text = FILE) {
+  const files = new Map([[OWN, text]])
   const ids = { now: 'planner-1' }
   const one = world(on, files, ids)
   await $.command.run({ command: 'owner', args: 'role planner' })
-  const to = entry === D ? 'raiser' : 'planner-1'
+  const to = entry.startsWith('decision:') ? 'raiser' : 'planner-1'
   ids.now = to
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   await ui.press({ key: 'expand-all' })
@@ -655,6 +655,101 @@ test('typed text is staged as other text; typed text equal to a label is that op
     result: { answers: { 'Which one?': '(a) The builder' }, response: '(a) The builder' },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await ui.unmount()
+})
+
+// #392 (F16 of #372): a decision whose Options line the pane draws no options for.
+const FREE_FILE = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Free words
+- Ticket: #392
+- Options: (a) Accept A. (b) Accept B.
+- Session: raiser
+`
+const FREE = 'decision:Free words'
+const FREE_LABELS = ['Accept A', 'Accept B']
+const FREE_WORDS =
+  'The entry draws no options. Ask the owner what to do, and say in the question itself that only a typed answer counts (Other). A label the owner picks stages nothing and leaves this request open: ask the same question again.'
+const LEFT_OPEN =
+  'Bring to chat, d1: nothing was staged. A label was picked, but the prompt had no options to pick from; only typed text counts. The request stays open.'
+
+test('F16: the prompt for a decision with no options says that only typed text counts', async ($, on) => {
+  const { sent, ui } = await brought($, on, FREE, FREE_FILE)
+  const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({
+    prompt: sent[0].text,
+  })
+
+  expect(context[0]).toContain(FREE_WORDS)
+  expect(context[0]).not.toContain('Its options are')
+  await ui.unmount()
+})
+
+test('F16: a picked label on such a decision stages nothing and leaves the request open; typed text then spends it', async ($, on) => {
+  const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, FREE_FILE)
+  const key = `${OWN}|${FREE}`
+
+  await answer($, reply, [final('d1', FREE_LABELS)], {
+    result: { answers: { 'Which one?': 'Accept A' } },
+  })
+  expect(toasts.at(-1)).toBe(LEFT_OPEN)
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(Object.keys(store.get(held) as object)).toEqual([key])
+  expect((store.get(held) as Record<string, { isSent?: boolean }>)[key].isSent).toBe(true)
+
+  // The agent asks again; a typed answer is staged and spends the request.
+  await answer($, reply, [final('d1', FREE_LABELS)], {
+    result: { answers: { 'Which one?': 'neither, go on' }, response: 'neither, go on' },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (other) neither, go on' })).toBeDefined()
+  expect(store.has(held)).toBe(false)
+  expect(files.get(OWN)).toBe(FREE_FILE)
+  await ui.unmount()
+})
+
+test('F1 of #423: text typed for such a decision is the answer, also when it equals a label', async ($, on) => {
+  const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, FREE_FILE)
+
+  await answer($, reply, [final('d1', FREE_LABELS)], {
+    result: { answers: { 'Which one?': 'Accept A' }, response: 'Accept A' },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (other) Accept A' })).toBeDefined()
+  expect(toasts.at(-1)).toContain('typed answer staged')
+  expect(store.has(held)).toBe(false)
+  expect(files.get(OWN)).toBe(FREE_FILE)
+  await ui.unmount()
+})
+
+test('F16: a request is still spent by a picked label in every other case', async ($, on) => {
+  // A label picked while the pop-up timed out: nothing staged, request spent.
+  const free = await brought($, on, FREE, FREE_FILE)
+  await answer($, free.reply, [final('d1', FREE_LABELS)], {
+    result: { answers: { 'Which one?': 'Accept A' }, afkTimeoutMs: 60000 },
+  })
+  expect(free.toasts.at(-1)).toContain('while the owner was away')
+  expect(free.store.has(free.held)).toBe(false)
+  await free.ui.unmount()
+})
+
+test('F16: an action keeps its request spent by a picked label', async ($, on) => {
+  const { reply, ui, store, held } = await brought($, on, A)
+
+  await answer($, reply, [final('a1', A_LABELS)], {
+    result: { answers: { 'Which one?': 'Keep open' } },
+  })
+  expect(store.has(held)).toBe(false)
+  await ui.unmount()
+})
+
+test('F16: a decision with options still spends its request on a label no option has', async ($, on) => {
+  const { reply, ui, toasts, store, held } = await brought($, on, D)
+
+  await answer($, reply, [final('d1', ['(z) Nothing like it', '(y) Neither'])], {
+    result: { answers: { 'Which one?': '(z) Nothing like it' } },
+  })
+  expect(toasts.at(-1)).toContain('names no option of the entry')
+  expect(store.has(held)).toBe(false)
   await ui.unmount()
 })
 
