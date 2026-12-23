@@ -672,10 +672,11 @@ def test_the_constants_are_named_at_the_top_of_the_script():
 # hooks.json
 
 
-def test_hooks_json_registers_the_three_events_on_one_script():
+def test_hooks_json_registers_the_four_events_on_one_script():
     data = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))["hooks"]
-    assert sorted(data) == ["SessionStart", "Stop", "UserPromptSubmit"]
+    assert sorted(data) == ["PostToolBatch", "SessionStart", "Stop", "UserPromptSubmit"]
     assert [entry.get("matcher") for entry in data["SessionStart"]] == ["compact"]
+    assert "matcher" not in data["PostToolBatch"][0]
     for event, entries in data.items():
         assert len(entries) == 1
         commands = entries[0]["hooks"]
@@ -728,3 +729,384 @@ def test_time_per_event_on_15_mb(env, big_transcript, event, capsys):
     # fails on a script that starts more programs or parses the whole file
     # (the first drafts took 1 to 30 seconds).
     assert min(times) < 1.0
+
+
+# PostToolBatch (#416): after every batch of tool calls, inside a turn
+
+
+def batch_payload(env, session="sess-1", big=0, agent_id=None, order="documented"):
+    """A PostToolBatch input. `documented`: the common fields, then tool_calls, as the
+    hooks page shows it. `late`: tool_calls first, so every field stands after the
+    large one. `middle`: the event name stands after the large one, the rest before."""
+    head = {"session_id": session, "transcript_path": str(env.transcript),
+            "cwd": str(env.work), "permission_mode": "default"}
+    if agent_id:
+        head["agent_id"] = agent_id
+        head["agent_type"] = "Explore"
+    event = {"hook_event_name": "PostToolBatch"}
+    # The big output quotes the keys the script looks for: inside a string, so escaped.
+    quoted = ('"agent_id": "x", "hook_event_name": "Stop", "session_id": "other", '
+              '"stop_hook_active": true ')
+    calls = [{"tool_name": "Read", "tool_input": {"file_path": "a.py"}, "tool_use_id": "toolu_1",
+              "tool_response": quoted + "x" * big}]
+    parts = {"documented": [head, event, {"tool_calls": calls}],
+             "late": [{"tool_calls": calls}, head, event],
+             "middle": [head, {"tool_calls": calls}, event]}[order]
+    merged = {}
+    for part in parts:
+        merged.update(part)
+    return json.dumps(merged)
+
+
+def batch(env, **kwargs):
+    return env.run(payload=batch_payload(env, **kwargs))
+
+
+def test_a_batch_below_the_limit_is_silent_and_writes_nothing(env):
+    role_transcript(env.transcript, at(LIMIT - 1))
+    assert_silent(batch(env))
+    assert env.marks() == []
+
+
+def test_a_batch_at_the_limit_warns_once(env):
+    role_transcript(env.transcript, at(LIMIT))
+    text, event = context_of(batch(env))
+    assert event == "PostToolBatch"
+    assert f"{LIMIT} tokens" in text and "prepare for a clear" in text and not is_firm(text)
+    assert_silent(batch(env))
+    assert env.mark() == LIMIT
+
+
+def test_a_batch_at_the_firm_limit_gives_the_firm_text_once(env):
+    role_transcript(env.transcript, at(LIMIT))
+    context_of(batch(env))
+    role_transcript(env.transcript, at(FIRM))
+    text, event = context_of(batch(env))
+    assert event == "PostToolBatch" and is_firm(text) and f"{FIRM} tokens" in text
+    assert_silent(batch(env))
+    assert_silent(env.run("Stop"))
+
+
+def test_a_batch_warns_again_only_a_step_on(env):
+    role_transcript(env.transcript, at(220_000))
+    context_of(batch(env))
+    role_transcript(env.transcript, at(220_000 + STEP - 1))
+    assert_silent(batch(env))
+    role_transcript(env.transcript, at(220_000 + STEP))
+    assert "240000 tokens" in context_of(batch(env))[0]
+
+
+def test_a_batch_warning_holds_back_the_warning_of_the_next_prompt(env):
+    role_transcript(env.transcript, at(220_000))
+    context_of(batch(env))
+    assert_silent(env.run())
+    assert_silent(env.run("Stop"))
+
+
+def test_a_batch_for_a_builder_gives_the_builder_text(env):
+    builder_transcript(env.transcript, at(230_000))
+    text, event = context_of(batch(env))
+    assert event == "PostToolBatch" and "post your state on your ticket" in text
+
+
+def test_a_batch_of_another_kind_of_session_is_silent(env):
+    write_transcript(env.transcript, user_line(BUILDER_START), at(300_000))
+    assert_silent(batch(env))
+    assert env.marks() == []
+
+
+def test_a_batch_reading_from_before_a_compact_is_silent(env):
+    role_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY)
+    assert_silent(batch(env))
+
+
+def test_a_batch_never_clears_a_mark(env):
+    role_transcript(env.transcript, at(230_000))
+    context_of(env.run())
+    assert env.marks() == ["sess-1"]
+    role_transcript(env.transcript, at(100_000))
+    assert_silent(batch(env))
+    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY)
+    assert_silent(batch(env))
+    assert env.marks() == ["sess-1"]
+
+
+def test_a_batch_after_a_compact_warns_again_once_the_marks_are_cleared(env):
+    role_transcript(env.transcript, at(230_000))
+    context_of(batch(env))
+    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY)
+    context_of(env.run("SessionStart"))
+    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY, at(225_000))
+    assert "225000 tokens" in context_of(batch(env))[0]
+
+
+def test_the_quoted_keys_in_a_tools_output_are_no_fields(env):
+    # The output quotes agent_id, another event name, another session and
+    # stop_hook_active: all escaped inside the string, and none counts.
+    role_transcript(env.transcript, at(230_000))
+    for order in ("documented", "late", "middle"):
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+        text, event = context_of(batch(env, big=20_000, order=order))
+        assert event == "PostToolBatch" and "230000 tokens" in text
+        assert env.marks() == ["sess-1"]
+
+
+# A field that stands after the large one is found, or the script is silent
+
+
+@pytest.mark.parametrize("big", [0, 3_000, 50_000, 1_000_000])
+def test_the_fields_after_a_large_tool_output_are_found(env, big):
+    role_transcript(env.transcript, at(230_000))
+    text, event = context_of(batch(env, big=big, order="late"))
+    assert event == "PostToolBatch" and "230000 tokens" in text
+
+
+def test_a_field_that_stands_beyond_both_windows_is_no_field(env):
+    # tool_calls stands between the common fields and the event name, 1 MB wide:
+    # the event name is in neither the first nor the last window of the input.
+    role_transcript(env.transcript, at(230_000))
+    payload = batch_payload(env, big=1_000_000, order="middle")
+    tail = '"hook_event_name": "PostToolBatch"}'
+    assert payload.endswith(tail)
+    payload = payload[:-len(tail)] + ('"padding": "' + "p" * 20_000 + '"}')
+    assert_silent(env.run(payload=payload))
+    assert env.marks() == []
+
+
+def test_the_session_after_the_large_output_still_marks_that_session(env):
+    role_transcript(env.transcript, at(230_000))
+    context_of(batch(env, session="late-one", big=100_000, order="late"))
+    assert env.marks() == ["late-one"]
+
+
+# A subagent's own tool batch neither gets the text nor uses the main mark
+
+
+@pytest.mark.parametrize("order", ["documented", "late"])
+@pytest.mark.parametrize("big", [0, 100_000])
+def test_a_subagent_batch_gets_nothing_and_writes_no_mark(env, order, big):
+    # The subagent's batch carries the main session's id and transcript.
+    role_transcript(env.transcript, at(300_000))
+    assert_silent(batch(env, agent_id="agent-1", order=order, big=big))
+    assert env.marks() == []
+
+
+def test_a_subagent_batch_leaves_the_main_sessions_marks_as_they_were(env):
+    role_transcript(env.transcript, at(220_000))
+    context_of(batch(env))
+    before = {name: (env.tmp / "claude-context-alarm" / name).read_bytes() for name in env.marks()}
+    role_transcript(env.transcript, at(220_000 + STEP))  # the main session grew a step
+    assert_silent(batch(env, agent_id="agent-1"))
+    assert_silent(batch(env, agent_id="agent-1", order="late", big=100_000))
+    role_transcript(env.transcript, at(100_000))  # a read that would clear the marks
+    assert_silent(batch(env, agent_id="agent-1"))
+    assert {name: (env.tmp / "claude-context-alarm" / name).read_bytes() for name in env.marks()} == before
+    # The main session's own batch, one step on, still gets the text the subagent did not use up.
+    role_transcript(env.transcript, at(220_000 + STEP))
+    assert "240000 tokens" in context_of(batch(env))[0]
+
+
+def test_a_subagent_batch_over_the_firm_limit_does_not_use_up_the_firm_text(env):
+    role_transcript(env.transcript, at(FIRM))
+    assert_silent(batch(env, agent_id="agent-1"))
+    assert env.marks() == []
+    assert is_firm(context_of(batch(env))[0])
+
+
+# The time of a run on a 1 MB input
+
+
+@pytest.mark.parametrize("case", ["under the limit", "a warning", "a subagent"])
+def test_time_of_a_batch_with_a_1_mb_input(env, case, capsys):
+    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 230_000))
+    kwargs = {"big": 1_000_000, "agent_id": "agent-1" if case == "a subagent" else None}
+    times = []
+    for n in range(3):
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+        payload = batch_payload(env, session=f"s{n}", **kwargs)
+        start = time.perf_counter()
+        result = env.run(payload=payload)
+        times.append(time.perf_counter() - start)
+        assert (out(result) != "") == (case == "a warning")
+    with capsys.disabled():
+        print(f"\n[context-alarm time] PostToolBatch 1 MB, {case}: " +
+              ", ".join(f"{t:.3f}s" for t in times))
+    assert min(times) < 1.0
+
+
+# The writer of a large input never sees a broken pipe (#416, F2): the host reports
+# one as an error, and the old script read the whole input.
+
+
+def run_with_writer(env, payload):
+    """Writes the input straight into the script's stdin, as the host does, and
+    reports an error of that write, which subprocess.run(input=...) hides."""
+    envvars = {**os.environ, "TMPDIR": str(env.tmp), "TEMP": str(env.tmp), "TMP": str(env.tmp)}
+    proc = subprocess.Popen([BASH, str(HOOK)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, env=envvars, cwd=str(env.work))
+    error = None
+    try:
+        proc.stdin.write(payload.encode("utf-8"))
+        proc.stdin.flush()
+    except OSError as exc:  # BrokenPipeError, or EINVAL on Windows
+        error = exc
+    try:
+        proc.stdin.close()
+    except OSError as exc:
+        error = error or exc
+    stdout = proc.stdout.read()
+    proc.stdout.close()
+    proc.stderr.close()
+    return proc.wait(timeout=60), stdout, error
+
+
+@pytest.mark.parametrize("case", ["under the limit", "a warning", "a subagent", "another event",
+                                  "a missing transcript", "a session of no kind", "after a warning"])
+def test_a_large_input_is_read_to_its_end_on_every_path(env, case):
+    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 230_000))
+    kwargs = {"big": 1_000_000}
+    if case == "a subagent":
+        kwargs["agent_id"] = "agent-1"
+    if case == "a session of no kind":
+        write_transcript(env.transcript, user_line(BUILDER_START), at(230_000))
+    payload = batch_payload(env, **kwargs)
+    if case == "another event":
+        payload = payload.replace('"PostToolBatch"', '"PreToolUse"')
+    if case == "a missing transcript":
+        payload = payload.replace(str(env.transcript).replace("\\", "\\\\"), str(env.work / "nowhere.jsonl").replace("\\", "\\\\"))
+    if case == "after a warning":
+        context_of(env.run())
+    code, stdout, error = run_with_writer(env, payload)
+    assert error is None
+    assert code == 0
+    assert (stdout != b"") == (case == "a warning")
+
+
+def test_a_large_input_for_a_stop_and_a_prompt_is_read_to_its_end_too(env):
+    role_transcript(env.transcript, at(100_000))
+    for event in ("Stop", "UserPromptSubmit"):
+        body = json.loads(batch_payload(env))
+        body["hook_event_name"] = event
+        body["last_assistant_message"] = "x" * 1_000_000
+        code, stdout, error = run_with_writer(env, json.dumps(body))
+        assert error is None and code == 0 and stdout == b""
+
+
+# The start line in two more forms (#416)
+
+
+def command_line(args):
+    """A typed command whose argument is the text, as the app records it."""
+    content = (f"<command-message>session-dispatch</command-message>\n"
+               f"<command-name>/session-dispatch</command-name>\n<command-args>{args}</command-args>")
+    return j({"parentUuid": None, "isSidechain": False,
+              "message": {"role": "user", "content": content}, "type": "user"})
+
+
+def queued_line(text):
+    """A message delivered inside a running turn: a queue record, not a user message."""
+    return j({"type": "queue-operation", "operation": "enqueue", "timestamp": "2026-12-23T16:29:15.273Z",
+              "sessionId": "x", "content": text})
+
+
+def queued_peer_text(text):
+    return ("Another Claude session sent a message:\n"
+            '<cross-session-message from="uds:example" from-session="local_1" '
+            'from-name="planner" from-mode="prompting">\n' + text + "\n</cross-session-message>")
+
+
+def test_a_start_line_as_the_argument_of_a_typed_command_counts(env):
+    write_transcript(env.transcript, command_line(ROLE_START), at(230_000))
+    text, _ = context_of(env.run())
+    assert "prepare for a clear" in text
+    assert env.mark() == 230_000
+
+
+def test_a_typed_command_without_the_start_line_does_not_count(env):
+    write_transcript(env.transcript, command_line("ticket 12"), command_line("please Act as the x"),
+                     at(300_000))
+    assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_a_command_argument_quoted_in_a_tool_result_does_not_count(env):
+    quoted = j({"isSidechain": False, "message": {"role": "user", "content": [
+        {"tool_use_id": "t1", "type": "tool_result",
+         "content": f"<command-args>{ROLE_START}</command-args>"}]}, "type": "user"})
+    write_transcript(env.transcript, user_line(BUILDER_START), quoted, at(300_000))
+    assert_silent(env.run())
+
+
+def test_a_start_line_delivered_inside_a_turn_counts(env):
+    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(ROLE_START), at(230_000))
+    text, _ = context_of(env.run())
+    assert "prepare for a clear" in text
+
+
+def test_a_start_line_delivered_inside_a_turn_as_a_peer_message_counts(env):
+    write_transcript(env.transcript, queued_line(queued_peer_text(ROLE_START)), at(230_000))
+    assert "prepare for a clear" in context_of(env.run())[0]
+
+
+def test_a_start_line_delivered_inside_a_turn_is_found_on_a_batch_and_a_stop(env):
+    write_transcript(env.transcript, queued_line(ROLE_START), at(230_000))
+    assert "prepare for a clear" in context_of(batch(env))[0]
+    write_transcript(env.transcript, queued_line(ROLE_START), at(260_000))
+    assert json.loads(out(env.run("Stop")))["decision"] == "block"
+
+
+def test_a_queued_message_that_is_no_start_line_does_not_count(env):
+    queued = [queued_line("<task-notification>\n<task-id>a1</task-id>\n</task-notification>"),
+              queued_line("please Act as the planner"),
+              queued_line(queued_peer_text("Ask the other session to Act as the planner."))]
+    write_transcript(env.transcript, user_line(BUILDER_START), *queued, at(300_000))
+    assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_a_quote_of_the_command_form_in_a_builders_transcript_does_not_make_a_role(env):
+    # A builder whose prompt, summary or queued notice quotes the typed-command form
+    # further down is still a builder, and gets the builder text.
+    quote = "Build ticket 416. The form <command-args>Act as the planner</command-args> is missed."
+    summary = j({"isSidechain": False, "isCompactSummary": True, "type": "user",
+                 "message": {"role": "user", "content": "A summary. " + quote}})
+    for lines in ([user_line(quote)],
+                  [summary],
+                  [queued_line(quote)],
+                  [queued_line("<task-notification>" + quote + "</task-notification>")],
+                  [user_line("<command-message>x</command-message>\n" + quote)]):
+        builder_transcript(env.transcript, *lines, at(230_000))
+        text, _ = context_of(env.run())
+        assert "builder" in text and "prepare for a clear" not in text
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+
+
+def test_a_queued_peer_wrapper_quoted_further_down_does_not_make_a_role(env):
+    wrapper = queued_peer_text(ROLE_START)
+    for text in ("Please forward this: " + wrapper, "Another Claude session sent a message: no tag here. " + ROLE_START,
+                 queued_peer_text("Ask the other one: Act as the planner")):
+        builder_transcript(env.transcript, queued_line(text), at(230_000))
+        reply, _ = context_of(env.run())
+        assert "builder" in reply and "prepare for a clear" not in reply
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+
+
+def test_a_queued_message_that_is_the_command_form_counts(env):
+    content = f"<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args>{ROLE_START}</command-args>"
+    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(content), at(230_000))
+    assert "prepare for a clear" in context_of(env.run())[0]
+
+
+def test_a_queue_record_quoted_in_a_tool_result_does_not_count(env):
+    quoted = tool_result_line(queued_line(ROLE_START))
+    write_transcript(env.transcript, user_line(BUILDER_START), quoted, at(300_000))
+    assert_silent(env.run())
+
+
+def test_a_queue_record_inside_a_user_message_does_not_count(env):
+    write_transcript(env.transcript, user_line(queued_line(ROLE_START)), at(300_000))
+    assert_silent(env.run())

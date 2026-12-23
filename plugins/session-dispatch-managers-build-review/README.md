@@ -504,7 +504,7 @@ flag anchors at the working directory.
 
 ## The context alarm
 
-`hooks/hooks.json` registers one script, `hooks/context-alarm.sh`, on three
+`hooks/hooks.json` registers one script, `hooks/context-alarm.sh`, on four
 events. It loads with the plugin, by either route (the owner's plugin
 folders, or `dispatch.ps1 --plugin-dir`), and needs no settings edit. It is
 bash, which Claude Code on Windows already needs (Git Bash).
@@ -512,6 +512,7 @@ bash, which Claude Code on Windows already needs (Git Bash).
 | Event | When | A role session is told | A builder is told |
 |---|---|---|---|
 | `UserPromptSubmit` | context at or past 215,000 tokens | the size; finish the current step, take no new work, then prepare for a clear (`session-rules`, "A role session's clear boundary") | the size; finish this step, commit, push, post your state on your ticket, tell your manager, end the turn; a fresh builder goes on from your branch |
+| `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
 | `Stop` | the same, and `stop_hook_active` is false | the same, as the reason to continue the turn once | the same |
 | `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; the next boundary is a clear | read your ticket's last state-back comment and your branch's log first |
 
@@ -525,12 +526,16 @@ decide when it comes.
   typed, or sent by another session (such a message is stored under a first
   line `Another Claude session sent a message:`, a `<cross-session-message>`
   tag, then the text, with an origin of kind peer; a peer message that only
-  quotes the words further down does not count). A builder is a session
+  quotes the words further down does not count), given as the argument of a
+  typed command, or delivered inside a running turn (recorded as a queued
+  message, not a user message). A tool result that quotes the words does not
+  count. A builder is a session
   whose transcript's agent record (`agent-setting`) names `stage-builder`,
   the `agent` the config template names; the name is a constant at the top of
   the script, and a project that names another builder agent gets no builder
-  text until it is changed. The role test comes first. A subagent and any
-  other session get no output. The worktree folder is not used: the planner's
+  text until it is changed. The role test comes first. Any other session gets
+  no output, and neither does an event that carries an `agent_id` (a
+  subagent's own tool batch): it reads and writes no mark. The worktree folder is not used: the planner's
   and the manager's state sessions and a subagent with worktree isolation sit
   in worktrees too.
 - **A builder that stops at the limit** may have no PR yet, and
@@ -553,7 +558,14 @@ decide when it comes.
   removes that session's two marks when it sees one: at the `SessionStart`
   event, at a compact marker in the transcript, and at any reading under the
   limit. The next warning and the firm text then come as new, and a small
-  drop in size with no compact does not warn again.
+  drop in size with no compact does not warn again. A `PostToolBatch` never
+  clears a mark.
+- **A batch's input can be large** (it holds the tools' output). The script
+  reads its first 8 KB, and its last 8 KB with one program only when a field
+  is missing or a warning is about to be given. A field in neither place is
+  no field and the script is silent, so it does not depend on the order of the
+  fields. On the way out it reads the rest of the input to its end, so the
+  host's write never meets a closed pipe.
 - **It never blocks work by failing.** A missing or unreadable transcript, bad
   JSON, a changed format or any error exits 0 with no output. A mark that
   cannot be written means no warning.

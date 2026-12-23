@@ -8,9 +8,12 @@
 # The rules (the ticket's six, as the planner's ruling on it changed them):
 #   1. Two kinds of session get output, each with a text of its own:
 #      - a role session: a user message in the transcript starts with
-#        "Act as the", typed or sent as a message from another session;
+#        "Act as the", typed, sent as a message from another session, given as
+#        the argument of a typed command, or delivered inside a running turn
+#        (a queued message);
 #      - a builder: the transcript's agent record names BUILDER_AGENT.
-#      A subagent and any other session get no output.
+#      Any other session gets no output. Nor does an event that carries an
+#      agent_id (a subagent's own tool batch): it reads and writes no mark.
 #   2. The size is the last main-chain assistant message's input_tokens +
 #      cache_creation_input_tokens + cache_read_input_tokens. A reading from
 #      before the last compact does not count.
@@ -28,6 +31,9 @@
 #
 # The events (hook_event_name on stdin):
 #   UserPromptSubmit  size >= LIMIT: context for Claude.
+#   PostToolBatch     the same, after every batch of tool calls and before the
+#                     next model request, so a long turn is warned too. It
+#                     never clears a mark: a compact is seen at SessionStart.
 #   Stop              the same, when stop_hook_active is not true: a block
 #                     whose reason continues the turn once.
 #   SessionStart      registered with the matcher compact (hooks.json): a
@@ -38,6 +44,11 @@
 # runs one program (tail, for the end of the transcript) and does the rest in
 # bash itself, with the C locale and string cuts that cost no more than the
 # length of the text. The transcript is read from its end, a window at a time.
+# The input is read the same way: a PostToolBatch input holds the tools' output
+# and can be megabytes, so only its first INPUT_HEAD bytes are read at first,
+# and its last INPUT_TAIL bytes (one program) only when a field is missing from
+# the head or a warning is about to be given. A field that stands after the
+# large one is found there; a field in neither place is no field.
 
 LIMIT=215000
 FIRM=250000
@@ -51,30 +62,57 @@ TAIL_WINDOWS=(262144 4194304)
 MAX_LINES=60
 HEAD_BYTES=1048576
 MARK_KEEP_DAYS=30
+INPUT_HEAD=8192
+INPUT_TAIL=8192
 
 # Every path out of the script is exit 0, and nothing goes to stderr.
-trap 'exit 0' EXIT
+# The rest of a large input is read to its end on the way out, so the writer
+# never gets a broken pipe (the host reports one as an error).
+COMPLETE=1 TAIL_LOADED=0
+trap '(( COMPLETE || TAIL_LOADED )) || cat >/dev/null; exit 0' EXIT
 exec 2>/dev/null
 set -u
 LC_ALL=C
 
-IFS= read -r -d '' INPUT || true
+IFS= read -r -N "$INPUT_HEAD" INPUT && COMPLETE=0
 
 # The hook's JSON. A key written inside a string (last_assistant_message,
-# prompt) arrives with its quotes escaped, so the plain "key": form below is a
-# real key.
+# prompt, tool_response) arrives with its quotes escaped, so the plain "key":
+# form below is a real key.
 re_event='"hook_event_name"[[:space:]]*:[[:space:]]*"([A-Za-z]+)"'
 re_session='"session_id"[[:space:]]*:[[:space:]]*"([A-Za-z0-9_-]{1,100})"'
 re_path='"transcript_path"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)"'
 re_active='"stop_hook_active"[[:space:]]*:[[:space:]]*true'
-EVENT='' SESSION='' TRANSCRIPT=''
-[[ $INPUT =~ $re_event ]] && EVENT=${BASH_REMATCH[1]}
-[[ $INPUT =~ $re_session ]] && SESSION=${BASH_REMATCH[1]}
-[[ $INPUT =~ $re_path ]] && TRANSCRIPT=${BASH_REMATCH[1]}
+re_agent='"agent_id"[[:space:]]*:[[:space:]]*"[^"]'
+EVENT='' SESSION='' TRANSCRIPT='' ACTIVE=0 SUBAGENT=0
+# Looks for the fields in one piece of the input; a field found earlier stays.
+scan_input() {
+  if [[ -z "$EVENT" && $1 =~ $re_event ]]; then EVENT=${BASH_REMATCH[1]}; fi
+  if [[ -z "$SESSION" && $1 =~ $re_session ]]; then SESSION=${BASH_REMATCH[1]}; fi
+  if [[ -z "$TRANSCRIPT" && $1 =~ $re_path ]]; then TRANSCRIPT=${BASH_REMATCH[1]}; fi
+  [[ $1 =~ $re_active ]] && ACTIVE=1
+  [[ $1 =~ $re_agent ]] && SUBAGENT=1
+  return 0
+}
+# The end of the input, read once, by one program: what follows the head.
+load_tail() {
+  local last
+  (( COMPLETE || TAIL_LOADED )) && return 0
+  TAIL_LOADED=1
+  last=$(tail -c "$INPUT_TAIL") || return 0
+  scan_input "$last"
+  return 0
+}
+scan_input "$INPUT"
+[[ -n "$EVENT" && -n "$SESSION" && -n "$TRANSCRIPT" ]] || load_tail
 
-[[ "$EVENT" == "UserPromptSubmit" || "$EVENT" == "Stop" || "$EVENT" == "SessionStart" ]] || exit 0
+case "$EVENT" in
+  UserPromptSubmit | Stop | SessionStart | PostToolBatch) ;;
+  *) exit 0 ;;
+esac
+(( SUBAGENT )) && exit 0
 if [[ "$EVENT" == "Stop" ]]; then
-  [[ $INPUT =~ $re_active ]] && exit 0
+  (( ACTIVE )) && exit 0
 fi
 
 # Rule 3: the marks. The soft mark holds the size at the last warning, the firm
@@ -87,7 +125,7 @@ MARK_DIR="${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/claude-context-alarm"
 MARK_FILE="$MARK_DIR/$SESSION"
 FIRM_FILE="$MARK_DIR/$SESSION.firm"
 clear_marks() {
-  [[ -n "$SESSION" ]] || return 0
+  [[ -n "$SESSION" && "$EVENT" != "PostToolBatch" ]] || return 0
   [[ ! -e "$MARK_FILE" ]] || rm -f -- "$MARK_FILE"
   [[ ! -e "$FIRM_FILE" ]] || rm -f -- "$FIRM_FILE"
   return 0
@@ -111,6 +149,12 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 #    <cross-session-message ...> tag, then the message, and the record says
 #    origin kind peer. A tool result that happens to start so does not count,
 #    and neither does a peer message that only quotes the words further down.
+#    Two more forms: the words open the <command-args> of a typed command (a
+#    message string that itself opens with <command-message> or <command-name>),
+#    and a message delivered inside a running turn, which is a queue-operation
+#    record (enqueue) whose content string opens with the words, or with the
+#    peer line and the tag and then the words. A quote further down counts for
+#    neither.
 #  - builder: the agent record near the top names BUILDER_AGENT. A string of
 #    that shape inside a message arrives with its quotes escaped, so only a
 #    real record matches.
@@ -118,10 +162,29 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 # first 20 are enough.
 PEER_MARKER='Another Claude session sent a message:'
 re_peer='Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
+QUEUE_LINE='{"type":"queue-operation","operation":"enqueue"'
+COMMAND_MARKER='<command-args>Act as the '
+# A typed command's message is a string that opens with its <command-message>
+# and <command-name> tags, and the argument follows them at once.
+re_command='"(content|text)":"(<command-(message|name)>[^"<]*</command-(message|name)>(\\n|[[:space:]])*){1,2}<command-args>Act as the '
+# A queued peer message: the content string itself opens with the peer line.
+re_queued_peer='"content":"Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
 role_line() {
-  [[ $1 == *'"type":"user"'* && $1 != *tool_result* ]] || return 1
-  [[ $2 != "$PEER_MARKER" ]] && return 0
-  [[ $1 == *'"kind":"peer"'* && $1 =~ $re_peer ]]
+  local queued=0
+  if [[ $1 == "$QUEUE_LINE"* ]]; then
+    queued=1
+  elif [[ $1 != *'"type":"user"'* || $1 == *tool_result* ]]; then
+    return 1
+  fi
+  if [[ $2 == "$COMMAND_MARKER" ]]; then
+    [[ $1 =~ $re_command ]]
+  elif [[ $2 != "$PEER_MARKER" ]]; then
+    return 0
+  elif (( queued )); then
+    [[ $1 =~ $re_queued_peer ]]
+  else
+    [[ $1 == *'"kind":"peer"'* && $1 =~ $re_peer ]]
+  fi
 }
 session_kind() {
   local data rest marker before after line_start line_end line n=0
@@ -130,7 +193,7 @@ session_kind() {
   # returns non-zero with the data already in place).
   IFS= read -r -N "$HEAD_BYTES" data <"$TRANSCRIPT"
   [[ -n "$data" ]] || return 1
-  for marker in '"content":"Act as the ' '"text":"Act as the ' "$PEER_MARKER"; do
+  for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
     rest=$data
     while [[ $rest == *"$marker"* ]] && (( n++ < 20 )); do
       before=${rest%%"$marker"*}
@@ -231,6 +294,12 @@ if [[ "$LEVEL" == soft && "$MARK" =~ ^[0-9]+$ ]] && (( SIZE - 10#$MARK < STEP ))
   exit 0
 fi
 
+# A warning is next. A field that stands after a large one is read now: an
+# agent_id (a subagent's batch) or a stop_hook_active true ends it here, before
+# any mark is read or written.
+load_tail
+(( SUBAGENT )) && exit 0
+[[ "$EVENT" == "Stop" ]] && (( ACTIVE )) && exit 0
 session_kind || exit 0
 
 # A warning without a mark would repeat at every message, so a mark that cannot
@@ -267,6 +336,6 @@ fi
 if [[ "$EVENT" == "Stop" ]]; then
   printf '{"decision":"block","reason":"%s"}\n' "$TEXT"
 else
-  printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}\n' "$TEXT"
+  printf '{"hookSpecificOutput":{"hookEventName":"%s","additionalContext":"%s"}}\n' "$EVENT" "$TEXT"
 fi
 exit 0
