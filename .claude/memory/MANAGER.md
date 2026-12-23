@@ -12,7 +12,10 @@ this file is state. History is git's.
 **tools-builder-manager**. Compacts since the last clear: 0. Ben
 invoked `session-dispatch` in this session on 2026-12-23; after a clear
 he invokes it again. The peers have the new queue id.
-Sizes: under the budget of 300 / 18,000; counted at the next prep.
+Saved at a prep for **a clear**, at 200,751 tokens, on the Tools
+planner's message; no new work is taken before it. Ben answers in the
+planner's chat how the clear is run (issues/391 issuecomment-7992881865).
+Sizes: this block 144 lines, 7216 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -21,24 +24,34 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
-   (issues/400 issuecomment-7992571881). On its report: review, hygiene,
-   Ben's merge word (it adds a hook). After its merge: the desktop check
-   in the ticket's Proof.
-2. **PR #372** (#111, high): builder `t111-askplanner` is on one more
-   round, on Ben's go. On its report, at the new head: two cold review
-   passes at high (`references/code-review.md`; the high tier and the
-   size both ask for two), hygiene, `tools/reproof.py` from the live
-   clone (77 to 83 minutes before the rebuild, near its 5400 s limit,
-   #368; tell the dynasty manager first), the dynasty planner's read,
-   Ben's merge word. At its merge the planner lifts #334 and #395 and
-   plans #295 again.
+1. **PR #372** (#111, high) at `b7a75b5`: re-proof in progress
+   (the PR's newest comment by this role). CI and hygiene pass; the
+   builder is idle, its turn ended. Two cold review passes at high and
+   `tools/reproof.py` were started at 12:38Z. For each: if its result is
+   on the PR, go on; if not, and it is no longer running, start it again
+   at this head. A finished re-proof also leaves
+   `result-372-b7a75b53b503.txt` beside the lock. The dynasty manager was
+   told that this role holds the test line; the result on the PR frees it.
+   Then: one merged list of findings and the round, the dynasty planner's
+   read, Ben's merge word. After the merge: closeout of
+   `t111-askplanner`; #334 and #395 stay held (#334 waits for #142, #395
+   for #400's desktop check); the planner plans #295 again.
+2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
+   (issues/400 issuecomment-7992571881). Its brief was given before
+   issues/391 issuecomment-7992881865, which says a start line sent by a
+   planner arrives wrapped, so `Act as the` may not start the message;
+   whether the brief gains a line is the planner's. On its report:
+   one review at high (two if 600 lines or more), hygiene, Ben's merge
+   word (it adds a hook). After its merge: the desktop check in the
+   ticket's Proof.
 3. The version line in session-dispatch's `plugin.json`: of #372 and
    #400, the second to merge bumps again.
-4. **After #372 merges:** #374 (low, trial of #300; shares the mod's
-   README and version line), #353 (low; its PR changes gate text and
-   the session-dispatch version line, and the dynasty planner reads its
-   head), #392 (medium, Ben's go; one writer on the mod).
+4. **After #372 merges:** #142 (medium, next on the mod's file, Ben's
+   go; issues/142 issuecomment-7992536192), #374 (low, trial of #300;
+   shares the mod's README and version line), #353 (low; its PR changes
+   gate text and the session-dispatch version line, and the dynasty
+   planner reads its head), #392 (medium, Ben's go; one writer on the
+   mod).
 5. **Ben's go still to ask, medium or gate text:** #380 (brief at
    issues/380 issuecomment-7260678626; dry run passed on 2026-12-20),
    #388, #389 (low, but its dispatch keeps Ben's go; its first real
@@ -47,28 +60,29 @@ is recorded (issues/228 issuecomment-7017901725).
    each, median and worst, as listed at issues/289
    issuecomment-7258662792; at a time when no builder is testing. Then
    **#368** (medium, venv light; Ben's go is on it).
-7. **#363:** the trial line is in 10 of 10 briefs (the tenth is #372's
-   round of 2026-12-23). When that builder ends, post the count on #363:
-   how many ended the turn at the review, how many reports came back
-   thin.
-8. The branch sweep (`closeout.py --branches --apply`) runs at each
-   closeout without asking (issues/378 issuecomment-7992572492). Two
-   merged worktrees, `trial-again-300` (PR #387) and
-   `clear-default-391` (PR #397), are the planner's or Ben's to name.
-9. The one-writer line on the mod's file: #111 (PR #372), #334, #351's
-   build, #262's mod half, #350, #185, #343, #344, #347.
+7. **#363:** the trial line is in 10 of 10 briefs, and #372's builder has
+   ended its round. Post the count on #363: how many ended the turn at
+   the review, how many reports came back thin.
+8. **Next closeout:** the branch sweep runs without asking (issues/378
+   issuecomment-7992572492). The planner releases its two merged
+   worktrees, `clear-default-391` (PR #397) and `trial-again-300`
+   (PR #387): remove them by `closeout.py`, dry run first.
+9. The line on the mod's file: #111 (PR #372), #142, #334, then #351's
+   build; after them #262's mod half, #350, #185, #343, #344, #347.
 10. #240's live check. #366 is the planner's text PR, no dispatch.
 
 ### Waiting
 
 - On Ben: nothing. The queue is empty; the #204 bot check was withdrawn
   by the planner (issues/204 issuecomment-7992246836).
-- Coming later for Ben: the merge word for #372; the
-  goes of Next 5.
+- Coming later for Ben: the merge words for #372 and #400; the goes of
+  Next 4 and 5.
 - On the planner: #295's new plan; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
   reviewer is recorded as a stray and holds no merge.
-- Background tasks: none.
+- Background tasks, started 12:38Z: two `pr-code-reviewer` passes on
+  PR #372, and `tools/reproof.py 372` at `b7a75b5` (up to about 80
+  minutes). A clear may stop all three.
 
 ### In flight
 
@@ -79,7 +93,7 @@ is recorded (issues/228 issuecomment-7017901725).
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `b7a75b5` | builder at work |
+| #372 | #111 | `b7a75b5` | reviews and re-proof running |
 
 PR #399 (#373) is merged and its builder closed out.
 
