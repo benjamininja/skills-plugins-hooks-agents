@@ -8,101 +8,93 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, 09:16 local time, by session
-52730c8f-3c7c-4632-8812-04b1094cce34, named **tools-builder-manager**, at
-a prep for **a clear** asked for in its chat. Compacts since the last
-clear: 0. After the clear Ben invokes `session-dispatch` again (his word
-carries over only once #404 is merged), and the new queue id goes to
-dff-builder-manager, dff-planner and tools-owner-queue-manager by
+2026-12-23, about 09:28 local time, by session
+3db15678-f6e3-4afb-bd1a-ea68774185c5, named **tools-builder-manager**, at
+a prep for **a clear** (the context alarm, 220,192 tokens). Compacts since
+the last clear: 0. After the clear Ben invokes `session-dispatch` again
+(his word carries over only once #404 is merged), and the new queue id
+goes to dff-builder-manager, dff-planner and tools-owner-queue-manager by
 message, and to tools-planner by the session's report.
-Sizes: this block 162 lines, 8430 bytes (budget 300 / 18,000); the read list about 40,000 bytes.
+Sizes: this block 153 lines, 7832 bytes (budget 300 / 18,000); the read list was about
+40,000 bytes at the save before this one, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at
-`ccd5d23` (session-dispatch plugin 0.9.0). Start check (role file,
-Start 7): the setup file and the interpreter are present; the hand-over
-is recorded (issues/228 issuecomment-7017901725).
+`cf60e83` (PR #372; session-dispatch plugin 0.9.1). Start check (role
+file, Start 7): the setup file and the interpreter are present; the
+hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-**The owner-queue lane is another manager's since 2026-12-23** (#407, on
-Ben's words quoted there): PR #372 and every ticket labelled
-`lane:owner-queue` belong to **tools-owner-queue-manager**. This manager
-keeps the queue file and enters what that manager sends, and never
-re-proves, merges or closes out the lane's PRs. #407 has the rules while
-two managers work here: each tells the other in one line before a merge
-or a closeout pull.
+**The owner-queue lane is another manager's since 2026-12-23** (#407):
+every ticket labelled `lane:owner-queue` belongs to
+**tools-owner-queue-manager**. This manager keeps the queue file and
+enters what that manager sends, and never re-proves, merges or closes out
+the lane's PRs. Each tells the other in one line before a merge or a
+closeout pull (#407 has the rules).
 
-1. **CI on `main` at `ccd5d23`** (PR #409's merge; run 51364836220) was
-   still running at 09:15. Read it first: red is a revert PR and an
-   Action for Ben, and tools-owner-queue-manager is told, since PR #372
-   merges next.
-2. **No merge and no pull here until PR #372 is merged,** or its manager
-   says it is stuck (the lane's ask of 2026-12-23: each merge costs PR
-   #372 a new CI run). At 09:15 it stood at `f17e6b1`, CI running. No PR
-   of this manager's is open.
-3. **#241's live check** (the planner's ruling, issues/241
-   issuecomment-7997138743): at the next real edit of a root memory file
-   in any session, read whether the hook's reminder printed, and note it
-   on #241. PR #409 is merged; the ticket closed with it. The registry
-   line for `project-memory-template` may go later, by the planner
-   (issues/241 issuecomment-7997525418): nothing to do here now.
-4. **#400's desktop check** (the ticket is reopened; its Proof): each of
-   the three events of the context alarm seen in one desktop role session,
-   and in a builder. The hook loads only in a session started after the
-   pull of 08:43, so a running session does not have it. Then
-   the planner closes #395. PR #406 is merged and its builder closed out.
-5. **#388** (medium): Ben names it a priority, but **no dispatch until
-   the planner's new brief**. The planner runs its trial of three skills
-   again first (issues/388 issuecomment-7997524744). Ben's earlier go:
-   issues/388 issuecomment-7994459535. Write the prompt from the new brief.
-6. **#380** after PR #372 merges (issues/380
-   issuecomment-7993340071; brief at issuecomment-7260678626), then
-   **#389** after #380 (issues/389 issuecomment-7993340889; its first real
-   sweep on GitHub keeps Ben's word).
-7. **#353** (low) after PR #372; its PR changes gate text and the version
-   line, and the dynasty planner reads its head.
-8. **#289's timing table,** before #368: twenty runs each, median and
-   worst, as listed at issues/289 issuecomment-7258662792, with the two
-   rows of issuecomment-7258695744; at a time when no builder is testing.
-   **#368 is not dispatched** before the Tools planner's answer on it
-   (issues/368 issuecomment-7997624638): it may shrink or close. Evidence
-   for it: PR #372's full run hit the 5400 s limit at about 74% on
-   2026-12-23, no failure shown.
-9. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
-   ended, post the count on #363: how many ended the turn at the review,
-   how many reports came back thin.
-10. **Next closeout:** the branch sweep runs without asking (issues/378
+1. **CI on `main` at `cf60e83`** (run 51367702314) was still running at
+   the last read. Read it before any merge: red is a revert PR and an
+   Action for Ben.
+2. **#353 and #380 are running** (In flight). At each one's green message:
+   the code review, the re-proof, then Ben's merge word by button. #353's
+   head is read by the dynasty planner first; #380's by the dynasty and
+   the Dugout planner (its ticket says the other two planners read it).
+   Both change the two skills, the README, the plugin's version line and
+   `tests/test_session_dispatch.py`: the second to merge takes `main` in.
+3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
+   first real sweep on GitHub keeps his word).
+4. **#388** (medium): no dispatch until Ben's answer on the five skills
+   and the planner's new brief (issues/388 issuecomment-7998016615).
+5. **#289's timing table:** twenty runs each, median and worst, as listed
+   at issues/289 issuecomment-7258662792, with the two rows of
+   issuecomment-7258695744; at a time when no builder is testing. At 09:19
+   a dynasty builder was testing and the processor was at 62%.
+6. **#368 is not dispatched** before the Tools planner's answer
+   (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
+   ends the full local run on owner-queue PRs.
+7. **#400's desktop check:** the finding is posted (issues/400
+   issuecomment-7998061038); the planner rules whether the role half is
+   met. A builder's `Stop` and `SessionStart` are still to be seen. This
+   session's own prompt alarm came at 220,192 tokens.
+8. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+   real edit of a root memory file in any session, read whether the hook's
+   reminder printed, and note it on #241.
+9. **Next closeout:** the branch sweep runs without asking (issues/378
    issuecomment-7992572492).
-11. #240's live check. #366, #404 and #405 are the planner's.
-12. **The next prep is at 215K tokens** (issues/405). At its end tell
-    tools-planner "ready" with the pushed head: the first planner-run
-    clear is tried on this session (result goes on #391).
+10. #240's live check. #366, #404 and #405 are the planner's.
+11. The first planner-run clear is tried on this session (#405; the result
+    goes on #391).
 
 ### Waiting
 
 - On Ben: nothing, in the queue or by button.
-- On the planner: a new brief for #388 (issues/388
-  issuecomment-7996811374); the reviewer-limits text (issues/363
-  issuecomment-7259067509). Until that merges, a ticket read by a
-  reviewer is recorded as a stray and holds no merge.
+- On the planner: #388's new brief; #368's answer; #400's ruling; the
+  reviewer-limits text (issues/363 issuecomment-7259067509). Until that
+  merges, a ticket read by a reviewer is recorded as a stray and holds no
+  merge. #363's count is posted (issues/363 issuecomment-7998154262).
 - On the builders: each messages the manager by its name,
-  tools-builder-manager. #111's builder is the lane's: a message from it
-  is passed on in one line.
+  tools-builder-manager.
 
 ### In flight
 
-No builder of this manager's is running, and it has no open PR.
+No open PR. Two builders, both from `cf60e83`, dispatched 2026-12-23:
 
-PR #372 and `t111-askplanner` are the lane's.
+- **t380-memcheck,** #380, medium, session
+  731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
+  issuecomment-7993340071.
+- **t353-reprooftext,** #353, low, session
+  f202d9ea-2c1f-4e29-89e8-287c7f655270. No word asked: the second trial
+  of #300.
 
-Worktrees (`closeout.py --list`, 2026-12-23, after PR #409's closeout):
-merged and still there 0, locked 1 (the lane's `t111-askplanner`),
-refused for another reason 3 (the state branches). Since then the
-planner made `lanes-401` (branch `docs/lanes-401`). Loose branches: 0.
+Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 0;
+locked 2; no readable HEAD 0; refused for another reason 4; outside the
+folder 0. Loose branches: merged 0; open PR 0; tip differs from its
+merged PR's head 0; PR closed without a merge 0; no PR 0; could not be
+checked 0.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373 and
-#241 (both 2026-12-23, both merged). None went wrong so far. The first trial's list
-and count are at issues/300 issuecomment-7914307505.
+#241 (both merged), #353 (running). None went wrong so far. The first
+trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
 
