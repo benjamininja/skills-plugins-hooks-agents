@@ -21,34 +21,28 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session 7c9089b2-f849-4af0-87d6-5c0e658d01bf, named
-**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
-the prep for a clear, on the context alarm (217K tokens). Ben invoked
-`session-dispatch` here; after the clear he types it again. Sizes: this
-block 125 lines, 6299 bytes (budget 300 / 18,000); the read list 33382 bytes
-(preferences, PROJECT-RULES, this block, the queue file).
+2026-12-23, by session 48c6f1f6-657c-493c-9ebb-5e264db7213c, named
+**tools-owner-queue-manager**, after a clear. Compacts since the last
+clear: 0. Ben has invoked `session-dispatch` here. Sizes: this block
+117 lines, 5675 bytes (budget 300 / 18,000).
 
-`origin/main`, the main checkout and the live clone are level at `d135029`
-(PR #413), and `main`'s CI there is green (run 51371552419).
+`origin/main`, the main checkout and the live clone were level at `d135029`
+at the start; tools-builder-manager merges PR #418 and pulls after it.
 
 ### Next
 
-1. **#142** (medium), PR #415, answered at `073845a`: F1, F2 and F3 fixed
-   (pull/415 issuecomment-8000530424), CI green and `CLEAN` there. Read by
-   the manager; not re-checked, not re-proved yet. **First:** a fresh
-   `pr-code-reviewer` re-checks F1 and F2 only (findings: pull/415
-   issuecomment-8000000003; packet: `references/code-review.md`, round
-   re-check, effort high); the manager rules. Give it the planner's F2
-   ruling (issuecomment-8000448772) and the builder's narrower build with
-   its reason (issuecomment-8000756330); the planner is asked whether that
-   is accepted (Waiting). **Then:** the plugin test on a clean export of
-   `073845a` (161 expected), `check-in-hygiene`, CI; run the new F1 and F2
-   tests once against the `register.tsx` of `452953d` in a scratch export,
-   since the builder could not run the split Clear test there; the re-proof
-   table on the PR; Ben's merge word by button. No full local run ("CI for
-   good", issues/368 issuecomment-7997624638). At closeout, two untracked
-   scratch tests stand in the builder's worktree (probe142 and zz142); they
-   are not in the PR, and the closeout script refuses while they are there.
+1. **#142** (medium), PR #415 at `3e15b16`. The re-check left F1 and F2 open
+   in four narrower cases, all true by the manager's read (pull/415
+   issuecomment-8001117634, with the re-proof results so far). **First:** the
+   planner's scope ruling, this PR or #343. If this PR: a brief, Ben's go by
+   button, a fresh builder of the same `-Name`, then the new lines are read,
+   not a new round. If #343: F1 and F2 are closed with that link. **Then:**
+   the plugin test on a clean export (163 at `3e15b16`), hygiene, CI, the
+   re-proof on the PR, Ben's merge word by button. The PR text still names
+   `073845a` and fifteen tests. No full local run ("CI for good", issues/368
+   issuecomment-7997624638). At closeout, two untracked scratch tests stand
+   in the builder's worktree (probe142 and zz142); the closeout script
+   refuses while they are there.
 2. **#392** (medium, Profile none, venv light), after #142 and before #351
    (issues/407 issuecomment-7996910998).
 3. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
@@ -66,26 +60,22 @@ block 125 lines, 6299 bytes (budget 300 / 18,000); the read list 33382 bytes
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner, asked by message on 2026-12-23: is F2 as built (words kept
-  after a rejected write only) accepted for PR #415; F6 and the wider F2 as
-  the first item of #343; the place in the pane for kept words whose entry
-  is missing, a choice for Ben (pull/415 issuecomment-8000756330). Also the rule
-  text for "CI for good" and #368's future (issues/368
-  issuecomment-7997624638); #295 planned again. All sent on 2026-12-23.
-- Nothing on tools-builder-manager: it was told the pull line is free. Its
-  PR #412 (#353) and any other PR outside the lane are its own; it says so
-  before it merges.
+- On the planner, asked on 2026-12-23: the scope of what is left of F1 and
+  F2 (above). Also the rule text for "CI for good" and #368's future
+  (issues/368 issuecomment-7997624638); #295 planned again.
+- On `main`'s run after PR #418: no merge of PR #415 before it has passed
+  (asked by tools-builder-manager, 2026-12-23).
 
 ### In flight
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t142-writeguard` | dadf86f1-8afc-45cc-b9db-ef7de122ee7a | #142 | medium, cap 80; idle, its round is done; not closed out | `452953d` |
+| `t142-writeguard` | dadf86f1-8afc-45cc-b9db-ef7de122ee7a | #142 | medium, cap 80, reached; idle; not closed out | `452953d` |
 
 The first builder of that name (ded6b471-8021-4290-901e-724c52a3c162) was
 stopped before the start; the worktree and the branch are the same.
 
-PR #415 (#142) is open at `073845a`, waiting for the re-check.
+PR #415 (#142) is open at `3e15b16`, waiting for the planner's scope ruling.
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
 locked 4 (running builders, one of them the lane's), refused for another
@@ -101,9 +91,8 @@ Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
 file; queue id 6878ab64-6bcc-4223-ae90-72b6d019df3a), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
-recovery-and-research. This session's queue id went to the first four by
-message on 2026-12-23. tools-builder-manager merges and pulls nothing until
-Ben has invoked `session-dispatch` in its new session.
+recovery-and-research. This session's new queue id went to tools-planner,
+tools-builder-manager, dff-planner and dff-builder-manager on 2026-12-23.
 
 ### Reads and checks due
 
@@ -115,6 +104,9 @@ Ben has invoked `session-dispatch` in its new session.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, the planner: F2 as built is accepted once a second Submit keeps
+  the kept words; F6 and the wider F2 are the first items of #343 (pull/415
+  issuecomment-8000929486).
 - 2026-12-23, the planner: F6, no write replaces an `Answer:` line the pane
   has not shown Ben (pull/415 issuecomment-8000448772); not built in PR #415,
   so the first item of #343.
