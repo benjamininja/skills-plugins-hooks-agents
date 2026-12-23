@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1879b62d-402f-4644-b9c1-0ce2775d11de, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 299 lines and 17366 bytes (budget 300 / 18,000).
+The Current block is 300 lines and 17409 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -32,16 +32,17 @@ queue entries from before then are gone.
 items below stand as of 2026-11-29 and are read through them.
 
 - **Ben's order of 2026-12-23:** the intent skills, then #401's PR.
-  1. **#388, the intent skills: judge, then Ben's button.** The trial of
-     `investigate`, `organize` and `blueprint` ran clean. The six reports
-     are on Dugout-Standard-App issues/30 issuecomment-7997928527; with the
-     skill: chain-Y, docs-X, week-X.
-     A blind judge was still running at this save: if #388 has no result
-     comment, run one judge on the six reports, not told which is which.
-     Then one button to Ben, the brief rewritten (the audit and his two
-     stops stay), and one line to the manager, who waits for it. The case on
-     `intent` and on a skill of our own: issuecomment-7997524744. That
-     repository is private: no page content goes on #388.
+  1. **#388, the intent skills: Ben's button, ready to ask.** The trial
+     is judged (issues/388 issuecomment-7998016615): a small gain with
+     `investigate`, no difference with `organize` or `blueprint`. Recommend
+     five: the shortlist's four (issuecomment-7997192433) and `investigate`.
+     The case on `intent` and on a skill of our own:
+     issuecomment-7997524744. After his answer: the brief rewritten (the
+     audit and his two stops stay), and one line to the manager, who waits
+     for it. The six reports are for Dugout Standard's planner
+     (Dugout-Standard-App issues/30 issuecomment-7997928527): send it the
+     link with `lanes.md`. That repository is private, so no page content
+     goes on #388.
   2. **#410, `project-memory-template`: Ben's button, ready to ask.** The
      read is done: retire it or keep it corrected, with the pros and cons
      in the ticket. It also holds a gap: the `check-in-hygiene` run at
