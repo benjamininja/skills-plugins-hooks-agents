@@ -56,7 +56,8 @@ or a closeout pull.
 8. **#289's timing table,** before #368: twenty runs each, median and
    worst, as listed at issues/289 issuecomment-7258662792, with the two
    rows of issuecomment-7258695744; at a time when no builder is testing.
-   Then **#368** (medium, venv light; Ben's go is on it). New evidence
+   **#368 is not dispatched** before the Tools planner's answer on it
+   (issues/368 issuecomment-7997624638): it may shrink or close. Evidence
    for it: PR #372's full run hit the 5400 s limit at about 74% on
    2026-12-23, no failure shown.
 9. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
