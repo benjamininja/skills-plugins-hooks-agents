@@ -16,7 +16,7 @@ invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
 Sizes: this block 196 lines and 10759 bytes (budget 300 / 18,000);
-the read list about 24772 bytes with it and `CLAUDE.md`, the skill and the role
+the read list about 40865 bytes with it and `CLAUDE.md`, the skill and the role
 file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
