@@ -17,6 +17,8 @@
 # hooks/git-guardrails/block-dangerous-git.sh (jq isn't reliably on PATH on
 # this machine), and a bare path check needs nothing more than sed anyway.
 #
+# On a root change it also names each registry path that does not exist.
+#
 # Non-blocking: always exits 0. This is a reminder, not a gate.
 
 set -euo pipefail
@@ -38,6 +40,20 @@ ROOT=$(printf '%s' "${USERPROFILE:-$HOME}/.claude" | tr '\\' '/' | tr '[:upper:]
 case "$NORMALIZED" in
   "$ROOT"/memory/*.md|"$ROOT"/claude.md)
     echo "Root memory changed: $FILE_PATH — downstream repos may hold stale copies of this content. Consider running the root-memory-propagation-auditor subagent (skills-plugins-hooks-agents/.claude/agents/root-memory-propagation-auditor.md) before treating this as done."
+    # Registry check (#241): a path that does not exist is named, never skipped.
+    # No jq: the registry holds one quoted path per line.
+    REGISTRY="$(dirname "$0")/known-downstream-repos.json"
+    if [[ -r "$REGISTRY" ]]; then
+      MISSING=""
+      while IFS= read -r REPO; do
+        [[ -z "$REPO" ]] && continue
+        REPO=$(printf '%s' "$REPO" | sed 's#\\\\#/#g')
+        [[ -d "$REPO" ]] || MISSING="${MISSING:+$MISSING; }$REPO"
+      done < <(tr -d '\r' < "$REGISTRY" | sed -n 's/^[[:space:]]*"\([^"]*\)",\{0,1\}[[:space:]]*$/\1/p' || true)
+      [[ -n "$MISSING" ]] && echo "Registry path does not exist, so the auditor cannot sweep it: $MISSING"
+    else
+      echo "Registry known-downstream-repos.json is missing or unreadable, so the auditor has no repos to sweep."
+    fi
     ;;
 esac
 

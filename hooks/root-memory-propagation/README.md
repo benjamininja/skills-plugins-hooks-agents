@@ -28,10 +28,16 @@ This pair turns that from a manual afterthought into a standing check.
 ## Registry
 
 `known-downstream-repos.json` — a flat list of repo paths known to
-duplicate root memory content. Seeded with the one confirmed case
-(`Python-PowerBI-DynastyFantasyFootball`). Not exhaustive on day one — add
-an entry whenever a new duplicate turns up, same as this hook's own
+duplicate root memory content. It lists three repositories, all under
+`C:\source\Github`: `Python-PowerBI-DynastyFantasyFootball`,
+`skills-plugins-hooks-agents` and `project-memory-template`. Not exhaustive
+— add an entry whenever a new duplicate turns up, same as this hook's own
 motivating incident.
+
+When a root memory file changes, `nudge.sh` also reads this file and prints
+one line naming each registry path that does not exist (for example after a
+repo move), so a stale path is reported and never skipped. A missing or
+unreadable registry is said in one line. Still exit 0, no `jq`.
 
 ## Install (global — one machine-wide install)
 
