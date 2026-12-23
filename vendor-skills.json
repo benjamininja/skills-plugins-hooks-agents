@@ -404,6 +404,51 @@
           "local_sha": "fc2878d212d4bc2024ef5fe30118c7fc626d8221"
         }
       ]
+    },
+    {
+      "name": "journey",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/journey",
+      "local_path": "skills/journey"
+    },
+    {
+      "name": "fortify",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/fortify",
+      "local_path": "skills/fortify"
+    },
+    {
+      "name": "evaluate",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/evaluate",
+      "local_path": "skills/evaluate"
+    },
+    {
+      "name": "articulate",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/articulate",
+      "local_path": "skills/articulate"
+    },
+    {
+      "name": "investigate",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/investigate",
+      "local_path": "skills/investigate"
     }
   ],
   "plugin_manifests_only": [
