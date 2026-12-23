@@ -22,7 +22,7 @@ under Next first: it overrides the older items.
 2026-12-23, by session 7d72ea50-4439-4927-981a-8ebaf22d5b0c, prep for a
 clear, after PR #383 merged as `e8d11a4`. It has compacted once since the
 last clear (automatic, at about 268K), so the boundary is a clear. The
-Current block is 225 lines and about 12,569 bytes (budget 300 / 18,000).
+Current block is 223 lines and about 12,389 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -41,11 +41,10 @@ items below stand as of 2026-11-29 and are read through them.
   Ben is next, since PR #397 merged as `22da752`. New for it: the app
   lets a session clear itself on the owner's ask, which `session-rules`
   says it cannot (issues/391 issuecomment-7992175261).
-- **The context alarm hook, asked by button, no answer yet.** Ben asked
-  for a trigger that prompts a session past 200K. The planner recommends
-  a hook in the session-dispatch plugin, for role sessions only; the
-  facts are on issues/391 (its last comment). On his yes: file the
-  ticket (it may replace #395). On no: his stock line stays.
+- **#400 (medium): the context alarm hook,** filed on Ben's "File it".
+  After PR #399 merges; dispatch keeps Ben's go, which is the manager's
+  to ask. When its desktop check passes: close #395 and take the
+  context trigger out of #351's brief.
 - **#390:** post the trimmed sizes there; it closes when the first
   weekly report is on #396. The assistant proposes
   2026-12-30 as the first due date.
@@ -57,9 +56,8 @@ items below stand as of 2026-11-29 and are read through them.
   and #353 wait for PR #372.
 - **#392 (medium):** the queue CLI refuses an unreadable Options line;
   the pane fails open. After PR #372; dispatch keeps Ben's go.
-- **#395 (low, held behind PR #372):** the mod's context trigger to
-  200,000. It fires for no desktop session until #351's build. Lift the
-  hold when #372 merges; dispatch keeps Ben's go.
+- **#395 (low, held on #400):** the mod's context trigger to 200,000.
+  Closed as not needed if #400's hook works.
 - **#396 (none):** the weekly sweep's record. The planner posts the
   assistant's counts there; a baseline up two weeks running goes to
   Ben by button.
@@ -184,7 +182,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
   its entry.
 - Coming for Ben: #398's design, in the dynasty planner's chat; 6a's
   plan gate; the merge word on PR #372; #379's plugin trim, which the
-  assistant asks; the goes for #351, #380, #388, #389, #392 and #395,
+  assistant asks; the goes for #351, #380, #388, #389, #392 and #400,
   and #389's first delete run; the 2027-01-04 buttons (#300, #262).
 - On the manager: PR #372's and #373's builders; #289's timing table
   and #368's timings; the count of the ten briefs on #363; the closeout
@@ -216,7 +214,7 @@ recovery-and-research.
   role, split by model; clears, compacts and replies per role per
   day); then one button to Ben on model and effort per role.
 - 2027-01-04: also the 200K trigger of #391, from the same run.
-- When PR #372 merges: lift #334 and #395, plan #295 again, send the assistant
+- When PR #372 merges: lift #334, plan #295 again, send the assistant
   the new Featured list, and read whether #374's PR must bump again.
 - When #334's PR merges: #351's build is next; the manager asks Ben's
   go.
