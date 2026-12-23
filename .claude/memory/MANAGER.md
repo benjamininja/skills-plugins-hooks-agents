@@ -8,15 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 12:40 local time, by session
+2026-12-23, about 12:50 local time, by session
 c9c663f4-bc5d-400a-bdab-8a25f152435f, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 218,400 tokens).
+at its prep for **a clear** (the context alarm: about 238,600 tokens).
 Compacts since the last clear: 0. After the clear Ben
 invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 184 lines and 9815 bytes (budget 300 / 18,000);
-the read list about 44637 bytes with it, the skill and the role file not
+Sizes: this block 186 lines and 9839 bytes (budget 300 / 18,000);
+the read list about 45439 bytes with it, the skill and the role file not
 counted.
 
 `origin/main`, the main checkout and the live clone are level at
@@ -43,13 +43,15 @@ closeout pull (#407 has the rules).
    issuecomment-8004113039). Do now: the full review at low, the
    re-proof, Ben's merge word (a hook), and the planner is told on the PR
    of the added file. After the merge, one automatic compact recorded on
-   the ticket. Then **PR #421** (the planner's, #404) at `12702b4`,
-   version 0.9.6: the planner takes `main` in after #422 and rules the pin
-   (pull/421 issuecomment-8004112988); then Ben's word at that head.
-3. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7, after #420 and
-   PR #421. It has reported: at `8bb176e` only the version pin fails, and
-   the builder waits to be told to take `main` in (after #422, or after
-   PR #421 if the pin goes there). Then: the review, the re-proof with the dry run of
+   the ticket. Tell tools-planner when it is merged. Then **PR #421** (the
+   planner's, #404), version 0.9.6: the planner takes `main` in after
+   #422 and makes the version pin a floor there (pull/421
+   issuecomment-8004478402); Ben's word at that head, and the merge
+   question names that loosened test.
+3. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7, last of the
+   three. It has reported: at `8bb176e` only the version pin fails. The
+   builder waits to be told to take `main` in, once PR #421 is merged.
+   Then: the review, the re-proof with the dry run of
    `--branches` on this repository (the manager runs it and posts the
    count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
@@ -78,14 +80,14 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: one Action, the planner's: "Two numbers in the user settings
-  file: the git guard's limit and the automatic compact" (Session
-  a298d79a-a7da-48ad-8fd1-0035cea9c06e, the planner's id before its clear;
-  re-key it when the planner sends its new id).
-- On the planner: the version pin (PR #421); #363's two points
-  (the manager's comment of 2026-12-23: the stop check passes
-  uncommitted work); until then a brief carries the subagent line of
-  issues/363 issuecomment-7258333936; #368's answer; the reviewer-limits text (issues/363
+- On Ben: two Actions, both the planner's (Session
+  10acadfb-2a40-4f15-b67c-307671c8ff70): "Two numbers in the user settings
+  file: the git guard's limit and the automatic compact" and "Turn off the
+  Claude app's Browser tools switch".
+- On the planner: PR #421 after #422; #363's text PR (ruled in issues/363
+  issuecomment-8004478161; until it merges every brief whose builder runs
+  the review carries the subagent line of issuecomment-7258333936);
+  #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge. #363's count is posted (issues/363 issuecomment-7998154262).
