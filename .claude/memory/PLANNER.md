@@ -12,22 +12,17 @@ in this file's git history:
 The last stacked version, with 26 session blocks, is that branch's commit
 before the #243 rewrite.
 
-Last state-back: 2026-12-23, after the start-up from the End of Day
-clear. Read "After the rebuild" under Next first: it overrides the older
-items.
+Last state-back: 2026-12-23, prep for a clear. Read "After the rebuild"
+under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, by session 7d72ea50-4439-4927-981a-8ebaf22d5b0c, after a
-clear. Compacts since the last clear: 0. `main` is at `9033610`, its CI
-green; `main` is taken in on this branch, and PR #383 is ready for
-review.
-
-**Budget** (PR #397's first setting: 300 lines / 18,000 bytes, Decided
-included): over, because of Decided. The merge of PR #383 empties it;
-trim the block then and post the sizes on #390.
+2026-12-23, by session 7d72ea50-4439-4927-981a-8ebaf22d5b0c, prep for a
+clear, after PR #383 merged as `e8d11a4`. It has compacted once since the
+last clear (automatic, at about 268K), so the boundary is a clear. The
+Current block is 225 lines and about 12,569 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -37,40 +32,42 @@ queue entries from before then are gone.
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **PR #397** (closes #391 and #393, refs #390), head `683d202`: the
-  document review found nothing blocking; its five advisory points are
-  fixed (pull/397 issuecomment-7991761530). Next: Ben's merge word, in
-  the manager's chat. When it merges: remove the local worktree of
-  `docs/clear-default-391`; the three planners and the managers
-  get the merge commit; tell the personal-assistant its weekly sweep
-  starts (#396).
-- **State PR #383:** ready; Ben's merge word, in the manager's chat.
-  After the squash merge, take `main` in here and empty Decided.
-- **PR #372** (#111), head `2c0e460`: the planner ruled the two parked
-  items and one correction to the pane's wording into the PR
-  (issues/111 issuecomment-7991520822, and the version bump in
-  issuecomment-7991762335). Next, the manager's: a builder
-  on the branch, two review passes, `reproof.py`, the dynasty planner's
-  read, Ben's word. The planner reads it against that ruling when asked.
+- **#398 (owner-led): lanes, more than one manager per project.** The
+  planner's answer is posted (issuecomment-7992132999). The dynasty
+  planner makes one design of both answers and asks Ben by button in
+  its chat. Then: file the build tickets, correct #351's brief (the
+  claim also compares the state branch) and lift its hold.
 - **6a, the planner's next text PR** (item 5 below): its plan gate with
-  Ben starts once #397 has merged, since both change `session-rules`.
+  Ben is next, since PR #397 merged as `22da752`. New for it: the app
+  lets a session clear itself on the owner's ask, which `session-rules`
+  says it cannot (issues/391 issuecomment-7992175261).
+- **The context alarm hook, asked by button, no answer yet.** Ben asked
+  for a trigger that prompts a session past 200K. The planner recommends
+  a hook in the session-dispatch plugin, for role sessions only; the
+  facts are on issues/391 (its last comment). On his yes: file the
+  ticket (it may replace #395). On no: his stock line stays.
+- **#390:** post the trimmed sizes there; it closes when the first
+  weekly report is on #396. The assistant proposes
+  2026-12-30 as the first due date.
+- **PR #372** (#111): a builder round runs on Ben's go, with the
+  planner's ruling (issues/111 issuecomment-7991520822) and the version
+  bump. Then two review passes, `reproof.py`, the dynasty planner's
+  read, Ben's word. The planner reads it against the ruling when asked.
+- **#373 (low):** PR #399 is open, `t373-stoptext`, under the #300 trial. #374
+  and #353 wait for PR #372.
 - **#392 (medium):** the queue CLI refuses an unreadable Options line;
-  the pane fails open. After PR #372 (one writer on the mod); dispatch
-  keeps Ben's go.
+  the pane fails open. After PR #372; dispatch keeps Ben's go.
 - **#395 (low, held behind PR #372):** the mod's context trigger to
-  200,000. Lift the hold when #372 merges; dispatch keeps Ben's go.
+  200,000. It fires for no desktop session until #351's build. Lift the
+  hold when #372 merges; dispatch keeps Ben's go.
 - **#396 (none):** the weekly sweep's record. The planner posts the
   assistant's counts there; a baseline up two weeks running goes to
   Ben by button.
-- **#217, the stale-copy gap:** closes when #397 merges.
-- **#376 (owner-led):** the manager counts each reviewer run's tokens;
-  after the first ten two-pass PRs, and the first ten role PRs reviewed,
-  the planner posts the counts on #376 and asks Ben again.
-- **#388 (medium, skills catalog):** vendor the `intent` plugin for
-  Dugout Standard. Dispatch keeps Ben's go.
-- **#389 (low):** `closeout.py --branches` also sweeps GitHub branches
-  of merged PRs. Dispatch keeps Ben's go (gate text); the first real
-  delete run is the manager's, on Ben's word after the merge.
+- **#376 (owner-led):** after the first ten two-pass PRs, and the first
+  ten role PRs reviewed, post the manager's token counts and ask Ben
+  again.
+- **#388 (medium, skills catalog)** and **#389 (low):** dispatch keeps
+  Ben's go; #389's first real delete run is on Ben's word.
 
 **Older items, as of 2026-11-29, still open.**
 
@@ -78,7 +75,7 @@ items below stand as of 2026-11-29 and are read through them.
    issuecomment-7255701228 and issuecomment-7256996684. It keeps Ben's
    word and carries the pane's `VERSION` bump (pull/352
    issuecomment-7258779062). The planner reads it when the manager asks.
-2. **#351's build (high): the way in and the claim.** Brief issues/351
+2. **#351's build (high, held on #398): the way in and the claim.** Brief issues/351
    issuecomment-7256996313 (Ben's round three: issuecomment-7256995875).
    Its PR closes #351, #354, #225 and #345. After the PRs for #111 and
    #334; Ben's go is the manager's to ask.
@@ -182,22 +179,19 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben, one Action in the queue file, unticked on 2026-12-23, with
-  Session: 7d72ea50-4439-4927-981a-8ebaf22d5b0c: Check the dynasty bot
-  reads GitHub with its new token (#204, by `/cap`). The two ticked
-  Actions leave the file at the manager's next state-back.
-- On Ben: he invokes `session-dispatch` in the manager's session
-  (cleared; its queue id is 89da42e4-cbad-40b2-a04b-4be66d9073d5). Until
-  then nothing is posted, dispatched or merged here.
-- Coming for Ben: his merge words on PR #383, PR #397 and PR #372; #379's plugin trim, which the assistant
-  asks; the goes for #351, #380, #388, #389, #392 and #395, and #389's
-  first delete run; the 2027-01-04 buttons (#300, #262).
-- On the manager: PR #397's review comment; PR #372's builder; #289's timing
-  table and #368's timings; the count of the ten briefs on #363. The
-  worktree of `docs/trial-again-300` (PR #387 merged) is left for its
-  closeout.
-- On the dynasty planner: its reads of PR #372 (at its new head) and of
-  #351's PR.
+- On Ben, nothing in the queue file. The `/cap` check (#204) moved to
+  the bot's next start (dynasty #604); the manager was asked to remove
+  its entry.
+- Coming for Ben: #398's design, in the dynasty planner's chat; 6a's
+  plan gate; the merge word on PR #372; #379's plugin trim, which the
+  assistant asks; the goes for #351, #380, #388, #389, #392 and #395,
+  and #389's first delete run; the 2027-01-04 buttons (#300, #262).
+- On the manager: PR #372's and #373's builders; #289's timing table
+  and #368's timings; the count of the ten briefs on #363; the closeout
+  of the worktrees of `docs/trial-again-300` (PR #387) and
+  `docs/clear-default-391` (PR #397), both merged.
+- On the dynasty planner: #398's one design; its reads of PR #372 (at
+  its new head) and of #351's PR.
 
 ### Peers
 
@@ -243,258 +237,8 @@ recovery-and-research.
 
 ### Decided since the last merged state PR
 
-- 2026-12-23, the planner's ruling on PR #372: the `parking.md`
-  paragraph and the two renames go in the PR, and a request is drawn as
-  brought only once its session has picked it up (issues/111
-  issuecomment-7991520822).
-- 2026-12-21, Ben by four buttons in the planner's chat: the plan gate
-  of the #391/#390/#393 text PR passed: Decided counts toward the
-  budgets, #391 point 4 left out, the start-up context read by the
-  weekly sweep, the plan approved (issues/391 issuecomment-7918435306);
-  PR #397 opened; #395 and #396 filed.
-- 2026-12-21, Ben by button in the planner's chat (#217): the weekly
-  sweep compares root's set-up copies with their sources, added to PR
-  #397 at `ef933c0` (issues/217 issuecomment-7918939471). B6 done
-  (dotclaude PR 18, `d81741c`).
-- 2026-12-21: PR #394 (#376) merged as `9033610` on Ben's word in the
-  manager's chat (the manager's report).
-- 2026-12-21, the planner: #393 is low, carried in the #390/#391 text
-  PR; the `--json` refusal is Dugout-Standard-App's to find
-  (issues/393 issuecomment-7917914385). PR #394 opened for #376.
-- 2026-12-21, the planner: PR #394's F1-F5 accepted and fixed at
-  `66408ef`; gate text in `tools-code-review` now includes `docs/adr/`,
-  `.github/workflows/` and `PROJECT-RULES.md`, per Ben's wording of
-  point 7 (pull/394 issuecomment-7918124975).
-- 2026-12-21: PRs #387, #386 and #381 merged as `92f5501`, `545d934`
-  and `99337a4`, on Ben's buttons in the manager's chat (pull/386
-  issuecomment-7915313303); #385 and #378 are closed. PR #377 (#346)
-  merged as `b29ac4e` on Ben's word (pull/377 issuecomment-7917689308,
-  the manager's report).
-- 2026-12-21, Ben by button in the planner's chat (#376): the plan gate
-  of Revision 3 passed, pass two of an auditor-listed PR is a fresh run
-  of the same auditor (issuecomment-7917534973).
-- 2026-12-21, Ben by button in the planner's chat (#376): review is
-  organised by the manager, plus four fixes (issuecomment-7916129520);
-  point 6, the reviewer is pinned to Opus (issuecomment-7916167652).
-- 2026-12-21, Ben by button in the planner's chat (#376): point 1, the
-  manager reconciles (issuecomment-7917123089); point 5, one merged
-  round (issuecomment-7917140731); point 8, the planner's reading of
-  what holds (issuecomment-7917345228).
-- 2026-12-21: #324 closed as done by PR #348 (`7bbe295`); #390's trim
-  sizes posted (issuecomment-7916991010).
-- 2026-12-21, Ben by button in the planner's chat: `closeout.py` sweeps
-  GitHub branches of merged PRs too (#389); standing sessions self-trim,
-  plus a weekly sweep (#390).
-- 2026-12-21, Ben in the planner's chat: a role session clears by
-  default, one compact at most (#391; it reverses #262's default,
-  issues/262 issuecomment-7916487562).
-- 2026-12-21, Ben by button in the planner's chat: #204's switch is
-  redone before the first builder (issues/204 issuecomment-7913104430);
-  done and checked the same day (issuecomment-7913489581).
-- 2026-12-21: R3 filed as #385; Ben's go for its dispatch, by the
-  manager's record on #385.
-- 2026-12-21, Ben by button in the planner's chat: the no-go trial runs
-  again (issues/300 issuecomment-7914573921); PR #387.
-- 2026-12-21, Ben by button: #317's re-measure takes a new window,
-  2026-12-21 to 2027-01-04 (issues/317 issuecomment-7914791072).
-- 2026-12-21, Ben by button: #262's re-measure takes the same window
-  (issues/262 issuecomment-7915005114).
-- 2026-12-21, Ben by button: #376 point 7, option 3
-  (issuecomment-7915792512); point 2, A (issuecomment-7915964317).
-- 2026-12-21, Ben by button: #217 B6, the set-up files are tracked in
-  dotclaude (issues/217 issuecomment-7915545188).
-
-- 2026-12-20, Ben in the planner's chat: the CI of this repository moves
-  to Python 3.15, so long as it causes no trouble on GitHub (R3; its
-  ticket will be the record).
-- 2026-12-20, Ben in the planner's chat: tools first, then dynasty; he
-  approved the plan for bringing the managers back. He asked for a
-  critical look at #204: the planner finds it still relevant and
-  recommends it before the first builder (R4). He has not answered yet.
-- 2026-11-29, Ben by button in the planner's chat: a PR that changes a
-  project's re-proof script keeps Ben's merge word, in every project
-  (#353).
-- 2026-11-29, the planner's rulings on PR #352: its changed test
-  fixtures are accepted; the pane's version lag stays until #262's
-  mod half; #348 merges before it (pull/352 issuecomment-7256280898).
-- 2026-11-29, Ben by button: the mod half of #262 is held and a
-  find-out goes first (#354; issues/262 issuecomment-7256525179).
-- 2026-11-29, Ben by button, twice (#349): a brief whose PR may change
-  the catalog says `venv: light`; a builder with a venv checks the
-  catalog by the allowed rebuild and `git diff CATALOG.md`; no
-  settings change (issues/349 issuecomment-7256616738 and
-  issuecomment-7256907934).
-- 2026-11-29, Ben by button, round two of #351's grill: the way in is
-  the start line with `/owner role <name>` as fallback; the ended
-  session's record is found by the claim; the transcript's first line
-  is not read (issues/351 issuecomment-7256674098). The planner's
-  ruling with it: `enroll` keeps a known role (issues/354
-  issuecomment-7256653378).
-- 2026-11-29, Ben by button, round three (issues/351
-  issuecomment-7256995875): the mod matches a start line by its shape
-  and reads the role's kind; one command, `/owner role <kind>`; three
-  kinds, with the assistant in and the consultant out, on a count of
-  sessions; the claim replaces the re-key inside one process, and
-  #225 and #345 close with the claim's PR.
-- 2026-11-29, Ben by button in the manager's chat, by the manager's
-  comment: #111 is dispatched right after PR #348 (issues/111
-  issuecomment-7256888190). The planner's ruling with it: #111 builds
-  `/owner role planner` (issuecomment-7256996684), and the order on
-  the mod's file is Next 7.
-- 2026-11-29: the short form of the preferences file is adopted
-  (issues/258 issuecomment-7256343386).
-- 2026-11-29: PR #355 merged as `89076d2` on Ben's word in the
-  manager's chat (the manager's report; the merge is on `main`).
-- 2026-11-29, Ben by button, twice (#220): the planner does the read
-  in place of a builder; the plugins stay on the folder path, and
-  #220 is closed (issues/220 issuecomment-7257430952 and
-  issuecomment-7257512890). The folder variable is documented from
-  version 2.1.280.
-- 2026-11-29, the planner's ruling: the order on the hook's file
-  (issues/295 issuecomment-7257522316); #200 is held.
-- 2026-11-29, Ben by button in the manager's chat, by the manager's
-  comment: for #295 the manager relays the advisory's rows to the
-  builder, and its tests may hold the inputs (issues/295
-  issuecomment-7257685576).
-- 2026-11-29: #356 filed from the dynasty planner's finding (a peer
-  missing from the agent list is not proof that its session ended).
-- 2026-11-29, the planner's ruling: #358 is `Tier: low` and keeps
-  three text findings for the planner's text PR; two find-outs are
-  split off as #359 and #360 (issues/358 issuecomment-7257972517).
-- 2026-11-29, Ben by button in the manager's chat, by the manager's
-  comment: #295's design is approved as posted, with Option 1, and
-  one more class is added to the ticket (issues/295
-  issuecomment-7257949311).
-- 2026-11-29, the personal-assistant's report of Ben's buttons in
-  its chat, posted by the planner as a report: the boards and
-  Featured (issues/357 issuecomment-7257979123).
-- 2026-11-29, Ben by button in the manager's chat, by the manager's
-  comment: the `web-fetch` subagent is an allowed route, with two
-  conditions (issues/359 issuecomment-7258054000).
-- 2026-11-29, Ben by button in the planner's chat, twice (#360):
-  first, find out more and weigh token cost, quality and safety;
-  then, on the find-out, measure one closeout and decide by it
-  (issues/360 issuecomment-7258149230).
-
-- 2026-11-29, Ben by button in the planner's chat (#363): both, in
-  order: the subagent line in the next ten briefs, and a stop check
-  in code (issues/363 issuecomment-7258333936).
-- 2026-11-29, the planner's ruling: #364 is `Tier: low`.
-- 2026-11-29, the personal-assistant's report of Ben's changed plan
-  for the boards, posted by the planner as a report (issues/357
-  issuecomment-7258357173); #365 and #366 filed from it.
-
-- 2026-11-29, Ben by button in the manager's chat, by the manager's
-  comment on PR #348: for that PR only, CI's pytest stands in for
-  the script's pytest item; the limit gets its own ticket (#368).
-  Also by the manager's report: Ben's go for #363's stop check and
-  for #365, both dispatched.
-
-- 2026-11-29, the planner's ruling on #289 step 1's finding
-  (issues/289 issuecomment-7258695744).
-- 2026-11-29, by the manager's report: PR #367 (#364) merged as
-  `8b73d98`; Ben's go for #368; Ben's button that the manager runs
-  #289's timings.
-- 2026-11-29, the planner's ruling on PR #352: the pane's `VERSION`
-  does not block the merge, #111's PR carries the bump, and the
-  planner's read holds at `3e11979` (pull/352
-  issuecomment-7258779062).
-- 2026-11-29, Ben by button in the planner's chat (#360): wait five
-  minutes, counted over five closeouts; the build only if a lock
-  outlasts the wait (issues/360 issuecomment-7258810101).
-- 2026-11-29, Ben by button in the planner's chat (#371): fix both
-  settings, the account's and the machine's, so commits carry the
-  noreply address.
-- 2026-11-29, Ben by button in the planner's chat (#357): milestones
-  now, by the planner's regroup (issues/357
-  issuecomment-7259066383).
-- 2026-11-29, by the manager's report: PR #369 merged as `d49e138`
-  on Ben's word in the manager's chat.
-- 2026-11-29, the planner's rulings: #373 and #374 are `Tier: low`,
-  #374 held behind PR #352; the reviewers' ticket read is proposed
-  as text and not ruled (issues/363 issuecomment-7259067509).
-- 2026-11-29: #371 closed, both settings confirmed (issues/371
-  issuecomment-7259107035). PR #370 (#365) merged as `e08795f`, by
-  the merge on `main`.
-- 2026-11-29, Ben by button in the planner's chat (#357): the boards
-  token stays as it is, and Ben sets the one grouping per board by
-  hand (issues/357 issuecomment-7259130338).
-- 2026-11-29: the medium brief for #360 is posted (issues/360
-  issuecomment-7259379668), and the manager dispatched it as
-  `t360-stalelock` on Ben's go (issuecomment-7259404808).
-- 2026-11-29, Ben by two buttons in the planner's chat (#356): the
-  rule text on finding a peer lands with the planner's text PR, not
-  in a PR of its own (issues/356 issuecomment-7259579694); and a
-  peer is found by live lookup in the app's session list, with no
-  address kept in a state file and no registry in the mod
-  (issuecomment-7259643554).
-- 2026-11-29: the cause of a role session's process ending is the
-  app's eviction under memory pressure, by the assistant's report,
-  two log lines checked by the planner (issues/356
-  issuecomment-7259671388). The rule text is unchanged by it.
-- 2026-11-29: PR #362 (#342) merged as `770bcb6`; #346's hold is
-  lifted (issues/346 issuecomment-7259766782). PR #375's review
-  found one blocking finding, sent to its builder by the manager.
-- 2026-11-29: #376 filed from the Dugout Standard planner's
-  hand-over (two review passes; `Tier: none`, owner-led). Ben by
-  button in the planner's chat: its design session runs first after
-  a clear of the planner's session.
-- 2026-11-29, the assistant's report of Ben's button in its chat:
-  a ticket filed from a map is linked as that map's sub-issue; no
-  map is invented; the milestone stays (issues/357
-  issuecomment-7259561413).
-- 2026-11-29, Ben by button in the planner's chat (#376): the
-  six-line reading of his words on the two review passes is right.
-  On point 3 he decided nothing and asked for research, the
-  planners' input and a critical analysis first (issues/376
-  issuecomment-7259958507).
-- 2026-11-29, Ben by button in the planner's chat (#378):
-  `closeout.py` sweeps the loose branches of merged PRs; the
-  planner's ruling with it: `Tier: medium`, held behind PR #375
-  (issues/378 issuecomment-7260117250).
-- 2026-11-29: PR #375 (#360) merged as `0f12748` on Ben's button in
-  the manager's chat, by the manager's report and the merge on
-  `main`; #378's hold is lifted. The stop hook ran in a builder's
-  background session, by the manager's report (issues/363
-  issuecomment-7260075935).
-- 2026-11-29, Ben by button in the planner's chat (#379): the first
-  draft advisory is full, and a second one holds new details of an
-  open gap from now on (issues/379, the planner's comment of that
-  day). #379 itself is the assistant's report, posted as a report.
-- 2026-11-29: Ben ticked the Action that puts the Dugout Standard
-  half of #323 on board 4 (issues/323 issuecomment-7260311491; the
-  manager's read-back is the comment after it).
-- 2026-11-29: the Dugout Standard planner's report of Ben's note on
-  a wave start raised as an Action, posted as a report and kept for
-  the planner's text PR (issues/358 issuecomment-7260196237).
-- 2026-11-29, Ben by button in the planner's chat (#378): the seven
-  odd local branches and the stray worktree of `owner-queue-060` are
-  deleted. Five done by the planner; three refused by the guard hook
-  and left to Ben's hand as an Action (issues/378
-  issuecomment-7260540501).
-- 2026-11-29, Ben by button in the planner's chat (#379): the
-  assistant's three reported choices on memory at dispatch are his,
-  ticketed now as #380 (issues/379 issuecomment-7260610181).
-- 2026-11-29, Ben by button in the planner's chat (#380): the
-  dispatch script refuses below the floor, with an override switch
-  that takes a reason and is passed only on his word; the brief is
-  with it (issues/380 issuecomment-7260678626).
-- 2026-11-29: Ben ticked the Action for the three leftover branches
-  (#378); read back, they are gone (issues/378
-  issuecomment-7260702095).
-- 2026-11-29, Ben in the planner's chat: a ticket now for the
-  update of the baseball handoff, not started; it is #382.
-- 2026-11-29, Ben by button in the planner's chat (#376, point 3):
-  floor plus line (issues/376 issuecomment-7260748356).
-- 2026-11-29, Ben by button in the planner's chat (#376, point 4):
-  the bypass is Ben's only and drops the second pass only
-  (issues/376 issuecomment-7260765570).
-- 2026-11-29: PR #352 merged as `f21d444` on Ben's word in the
-  manager's chat (read on GitHub); the planner lifted #353, #374
-  and #380, one comment on each.
-- 2026-11-29, Ben by button in the planner's chat (#376): keep
-  waiting for the dynasty planner's comment before the analysis
-  (issues/376 issuecomment-7260610791).
+- 2026-12-23, the planner: #351 is held until Ben answers the claim
+  question on #398 (issues/351 issuecomment-7992133756).
 
 ## Reference
 
