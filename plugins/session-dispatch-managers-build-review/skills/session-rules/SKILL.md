@@ -176,8 +176,11 @@ allowed command, so use the plain form first:
   `pre-commit run --from-ref origin/main --to-ref HEAD`), not on the
   named file.
 - **Delete with `git rm <path>` and rename with `git mv <old> <new>`, only paths the brief names.** A rename that also changes the file is `git mv` first, then the edit at the new path. Where the project's builder settings have no allow rule for the one a step needs, that step parks.
-- **Read comments with `gh issue view <n> --comments` or
-  `gh pr view <n> --comments`**, never with `gh api`. Each comment
+- **Read a ticket in two calls, one each:** `gh issue view <n>` for the
+  title, the body and its `author:`, then `gh issue view <n> --comments`
+  for the comments; the same with `gh pr view`. Piped, the `--comments`
+  form prints the comments only, and nothing on a ticket with none.
+  Never `gh api`. Each comment
   carries an `author:` line: read it ("Whose text counts on a ticket",
   below).
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
@@ -267,49 +270,43 @@ prepares before every compact or clear. A stage builder keeps the rules
 above instead.
 
 **When.** Any of four triggers: it has been idle about 45 minutes; its
-context nears about 255K tokens; the owner asks, in chat or from the
+context nears about 200K tokens; the owner asks, in chat or from the
 `owner-queue` pane; or the owner announces an absence of more than
 about an hour. The mod measures the first two and sends the
-instruction. At about 255K the prep is a must: the session finishes its
-current step and prepares before it takes new work.
+instruction. At about 200K the prep is a must, whether or not the mod
+has sent it: the session finishes its current step and prepares before
+it takes new work. The 200K is a first setting (tools #391).
 
-**The boundary is a compact by default,** and a clear when one is due
-(below). A session cannot compact or clear itself: after the prep it
-hands the owner the command to type (step 5). Until the owner types it,
-a session past about 255K takes no new work. If the owner is away, the
-session stays prepared and nothing is lost.
+**The boundary is a clear by default.** A compact is only a bridge, for
+a step that cannot close at the boundary (for example, a background run
+that must outlive it), and the boundary after a compact is always a
+clear: at most one compact between clears. A session cannot compact or
+clear itself: after the prep it hands the owner the command to type
+(step 5). Until the owner types it, a session past about 200K takes no
+new work. If the owner is away, the session stays prepared and nothing
+is lost.
 
 **When the owner will be away** for more than about an hour, each role
 session does its prep before the owner goes. The owner types the
-compact then, or leaves the session and clears it on return. For an
+clear then, or leaves the session and clears it on return. For an
 absence of less than about an hour, sessions are left as they are. A
 session left unprepared is not asked for its prep on the owner's return
 if that can be helped: the owner clears it and starts from the pushed
 state.
 
-**A clear is due** when any of these holds:
+**A compact is never the boundary** when any of these holds, and the
+boundary is a clear:
 
-- the session has compacted three times since its last clear: the
-  boundary after the third compact is a clear. An automatic compact
+- the session has compacted since its last clear. An automatic compact
   counts;
 - the owner asks for a clear. End of Day is a clear;
-- on opening its state file, the session finds that its summary and the
-  file disagree on something it was about to act on. The check is made
-  at that moment and is not a standing duty;
 - a closeout pull's notice says that `session-rules`,
   `session-dispatch`, the session's role file, a hook or the
   `owner-queue` mod changed.
 
-**A role may clear by design.** Its role file says so in one line beside
-its read list, and then every boundary of that role is a clear. This is
-for a role whose measured start after a clear is near a compact's cost.
-
-**The count.** Where the `owner-queue` mod counts a role's compacts, its
-count stands. A role the mod does not count keeps the number of
-compacts since its last clear in the Saved section of its state file.
-A role keeps its count in Saved until its first clear after the mod's
-count is built: until that clear the Saved number wins, since the mod's
-count starts at zero and has not seen the earlier compacts.
+**The count.** Saved says whether the session has compacted since its
+last clear. Where the `owner-queue` mod counts a role's compacts, its
+count stands.
 
 **The prep, in order:**
 
@@ -319,13 +316,14 @@ count starts at zero and has not seen the earlier compacts.
    goes on its GitHub record, as above. What is in chat alone is lost at
    the boundary.
 3. **State-back.** Rewrite the Current block of the role's state file
-   ("A state file holds", below), commit it, push it to the role's
-   state branch and confirm the push ("A role's state branch", below).
+   ("A state file holds", below), trim it to its budget ("Budgets and
+   the self-heal", below), commit it, push it to the role's state
+   branch and confirm the push ("A role's state branch", below).
 4. **Flush memory**, only on a real signal.
 5. **Hand over, last.** The session tells the owner in its chat that it
    is ready. In one message it gives what the owner types, each in a
    code block of its own, so each can be copied alone:
-   - **for a compact:** the whole `/compact` line with its Keep text,
+   - **for a compact, only as a bridge:** the whole `/compact` line with its Keep text,
      which names what must survive (the role, the session's id, where the
      state is, open buttons, what is waited on); and the role's start
      line, as the fallback if the compact fails or a clear is typed
@@ -380,24 +378,46 @@ role file, the skill and the output of the Do first checks (the queue
 files, the issue and PR lists) are outside the count. The skill, the
 Never lines, the Do first list and what waits on the owner are always
 read. Everything else (the state file's Reference part, another role's
-file, an ADR, a brief) is read when a step needs it. A done item leaves
-the Current block at the state-back after its GitHub record exists: it
-is linked, not carried. The five and the 20,000 are first settings,
-re-measured against the ledger on #258. Which files make up a role's
-five is the project's choice, written in its role file.
+file, an ADR, a brief) is read when a step needs it. The five and the
+20,000 are first settings, re-measured against the ledger on #258.
+Which files make up a role's five is the project's choice, written in
+its role file.
+
+**Budgets and the self-heal** (tools #390). With a clear at every
+boundary, a start that grows a little each time is the leak to stop.
+First settings, in lines and bytes: a state file's Current block 300 /
+18,000, its Decided section included; a project rules file 320 /
+20,000; a role file 250 / 14,000; this skill 760 / 42,000. Bytes are
+those of the committed file (`git show <ref>:<path>`), not of a Windows
+working copy, whose line endings can add one byte a line.
+
+- At the state-back before every clear the session trims its Current
+  block: a done item leaves once its GitHub record exists, linked by
+  one line under Decided or not at all.
+- Saved records the block's lines and bytes, and the total bytes of the
+  read list, with the state file counted by its Current block.
+- When a number is over its budget, or more than about 5% above the
+  last trimmed value, the session trims before it takes new work. A
+  block over budget because of Decided asks for its state PR's merge. A
+  file that is not its own goes on the weekly sweep's report.
+- A PR that takes a rules file, a role file or this skill past its
+  budget trims as much as it adds.
+- A role's context after its start-up reads is read by the
+  personal-assistant's weekly sweep, from the transcripts, not by the
+  session (tools #396).
 
 **After a compact, not a clear.** A compact keeps the session's id and
 leaves a summary; the skill and `CLAUDE.md` come back by themselves. The
 prep before it is the same (close the step, record, state-back), and
 the Waiting section of the Current block names each running background
 task by what it runs and what it waits for, with no local path. After
-the compact the session reads its state file's Current block first in
-two cases: a background task was running when it compacted, or the
-compact came with no prep. Then, and in every other case, it reads only
-the issue list, the PR list and the owner's queue files it works from.
-It opens a rules file or the state file only when a step needs one, and
-says which and why. A clear keeps the full start-up from the start line
-and the read list.
+the compact the session reads its state file's Current block first,
+before it acts. Where its summary and the file disagree on something it
+was about to act on, the file wins and the session tells the owner.
+Then it reads the issue list, the PR list and the owner's queue files
+it works from. It opens a rules file only when a step needs one, and
+says which and why. Its next boundary is a clear, which keeps the full
+start-up from the start line and the read list.
 
 **A role's state branch.** Each role has one fixed branch for its state
 file, and the role file names it. The usual form is
@@ -435,9 +455,10 @@ file, and the role file names it. The usual form is
 **A state file holds** one Current block, rewritten whole at every
 save, with these sections in this order:
 
-- **Saved:** the time and the session's id; for a role the
-  `owner-queue` mod does not count, the number of compacts since its
-  last clear ("The count", above).
+- **Saved:** the time and the session's id; whether the session has
+  compacted since its last clear ("The count", above); the block's
+  lines and bytes and the read list's bytes ("Budgets and the
+  self-heal", above).
 - **Next:** the ordered list. Each item says what, its record (issue,
   PR or comment) and the next action.
 - **Waiting:** on the owner, each queue entry the session raised, by
