@@ -388,6 +388,29 @@ test('a Session field is read as the parser reads it: a space before the colon, 
   expect(toasts.filter(one => one.includes('still name'))).toHaveLength(0)
 })
 
+test('a block straight after a bare Session line names no id, as the parser reads it (F7 of #121)', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Block after the field
+- Session:
+${FENCE}
+example
+${FENCE}
+session-1
+`
+  const files = new Map([[OWN, text]])
+  const ids = { now: 'session-1' }
+  const { toasts } = world(on, files, ids)
+
+  await $.session.end(ENDED)
+  ids.now = 'session-2'
+  await $.command.run({ command: 'owner', args: '' })
+
+  expect(files.get(OWN)).toBe(text)
+  expect(toasts.filter(one => one.startsWith('Re-keyed'))).toHaveLength(0)
+  expect(toasts.filter(one => one.includes('still name'))).toHaveLength(0)
+})
+
 test('a failed write says the re-key stopped part way, once', async ($, on) => {
   const files = new Map([[OWN, OWN_FILE]])
   const ids = { now: 'session-1', isFailing: false }
