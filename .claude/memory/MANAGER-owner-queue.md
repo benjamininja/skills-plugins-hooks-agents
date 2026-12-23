@@ -24,7 +24,7 @@ This file stands in for `MANAGER.md` in that read list.
 2026-12-23, by session a7b20232-f302-4f52-8825-0f0e11df6df9, named
 **tools-owner-queue-manager**, after #111 closed. Compacts
 since the last clear: 0. Ben invoked `session-dispatch` in this session.
-Sizes: this block 106 lines, 4746 bytes (budget 300 / 18,000); the read
+Sizes: this block 106 lines, 4795 bytes (budget 300 / 18,000); the read
 list was 29055 bytes on 2026-12-23, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at `d135029`
@@ -47,10 +47,10 @@ check holds in full.
    also closes #354, #225 and #345. Then **#262**'s half in the mod.
 4. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`.
-5. **`/owner role planner`,** typed by Ben in tools-planner's and
-   dff-planner's chats; both were launched after 2026-12-23 15:25 UTC, so
-   both run mod 0.13.0. Given to Ben in this chat on 2026-12-23. Again
-   after each clear, until #351.
+5. **`/owner role planner`:** dff-planner is registered (2026-12-23 15:50
+   UTC). tools-planner was not in the mod's store at 16:08 UTC, though Ben
+   said both are typed; its session was in a turn. Look again at the next
+   event. Again after each clear, until #351.
 6. Not ordered: #411 (the ten advisories of PR #372; the planner is asked
    for a tier and a place), #147, #202, #226, #229, #234. #395 closes if
    #400's hook passes its desktop check, which tools-builder-manager makes.
@@ -58,7 +58,7 @@ check holds in full.
 
 ### Waiting
 
-- On Ben: `/owner role planner` in two chats (Next 5); no queue entry and
+- On Ben: `/owner role planner` in tools-planner, if it did not take (Next 5); no queue entry and
   no open button of this lane.
 - On the builder `t142-writeguard`: the PR for #142 (Next 1).
 - On the planner: the rule text for "CI for good" and #368's future
