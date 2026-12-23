@@ -948,6 +948,30 @@ def test_a_stored_model_with_the_no_replies_text_prints_other(tmp_path, capsys):
     assert usage.short_model(None) == usage.NO_REPLIES
 
 
+def test_short_model_prints_a_name_of_the_shape_even_a_later_version():
+    # #402: by shape, not from a list
+    for m in ("claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5", "claude-opus-6",
+              "claude-fable-5-2"):
+        assert usage.short_model(m) == m[len("claude-"):]
+
+
+def test_short_model_prints_other_for_anything_off_the_shape():
+    for m in ("claude-" + PLANT, "claude-mystery-5-5", "x claude-opus-5-6", "claude-opus-5-6 x",
+              "claude-opus-5-6\nx", "claude-opus-5-6\n", "claude-opus-123", "claude-opus-5-123",
+              "claude-opus-5-5-20261201", "claude-opus-\u0665", ""):
+        assert usage.short_model(m) == "other"
+    assert usage.short_model(5) == "other"
+
+
+def test_the_off_shape_models_print_other_with_their_count(tmp_path, capsys):
+    p = write(tmp_path / "s.jsonl", [
+        user(PROMPT, T(21)),
+        reply("a", T(21), model="claude-opus-5-6"), reply("b", T(21), model="claude-opus-123"),
+        reply("c", T(21), model="claude-opus-5-6\nx")])
+    out = run(capsys, "turns", str(p))
+    assert "model opus-5-6" in out and "claude-opus-123" not in out
+
+
 def test_reads_prints_only_a_known_extension(tmp_path, capsys):
     # F1 of #319: an extension not on the list prints as other, never as itself
     p = write(tmp_path / "s.jsonl", [
