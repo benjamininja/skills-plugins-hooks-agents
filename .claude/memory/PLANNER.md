@@ -19,29 +19,29 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 16:34 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
-Compacts since its last clear: 1 (automatic, 16:04 UTC). The boundary is
-a clear. The Current block is 299 lines and 17484 bytes (budget 300 / 18,000).
+2026-12-23, 16:36 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
+Compacts since its last clear: 2 (automatic, 16:04 and 16:34 UTC). The
+boundary is a clear. The Current block is 299 lines and 17503 bytes (budget 300 / 18,000).
 
 ### Next
 
 **After the rebuild (2026-12-20 on).** These come first; the older
 items below stand as of 2026-11-29 and are read through them.
 
-- **First, with Ben: a session must notice a command he typed and make room
-  for it.** That is the session's work, not his. This planner ran on for
-  about 17 minutes over his `/owner role planner`. A waiting command may
-  leave a trace a hook can read, but few do (#417, "Found after Ben's
-  answer"): settle that first, then ask him by button whether #416 takes it
-  in. Widen nothing he approved without his word.
-- **Then #417's text PR, approved ("Short first turn"):** the text is on the
-  ticket. Version 0.9.2, as in PR #412; one bump after that merges. Document
-  review, then Ben's merge word.
+- **First, #417's text PR, approved by Ben ("Short first turn"):** the text
+  is on the ticket. Version 0.9.2, as in PR #412; one bump after that
+  merges. Document review, then Ben's merge word.
+- **Beside it: a session must notice a command Ben typed and make room for
+  it.** That is the session's work, not his. This planner ran on for about
+  17 minutes over his `/owner role planner`. A waiting command may leave a
+  trace a hook can read, but few do (#417, "Found after Ben's answer"):
+  settle that, then ask him by button whether #416 takes it in. Widen
+  nothing he approved without his word.
 - **#416 (medium), the alarm after every step:** Ben's go is on it. Tell the
   tools manager in one line after its restart.
-- **Ben's two hand steps** (given in chat): `autoCompactWindow` to 400000,
-  and the app's Browser tools switch off (#405). Check both at the start; an
-  open one goes to the tools manager as an Action.
+- **Ben's two hand steps** (in chat, open at the save): `autoCompactWindow`
+  to 400000, and the app's Browser tools switch off (#405). Check both at
+  the start; an open one goes to the tools manager as an Action.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`,
   two messages from other sessions that are not ruled on yet.
 - **Ben's order, typed on 2026-12-23 after the compact:** the intent skills
@@ -254,8 +254,8 @@ This file holds names only. A name missing from the agent list is not
 proof that its session has ended (#356).
 
 Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager,
- personal-assistant,
-dff-planner, dff-builder-manager, dugout-standard-planner,
+personal-assistant, dff-planner,
+dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 dugout-standard-builder-manager, recovery-and-research.
 
