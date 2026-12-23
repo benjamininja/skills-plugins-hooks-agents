@@ -21,26 +21,25 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session 24454e4b-01d3-4298-b6aa-e88ceae9df3c, named
-**tools-owner-queue-manager**. Compacts since the last clear: 0. Saved at
-the prep for a clear, on the context alarm (past 215K tokens). Ben invoked
-`session-dispatch` here; after the clear he types it again. Sizes: this
-block 108 lines, 4984 bytes (budget 300 / 18,000); the read list 29055 bytes,
-`CLAUDE.md` and the role file not counted.
+2026-12-23, by session db1990f3-e59e-4b90-bdef-d5f634443d29, named
+**tools-owner-queue-manager**, just after its start from a clear. Compacts
+since the last clear: 0. **Ben has not yet invoked `session-dispatch` in
+it**, so it reads only: no dispatch, re-proof, merge or closeout. Sizes:
+this block 110 lines, 5128 bytes (budget 300 / 18,000); the read list was
+29055 bytes at the save before this one, not measured again.
 
 `origin/main`, the main checkout and the live clone are level at `cf60e83`
 (PR #372), and `main`'s CI there is green (run 51367702314). Start check
-(role file, Start 7): all of it holds but the command, which a clear takes
-away.
+(role file, Start 7): all of it holds but the command.
 
 ### Next
 
-1. **#374** (low): builder `t374-placeholder` is running (record: issues/374
-   issuecomment-7998356154). **Look first** at the PR list and that builder;
-   its message may not have arrived across the clear. Its PR changes a
-   plugin: code review, CI, the plugin test on a head that holds `main`,
-   `check-in-hygiene`, the catalog check, then Ben's merge word by button.
-   No full local run ("CI for good", issues/368 issuecomment-7997624638).
+1. **#374** (low): **PR #413 is open** at `7deb533`, from `cf60e83`. Ubuntu
+   and the catalog check passed there; the Windows shards were still running
+   at this save, and the builder's green message had not come. After Ben's
+   command: code review, CI, the plugin test on a head that holds `main`,
+   `check-in-hygiene`, then Ben's merge word by button. No full local run
+   ("CI for good", issues/368 issuecomment-7997624638).
 2. **#142** (medium): next on `register.tsx`. Ask Ben for the go by button,
    then dispatch as `t142-writeguard`; the brief is whole at issues/142
    issuecomment-7998356177 (write it to a file again, with no quote marks
@@ -71,8 +70,9 @@ away.
 
 ### Waiting
 
-- On Ben: nothing in the queue. The go for #142 is asked after the clear.
-- On the builder: #374's PR.
+- On Ben: the `session-dispatch` command in this session, then the go for
+  #142 by button. Nothing in the queue.
+- On the builder: #374's green message.
 - On the planner: the rule text for "CI for good" and #368's future
   (issues/368 issuecomment-7997624638); #411's tier and place; #295 planned
   again. All sent on 2026-12-23.
@@ -85,7 +85,8 @@ away.
 |---|---|---|---|---|
 | `t374-placeholder` | 499af2d5-8f26-4fef-9743-3a2f22d51405 | #374 | low, cap 30 | `cf60e83` |
 
-No PR of the lane is open. `t111-askplanner` is closed out (worktree, branch
+One open PR of the lane: #413 (#374) at `7deb533`, waiting at CI and the
+code review. `t111-askplanner` is closed out (worktree, branch
 and session removed).
 
 Worktrees (`closeout.py --list`, 2026-12-23): merged and still there 0,
@@ -102,8 +103,9 @@ Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
 file; queue id 28056c53-3643-4be2-8673-5809a4bad9ae), tools-planner,
 dff-planner, dff-builder-manager, personal-assistant,
-recovery-and-research. After the clear, send tools-builder-manager and
-tools-planner this session's new queue id.
+recovery-and-research. This session's queue id went to
+tools-builder-manager, dff-planner and dff-builder-manager by message, and
+to tools-planner by the session's report.
 
 ### Reads and checks due
 
