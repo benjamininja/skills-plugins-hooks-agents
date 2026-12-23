@@ -19,16 +19,19 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-23, 16:38 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
+2026-12-23, 16:40 UTC, by session 104523e3-a6e8-4e95-a1a8-8aad38df13e8.
 Compacts since its last clear: 2 (automatic, 16:04 and 16:34 UTC). The
-boundary is a clear. The Current block is 299 lines and 17573 bytes (budget 300 / 18,000).
+boundary is a clear. The Current block is 299 lines and 17655 bytes (budget 300 / 18,000).
 
 ### Next
 
-**After the rebuild (2026-12-20 on).** These come first; the older
-items below stand as of 2026-11-29 and are read through them.
+**Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First, the trial clear of tools-builder-manager** ("Beside it", below).
+- **At the start:** if `/owner role planner` has not run since the clear,
+  end the turn at this line so that it can (#405 issuecomment-8000365536).
+- **First, one button to Ben:** he took back the dynasty planner's self-clear
+  (same record). Does that hold for this planner too, and does the trial
+  clear of tools-builder-manager ("Beside it", below) still stand?
 - **Then #417's text PR, approved by Ben ("Short first turn"):** the text
   is on the ticket. Version 0.9.2, as in PR #412; one bump after that
   merges. Document review, then Ben's merge word.
@@ -90,16 +93,19 @@ items below stand as of 2026-11-29 and are read through them.
   floor for opening a manager is 7 GB available.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **The trial is due:** tools-builder-manager is ready (`195f73b`) and
-    takes no new work, unless Ben has cleared it himself. Check the head,
-    clear it with the app's clear tool (refused while it is pinned, open on
-    screen or busy), send its start line, check its size, read list and
-    builders, post on #391 (issuecomment-7993601784). Ben's word carries
-    over. tools-owner-queue-manager is ready too (`c96275f`).
+  - **The trial, once Ben has said so:** tools-builder-manager is ready
+    (`195f73b`) and takes no new work, unless he has cleared it himself.
+    Check the head, clear it with the app's clear tool (refused while it is
+    pinned, open on screen or busy), send its start line in the same step,
+    check its size, read list and builders, post on #391
+    (issuecomment-7993601784). tools-owner-queue-manager is ready too
+    (`c96275f`).
   - **#404 (owner-led): the rule PR,** after the trial and #401, ahead of
-    6a. It also needs two lines by Ben's hand: in his preferences file (he
-    types every compact and clear) and in his root `CLAUDE.md` (it says to
-    compact at a seam; #410's facts).
+    6a. Held in it: rule 2's planner that clears itself (the button above).
+    To solve there: another session's message can reach a cleared chat before
+    the start line. Two lines by Ben's hand: his preferences file (he types
+    every compact and clear) and his root `CLAUDE.md` (compact at a seam;
+    #410's facts).
 - **Start-up size:** Ben set a ceiling of 90K at a role's first reply
   (#396, 2026-12-23). The rule line goes in #404's PR; the assistant has it
   for the report due 2026-12-30.
@@ -118,16 +124,14 @@ items below stand as of 2026-11-29 and are read through them.
 - **#390:** answer the assistant's five findings, a ticket or "rejected"
   each (issuecomment-7998097579). Post the trimmed sizes there; it closes
   when the first weekly report is on #396 (proposed for 2026-12-30).
-- **#395 (low, held on #400):** closed as not needed if #400's hook works.
 - **#396 (none):** the weekly sweep's record. The planner posts the
   assistant's counts there; a baseline up two weeks running goes to
   Ben by button.
 - **#376 (owner-led):** after the first ten two-pass PRs, and the first
   ten role PRs reviewed, post the manager's token counts and ask Ben
   again.
-- **#380 and #389** have Ben's go (issues/380 issuecomment-7993340071,
-  issues/389 issuecomment-7993340889); #389's first real delete run is on
-  Ben's word.
+- **#389** has Ben's go (issues/389 issuecomment-7993340889); its first real
+  delete run is on Ben's word.
 
 **Older items, as of 2026-11-29, still open.**
 
@@ -255,9 +259,8 @@ This file holds names only. A name missing from the agent list is not
 proof that its session has ended (#356).
 
 Open on 2026-12-23: tools-builder-manager, tools-owner-queue-manager,
-personal-assistant, dff-planner, dff-builder-manager, dugout-standard-planner,
-dugout-standard-app-manager, dugout-standard-docs-manager,
-dugout-standard-builder-manager, recovery-and-research.
+personal-assistant, dff-planner, dff-builder-manager, recovery-and-research,
+dugout-standard-planner, -app-manager, -docs-manager, -builder-manager.
 
 ### Reads and checks due
 
@@ -307,12 +310,9 @@ dugout-standard-builder-manager, recovery-and-research.
   `session-dispatch` word carries over, builders included, both messages
   on the session card (#405).
 - 2026-12-23, Ben: exact models per builder tier, held (#403).
-- 2026-12-23, the planner: #334 moves behind #351 and #262's half
-  (issues/351 issuecomment-7993602965).
-- 2026-12-23, the planner: #142 goes ahead of #334 and #351 on the
-  mod's file, at medium (issues/142 issuecomment-7992536192).
-- 2026-12-23, the planner: #232 is absorbed by #401 (issues/232
-  issuecomment-7992536977).
+- 2026-12-23, the planner: the order on the mod's file (issues/142
+  issuecomment-7992536192, issues/351 issuecomment-7993602965); #232 is
+  absorbed by #401 (issues/232 issuecomment-7992536977).
 
 ## Reference
 
