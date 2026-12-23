@@ -8,13 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 12:12 local time, by session
+2026-12-23, about 12:35 local time, by session
 c9c663f4-bc5d-400a-bdab-8a25f152435f, named **tools-builder-manager**,
-after PR #414's merge. Compacts since the last clear: 0. Ben invoked
-`session-dispatch` in this session. The queue id went to
+at its prep for **a clear** (the context alarm: about 218,400 tokens).
+Compacts since the last clear: 0. After the clear Ben
+invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 173 lines and 8932 bytes (budget 300 / 18,000).
+Sizes: this block 180 lines and 9553 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `be32eef` (PR #414; session-dispatch plugin 0.9.4). Start
@@ -30,28 +31,28 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main` at `be32eef` (run 51402744306): read its result before
-   the next merge.
+0. CI on `main` passed at `be32eef`.
 1. **#380:** post the memory figure at each of the first ten dispatches;
    1 of 10 is posted (issues/380 issuecomment-8003507934). The floors are
    tuned once from the ten. A refusal under `-Apply` is still to be seen.
-2. **#420** (low, builder t420-alarm): the alarm's texts and the compact's
-   Keep text, version 0.9.5; it was told to take `main` in. Next, at its
-   report: the full review at low, the re-proof, Ben's merge word (a
-   hook). After the merge, one automatic compact recorded on the ticket.
-   Then **PR #421** (the planner's, #404) at `484c525`: its document
-   review is posted, nothing blocking (pull/421 issuecomment-8003236566).
-   It merges after #420, on Ben's word at its head then, with version
-   0.9.6.
-3. **#389** (low, builder t389-sweep), version 0.9.7, after #420 and
+2. **PR #422 (#420)**, version 0.9.5: its Windows check failed on one test
+   that pins the plugin version (tests/test_session_dispatch.py). The
+   builder has the manager's word for that one line (issues/420
+   issuecomment-8004113039). At its report: the full review at low, the
+   re-proof, Ben's merge word (a hook), and the planner is told on the PR
+   of the added file. After the merge, one automatic compact recorded on
+   the ticket. Then **PR #421** (the planner's, #404) at `12702b4`,
+   version 0.9.6: the planner takes `main` in after #422 and rules the pin
+   (pull/421 issuecomment-8004112988); then Ben's word at that head.
+3. **PR #424 (#389)** (low, builder t389-sweep), version 0.9.7, after #420 and
    PR #421. At its report: the review, the re-proof with the dry run of
    `--branches` on this repository (the manager runs it and posts the
    count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
-4. **#289's timing table:** twenty runs each, median and worst, as listed
-   at issues/289 issuecomment-7258662792, with the two rows of
-   issuecomment-7258695744; at a time when no builder is testing. At 09:19
-   a dynasty builder was testing and the processor was at 62%.
+4. **#289's timing table,** first on the hook's file by Ben's button
+   (issues/289 issuecomment-8003962330): the busy timing first, then a
+   quiet one when no builder is testing. The planner rules the route from
+   the table.
 5. **#368 is not dispatched** before the Tools planner's answer
    (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
    ends the full local run on owner-queue PRs.
@@ -73,8 +74,14 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing in the queue.
-- On the planner: #368's answer; the reviewer-limits text (issues/363
+- On Ben: one Action, the planner's: "Two numbers in the user settings
+  file: the git guard's limit and the automatic compact" (Session
+  a298d79a-a7da-48ad-8fd1-0035cea9c06e, the planner's id before its clear;
+  re-key it when the planner sends its new id).
+- On the planner: the version pin (PR #421); #363's two points
+  (the manager's comment of 2026-12-23: the stop check passes
+  uncommitted work); until then a brief carries the subagent line of
+  issues/363 issuecomment-7258333936; #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge. #363's count is posted (issues/363 issuecomment-7998154262).
@@ -83,7 +90,7 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PR #421 (Next 2). Two builders, dispatched 2026-12-23:
+PRs #422 and #421 (Next 2) and #424 (Next 3). Two builders, dispatched 2026-12-23:
 
 - **t420-alarm,** #420, low, from `27eb7a1`, session
   698027d5-5ab1-4377-b81d-14f376c27d71.
