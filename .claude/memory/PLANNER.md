@@ -21,7 +21,7 @@ rebuild" under Next first: it overrides the older items.
 
 2026-12-23, by session 1879b62d-402f-4644-b9c1-0ce2775d11de, past the
 215K line. No compact since its last clear; the boundary is a clear.
-The Current block is 300 lines and 17409 bytes (budget 300 / 18,000).
+The Current block is 300 lines and 17436 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -106,10 +106,10 @@ items below stand as of 2026-11-29 and are read through them.
 - **#400 (medium): the context alarm hook:** PR #406 is merged. Ruling of
   2026-12-23: issues/400 issuecomment-7993602414. When its desktop check
   passes: close #395 and take the context trigger out of #351's brief.
-- **#390:** post the trimmed sizes there; it closes when the first
-  weekly report is on #396. The assistant proposes
-  2026-12-30 as the first due date.
-- **#374 and #353** wait for PR #372. #373 is done (PR #399, `505169e`).
+- **#390:** answer the assistant's five findings, a ticket or "rejected"
+  each (issuecomment-7998097579). Post the trimmed sizes there; it closes
+  when the first weekly report is on #396 (proposed for 2026-12-30).
+- **#374 and #353** wait for PR #372.
 - **#395 (low, held on #400):** closed as not needed if #400's hook works.
 - **#396 (none):** the weekly sweep's record. The planner posts the
   assistant's counts there; a baseline up two weeks running goes to
