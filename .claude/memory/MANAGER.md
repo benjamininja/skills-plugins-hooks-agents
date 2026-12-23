@@ -15,8 +15,8 @@ Compacts since the last clear: 0. After the clear Ben
 invokes `session-dispatch` again, and the new queue id goes to
 dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session.
-Sizes: this block 194 lines and 10508 bytes (budget 300 / 18,000);
-the read list about 40523 bytes with it and `CLAUDE.md`, the skill and the role
+Sizes: this block 195 lines and 10580 bytes (budget 300 / 18,000);
+the read list about 40595 bytes with it and `CLAUDE.md`, the skill and the role
 file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
@@ -54,13 +54,12 @@ closeout pull (#407 has the rules).
    count line), Ben's merge word. The first real sweep on GitHub keeps
    his word (issues/389 issuecomment-8003508087).
 4. **#289, step 2** (tier high), the next work on the guard hook's file.
-   The route and the brief: issues/289 issuecomment-8005418659. **Ben's go
-   is given** (issues/289 issuecomment-8005499047), on one condition: the
-   planner first rules how the builder sets the test switch (proposed
-   there: a pytest option in tests/conftest.py). The planner places it after
-   PR #421 (its message of 2026-12-23). Then dispatch as
-   `t289-starts`, with the two additions that comment names; the dry run
-   passed. At re-proof the manager runs the whole test file with the switch
+   The brief, corrected in place: issues/289 issuecomment-8005418659.
+   **Ben's go is given** (issues/289 issuecomment-8005499047) and its one
+   condition is met: the planner took the pytest option --guard-baseline
+   into the brief. The planner places it after PR #421. Dispatch as
+   `t289-starts`, with the two additions Ben's-go comment names; dry run
+   first. At re-proof the manager runs the whole test file with the switch
    set, and the timing rows on a busy machine. The quiet table is not
    needed. Two review passes (tier high).
 5. **#368 is not dispatched** before the Tools planner's answer
@@ -88,7 +87,8 @@ closeout pull (#407 has the rules).
   10acadfb-2a40-4f15-b67c-307671c8ff70): "Two numbers in the user settings
   file: the git guard's limit and the automatic compact" and "Turn off the
   Claude app's Browser tools switch".
-- On the planner: the switch in #289's brief (Next 4); #425's tier;
+- On the planner (tools-planner was about to be cleared at this prep, so
+  ask the new one whether it saw the #421 message): #425's tier;
   PR #421 with `main` taken in; #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936);
@@ -124,7 +124,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-542a76d7-c3fa-4736-94c3-6103c2ae4ffe since its last clear), dff-planner,
+6d372e7e-138b-4383-a014-86ee7e8958d8 since its last clear), dff-planner,
 dff-builder-manager, dff-app-manager, dff-etl-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
@@ -154,8 +154,8 @@ personal-assistant, recovery-and-research.
 ### Decided since the last merged state PR
 
 - 2026-12-23, Ben by button here: PR #422 merged at `d639808` (`fd743b0`;
-  pull/422 issuecomment-8005498375); the go for #289's step 2, on one
-  condition (Next 4).
+  pull/422 issuecomment-8005498375); the go for #289's step 2, its
+  condition met (Next 4).
 - 2026-12-23, Ben by button here: PR #414 merged at `697ba56` (`be32eef`;
   pull/414 issuecomment-8003450456).
 - 2026-12-23, Ben by button here: PR #419 merged at `80c58f1` (`27eb7a1`;
