@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 09:52 local time, by session
+2026-12-23, about 09:53 local time, by session
 28056c53-3643-4be2-8673-5809a4bad9ae, named **tools-builder-manager**,
 started from a clear at 09:30. Compacts since the last clear: 0.
 **Ben invoked `session-dispatch` in it** at about 09:32. Its queue id went to
@@ -37,15 +37,17 @@ closeout pull (#407 has the rules).
    dynasty planner's read, due after its clear, then Ben's merge word by
    button.
    **PR #414 (#380)** at `2efa674`: two cold review passes (931 lines)
-   started at 09:52. Next: one merged list on the PR, the builder's green
+   started at 09:50. Next: one merged list on the PR, the builder's green
    message, the reads of the dynasty and the Dugout planner (ask once the
    review is clear), the re-proof, Ben's merge word. Both PRs change the two
    skills, the README, the version line and `tests/test_session_dispatch.py`:
    the second to merge takes `main` in.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** (medium) is running (In flight). It parks twice: an Action for
-   Ben (the vendor tool's `--apply`), then the Decision after the audit.
+4. **#388** (medium) is running (In flight). Parked on Ben's Action in the
+   queue (the vendor tool's `--apply`; issues/388 issuecomment-7999015628).
+   When it ran: message t388-intent to go on with step 3. Then the Decision
+   after the audit.
    After its merge: an Action for `tools/relink_live.ps1`, and the commit to
    the Dugout and the dynasty planner.
 5. **#289's timing table:** twenty runs each, median and worst, as listed
@@ -69,7 +71,13 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing, in the queue or by button.
+- On Ben, in the queue: the Action "#388: download the five intent skills
+  into the builder's worktree", `Session:`
+  28056c53-3643-4be2-8673-5809a4bad9ae.
+- **A clear is due** (context alarm at 224,197 tokens, 09:51). It waits only
+  for the two review passes on PR #414, which end with the session: post
+  their one list, then hand over. No new work before the clear. If the
+  clear came first, start both passes again.
 - On the planner: #368's answer; the reviewer-limits text (issues/363
   issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
