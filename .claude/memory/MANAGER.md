@@ -13,9 +13,9 @@ this file is state. History is git's.
 invoked `session-dispatch` in this session on 2026-12-23, after the
 clear; after the next clear he invokes it again. dff-planner and
 dff-builder-manager have this queue id by message, tools-planner by this
-session's report. Saved while work goes on, not at a prep.
-Sizes: this block 172 lines, 9100 bytes (budget 300 / 18,000);
-the read list 37785 bytes at the last prep.
+session's report. Saved at a prep for **a clear**.
+Sizes: this block 176 lines, 9270 bytes (budget 300 / 18,000);
+the read list 39439 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -24,37 +24,39 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high), head `0ff94d6`: no blocking finding is
-   open; F10's fix is checked and closed (pull/372
-   issuecomment-7993570257), `check-in-hygiene` passed there, and CI is
-   green with merge state `CLEAN`. Left:
-   the full `tools/reproof.py` from the live clone
-   (the dynasty manager said its side is free on 2026-12-23 and wants a
-   notice at the end; it starts when the test run of #400's builder has
-   ended), then Ben's merge word. The dynasty planner's read is in: no
-   breach (issuecomment-7993687967); a head changed only for a review
-   finding needs no second read. After the merge: the notice gives Ben
-   `/owner role planner` to type in each planner's chat, now and after
-   each clear until #351; Ben makes one live press of Bring to chat, and
-   its result goes on #111 before that closes; closeout of `t111-askplanner`; one ticket, `Tier: unset`,
-   for the advisories worth later work (F13 to F22); #334 and #395 stay
-   held (#334 waits for #142, #395 for #400's desktop check); the
-   planner plans #295 again. If it needs another round, a fresh builder
-   starts on its branch: the present one is near 190K tokens (the
-   planner's report).
-2. **#400** (medium): builder `t400-clearhook` is running, on Ben's go
-   (issues/400 issuecomment-7992571881). Its plan comment is posted and
-   read (issuecomment-7993366712): bash, 0.23 to 0.55 s an event. One
-   denied call of it is parked (Waiting). The start line of this session
-   is stored plain (issuecomment-7993370642); whether the brief gains a
-   line for a wrapped one is ruled: yes. The planner's ruling with four
-   changes (limit 215,000, a second text at 250,000, builders covered, a
-   wrapped start line; issuecomment-7993602414) was relayed to it on
-   2026-12-23, before its PR. On its report:
-   one review at high (two if 600 lines or more), hygiene, Ben's merge word (it adds a hook). After its
-   merge: the desktop check in the ticket's Proof.
-3. The version line in session-dispatch's `plugin.json`: of #372 and
-   #400, the second to merge bumps again.
+1. **PR #372** (#111, high), head `0ff94d6`. CI, `check-in-hygiene`, the
+   code review and the dynasty planner's read are all good there
+   (pull/372 issuecomment-7993915452). **Do this first:** find the result
+   of the full `tools/reproof.py 372 <head>` run, started 2026-12-23 at
+   07:07 local time: the script keeps it as `result-372-0ff94d693dd4.txt`
+   beside its lock (its header names the folder). No result file and no
+   running `reproof.py`: the clear ended it, so run it again from the live
+   clone, with no builder testing (#368). A lock that is held means it
+   still runs. Then post the result on the PR, send dff-builder-manager
+   the end notice it asked for, and ask Ben for the merge word by button.
+   After the merge:
+   - the notice gives Ben `/owner role planner` to type in each planner's
+     chat, now and after each clear until #351;
+   - Ben makes one live press of Bring to chat; its result goes on #111
+     before that closes (issuecomment-7993687967);
+   - closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
+     advisories worth later work (F13 to F22); the planner plans #295
+     again; #334 and #395 stay held (#395 for #400's desktop check).
+
+   If it needs another round, a fresh builder starts on its branch: the
+   present one is near 190K tokens (the planner's report). A head changed
+   only for a review finding needs no second planner read.
+2. **PR #406** (#400, medium), head `223ce1c`, 1,022 lines in 5 files: CI
+   was running at the save; the builder's state-back is
+   issues/400 issuecomment-7993879796, and its message of a green PR had
+   not come. It builds the planner's ruling (issuecomment-7993602414).
+   Next: two cold review passes at high, started together (600 lines or
+   more), hygiene, one CI read, Ben's merge word (it adds a hook). No
+   review is started. After its merge: the desktop check in the ticket's
+   Proof, for a role session and a builder.
+3. The version line in session-dispatch's `plugin.json`: #372 has 0.8.2,
+   #406 has 0.9.0 (main 0.8.1). The second to merge takes `main` in, and
+   its CI and the merge word are read again at the new head.
 4. **After #372 merges:** #142 (medium, next on the mod's file, Ben's
    go; issues/142 issuecomment-7992536192), #374 (low, trial of #300;
    shares the mod's README and version line), #353 (low; its PR changes
@@ -94,10 +96,11 @@ is recorded (issues/228 issuecomment-7017901725).
   Node script refused, or allow one", Session
   bbb4cd57-0808-4f9a-9ad2-95ff97172033 (re-keyed by hand after the
   clear; the mod had not). It blocks nothing. On (a), record it on #400 and tell the
-  builder that the PR says Node and Python were not measured.
+  builder that the PR says Node and Python were not measured (its
+  state-back says so already).
 - On Ben: one more Decision in the queue, "#402: start the small builder
   that adds three model names to usage.py", the same Session id.
-- Coming later for Ben: the merge words for #372 and #400.
+- Coming later for Ben: the merge words for #372 and #406.
 - On the planner: #295's new plan; #388's route and brief; the
   reviewer-limits text (issues/363
   issuecomment-7259067509). Until that merges, a ticket read by a
@@ -105,19 +108,20 @@ is recorded (issues/228 issuecomment-7017901725).
 - On the two builders: each messages the manager by its name,
   tools-builder-manager. No idle notice is set on either, so after a
   clear read `claude agents --json`, PR #372 and #400 first.
-- Background tasks: one, which waits for the test run of #400's builder
-  to end, so that #372's full re-proof can start.
+- Background tasks: one, the full `tools/reproof.py` run on PR #372
+  (Next 1). Not known: whether it outlives a clear.
 
 ### In flight
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
 | `t111-askplanner` | 0105a444-5cf9-400d-970b-88bd3f5affc5 | #111 (PR #372) | high | `2c0e460` |
-| `t400-clearhook` | 35130232-0ced-4fa3-82e8-6761906a0442 | #400 | medium | `505169e` |
+| `t400-clearhook` | 35130232-0ced-4fa3-82e8-6761906a0442 | #400 (PR #406) | medium | `505169e` |
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
 | #372 | #111 | `0ff94d6` | the full re-proof, then Ben's word |
+| #406 | #400 | `223ce1c` | CI, two review passes, hygiene, then Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
