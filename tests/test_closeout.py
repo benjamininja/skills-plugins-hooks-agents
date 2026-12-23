@@ -1235,6 +1235,11 @@ NO_LOOSE = ("count of loose branches: merged 0; open PR 0; tip differs from its 
             "PR closed without a merge 0; no PR 0; could not be checked 0")
 
 
+def local_count(out):
+    """The local count line: the remote one follows it."""
+    return [x for x in out.splitlines() if x.startswith("count of loose branches")][-1]
+
+
 def loose(p, name, commits=1):
     """A local branch with commits of its own that no worktree holds."""
     path = p.tmp / ("tmp-" + name)
@@ -1259,7 +1264,7 @@ def test_branches_merged_pr_head_dry_run_then_apply(proj, capsys):
     code, out = run_closeout(capsys, proj.main, "--branches")
     assert code == 0, out
     assert "would delete branch feat-a (merged, PR #21)" in out
-    assert out.rstrip().splitlines()[-1] == NO_LOOSE.replace("merged 0", "merged 1")
+    assert local_count(out) == NO_LOOSE.replace("merged 0", "merged 1")
     assert snapshot(proj) == before and has_branch(proj, "feat-a")
     code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
     assert code == 0, out
@@ -1315,7 +1320,7 @@ def test_branches_kept_with_reason(proj, capsys, case):
     assert f"kept: branch feat-x: {said}" in out
     assert "deleted" not in out and has_branch(proj, "feat-x")
     verdict = said.split(":")[0]
-    assert out.rstrip().splitlines()[-1] == NO_LOOSE.replace(f"{verdict} 0", f"{verdict} 1")
+    assert local_count(out) == NO_LOOSE.replace(f"{verdict} 0", f"{verdict} 1")
 
 
 def test_branches_never_lists_held_or_main(proj, capsys):
@@ -1325,7 +1330,7 @@ def test_branches_never_lists_held_or_main(proj, capsys):
         code, out = run_closeout(capsys, proj.main, *args)
         assert code == 0, out
         assert "worktree-w1" not in out and "side" not in out and "branch main" not in out
-        assert out.rstrip().splitlines()[-1] == NO_LOOSE
+        assert local_count(out) == NO_LOOSE
     assert has_branch(proj, "worktree-w1") and has_branch(proj, "side") and has_branch(proj, "main")
 
 
@@ -1406,3 +1411,240 @@ def test_list_counts_loose_branches_after_worktrees(proj, capsys):
         "outside the folder 0")
     assert lines[-1] == NO_LOOSE.replace("merged 0", "merged 1").replace("no PR 0", "no PR 1")
     assert "feat-a" not in out and snapshot(proj) == before
+
+
+# Branches on origin (#389) -----------------------------------------------------
+
+NO_REMOTE = ("count of remote branches: merged 0; open PR 0; tip differs from its merged PR's head 0; "
+             "PR closed without a merge 0; no PR 0; could not be checked 0; "
+             "left alone (state/ or held by a worktree) 0")
+LABELS = {"merged": "merged", "open": "open PR", "differs": "tip differs from its merged PR's head",
+          "closed": "PR closed without a merge", "nopr": "no PR", "unchecked": "could not be checked",
+          "alone": "left alone (state/ or held by a worktree)"}
+
+
+def remote_count(out):
+    return [x for x in out.splitlines() if x.startswith("count of remote branches")][-1]
+
+
+def counted(**kw):
+    line = NO_REMOTE
+    for key, n in kw.items():
+        line = line.replace(f"{LABELS[key]} 0", f"{LABELS[key]} {n}")
+    return line
+
+
+def push(p, branch):
+    git(p.main, "push", "-q", "origin", branch)
+
+
+def on_origin(p, branch):
+    r = git(p.tmp / "origin.git", "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}", check=False)
+    return r.returncode == 0
+
+
+def test_remote_merged_pr_head_dry_run_then_apply(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete remote branch feat-a (merged, PR #21)" in out
+    assert remote_count(out) == counted(merged=1)
+    assert on_origin(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #21)" in out
+    assert remote_count(out) == counted(merged=1)
+    assert not on_origin(proj, "feat-a") and on_origin(proj, "main")
+
+
+def test_remote_ancestor_of_a_merged_pr_head_is_deleted(proj, capsys):
+    tip = loose(proj, "feat-a", commits=2)
+    squash(proj, "feat-a")
+    older = git(proj.main, "rev-parse", "feat-a~1").stdout.strip()
+    git(proj.main, "push", "-q", "origin", f"{older}:refs/heads/feat-a")
+    proj.set_prs([{"number": 23, "headRefName": "feat-a", "headRefOid": tip}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #23)" in out
+    assert not on_origin(proj, "feat-a")
+
+
+def test_remote_state_branch_is_never_deleted(proj, capsys):
+    merged_loose(proj, "state/planner", 41)
+    push(proj, "state/planner")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch state/planner: a state branch" in out
+    assert remote_count(out) == counted(alone=1)
+    assert on_origin(proj, "state/planner") and "remote branch state/planner deleted" not in out
+
+
+def test_remote_branch_with_an_open_pr_is_kept(proj, capsys):
+    tip = loose(proj, "feat-x")
+    push(proj, "feat-x")
+    proj.set_prs([{"number": 33, "headRefName": "feat-x", "headRefOid": tip, "state": "OPEN"}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-x: open PR: PR #33 is open" in out
+    assert remote_count(out) == counted(open=1)
+    assert on_origin(proj, "feat-x")
+
+
+def test_remote_tip_that_differs_from_its_merged_pr_head_is_kept(proj, capsys):
+    _differs(proj)
+    push(proj, "feat-x")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert ("kept: remote branch feat-x: tip differs from its merged PR's head: "
+            "commits after merged PR #31") in out
+    assert remote_count(out) == counted(differs=1)
+    assert on_origin(proj, "feat-x")
+
+
+def test_remote_branch_of_a_pr_merged_into_another_base_is_kept(proj, capsys):
+    _other_base(proj)
+    push(proj, "feat-x")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-x: no PR: PR #32 was merged into release, not main" in out
+    assert remote_count(out) == counted(nopr=1)
+    assert on_origin(proj, "feat-x")
+
+
+def test_remote_closed_and_no_pr_branches_are_kept(proj, capsys):
+    _closed(proj)
+    push(proj, "feat-x")
+    loose(proj, "feat-y")
+    push(proj, "feat-y")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert remote_count(out) == counted(closed=1, nopr=1)
+    assert on_origin(proj, "feat-x") and on_origin(proj, "feat-y")
+
+
+def test_remote_branch_held_by_a_worktree_is_kept(proj, capsys):
+    merged_builder(proj, "b1", number=7)
+    push(proj, "worktree-b1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch worktree-b1: a worktree holds a branch of its name" in out
+    assert remote_count(out) == counted(alone=1)
+    assert on_origin(proj, "worktree-b1")
+
+
+def test_remote_main_branch_is_never_listed_or_deleted(proj, capsys):
+    git(proj.main, "checkout", "-q", "-b", "side")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch main" not in out and remote_count(out) == NO_REMOTE
+    assert on_origin(proj, "main")
+
+
+def test_remote_no_commit_of_its_own_is_kept(proj, capsys):
+    push(proj, "main:refs/heads/feat-e")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-e: no PR: tip is on origin/main and no merged PR's head holds it" in out
+    assert on_origin(proj, "feat-e")
+
+
+def test_remote_gh_fails_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    monkeypatch.setenv("FAKE_GH_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: could not be checked: gh failed" in out
+    assert remote_count(out) == counted(unchecked=1)
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_list_that_may_be_cut_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    monkeypatch.setattr(closeout, "PR_LIMIT", 1)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: could not be checked" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_unreadable_origin_deletes_nothing(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "remote", "set-url", "origin", str(proj.tmp / "no-such-origin.git"))
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "count of remote branches: not read: git ls-remote failed" in out
+    assert "deleted remote" not in out and "remote branch feat-a deleted" not in out
+
+
+def test_remote_tip_not_local_is_checked_by_equality_only(proj, capsys):
+    other = proj.tmp / "other"
+    git(proj.tmp, "clone", "-q", str(proj.tmp / "origin.git"), str(other))
+    git(other, "checkout", "-q", "-b", "feat-m")
+    commit_file(other, "m.txt", "m\n", "m")
+    tip = git(other, "rev-parse", "HEAD").stdout.strip()
+    git(other, "push", "-q", "origin", "feat-m")
+    git(other, "checkout", "-q", "-b", "feat-z")
+    commit_file(other, "z.txt", "z\n", "z")
+    git(other, "push", "-q", "origin", "feat-z")
+    proj.set_prs([{"number": 51, "headRefName": "feat-m", "headRefOid": tip}])
+    assert git(proj.main, "cat-file", "-e", tip, check=False).returncode != 0
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-m deleted (merged, PR #51)" in out
+    assert "kept: remote branch feat-z: could not be checked" in out
+    assert not on_origin(proj, "feat-m") and on_origin(proj, "feat-z")
+
+
+def test_remote_one_failed_delete_goes_on(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    push(proj, "feat-a")
+    push(proj, "feat-b")
+    hook = proj.tmp / "origin.git" / "hooks" / "pre-receive"
+    hook.write_text('#!/bin/sh\nwhile read old new ref; do\n'
+                    '  [ "$ref" = refs/heads/feat-a ] && exit 1\ndone\nexit 0\n', encoding="utf-8", newline="\n")
+    hook.chmod(0o755)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-a: git push --delete failed:" in out
+    assert "remote branch feat-b deleted (merged, PR #22)" in out
+    assert on_origin(proj, "feat-a") and not on_origin(proj, "feat-b")
+
+
+def test_remote_branch_taken_by_a_worktree_before_the_delete_is_kept(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.worktree_branches
+    calls = []
+
+    def later(project):
+        calls.append(1)
+        found = real(project)
+        return found | {"feat-a"} if len(calls) > 1 else found
+    monkeypatch.setattr(closeout, "worktree_branches", later)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: a worktree holds a branch of its name now" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_tip_moved_before_the_delete_is_kept(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.remote_branches
+    calls = []
+
+    def moved(project):
+        names, err = real(project)
+        calls.append(1)
+        if len(calls) > 1 and names:
+            names = {**names, "feat-a": "1" * 40}
+        return names, err
+    monkeypatch.setattr(closeout, "remote_branches", moved)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: could not be checked: its tip moved during the run" in out
+    assert on_origin(proj, "feat-a")
