@@ -212,6 +212,10 @@ export function add(text: string, kind: Kind, block: string): Added {
     throw new Error(
       'the block needs a "- Session: <id>" line naming the session that acts on the answer (for a builder\'s park, the manager)',
     )
+  if (sessionOf(made[0])?.startsWith('<'))
+    throw new Error(
+      'the "- Session:" line holds the template placeholder "<id>": put the id of the session that acts on the answer',
+    )
 
   const eol = lines[0]?.endsWith('\r') ? '\r' : ''
   const added = own.map(line => `${line}${eol}`)
