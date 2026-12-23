@@ -21,74 +21,69 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session 419893b9-0f60-4516-a63b-cd296c82169f, named
-**tools-owner-queue-manager**, at the prep for a clear, on the context
-alarm (241K tokens). Compacts since the last clear: 0. Ben types
-`session-dispatch` again after the clear. Sizes: this
-block 125 lines, 6157 bytes (budget 300 / 18,000).
+2026-12-23, by session 542a76d7-c3fa-4736-94c3-6103c2ae4ffe, named
+**tools-owner-queue-manager**, after the closeout of PR #423. Not a prep: a
+save between two builds. Compacts since the last clear: 0. Ben has typed
+`session-dispatch` in this session. Sizes: this block 122 lines, 5757 bytes
+(budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`be32eef` (PR #414), with `main`'s CI green there (run 51402744306). PR #414
-changed `session-rules`, `session-dispatch` and `dispatch.ps1`.
+`c65d18c` (PR #423, owner-queue mod 0.13.3). `main`'s CI at `c65d18c` was
+still running: read it before anything else merges.
 
 ### Next
 
-1. **PR #423** (#392, medium): **the builder answers F1 and F2**, the one round
-   (pull/423 issuecomment-8004666048, with the re-proof at `ee78d9e`). When its
-   answer is on the PR and CI is green at the new head: a fresh reviewer
-   re-checks F1 and F2 only, the manager rules, then the re-proof again at that
-   head (clean export for the plugin test, hygiene, one read of CI). Then
-   Ben's merge word by button, the merge, both pulls and the closeout. The
-   builder's message may not arrive while this session is down, so read the PR
-   first.
-2. **#351's build** (first read the memory floor and `-Heavy` in the
-   session-dispatch plugin's README, new with PR #414; high; brief issues/351
-   issuecomment-7256996313, as corrected in issuecomment-7992535504 and issuecomment-7993602965); its PR
-   also closes #354, #225 and #345. F15 and F22 of #411 moved here. Then
-   **#411** (medium; PR #423's advisory F3 is noted there for the planner,
-   issuecomment-8004666856), then **#262**'s half in the mod (held).
-3. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
+1. **`main`'s CI at `c65d18c`:** read it. Red is a revert PR and an Action for
+   Ben.
+2. **#351's build** (high; brief issues/351 issuecomment-7256996313, as
+   corrected in issuecomment-7992535504, issuecomment-7993602965,
+   issuecomment-7999695724 and issuecomment-8002443859); its PR also closes
+   #354, #225 and #345. It waits for the planner's check that it does not need
+   #334's fix first. Then: write the brief file with a `Heavy:` line, ask Ben's
+   go by button, dry run, dispatch. Two review passes at re-proof (high tier).
+3. **#411** (medium), then **#262**'s half in the mod (held).
+4. **#334, #350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`. Two narrow leftovers of PR #415 are on #343
    (issuecomment-8002569138), for its item 2.
-4. **`/owner role planner`:** last read as registered for all three planners
-   on 2026-12-23. tools-planner and dff-planner have been cleared since, so
-   read the mod's store again. Again after each clear, until #351.
-5. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
+5. **`/owner role planner`:** read the mod's store again for the three
+   planners, which have been cleared since the last read. Again after each
+   clear, until #351.
+6. Not ordered: #147, #202, #226, #229, #234. #395 closes if #400's hook
    passes its desktop check, which tools-builder-manager makes.
-6. **The next prep is at 215K tokens,** cleared by 250K.
+7. **The next prep is at 215K tokens,** cleared by 250K.
 
 ### Waiting
 
-- On Ben: the clear, then the `session-dispatch` command. No queue entry and no open button of this lane.
-- On the planner: the rule text for "CI for good" and #368's future
-  (issues/368 issuecomment-7997624638).
+- On Ben: nothing. No queue entry and no open button of this lane.
+- On the planner: whether #351's build needs #334's fix first (asked
+  2026-12-23, after issues/351 issuecomment-7993602965); and the rule text for
+  "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
-**`t392-options`**, #392: medium, Profile none, venv light, session
-c2c493ec-435c-4bc3-9f7e-692cd23c9547, on `worktree-t392-options`, dispatched
-2026-12-23 (issues/392 issuecomment-8003137230); it works on the round.
-**PR #423**, reviewed at `ee78d9e`, waits at the code review's round.
+No builder and no open PR of this lane. `t392-options` is closed out: worktree,
+branch and session removed.
 
-The remote branch `worktree-t142-writeguard` still stands; remote branches of
-merged PRs are #389's sweep.
+The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
+still stand; remote branches of merged PRs are #389's sweep.
 
 Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and
-still there 0, open PR 1, locked 3 (one is `t392-options`), refused for
-another reason 4. Loose branches: 0.
+still there 0, open PR 1, locked 2, refused for another reason 4. Loose
+branches: 0.
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
-merged as PR #413; nothing went wrong. #392 is medium, on Ben's go, so it does
-not count.
+merged as PR #413; nothing went wrong. #392 was medium, on Ben's go, so it
+does not count.
 
 ### Peers
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file; queue id c9c663f4-bc5d-400a-bdab-8a25f152435f), tools-planner,
-dff-planner, dff-builder-manager, personal-assistant,
-recovery-and-research. The first four have this session's queue id
-(2026-12-23). After a clear, send them the new one.
+file), tools-planner, dff-planner, dff-etl-manager and dff-app-manager (the
+dynasty project's running managers; dff-builder-manager was not running on
+2026-12-23), personal-assistant, recovery-and-research. The first three were
+sent this session's queue id on 2026-12-23. After a clear, send them the new
+one.
 
 ### Reads and checks due
 
@@ -100,6 +95,8 @@ recovery-and-research. The first four have this session's queue id
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #423 merged at `970fcae` (`c65d18c`;
+  pull/423 issuecomment-8005244938).
 - 2026-12-23, the planner: three rulings on #392's plan; the "Type an answer"
   button is on every open Decision with no options drawn (issues/392
   issuecomment-8003481920).
