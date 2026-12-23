@@ -22,7 +22,7 @@ rebuild" under Next first: it overrides the older items.
 2026-12-23, by session fa4936e7-49b3-43ec-b6dd-1423f06bc130, before a
 clear Ben asked for. It has compacted once since its last clear, so the
 boundary is a clear.
-The Current block is 289 lines and 16,562 bytes (budget 300 / 18,000).
+The Current block is 290 lines and 16,609 bytes (budget 300 / 18,000).
 
 **The machine was rebuilt on 2026-12-18.** Session ids, worktrees and
 queue entries from before then are gone.
@@ -181,10 +181,11 @@ items below stand as of 2026-11-29 and are read through them.
    to the dynasty planner. **Standing:** the planner sets a milestone on
    each ticket it files, and on a builder's ticket when it sets the tier
    (issues/357 issuecomment-7259066383).
-10. **#379 (owner-led): the machine's memory.** Ben has chosen none of
-    its plugin-trim options; the assistant asks him. Its report is on
-    #379 (issuecomment-7995920147). When he has chosen: record it, bring section J of the second draft advisory up
-    to date, and ask the assistant for a new measurement.
+10. **#379 (owner-led): the machine's memory.** By the assistant's report
+    Ben switched off 18 plugins on 2026-12-23; 17 still load in desktop
+    sessions (issuecomment-7996013964). The next step is his, and the
+    assistant asks him. After it: record it, bring section J of the second
+    draft advisory up to date, and read the first-reply figure again.
 11. **#382 (medium, held): the baseball handoff.** Lift it when most of
     these have merged, or on Ben's word: #111 with #334, #351's build,
     6a's PR, #380, #376's Revision 3. Then the brief lists what merged
