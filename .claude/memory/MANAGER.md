@@ -8,18 +8,16 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 12:06 local time, by session
-9de5ef15-7045-42ad-9211-788d6997ec75, named **tools-builder-manager**,
-at its prep for **a clear** (the context alarm: about 221,900 tokens).
-Compacts since the last clear: 0. After the clear Ben invokes
-`session-dispatch` again, and the new queue id goes to dff-builder-manager,
-dff-planner and tools-owner-queue-manager. No queue entry names this
-session.
-Sizes: this block 172 lines and 9,017 bytes (budget 300 / 18,000); the
-read list about 39,186 bytes with it, the skill and the role file not counted.
+2026-12-23, about 12:12 local time, by session
+c9c663f4-bc5d-400a-bdab-8a25f152435f, named **tools-builder-manager**,
+after PR #414's merge. Compacts since the last clear: 0. Ben invoked
+`session-dispatch` in this session. The queue id went to
+dff-builder-manager, dff-planner, tools-planner and
+tools-owner-queue-manager. No queue entry names this session.
+Sizes: this block 173 lines and 8932 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`27eb7a1` (PR #419; session-dispatch plugin 0.9.3). Start
+`be32eef` (PR #414; session-dispatch plugin 0.9.4). Start
 check (role file, Start 7): the setup file and the interpreter are
 present; the hand-over is recorded (issues/228 issuecomment-7017901725).
 
@@ -32,24 +30,24 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main` passed at `27eb7a1`.
-1. **PR #414 (#380)** at `697ba56`: everything but the Windows check is
-   re-proven (pull/414 issuecomment-8003245843). Next: one read that
-   `pytest (windows)` passed there and the state is `CLEAN`; Ben's merge
-   word by button; the merge, the pulls (tell the peers first: it changes
-   `session-dispatch` and `session-rules`), t380-memcheck's closeout.
-   After the merge: the figure read at each of the first ten dispatches
-   goes on #380.
+0. CI on `main` at `be32eef` (run 51402744306): read its result before
+   the next merge.
+1. **#380:** post the memory figure at each of the first ten dispatches;
+   1 of 10 is posted (issues/380 issuecomment-8003507934). The floors are
+   tuned once from the ten. A refusal under `-Apply` is still to be seen.
 2. **#420** (low, builder t420-alarm): the alarm's texts and the compact's
-   Keep text, version 0.9.5; it takes `main` in after #414. Next, at its
+   Keep text, version 0.9.5; it was told to take `main` in. Next, at its
    report: the full review at low, the re-proof, Ben's merge word (a
    hook). After the merge, one automatic compact recorded on the ticket.
    Then **PR #421** (the planner's, #404) at `484c525`: its document
    review is posted, nothing blocking (pull/421 issuecomment-8003236566).
-   It merges after #420, on Ben's word at its head then, with a new
-   version number.
-3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
-   first real sweep on GitHub keeps his word).
+   It merges after #420, on Ben's word at its head then, with version
+   0.9.6.
+3. **#389** (low, builder t389-sweep), version 0.9.7, after #420 and
+   PR #421. At its report: the review, the re-proof with the dry run of
+   `--branches` on this repository (the manager runs it and posts the
+   count line), Ben's merge word. The first real sweep on GitHub keeps
+   his word (issues/389 issuecomment-8003508087).
 4. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
@@ -85,17 +83,19 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PRs #414 and #421 (Next 2). Two builders, dispatched 2026-12-23:
+PR #421 (Next 2). Two builders, dispatched 2026-12-23:
 
-- **t380-memcheck,** #380, medium, session
-  731e6264-d56a-416b-92ba-334bf7abd32d. Ben's go: issues/380
-  issuecomment-7993340071.
 - **t420-alarm,** #420, low, from `27eb7a1`, session
   698027d5-5ab1-4377-b81d-14f376c27d71.
+- **t389-sweep,** #389, low, from `be32eef`, session
+  0b7a508f-217c-4b26-a460-e67dc2733338. Ben's go: issues/389
+  issuecomment-7993340889.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 1;
-locked 3 (one is the lane's t392-options); no readable HEAD 0; refused for
-another reason 4; outside the folder 0. Loose branches: 0 in every bucket.
+Worktrees (`closeout.py --list`, 2026-12-23, before t389-sweep's
+dispatch): merged and still there 0; no commit of its own 0; unknown 0;
+open PR 1; locked 2 (one is the lane's t392-options); no readable HEAD 0;
+refused for another reason 4; outside the folder 0. Loose branches: 0 in
+every bucket.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241 and #353 (all merged) and #420 (running). None went wrong. The first
@@ -118,7 +118,6 @@ personal-assistant, recovery-and-research.
 - Hygiene: the hook reads staged changes only (#410). In a temporary
   detached worktree of the head: `git reset --soft <merge base>`, run
   `pre_commit run check-in-hygiene`, `git reset --soft <head>`, remove it.
-- Free memory before each dispatch (#380 builds the check).
 - Reviewer tokens for #376's count: PR #397's document review, 91,107;
   PR #399's full review at low, 53,931 (one pass, not in the count);
   PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
@@ -135,6 +134,8 @@ personal-assistant, recovery-and-research.
 
 ### Decided since the last merged state PR
 
+- 2026-12-23, Ben by button here: PR #414 merged at `697ba56` (`be32eef`;
+  pull/414 issuecomment-8003450456).
 - 2026-12-23, Ben by button here: PR #419 merged at `80c58f1` (`27eb7a1`;
   pull/419 issuecomment-8002914984), with the 0.528 s cold run accepted.
 - 2026-12-23, Ben by button here: PR #412 merged at `f3ca30a` (`9a42d6e`;
