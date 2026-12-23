@@ -8,14 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 12:15 local time, by session
+2026-12-23, about 12:06 local time, by session
 9de5ef15-7045-42ad-9211-788d6997ec75, named **tools-builder-manager**,
-after its clear. Compacts since the last clear: 0. `session-dispatch` is
-invoked in this session. The new queue id is with dff-builder-manager and
-tools-owner-queue-manager; the first message to dff-planner was dropped at
-its inbox and went again with the ask on PR #414. No queue entry names
-this session.
-Sizes: about those of the save before (budget 300 / 18,000).
+at its prep for **a clear** (the context alarm: about 221,900 tokens).
+Compacts since the last clear: 0. After the clear Ben invokes
+`session-dispatch` again, and the new queue id goes to dff-builder-manager,
+dff-planner and tools-owner-queue-manager. No queue entry names this
+session.
+Sizes: this block 172 lines and 9,017 bytes (budget 300 / 18,000); the
+read list about 39,186 bytes with it, the skill and the role file not counted.
 
 `origin/main`, the main checkout and the live clone are level at
 `27eb7a1` (PR #419; session-dispatch plugin 0.9.3). Start
@@ -32,44 +33,43 @@ the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
 0. CI on `main` passed at `27eb7a1`.
-1. **#416** is merged (PR #419, `27eb7a1`) and its builder closed out.
-   Still owed, though the merge closed the ticket: a role session started
-   after the pull in which the warning came inside a turn (issues/416
-   issuecomment-8000954262), and one subagent batch read for `agent_id`
-   (pull/419 issuecomment-8002786306).
-2. **PR #414 (#380)**: its builder was told to take `main` in after #419,
-   version 0.9.4, and to report the head. Both planners read no breach
-   (the dynasty planner: pull/414 issuecomment-8002823814; it holds while
-   the blob of `scripts/read-memory.ps1` is `99b0150fd5`). Next: the
-   re-proof at the new head; Ben's merge word. After the merge: the figure
-   read at each of the first ten dispatches goes on #380.
-   - **#420** (low, dispatched under #300's trial): the alarm's texts and
-     the compact's Keep text, version 0.9.5. Its review, re-proof and
-     Ben's merge word (a hook); after the merge, one automatic compact
-     recorded on the ticket.
-   - **PR #421** (the planner's, #404) at `484c525`: its one document
-     review is running. Post the findings; the planner rules them. It
-     merges after #420, on Ben's word, with a new version number.
+1. **PR #414 (#380)** at `697ba56`: everything but the Windows check is
+   re-proven (pull/414 issuecomment-8003245843). Next: one read that
+   `pytest (windows)` passed there and the state is `CLEAN`; Ben's merge
+   word by button; the merge, the pulls (tell the peers first: it changes
+   `session-dispatch` and `session-rules`), t380-memcheck's closeout.
+   After the merge: the figure read at each of the first ten dispatches
+   goes on #380.
+2. **#420** (low, builder t420-alarm): the alarm's texts and the compact's
+   Keep text, version 0.9.5; it takes `main` in after #414. Next, at its
+   report: the full review at low, the re-proof, Ben's merge word (a
+   hook). After the merge, one automatic compact recorded on the ticket.
+   Then **PR #421** (the planner's, #404) at `484c525`: its document
+   review is posted, nothing blocking (pull/421 issuecomment-8003236566).
+   It merges after #420, on Ben's word at its head then, with a new
+   version number.
 3. **#389** after #380 (Ben's go: issues/389 issuecomment-7993340889; its
    first real sweep on GitHub keeps his word).
-4. **#388** is done: merged (`ea5ac65`), linked and announced (issues/388
-   issuecomment-8001553625).
-5. **#289's timing table:** twenty runs each, median and worst, as listed
+4. **#289's timing table:** twenty runs each, median and worst, as listed
    at issues/289 issuecomment-7258662792, with the two rows of
    issuecomment-7258695744; at a time when no builder is testing. At 09:19
    a dynasty builder was testing and the processor was at 62%.
-6. **#368 is not dispatched** before the Tools planner's answer
+5. **#368 is not dispatched** before the Tools planner's answer
    (issues/368 issuecomment-7997624638). Ben's "CI for good" there also
    ends the full local run on owner-queue PRs.
-7. **#400's desktop check:** the role half is met (issues/400
+6. **#400's desktop check:** the role half is met (issues/400
    issuecomment-7998815280). A builder's `Stop` and `SessionStart` are still
    to be seen.
-8. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    real edit of a root memory file in any session, read whether the hook's
    reminder printed, and note it on #241.
-9. **Next closeout:** the branch sweep runs without asking (issues/378
+8. **Next closeout:** the branch sweep runs without asking (issues/378
    issuecomment-7992572492).
-10. #240's live check. #366, #404 and #405 are the planner's.
+9. #240's live check. #366, #404 and #405 are the planner's.
+10. **#416's live checks** are owed, though the merge closed the ticket: a
+   role session started after the pull in which the warning came inside a
+   turn (issues/416 issuecomment-8000954262), and one subagent batch read
+   for `agent_id` (pull/419 issuecomment-8002786306).
 11. The first planner-run clear is tried on this session (#405; the result
     goes on #391).
 
@@ -93,10 +93,9 @@ PRs #414 and #421 (Next 2). Two builders, dispatched 2026-12-23:
 - **t420-alarm,** #420, low, from `27eb7a1`, session
   698027d5-5ab1-4377-b81d-14f376c27d71.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 1; unknown 0; open PR 0;
-locked 1; no readable HEAD 0; refused for another reason 4; outside the
-folder 0. The one with no commit is the planner's `trial-404`, with
-uncommitted work. Loose branches: 0 in every bucket.
+Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and still there 0; no commit of its own 0; unknown 0; open PR 1;
+locked 3 (one is the lane's t392-options); no readable HEAD 0; refused for
+another reason 4; outside the folder 0. Loose branches: 0 in every bucket.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241 and #353 (all merged) and #420 (running). None went wrong. The first
@@ -130,7 +129,7 @@ personal-assistant, recovery-and-research.
   PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407;
   PR #418's two passes, 114,129 and 111,500;
   PR #419's full review at high, 67,324, and its re-check, 52,723 (one
-  pass, not in the count).
+  pass, not in the count); PR #421's document review, 108,695.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
