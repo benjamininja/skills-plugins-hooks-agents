@@ -936,6 +936,64 @@ def test_time_of_a_batch_with_a_1_mb_input(env, case, capsys):
     assert min(times) < 1.0
 
 
+# The writer of a large input never sees a broken pipe (#416, F2): the host reports
+# one as an error, and the old script read the whole input.
+
+
+def run_with_writer(env, payload):
+    """Writes the input straight into the script's stdin, as the host does, and
+    reports an error of that write, which subprocess.run(input=...) hides."""
+    envvars = {**os.environ, "TMPDIR": str(env.tmp), "TEMP": str(env.tmp), "TMP": str(env.tmp)}
+    proc = subprocess.Popen([BASH, str(HOOK)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, env=envvars, cwd=str(env.work))
+    error = None
+    try:
+        proc.stdin.write(payload.encode("utf-8"))
+        proc.stdin.flush()
+    except OSError as exc:  # BrokenPipeError, or EINVAL on Windows
+        error = exc
+    try:
+        proc.stdin.close()
+    except OSError as exc:
+        error = error or exc
+    stdout = proc.stdout.read()
+    proc.stdout.close()
+    proc.stderr.close()
+    return proc.wait(timeout=60), stdout, error
+
+
+@pytest.mark.parametrize("case", ["under the limit", "a warning", "a subagent", "another event",
+                                  "a missing transcript", "a session of no kind", "after a warning"])
+def test_a_large_input_is_read_to_its_end_on_every_path(env, case):
+    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 230_000))
+    kwargs = {"big": 1_000_000}
+    if case == "a subagent":
+        kwargs["agent_id"] = "agent-1"
+    if case == "a session of no kind":
+        write_transcript(env.transcript, user_line(BUILDER_START), at(230_000))
+    payload = batch_payload(env, **kwargs)
+    if case == "another event":
+        payload = payload.replace('"PostToolBatch"', '"PreToolUse"')
+    if case == "a missing transcript":
+        payload = payload.replace(str(env.transcript).replace("\\", "\\\\"), str(env.work / "nowhere.jsonl").replace("\\", "\\\\"))
+    if case == "after a warning":
+        context_of(env.run())
+    code, stdout, error = run_with_writer(env, payload)
+    assert error is None
+    assert code == 0
+    assert (stdout != b"") == (case == "a warning")
+
+
+def test_a_large_input_for_a_stop_and_a_prompt_is_read_to_its_end_too(env):
+    role_transcript(env.transcript, at(100_000))
+    for event in ("Stop", "UserPromptSubmit"):
+        body = json.loads(batch_payload(env))
+        body["hook_event_name"] = event
+        body["last_assistant_message"] = "x" * 1_000_000
+        code, stdout, error = run_with_writer(env, json.dumps(body))
+        assert error is None and code == 0 and stdout == b""
+
+
 # The start line in two more forms (#416)
 
 
@@ -1006,6 +1064,41 @@ def test_a_queued_message_that_is_no_start_line_does_not_count(env):
     write_transcript(env.transcript, user_line(BUILDER_START), *queued, at(300_000))
     assert_silent(env.run())
     assert env.marks() == []
+
+
+def test_a_quote_of_the_command_form_in_a_builders_transcript_does_not_make_a_role(env):
+    # A builder whose prompt, summary or queued notice quotes the typed-command form
+    # further down is still a builder, and gets the builder text.
+    quote = "Build ticket 416. The form <command-args>Act as the planner</command-args> is missed."
+    summary = j({"isSidechain": False, "isCompactSummary": True, "type": "user",
+                 "message": {"role": "user", "content": "A summary. " + quote}})
+    for lines in ([user_line(quote)],
+                  [summary],
+                  [queued_line(quote)],
+                  [queued_line("<task-notification>" + quote + "</task-notification>")],
+                  [user_line("<command-message>x</command-message>\n" + quote)]):
+        builder_transcript(env.transcript, *lines, at(230_000))
+        text, _ = context_of(env.run())
+        assert "builder" in text and "prepare for a clear" not in text
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+
+
+def test_a_queued_peer_wrapper_quoted_further_down_does_not_make_a_role(env):
+    wrapper = queued_peer_text(ROLE_START)
+    for text in ("Please forward this: " + wrapper, "Another Claude session sent a message: no tag here. " + ROLE_START,
+                 queued_peer_text("Ask the other one: Act as the planner")):
+        builder_transcript(env.transcript, queued_line(text), at(230_000))
+        reply, _ = context_of(env.run())
+        assert "builder" in reply and "prepare for a clear" not in reply
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+
+
+def test_a_queued_message_that_is_the_command_form_counts(env):
+    content = f"<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args>{ROLE_START}</command-args>"
+    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(content), at(230_000))
+    assert "prepare for a clear" in context_of(env.run())[0]
 
 
 def test_a_queue_record_quoted_in_a_tool_result_does_not_count(env):

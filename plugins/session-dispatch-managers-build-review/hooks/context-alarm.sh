@@ -66,13 +66,15 @@ INPUT_HEAD=8192
 INPUT_TAIL=8192
 
 # Every path out of the script is exit 0, and nothing goes to stderr.
-trap 'exit 0' EXIT
+# The rest of a large input is read to its end on the way out, so the writer
+# never gets a broken pipe (the host reports one as an error).
+COMPLETE=1 TAIL_LOADED=0
+trap '(( COMPLETE || TAIL_LOADED )) || cat >/dev/null; exit 0' EXIT
 exec 2>/dev/null
 set -u
 LC_ALL=C
 
-COMPLETE=0 TAIL_LOADED=0
-IFS= read -r -N "$INPUT_HEAD" INPUT || COMPLETE=1
+IFS= read -r -N "$INPUT_HEAD" INPUT && COMPLETE=0
 
 # The hook's JSON. A key written inside a string (last_assistant_message,
 # prompt, tool_response) arrives with its quotes escaped, so the plain "key":
@@ -147,9 +149,12 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 #    <cross-session-message ...> tag, then the message, and the record says
 #    origin kind peer. A tool result that happens to start so does not count,
 #    and neither does a peer message that only quotes the words further down.
-#    Two more forms: the words open the <command-args> of a typed command, and
-#    a message delivered inside a running turn, which is a queue-operation
-#    record (enqueue) whose content opens so, or wraps a peer message so.
+#    Two more forms: the words open the <command-args> of a typed command (a
+#    message string that itself opens with <command-message> or <command-name>),
+#    and a message delivered inside a running turn, which is a queue-operation
+#    record (enqueue) whose content string opens with the words, or with the
+#    peer line and the tag and then the words. A quote further down counts for
+#    neither.
 #  - builder: the agent record near the top names BUILDER_AGENT. A string of
 #    that shape inside a message arrives with its quotes escaped, so only a
 #    real record matches.
@@ -158,6 +163,12 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 PEER_MARKER='Another Claude session sent a message:'
 re_peer='Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
 QUEUE_LINE='{"type":"queue-operation","operation":"enqueue"'
+COMMAND_MARKER='<command-args>Act as the '
+# A typed command's message is a string that opens with its <command-message>
+# and <command-name> tags, and the argument follows them at once.
+re_command='"(content|text)":"(<command-(message|name)>[^"<]*</command-(message|name)>(\\n|[[:space:]])*){1,2}<command-args>Act as the '
+# A queued peer message: the content string itself opens with the peer line.
+re_queued_peer='"content":"Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
 role_line() {
   local queued=0
   if [[ $1 == "$QUEUE_LINE"* ]]; then
@@ -165,9 +176,15 @@ role_line() {
   elif [[ $1 != *'"type":"user"'* || $1 == *tool_result* ]]; then
     return 1
   fi
-  [[ $2 != "$PEER_MARKER" ]] && return 0
-  (( queued )) || [[ $1 == *'"kind":"peer"'* ]] || return 1
-  [[ $1 =~ $re_peer ]]
+  if [[ $2 == "$COMMAND_MARKER" ]]; then
+    [[ $1 =~ $re_command ]]
+  elif [[ $2 != "$PEER_MARKER" ]]; then
+    return 0
+  elif (( queued )); then
+    [[ $1 =~ $re_queued_peer ]]
+  else
+    [[ $1 == *'"kind":"peer"'* && $1 =~ $re_peer ]]
+  fi
 }
 session_kind() {
   local data rest marker before after line_start line_end line n=0
@@ -176,7 +193,7 @@ session_kind() {
   # returns non-zero with the data already in place).
   IFS= read -r -N "$HEAD_BYTES" data <"$TRANSCRIPT"
   [[ -n "$data" ]] || return 1
-  for marker in '"content":"Act as the ' '"text":"Act as the ' '<command-args>Act as the ' "$PEER_MARKER"; do
+  for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
     rest=$data
     while [[ $rest == *"$marker"* ]] && (( n++ < 20 )); do
       before=${rest%%"$marker"*}

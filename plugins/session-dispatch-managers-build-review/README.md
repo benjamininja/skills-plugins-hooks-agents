@@ -460,7 +460,8 @@ decide when it comes.
   reads its first 8 KB, and its last 8 KB with one program only when a field
   is missing or a warning is about to be given. A field in neither place is
   no field and the script is silent, so it does not depend on the order of the
-  fields.
+  fields. On the way out it reads the rest of the input to its end, so the
+  host's write never meets a closed pipe.
 - **It never blocks work by failing.** A missing or unreadable transcript, bad
   JSON, a changed format or any error exits 0 with no output. A mark that
   cannot be written means no warning.
