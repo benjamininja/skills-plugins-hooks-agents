@@ -106,7 +106,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   `Type an answer` under the options note, where the `Choose` buttons would
   stand. It opens the same box `Post comment` opens, with what was typed kept,
   and in that box Enter stages the typed text as the answer, not as a comment
-  (the line under the box says which). A box opened by `Post comment` or
+  (the line under the box says which), while the entry has no `Answer:` line;
+  once another pane has answered it, Enter stages a comment again, and the
+  line under the box says that. A box opened by `Post comment` or
   `Write in editor` works as before: Enter stages a comment, which leaves the
   entry open. The raw Options text stays drawn, and the note of a malformed
   line ends with "Or press Type an answer: what you type is written as the
@@ -128,7 +130,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
     own `drafts` folder, outside any repository; a staged or cancelled
     draft is emptied. `Copy path` gives the file's path where no editor
     could be opened.
-  - `Send comment`, or Enter in the field: the comment is staged, drawn in
+  - `Send comment`, or Enter in the field (unless `Type an answer` opened
+    the box on a decision with no `Answer:` line yet, where Enter stages the
+    answer): the comment is staged, drawn in
     green as "Comment, not submitted: <text>", and the box closes. An entry
     may hold several, beside a chosen option or a done mark. On `Submit` the
     pane adds `- Note: <text> | pane, <day> <time>, session <id>` to the
@@ -236,7 +240,9 @@ the mod stages its answer for `Submit`.
 - **The final answer.** The receiving copy reads the answer to the question
   headed with that place. Typed text (or an answer that is no label) is
   `(other)` text on a decision and a comment on an action; an answer equal
-  to a label is that option, `Mark done` a done mark, `Keep open` nothing.
+  to a label is that option, `Mark done` a done mark, `Keep open` nothing,
+  except that text the owner typed for a decision whose prompt had no
+  options is `(other)` text even when it equals a label (0.13.3).
   It is staged in the receiving session's pane, as a press there would stage
   it; nothing is written until the owner presses `Submit`. Nothing is
   staged, and a toast says why, when the pop-up timed out, asked for a

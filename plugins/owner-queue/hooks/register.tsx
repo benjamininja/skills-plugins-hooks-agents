@@ -1221,7 +1221,8 @@ type Asked = {
  * After an AskUserQuestion call on the main loop: a question headed with the
  * place of a request this copy sent is the final one. Its answer is staged
  * as a press in the pane would stage it, or nothing is staged and a toast
- * says why. Either way the request is spent.
+ * says why. The request is spent either way, except for one case: a label
+ * picked for a decision whose prompt had no options stays open (#392).
  */
 async function settle(
   $: EngineInterface,
@@ -1282,7 +1283,11 @@ async function settle(
   const labels = (Array.isArray(offered) ? offered : [])
     .map(option => (option as { label?: unknown }).label)
     .filter((label): label is string => typeof label === 'string')
-  const label = labels.find(one => one === answer)
+  // Text typed for a decision whose prompt had no options is the owner's own
+  // words, also when it equals a label the model offered (F1 of #423).
+  const isTypedFree =
+    item?.kind === 'decision' && one.options?.length === 0 && typed !== ''
+  const label = isTypedFree ? undefined : labels.find(one => one === answer)
   // F16 of #372: a label picked for a decision whose prompt had no options to
   // pick from stages nothing and does not spend the request. Typed text does.
   const isFree =
@@ -3045,7 +3050,9 @@ export const register: Register = (on, settings) => {
                             $,
                             item,
                             value,
-                            answering.has(id) ? 'answer' : 'comment',
+                            answering.has(id) && given === undefined
+                              ? 'answer'
+                              : 'comment',
                           )
                         }}
                       />
@@ -3089,9 +3096,11 @@ export const register: Register = (on, settings) => {
                   </Box>
                   <Box marginTop={1}>
                     <Text dimColor>
-                      {answering.has(id)
-                        ? 'Staged as one line; nothing is written or sent until Submit. Enter stages an answer, which closes the entry. Send comment stages a comment, which leaves it open.'
-                        : 'Staged as one line; nothing is written or sent until Submit. A comment leaves the entry open. Enter stages a comment.'}
+                      {answering.has(id) && given !== undefined
+                        ? 'Staged as one line; nothing is written or sent until Submit. This entry has been answered, so Enter stages a comment.'
+                        : answering.has(id)
+                          ? 'Staged as one line; nothing is written or sent until Submit. Enter stages an answer, which closes the entry. Send comment stages a comment, which leaves it open.'
+                          :'Staged as one line; nothing is written or sent until Submit. A comment leaves the entry open. Enter stages a comment.'}
                     </Text>
                   </Box>
                 </Box>

@@ -307,6 +307,29 @@ test('#392: Enter stages a comment when the box was opened by Post comment, and 
   await ui.unmount()
 })
 
+test('F2 of #423: once another pane has answered the entry, Enter in the box stages a comment, and the line says so', async ($, on) => {
+  const { ui, files, toasts } = await mountFew($, on, TYPED)
+
+  await ui.press({ key: `type:${NONE}` })
+  expect(await ui.find({ type: 'Text', text: /Enter stages an answer/ })).toBeDefined()
+  files.set(
+    OWN,
+    TYPED.replace(
+      '- Context: asked in words\n',
+      '- Context: asked in words\n- Answer: (other) done elsewhere | pane, 2026-11-08 08:00:00, session session-2\n',
+    ),
+  )
+  await ui.press({ key: 'refresh' })
+  expect(await ui.find({ type: 'Text', text: /Enter stages an answer/ })).toBe(undefined)
+  expect(await ui.find({ type: 'Text', text: /has been answered, so Enter stages a comment/ })).toBeDefined()
+  await ui.input({ key: `text:${NONE}`, text: 'one more thing' })
+  expect(toasts.at(-1)).toBe('Comment staged; it is written on Submit')
+  expect(await ui.find({ text: /Chosen, not submitted/ })).toBe(undefined)
+  expect(files.get(OWN)).toContain('(other) done elsewhere')
+
+  await ui.unmount()
+})
+
 test('#392: a box closed by Cancel goes back to staging a comment on Enter', async ($, on) => {
   const { ui, toasts } = await mountFew($, on, TYPED)
 

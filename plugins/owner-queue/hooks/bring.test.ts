@@ -708,6 +708,19 @@ test('F16: a picked label on such a decision stages nothing and leaves the reque
   await ui.unmount()
 })
 
+test('F1 of #423: text typed for such a decision is the answer, also when it equals a label', async ($, on) => {
+  const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, FREE_FILE)
+
+  await answer($, reply, [final('d1', FREE_LABELS)], {
+    result: { answers: { 'Which one?': 'Accept A' }, response: 'Accept A' },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (other) Accept A' })).toBeDefined()
+  expect(toasts.at(-1)).toContain('typed answer staged')
+  expect(store.has(held)).toBe(false)
+  expect(files.get(OWN)).toBe(FREE_FILE)
+  await ui.unmount()
+})
+
 test('F16: a request is still spent by a picked label in every other case', async ($, on) => {
   // A label picked while the pop-up timed out: nothing staged, request spent.
   const free = await brought($, on, FREE, FREE_FILE)
