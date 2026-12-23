@@ -114,7 +114,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-a7b20232-f302-4f52-8825-0f0e11df6df9 since its last clear), dff-planner,
+7c9089b2-f849-4af0-87d6-5c0e658d01bf since its last clear), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
