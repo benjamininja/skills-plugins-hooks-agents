@@ -13,8 +13,8 @@ this file is state. History is git's.
 invoked `session-dispatch` in this session on 2026-12-23; after the
 next clear he invokes it again. dff-planner and dff-builder-manager have
 this queue id by message, tools-planner by this session's report. Saved
-in mid-work, not at a prep. Sizes at the last prep: this block 184
-lines, 9803 bytes (budget 300 / 18,000); the read list 39679 bytes.
+in mid-work, not at a prep. Sizes: this block about 153 lines, 7633 bytes
+(budget 300 / 18,000); the read list 39679 bytes at the last prep.
 
 `origin/main`, the main checkout and the live clone are level at
 `505169e` (session-dispatch plugin 0.8.1). Start check (role file,
@@ -23,105 +23,76 @@ is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
-1. **PR #372** (#111, high), head `0ff94d6`. CI, `check-in-hygiene`, the
-   code review and the dynasty planner's read are all good there
-   (pull/372 issuecomment-7993915452). The full `tools/reproof.py` run
-   started 2026-12-23 at 07:07 local time outlived the clear; it was
-   still going at 07:38. **Do this first:** look for its result, kept as
-   `result-372-0ff94d693dd4.txt` beside its lock (its header names the
-   folder). No result and no running `reproof.py`: run it again from the
-   live clone, with no builder testing (#368). Then: post the result on the PR, send dff-builder-manager the
-   end notice, and ask Ben for the merge word by button.
-   After the merge:
-   - the notice gives Ben `/owner role planner` to type in each planner's
-     chat, now and after each clear until #351;
-   - Ben makes one live press of Bring to chat; its result goes on #111
-     before that closes (issuecomment-7993687967);
-   - closeout of `t111-askplanner`; one ticket, `Tier: unset`, for the
-     advisories worth later work (F13 to F22); the planner plans #295
-     again; #334 and #395 stay held (#395 for #400's desktop check).
+**The owner-queue lane is another manager's since 2026-12-23** (#407, on
+Ben's words quoted there): PR #372 and every ticket labelled
+`lane:owner-queue` belong to **tools-owner-queue-manager**. This manager
+keeps the queue file and enters what that manager sends, and never
+re-proves, merges or closes out the lane's PRs. #407 has the rules while
+two managers work here: each tells the other in one line before a merge
+or a closeout pull.
 
-   If it needs another round, a fresh builder starts on its branch: the
-   present one is near 190K tokens (the planner's report). A head changed
-   only for a review finding needs no second planner read.
-2. **PR #406** (#400, medium), head `fad30df`: F1 is fixed there and the
-   re-check accepted it (2026-12-23); hygiene passed at that head. Next:
-   post the round's record and one CI read on the PR, then ask Ben for
-   the merge word (it adds a hook). After its merge: reopen #400 if the PR
-   closed it, and make the desktop check in the ticket's Proof, for a role
-   session and a builder.
-3. The version line in session-dispatch's `plugin.json`: #372 has 0.8.2,
-   #406 has 0.9.0 (main 0.8.1). The second to merge takes `main` in, and
-   its CI and the merge word are read again at the new head.
-4. **After #372 merges:** #142 (medium, next on the mod's file, Ben's
-   go; issues/142 issuecomment-7992536192), #374 (low, trial of #300;
-   shares the mod's README and version line), #353 (low; its PR changes
-   gate text and the session-dispatch version line, and the dynasty
-   planner reads its head), #392 (medium, Ben's go; one writer on the
-   mod).
-5. **Next dispatches, Ben's go given:** #380 after #372 and #400 merge
-   (issues/380 issuecomment-7993340071; brief at issuecomment-7260678626),
-   then #389 after #380 (issues/389 issuecomment-7993340889; its first
-   real sweep on GitHub keeps his word). **#388** (medium,
-   venv light): Ben's go is given, to start when the full run on PR #372
-   has ended (issues/388 issuecomment-7994459535); the brief is at
-   issuecomment-7994395497. It parks twice for Ben: the `--apply` run, and
-   which skills stay.
-6. **#289's timing table,** owed by this role before #368: twenty runs
-   each, median and worst, as listed at issues/289
-   issuecomment-7258662792; at a time when no builder is testing. Then
-   **#368** (medium, venv light; Ben's go is on it).
-7. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
+1. **PR #406** (#400, medium), Green at `fad30df` (pull/406
+   issuecomment-7994801914; CI read 07:42). Next: Ben's merge word by
+   button (it adds a hook), one line to the lane's manager, the merge, the
+   closeout pull with its notice, closeout of `t400-clearhook`. Then
+   reopen #400 (the PR closes it) and make the desktop check in its Proof,
+   for a role session and a builder. If PR #372 merges first, #406 takes
+   `main` in (version line) and the word is asked again.
+2. **#402** (low, venv light): dispatched 2026-12-23 as
+   `t402-modelshape`. It must merge before 2027-01-04. #403 is held until
+   that day's figures.
+3. **#388** (medium): Ben names it a priority, but **no dispatch until the
+   planner's line** on the route. His earlier go: issues/388
+   issuecomment-7994459535. If the brief changes, write the prompt again.
+4. **#241** (low): its blocker PR #239 is merged. The planner is asked
+   whether it goes under the #300 trial.
+5. **#380** after #400's PR and PR #372 merge (issues/380
+   issuecomment-7993340071; brief at issuecomment-7260678626), then
+   **#389** after #380 (issues/389 issuecomment-7993340889; its first real
+   sweep on GitHub keeps Ben's word).
+6. **#353** (low) after PR #372; its PR changes gate text and the version
+   line, and the dynasty planner reads its head.
+7. **#289's timing table,** before #368: twenty runs each, median and
+   worst, as listed at issues/289 issuecomment-7258662792, with the two
+   rows of issuecomment-7258695744; at a time when no builder is testing.
+   Then **#368** (medium, venv light; Ben's go is on it). New evidence
+   for it: PR #372's full run hit the 5400 s limit at about 74% on
+   2026-12-23, no failure shown.
+8. **#363:** the trial line is in 10 of 10 briefs. When #372's builder has
    ended, post the count on #363: how many ended the turn at the review,
    how many reports came back thin.
-8. **Next closeout:** the branch sweep runs without asking (issues/378
+9. **Next closeout:** the branch sweep runs without asking (issues/378
    issuecomment-7992572492).
-9. The line on the mod's file: #111 (PR #372), #142, #351's build, #262's
-   mod half, then #334 (issues/351 issuecomment-7993602965); after them
-   #350, #185, #343, #344, #347.
-10. #240's live check. #366 is the planner's text PR, no dispatch.
-11. **#402** (low, venv light): the body is in line with Ben's choice, and
-    his go is given, to start when the full run on PR #372 has ended
-    (issues/402 issuecomment-7993976725). It must merge before 2027-01-04.
-    #403 is held until that day's figures. #404 and #405 are the
-    planner's. The dry runs were good on 2026-12-23, as `t402-modelshape`
-    (low) and `t388-intent` (medium). Write the prompt files again: #402's
-    from its ticket, #388's from its brief; each with the line that the
-    turn goes on after the security review, and that `check-in-hygiene`
-    is the manager's.
-12. **The next prep is at 215K tokens** (issues/405). At its end tell
+10. #240's live check. #366, #404 and #405 are the planner's.
+11. **The next prep is at 215K tokens** (issues/405). At its end tell
     tools-planner "ready" with the pushed head: the first planner-run
-    clear is tried on this session (result goes on #391). The rule text
-    for it, #404, is not merged.
+    clear is tried on this session (result goes on #391).
 
 ### Waiting
 
 - On Ben: nothing in the queue. His two answers of 2026-12-23 are recorded
   on #400 (issuecomment-7993977506: the Node script stays refused) and on
   #402 (Next 11), and both entries are removed.
-- Coming later for Ben: the merge words for #372 and #406.
-- On the planner: #295's new plan; the
-  reviewer-limits text (issues/363
-  issuecomment-7259067509). Until that merges, a ticket read by a
-  reviewer is recorded as a stray and holds no merge.
-- On the two builders: each messages the manager by its name,
-  tools-builder-manager. No idle notice is set on either, so after a
-  clear read `claude agents --json`, PR #372 and #400 first.
-- Background tasks: one, a wait for the end of the full
-  `tools/reproof.py` run on PR #372 (Next 1). The run outlives a clear;
-  the wait may not, so start it again on the running process.
+- Asked of Ben by button in this chat: the merge word for PR #406 at
+  `fad30df`.
+- On the planner: the route for #388; the word on #241; the
+  reviewer-limits text (issues/363 issuecomment-7259067509). Until that
+  merges, a ticket read by a reviewer is recorded as a stray and holds no
+  merge.
+- On the builders: each messages the manager by its name,
+  tools-builder-manager. #111's builder is the lane's: a message from it
+  is passed on in one line.
 
 ### In flight
 
 | Builder | Session | Ticket | Tier | From |
 |---|---|---|---|---|
-| `t111-askplanner` | 0105a444-5cf9-400d-970b-88bd3f5affc5 | #111 (PR #372) | high | `2c0e460` |
 | `t400-clearhook` | 35130232-0ced-4fa3-82e8-6761906a0442 | #400 (PR #406) | medium | `505169e` |
+| `t402-modelshape` | 217d82ca-e784-491b-8962-dfa70c4d8f26 | #402 | low | `505169e` |
 
 | PR | Ticket | Head | Gate it waits at |
 |---|---|---|---|
-| #372 | #111 | `0ff94d6` | the full re-proof, then Ben's word |
-| #406 | #400 | `fad30df` | one CI read, then Ben's word |
+| #406 | #400 | `fad30df` | Ben's word |
 
 PR #399 (#373) is merged and its builder closed out.
 
@@ -130,13 +101,14 @@ merged and still there 0, locked 2 (the two builders), refused for
 another reason 2 (the state branches). Loose branches: 0.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373
-(2026-12-23). None went wrong so far. The first trial's list and count
+(2026-12-23). None went wrong so far. #402 had Ben's word. The first trial's list and count
 are at issues/300 issuecomment-7914307505.
 
 ### Peers
 
 Found by title in the app's session list at the send (issues/356
-issuecomment-7259643554): tools-planner, dff-planner,
+issuecomment-7259643554): tools-planner,
+tools-owner-queue-manager (the lane, #407), dff-planner,
 dff-builder-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
