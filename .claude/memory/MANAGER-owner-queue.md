@@ -22,33 +22,36 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-24, by session b0feea44-6a3a-4055-bb5d-e15bdb9ae48d, named
-**tools-owner-queue-manager**, at its first 215K tokens since the clear.
-Compacts since the last clear: 0; the app's compact is expected next, and the
-boundary after it is a clear. Ben ran `session-dispatch` in this session.
-Sizes: this block 152 lines, 7893 bytes (budget 300 / 18,000); the read list
+**tools-owner-queue-manager**, at about 252K tokens, saved for the app's
+compact. Compacts since the last clear: 0; the boundary after it is a clear.
+Ben ran `session-dispatch` in this session.
+Sizes: this block 153 lines, 7919 bytes (budget 300 / 18,000); the read list
 38132 bytes at the last prep.
 
 At this save `main`, the main checkout and the live clone stood level at
-`64635c2` (PR #428, by the general manager); read `main`'s CI there before
-the next merge. PR #428 shares no file with PR #429.
+`6491d6b` (PR #429). `main`'s CI there (run 51609056438) was still running:
+read it before anything merges; red is a revert PR and an Action.
 
 ### Next
 
-1. **#351's build, PR #429,** is Green at `7def7de` (pull/429
-   issuecomment-8036826203): F1 to F7 and N1 are closed. Left:
-   - Ben's merge word by button here, at `7def7de`. Merge without
-     `--delete-branch`: that flag also removes the builder's worktree, past
-     the checks of `closeout.py` (issues/389 issuecomment-8035645691);
-   - after the merge, one `Tier: unset` ticket for the advisories worth work
-     (F8, which is also dff-planner's note 3; F9, F16; N2; dff-planner's
-     note 2), its number to the planner. F14 is the planner's. One more to
-     weigh there: two managers of one project that both hold no branch,
-     where a clear of one takes over the other's record;
-   - the pull notice says that each role session sends its id once more, since
-     records from before this version hold no kind.
-2. **After its merge and the pulls:** one new role session's prompt says that it
-   is tracked. The check of issuecomment-8002443859 is dropped: the restart
-   left this build and is #426, the planner's.
+1. **After PR #429's merge** (Ben's word at `7def7de`, by button here; merged
+   as `6491d6b`; #351, #354, #225, #345, #395 closed). The pulls are done and
+   the notice went to both planners, the general manager and
+   dff-builder-manager. Left:
+   - `main`'s CI at `6491d6b`, above;
+   - the general manager waits for one line with the new heads before it
+     merges or pulls;
+   - closeout of builder `t351-claim`: `claude stop 0361a1ab`, then
+     `closeout.py <main checkout> t351-claim`, dry run and `--apply`, then
+     `claude rm 0361a1ab` only on `removed`. Its worktree holds nothing but
+     posted drafts, a venv and test temp folders;
+   - one `Tier: unset` ticket for the advisories worth work (F8, which is
+     also dff-planner's note 3; F9; F16; N2; dff-planner's note 2; and two
+     managers of one project that both hold no branch, where a clear of one
+     takes over the other's record), its number to the planner. F14 is the
+     planner's.
+2. **The live check of #351:** one new desktop role session's prompt says that
+   it is tracked. The restart after a clear is #426, the planner's.
 3. **#411** (medium), then **#262**'s half in the mod (held), then **#334**
    (issues/351 issuecomment-8005392106).
 4. **#350, #185, #343, #344, #347,** in that order; all but #185
@@ -62,20 +65,16 @@ the next merge. PR #428 shares no file with PR #429.
 
 ### Waiting
 
-- On Ben: the merge word for PR #429 at `7def7de`, asked by button in this
-  chat. No queue entry of this lane.
+- On Ben: nothing. No queue entry and no open button of this lane.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
-- Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
-  #351, high, no profile, `-NoSetup`. **PR #429** at `7def7de`: Green, waits
-  for Ben's word; the builder is idle.
-  Its two earlier sessions on this branch (5d2cb45a, b8a7b36d) have ended.
-  Subscribe to its idle notice again if it still works.
+- Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4: its PR
+  is merged and it is idle; only its closeout is left. No open PR of this lane.
 
-The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
-still stand; remote branches of merged PRs are #389's sweep.
+The remote branch `worktree-t351-claim` still stands, and
+`worktree-t142-writeguard` and `worktree-t392-options` did at the last prep; remote branches of merged PRs are #389's sweep.
 
 Worktrees (`closeout.py --list`, 2026-12-24, at this save): merged and still
 there 1 (not this lane's), open PR 1, locked 1, refused for another reason 6.
@@ -107,6 +106,8 @@ its clear today: 31d28da9-ae43-4341-94f2-58724f1c64bc.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here: PR #429 merged at `7def7de` (`6491d6b`;
+  re-proof in pull/429 issuecomment-8036826203).
 - 2026-12-24, the planner: F3 of PR #429 is (a): a role held with no branch
   takes its first start line's, and a named claim leaves a record with no
   branch alone and says so; F14 goes in the planner's own text PR (issues/351
