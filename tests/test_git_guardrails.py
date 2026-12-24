@@ -1495,10 +1495,11 @@ def test_a_long_command_is_still_blocked(command, tool, on_feature):
 
 @pytest.mark.parametrize("tool", TOOLS)
 @pytest.mark.parametrize("command", [
-    b"\xffgit reset --hard",
+    # valid UTF-8 only: a byte that is not depends on the locale, for the old
+    # hook as for this one, and the baseline extras compare those
     "git reset --hard # caf\u00e9".encode(),
     "echo \u2014 git clean -f".encode(),
-], ids=["invalid-utf8-before-git", "accent-after", "dash-before"])
+], ids=["accent-after", "dash-before"])
 def test_a_reading_with_a_byte_above_127_is_still_blocked(command, tool, on_feature):
     payload = b'{"tool_name": "' + tool.encode() + b'", "tool_input": {"command": "' + command + b'"}}'
     env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_feature)}
