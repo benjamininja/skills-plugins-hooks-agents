@@ -15,7 +15,8 @@ clear: 0. Ben typed `session-dispatch` in this chat on 2026-12-24; until
 PR #437 is live it is typed again after a clear. After the clear the new
 queue id goes to dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session. Sizes of
-this block: 216 lines and 12012 bytes (budget 300 / 18,000).
+this block: 217 lines and 11989 bytes (budget 300 / 18,000); the read
+list with it: 39356 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
 `71d6bae` (PR #435). The hand-over is recorded (issues/228
@@ -65,10 +66,10 @@ closeout pull (#407 has the rules).
 8. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
    words: issues/378 issuecomment-7992572492 and Decided, 2026-12-24).
 9. #240's live check. #366, #404 and #405 are the planner's.
-10. **#416's live checks** are owed, though the merge closed the ticket: a
-   role session started after the pull in which the warning came inside a
-   turn (issues/416 issuecomment-8000954262), and one subagent batch read
-   for `agent_id` (pull/419 issuecomment-8002786306).
+10. **#416's second live check** is owed, though the merge closed the
+   ticket: one subagent batch read for `agent_id` (pull/419
+   issuecomment-8002786306). The first is met (issues/416
+   issuecomment-8037826626).
 
 ### Waiting
 
