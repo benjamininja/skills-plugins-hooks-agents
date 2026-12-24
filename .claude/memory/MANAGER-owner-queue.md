@@ -21,82 +21,93 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 16:16 UTC, by session 93389838-0fbe-4f62-9c3a-655a1e741fb9, named
+2026-12-24, 16:47 UTC, by session dbd1dc54-93b9-45d8-b52d-36f713cfed36, named
 **tools-owner-queue-manager**. **Prepared** for its reset, on the
-`context-alarm` hook's word (252K tokens at the last alarm). Compacts since
-the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, in the session
-before this one (1cb0ecf1) and again in this one, which dispatched, re-proved
-and merged nothing.
-By its transcript, Ben typed this session's start line after a clear, so its
-first turn should have stopped once the rules were loaded. It read on, because
-its app prompt says that the first message comes from another session, and it
-passed 215K in that turn: every comment of #439 and #411, `parking.md`, six
-ranges of `register.tsx` and PR #437's rule text beside the read list. The next
-start reads the read list, then item 1 below: the ruling it links and #439's
-comments after it. A read of the mod's code goes to a subagent.
-This save corrects the one at 17a360a, which said that point 4 had no ruling:
-it stood on the ticket, two comments above the last one.
-Sizes: this block 204 lines, 11087 bytes (budget 300 / 18,000); the read
-list 35158 bytes with it.
+`context-alarm` hook's word (217K tokens at the alarm). Compacts since the
+last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, at 15:37 and
+16:12 UTC (read in the transcripts of the two sessions before this one). It
+carried over the planner's reset of 16:23 UTC: the three conditions of
+`references/reset.md` were checked and hold. This session dispatched,
+re-proved and merged nothing.
+**No role in the mod:** the planner's start line claimed nothing (issues/439
+issuecomment-8039578043), so this session has no record and no start line file.
+A line that Ben types does claim. No queue entry was open, so nothing is lost.
+Its first request held 84K tokens before any read, and it passed 215K after
+seven minutes: the read list, `reset.md`, `dispatch.md`, `code-review.md`, four
+comments of #439 and the mod's claim path. The next start reads the read list,
+then only what item 1 links: `code-review.md` at the re-check, `dispatch.md` at
+the closeout.
+Sizes: this block 226 lines, 12584 bytes (budget 300 / 18,000); the read
+list 36903 bytes with it.
 
-At this save `main`, the main checkout and the live clone stand at `e9cc889`
-(PR #437, the reset rules), merged and pulled while this session ran.
+At this save `main`, the main checkout and the live clone stand at `e9cc889`.
 
 ### Next
 
-1. **#439, PR #440,** head `053a294`, mod 0.15.0, open since 16:04 UTC. In this
-   order:
-   - **Point 4 is ruled** (issues/439 issuecomment-8038723875): a `stopped`,
-     `unbranched` or `lost` line that no longer holds is taken back once, with
-     the next prompt. The builder has the link since 16:16 UTC and builds it with
-     the tests named there. The head it then pushes is the one to review, not
-     `053a294`.
-   - CI at the head, then the code review: medium tier, one pass, ruleset
-     `tools-code-review`.
-   - The re-proof with `tools/reproof.py` from the live clone (the plugin test
-     needs the merged tree). It needs Ben's `session-dispatch` word, typed or
-     carried over a reset.
+1. **#439, PR #440,** head `69d1750` until the builder's push, mod 0.15.0, 483
+   lines. In this order:
+   - **The code review is posted** (pull/440 issuecomment-8039969989): F1 and F2
+     are blocking and stand, F3 to F9 are advisory. **The planner's read** found
+     one small breach, a part of F1 (issues/439 issuecomment-8039876443). The
+     builder has both, for one round and one push.
+   - When it reports its new head: a **fresh** `pr-code-reviewer` re-checks F1
+     and F2 only, with the findings, the answers and that head in its packet. Then
+     rule what is still open, post the table, and file one ticket for F3, F6 and
+     F7 (`Tier: unset`).
+   - The re-proof, from the main checkout with its `.venv`:
+     `python <live clone>/tools/reproof.py 440 <full head sha>` (the plugin test
+     needs the merged tree). The script takes the machine's one lock itself, so
+     no message goes out first. Post it with CI, the `check-in-hygiene` report
+     and the review.
    - Ben's merge word by button here, since the paths are under `plugins/` and
      `docs/adr/`. Tell the general manager first, merge without
-     `--delete-branch`, then the closeout pulls with their notice.
-   - The desktop check: a new role session is told its role in its first turn,
-     also when another session sent its start line.
-2. **#411** (medium, no profile, `venv: light`) starts once PR #440 has merged
-   and is pulled: Ben's go is given (issues/411 issuecomment-8038474851) and
-   its brief is on the ticket (issues/411 issuecomment-8038831376). The brief
-   holds unless PR #440 changed a function it names.
-3. **#343** (held): Ben's choice comes first, and the planner asks it. Two
+     `--delete-branch`, then the closeout pulls with their notice, and the
+     builder's closeout.
+   - The desktop check: a new role session is told its role in its first turn.
+     For a line sent by another session that waits for #443.
+2. **#443** (medium, no profile, `venv: no`): a start line that another session
+   sends claims nothing live. Next after PR #440 (issues/407
+   issuecomment-8039877933). Write its brief from the ticket, then ask Ben's go by
+   button here. Until it is in, a reset leaves the manager with no role in the
+   mod.
+3. **#411** (medium, no profile, `venv: light`) follows #443, or starts first
+   if #443 has no go when PR #440 has merged and is pulled. Ben's go is given
+   (issues/411 issuecomment-8038474851) and its brief is on the ticket
+   (issues/411 issuecomment-8038831376). The brief holds unless a merge before it
+   changed a function it names.
+4. **#343** (held): Ben's choice comes first, and the planner asks it. Two
    leftovers of PR #415 are on it (issuecomment-8002569138).
-4. **#438 with #334,** one brief (held); the rulings per point are in
+5. **#438 with #334,** one brief (held); the rulings per point are in
    issues/438 issuecomment-8037457489.
-5. Then **#262**'s half in the mod, **#350, #185, #344, #347.** The `held`
+6. Then **#262**'s half in the mod, **#350, #185, #344, #347.** The `held`
    labels stay until each one's turn.
-6. Not ordered: #147, #202, #226, #229, #234. A finding for #234's step 1 is on
+7. Not ordered: #147, #202, #226, #229, #234. A finding for #234's step 1 is on
    it (issuecomment-8038812665).
 
 ### Waiting
 
-- On Ben: nothing, in the queue or in chat. The next session asks for
+- On Ben: nothing yet, in the queue or in chat. The go for #443 is asked once
+  its brief is written. The next session asks for
   `session-dispatch` only where the word does not carry over (`session-rules`,
   `references/reset.md`).
-- On the planner: the reset of this session. Also the rule text for "CI for
+- On the planner: the reset of this session, and the rule text for "CI for
   good" (issues/368 issuecomment-7997624638).
-- On the builder: point 4's part on PR #440 (item 1).
+- On the builder: its answer to F1 and F2 on PR #440, and the new head (item 1).
 
 ### In flight
 
-- **PR #440** (#439), head `053a294`: every CI check passed there. Waits for
-  point 4's part, which gives a new head, then CI, the code review, the
-  re-proof and Ben's word.
+- **PR #440** (#439), head `69d1750`: every CI check passed. It waits for the
+  builder's round, then CI, the re-check, the re-proof and Ben's word.
 - **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
-  medium, no profile, no setup, turn cap 80, from `71d6bae`. Its PR is open and
-  it builds point 4 as ruled; nothing of it is parked. It is kept until the merge.
+  medium, no profile, no setup, turn cap 80, from `71d6bae`. It stood at
+  109K tokens before the round, and nothing of it is parked. It is kept until the
+  merge.
 
 This lane's worktrees (`git worktree list`, this save): `t439-role-line`,
-locked while its builder lives, and the state branch's own. #351's branch is
-gone from origin. `closeout.py --branches` is dry run only in this lane until
-Ben's word for the first apply run, in the tools manager's chat.
+locked while its builder lives, and the state branch's own.
+`closeout.py --branches` is dry run only in this lane until Ben's word for the
+first apply run, in the tools manager's chat.
 
 A builder's pytest `--basetemp` never goes under its worktree: the drift tests
 leave a broken link there, and `closeout.py` then refuses (seen on
@@ -121,8 +132,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them:
 - personal-assistant: local_28031f8d-7a44-45fd-be03-942abadaed2a
 - this session: local_cebbdac0-e37f-4974-91ef-046c7178ad30
 
-No id message was sent after this clear: the take-over was clean, and
-`parking.md` then asks for none.
+No id message was sent after this clear: the mod made no claim, but no queue
+entry was open, so there was nothing to re-key.
 
 ### Reads and checks due
 
@@ -133,10 +144,22 @@ No id message was sent after this clear: the take-over was clean, and
 - At the next clear with an open queue entry of this session: was its
   `Session:` line re-keyed? The one part of #351's live check not seen yet
   (issues/351 issuecomment-8038046385); no entry was open at this clear either.
+  Only a start line that Ben types can show it before #443 is in. After a reset
+  the general manager gets this session's new id for each open entry instead.
 - 2027-01-04: the second trial of #300 ends.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, the planner: PR #440's read, one small breach; the claim for a
+  start line that another session sends is #443, next after PR #440, and #411
+  goes first if #443 has no go by then (issues/439 issuecomment-8039876443,
+  issues/407 issuecomment-8039877933).
+- 2026-12-24, this manager: F1 and F2 of PR #440's review stand. The half of F1
+  on a refused write of the session's own record is closed by the planner's read
+  (pull/440 issuecomment-8039969989).
+- 2026-12-24, this manager: the first reset by the planner carried the
+  `session-dispatch` word over, and the mod made no claim (issues/439
+  issuecomment-8039578043).
 - 2026-12-24, the planner: a role line that was sent and no longer holds is
   taken back once, with the next prompt (issues/439 issuecomment-8038723875).
 - 2026-12-24, this manager: #411's brief is written. F17 is left in
