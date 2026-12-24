@@ -17,31 +17,41 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 14:03 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
-Compacts since its last clear: 0. Not prepared: saved at its first 215K, and at
-work. The Current block is 289 lines and 17343 bytes (budget 300 / 18,000);
-the read list is about 40,800 bytes with it.
+2026-12-24, 14:16 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
+Compacts since its last clear: 0. Saved past 270K for a compact, which Ben types.
+The Current block is 290 lines and 17509 bytes (budget 300 / 18,000); the
+read list is about 41,000 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First: the planning with Ben (#433),** his ask of 2026-12-24, 13:26 UTC.
-  The facts for its section 3 are ready. **Next:** the buttons, then the briefs
-  of #203 and #192 (Ben's goes of 2026-11-14 are on both). #192's first step
-  needs `code.claude.com`, which the builders' settings file does not allow: the
-  planner reads those pages itself and puts the matching rules in the brief.
-  #191 comes after them.
-- **Then, today, the reset rule (#427 issuecomment-8033305564):** the six points
-  of #404 issuecomment-8034671504 are in and pushed: `docs/reset-404` at
-  `c446d05`, with `main` taken in and version 0.9.8. PR #429 names the same
-  version: the second to merge takes 0.9.9. **Left:** the result of the touched
-  tests, the security review inside that worktree with no subagent running, the
-  PR, one review and Ben's merge word by the tools manager, the pulls. Then one
+- **First, the tools manager's question:** `gh pr merge --delete-branch` also
+  removes the builder's worktree, past the checks of `closeout.py` (#389
+  issuecomment-8035645691). Ruled for now: merge without the flag, the sweep
+  deletes the branch. **Next:** one low ticket for `dispatch.md`, the README and
+  the managers' settings example.
+- **Today, the reset rule (#427 issuecomment-8033305564):** the six points of
+  #404 issuecomment-8034671504 are in and pushed: `docs/reset-404` at `c446d05`,
+  version 0.9.8. PR #429 names the same version, and #434 takes one too: the
+  later merges bump again. **Left:** take `main` in; two time-limit tests of
+  `test_context_alarm.py` (a batch with a 1 MB input, an event on 15 MB) failed
+  while nine test parts ran at once, so read their run alone (the other 321
+  passed); the security review inside that worktree with no subagent running; the
+  PR, one review and Ben's merge word by the tools manager; the pulls. Then one
   message to each other planner: the link, and for Dugout Standard its CI ticket
-  and the six trial reports, for dynasty the persona pages (#433). Then the
-  routine on #427, with Dugout's draft (Dugout-Standard-App issues/30
+  and the six trial reports, for dynasty the persona pages (#433).
+- **The planning with Ben (#433) is answered** (issuecomment-8035614730): #203,
+  then #192, then #191; a builder writes 6a's text, after Ben's plan gate and
+  the reading rule; each planner looks back over the day every evening. **Next:**
+  the briefs of #203 and #192. #192's first step needs `code.claude.com`, which
+  the builders' settings file does not allow: the planner reads those pages
+  itself and puts the matching rules in the brief. Then the routine on #427,
+  with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
+- **The memory floor is decided:** 7 GB for every start, builder or manager (#380
+  issuecomment-8035825502). #434 (low) builds it and closes #380. When it is
+  merged: tell the other two planners. #379 keeps its first-reply figure.
 - **The managers' context, at 13:57 UTC:** tools-builder-manager 146K,
   tools-owner-queue-manager 147K. This planner resets each one when it says that
   it is prepared, at its second 215K, and in the morning.
@@ -68,9 +78,8 @@ the read list is about 40,800 bytes with it.
      rewrite #404's body as the current plan, then the branch from `main`.
      It also carries the "CI for good" text (`PROJECT-RULES.md`, the
      tools manager's role file), the read list's issue command, and the detail
-     on a role with no project, moved to the assistant's role file. It merges
-     after #368's PR. Then the memory floors (#379, #380), once the sampler
-     has ended.
+     on a role with no project, moved to the assistant's role file. PR #428 (#368)
+     is merged, so nothing holds it.
   2. **#388,** left: Dugout Standard's planner gets the link to the six
      trial reports (Dugout-Standard-App issues/30
      issuecomment-7997928527) with `lanes.md`.
@@ -92,10 +101,6 @@ the read list is about 40,800 bytes with it.
   replaced without a word, and #142's two leftovers
   (issuecomment-8002569138).
   - #295: plan it again. Send the assistant the new Featured list.
-- **The memory measurement is counted** (#379 issuecomment-8035457570). **Next:** one
-  button to Ben on the final floors of #380: available memory was under the top
-  floor in 14 of 361 minutes, and reserved memory, which the hold only prints,
-  reached 96.6% of its limit.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **Who clears:** the morning rule above. The restart of a cleared session by
@@ -133,8 +138,8 @@ the read list is about 40,800 bytes with it.
 2. **#351's build (high): the way in and the claim.** Brief issues/351
    issuecomment-7256996313, with every later planner comment there. Its PR
    closes #351, #354, #225, #345 and #395. The queue manager asks Ben's go.
-3. **#368 (low):** PR #428; it closes #167 too. The rule text is in the
-   reading rule's PR.
+3. **#368** is merged (PR #428, `64635c2`). Its rule text is in the reading
+   rule's PR.
 4. **The one-writer line on the hook's file**
    (`hooks/git-guardrails/block-dangerous-git.sh`; issues/295
    issuecomment-7257522316): #289 step 2 (ruled, with its brief:
@@ -163,12 +168,6 @@ the read list is about 40,800 bytes with it.
    is (issues/358 issuecomment-7260196237; read `session-dispatch`,
    Before a dispatch, first). After #351's build: `PROJECT-RULES.md`'s
    planner paragraph, if it needs the kind.
-7. **#380 (medium): a memory check before a builder starts.** **To rule:**
-   two notes of the dynasty planner's read (pull/414
-   issuecomment-8001663674); the floor per project or per manager is
-   Ben's button (dynasty runs three managers since 2026-12-23). PR
-   #414 is merged; the other two planners know of the `Heavy:` line. The manager
-   posts the figure at the first ten dispatches, then one tune by button.
 8. **#363 is ruled** (issuecomment-8004478161): the subagent line goes into
    6a's PR, no nudge on uncommitted files. The other planners get it then.
 9. **#357, boards:** board 4 is set up and grouped. When #366 has
@@ -221,12 +220,12 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: the buttons of #433, section 3; the two settings numbers (above).
-- Coming for Ben: the merge words on PR #428 and #351's PR, asked by
-  the managers;
+- On Ben: this session's compact; the save of the settings file (above).
+- Coming for Ben: the merge words on the reset rule, #434 and
+  #351's PR, asked by the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
-- On the tools manager: PR #428, #289 step 2. On the queue manager:
+- On the tools manager: #434, #289 step 2. On the queue manager:
   #351's PR.
 - On the dynasty planner: its read of #351's PR.
 
@@ -267,6 +266,8 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben: #433's three answers (issuecomment-8035614730); one memory
+  floor of 7 GB (#380 issuecomment-8035825502).
 - 2026-12-24, Ben: the built-in browser stays on (the queue entry's note).
 - 2026-12-24, the planner: the look-back on 2026-12-23 and its three tickets
   (#433).
