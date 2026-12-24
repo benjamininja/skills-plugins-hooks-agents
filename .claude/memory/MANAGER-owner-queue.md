@@ -21,35 +21,37 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 16:11 UTC, by session 93389838-0fbe-4f62-9c3a-655a1e741fb9, named
+2026-12-24, 16:16 UTC, by session 93389838-0fbe-4f62-9c3a-655a1e741fb9, named
 **tools-owner-queue-manager**. **Prepared** for its reset, on the
 `context-alarm` hook's word (252K tokens at the last alarm). Compacts since
 the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-24, in the session
-before this one (1cb0ecf1). It has not run in this session, which dispatched,
-re-proved and merged nothing.
+before this one (1cb0ecf1) and again in this one, which dispatched, re-proved
+and merged nothing.
 By its transcript, Ben typed this session's start line after a clear, so its
 first turn should have stopped once the rules were loaded. It read on, because
 its app prompt says that the first message comes from another session, and it
 passed 215K in that turn: every comment of #439 and #411, `parking.md`, six
 ranges of `register.tsx` and PR #437's rule text beside the read list. The next
-start reads the read list, then item 1 below with #439's last comment only. A
-read of the mod's code goes to a subagent.
-Sizes: this block 203 lines, 10963 bytes (budget 300 / 18,000); the read
-list 35034 bytes with it.
+start reads the read list, then item 1 below: the ruling it links and #439's
+comments after it. A read of the mod's code goes to a subagent.
+This save corrects the one at 17a360a, which said that point 4 had no ruling:
+it stood on the ticket, two comments above the last one.
+Sizes: this block 204 lines, 11087 bytes (budget 300 / 18,000); the read
+list 35158 bytes with it.
 
-At this save `main` and the main checkout stand at `e9cc889` (PR #437, the
-reset rules), merged and pulled while this session ran. The live clone was not
-read after that merge.
+At this save `main`, the main checkout and the live clone stand at `e9cc889`
+(PR #437, the reset rules), merged and pulled while this session ran.
 
 ### Next
 
 1. **#439, PR #440,** head `053a294`, mod 0.15.0, open since 16:04 UTC. In this
    order:
-   - **Point 4 first.** Read #439's last comment for the planner's ruling (the
-     question: issues/439 issuecomment-8038893383). If it asks for code, the
-     builder gets one message with the link, and the head it then pushes is the
-     one to review. If there is no ruling yet, the PR waits for it.
+   - **Point 4 is ruled** (issues/439 issuecomment-8038723875): a `stopped`,
+     `unbranched` or `lost` line that no longer holds is taken back once, with
+     the next prompt. The builder has the link since 16:16 UTC and builds it with
+     the tests named there. The head it then pushes is the one to review, not
+     `053a294`.
    - CI at the head, then the code review: medium tier, one pass, ruleset
      `tools-code-review`.
    - The re-proof with `tools/reproof.py` from the live clone (the plugin test
@@ -78,21 +80,18 @@ read after that merge.
 - On Ben: nothing, in the queue or in chat. The next session asks for
   `session-dispatch` only where the word does not carry over (`session-rules`,
   `references/reset.md`).
-- On the planner: the reset of this session.
-- On the planner: point 4 of #439, what a session is told when a line it was
-  sent stops being true (issues/439 issuecomment-8038893383; sent by message
-  too). Also the rule text for "CI for good" (issues/368
-  issuecomment-7997624638).
+- On the planner: the reset of this session. Also the rule text for "CI for
+  good" (issues/368 issuecomment-7997624638).
+- On the builder: point 4's part on PR #440 (item 1).
 
 ### In flight
 
-- **PR #440** (#439), head `053a294`: every CI check passed there and the merge
-  state is clean (read at this save); green by its builder's own check too.
-  Waits for point 4, the code review, the re-proof and Ben's word.
+- **PR #440** (#439), head `053a294`: every CI check passed there. Waits for
+  point 4's part, which gives a new head, then CI, the code review, the
+  re-proof and Ben's word.
 - **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
   medium, no profile, no setup, turn cap 80, from `71d6bae`. Its PR is open and
-  its one parked item is point 4 (issues/439 issuecomment-8038841071). It is
-  kept until the merge.
+  it builds point 4 as ruled; nothing of it is parked. It is kept until the merge.
 
 This lane's worktrees (`git worktree list`, this save): `t439-role-line`,
 locked while its builder lives, and the state branch's own. #351's branch is
@@ -138,6 +137,8 @@ No id message was sent after this clear: the take-over was clean, and
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, the planner: a role line that was sent and no longer holds is
+  taken back once, with the next prompt (issues/439 issuecomment-8038723875).
 - 2026-12-24, this manager: #411's brief is written. F17 is left in
   `bringToChat` only, and F21 stays at the two lookups it names; the other
   eleven of that form are a finding on #234 (issues/411
