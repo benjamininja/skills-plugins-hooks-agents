@@ -496,11 +496,12 @@ let firstRead: string | undefined
 let isClaiming = false
 
 /**
- * The last claim that went through, and whether it read every session record:
- * only such a claim can end a fact that a line told the session (#439). A
- * claim that read nothing, or not all, knows nothing about the other sessions.
+ * The last claim that went through: which role, and whether it finished,
+ * with every session record read whole and nothing missed. Only such a
+ * claim can end a fact that a line told the session (#439): one that read
+ * nothing, or not all, or stopped part way, knows nothing of the other sessions.
  */
-let claimed: { kind: Kind; branch?: string; isRead: boolean } | undefined
+let claimed: { kind: Kind; branch?: string; isDone: boolean } | undefined
 
 /** True when the last `records` call read the listing and every record in it. */
 let recordsRead = false
@@ -681,12 +682,16 @@ async function records($: EngineInterface): Promise<SessionRecord[]> {
     return []
   }
   const out: SessionRecord[] = []
+  let isWhole = true
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
     const one = recordOf(await $.fs.read(`${folder}/${entry.name}`))
     if (one !== undefined) out.push(one)
+    // A record read while its own session rewrites it can come back empty or
+    // cut: it is skipped as before, but the read is not whole (F11 of #440).
+    else isWhole = false
   }
-  recordsRead = true
+  recordsRead = isWhole
 
   return out
 }
@@ -947,7 +952,7 @@ async function claim(
         missed.push('the planner registration')
       }
     stopped = missed.length > 0 ? { kind, branch, missed } : undefined
-    claimed = { kind, branch, isRead }
+    claimed = { kind, branch, isDone: isRead && missed.length === 0 }
     if (count > 0)
       $.ui.toast(
         `Re-keyed ${count} ${count === 1 ? 'entry' : 'entries'} to this session's id`,
@@ -1057,10 +1062,10 @@ const TAKEN_BACK: Record<string, string> = {
  * was last sent; a changed text of a fact still true is sent and takes
  * nothing back. A line that was sent and is no longer true (`stopped`,
  * `unbranched`, `lost`) is taken back once, and leaves the sent list, so it
- * goes again if the fact returns. Only a claim that read every session record
- * ends a fact, and only a fact about the role it claimed (the same kind and,
- * for a line that names one, the same branch): a claim of another role, or one
- * that could not read, leaves the line as it was sent. When the lines are not
+ * goes again if the fact returns. Only a claim that finished
+ * (every session record read whole, nothing missed) ends a fact, and only a
+ * fact about the role it claimed (the same kind and, for a line that names
+ * one, the same branch): any other claim leaves the line as it was sent. When the lines are not
  * known (`roleLines` gives none), nothing is sent and nothing is taken back.
  * A cleared id's claim runs first: no read has come between a `/clear` and its
  * first prompt.
@@ -1082,7 +1087,7 @@ async function dueLines($: EngineInterface): Promise<string[]> {
   for (const [key, old] of Object.entries(was)) {
     if (now[key] !== undefined || TAKEN_BACK[key] === undefined) continue
     const isEnded =
-      claimed?.isRead === true &&
+      claimed?.isDone === true &&
       claimed.kind === old.kind &&
       (key === 'unbranched' || claimed.branch === old.branch)
     if (isEnded) back.push(TAKEN_BACK[key])
@@ -2666,7 +2671,18 @@ async function enroll(
     return
   }
   const was = self?.id === id ? self : await readRecord($, id)
-  if (was?.kind === undefined || was.state === 'ended' || was.state === 'cleared') return
+  if (was?.kind === undefined) return
+  // A session opened again after another session claimed its role: its record
+  // says `ended`, which only a claim writes. It is told so with its next
+  // prompt, as `save` does for a running one (F10 of PR #440, #439). No claim,
+  // take-over or end mark changes: it does not take the role back by itself.
+  if (was.state === 'ended') {
+    lost = { kind: was.kind, branch: was.branch, at: was.endedAt ?? (await stamp($)) }
+    if (self?.id === id) self = undefined
+
+    return
+  }
+  if (was.state === 'cleared') return
   const now = await stamp($)
   const isCompact = source === 'compact'
   self = {

@@ -97,7 +97,7 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   written first, then this session's own records, then the pane's shared
   ones; if a record fails after the file landed, what was staged is cleared
   and the toast says the record failed. A claim whose re-key is refused says
-  in the session's prompt that its take-over stopped part way. Left open: a plain write by another
+  with the session's next prompt that its take-over stopped part way. Left open: a plain write by another
   process, such as the queue command, between the engine's version check and
   its write (microseconds).
 - **`Type an answer` (0.13.3).** An open decision the pane draws no options
@@ -275,7 +275,9 @@ another (#161, the planner's ruling).
   A session holds a role by a claim, which comes three ways:
   - its first prompt is a start line: it begins `Act as the` and holds
     `state branch`, typed, or sent by another session inside its frame
-    (a message that only quotes one claims nothing). The kind is read from
+    (a message that only quotes one claims nothing; one that another
+    session sends is read the same way but does not claim live yet, #443).
+    The kind is read from
     the role's words, the branch from the name after `State branch:`, with
     or without code marks. Only the first prompt is read, and a slash
     command is not one;
@@ -329,22 +331,26 @@ another (#161, the planner's ruling).
   with the next prompt. After a `/clear` that keeps the process, the new
   id's claim runs first, at that prompt. A line goes when its text
   differs from what this session id was last sent: once per change, and a
-  new id has been sent nothing. The mod keeps that in memory, so a reload
-  sends the lines once more. After a compaction the lines that are true go
+  new id has been sent nothing. The mod keeps that in memory, so after a
+  reload the role line goes once more (it is read back from the session's
+  record); the other three are not sent again. After a compaction the lines that are true go
   again with the next prompt, since the summary takes them out of the
   conversation. The one line left in the composed prompt is the session's
   own id. A line handed over stays in the conversation, so one that stops
   being true is taken back, once, by one line with a later prompt: a
   stopped take-over that a later claim finished, no record left alone, or
   a role claimed again after it was lost. The take-back says the earlier
-  line no longer holds and that nothing is to be sent to the manager for
-  it. The role line has none: no command gives a role up, so it ends only
-  through the lost-role line. A line whose words changed but whose fact
+  line no longer holds (for a stopped or left-alone line, also that
+  nothing is to be sent to the manager for it). The role line has none:
+  no command gives a role up, so it ends only through the lost-role line.
+  A session opened again after another session claimed its role (a
+  resume or a compaction that finds its record `ended`) is told so the
+  same way, once, and does not take the role back by itself. A line whose words changed but whose fact
   still holds is sent again and takes nothing back. Only a claim that
-  read every session record ends a fact, and only one about the role it
-  claimed (its kind and, for a line that names one, its branch): a claim
-  of another role, or one that could not read, leaves the line as it was
-  sent. A taken-back line leaves the sent list, so it goes again if its
+  finished ends a fact (every session record read whole, nothing missed),
+  and only one about the role it claimed (its kind and, for a line that
+  names one, its branch): any other claim, one that could not read or
+  stopped part way included, leaves the line as it was sent. A taken-back line leaves the sent list, so it goes again if its
   fact returns (the planner's ruling on #439).
 - **The start line after a clear.** The mod sends nothing into a
   just-cleared chat: after a clear the owner types the start line, and

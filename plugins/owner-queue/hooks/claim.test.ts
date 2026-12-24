@@ -915,6 +915,72 @@ test('#439 F2: a claim of another role takes nothing back for the earlier one, a
   expect(back.split('no longer holds')).toHaveLength(2)
 })
 
+test('#439 F1: a lost role is not taken back by a claim that read every record and then stopped part way', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('b-1')]]))
+  w.other('b-1', {})
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  // Another session claimed the role: this one is ended, and b-1 runs again.
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  w.other('b-1', {})
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  w.faults.read = 'NEEDS-OWNER.md'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const stopped = await told($)
+  expect(stopped).toContain('stopped part way')
+  expect(stopped).not.toContain('holds its role again')
+
+  w.faults.read = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('holds its role again')
+  expect(back).toContain('is finished')
+})
+
+test('#439 F11: a record that comes back cut is not a whole read, so nothing is taken back', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  // Another session is rewriting its record as this claim reads it.
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const cut = await told($)
+  expect(cut).not.toContain('holds its role again')
+  expect(cut).not.toContain('no longer holds')
+
+  w.records.delete('c-1.json')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(await told($)).toContain('holds its role again')
+})
+
+test('#439 F10: a session opened again after another session claimed its role is told so once, and takes nothing back', async ($, on) => {
+  const w = world(on)
+  // The record a claim by another session ended; this process has held no role.
+  w.other('new-1', { state: 'ended', endedAt: NOW })
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'resume', session_id: 'new-1' })
+  const first = await told($)
+  expect(first).toContain('another session claimed the manager role')
+  expect(first).not.toContain('holds the manager role')
+  expect(await live($, 'go on')).toEqual([])
+  // Nothing was claimed, taken over or ended by it.
+  expect(w.record('new-1')?.state).toBe('ended')
+})
+
+test('#439 F10: a record that ended in any other way says nothing of a lost role', async ($, on) => {
+  const w = world(on)
+  w.other('new-1', { state: 'closed' })
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'resume', session_id: 'new-1' })
+  expect(await told($)).not.toContain('another session claimed')
+})
+
 test('#439: when the lines are not known nothing is sent and nothing is taken back', async ($, on) => {
   const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
   w.other('old-1', {})
