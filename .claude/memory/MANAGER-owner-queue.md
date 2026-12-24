@@ -35,8 +35,8 @@ passed 215K in that turn: every comment of #439 and #411, `parking.md`, six
 ranges of `register.tsx` and PR #437's rule text beside the read list. The next
 start reads the read list, then item 1 below with #439's last comment only. A
 read of the mod's code goes to a subagent.
-Sizes: this block 203 lines, 10915 bytes (budget 300 / 18,000); the read
-list 34986 bytes with it.
+Sizes: this block 203 lines, 10963 bytes (budget 300 / 18,000); the read
+list 35034 bytes with it.
 
 At this save `main` and the main checkout stand at `e9cc889` (PR #437, the
 reset rules), merged and pulled while this session ran. The live clone was not
@@ -86,9 +86,9 @@ read after that merge.
 
 ### In flight
 
-- **PR #440** (#439), head `053a294`: waits for point 4, the Windows shards
-  (running at this save; the other checks passed), the code review, the
-  re-proof and Ben's word.
+- **PR #440** (#439), head `053a294`: every CI check passed there and the merge
+  state is clean (read at this save); green by its builder's own check too.
+  Waits for point 4, the code review, the re-proof and Ben's word.
 - **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
   medium, no profile, no setup, turn cap 80, from `71d6bae`. Its PR is open and
   its one parked item is point 4 (issues/439 issuecomment-8038841071). It is
