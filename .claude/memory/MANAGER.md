@@ -13,7 +13,7 @@ this file is state. History is git's.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
 last clear: 0 at this save; the app compacts it next, and the boundary
 after that is a clear. The start line came as a message from the planner (#405,
-#427). Sizes: this block 199 lines and 10741 bytes (budget 300 / 18,000).
+#427). Sizes: this block 207 lines and 11237 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -30,14 +30,17 @@ the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
 0. CI on `main` at `742f659` is read: success.
-1. **PR #424 (#389)** (low), version 0.9.7. Reviewed at `6c4c049`: two
-   blocking findings, F1 and F2, both confirmed in the code; the builder
-   is resumed to answer once (pull/424 issuecomment-8033948338). Next: a
-   fresh reviewer re-checks the two at the new head, the ruling, the
-   re-proof there (CI, hygiene, the dry run of `--branches`; 104 remote
-   branches read as merged at `6c4c049`), Ben's merge word. The first real
-   sweep on GitHub keeps his word (issues/389 issuecomment-8003508087).
-   F5 (ADR-0020 line 206) goes to the planner at the merge.
+1. **PR #424 (#389)** (low), version 0.9.7, head `42676fb`. The builder
+   says F1 and F2 are fixed (pull/424 issuecomment-8034529947; the review is
+   issuecomment-8033948338). Read at that head, not posted yet: the three
+   required checks pass, `CLEAN`, hygiene passed, `main` green at `742f659`,
+   and the dry run of `--branches` exits 0 with 104 remote branches read as
+   merged, 1 tip differs, 1 closed, 10 left alone. A fresh reviewer
+   re-checks F1 and F2 now. Next: the ruling and the re-proof on the PR,
+   then Ben's merge word at that head. At the pull, notice to both planners
+   and all three dynasty managers. The first real sweep on GitHub keeps his
+   word (issues/389 issuecomment-8003508087). F5 (ADR-0020 line 206) goes
+   to the planner at the merge.
 2. **PR #428 (#368)** (low), closes #368 and #167. Reviewed at `b658244`:
    nothing blocking; sent back to its builder for two lost test proofs, F1
    and F2 (pull/428 issuecomment-8034322058). Next: read those two tests at
@@ -111,6 +114,10 @@ merged) is not deleted yet.
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241, #353 and #420 (all merged) and #368 (running). None went wrong. The first
 trial's list and count are at issues/300 issuecomment-7914307505.
+
+This session's shell stands in the worktree `t368-pytest-step`: it was
+moved into the worktree by a mistaken `cd`. Move it to the manager's own
+worktree before that builder's closeout, or the in-use check refuses.
 
 ### Peers
 
