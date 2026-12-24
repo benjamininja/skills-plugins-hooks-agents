@@ -17,20 +17,19 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 16:26 UTC, by session 5189bf29-1060-409c-9a1d-e878023532ef (app id
+2026-12-24, 16:45 UTC, by session 8f527430-ef60-4012-b865-9da451129d5d (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 298 lines and 17936 bytes (budget 300 / 18,000); the read list is
-about 42,400 bytes with it. It passed 215K in its first turn, the fourth planner in a
-row, on Ben's own ask (#417).
+The Current block is 297 lines and 17981 bytes (budget 300 / 18,000); the read list is
+about 42,400 bytes with it. It passed 215K in its first turn, the fifth in a row (#427).
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First: the small text PR of #417.** Ben chose "Stop line in the paste"
-  (issuecomment-8039383263: the text, the files, two checks). 13 of 15 manager starts
-  that he typed missed his command (issuecomment-8039270597). Until it merges every
+- **First, and alone in its turn: the small text PR of #417.** Ben chose "Stop line in the paste"
+  (issuecomment-8039383263: the text, the files, two checks). Most manager
+  starts that he typed missed his command (issuecomment-8039270597, 8039519621). Until it merges every
   manager ends its prep with his lines in its own chat; both other planners have the
   link. Then count the next ten starts that he types.
 - **#436 and #425 are ready, low and not held;** the tools manager dispatches them.
@@ -48,10 +47,10 @@ row, on Ben's own ask (#417).
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **The resets** (Ben, #427 issuecomment-8033305564): none is due. The first live run
-  under PR #437 is tools-owner-queue-manager, cleared and started at 16:24 UTC on
-  2026-12-24. Note on #427 whether his word carried over there. Ben restarted
-  tools-builder-manager by hand at 16:23; it runs, so never clear it for this.
+- **One reset is due: tools-builder-manager,** prepared at `079cb57`, with work. It asked
+  to wait until its two reviews of PR #442 are posted, since a clear drops them. Look at
+  PR #442 first: with a review comment there, and its save after it, reset it.
+  The first live run: #427 issuecomment-8039877208.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
@@ -81,8 +80,9 @@ row, on Ben's own ask (#417).
      `lanes.md` to the other two planners, the proof, the PR, one document
      review and Ben's merge word. It closes #232; #401 stays open for PR
      two (who writes the queue), after #142. #430 follows it.
-- **The mod's line:** #439 is being built, its point 4 is ruled (issuecomment-8038723875);
-  #411 follows, both with the queue manager (#407 issuecomment-8037840823). The
+- **The mod's line:** PR #440 (#439) has one builder round left, by the ruling of
+  issuecomment-8039876443; then #443 (a start line sent by another session claims
+  nothing; needs Ben's go), then #411, with the queue manager. The
   reading rule's PR takes `/owner role planner` out of the rule text (F14 of PR
   #429) and corrects the re-key sentence in the tools manager's role file. Before
   #343: ask Ben its one choice, by button.
@@ -166,10 +166,10 @@ row, on Ben's own ask (#417).
     re-keys after a clear).
 12. **The one-writer line on the mod's file**
     (`plugins/owner-queue/hooks/register.tsx`), in order (#407
-    issuecomment-8037840823): #439, #411, #343, #438 with #334 (one brief),
+    issuecomment-8037840823, 8039877933): #439, #443, #411, #343, #438 with #334 (one brief),
     #262's mod half (issues/262 issuecomment-7993603602), #350, #185 (check its
-    three questions of 2026-11-14 before its brief), #344, #347. All but #439, #411
-    and #185 are held until their turn.
+    three questions of 2026-11-14 before its brief), #344, #347. All but #439, #443,
+    #411 and #185 are held until their turn.
 13. **Owed:** ask dynasty whether #209 can go. **Briefs** (#192 and #203
     first, the manager can run them now): #191, #192 and #203 cite ADR-0018 and take #190's
     leftovers (issues/190 issuecomment-7244329463); #51, #52 and #53
@@ -202,10 +202,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben: this session's clear. No queue entry of this planner is open.
-- Coming for Ben: the merge word on the state PR and on #439's PR, each asked by its
-  manager; 2027-01-04 (#300, #262).
-- On the tools manager: the state PR, #436, #425, #289 step 2 (PR #442). On the queue
-  manager: #439 (PR #440), #411.
+- Coming for Ben: the merge words on the state PR (#441) and PR #440 and the go for #443,
+  each asked by its manager; 2027-01-04 (#300, #262).
+- On the tools manager, after its reset: PR #442, the state PR, #436, #425. On the queue
+  manager: PR #440, #443, #411.
 
 ### Peers
 
@@ -242,6 +242,8 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, the planner: PR #440's plan read, and #443 as a ticket of its own before
+  #411 (#439 issuecomment-8039876443).
 - 2026-12-24, Ben: the stop line in the start line he pastes, and all his lines in every
   manager's hand-over (#417 issuecomment-8039383263); the queue manager's
   reset by the planner.
@@ -254,8 +256,7 @@ across a clear; the other managers are in the app's session list.
   400,000 (#405 issuecomment-8037098998). The planner: it goes into PR #437
   (pull/437 issuecomment-8037326299).
 - 2026-12-24, the planner: #439 is medium and first in the mod's line; F3 of PR #423
-  joins #411 (#407 issuecomment-8037840823); #420 closes without a live record; the
-  answers to PR #437's review are on the PR.
+  joins #411 (#407 issuecomment-8037840823); #420 closes without a live record.
 - 2026-12-24, the planner: #438 is medium, with #334; #343 moves up (#407
   issuecomment-8037458348).
 - 2026-12-24, Ben: the automatic compact stays at 400,000, a margin for a session
@@ -285,8 +286,6 @@ across a clear; the other managers are in the app's session list.
 - 2026-12-23, Ben: #289 first in the hook's line (#289 issuecomment-8003962330).
 - 2026-12-23, Ben: one text PR for the trial, the short first turn and "a
   prepared session stays prepared" (#404 issuecomment-8003078643).
-- 2026-12-23, Ben: save, one compact, then a clear, a trial until 2027-01-04,
-  builders included (#405 issuecomment-8002442576).
 - 2026-12-23, Ben: the alarm after every step, the automatic compact at
   400K, effort is his own (default medium) (#405 issuecomment-8000445862).
 - 2026-12-23, Ben: the queue manager first (#407).
