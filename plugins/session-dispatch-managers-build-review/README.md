@@ -16,7 +16,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | `scripts/read-rows.ps1` | Prints `claude agents --json` for `dispatch.ps1`'s first read of the session rows, and only when given the config's `claude` command (a listed project). Found beside the script; nothing points it elsewhere. |
 | `scripts/read-memory.ps1` | Prints the machine's available memory, paging rate and commit share as one JSON line, for `dispatch.ps1`. Found beside the script; nothing points it elsewhere. |
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
-| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR. A dry run unless `--apply` is given. See [Closeout](#closeout). |
+| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
 | `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 215,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
@@ -421,6 +421,18 @@ closed without a merge, no PR, could not be checked) and is never
 deleted another way. The manager runs it after each builder's closeout,
 the dry run then the apply run; the first apply run in a project is on
 the owner's word.
+
+`--branches` then does the same for the branches on origin, read with
+`git ls-remote --heads origin`, and ends with `count of remote
+branches:`. With `--apply` it deletes one, by `git push origin --delete
+<name>`, only when its tip is the head of a PR merged into the main
+branch or an ancestor of one, it has no open PR and is not the base of one, it is not the main
+branch and does not start with `state/`, and no worktree holds a branch
+of its name. If a read fails, none is deleted. A builder's PR is merged
+with `gh pr merge <url> --squash --delete-branch`; a state PR without
+`--delete-branch`. The builder's worktree still holds the branch, so
+that command may exit non-zero because its local delete failed; read
+the PR, and if it is merged the sweep of origin takes the branch.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it
