@@ -17,10 +17,10 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 16:45 UTC, by session 8f527430-ef60-4012-b865-9da451129d5d (app id
+2026-12-24, 16:47 UTC, by session 8f527430-ef60-4012-b865-9da451129d5d (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 297 lines and 17981 bytes (budget 300 / 18,000); the read list is
+The Current block is 296 lines and 17877 bytes (budget 300 / 18,000); the read list is
 about 42,400 bytes with it. It passed 215K in its first turn, the fifth in a row (#427).
 
 ### Next
@@ -47,10 +47,9 @@ about 42,400 bytes with it. It passed 215K in its first turn, the fifth in a row
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **One reset is due: tools-builder-manager,** prepared at `079cb57`, with work. It asked
-  to wait until its two reviews of PR #442 are posted, since a clear drops them. Look at
-  PR #442 first: with a review comment there, and its save after it, reset it.
-  The first live run: #427 issuecomment-8039877208.
+- **No reset is due.** Ben cleared and restarted tools-builder-manager himself on
+  2026-12-24, about 16:47 UTC; it runs, so never clear it for this. The first live run of
+  a planner's reset: #427 issuecomment-8039877208.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
@@ -204,7 +203,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 - On Ben: this session's clear. No queue entry of this planner is open.
 - Coming for Ben: the merge words on the state PR (#441) and PR #440 and the go for #443,
   each asked by its manager; 2027-01-04 (#300, #262).
-- On the tools manager, after its reset: PR #442, the state PR, #436, #425. On the queue
+- On the tools manager: PR #442, the state PR, #436, #425. On the queue
   manager: PR #440, #443, #411.
 
 ### Peers
