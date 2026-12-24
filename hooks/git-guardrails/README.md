@@ -135,7 +135,8 @@ this is a behavior adaptation.
   `git push origin my-feature # not main` is blocked. Reword the comment.
 - **No `jq` dependency.** Upstream's script requires `jq` to parse
   `tool_input.command`; `jq` is not reliably on `PATH` in this machine's Git
-  Bash, so extraction uses `sed`. It honors escaped quotes, so a command
+  Bash, so extraction uses a regular expression in bash itself (`=~`; it
+  was `sed` before #289). It honors escaped quotes, so a command
   containing `"` (a quoted path, a commit message) is read in full — the
   original extraction stopped at the first quote and missed everything after
   it.

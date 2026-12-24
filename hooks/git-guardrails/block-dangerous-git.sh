@@ -52,55 +52,53 @@
 
 set -uo pipefail
 
-INPUT=$(cat)
+# Builtins only up to the one awk run below (#289): each program started
+# costs a fork and an exec, which is slow on Windows.
+IFS= read -rd '' INPUT
+# As `$(cat)` did: drop the trailing newlines.
+while [[ "$INPUT" == *$'\n' ]]; do INPUT=${INPUT%$'\n'}; done
+
+BS='\'
 
 # tool_input.command, as a JSON string body: any run of escaped chars (\x)
-# or non-quote/non-backslash chars, up to the closing unescaped quote.
-RAW=$(printf '%s' "$INPUT" | tr '\n' ' ' \
-  | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p')
+# or non-quote/non-backslash chars, up to the closing unescaped quote. The
+# input's newlines count as spaces.
+RAW_RE='.*"command"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*'
+RAW=""
+[[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
 [[ -z "$RAW" ]] && exit 0
 
-# JSON-unescape what matters for matching. \x01 stands in for a literal
-# backslash while the other escapes are handled. A backslash or backtick
-# right before a newline is a line continuation: join the lines. Any other
-# newline separates commands, like `;`.
-COMMAND=$(printf '%s' "$RAW" | sed -e 's/\\\\/\x01/g' \
-  -e 's/\x01\(\\r\)\{0,1\}\\n/ /g' -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
-  -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
-  -e 's/\x01/\\/g')
+# JSON-unescape what matters for matching, into UNESCAPED. \x01 stands in
+# for a literal backslash while the other escapes are handled. A backslash
+# right before a newline is a line continuation and becomes $2 (a space, or
+# nothing for the joined text below); a backtick there becomes a space. Any
+# other newline separates commands, like `;`.
+unescape() {
+  local s=$1
+  s=${s//"$BS$BS"/$'\x01'}
+  s=${s//$'\x01'"${BS}r${BS}n"/"$2"}
+  s=${s//$'\x01'"${BS}n"/"$2"}
+  s=${s//'`'"${BS}r${BS}n"/' '}
+  s=${s//'`'"${BS}n"/' '}
+  s=${s//"$BS"[nr]/';'}
+  s=${s//"${BS}t"/' '}
+  s=${s//"$BS\""/'"'}
+  s=${s//"$BS/"/'/'}
+  s=${s//$'\x01'/"$BS"}
+  UNESCAPED=$s
+}
+unescape "$RAW" ' '
+COMMAND=$UNESCAPED
 
 # The top-level `cwd` of the hook input: the folder the tool call starts in.
 # In a worktree session it is the worktree, while CLAUDE_PROJECT_DIR stays the
 # main checkout. Only a string-valued key named cwd directly inside the
 # outermost object counts: a cwd key nested in tool_input, or the text "cwd"
 # inside the command (which arrives escaped), is skipped. Empty when the field
-# is missing. The JSON escapes \\ and \/ are decoded; \x01 stands in for a
-# literal backslash while \/ is handled.
-HOOK_CWD=$(printf '%s' "$INPUT" | tr '\n\t\r' '   ' | awk '{
-  s = $0; n = length(s); depth = 0; i = 1
-  while (i <= n) {
-    c = substr(s, i, 1)
-    if (c == "{" || c == "[") { depth++; i++ }
-    else if (c == "}" || c == "]") { depth--; i++ }
-    else if (c == "\"") {
-      j = i + 1
-      while (j <= n) { d = substr(s, j, 1); if (d == "\\") j += 2; else if (d == "\"") break; else j++ }
-      key = substr(s, i + 1, j - i - 1); i = j + 1
-      if (depth == 1 && key == "cwd") {
-        k = i; while (substr(s, k, 1) == " ") k++
-        if (substr(s, k, 1) == ":") {
-          k++; while (substr(s, k, 1) == " ") k++
-          if (substr(s, k, 1) == "\"") {
-            m = k + 1
-            while (m <= n) { d = substr(s, m, 1); if (d == "\\") m += 2; else if (d == "\"") break; else m++ }
-            print substr(s, k + 1, m - k - 1); exit
-          }
-        }
-      }
-    }
-    else i++
-  }
-}' | sed -e 's/\\\\/\x01/g' -e 's/\\\//\//g' -e 's/\x01/\\/g')
+# is missing. The awk run below finds it (cwd_of); the JSON escapes \\ and \/
+# are decoded here, \x01 standing in for a literal backslash while \/ is
+# handled.
+HOOK_CWD=""
 
 # Rule B (an allowlist, fail-closed): the hook input's cwd is used for the
 # implicit-push branch lookup only when the WHOLE command is exactly a plain
@@ -594,7 +592,39 @@ function toplevel(s,    i, c, q, depth, bt, start, L2) {
   }
   T[++nt] = substr(s, start)
 }
+# The top-level cwd (above, at HOOK_CWD), from the input with its line ends
+# flattened. Empty when there is none.
+function cwd_of(s,    n, depth, i, c, j, d, key, k, m) {
+  n = length(s); depth = 0; i = 1
+  while (i <= n) {
+    c = substr(s, i, 1)
+    if (c == "{" || c == "[") { depth++; i++ }
+    else if (c == "}" || c == "]") { depth--; i++ }
+    else if (c == "\"") {
+      j = i + 1
+      while (j <= n) { d = substr(s, j, 1); if (d == "\\") j += 2; else if (d == "\"") break; else j++ }
+      key = substr(s, i + 1, j - i - 1); i = j + 1
+      if (depth == 1 && key == "cwd") {
+        k = i; while (substr(s, k, 1) == " ") k++
+        if (substr(s, k, 1) == ":") {
+          k++; while (substr(s, k, 1) == " ") k++
+          if (substr(s, k, 1) == "\"") {
+            m = k + 1
+            while (m <= n) { d = substr(s, m, 1); if (d == "\\") m += 2; else if (d == "\"") break; else m++ }
+            return substr(s, k + 1, m - k - 1)
+          }
+        }
+      }
+    }
+    else i++
+  }
+  return ""
+}
+# Line 1 is the hook input: print its cwd. Each later line is a command: a
+# line of \036 alone, then its readings.
+NR == 1 { print cwd_of($0); next }
 {
+  print "\036"
   toplevel($0)
   for (t = 1; t <= nt; t++) {
     tt = T[t]
@@ -616,24 +646,39 @@ function toplevel(s,    i, c, q, depth, bt, start, L2) {
 # (each piece judged as it is and by its readings), and only on separators
 # outside quotes, parentheses and backticks (a piece that holds more than
 # one of the first kind is also read whole).
-views_of() {
-  printf '%s\n' "$1" | sed -E -e 's/&>/>/g' -e 's/>&/>/g' -e 's/>\|/>/g' \
-    | LC_ALL=C awk "$VIEWS_AWK"
-}
-VIEWS=$(views_of "$COMMAND") || block "the hook could not read the command (awk failed)"
+#
+# One awk run does it all (#289): line 1 is the hook input with its line ends
+# flattened, for the cwd; line 2 the command; line 3, when it differs, the
+# joined command below.
+redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; }
+# Bash removes a backslash-newline and joins the words around it. The command
+# reads it as a space; the joined text is read as well.
+unescape "$RAW" ''
+COMMAND_JOINED=$UNESCAPED
+AWK_IN=${INPUT//[$'\n\t\r']/ }
+redirects "$COMMAND"
+AWK_IN+=$'\n'"$REDIRECTED"
+if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
+  redirects "$COMMAND_JOINED"
+  AWK_IN+=$'\n'"$REDIRECTED"
+fi
+AWK_OUT=$(LC_ALL=C awk "$VIEWS_AWK" <<< "$AWK_IN") || block "the hook could not read the command (awk failed)"
+mapfile -t AWK_LINES <<< "$AWK_OUT"
+HOOK_CWD=${AWK_LINES[0]-}
+HOOK_CWD=${HOOK_CWD//"$BS$BS"/$'\x01'}
+HOOK_CWD=${HOOK_CWD//"$BS/"/'/'}
+HOOK_CWD=${HOOK_CWD//$'\x01'/"$BS"}
+# The readings of each command, by the \036 line before them.
+PART=0 VIEWS="" MORE=""
+for ((i = 1; i < ${#AWK_LINES[@]}; i++)); do
+  if [[ "${AWK_LINES[i]}" == $'\036' ]]; then ((PART++)); continue; fi
+  if ((PART <= 1)); then VIEWS+=${VIEWS:+$'\n'}${AWK_LINES[i]}
+  else MORE+=${MORE:+$'\n'}${AWK_LINES[i]}; fi
+done
 if [[ -z "$VIEWS" && -n "${COMMAND//[[:space:];&|]/}" ]]; then
   block "the hook could not read the command (no readings)"
 fi
-# Bash removes a backslash-newline and joins the words around it. The text
-# above reads it as a space; the joined text is read as well.
-COMMAND_JOINED=$(printf '%s' "$RAW" | sed -e 's/\\\\/\x01/g' \
-  -e 's/\x01\(\\r\)\{0,1\}\\n//g' -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
-  -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
-  -e 's/\x01/\\/g')
-if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
-  MORE=$(views_of "$COMMAND_JOINED") || block "the hook could not read the command (awk failed)"
-  VIEWS+=$'\n'"$MORE"
-fi
+[[ "$COMMAND_JOINED" != "$COMMAND" ]] && VIEWS+=$'\n'"$MORE"
 while IFS=$'\x1f' read -r note view; do
   VIEW_NOTE=""
   [[ -n "$note" ]] && VIEW_NOTE=" (cannot tell whether '$note' is git — name git literally)"
