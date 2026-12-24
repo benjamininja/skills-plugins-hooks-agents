@@ -39,7 +39,7 @@ This file stands in for `MANAGER.md` in that read list.
 Compacts since the last clear: 0. It went past its save to finish PR #450, on Ben's
 word to finish the work in hand tonight, as the planner reported it.
 **The evening pass** (issues/427 issuecomment-8044727734) was made twice: every line
-at 20:07 UTC, and what had changed since then at this save, after PR #450's closeout.
+at 20:08 UTC, and what had changed since then at this save, after PR #450's closeout.
 Not checked: the Reference part, line by line.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-24.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
@@ -61,7 +61,7 @@ The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933
    it: read `events/<this session's id>.json` in the mod's folder of the live clone,
    check the claim, and post both on #443. The steps are in issues/443
    issuecomment-8046806262.
-   - It shows something only if this chat's process started after the pull (21:20 UTC
+   - It shows something only if this chat's process started after the pull (21:23 UTC
      on 2026-12-24): a clear keeps the mod the process loaded (Reference). If it is
      older, the run waits for the next app start and the mod makes no claim at the
      reset.
