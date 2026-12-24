@@ -24,16 +24,15 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   pane-written `Answer:` line (or the item marked done) at its next read
   and says it in its own chat as the owner's words, once; a closed session
   gets it when it is next opened. A `/clear` gives a session a new id (a
-  compaction keeps it), and a cleared session is not opened again, so the
-  mod re-keys at a clear: at the first read after it that finds another id,
-  it changes each `- Session:` line that names the old id to the new one, in
-  every queue the pane reads (never an `Answer:` or `Note:` line, and never
-  an entry that names a third id), moves the session's records of what it
-  was already told to the new id, and toasts how many entries it re-keyed.
-  Only a `/clear` starts this: a changed id with no clear seen re-keys
-  nothing. If the old id still answers 60 seconds after the clear, the mod
-  toasts that it did not re-key. `parking.md`'s rule in the `session-rules`
-  skill is the fallback for a session without the mod, or when it gave up.
+  compaction keeps it), and a cleared session is not opened again, so a
+  role session's entries follow its role, not its id: the role's next
+  session claims the role (Tracked sessions, below) and takes over the
+  earlier session's `- Session:` lines, in every queue the pane reads
+  (never an `Answer:` or `Note:` line, and never an entry that names a
+  third id), with its records of what it was already told, and toasts how
+  many entries it re-keyed. A session with no role is not moved at a
+  clear (0.14.0). `parking.md`'s rule in the `session-rules` skill is the
+  fallback for a session without the mod, or when a take-over stopped.
   Submit says in the pressing session only
   the entries that name it or name no session. The mod tells each session
   its id in the system prompt, and `/owner id` prints it (and, for a
@@ -65,7 +64,7 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   again. The rest of the same `Submit` is written as before. A typed answer
   and a done mark are not checked this way.
 - **One guarded write to a queue file (0.13.2).** Every write the mod
-  makes to a queue file (`Submit`, the re-key after a `/clear`, and `Change
+  makes to a queue file (`Submit`, the re-key of a claim, and `Change
   answer`) goes through one function. It takes the file's version, reads the
   file, makes the new text from it, reads the file again and writes only if
   the text is the one it started from, with the engine's `ifVersion`, which
@@ -97,8 +96,8 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   read after the next read of the queue. The file is
   written first, then this session's own records, then the pane's shared
   ones; if a record fails after the file landed, what was staged is cleared
-  and the toast says the record failed. A re-key that is refused keeps its
-  toast that it stopped part way. Left open: a plain write by another
+  and the toast says the record failed. A claim whose re-key is refused says
+  in the session's prompt that its take-over stopped part way. Left open: a plain write by another
   process, such as the queue command, between the engine's version check and
   its write (microseconds).
 - **`Type an answer` (0.13.3).** An open decision the pane draws no options
@@ -190,12 +189,11 @@ the mod stages its answer for `Submit`.
   `Waiting for session <id>` for a named session the roster does not
   draw, or `Waiting for the planner` (or `Held for the planner`) with the
   reason.
-- **The planner registers itself.** Type `/owner role planner` in the
-  planner's chat. That session becomes the planner of the queue it reads as
-  its own; a later registration replaces an earlier one. `/owner role` with
-  any other word, or none, registers nothing: `planner` is the one kind this
-  version takes. **A `/clear` does not carry the registration**: type the
-  command again in the cleared session.
+- **The planner registers itself.** A session that claims the planner role
+  (Tracked sessions, below) becomes the planner of the queue it reads as
+  its own; a later claim replaces an earlier one. The claim carries the
+  registration through a `/clear` (F22 of #372, 0.14.0): no command is
+  typed again.
 - **The button.** `Bring to chat` is on every open entry: on a decision's
   row of `Choose (x)` buttons, on an action's last row (and there on a
   decision with no options drawn). An answered entry has none. A press
@@ -215,8 +213,9 @@ the mod stages its answer for `Submit`.
   stages nothing when the final answer picks it. A planner that
   registers takes every request for its queue that waits for a planner,
   held or left with an earlier planner, never one sent to a named session.
-  At a `/clear` of a named session, its requests move to its new id with
-  its `Session:` lines.
+  At a claim, every request of the earlier session moves to the new id with
+  its `Session:` lines, its sent mark taken off, so the new chat is sent it
+  again (F15 of #372).
 - **The prompt.** The receiving session's own copy of the mod picks a
   request up at its next read and submits one prompt. Only its text, the
   request line and its `Time:` line, is the owner's words, and it holds no
@@ -235,8 +234,7 @@ the mod stages its answer for `Submit`.
   `Mark done` and `Keep open`. For a decision the pane draws no options
   for, the prompt says the entry draws no options, and that the final question
   must say that only a typed answer counts (Other), since a label picked there
-  stages nothing (0.13.3). While the mod is still re-keying the entry's
-  `Session:` id after a `/clear`, the request waits.
+  stages nothing (0.13.3).
 - **The final answer.** The receiving copy reads the answer to the question
   headed with that place. Typed text (or an answer that is no label) is
   `(other)` text on a decision and a comment on an action; an answer equal
@@ -270,19 +268,61 @@ session's model never counts for itself. Each tracked session's own copy of
 the mod does the measuring and pulls its instructions. No session pushes to
 another (#161, the planner's ruling).
 
-- **Tracked sessions.** A session is tracked when its main thread was started
-  with one of these `--agent` roles: `central-planner`,
-  `central-builder-manager`, `tools-central-builder-manager` or
-  `supabase-consultant`. A role a plugin provides counts by its name
-  after the `plugin:` prefix. It registers itself at start
-  (`classic.SessionStart`, its `agent_type`). Stage builders and sessions
-  with no role are never tracked and write nothing.
+- **Tracked sessions** (0.14.0, ADR-0021). A role is known by its kind,
+  its project and its state branch. The kinds are `planner`, `manager` and
+  `assistant`: a text gives a kind when it holds exactly one of the three
+  words, whole. The project is the queue file the session reads as its own.
+  A session holds a role by a claim, which comes three ways:
+  - its first prompt is a start line: it begins `Act as the` and holds
+    `state branch`, typed, or sent by another session inside its frame
+    (a message that only quotes one claims nothing). The kind is read from
+    the role's words, the branch from the name after `State branch:`, with
+    or without code marks. Only the first prompt is read, and a slash
+    command is not one;
+  - `/owner role <kind> [<state branch>]`. Any other word is refused, with
+    a toast naming the three kinds. With no branch named, the one branch
+    the project's records of that kind name is taken; with more than one,
+    nothing is claimed and the toast lists them;
+  - its main thread was started with an `--agent` role whose name (after a
+    `plugin:` prefix) gives a kind. The start claims nothing: it keeps the
+    kind, and the first prompt claims it, with the branch of a start line,
+    or with no branch named (as for `/owner role`) when the prompt is no
+    start line.
+
+  A start line with no kind, such as the consultant's, claims nothing.
+  Stage builders and sessions with no role are never tracked and write
+  nothing. A compaction and a resume keep the id and claim nothing: the
+  session keeps the record it has.
+- **The claim.** It takes over from every earlier record of the same kind,
+  project and branch that no claim has ended, oldest first: its `Session:`
+  lines in every queue the pane reads, its delivered, noted and done
+  records, its Bring to chat requests, its start line and, for a planner,
+  the queue's planner registration. Each record taken over is marked
+  `ended`. A running session whose record a later claim ended stops
+  tracking, and its next prompt says which role was claimed and when. A
+  role of the same kind in another project, or on another branch, is never
+  touched.
+- **What ends a claim.** A `/clear` keeps the role in the process: the
+  record says `cleared`, and the next id claims again by itself at its
+  first read. An id a second clear ends before any read gets a record of
+  its own, so the next claim takes it over too. Any other end (a resume
+  into another conversation, a closed session) drops the role, and the
+  record says `closed` until the role's next claim takes it over.
+- **A take-over that stopped.** A part that fails, a failed read included,
+  is not counted as moved: the earlier record is not ended, and the
+  session's prompt says what was not moved and to send its id to the
+  manager. The next claim tries again.
+- **The start line after a clear.** The mod sends nothing into a
+  just-cleared chat: after a clear the owner types the start line, and
+  the claim runs from it.
 - **The store.** Three folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
   The plugin's `.gitignore` names all three, so they are never committed:
   - `sessions/<id>.json`: each tracked session's own record. Only that
-    session writes it. It holds its role and name, its state (`busy` at a
-    turn's start, `idle` at its end, `closed` at the session's end), the
+    session writes it, except that a later claim marks it `ended`. It holds
+    its role and name, its kind, project and branch, its state (`busy` at a
+    turn's start, `idle` at its end, `closed` or `cleared` at the session's
+    end, `ended` once claimed), the
     time of its last turn start and end, its context tokens, and a
     heartbeat written every 30 seconds.
   - `requests/<id>.json`: a prep request. Only the pane writes it, when the
@@ -314,10 +354,10 @@ another (#161, the planner's ruling).
   boundary. The session's own mod sends it into its own chat, and only
   while the session is idle, so a busy session gets it right after its
   current turn:
-  - its context reaches 255,000 tokens. This is a must: the session finishes
-    its current step and prepares before new work;
   - it has been idle 45 minutes after a turn;
   - the owner pressed End of Day.
+
+  The mod sends no context trigger (#395, 0.14.0).
 - **Start lines**, a section of the pane: one row per tracked session,
   with its name, role and state, the start line's time and `fresh`,
   `stale` or `used`, and `Copy start line`, which copies the file whole.
@@ -326,10 +366,10 @@ another (#161, the planner's ruling).
   takes it at its next read, once its turn has ended. A stopped or closed
   session is drawn in red as "no start line, closed" (or "stopped"); its
   last start line stays as it was.
-- **A `/clear`.** A cleared id is not closed. The re-key that already runs
-  moves the start line to the new id: the new file gets the text, the old
-  one is emptied, and the row says `used` until the session writes a new
-  one. The old id's row is no longer drawn.
+- **A claim's start line.** The claim moves the start line to the new id:
+  the new file gets the text, the old one is emptied, and the row says
+  `used` until the session writes a new one. An ended or cleared id's row
+  is no longer drawn.
 - **Held for a session that is not running.** When Submit sends an answer, a
   Note or a done mark to a tracked session that is stopped or closed, the
   toast names it and says the item is held. The pane lists every such item
