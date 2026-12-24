@@ -20,7 +20,7 @@ under Next first: it overrides the older items.
 2026-12-24, 15:38 UTC, by session 908dbc4b-91cc-4f53-aa68-c07fa658929d (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 291 lines and 17884 bytes (budget 300 / 18,000); the read list is
+The Current block is 292 lines and 17940 bytes (budget 300 / 18,000); the read list is
 about 41,200 bytes with it. It passed 215K in its first turn, by the code reads for
 #439 and PR #437's texts: next time a subagent reads those.
 
@@ -46,7 +46,8 @@ about 41,200 bytes with it. It passed 215K in its first turn, by the code reads 
 - **Ben asks for a daily review of what each role reads at its start** (his words:
   #427 issuecomment-8037100247). Draft it with the routine on #427 and a budget for
   the Reference block, then his plan gate by button.
-- **#425:** rule it, the trial it waited for has ended. #420 is ruled and closed.
+- **#425:** rule it, the trial it waited for has ended.
+- **Dugout's eight facts** (#433 issuecomment-8038208887): rule each one's place.
 - **The planning with Ben (#433) is answered** (issuecomment-8035614730): #203,
   then #192, then #191; a builder writes 6a's text, after Ben's plan gate and
   the reading rule; each planner looks back over the day every evening. **Next:**
