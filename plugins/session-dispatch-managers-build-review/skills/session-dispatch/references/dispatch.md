@@ -121,7 +121,7 @@ message with a double quote, a leading hyphen or a trailing backslash,
 and prints `exit: <code>`). Never resume a builder that is still running, and never
 pass flags: either one starts a copy without the builder settings.
 The message holds no double quote.
-A builder that ended at its save at 215K, or when the owner ended the day
+A builder that ended at its save at 300K, or when the owner ended the day
 (`session-rules`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
 that the row has left `claude agents --json`, and that its commits are
 pushed. Then run `dispatch.ps1` with the same `-Name`, tier and

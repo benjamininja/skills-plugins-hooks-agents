@@ -54,9 +54,9 @@
 # the head or a warning is about to be given. A field that stands after the
 # large one is found there; a field in neither place is no field.
 
-LIMIT=215000
-FIRM=250000
-LATE=275000
+LIMIT=300000
+FIRM=335000
+LATE=360000
 STEP=20000
 BUILDER_AGENT=stage-builder
 KEEP_ROLE="Keep: the role and its start line; the session id; the state file, its state branch and the last pushed commit; every decision the owner made here, in the owner's own words; each open question; what is waited on, with its ticket or PR number; each running background task by what it runs; the step in hand and its next action. Leave out file contents, command output and ticket text: they are in the repository and on GitHub."
