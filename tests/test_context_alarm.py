@@ -19,8 +19,8 @@ PLUGIN = Path(__file__).resolve().parent.parent / "plugins" / "session-dispatch-
 HOOK = PLUGIN / "hooks" / "context-alarm.sh"
 HOOKS_JSON = PLUGIN / "hooks" / "hooks.json"
 
-LIMIT = 215_000
-FIRM = 250_000
+LIMIT = 300_000
+FIRM = 335_000
 STEP = 20_000
 
 ROLE_START = "Act as the central-planner of `example/repo`. Call the owner Ben."
@@ -183,13 +183,13 @@ def test_at_the_limit_warns_with_the_size(env):
 
 
 def test_the_size_is_the_three_fields_summed(env):
-    role_transcript(env.transcript, assistant_line(3, 40_000, 190_000))
+    role_transcript(env.transcript, assistant_line(3, 40_000, 275_000))
     text, _ = context_of(env.run())
-    assert "230003 tokens" in text
+    assert "315003 tokens" in text
 
 
 def test_the_last_main_chain_message_counts_and_an_earlier_one_does_not(env):
-    role_transcript(env.transcript, at(300_000), at(90_000))
+    role_transcript(env.transcript, at(385_000), at(90_000))
     assert_silent(env.run())
 
 
@@ -199,66 +199,66 @@ def test_a_sidechain_message_does_not_count(env):
 
 
 def test_a_message_with_no_usage_is_skipped(env):
-    role_transcript(env.transcript, at(230_000), assistant_line(0, 0, 0, model="<synthetic>"))
+    role_transcript(env.transcript, at(315_000), assistant_line(0, 0, 0, model="<synthetic>"))
     text, _ = context_of(env.run())
-    assert "230000 tokens" in text
+    assert "315000 tokens" in text
 
 
 # Who counts: a role session, typed or sent; a builder; nobody else
 
 
 def test_a_session_of_neither_kind_gets_no_output(env):
-    write_transcript(env.transcript, user_line(BUILDER_START), at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), at(385_000))
     assert_silent(env.run())
     assert_silent(env.run("Stop"))
     assert env.marks() == []
 
 
 def test_a_tool_result_that_starts_with_the_role_line_is_not_a_role(env):
-    write_transcript(env.transcript, user_line(BUILDER_START), tool_result_line(ROLE_START), at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), tool_result_line(ROLE_START), at(385_000))
     assert_silent(env.run())
 
 
 def test_the_role_line_in_a_text_block_counts(env):
     first = j({"isSidechain": False, "type": "user", "message": {
         "role": "user", "content": [{"type": "text", "text": ROLE_START}]}})
-    write_transcript(env.transcript, first, at(300_000))
-    assert "300000 tokens" in context_of(env.run())[0]
+    write_transcript(env.transcript, first, at(385_000))
+    assert "385000 tokens" in context_of(env.run())[0]
 
 
 def test_a_role_line_after_other_lines_counts(env):
     write_transcript(env.transcript, j({"type": "mode", "mode": "normal"}),
-                     user_line("a reminder"), user_line(ROLE_START), at(300_000))
-    assert "300000 tokens" in context_of(env.run())[0]
+                     user_line("a reminder"), user_line(ROLE_START), at(385_000))
+    assert "385000 tokens" in context_of(env.run())[0]
 
 
 def test_a_start_line_sent_by_another_session_counts(env):
-    write_transcript(env.transcript, j({"type": "mode", "mode": "normal"}), peer_line(ROLE_START), at(230_000))
+    write_transcript(env.transcript, j({"type": "mode", "mode": "normal"}), peer_line(ROLE_START), at(315_000))
     text, _ = context_of(env.run())
     assert "has not compacted since its last clear" in text
 
 
 def test_a_peer_message_that_only_quotes_the_words_does_not_count(env):
     quoting = "Please ask the other session to Act as the planner. It starts with: Act as the x."
-    write_transcript(env.transcript, user_line(BUILDER_START), peer_line(quoting), at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), peer_line(quoting), at(385_000))
     assert_silent(env.run())
     assert env.marks() == []
 
 
 def test_a_peer_line_without_the_peer_record_does_not_count(env):
     line = peer_line(ROLE_START).replace('"origin":{"kind":"peer"}', '"origin":{"kind":"human"}')
-    write_transcript(env.transcript, line, at(300_000))
+    write_transcript(env.transcript, line, at(385_000))
     assert_silent(env.run())
 
 
 def test_the_agent_record_alone_makes_a_builder(env):
-    builder_transcript(env.transcript, at(230_000))
+    builder_transcript(env.transcript, at(315_000))
     text, _ = context_of(env.run())
     assert "builder" in text
 
 
 def test_a_role_line_wins_over_an_agent_record(env):
-    write_transcript(env.transcript, AGENT_RECORD, user_line(ROLE_START), at(230_000))
+    write_transcript(env.transcript, AGENT_RECORD, user_line(ROLE_START), at(315_000))
     text, _ = context_of(env.run())
     assert "has not compacted since its last clear" in text
     assert "builder" not in text
@@ -266,13 +266,13 @@ def test_a_role_line_wins_over_an_agent_record(env):
 
 def test_another_agent_record_is_no_builder(env):
     other = j({"type": "agent-setting", "agentSetting": "Explore", "sessionId": "x"})
-    write_transcript(env.transcript, other, user_line(BUILDER_START), at(300_000))
+    write_transcript(env.transcript, other, user_line(BUILDER_START), at(385_000))
     assert_silent(env.run())
 
 
 def test_the_agent_name_inside_a_message_is_no_record(env):
     # The same text inside a message arrives with its quotes escaped.
-    write_transcript(env.transcript, user_line('{"agentSetting":"stage-builder"}'), at(300_000))
+    write_transcript(env.transcript, user_line('{"agentSetting":"stage-builder"}'), at(385_000))
     assert_silent(env.run())
 
 
@@ -308,7 +308,7 @@ def test_a_builder_past_the_firm_limit_gets_the_firm_text(env):
 
 
 def test_a_builder_stop_past_the_limit_blocks_with_the_builder_text(env):
-    builder_transcript(env.transcript, at(230_000))
+    builder_transcript(env.transcript, at(315_000))
     data = json.loads(out(env.run("Stop")))
     assert data["decision"] == "block"
     assert "post your state on your ticket" in data["reason"]
@@ -316,7 +316,7 @@ def test_a_builder_stop_past_the_limit_blocks_with_the_builder_text(env):
 
 
 def test_a_builder_after_a_compact_reads_its_ticket_and_branch_first(env):
-    builder_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY)
+    builder_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY)
     text, event = context_of(env.run("SessionStart"))
     assert event == "SessionStart"
     assert "state-back comment" in text and "branch log" in text
@@ -325,7 +325,7 @@ def test_a_builder_after_a_compact_reads_its_ticket_and_branch_first(env):
 
 
 def test_a_builder_reading_from_before_a_compact_does_not_count(env):
-    builder_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY)
+    builder_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY)
     assert_silent(env.run())
 
 
@@ -333,10 +333,10 @@ def test_a_builder_reading_from_before_a_compact_does_not_count(env):
 
 
 def test_stop_past_the_limit_blocks_with_the_reason(env):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     data = json.loads(out(env.run("Stop")))
     assert data["decision"] == "block"
-    assert "230000 tokens" in data["reason"]
+    assert "315000 tokens" in data["reason"]
     assert "has not compacted since its last clear" in data["reason"]
 
 
@@ -346,14 +346,14 @@ def test_stop_below_the_limit_is_silent(env):
 
 
 def test_stop_hook_active_true_is_silent(env):
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     assert_silent(env.run("Stop", active=True))
     assert env.marks() == []
 
 
 def test_stop_hook_active_text_inside_the_message_does_not_count(env):
     # The payload's last_assistant_message holds the text {"stop_hook_active": true}.
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     assert json.loads(out(env.run("Stop", active=False)))["decision"] == "block"
 
 
@@ -361,7 +361,7 @@ def test_stop_hook_active_text_inside_the_message_does_not_count(env):
 
 
 def test_session_start_after_a_compact_tells_a_role_to_read_its_state_first(env):
-    role_transcript(env.transcript, at(250_000), COMPACT, COMPACT_SUMMARY)
+    role_transcript(env.transcript, at(335_000), COMPACT, COMPACT_SUMMARY)
     text, event = context_of(env.run("SessionStart"))
     assert event == "SessionStart"
     assert "state file Current block first" in text
@@ -382,46 +382,46 @@ def test_session_start_for_another_session_is_silent(env):
 
 
 def test_a_reading_from_before_the_last_compact_does_not_count(env):
-    role_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY)
+    role_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY)
     assert_silent(env.run())
     assert_silent(env.run("Stop"))
     assert env.marks() == []
 
 
 def test_the_first_reading_after_a_compact_counts_again(env):
-    role_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY, at(90_000))
+    role_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY, at(90_000))
     assert_silent(env.run())
-    role_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY, at(225_000))
-    assert "225000 tokens" in context_of(env.run())[0]
+    role_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY, at(310_000))
+    assert "310000 tokens" in context_of(env.run())[0]
 
 
 # Rule 3: no nagging, and the firm text once
 
 
 def test_a_second_message_with_no_growth_is_silent(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(env.run())
-    assert env.mark() == 220_000
+    assert env.mark() == 305_000
     assert_silent(env.run())
     assert_silent(env.run("Stop"))
-    assert env.mark() == 220_000
+    assert env.mark() == 305_000
 
 
 def test_growth_under_the_step_is_silent_and_the_step_warns_again(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(env.run())
-    role_transcript(env.transcript, at(220_000 + STEP - 1))
+    role_transcript(env.transcript, at(305_000 + STEP - 1))
     assert_silent(env.run())
-    role_transcript(env.transcript, at(220_000 + STEP))
+    role_transcript(env.transcript, at(305_000 + STEP))
     text, _ = context_of(env.run())
-    assert "240000 tokens" in text and not is_firm(text)
-    assert env.mark() == 240_000
+    assert "325000 tokens" in text and not is_firm(text)
+    assert env.mark() == 325_000
 
 
 def test_a_stop_warns_after_the_prompt_warning_only_with_growth(env):
-    role_transcript(env.transcript, COMPACT, at(220_000))
+    role_transcript(env.transcript, COMPACT, at(305_000))
     context_of(env.run())
-    role_transcript(env.transcript, COMPACT, at(240_000))
+    role_transcript(env.transcript, COMPACT, at(325_000))
     assert json.loads(out(env.run("Stop")))["decision"] == "block"
 
 
@@ -447,62 +447,62 @@ def test_a_compact_clears_both_marks(env):
 
 
 def test_trigger_a_a_warning_right_after_a_compact_is_not_held_by_the_old_mark(env):
-    # Warned at 216,000; compact; the next reading past the limit is 217,000.
-    role_transcript(env.transcript, at(216_000))
+    # Warned at 301,000; compact; the next reading past the limit is 302,000.
+    role_transcript(env.transcript, at(301_000))
     context_of(env.run())
-    compact(env, at(216_000), grow_to=217_000)
+    compact(env, at(301_000), grow_to=302_000)
     text, _ = context_of(env.run())
-    assert "217000 tokens" in text and not is_firm(text)
+    assert "302000 tokens" in text and not is_firm(text)
 
 
 def test_trigger_b_the_firm_text_comes_again_after_a_compact(env):
-    # Firm text at 250,000; compact; readings of 215,000, 235,000 and 251,000.
+    # Firm text at 335,000; compact; readings of 300,000, 320,000 and 336,000.
     role_transcript(env.transcript, at(FIRM))
     assert is_firm(context_of(env.run())[0])
-    compact(env, at(FIRM), grow_to=215_000)
+    compact(env, at(FIRM), grow_to=300_000)
     assert not is_firm(context_of(env.run())[0])
-    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY, at(235_000))
+    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY, at(320_000))
     assert not is_firm(context_of(env.run())[0])
-    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY, at(251_000))
+    role_transcript(env.transcript, at(FIRM), COMPACT, COMPACT_SUMMARY, at(336_000))
     text, _ = context_of(env.run())
-    assert is_firm(text) and "251000 tokens" in text
+    assert is_firm(text) and "336000 tokens" in text
 
 
 def test_trigger_c_one_long_turn_past_both_marks_is_not_silent(env):
-    # Both marks at 255,000; compact; one long turn to 256,000.
-    role_transcript(env.transcript, at(255_000))
+    # Both marks at 340,000; compact; one long turn to 341,000.
+    role_transcript(env.transcript, at(340_000))
     assert is_firm(context_of(env.run())[0])
-    compact(env, at(255_000), grow_to=256_000)
+    compact(env, at(340_000), grow_to=341_000)
     text, _ = context_of(env.run())
-    assert is_firm(text) and "256000 tokens" in text
+    assert is_firm(text) and "341000 tokens" in text
 
 
 def test_a_compact_seen_only_in_the_transcript_clears_the_marks(env):
     # The SessionStart event never reached the hook; the compact marker did.
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(env.run())
-    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY)
+    role_transcript(env.transcript, at(315_000), COMPACT, COMPACT_SUMMARY)
     assert_silent(env.run())
     assert env.marks() == []
-    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY, at(231_000))
-    assert "231000 tokens" in context_of(env.run())[0]
+    role_transcript(env.transcript, at(315_000), COMPACT, COMPACT_SUMMARY, at(316_000))
+    assert "316000 tokens" in context_of(env.run())[0]
 
 
 def test_a_small_reading_after_a_warning_clears_the_marks(env):
     # A reading under the limit means the context was compacted or cleared.
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(env.run())
     role_transcript(env.transcript, at(100_000))
     assert_silent(env.run())
     assert env.marks() == []
-    role_transcript(env.transcript, at(220_000))
-    assert "220000 tokens" in context_of(env.run())[0]
+    role_transcript(env.transcript, at(305_000))
+    assert "305000 tokens" in context_of(env.run())[0]
 
 
 def test_a_small_drop_with_no_compact_does_not_warn_again(env):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(env.run())
-    role_transcript(env.transcript, at(229_900))
+    role_transcript(env.transcript, at(314_900))
     assert_silent(env.run())
     role_transcript(env.transcript, at(FIRM))
     assert is_firm(context_of(env.run())[0])
@@ -511,7 +511,7 @@ def test_a_small_drop_with_no_compact_does_not_warn_again(env):
 
 
 def test_session_start_clears_only_its_own_marks(env):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(env.run(session="a"))
     context_of(env.run(session="b"))
     env.run("SessionStart", session="a")
@@ -519,7 +519,7 @@ def test_session_start_clears_only_its_own_marks(env):
 
 
 def test_each_session_has_its_own_mark(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(env.run(session="a"))
     assert_silent(env.run(session="a"))
     context_of(env.run(session="b"))
@@ -549,7 +549,7 @@ def test_the_firm_text_comes_once(env):
 
 
 def test_the_step_alone_would_not_have_reached_the_firm_text(env):
-    # 215,000 then 235,000: the step gives 255,000 next, the firm text comes first.
+    # 300,000 then 320,000: the step gives 340,000 next, the firm text comes first.
     role_transcript(env.transcript, at(LIMIT))
     assert not is_firm(context_of(env.run())[0])
     role_transcript(env.transcript, at(LIMIT + STEP))
@@ -572,7 +572,7 @@ def test_old_marks_are_removed_when_a_new_one_is_written(env):
     (folder / "old-session.firm").write_bytes(f"1 {int(time.time()) - 40 * 86400}\n".encode())
     (folder / "recent-session").write_bytes(f"1 {int(time.time()) - 5 * 86400}\n".encode())
     (folder / "no-time-session").write_bytes(b"1\n")
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(env.run())
     assert env.marks() == ["no-time-session", "recent-session", "sess-1"]
 
@@ -599,44 +599,44 @@ def test_a_transcript_of_garbage_is_silent(env):
 def test_a_truncated_last_line_is_silent(env):
     role_transcript(env.transcript, at(90_000))
     with env.transcript.open("a", encoding="utf-8") as f:
-        f.write(at(300_000)[:-40])
+        f.write(at(385_000)[:-40])
     assert_silent(env.run())
 
 
 def test_a_changed_format_is_silent(env):
-    changed = j({"isSidechain": False, "type": "assistant", "message": {"usage": {"tokens_in": 300_000}}})
+    changed = j({"isSidechain": False, "type": "assistant", "message": {"usage": {"tokens_in": 385_000}}})
     role_transcript(env.transcript, changed)
     assert_silent(env.run())
 
 
 def test_a_usage_with_a_missing_field_is_silent(env):
     line = j({"isSidechain": False, "message": {"usage": {
-        "input_tokens": 300_000, "output_tokens": 1}}, "type": "assistant"})
+        "input_tokens": 385_000, "output_tokens": 1}}, "type": "assistant"})
     role_transcript(env.transcript, line)
     assert_silent(env.run())
 
 
 @pytest.mark.parametrize("payload", ["", "   \n", "not json", "[1, 2]", '{"cwd": ', "{}"])
 def test_empty_or_broken_stdin_is_silent(env, payload):
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     assert_silent(env.run(payload=payload))
 
 
 @pytest.mark.parametrize("event", ["PreToolUse", "SessionEnd", ""])
 def test_another_event_is_silent(env, event):
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     assert_silent(env.run(event))
 
 
 @pytest.mark.parametrize("session", ["", "../x", "a b", "a/b", "a.firm"])
 def test_a_session_id_that_is_no_file_name_is_silent(env, session):
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     assert_silent(env.run(session=session))
     assert env.marks() == []
 
 
 def test_an_unwritable_mark_folder_is_silent(env):
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     (env.tmp / "claude-context-alarm").write_text("a file where the folder should be")
     assert_silent(env.run())
 
@@ -645,17 +645,17 @@ def test_an_unwritable_mark_folder_is_silent(env):
 
 
 def test_the_output_holds_none_of_the_transcripts_text(env):
-    role_transcript(env.transcript, assistant_line(2, 0, 300_000, text=CANARY))
+    role_transcript(env.transcript, assistant_line(2, 0, 385_000, text=CANARY))
     for event in ("UserPromptSubmit", "Stop"):
         assert CANARY not in out(env.run(event))
     write_transcript(env.transcript, user_line(ROLE_START + " " + CANARY), COMPACT)
     assert CANARY not in out(env.run("SessionStart"))
-    builder_transcript(env.transcript, assistant_line(2, 0, 300_000, text=CANARY))
+    builder_transcript(env.transcript, assistant_line(2, 0, 385_000, text=CANARY))
     assert CANARY not in out(env.run("UserPromptSubmit", session="b"))
 
 
 def test_it_writes_only_its_marks(env):
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     before = env.transcript.read_bytes()
     env.run()
     env.run("Stop")
@@ -713,7 +713,7 @@ def big_transcript(tmp_path_factory):
         lines.append(at(150_000 + i * 100, text=filler))
         lines.append(tool_result_line(filler))
         size += 2 * (len(filler) + 400)
-    lines.append(at(230_000))
+    lines.append(at(315_000))
     write_transcript(path, *lines)
     assert path.stat().st_size >= 15 * 1024 * 1024
     return path
@@ -796,67 +796,67 @@ def test_a_batch_at_the_firm_limit_gives_the_firm_text_once(env):
 
 
 def test_a_batch_warns_again_only_a_step_on(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(batch(env))
-    role_transcript(env.transcript, at(220_000 + STEP - 1))
+    role_transcript(env.transcript, at(305_000 + STEP - 1))
     assert_silent(batch(env))
-    role_transcript(env.transcript, at(220_000 + STEP))
-    assert "240000 tokens" in context_of(batch(env))[0]
+    role_transcript(env.transcript, at(305_000 + STEP))
+    assert "325000 tokens" in context_of(batch(env))[0]
 
 
 def test_a_batch_warning_holds_back_the_warning_of_the_next_prompt(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(batch(env))
     assert_silent(env.run())
     assert_silent(env.run("Stop"))
 
 
 def test_a_batch_for_a_builder_gives_the_builder_text(env):
-    builder_transcript(env.transcript, at(230_000))
+    builder_transcript(env.transcript, at(315_000))
     text, event = context_of(batch(env))
     assert event == "PostToolBatch" and "post your state on your ticket" in text
 
 
 def test_a_batch_of_another_kind_of_session_is_silent(env):
-    write_transcript(env.transcript, user_line(BUILDER_START), at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), at(385_000))
     assert_silent(batch(env))
     assert env.marks() == []
 
 
 def test_a_batch_reading_from_before_a_compact_is_silent(env):
-    role_transcript(env.transcript, at(300_000), COMPACT, COMPACT_SUMMARY)
+    role_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY)
     assert_silent(batch(env))
 
 
 def test_a_batch_never_clears_a_mark(env):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(env.run())
     assert env.marks() == ["sess-1"]
     role_transcript(env.transcript, at(100_000))
     assert_silent(batch(env))
-    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY)
+    role_transcript(env.transcript, at(315_000), COMPACT, COMPACT_SUMMARY)
     assert_silent(batch(env))
     assert env.marks() == ["sess-1"]
 
 
 def test_a_batch_after_a_compact_warns_again_once_the_marks_are_cleared(env):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(batch(env))
-    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY)
+    role_transcript(env.transcript, at(315_000), COMPACT, COMPACT_SUMMARY)
     context_of(env.run("SessionStart"))
-    role_transcript(env.transcript, at(230_000), COMPACT, COMPACT_SUMMARY, at(225_000))
-    assert "225000 tokens" in context_of(batch(env))[0]
+    role_transcript(env.transcript, at(315_000), COMPACT, COMPACT_SUMMARY, at(310_000))
+    assert "310000 tokens" in context_of(batch(env))[0]
 
 
 def test_the_quoted_keys_in_a_tools_output_are_no_fields(env):
     # The output quotes agent_id, another event name, another session and
     # stop_hook_active: all escaped inside the string, and none counts.
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     for order in ("documented", "late", "middle"):
         for mark in (env.tmp / "claude-context-alarm").glob("*"):
             mark.unlink()
         text, event = context_of(batch(env, big=20_000, order=order))
-        assert event == "PostToolBatch" and "230000 tokens" in text
+        assert event == "PostToolBatch" and "315000 tokens" in text
         assert env.marks() == ["sess-1"]
 
 
@@ -865,15 +865,15 @@ def test_the_quoted_keys_in_a_tools_output_are_no_fields(env):
 
 @pytest.mark.parametrize("big", [0, 3_000, 50_000, 1_000_000])
 def test_the_fields_after_a_large_tool_output_are_found(env, big):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     text, event = context_of(batch(env, big=big, order="late"))
-    assert event == "PostToolBatch" and "230000 tokens" in text
+    assert event == "PostToolBatch" and "315000 tokens" in text
 
 
 def test_a_field_that_stands_beyond_both_windows_is_no_field(env):
     # tool_calls stands between the common fields and the event name, 1 MB wide:
     # the event name is in neither the first nor the last window of the input.
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     payload = batch_payload(env, big=1_000_000, order="middle")
     tail = '"hook_event_name": "PostToolBatch"}'
     assert payload.endswith(tail)
@@ -883,7 +883,7 @@ def test_a_field_that_stands_beyond_both_windows_is_no_field(env):
 
 
 def test_the_session_after_the_large_output_still_marks_that_session(env):
-    role_transcript(env.transcript, at(230_000))
+    role_transcript(env.transcript, at(315_000))
     context_of(batch(env, session="late-one", big=100_000, order="late"))
     assert env.marks() == ["late-one"]
 
@@ -895,24 +895,24 @@ def test_the_session_after_the_large_output_still_marks_that_session(env):
 @pytest.mark.parametrize("big", [0, 100_000])
 def test_a_subagent_batch_gets_nothing_and_writes_no_mark(env, order, big):
     # The subagent's batch carries the main session's id and transcript.
-    role_transcript(env.transcript, at(300_000))
+    role_transcript(env.transcript, at(385_000))
     assert_silent(batch(env, agent_id="agent-1", order=order, big=big))
     assert env.marks() == []
 
 
 def test_a_subagent_batch_leaves_the_main_sessions_marks_as_they_were(env):
-    role_transcript(env.transcript, at(220_000))
+    role_transcript(env.transcript, at(305_000))
     context_of(batch(env))
     before = {name: (env.tmp / "claude-context-alarm" / name).read_bytes() for name in env.marks()}
-    role_transcript(env.transcript, at(220_000 + STEP))  # the main session grew a step
+    role_transcript(env.transcript, at(305_000 + STEP))  # the main session grew a step
     assert_silent(batch(env, agent_id="agent-1"))
     assert_silent(batch(env, agent_id="agent-1", order="late", big=100_000))
     role_transcript(env.transcript, at(100_000))  # a read that would clear the marks
     assert_silent(batch(env, agent_id="agent-1"))
     assert {name: (env.tmp / "claude-context-alarm" / name).read_bytes() for name in env.marks()} == before
     # The main session's own batch, one step on, still gets the text the subagent did not use up.
-    role_transcript(env.transcript, at(220_000 + STEP))
-    assert "240000 tokens" in context_of(batch(env))[0]
+    role_transcript(env.transcript, at(305_000 + STEP))
+    assert "325000 tokens" in context_of(batch(env))[0]
 
 
 def test_a_subagent_batch_over_the_firm_limit_does_not_use_up_the_firm_text(env):
@@ -927,7 +927,7 @@ def test_a_subagent_batch_over_the_firm_limit_does_not_use_up_the_firm_text(env)
 
 @pytest.mark.parametrize("case", ["under the limit", "a warning", "a subagent"])
 def test_time_of_a_batch_with_a_1_mb_input(env, case, capsys):
-    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 230_000))
+    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 315_000))
     kwargs = {"big": 1_000_000, "agent_id": "agent-1" if case == "a subagent" else None}
     times = []
     for n in range(3):
@@ -973,12 +973,12 @@ def run_with_writer(env, payload):
 @pytest.mark.parametrize("case", ["under the limit", "a warning", "a subagent", "another event",
                                   "a missing transcript", "a session of no kind", "after a warning"])
 def test_a_large_input_is_read_to_its_end_on_every_path(env, case):
-    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 230_000))
+    role_transcript(env.transcript, at(100_000 if case == "under the limit" else 315_000))
     kwargs = {"big": 1_000_000}
     if case == "a subagent":
         kwargs["agent_id"] = "agent-1"
     if case == "a session of no kind":
-        write_transcript(env.transcript, user_line(BUILDER_START), at(230_000))
+        write_transcript(env.transcript, user_line(BUILDER_START), at(315_000))
     payload = batch_payload(env, **kwargs)
     if case == "another event":
         payload = payload.replace('"PostToolBatch"', '"PreToolUse"')
@@ -1026,15 +1026,15 @@ def queued_peer_text(text):
 
 
 def test_a_start_line_as_the_argument_of_a_typed_command_counts(env):
-    write_transcript(env.transcript, command_line(ROLE_START), at(230_000))
+    write_transcript(env.transcript, command_line(ROLE_START), at(315_000))
     text, _ = context_of(env.run())
     assert "has not compacted since its last clear" in text
-    assert env.mark() == 230_000
+    assert env.mark() == 315_000
 
 
 def test_a_typed_command_without_the_start_line_does_not_count(env):
     write_transcript(env.transcript, command_line("ticket 12"), command_line("please Act as the x"),
-                     at(300_000))
+                     at(385_000))
     assert_silent(env.run())
     assert env.marks() == []
 
@@ -1043,25 +1043,25 @@ def test_a_command_argument_quoted_in_a_tool_result_does_not_count(env):
     quoted = j({"isSidechain": False, "message": {"role": "user", "content": [
         {"tool_use_id": "t1", "type": "tool_result",
          "content": f"<command-args>{ROLE_START}</command-args>"}]}, "type": "user"})
-    write_transcript(env.transcript, user_line(BUILDER_START), quoted, at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), quoted, at(385_000))
     assert_silent(env.run())
 
 
 def test_a_start_line_delivered_inside_a_turn_counts(env):
-    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(ROLE_START), at(230_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(ROLE_START), at(315_000))
     text, _ = context_of(env.run())
     assert "has not compacted since its last clear" in text
 
 
 def test_a_start_line_delivered_inside_a_turn_as_a_peer_message_counts(env):
-    write_transcript(env.transcript, queued_line(queued_peer_text(ROLE_START)), at(230_000))
+    write_transcript(env.transcript, queued_line(queued_peer_text(ROLE_START)), at(315_000))
     assert "has not compacted since its last clear" in context_of(env.run())[0]
 
 
 def test_a_start_line_delivered_inside_a_turn_is_found_on_a_batch_and_a_stop(env):
-    write_transcript(env.transcript, queued_line(ROLE_START), at(230_000))
+    write_transcript(env.transcript, queued_line(ROLE_START), at(315_000))
     assert "has not compacted since its last clear" in context_of(batch(env))[0]
-    write_transcript(env.transcript, queued_line(ROLE_START), at(260_000))
+    write_transcript(env.transcript, queued_line(ROLE_START), at(345_000))
     assert json.loads(out(env.run("Stop")))["decision"] == "block"
 
 
@@ -1069,7 +1069,7 @@ def test_a_queued_message_that_is_no_start_line_does_not_count(env):
     queued = [queued_line("<task-notification>\n<task-id>a1</task-id>\n</task-notification>"),
               queued_line("please Act as the planner"),
               queued_line(queued_peer_text("Ask the other session to Act as the planner."))]
-    write_transcript(env.transcript, user_line(BUILDER_START), *queued, at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), *queued, at(385_000))
     assert_silent(env.run())
     assert env.marks() == []
 
@@ -1085,7 +1085,7 @@ def test_a_quote_of_the_command_form_in_a_builders_transcript_does_not_make_a_ro
                   [queued_line(quote)],
                   [queued_line("<task-notification>" + quote + "</task-notification>")],
                   [user_line("<command-message>x</command-message>\n" + quote)]):
-        builder_transcript(env.transcript, *lines, at(230_000))
+        builder_transcript(env.transcript, *lines, at(315_000))
         text, _ = context_of(env.run())
         assert "builder" in text and "prepare for a clear" not in text
         for mark in (env.tmp / "claude-context-alarm").glob("*"):
@@ -1096,7 +1096,7 @@ def test_a_queued_peer_wrapper_quoted_further_down_does_not_make_a_role(env):
     wrapper = queued_peer_text(ROLE_START)
     for text in ("Please forward this: " + wrapper, "Another Claude session sent a message: no tag here. " + ROLE_START,
                  queued_peer_text("Ask the other one: Act as the planner")):
-        builder_transcript(env.transcript, queued_line(text), at(230_000))
+        builder_transcript(env.transcript, queued_line(text), at(315_000))
         reply, _ = context_of(env.run())
         assert "builder" in reply and "prepare for a clear" not in reply
         for mark in (env.tmp / "claude-context-alarm").glob("*"):
@@ -1105,24 +1105,24 @@ def test_a_queued_peer_wrapper_quoted_further_down_does_not_make_a_role(env):
 
 def test_a_queued_message_that_is_the_command_form_counts(env):
     content = f"<command-message>x</command-message>\n<command-name>/x</command-name>\n<command-args>{ROLE_START}</command-args>"
-    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(content), at(230_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(content), at(315_000))
     assert "has not compacted since its last clear" in context_of(env.run())[0]
 
 
 def test_a_queue_record_quoted_in_a_tool_result_does_not_count(env):
     quoted = tool_result_line(queued_line(ROLE_START))
-    write_transcript(env.transcript, user_line(BUILDER_START), quoted, at(300_000))
+    write_transcript(env.transcript, user_line(BUILDER_START), quoted, at(385_000))
     assert_silent(env.run())
 
 
 def test_a_queue_record_inside_a_user_message_does_not_count(env):
-    write_transcript(env.transcript, user_line(queued_line(ROLE_START)), at(300_000))
+    write_transcript(env.transcript, user_line(queued_line(ROLE_START)), at(385_000))
     assert_silent(env.run())
 
 
 # Compacted or not (#420): the table's rows, the marker quoted, and PreCompact
 
-LATE = 275_000
+LATE = 360_000
 NOT_YET = "has not compacted since its last clear"
 DONE = "has compacted since its last clear"
 KEEP_ROLE_START = "Keep: the role and its start line; the session id;"

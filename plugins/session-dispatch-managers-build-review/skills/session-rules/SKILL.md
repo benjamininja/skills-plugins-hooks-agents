@@ -279,10 +279,10 @@ writes no file under `.claude/`.
 
 - Its lasting state is its ticket and its commits. Before it builds, it
   posts its plan as a comment on its ticket; the PR body repeats it.
-- At every PR seam and at 215K tokens it saves: it pushes its commits,
+- At every PR seam and at 300K tokens it saves: it pushes its commits,
   then posts one comment on its ticket: what is done, what is next, what
   is open. The `context-alarm` hook of this plugin tells it the size.
-- **After its save at 215K it ends, and a fresh builder goes on** (the
+- **After its save at 300K it ends, and a fresh builder goes on** (the
   owner, tools #405). Then, or when the owner ends the day, it tells its
   manager and ends its turn. The manager starts a fresh builder on the
   same branch, on the same go.
@@ -301,9 +301,9 @@ prepares before a clear. A stage builder keeps the rules above instead.
 **The boundary: save, then a clear** (the owner, 2026-12-24, tools #405).
 No compact is planned.
 
-- **At 215K tokens** the session finishes its step and does the whole
+- **At 300K tokens** the session finishes its step and does the whole
   prep. Then it takes no new work and waits for its reset or its clear,
-  which comes before 275K.
+  which comes before 360K.
 - **The app's automatic compact is only a safety net,** at the size the
   owner has set. One that comes is a fault: the session saves at once,
   notes the fault in Saved, and is cleared at its next step.
@@ -336,7 +336,7 @@ it before it resets, a manager in its first turn after a reset.
 - the owner asks, in chat or from the `owner-queue` pane;
 - a closeout pull's notice says that `session-rules`,
   `session-dispatch`, the session's role file, a hook or the
-  `owner-queue` mod changed. This one waits for the next 215K or the
+  `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
 - the owner ends the day, or will be away for more than about an hour:
   the prep before, the clear or the reset on return. A manager left
