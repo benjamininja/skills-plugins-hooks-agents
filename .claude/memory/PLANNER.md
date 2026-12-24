@@ -17,21 +17,24 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 16:47 UTC, by session 8f527430-ef60-4012-b865-9da451129d5d (app id
+2026-12-24, 17:09 UTC, by session 2bc551fa-f45d-48a1-aa04-49eef78ac2e0 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 296 lines and 17877 bytes (budget 300 / 18,000); the read list is
-about 42,400 bytes with it. It passed 215K in its first turn, the fifth in a row (#427).
+Compacts since its last clear: 0. **Reopened by Ben at about 17:10 UTC** for the research on
+#405; he set this chat's context to 500,000 for it. Not prepared.
+The Current block is 283 lines and 17355 bytes (budget 300 / 18,000); the read list is
+about 42,400 bytes with it. It passed 215K in its first turn, the sixth in a row.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First, and alone in its turn: the small text PR of #417.** Ben chose "Stop line in the paste"
-  (issuecomment-8039383263: the text, the files, two checks). Most manager
-  starts that he typed missed his command (issuecomment-8039270597, 8039519621). Until it merges every
-  manager ends its prep with his lines in its own chat; both other planners have the
-  link. Then count the next ten starts that he types.
+- **First: Ben's question, what start-up and wind-down cost, and the real fix** (his
+  words and this planner's own figures: #405 issuecomment-8040569677). The two counts
+  follow it there; if they do not, run them first. Then the fix, by button.
+- **#417's text is PR #444** (`ba87847`): the tools manager starts its document review
+  and rules the findings, then Ben's merge word. After the merge, count the next ten
+  starts that he types, on #417. Until then every manager ends its prep with his
+  lines in its own chat.
 - **#436 and #425 are ready, low and not held;** the tools manager dispatches them.
   Until #436 is built: merge without `--delete-branch`.
 - **The state PR** is open for Ben's merge word (Waiting). Its merge empties Decided.
@@ -47,9 +50,9 @@ about 42,400 bytes with it. It passed 215K in its first turn, the fifth in a row
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **No reset is due.** Ben cleared and restarted tools-builder-manager himself on
-  2026-12-24, about 16:47 UTC; it runs, so never clear it for this. The first live run of
-  a planner's reset: #427 issuecomment-8039877208.
+- **No reset is due.** Ben restarted both managers himself on 2026-12-24 (16:42 and
+  16:50 UTC), and his command ran in both. The first live run of a planner's reset:
+  #427 issuecomment-8039877208.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
@@ -201,9 +204,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben: this session's clear. No queue entry of this planner is open.
-- Coming for Ben: the merge words on the state PR (#441) and PR #440 and the go for #443,
-  each asked by its manager; 2027-01-04 (#300, #262).
-- On the tools manager: PR #442, the state PR, #436, #425. On the queue
+- Coming for Ben: the fix for his question on #405, from this planner; the merge words on
+  PR #444, the state PR (#441) and PR #440 and the go for #443, each asked by its
+  manager; 2027-01-04 (#300, #262).
+- On the tools manager: PR #444's review, PR #442, the state PR, #436, #425. On the queue
   manager: PR #440, #443, #411.
 
 ### Peers
