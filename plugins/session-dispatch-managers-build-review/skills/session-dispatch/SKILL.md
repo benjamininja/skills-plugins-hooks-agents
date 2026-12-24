@@ -55,7 +55,7 @@ All of these hold, or there is no dispatch:
   builders and whether an apply run would hold. A held dispatch is not
   tried again unchanged. At a hold the manager tells the owner the
   figure, the floor and how many role sessions stand, since each
-  standing session holds about 1.1 GB before any builder runs; closing
+  standing session holds about 0.3 GB before any builder runs; closing
   or archiving one is the owner's. The override, `-OverrideReason
   <reason>`, is passed only on the owner's word for that dispatch,
   given in the manager's chat, and the manager then posts one line on

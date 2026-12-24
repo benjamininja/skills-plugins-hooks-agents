@@ -79,7 +79,9 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    it reads the available memory (`scripts/read-memory.ps1`) and counts
    the project's live builders (rows under its `.claude\worktrees`). The
    floor is the config's `memoryFloors` value at that count (default
-   `4096, 5632, 7168`; past the end, each builder adds the last step).
+   the one value `7168`, the same at every count; a longer list in the
+   project's config still rises with each live builder, and past the end
+   each builder adds the last step).
    With `-Apply`, available memory below the floor, or a failed read,
    refuses and makes nothing; the paging rate and the commit share are
    printed on the same `memory:` line and decide nothing. A dry run
