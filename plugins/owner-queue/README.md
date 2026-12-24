@@ -299,9 +299,9 @@ another (#161, the planner's ruling).
   records, its Bring to chat requests, its start line and, for a planner,
   the queue's planner registration. Each record taken over is marked
   `ended`. A running session whose record a later claim ended stops
-  tracking, and its next prompt says which role was claimed and when. A
-  role of the same kind in another project, or on another branch, is never
-  touched.
+  tracking, and its next prompt carries a line saying which role was
+  claimed and when. A role of the same kind in another project, or on
+  another branch, is never touched.
 - **What ends a claim.** A `/clear` keeps the role in the process: the
   record says `cleared`, and the next id claims again by itself at its
   first read. An id a second clear ends before any read gets a record of
@@ -309,12 +309,34 @@ another (#161, the planner's ruling).
   into another conversation, a closed session) drops the role, and the
   record says `closed` until the role's next claim takes it over.
 - **A take-over that stopped.** A part that fails, a failed read included,
-  is not counted as moved: the earlier record is not ended, and the
-  session's prompt says what was not moved and to send its id to the
-  manager. The next claim tries again.
+  is not counted as moved: the earlier record is not ended, and a line
+  with the session's next prompt says what was not moved and to send its
+  id to the manager. The next claim tries again.
+- **How the session is told (0.15.0, #439).** The mod hands the session
+  four lines as `additionalContext` from its `classic.UserPromptSubmit`
+  hook, the route Bring to chat's briefing takes, and not in the composed
+  prompt: a live session keeps the composed prompt of its first render,
+  which it stored before any claim. The four are the role line (its
+  role, its state branch and the path of its start line), the take-over
+  that stopped, the records of its kind with no state branch that a named
+  claim left alone, and the role another session claimed. The prompt that
+  claims is read after the claim (the mod's `prompt.submit` hook runs the
+  claim before its `next`, which runs the settings hooks), so a start
+  line, an agent role's first prompt and a message another session sends
+  tell the session in the turn that prompt opens. `/owner role` tells it
+  with the next prompt. After a `/clear` that keeps the process, the new
+  id's claim runs first, at that prompt. A line goes when its text
+  differs from what this session id was last sent: once per change, and a
+  new id has been sent nothing. The mod keeps that in memory, so a reload
+  sends the lines once more. After a compaction the lines that are true go
+  again with the next prompt, since the summary takes them out of the
+  conversation. The one line left in the composed prompt is the session's
+  own id. A line that stops being true (a stopped take-over that a later
+  claim finished) is not withdrawn yet; that answer is the planner's
+  (#439).
 - **The start line after a clear.** The mod sends nothing into a
-  just-cleared chat: after a clear the owner types the start line, and
-  the claim runs from it.
+  just-cleared chat: after a clear the owner types the start line, or a
+  manager's planner sends it at a reset (#427), and the claim runs from it.
 - **The store.** Three folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
   The plugin's `.gitignore` names all three, so they are never committed:
@@ -337,9 +359,9 @@ another (#161, the planner's ruling).
   busy or idle as the record says. `closed` means closed. A heartbeat three
   beats stale with no `closed` means stopped. Stopped and closed are drawn in
   red, each with its own word.
-- **The write route.** A tracked session's system prompt names the exact
-  file for its start line, `start-lines/<id>.md` under the mod's folder,
-  and `/owner id` prints it. In the last step of its prep the session
+- **The write route.** A tracked session is told the exact file for its
+  start line, `start-lines/<id>.md` under the mod's folder, in its role
+  line (above), and `/owner id` prints it. In the last step of its prep the session
   writes the start line, whole, with its file tool. It replaces the file
   and never appends. A session that works on after its prep writes it
   again before its turn ends.

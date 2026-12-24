@@ -40,8 +40,18 @@ failed re-key was a toast the session never read).
   planner registration. Each record taken over is marked ended. A running
   session whose record was ended stops tracking and is told so.
 - **An id that changes inside one process** claims again by itself.
-- **A take-over that stops part way is said in the session's prompt,** with
+- **A take-over that stops part way is said to the session,** with
   what was not moved; a failed read counts as stopped.
+- **The session is told by `additionalContext`, not by the composed prompt**
+  (amended 2026-12-24, #439, mod 0.15.0). The role line, the stopped
+  take-over, the records left alone and the lost role are handed over from
+  the mod's `classic.UserPromptSubmit` hook, the route Bring to chat uses.
+  A live session keeps the composed prompt of its first render, which it
+  stored before the claim, so a line there never reached a session that
+  claimed by its start line. A line goes with a prompt when its text
+  differs from what that session id was last sent, a new id has been sent
+  nothing, and a compaction empties the list, so the lines that are true go
+  again. The composed prompt keeps only the session's own id.
 - **The re-key by a previous id is retired,** with its wait and its toasts. A
   session with no role is no longer moved at a clear.
 - **After a clear the owner types the start line, or a manager's planner
@@ -68,5 +78,10 @@ failed re-key was a toast the session never read).
   new step for the owner.
 - The match is loose by design: any first prompt of the start line's shape
   claims the role. A message that only quotes a start line does not.
-- A cleared session restarts only when the owner types its start line. A
-  restart by the mod is a ticket of its own, with the routes that are left.
+- A cleared session restarts only when the owner types its start line or a
+  manager's planner sends it at a reset (#427). A restart by the mod is a
+  ticket of its own, with the routes that are left.
+- A line handed over with a prompt stays in the conversation. One that
+  stops being true (a stopped take-over that a later claim finished) is not
+  withdrawn yet; what the session is told then is the planner's to rule
+  (#439).

@@ -73,7 +73,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.14.0'
+const VERSION = '0.15.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -947,9 +947,47 @@ async function claim(
   }
 }
 
-/** The line the composed prompt holds after a take-over that stopped (#345). */
+/** The line the session is sent after a take-over that stopped (#345, #439). */
 function stoppedLine(one: { kind: Kind; branch?: string; missed: string[] }): string {
   return `owner-queue: the take-over of this session's ${one.kind} role (${branchWords(one.branch)}) stopped part way; not moved: ${one.missed.join('; ')}. Send this session's id to the manager, and check the Session lines by hand (session-rules, parking.md, "The Session line across a clear").`
+}
+
+/**
+ * What each session id was last sent of the four role lines, by line, as the
+ * text sent (#439). A compact empties its id's entry, since the summary takes
+ * the lines out of the conversation; a new id has been sent nothing. Held in
+ * memory: a reload sends the lines that are true once more, which is harmless.
+ */
+const sentLines = new Map<string, Record<string, string>>()
+
+/**
+ * The four role lines as they are true now, each under its own key. They come
+ * from a claim and are handed over beside the prompt, not in the composed
+ * prompt: a live session keeps the composed prompt of its first render, which
+ * it stored before its claim (#439).
+ */
+function roleLines($: EngineInterface, id: string): { key: string; text: string }[] {
+  // A record of another id is not this session's (a clear whose claim has not run).
+  if (self !== undefined && self.id !== id) return []
+  const lines: { key: string; text: string }[] = []
+  if (self !== undefined)
+    lines.push({
+      key: 'start-line',
+      text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
+    })
+  if (stopped !== undefined) lines.push({ key: 'stopped', text: stoppedLine(stopped) })
+  if (unbranched !== undefined)
+    lines.push({
+      key: 'unbranched',
+      text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
+    })
+  if (lost !== undefined)
+    lines.push({
+      key: 'lost',
+      text: `owner-queue: another session claimed the ${lost.kind} role of this project, ${branchWords(lost.branch)}, at ${new Date(lost.at).toISOString()}. This session is no longer tracked: its queue entries and records went to that session. Tell the owner before acting as that role.`,
+    })
+
+  return lines
 }
 
 /**
@@ -962,6 +1000,30 @@ async function reclaim($: EngineInterface): Promise<void> {
   const id = await me($)
   if (id === undefined || id === self.id) return
   await claim($, self.kind, self.branch, self.role)
+}
+
+/**
+ * The role lines this session has not been sent, for the prompt that is
+ * going to it (#439). A line is due when its text differs from what this id
+ * was last sent; one that is no longer true is forgotten, so it is sent again
+ * if it comes back. A cleared id's claim runs first: no read has come between
+ * a `/clear` and its first prompt. A line that stops being true is not
+ * answered yet (the planner's ruling on #439 point 4).
+ */
+async function dueLines($: EngineInterface): Promise<string[]> {
+  await reclaim($).catch(() => undefined)
+  const id = await me($)
+  if (id === undefined) return []
+  const was = sentLines.get(id) ?? {}
+  const now: Record<string, string> = {}
+  const due: string[] = []
+  for (const { key, text } of roleLines($, id)) {
+    now[key] = text
+    if (was[key] !== text) due.push(text)
+  }
+  sentLines.set(id, now)
+
+  return due
 }
 
 /**
@@ -2524,6 +2586,9 @@ async function enroll(
 ): Promise<void> {
   titled = title?.trim() || titled
   if (!id) return
+  // A compaction takes the role lines out of the conversation: the next
+  // prompt carries the ones that are true again (#439).
+  if (source === 'compact') sentLines.delete(id)
   if (source !== 'compact' && source !== 'resume') {
     // An agent role's kind is held, not claimed: the first prompt claims it,
     // so a start line there can name the branch (ADR-0021).
@@ -2770,6 +2835,7 @@ export const register: Register = (on, settings) => {
   pending = undefined
   titled = undefined
   firstRead = undefined
+  sentLines.clear()
   isClaiming = false
   isQueued = false
   isTending = false
@@ -2923,38 +2989,6 @@ export const register: Register = (on, settings) => {
             },
           ]
         : []),
-      // The write route (#161): the exact file a tracked session's start
-      // line goes to.
-      ...(self === undefined
-        ? []
-        : [
-            {
-              id: 'owner-queue:start-line',
-              text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
-              scope: 'session' as const,
-            },
-          ]),
-      ...(stopped === undefined
-        ? []
-        : [{ id: 'owner-queue:stopped', text: stoppedLine(stopped), scope: 'session' as const }]),
-      ...(unbranched === undefined
-        ? []
-        : [
-            {
-              id: 'owner-queue:unbranched',
-              text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
-              scope: 'session' as const,
-            },
-          ]),
-      ...(lost === undefined
-        ? []
-        : [
-            {
-              id: 'owner-queue:lost',
-              text: `owner-queue: another session claimed the ${lost.kind} role of this project, ${branchWords(lost.branch)}, at ${new Date(lost.at).toISOString()}. This session is no longer tracked: its queue entries and records went to that session. Tell the owner before acting as that role.`,
-              scope: 'session' as const,
-            },
-          ]),
     ]
     if (added.length === 0) return made
 
@@ -2990,13 +3024,24 @@ export const register: Register = (on, settings) => {
   // instructions beside the owner's request line, not inside it. The mod's
   // own `prompt.submit` hook does not hear its own submit; the settings
   // event core raises for it does.
+  // The same event hands the session its role lines (#439): the claim, the
+  // take-over that stopped, the records left alone and the role another
+  // session took. The composed prompt cannot: a live session keeps the one it
+  // stored at its first render. The mod's `prompt.submit` hook has claimed
+  // before this runs (its `next` runs the settings hooks), and `reclaim`
+  // answers a `/clear` that no read has met. A line goes when its text
+  // differs from what this session id was last sent; Bring to chat's
+  // briefing stays first.
   on('classic.UserPromptSubmit', async ($, e, next) => {
     const done = await next(e)
     const beside = outgoing.get(e.prompt)
-    if (beside === undefined) return done
-    outgoing.delete(e.prompt)
+    if (beside !== undefined) outgoing.delete(e.prompt)
+    // A fault in the lines must not cost the briefing.
+    const lines = await dueLines($).catch(() => [])
+    const added = [...(beside === undefined ? [] : [beside]), ...lines]
+    if (added.length === 0) return done
 
-    return { ...done, additionalContext: [...(done.additionalContext ?? []), beside] }
+    return { ...done, additionalContext: [...(done.additionalContext ?? []), ...added] }
   }).catch(($, e, next) => next(e))
 
   on('tool.call', async ($, e, next) => {
