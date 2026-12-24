@@ -37,9 +37,10 @@ Format:
   refuses an entry with no `Session:` line or an empty one; the pane
   still reads an older entry without one.
   - A `/clear` gives a session a new id; a compaction keeps it. The
-    named session sends the manager its new id, and its entries are
-    re-keyed (`references/parking.md`, "The Session line
-    across a clear").
+    `owner-queue` mod's claim moves the entries to the new id. The
+    session sends the manager its new id only when the mod's line in
+    its prompt says the take-over stopped part way
+    (`references/parking.md`, "The Session line across a clear").
 - Secrets are named, never written. No personal details of the owner,
   and no name the project keeps private.
 
