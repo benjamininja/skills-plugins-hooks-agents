@@ -1120,16 +1120,8 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * holds no role: a start line claims its kind and branch. An agent role's kind
  * is claimed here too, with the start line's branch, or with none named when
  * the prompt is no start line. A slash command is not a prompt here.
- *
- * `isLineOnly` is for the events after `prompt.submit` (#443): there only a
- * text that is a start line may claim, so another first prompt, or a slash
- * command that reaches the settings event, does not use up the first prompt.
  */
-async function firstPrompt(
-  $: EngineInterface,
-  text: string,
-  isLineOnly = false,
-): Promise<void> {
+async function firstPrompt($: EngineInterface, text: string): Promise<void> {
   if (self !== undefined) {
     // A role held with no state branch takes the branch of its first start
     // line of the same kind (F3 of PR #429's review, the planner's ruling (a)).
@@ -1144,9 +1136,8 @@ async function firstPrompt(
   }
   const id = await me($)
   if (id === undefined || firstRead === id) return
-  const line = startLineOf(text)
-  if (isLineOnly && line === undefined) return
   firstRead = id
+  const line = startLineOf(text)
   const kind = pending?.kind ?? line?.kind
   if (kind === undefined) return
   await claim($, kind, line?.branch, pending?.name)
@@ -1161,7 +1152,7 @@ async function firstPrompt(
  */
 function firstOf($: EngineInterface, text: string, isLineOnly: boolean): Promise<void> {
   if (isLineOnly && startLineOf(text) === undefined) return Promise.resolve()
-  const run = firstChain.then(() => firstPrompt($, text, isLineOnly))
+  const run = firstChain.then(() => firstPrompt($, text))
   firstChain = run.catch(() => undefined)
 
   return run
@@ -3075,8 +3066,8 @@ export const register: Register = (on, settings) => {
       await hear($, 'turn.start', undefined, e.text)
       await firstOf($, e.text, true).catch(() => undefined)
       await heardWrite($)
+      await reclaim($).catch(() => undefined)
     }
-    if (e.agentId === undefined) await reclaim($).catch(() => undefined)
     if (e.agentId === undefined && self !== undefined) {
       self.state = 'busy'
       self.turnStart = await stamp($)

@@ -369,7 +369,9 @@ another (#161, the planner's ruling).
   read **a start line only**, so another first prompt or a slash command
   does not use up the first prompt there. The reads run one after the
   other, so whichever event comes first claims, and the later ones return
-  at once. What a claim or a take-over does is unchanged. The order of
+  at once. An agent role whose first message is no start line still claims
+  only where `prompt.submit` is raised. What a claim or a take-over does is
+  unchanged. The order of
   events seen in a live session that a planner reset is on #443 (**to be
   set**: until the recorder leaves in the next PR, the mod writes it in
   `events/`, below).
