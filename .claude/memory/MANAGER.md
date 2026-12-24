@@ -8,18 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 08:30 local time, by session
+2026-12-24, about 10:00 local time, by session
 31d28da9-ae43-4341-94f2-58724f1c64bc, named **tools-builder-manager**,
-its save past 215K tokens, before the app's own compact. Compacts since
-the last clear: 0. Ben has invoked
-`session-dispatch` in this session, and the new queue id has gone to the
-four peers that use it. No queue entry names this session. Sizes: this
-block 213 lines and 11578 bytes (budget 300 / 18,000).
+at its prep for **a clear**. Compacts since the last clear: 0. After the
+clear Ben invokes `session-dispatch` again, and the new queue id goes to
+dff-builder-manager, dff-planner, tools-planner and
+tools-owner-queue-manager. No queue entry names this session. Sizes: this
+block 217 lines and 12063 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`64635c2` (PR #428); CI on `main` passed there. Start check (role file,
-Start 7): all three points hold; the hand-over is recorded (issues/228
-issuecomment-7017901725).
+`6491d6b` (PR #429, merged by the lane's manager); CI on `main` passed
+there (run 51609056438). The hand-over is
+recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -30,28 +30,30 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **#389 stays open** for its text: `gh pr merge --delete-branch` also
-   removes the builder's worktree, past `closeout.py` (issues/389
-   issuecomment-8035645691). The planner rules the fix. Until then this
-   manager merges a builder PR **without** `--delete-branch`.
-   The first sweep of GitHub ran on 2026-12-24: 105 deleted, 11 left.
-2. **The first owner-queue PR after PR #428** gets one run of
-   `tools/reproof.py`, its time posted on that PR (issues/368, the body).
-   That is the lane manager's to run (PR #429 is the likely one).
-   **#434** (low) is dispatched; its PR closes #380 too. One review pass at
-   low, the re-proof, Ben's merge word (a change under `plugins/`). Then
-   **#203**, then **#192**, on Ben's order (issues/433
-   issuecomment-8035614730); the planner's briefs are still to come.
+1. **PR #435 (#434, low),** head `8135ebb`, green by its builder's check; it
+   closes #380 too. Its message did not reach this manager. Next: one review
+   pass at low with `tools-code-review`, a merge of `main` if `plugin.json`
+   conflicts (it names 0.9.10; #429 took 0.9.8), the re-proof, Ben's merge
+   word (a change under `plugins/`), merge **without** `--delete-branch`.
+2. **PR #437, the reset rule,** head `dd5845f`: **held.** Its text still has
+   the trial with one compact, which Ben has ended (pull/437
+   issuecomment-8037099617). The planner rules it; then one document review
+   at the new head, posted on the PR, and Ben's merge word. Above the button
+   go two points: `session-dispatch` carries over a reset by the manager's
+   own planner; past 275K a manager goes to its planner in place of Ben,
+   which is the planner's reading of Ben's words, not a new answer.
+   Then **#203**, then **#192** (issues/433 issuecomment-8035614730); the
+   planner's briefs are still to come. **#389** and **#436** hold the text
+   for the merge flag; #436 waits on Ben's answer to the planner.
 3. **#289, step 2** (high): the builder is resumed from its plan
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
    file with `--guard-baseline`, and the timing rows on a busy machine.
    Two review passes. Ben's merge word. Commit one, the switch, is pushed
    at `66e604d`.
-4. **#380:** post the memory figure at each dispatch until #434 merges;
-   4 are posted. A refusal under `-Apply` is still to be seen.
-   **#420 stays open** for one record: an automatic compact whose summary
-   follows the Keep text. This session's own compact can give it.
+4. **#420 stays open** for one record: an automatic compact whose summary
+   follows the Keep text. By Ben's plan of today no compact is planned, so
+   ask the planner whether the ticket closes without it.
 5. **#425** is tier low, held until Ben's answer to the count of
    2027-01-04. Nothing to do now.
 6. **#400's desktop check:** the role half is met (issues/400
@@ -70,13 +72,13 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing. The queue holds one ticked entry, the planner's "Two
-  numbers in the user settings file". Ben **rejected** its line 172 (the
-  compact stays at 400000) and it is never asked again; line 73 is done
-  (the record is the last comment of this manager on #405). The entry is
-  not reopened; it is removed once the planner has read that record.
+- On Ben: nothing. The planner has read the record on #405, so the ticked
+  entry "Two numbers in the user settings file" can leave the queue. Auto
+  mode refused one edit of that file today; use the owner-queue CLI.
+- On the planner: the text of the clears-only plan (#405, PR #437) and the
+  daily packet review Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: F5 of PR #424, ADR-0020 line 206 (sent 2026-12-24); the
-  merge line's fix (Next 1, sent 2026-12-24).
+  merge line's fix (#436).
 - On the planner: #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936); the
@@ -88,26 +90,21 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-Two builders, running:
-
 - **t434-onefloor,** #434, low, branch `worktree-t434-onefloor`, session
-  cc8095c3-c6c9-48fb-b7dd-5d6a1bf19d1a.
+  cc8095c3-c6c9-48fb-b7dd-5d6a1bf19d1a: done, idle, waits at PR #435.
 - **t289-starts,** #289, high, branch `worktree-t289-starts` at `66e604d`,
-  session 5de0bbdd-5ee8-4a66-8b11-d7a054541590.
+  session 5de0bbdd-5ee8-4a66-8b11-d7a054541590: running.
 
-PR #429 (#351) and its builder t351-claim are the owner-queue lane's; a
-report of that builder that lands here goes on to that manager by its app
-session, since the app puts an idle session to sleep and a name then
-finds nothing.
+t351-claim and PR #429 are the lane's. A report of that builder that lands
+here goes on to that manager by its app session id.
 
-Worktrees (`closeout.py --list`, 2026-12-24, before t434-onefloor):
-merged and still there 1 (the planner's `docs/trial-404`); no commit of its
-own 0; unknown 0; open PR 0; locked 1; no readable HEAD 0; refused for
-another reason 6; outside the folder 0. Loose branches: 0 in every bucket.
+Worktrees: `trial-404` is removed on Ben's word (#436). The others are
+state branches, `lanes-401`, `reset-404` and the running builders'. On
+GitHub no branch is left without a purpose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241, #353 and #420 (all merged) and #368, all
-merged, and #434, running. None went wrong. The
+merged, and #434 (PR #435 open). None went wrong. The
 first trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
@@ -151,6 +148,13 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here: clears only, no planned compact; the
+  automatic compact stays on at 400000 as a safety net; claims are verified,
+  not assumed (issues/405 issuecomment-8037098998).
+- 2026-12-24, Ben here: a daily review of every role's packet, for truth as
+  well as size (issues/427 issuecomment-8037100247).
+- 2026-12-24, Ben here: `trial-404`, `docs/planner-state-1114b` and
+  `docs/planner-state-1114c` deleted after a check (#436).
 - 2026-12-24, Ben by button here: the automatic compact for Opus 5.6 stays
   at 400000; the change to 300000 is rejected (#405).
 - 2026-12-24, Ben by button here: PR #428 merged at `0c52794` (`64635c2`;
@@ -237,15 +241,6 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
   progress line on stderr becomes an error, and the script stops after
   the worktree add. Check the half-made worktree, remove it if clean,
   and run again without the redirect.
-- A builder's brief that merges another branch is refused: builders may
-  merge only `origin/main`. Until #268 lands, a stacked builder waits for
-  its base to merge.
-
-- A re-proof that looks hung: check pytest's children
-  (`Win32_Process` with `ParentProcessId=<pytest pid>`). New `bash.exe`
-  children with fresh creation times mean the git-guardrails tests are
-  still running; pytest's own CPU stays near zero while they do.
-
 - The git-guardrails hook blocks a chained command that holds a push:
   one git command per call, and push with
   `git -C <worktree> push origin <branch>`.
@@ -253,8 +248,6 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
   or the argument is rewritten into a Windows path.
 - A reviewer runs read-only, so it may run during another manager's
   test line; only the full suite waits for the line.
-- Run `dispatch.ps1` with no `2>&1`: in PowerShell 5.1 git's stderr
-  line becomes an error and stops the script after the worktree step.
 - In PowerShell 5.1, `claude agents --json | ConvertFrom-Json` gives one
   array object: unwrap with `ForEach-Object { $_ }` before filtering.
 - A builder's idle notice can fire at a turn break while its test run
@@ -263,8 +256,6 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 - A builder in dontAsk mode cannot use AskUserQuestion, Monitor or a
   memory probe; after a harness kill its Bash may be refused too. The
   manager reads its transcript and posts for it.
-- Before a long full run, log memory (physical free, commit charge):
-  Claude Code kills background runs when the machine is low.
 - A builder that is no longer listed is followed up with
   `resume_plain.ps1`; it wakes with its saved options (settings, mode).
   A quiet transcript is not a stopped builder (it may sit in
@@ -280,9 +271,6 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 - After a squash merge of a state PR, the state branch takes a merge
   of `origin/main`; the state file conflicts (add/add) and the
   branch's copy is kept.
-- Peers: Tools-central-planner, dff-central-planner,
-  dff-central-builder-manager. Find them with ListAgents by name; ids
-  change at a relaunch.
 - `resume_plain.ps1` on a builder that is still running in the
   background (idle) starts a copy session without the builders'
   settings, which is refused every tool. `claude stop <short id>` an
@@ -292,14 +280,10 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
   removed that way, not by `git worktree remove`.
 - The git-guardrails hook reads a `gh ... --body` text too: a comment
   that quotes a force branch delete is blocked. Post with `--body-file`.
-- A full run took 26 minutes on 2026-11-24 (609 tests), not 59.
 - A finding about deny rules goes to the planner; the rules live in
   Ben's settings files, which no session writes.
 - Never `cd` (Bash) or `Set-Location` (PowerShell) into a builder
   worktree: the harness moves the session's working directory there.
   Use `git -C`, or run a script by its full path.
-- Never add `2>&1` to a `dispatch.ps1` or other script call in Windows
-  PowerShell 5.1: git writes progress to stderr, and the redirect turns
-  it into an error that stops the script (2026-11-25, #251).
 - A `.pth` or other file Python reads is written with `-Encoding ascii`
   in PowerShell 5.1; `utf8` adds a byte-order mark (#251).
