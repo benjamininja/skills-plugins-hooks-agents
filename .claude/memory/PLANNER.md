@@ -17,20 +17,22 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 16:05 UTC, by session b90e5954-0067-443d-8e13-51c15b31efc3 (app id
+2026-12-24, 16:26 UTC, by session 5189bf29-1060-409c-9a1d-e878023532ef (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 298 lines and 17936 bytes (budget 300 / 18,000); the read list is
-about 42,400 bytes with it. It passed 215K in its first turn, the third planner in a
-row: two rulings read whole scripts into the chat. A subagent reads those.
+The Current block is 299 lines and 18042 bytes (budget 300 / 18,000); the read list is
+about 42,400 bytes with it. It passed 215K in its first turn, the fourth planner in a
+row, on Ben's own ask (#417).
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **PR #437 is merged** (`e9cc889`) and its notices went out. **Check once:** both
-  managers' state files hold this planner's app id under Peers; without it Ben's
-  `session-dispatch` word does not carry over a reset.
+- **First: the small text PR of #417.** Ben chose "Stop line in the paste"
+  (issuecomment-8039383263: the text, the files, two checks). 13 of 15 manager starts
+  that he typed missed his command (issuecomment-8039270597). Until it merges every
+  manager ends its prep with his lines in its own chat; both other planners have the
+  link. Then count the next ten starts that he types.
 - **#436 and #425 are ready, low and not held;** the tools manager dispatches them.
   Until #436 is built: merge without `--delete-branch`.
 - **The state PR** is open for Ben's merge word (Waiting). Its merge empties Decided.
@@ -46,16 +48,15 @@ row: two rulings read whole scripts into the chat. A subagent reads those.
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **The resets** (Ben, #427 issuecomment-8033305564): both managers were cleared on
-  2026-12-24; none is due. The queue manager's start line stands in its state file.
+- **The resets** (Ben, #427 issuecomment-8033305564): the first live run under PR #437.
+  tools-owner-queue-manager was cleared and started at 16:24 UTC on 2026-12-24.
+  **tools-builder-manager is still to be reset** (his button covers both): it was
+  working then. When it is idle, clear it and send its role file's start line, with one
+  line on who made the reset. Then note on #427 whether his word carried over in both.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
-- **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
-  count of ten manager starts runs from 2026-12-24; two so far.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
   the count the private note names.
-- **The built-in browser stays on** (#405 issuecomment-8034981344). Never propose
-  the switch again. Its tools load in this session.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
@@ -65,8 +66,8 @@ row: two rulings read whole scripts into the chat. A subagent reads those.
      rewrite #404's body as the current plan, then the branch from `main`.
      It also carries the "CI for good" text (`PROJECT-RULES.md`, the
      tools manager's role file), the read list's issue command, and the detail
-     on a role with no project, moved to the assistant's role file. PR #428 (#368)
-     is merged, so nothing holds it.
+     on a role with no project, moved to the assistant's role file. #368's
+     rule text goes in too.
   2. **#388,** left: Dugout Standard's planner gets the link to the six
      trial reports (Dugout-Standard-App issues/30
      issuecomment-7997928527) with `lanes.md`.
@@ -120,7 +121,6 @@ row: two rulings read whole scripts into the chat. A subagent reads those.
 
 **Older items, as of 2026-11-29, still open.**
 
-3. **#368** is merged; its rule text is in the reading rule's PR.
 4. **The one-writer line on the hook's file**
    (`hooks/git-guardrails/block-dangerous-git.sh`; issues/295
    issuecomment-7257522316): #289 step 2 (ruled, with its brief:
@@ -205,8 +205,8 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 - On Ben: this session's clear. No queue entry of this planner is open.
 - Coming for Ben: the merge word on the state PR and on #439's PR, each asked by its
   manager; 2027-01-04 (#300, #262).
-- On the tools manager: the state PR, #436, #425, #289 step 2. On the queue manager:
-  #439, #411.
+- On the tools manager: the state PR, #436, #425, #289 step 2 (PR #442). On the queue
+  manager: #439 (PR #440), #411.
 
 ### Peers
 
@@ -243,6 +243,9 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben: the stop line in the start line he pastes, and all his lines in every
+  manager's hand-over (#417 issuecomment-8039383263); both Tools managers reset by the
+  planner today.
 - 2026-12-24, Ben: his merge word for a role's own PR also covers removing its worktree
   and branch (#436 issuecomment-8038686872); his two settings numbers are committed.
 - 2026-12-24, the planner: `closeout.py` refuses `state/` branches (the same comment);
@@ -261,7 +264,6 @@ across a clear; the other managers are in the app's session list.
   manager goes to its planner, not to Ben (issuecomment-8036603942).
 - 2026-12-24, Ben: #433's three answers (issuecomment-8035614730); one memory
   floor of 7 GB (#380 issuecomment-8035825502).
-- 2026-12-24, Ben: the built-in browser stays on (the queue entry's note).
 - 2026-12-24, the planner: the look-back on 2026-12-23 and its three tickets
   (#433).
 - 2026-12-24, Ben: the owner resets the planners, and each session resets the ones
@@ -281,8 +283,7 @@ across a clear; the other managers are in the app's session list.
 - 2026-12-23, the planner: the version pin becomes a floor (pull/421
   issuecomment-8004478402); #363's line goes in, no new nudge
   (issuecomment-8004478161).
-- 2026-12-23, Ben: no hook for a waiting command, count first (#417); #289
-  first in the hook's line (#289 issuecomment-8003962330).
+- 2026-12-23, Ben: #289 first in the hook's line (#289 issuecomment-8003962330).
 - 2026-12-23, Ben: one text PR for the trial, the short first turn and "a
   prepared session stays prepared" (#404 issuecomment-8003078643).
 - 2026-12-23, Ben: save, one compact, then a clear, a trial until 2027-01-04,
