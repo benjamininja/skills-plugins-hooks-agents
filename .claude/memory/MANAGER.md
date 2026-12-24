@@ -22,11 +22,11 @@ types it again. No queue entry names this session.
 issuecomment-8044727734): at about 15:15 every item below was read against its
 record. Not checked: the app ids of the three Dugout sessions and the
 assistant under Peers, which were read from the app earlier the same day.
-Sizes of this block: 171 lines and 9414 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 33890 bytes.
+Sizes of this block: 167 lines and 9239 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 33715 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `fdc57ea`
-(PR #451), and CI on `main` passed there (run 51666837587). The hand-over is
+`origin/main`, the main checkout and the live clone are level at `28391c8`
+(PR #450, the lane's), and CI on `main` passed there (run 51668260464). The hand-over is
 recorded (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -41,28 +41,25 @@ one line before a merge or a closeout pull.
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
    tools-owner-queue-manager get it by message.
-2. **PR #442** (#289 step 2, high, by t289-starts): head `462e826`, CI green
-   and `CLEAN`. The review's one blocking finding, F1, has no answer on the PR
-   yet. The builder's own proof at that head, read at 15:10: the plain test
-   file passed (670), the comparison with the old hook passed (160, no
-   difference, no time-out), and the timing rows run since 14:48. Its next
-   step is the line `F1 fixed at <sha>` on the PR and a message here. Then:
-   (a) CI and the hygiene hook at the new head. (b) A fresh reviewer, on
-   the packet of issues/289 issuecomment-8044601231: it re-checks F1 and the
-   planner's two additions and reads the diff since `57a0d75`, which no pass
-   has read. Fill in the packet's four marked places.
-   (c) The whole test file with the option, in shards started together:
-   `TEST_SHARD_COUNT=6 TEST_SHARD_INDEX=<0 to 5> env -C <reproof-442>
+2. **PR #442** (#289 step 2, high, by t289-starts): **back with its builder**
+   since 2026-12-24, about 15:50, for F9 of the re-check (pull/442
+   issuecomment-8047352580): text with a byte above 127 in every line is
+   slower than with the old hook. F1 is closed; CI and the hygiene hook passed
+   at `462e826`. Once the PR has its line `F9 fixed at <sha>`:
+   (a) CI and the hygiene hook at the new head. (b) The manager reads the new
+   diff and times 40 lines with a dash in each against the old hook, two runs
+   each, as in that comment; a fresh reviewer reads it too if more changed than
+   the one search and its tests. (c) The whole test file with the option, in 8
+   shards started together, in the detached worktree `reproof-442` moved to the
+   new head: `TEST_SHARD_COUNT=8 TEST_SHARD_INDEX=<0 to 7> env -C <reproof-442>
    <main checkout>/.venv/Scripts/python.exe -m pytest -q
-   tests/test_git_guardrails.py --guard-baseline 742f659`. Move the detached
-   worktree `reproof-442` to the new head first, and start it only when no
-   builder is timing. (d) The timing rows, by the option
-   `--guard-timing <commit>`, alone on the machine as far as this project
-   goes, else as in issuecomment-8040330477. (e) The re-proof comment, Ben's
-   merge word by button, and `reproof-442` removed.
+   tests/test_git_guardrails.py --guard-baseline 742f659`; not while a builder
+   is timing. At `462e826` it passed whole in 29 minutes, with no difference
+   (pull/442 issuecomment-8047388893). The timing rows are the builder's, in the PR body. (d) The
+   re-proof comment, Ben's merge word by button, both pulls with the notices (a
+   hook changes), and `reproof-442` removed.
 3. **This manager's state PR,** from its state branch to `main`; it empties
-   Decided. Open it before the question of 2 (e) and name both PRs in that one
-   question. If PR #442 is not ready on 2026-12-24, ask for this one alone.
+   Decided. PR #453 is open and is asked for alone, since PR #442 went back.
    The branch and its worktree stay.
 4. **#203** (low), then **#192** (medium): the planner's briefs are still to
    come (issues/433 issuecomment-8035614730; neither ticket has changed since
@@ -95,14 +92,13 @@ one line before a merge or a closeout pull.
 ### In flight
 
 - **t289-starts,** #289, high, branch `worktree-t289-starts`, session
-  ffad768a-fb5b-4209-b5f0-2ed7b5d80760: at work on its timing rows, PR #442
-  open.
+  ffad768a-fb5b-4209-b5f0-2ed7b5d80760: at work on F9, PR #442 open.
 - No reviewer, no test run and no background command of this manager is
   running.
 
-Open PRs: #442. PR #450 is the lane's.
+Open PRs: #442, and #453, this manager's state PR.
 Worktrees: the three state branches, `lanes-401` (the planner's),
-`t443-sent-line` (the lane's), `t289-starts` and `reproof-442` (this
+`t289-starts` and `reproof-442` (this
 manager's, detached at `57a0d75`, for Next 2). The last sweep was after PR
 #451: two branches on GitHub deleted, none loose (issues/449
 issuecomment-8046406423).
