@@ -10,43 +10,44 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-23, the end of the day, before a clear. Read "Since
+Last state-back: 2026-12-24, in the morning, a save at 215K. Read "Since
 the rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-23, 20:13 UTC, by session 580c6aaf-6ca1-4eda-88a6-66371bd8fee2.
-Compacts since its last clear: 0. Boundary: a clear, at Ben's end of the day.
-The Current block is 293 lines and 17635 bytes (budget 300 / 18,000); the
+2026-12-24, 12:46 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
+Compacts since its last clear: 0. Boundary: this save is the one at 215K; the
+app compacts near 367K while Ben's number stays at 400000.
+The Current block is 290 lines and 17406 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **The morning after Ben's end of the day (#427, the draft of the routine).**
-  In this order: read what the two managers and the builders `t351-claim`,
-  `t368-pytest-step` and `t289-starts` left (states, tickets, heads); give Ben
-  one short morning list; send each manager with work its start line by its app
-  id, once its chat is cleared (the tools manager's stands in its role file,
-  the queue manager's in issues/407 issuecomment-8007066865); Ben types
-  `session-dispatch` there. Note the times on #427, add Dugout's draft
-  (Dugout-Standard-App issues/30 issuecomment-8007003442), then plan the
-  routine with him.
-- **PR #421 is merged** (`742f659`, plugin 0.9.6). PR #424 (#389) has
-  `main` in at `6c4c049`: CI, review and Ben's word are next. The worktree
-  `trial-404` can go. The other two
-  planners were told on 2026-12-23.
+- **Ben's morning rule (#427 issuecomment-8033305564):** he resets the
+  planners, each planner resets its managers, each manager its builders;
+  prepared in the afternoon, cleared in the morning. The first reset ran on
+  2026-12-24 (#427 issuecomment-8033331557). **Next, before all else:** its own
+  small text PR, rules 2, 3 and 4 of #404 again (#404
+  issuecomment-8033332103): plan gate with Ben, the branch, one document
+  review, his merge word, the link to the other two planners. Until it is live
+  Ben types `session-dispatch` once per manager. Then the routine itself on
+  #427, with Dugout's draft (Dugout-Standard-App issues/30
+  issuecomment-8007003442).
+- **PR #424** (#389) is green and clean at `6c4c049`: review, re-proof and
+  Ben's word are next. The worktree `trial-404` can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
-  count of ten manager starts runs from 2026-12-24.
+  count of ten manager starts runs from 2026-12-24; two so far.
 - **Ben's two settings numbers** (lines 73 and 172 of his user settings
-  file) are an Action in the queue; at 18:55 UTC both were unchanged. When it
-  is done: read both lines back, offer the commit of that tracked file, and
-  take the count the private note names.
-- **The Browser tools switch still reads On** (18:53 UTC) after Ben's "Off
-  now": an Action in the queue. At the start, look whether the tools are gone.
+  file) are an Action in the queue; both unchanged at 12:38 UTC on 2026-12-24.
+  When it is done: read both lines back, offer the commit of that tracked file,
+  and take the count the private note names.
+- **The Browser tools switch still reads On** (12:40 UTC). Ben looked on the
+  Plugins page; it is in the app's Settings, page Code, "Let Claude use the
+  built-in browser". Read the setting back once he says it is off.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
@@ -80,22 +81,21 @@ read list is about 41,300 bytes with it.
      the lane templates (held on #388); ask Dugout Standard's planner for a
      CI ticket for its browser suite; "managers open, which are idle" on
      #396's weekly list; this repository's lane table for 6a.
-- **The mod's line.** #351's build is next: it does not need #334 first, and
-  #395 joined it (issues/351 issuecomment-8005392106). #111 stays open until
-  Ben's live press of Bring to chat is recorded (the queue manager's).
+- **The mod's line.** #351's build is at `43d8f01`; a fresh builder does the
+  security review and the PR, with one line in `manager.md` (issues/351, the
+  planner's comment of 2026-12-24).
   Weigh #343's place in the order: it now holds an `Answer:` line that is
   replaced without a word, and #142's two leftovers
   (issuecomment-8002569138).
   - #295: plan it again. Send the assistant the new Featured list.
-- **The memory measurement (#379, issuecomment-7995920147).** The sampler
-  stops by itself on 2026-12-24 at 00:16 UTC; its file: the memory note
-  `memory-sampler-2026-12-23`. Then the peak per role and per test run on
-  #379 and #380, and one button to Ben for the final floors. Until then the
-  floor for opening a manager is 7 GB available.
+- **The memory measurement (#379, issuecomment-7995920147), due now.** The
+  sampler's file: the memory note `memory-sampler-2026-12-23`. The peak per role
+  and per test run goes on #379 and #380, then one button to Ben for the final
+  floors. Until then the floor for opening a manager is 7 GB available.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
-  - **No session clears another** (#391's trial is dropped). Ben types the
-    clears; the self-restart is in #351's brief (issuecomment-8002443859).
+  - **Who clears:** the morning rule above. The restart of a cleared session by
+    itself is #426.
   - **#404 (owner-led):** its first part is PR #421. Rule 8 and the 90K
     line follow. Two lines by Ben's hand: his preferences file (he types
     every clear) and his root `CLAUDE.md` (compact at a seam; #410's facts).
@@ -220,18 +220,17 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: a Decision of the tools manager's (how #368's security review is
-  run again) and two Actions, "Two numbers in the user settings file: the git
-  guard's limit and the automatic compact" and "Turn off the Claude app's
-  Browser tools switch". The tools manager re-keys both to this session's id
-  (asked 19:26 UTC); after a clear give it the new id (#354).
+- On Ben: the `session-dispatch` command in both managers' chats (asked 12:47
+  UTC); two Actions, "Two numbers in the user settings file: the git guard's
+  limit and the automatic compact" and "Turn off the Claude app's Browser tools
+  switch". Their Session line still names 580c6aaf-6ca1-4eda-88a6-66371bd8fee2;
+  the tools manager re-keys both once it may write.
 - Coming for Ben: his merge word on PR #424, #368 and
   #351, asked by the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
-- On the tools manager: PR #424; #368 and #289 step 2, both dispatched on
-  2026-12-23. On the queue manager: #351's build; its four points are ruled
-  (issues/351 issuecomment-8006637179).
+- On the tools manager: PR #424; #368 (Ben: run the security review again);
+  #289 step 2, from its posted plan. On the queue manager: #351's PR.
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
@@ -272,8 +271,8 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
-- 2026-12-23, Ben: the day ends with every session prepared for a clear; the
-  shutdown and the wake routine are planned on #427.
+- 2026-12-24, Ben: each morning he resets the planners, and each session resets
+  the ones under it (#427 issuecomment-8033305564).
 - 2026-12-23, Ben: the reading rule as drafted, with "CI for good" in the same
   PR (#404 issuecomment-8006595680).
 - 2026-12-23, the planner: the restart after a clear leaves #351's build and is
@@ -293,18 +292,16 @@ across a clear; the other managers are in the app's session list.
 - 2026-12-23, Ben: one text PR for the trial, the short first turn and "a
   prepared session stays prepared" (#404 issuecomment-8003078643).
 - 2026-12-23, Ben: save, one compact, then a clear, a trial until 2027-01-04,
-  builders included; no planner-run clears (#405 issuecomment-8002442576).
+  builders included (#405 issuecomment-8002442576).
 - 2026-12-23, Ben: the alarm after every step, the automatic compact at
   400K, effort is his own (default medium) (#405 issuecomment-8000445862).
 - 2026-12-23, Ben: the queue manager first (#407); Browser tools off (#405
   issuecomment-7996676877).
-- 2026-12-23, the planner: no output cap (#405 issuecomment-7997095388).
 - 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
   request, fold back; a small template table; 7 GB for now; an
   `owner-queue` build manager; each project owns its CI (issues/401
   issuecomment-7995919245).
 - 2026-12-23, Ben: exact models per builder tier, held (#403).
-- 2026-12-23, the planner: #401 absorbs #232 (issuecomment-7992536977).
 
 ## Reference
 
