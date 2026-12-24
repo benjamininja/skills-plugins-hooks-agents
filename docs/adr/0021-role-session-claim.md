@@ -79,7 +79,8 @@ failed re-key was a toast the session never read).
 - The match is loose by design: any first prompt of the start line's shape
   claims the role. A message that only quotes a start line does not.
 - A cleared session restarts only when the owner types its start line or a
-  manager's planner sends it at a reset (#427). A restart by the mod is a
+  manager's planner sends it at a reset (#427); a claim from a start line
+  that another session sends does not run live yet (#443). A restart by the mod is a
   ticket of its own, with the routes that are left.
 - A line handed over with a prompt stays in the conversation, and three of
   the four ask the session to do something. One that stops being true (a
@@ -87,6 +88,7 @@ failed re-key was a toast the session never read).
   lost role claimed again) is taken back once, with a later prompt, by one
   line saying the earlier one no longer holds. The role line needs none,
   since no command gives a role up. A changed text of a fact still true is
-  sent and takes nothing back; only a claim or a read that succeeded ends a
-  fact. A compact empties the list, so a fact that ended just before it is
+  sent and takes nothing back. Only a claim that read every session record
+  ends a fact, and only one about the role it claimed (its kind and, for a
+  line that names one, its branch). A compact empties the list, so a fact that ended just before it is
   not taken back (the planner's ruling on #439, 2026-12-24).

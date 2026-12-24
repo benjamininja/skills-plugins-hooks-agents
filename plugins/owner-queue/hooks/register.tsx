@@ -475,7 +475,7 @@ async function slurp($: EngineInterface, file: string): Promise<string | undefin
   }
 }
 
-/** A take-over that stopped part way, until the next claim: the composed prompt says so (#345). */
+/** A take-over that stopped part way, until the next claim: the session is sent a line (#345, #439). */
 let stopped: { kind: Kind; branch?: string; missed: string[] } | undefined
 
 /** Records of this session's kind with no state branch that its named claim left alone (F3). */
@@ -494,6 +494,16 @@ let titled: string | undefined
 let firstRead: string | undefined
 
 let isClaiming = false
+
+/**
+ * The last claim that went through, and whether it read every session record:
+ * only such a claim can end a fact that a line told the session (#439). A
+ * claim that read nothing, or not all, knows nothing about the other sessions.
+ */
+let claimed: { kind: Kind; branch?: string; isRead: boolean } | undefined
+
+/** True when the last `records` call read the listing and every record in it. */
+let recordsRead = false
 
 /** A store record the claim must read: a failed read throws, and is never taken for an empty one. */
 async function held<T>($: EngineInterface, key: string, none: T): Promise<T> {
@@ -658,11 +668,16 @@ function branchWords(branch: string | undefined): string {
  * listed record that cannot be read throws, so the claim says it stopped.
  */
 async function records($: EngineInterface): Promise<SessionRecord[]> {
+  recordsRead = false
   const folder = `${dataDir($)}/${SESSIONS}`
   let entries: { name: string; kind: string }[] = []
   try {
     entries = [...(await $.fs.list(folder))]
   } catch {
+    // No folder is read, and no record. A folder that is there and cannot be
+    // listed is not read (#439): the claim goes on as before with no records.
+    recordsRead = !(await isThere($, folder))
+
     return []
   }
   const out: SessionRecord[] = []
@@ -671,6 +686,7 @@ async function records($: EngineInterface): Promise<SessionRecord[]> {
     const one = recordOf(await $.fs.read(`${folder}/${entry.name}`))
     if (one !== undefined) out.push(one)
   }
+  recordsRead = true
 
   return out
 }
@@ -835,6 +851,9 @@ async function claim(
     } catch {
       missed.push('the session records')
     }
+    // Whether the other sessions' records were read: when not, `all` is empty
+    // and says nothing about them (#439).
+    const isRead = recordsRead
     const isSame = (one: SessionRecord) =>
       one.id !== id &&
       one.kind === kind &&
@@ -876,7 +895,8 @@ async function claim(
       branch === undefined
         ? []
         : all.filter(one => isSame(one) && one.branch === undefined).map(one => one.id)
-    unbranched = alone.length > 0 ? { kind, ids: alone } : undefined
+    // A read that failed knows no record: the earlier value stays (#439).
+    if (isRead) unbranched = alone.length > 0 ? { kind, ids: alone } : undefined
     const was = self?.id === id ? self : await readRecord($, id)
     self = {
       id,
@@ -927,6 +947,7 @@ async function claim(
         missed.push('the planner registration')
       }
     stopped = missed.length > 0 ? { kind, branch, missed } : undefined
+    claimed = { kind, branch, isRead }
     if (count > 0)
       $.ui.toast(
         `Re-keyed ${count} ${count === 1 ? 'entry' : 'entries'} to this session's id`,
@@ -958,7 +979,10 @@ function stoppedLine(one: { kind: Kind; branch?: string; missed: string[] }): st
  * the lines out of the conversation; a new id has been sent nothing. Held in
  * memory: a reload sends the lines that are true once more, which is harmless.
  */
-const sentLines = new Map<string, Record<string, string>>()
+const sentLines = new Map<string, Record<string, SentLine>>()
+
+/** A line as it was sent, with the role it is about (its kind, and its branch where it names one). */
+type SentLine = { text: string; kind: Kind; branch?: string }
 
 /**
  * The four role lines as they are true now, each under its own key. They come
@@ -966,25 +990,34 @@ const sentLines = new Map<string, Record<string, string>>()
  * prompt: a live session keeps the composed prompt of its first render, which
  * it stored before its claim (#439).
  */
-function roleLines($: EngineInterface, id: string): { key: string; text: string }[] | undefined {
+function roleLines(
+  $: EngineInterface,
+  id: string,
+): ({ key: string } & SentLine)[] | undefined {
   // Not known, so nothing is sent and nothing is taken back: a record of
   // another id (a clear whose claim has not run), or a claim still running.
   if ((self !== undefined && self.id !== id) || isClaiming) return undefined
-  const lines: { key: string; text: string }[] = []
+  const lines: ({ key: string } & SentLine)[] = []
   if (self !== undefined)
     lines.push({
       key: 'start-line',
+      kind: self.kind ?? 'planner',
+      branch: self.branch,
       text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
     })
-  if (stopped !== undefined) lines.push({ key: 'stopped', text: stoppedLine(stopped) })
+  if (stopped !== undefined)
+    lines.push({ key: 'stopped', kind: stopped.kind, branch: stopped.branch, text: stoppedLine(stopped) })
   if (unbranched !== undefined)
     lines.push({
       key: 'unbranched',
+      kind: unbranched.kind,
       text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
     })
   if (lost !== undefined)
     lines.push({
       key: 'lost',
+      kind: lost.kind,
+      branch: lost.branch,
       text: `owner-queue: another session claimed the ${lost.kind} role of this project, ${branchWords(lost.branch)}, at ${new Date(lost.at).toISOString()}. This session is no longer tracked: its queue entries and records went to that session. Tell the owner before acting as that role.`,
     })
 
@@ -1024,10 +1057,13 @@ const TAKEN_BACK: Record<string, string> = {
  * was last sent; a changed text of a fact still true is sent and takes
  * nothing back. A line that was sent and is no longer true (`stopped`,
  * `unbranched`, `lost`) is taken back once, and leaves the sent list, so it
- * goes again if the fact returns. Only a claim or a read that succeeded ends
- * a fact: when the lines are not known (`roleLines` gives none), nothing is
- * sent and nothing is taken back. A cleared id's claim runs first: no read
- * has come between a `/clear` and its first prompt.
+ * goes again if the fact returns. Only a claim that read every session record
+ * ends a fact, and only a fact about the role it claimed (the same kind and,
+ * for a line that names one, the same branch): a claim of another role, or one
+ * that could not read, leaves the line as it was sent. When the lines are not
+ * known (`roleLines` gives none), nothing is sent and nothing is taken back.
+ * A cleared id's claim runs first: no read has come between a `/clear` and its
+ * first prompt.
  */
 async function dueLines($: EngineInterface): Promise<string[]> {
   await reclaim($).catch(() => undefined)
@@ -1036,15 +1072,22 @@ async function dueLines($: EngineInterface): Promise<string[]> {
   const known = roleLines($, id)
   if (known === undefined) return []
   const was = sentLines.get(id) ?? {}
-  const now: Record<string, string> = {}
+  const now: Record<string, SentLine> = {}
   const back: string[] = []
   const due: string[] = []
-  for (const { key, text } of known) {
-    now[key] = text
-    if (was[key] !== text) due.push(text)
+  for (const { key, ...line } of known) {
+    now[key] = line
+    if (was[key]?.text !== line.text) due.push(line.text)
   }
-  for (const key of Object.keys(was))
-    if (now[key] === undefined && TAKEN_BACK[key] !== undefined) back.push(TAKEN_BACK[key])
+  for (const [key, old] of Object.entries(was)) {
+    if (now[key] !== undefined || TAKEN_BACK[key] === undefined) continue
+    const isEnded =
+      claimed?.isRead === true &&
+      claimed.kind === old.kind &&
+      (key === 'unbranched' || claimed.branch === old.branch)
+    if (isEnded) back.push(TAKEN_BACK[key])
+    else now[key] = old
+  }
   sentLines.set(id, now)
 
   return [...back, ...due]
@@ -2546,7 +2589,7 @@ let isUnsaved = false
 async function save($: EngineInterface, isClaim = false): Promise<void> {
   if (self === undefined) return
   // A later claim of this role by another session ended this record: stop
-  // tracking, and say so in the composed prompt (item 10 of #351). This
+  // tracking, and say so with the session's next prompt (item 10 of #351, #439). This
   // session's own claim writes over it (F4 of PR #429's review).
   const was = isClaim ? undefined : await readRecord($, self.id)
   if (was?.state === 'ended') {
@@ -2860,6 +2903,8 @@ export const register: Register = (on, settings) => {
   titled = undefined
   firstRead = undefined
   sentLines.clear()
+  claimed = undefined
+  recordsRead = false
   isClaiming = false
   isQueued = false
   isTending = false

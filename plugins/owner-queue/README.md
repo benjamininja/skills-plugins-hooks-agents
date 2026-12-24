@@ -322,8 +322,10 @@ another (#161, the planner's ruling).
   claim left alone, and the role another session claimed. The prompt that
   claims is read after the claim (the mod's `prompt.submit` hook runs the
   claim before its `next`, which runs the settings hooks), so a start
-  line, an agent role's first prompt and a message another session sends
-  tell the session in the turn that prompt opens. `/owner role` tells it
+  line the owner types and an agent role's first prompt tell the session
+  in the turn that prompt opens. A start line that another session sends
+  (a manager's planner at a reset) is not claimed live yet, so it is not
+  told either: that is #443. `/owner role` tells it
   with the next prompt. After a `/clear` that keeps the process, the new
   id's claim runs first, at that prompt. A line goes when its text
   differs from what this session id was last sent: once per change, and a
@@ -338,13 +340,17 @@ another (#161, the planner's ruling).
   line no longer holds and that nothing is to be sent to the manager for
   it. The role line has none: no command gives a role up, so it ends only
   through the lost-role line. A line whose words changed but whose fact
-  still holds is sent again and takes nothing back, and only a claim or a
-  read that succeeded ends a fact. A taken-back line leaves the sent
-  list, so it goes again if its fact returns (the planner's ruling on
-  #439).
+  still holds is sent again and takes nothing back. Only a claim that
+  read every session record ends a fact, and only one about the role it
+  claimed (its kind and, for a line that names one, its branch): a claim
+  of another role, or one that could not read, leaves the line as it was
+  sent. A taken-back line leaves the sent list, so it goes again if its
+  fact returns (the planner's ruling on #439).
 - **The start line after a clear.** The mod sends nothing into a
-  just-cleared chat: after a clear the owner types the start line, or a
-  manager's planner sends it at a reset (#427), and the claim runs from it.
+  just-cleared chat: after a clear the owner types the start line, and
+  the claim runs from it. A manager's planner sends it at a reset too
+  (#427), but the claim does not run from a start line that another
+  session sends yet: that is #443.
 - **The store.** Three folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
   The plugin's `.gitignore` names all three, so they are never committed:

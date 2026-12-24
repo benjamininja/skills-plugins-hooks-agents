@@ -38,7 +38,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   const ids = { now: 'old-1' }
   // A store key, or every key a pattern matches, that cannot be read; a path
   // part whose read, or whose write, is refused (a lock on Windows).
-  const faults: { key?: string; keys?: RegExp; read?: string; write?: string } = {}
+  const faults: { key?: string; keys?: RegExp; read?: string; write?: string; list?: boolean } = {}
   const time = mock.clock(on, { now: NOW })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => {
@@ -72,6 +72,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   }
   on('fs.list', ($$, e) => {
     if (!slash(e.path ?? '').endsWith('/sessions') || records.size === 0) throw new Error('ENOENT')
+    if (faults.list === true) throw new Error('EBUSY')
 
     return {
       value: [...records.keys()].map(name => ({
@@ -115,7 +116,9 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
 
     return { value: { kind: 'file' as const, size: one.text.length, mtimeMs: one.mtime, isLink: false } }
   })
-  on('fs.exists', ($$, e) => ({ value: files.has(key(e.path)) }))
+  on('fs.exists', ($$, e) => ({
+    value: files.has(key(e.path)) || (slash(e.path).endsWith('/sessions') && records.size > 0),
+  }))
   on('process.run', () => ({ value: { exitCode: 128, stdout: '', stderr: 'not a repository' } }))
   on('session.id', () => ({ value: ids.now }))
   on('session.end', ($$, e) => ({ sessionId: e.sessionId }))
@@ -820,6 +823,96 @@ test('#439: a lost role that is claimed again is taken back, with the role line,
   expect(again).toContain('no longer holds')
   expect(again.split('holds the manager role')).toHaveLength(2)
   expect(await live($, 'go on')).toEqual([])
+})
+
+// F1 and F2 of the code review of PR #440: only a claim that read every record, and only for
+// the role it claimed, ends a fact.
+
+test('#439 F1: a lost role is not taken back by a claim that could not read another session\'s record, until one reads it', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  w.other('b-1', {})
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  w.faults.read = 'sessions/b-1.json'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const blind = await told($)
+  expect(blind).not.toContain('no longer holds')
+  expect(blind).not.toContain('holds its role again')
+
+  w.faults.read = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('holds its role again')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439 F1: a stopped line is not taken back by a claim whose listing of the records failed', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('stopped part way')
+
+  w.faults.key = undefined
+  w.faults.list = true
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(await told($)).not.toContain('no longer holds')
+
+  w.faults.list = false
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('is finished')
+  expect(back).toContain('no longer holds')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a left-alone line is kept when the records could not be read, and taken back once a read shows none', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('no state branch')
+
+  // A listed record that cannot be read: the claim knows no record, and says nothing of it.
+  w.faults.read = 'sessions/old-1.json'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const blind = await told($)
+  expect(blind).not.toContain('no longer holds')
+  expect(blind).not.toContain('no state branch')
+
+  w.faults.read = undefined
+  w.records.delete('old-1.json')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('no record of this session')
+  expect(back).toContain('no longer holds')
+})
+
+test('#439 F2: a claim of another role takes nothing back for the earlier one, and the claim of the earlier one does', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  // Another kind, then the same kind on another branch: the manager role is still lost.
+  await $.command.run({ command: 'owner', args: 'role planner state/planner-x' })
+  const planner = await told($)
+  expect(planner).toContain('holds the planner role')
+  expect(planner).not.toContain('no longer holds')
+  await $.command.run({ command: 'owner', args: 'role manager state/manager-y' })
+  const other = await told($)
+  expect(other).not.toContain('holds its role again')
+  expect(other).not.toContain('no longer holds')
+
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('holds its role again')
+  expect(back.split('no longer holds')).toHaveLength(2)
 })
 
 test('#439: when the lines are not known nothing is sent and nothing is taken back', async ($, on) => {
