@@ -277,7 +277,9 @@ another (#161, the planner's ruling).
     `state branch`, typed, or sent by another session inside its frame
     (a message that only quotes one claims nothing). The kind is read from
     the role's words, the branch from the name after `State branch:`, with
-    or without code marks. Only the first prompt is read, and a slash
+    or without code marks. Only the first prompt is read (but see the next
+    sentence: a start line also claims as a later message when
+    `prompt.submit` did not hear the first one), and a slash
     command is not one. A message another session sends may reach the mod
     at any of several events first (0.16.0, #443: see "Where a start line
     is read"), so the same line is read at each, and the first claims;
@@ -293,7 +295,8 @@ another (#161, the planner's ruling).
 
   A start line with no kind, such as the consultant's, claims nothing.
   Stage builders and sessions with no role are never tracked and write
-  nothing. A compaction and a resume keep the id and claim nothing: the
+  no record; the recorder of 0.16.0 (below) is the one exception, and
+  writes `events/<id>.json` at the first turn of any main session. A compaction and a resume keep the id and claim nothing: the
   session keeps the record it has.
 - **The claim.** It takes over from every earlier record of the same kind,
   project and branch that no claim has ended, oldest first: its `Session:`
@@ -327,8 +330,9 @@ another (#161, the planner's ruling).
   line the owner types and an agent role's first prompt tell the session
   in the turn that prompt opens. A start line that another session sends
   (a manager's planner at a reset) claims from whichever event carries it
-  first (0.16.0, #443; "Where a start line is read"): from the first two,
-  the session is told in the turn that message opens, and from
+  first (0.16.0, #443; "Where a start line is read"): from any event
+  before `turn.start` (`session.receive`, `prompt.submit` or the settings
+  event), the session is told in the turn that message opens, and from
   `turn.start` with its next prompt. `/owner role` tells it
   with the next prompt. After a `/clear` that keeps the process, the new
   id's claim runs first, at that prompt. A line goes when its text
@@ -356,8 +360,10 @@ another (#161, the planner's ruling).
   fact returns (the planner's ruling on #439).
 - **The start line after a clear.** The mod sends nothing into a
   just-cleared chat: after a clear the start line is typed by the owner,
-  or sent by a manager's planner at a reset (#427), and the claim runs
-  from it either way (0.16.0, #443; the next item).
+  or sent by a manager's planner at a reset (#427). The claim runs from a
+  typed one; that a sent one claims in a live session is built in 0.16.0
+  (#443; the next item) and is checked live at the next reset by a
+  planner, so it is not yet seen to work.
 - **Where a start line is read (0.16.0, #443).** A message that opens a
   session made no claim live in 0.14.0 and 0.15.0, though the type file
   says `prompt.submit` is raised for a peer's message, and the same text

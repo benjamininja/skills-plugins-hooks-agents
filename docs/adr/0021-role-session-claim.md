@@ -116,8 +116,10 @@ by its start line was never told that it holds the role.
 ## Revision 2 (2026-12-24): where a start line is read
 
 Ticket: tools #443, mod 0.16.0. Where this section differs from the text
-above, this section is current, and it ends the open item at the end of
-Revision 1.
+above, this section is current. It answers the open item at the end of
+Revision 1 with a build; that a sent start line now claims in a live
+session is not yet seen, and is checked at the next reset by a planner
+(#443).
 
 **What changes.** The decision above reads the first prompt at
 `prompt.submit`. The engine's type file says that event is raised for

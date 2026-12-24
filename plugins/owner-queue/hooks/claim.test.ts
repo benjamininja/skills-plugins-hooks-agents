@@ -122,9 +122,16 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
 
     return { value: { kind: 'file' as const, size: one.text.length, mtimeMs: one.mtime, isLink: false } }
   })
-  on('fs.exists', ($$, e) => ({
-    value: files.has(key(e.path)) || (slash(e.path).endsWith('/sessions') && records.size > 0),
-  }))
+  on('fs.exists', ($$, e) => {
+    const heard = named(e.path, 'events')
+
+    return {
+      value:
+        heard !== undefined
+          ? events.has(heard)
+          : files.has(key(e.path)) || (slash(e.path).endsWith('/sessions') && records.size > 0),
+    }
+  })
   on('process.run', () => ({ value: { exitCode: 128, stdout: '', stderr: 'not a repository' } }))
   on('session.id', () => ({ value: ids.now }))
   on('session.end', ($$, e) => ({ sessionId: e.sessionId }))
@@ -1179,4 +1186,43 @@ test('#443: an id that changed at a clear inside one process claims once, and a 
   await received($, FRAME(MANAGER))
   await settled($, FRAME(MANAGER))
   expect(w.saved('new-1')).toBe(once)
+})
+
+test('F1 of #450: a chat resumed in a new process writes nothing over the record of its first prompt', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'rec-1'
+  // The earlier process wrote the record at the chat's first turn.
+  w.events.set('rec-1.json', "the first prompt's record")
+  await $.classic.SessionStart({ source: 'resume', session_id: 'rec-1' })
+  await submitted($, 'go on')
+  await turned($, 'go on', 't2')
+  expect(w.events.get('rec-1.json')).toBe("the first prompt's record")
+  expect(w.writes.filter(path => path.endsWith('/events/rec-1.json')).length).toBe(0)
+})
+
+test("F2 of #450: events heard before the new id's SessionStart, after a clear in one process, are in its record", async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'old-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'old-1' })
+  await submitted($, 'first')
+  await turned($, 'first')
+  expect(w.events.has('old-1.json')).toBe(true)
+  await $.session.end(CLEAR('old-1'))
+  w.ids.now = 'new-1'
+  // The message that opens the cleared session is heard before its SessionStart.
+  await received($, FRAME(MANAGER))
+  await $.classic.SessionStart({ source: 'clear', session_id: 'new-1' })
+  await submitted($, FRAME(MANAGER))
+  await turned($, FRAME(MANAGER))
+  const one = JSON.parse(w.events.get('new-1.json') ?? '{}')
+  expect(one.events.map((e: { event: string }) => e.event)).toEqual([
+    'session.receive',
+    'classic.SessionStart',
+    'prompt.submit',
+    'turn.start',
+  ])
+  // Later turns write nothing more, for either id.
+  await turned($, 'go on', 't3')
+  expect(w.writes.filter(path => path.endsWith('/events/new-1.json')).length).toBe(1)
+  expect(w.writes.filter(path => path.endsWith('/events/old-1.json')).length).toBe(1)
 })
