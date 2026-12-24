@@ -830,19 +830,19 @@ def test_the_dry_run_prints_the_reading_the_floor_and_its_verdict(project):
 
     assert done.returncode == 0, done.stderr
     assert memory_line(done.stdout) == (
-        "memory:    available 3000 MB, floor 4096 MB (this project has 0 live builders), "
+        "memory:    available 3000 MB, floor 7168 MB (this project has 0 live builders), "
         "pages read in 120.5 /s, commit in use 55.2 %"
     )
     assert hold_line(done.stdout) == (
         "hold:      an apply run would HOLD: memory hold: available memory is 3000 MB, "
-        "below the floor of 4096 MB for a project with 0 live builders"
+        "below the floor of 7168 MB for a project with 0 live builders"
     )
     assert sorted(p.name for p in (project / ".claude").iterdir()) == before
     assert not (project / ".claude" / "worktrees").exists()
 
 
 def test_available_memory_at_or_above_the_floor_passes(project):
-    set_memory(project, availableMB=4096)
+    set_memory(project, availableMB=7168)
     done = dispatch(project, "-Tier", "low")
 
     assert done.returncode == 0
@@ -851,9 +851,9 @@ def test_available_memory_at_or_above_the_floor_passes(project):
 
 @pytest.mark.parametrize(
     "count, floor",
-    [(0, 4096), (1, 5632), (2, 7168), (3, 8704), (4, 10240)],
+    [(0, 7168), (1, 7168), (2, 7168), (3, 7168), (4, 7168)],
 )
-def test_the_floor_rises_with_this_projects_live_builders_and_past_the_end_of_the_list(project, count, floor):
+def test_the_default_floor_is_one_value_at_every_count_of_live_builders(project, count, floor):
     set_rows(project, [make_builder(project, f"other-{n}") for n in range(count)])
     set_memory(project, availableMB=floor - 1)
     out = dispatch(project, "-Tier", "low").stdout
@@ -887,6 +887,19 @@ def test_a_projects_own_floor_list_is_used_and_extended_by_its_last_step(project
         seen[count] = dispatch(project, "-Tier", "low").stdout
 
     assert [f"floor {f} MB" in memory_line(seen[c]) for c, f in ((0, 1000), (1, 2500), (2, 4000), (3, 5500))] == [True] * 4
+
+
+def test_a_projects_list_of_three_values_still_rises_and_past_its_end(project):
+    path = project / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["memoryFloors"] = [4096, 5632, 7168]
+    path.write_text(json.dumps(config), encoding="utf-8")
+    seen = {}
+    for count in (0, 1, 2, 3, 4):
+        set_rows(project, [make_builder(project, f"c{count}-{n}") for n in range(count)])
+        seen[count] = dispatch(project, "-Tier", "low").stdout
+
+    assert [f"floor {f} MB" in memory_line(seen[c]) for c, f in ((0, 4096), (1, 5632), (2, 7168), (3, 8704), (4, 10240))] == [True] * 5
 
 
 @pytest.mark.parametrize("value", [[0], ["big"], [-5, 100], "4096", [True]])
@@ -1098,7 +1111,7 @@ def test_both_holds_are_named_together(project):
     set_memory(project, availableMB=100)
     verdict = hold_line(dispatch(project, "-Tier", "low", "-Heavy").stdout)
 
-    assert "memory hold: available memory is 100 MB, below the floor of 5632 MB" in verdict
+    assert "memory hold: available memory is 100 MB, below the floor of 7168 MB" in verdict
     assert "heavy hold: the builder pbi-1" in verdict
 
 
@@ -1119,7 +1132,7 @@ def test_an_override_with_a_reason_is_printed_and_lets_both_holds_pass(project):
     assert done.returncode == 0, done.stderr
     assert "override:  owner word for this dispatch" in done.stdout
     assert "and the override would let it pass" in hold_line(done.stdout)
-    assert "available 100 MB, floor 5632 MB" in memory_line(done.stdout)
+    assert "available 100 MB, floor 7168 MB" in memory_line(done.stdout)
 
 
 def test_an_override_with_no_hold_standing_changes_nothing(project):
@@ -1306,7 +1319,7 @@ def test_the_template_config_carries_the_floor_list_with_a_note():
     config = json.loads((PLUGIN / "templates" / "dispatch.json").read_text(encoding="utf-8"))
 
     assert config["memoryFloors"] == []
-    assert "4096, 5632, 7168" in config["//memoryFloors"]
+    assert "the one value 7168" in config["//memoryFloors"]
     assert "never writes it" in config["//memoryFloors"]
 
 
@@ -1330,7 +1343,7 @@ def test_the_texts_follow_the_script():
     assert "no `Heavy:` line is read as not heavy" in " ".join(rules.split())
     assert rules.count("Heavy:") == 2
     flat = " ".join(dispatch_skill.split())
-    for needle in ("-Heavy", "-OverrideReason", "1.1 GB", "is not tried again unchanged"):
+    for needle in ("-Heavy", "-OverrideReason", "0.3 GB", "is not tried again unchanged"):
         assert needle in flat
     for needle in ("-Heavy", "-OverrideReason", "memoryFloors", "read-memory.ps1", "read-rows.ps1", "dispatch-mark"):
         assert needle in readme
