@@ -193,12 +193,16 @@ it does not see a branch deleted from a script, an alias or a terminal.
    `tool_input.command`.
 3. No other dependencies: it works with the shell tools already present in
    Claude Code's Bash environment (`sed`, `awk`, `tr`, `grep`). Since #289
-   a hook run starts few programs, and their number does not grow with
-   the number of git segments: one `awk` run reads the hook input's `cwd`
-   and builds every reading of the command, and, when some reading names
-   git, two `sed` runs take the `-C` path and strip the global options for
-   all readings at once. The checks themselves are bash's own `[[ =~ ]]`
-   and parameter expansion. A push that is not blocked by its target adds
+   a hook run starts few programs, and for a command in plain ASCII their
+   number does not grow with the number of git segments: one `awk` run
+   reads the hook input's `cwd` and builds every reading of the command,
+   and, when some reading names git, two `sed` runs take the `-C` path and
+   strip the global options for all readings at once. On plain ASCII the
+   checks are bash's own `[[ =~ ]]` and parameter expansion. A reading
+   with a byte above 127 is matched with `grep -E`, as before #289: one
+   `grep` run asks of all such readings at once whether they name git,
+   and each check of one that does starts a `grep` of its own. A push
+   that is not blocked by its target adds
    five programs (`sed`, `tr`, `grep`, `tail`, `grep`), and a `git
    checkout` or `git switch` two `sed` runs; the lookups of a push that
    names no branch and of a force branch delete (`git`, `gh`, `grep`,

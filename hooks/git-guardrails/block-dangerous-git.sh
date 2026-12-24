@@ -94,8 +94,9 @@ RE_PUSH="git push${END}"
 RE_PUSH_MAIN="(^|[[:space:]:+]|refs/heads/)(main|master)${END}"
 # --- end of patterns ---------------------------------------------------------
 
-# Builtins only up to the one awk run below (#289): each program started
-# costs a fork and an exec, which is slow on Windows.
+# For a hook input of up to LONG characters (below), builtins only up to the
+# one awk run below (#289): each program started costs a fork and an exec,
+# which is slow on Windows. A longer input starts `tr` and `sed` here too.
 IFS= read -rd '' INPUT
 # As `$(cat)` did: drop the trailing newlines.
 while [[ "$INPUT" == *$'\n' ]]; do INPUT=${INPUT%$'\n'}; done
@@ -324,10 +325,10 @@ check_force_branch_delete() {
 }
 
 check_segment() {
-  local seg="$1"
-
-  # Not a git invocation at all? Nothing to do.
-  matches "$seg" RE_GIT || return 0
+  # Not a git invocation at all? Nothing to do. $2 is this reading's index;
+  # whether it names git (RE_GIT) was asked once for every reading (GIT_HIT,
+  # below).
+  [[ -n "${GIT_HIT[$2]-}" ]] || return 0
 
   # The first -C path (used to find the checked-out branch), and `pre`:
   # `git <subcommand> ...` with global options and redirections (`>file`,
@@ -776,8 +777,42 @@ done <<< "$VIEWS"
 # an empty line (`z`), so line k is reading k's in both lists. They run only
 # when some reading passes check_segment's first test (RE_GIT): the rest
 # never read them.
+#
+# Which readings name git (RE_GIT, check_segment's first test), asked once
+# each, into GIT_HIT (#289, F9). Plain ASCII is matched by bash. The readings
+# with a byte above 127 go to `grep` all at once, one a line, and `grep -n`
+# prints the number of each line that matches. Where it prints anything else
+# (it stops printing lines at bytes that are not valid UTF-8), each of them
+# is asked alone, as `matches` does.
+GIT_HIT=() HIGH=() HIGH_AT=()
+for ((k = 0; k < ${#TEXTS[@]}; k++)); do
+  if has_high_byte "${TEXTS[k]}"; then
+    HIGH+=("${TEXTS[k]}") HIGH_AT+=("$k")
+  elif [[ "${TEXTS[k]}" =~ $RE_GIT ]]; then
+    GIT_HIT[k]=1
+  fi
+done
+if ((${#HIGH[@]})); then
+  HIGH_OUT=$(printf '%s\n' "${HIGH[@]}" | grep -nE -- "$RE_GIT" 2>&1)
+  HIGH_READ=1
+  if [[ -n "$HIGH_OUT" ]]; then
+    while IFS= read -r LINE; do
+      N=${LINE%%:*}
+      if [[ "$LINE" == *:* && -n "$N" && "$N" != *[!0-9]* ]] && ((10#$N >= 1 && 10#$N <= ${#HIGH[@]})); then
+        GIT_HIT[${HIGH_AT[10#$N - 1]}]=1
+      else
+        HIGH_READ=""
+      fi
+    done <<< "$HIGH_OUT"
+  fi
+  if [[ -z "$HIGH_READ" ]]; then
+    for ((i = 0; i < ${#HIGH[@]}; i++)); do
+      matches "${HIGH[i]}" RE_GIT && GIT_HIT[${HIGH_AT[i]}]=1
+    done
+  fi
+fi
 ANY_GIT=""
-for TEXT in "${TEXTS[@]}"; do matches "$TEXT" RE_GIT && { ANY_GIT=1; break; }; done
+((${#GIT_HIT[@]})) && ANY_GIT=1
 CDIRS=() PRES=()
 if [[ -n "$ANY_GIT" ]]; then
   CDIR_OUT=$(printf '%s\n' "${TEXTS[@]}" \

@@ -1276,6 +1276,12 @@ BASELINE_RAW_EXTRAS = [
     b"git checkout \x80 .",
     b"git push origin ma\xc3in",
     b"\xe2\x80 git clean -f",
+    # several readings with bytes above 127, asked of grep at once (F9)
+    b"echo \xff\\necho \xe2\x80\x94 git reset --hard\\necho caf\xc3\xa9",
+    b"\xffgit status ; echo \xe2\x80\x94 ; git clean -f # caf\xc3\xa9",
+    b"echo \xe2\x80\x94 a\\necho \xe2\x80\x94 b\\ngit checkout . # \xe2\x80\x94",
+    b"echo \xe2\x80\x94 a && echo \xc3\xa9 && git push origin main",
+    b"echo \xe2\x80\x94 a ; echo \xff ; git push",
 ]
 
 
@@ -1321,6 +1327,9 @@ MOST_STARTS = {
     "git status": 6,
     "git status && git log -1 && git diff --stat": 6,
     " && ".join(["git status"] * 10): 6,
+    # a byte above 127 in every line: one grep for all of them (F9)
+    "cat > notes.txt <<'EOF'\n" + "\n".join(f"line {i} \u2014 x" for i in range(40)) + "\nEOF": 2,
+    "cat > notes.txt <<'EOF'\n" + "\n".join(f"line {i} \u2014 x" for i in range(40)) + "\nEOF\ngit status": 6,
 }
 
 
@@ -1399,6 +1408,11 @@ def short_lines(n):
     return f"cat > notes.txt <<'EOF'\n{body}\nEOF\ngit status"
 
 
+def dash_lines(n, last=""):
+    body = "\n".join(f"line {i} \u2014 of the notes" for i in range(n))
+    return f"cat > notes.txt <<'EOF'\n{body}\nEOF" + (f"\n{last}" if last else "")
+
+
 LONG = words(3000)
 # Long commands for the baseline run, by name: what the hook does with them,
 # old and new must do the same.
@@ -1417,6 +1431,9 @@ BASELINE_LONG_EXTRAS = {
     "long-double-spaces": "git commit -m '" + "a  " * 1000 + "' && git push origin main",
     "long-quotes": "echo " + '\\"x' * 1000 + " && git restore .",
     "long-switch": f"git switch main # {LONG}\ngit push",
+    "dash-lines-push-main": dash_lines(40, "git push origin main"),
+    "dash-lines-status": dash_lines(40, "git status"),
+    "long-dash-lines-reset": dash_lines(150, "git reset --hard"),
 }
 BASELINE_LONG_RAW_EXTRAS = {
     "long-raw-high-bytes": b"git commit -m '" + b"\xff" * 2500 + b"' ; git reset --hard",
@@ -1462,6 +1479,34 @@ def test_a_long_command_takes_little_time(command, on_feature):
     assert elapsed < LONG_LINE_LIMIT, f"{elapsed:.1f} s"
 
 
+# A hook input over 2,000 characters is read the long way (`tr`, `sed`), and a
+# reading with a byte above 127 is matched by `grep` (#289, F11). Plain runs
+# that block, so that CI sees a break in either way.
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    f"printf '%s' '{words(3000)}' > notes.txt; git reset --hard",
+    f"git commit -m '{words(3000)}' && git push origin main",
+    dash_lines(40, "git checkout ."),
+], ids=["long-reset", "long-push-main", "dash-lines-checkout"])
+def test_a_long_command_is_still_blocked(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    b"\xffgit reset --hard",
+    "git reset --hard # caf\u00e9".encode(),
+    "echo \u2014 git clean -f".encode(),
+], ids=["invalid-utf8-before-git", "accent-after", "dash-before"])
+def test_a_reading_with_a_byte_above_127_is_still_blocked(command, tool, on_feature):
+    payload = b'{"tool_name": "' + tool.encode() + b'", "tool_input": {"command": "' + command + b'"}}'
+    env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_feature)}
+    result = subprocess.run([BASH, str(HOOK)], input=payload, capture_output=True, env=env,
+                            cwd=str(on_feature), timeout=60)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
 # --- #289: the timing (--guard-timing <commit>) -------------------------------
 # Times the hook and the hook as it stood at <commit> on the same inputs, prints
 # the rows and asserts that the hook is no slower at each. A measurement on
@@ -1481,6 +1526,10 @@ TIMED = {
     "5,000 quoted words and a push": "git commit -m " + "'a' " * 5000 + "&& git push origin feat",
     "30 git segments of 1,990": " && ".join([f"git log -1 --grep '{words(1_973)}'"] * 30),
     "one segment of 20,000, a push at its end": f"echo {words(19_973)} git push origin feat",
+    "40 lines with a dash": dash_lines(40),
+    "40 lines with a dash, git status last": dash_lines(40, "git status"),
+    "500 lines with a dash": dash_lines(500),
+    "500 lines with a dash, git status last": dash_lines(500, "git status"),
 }
 FLOORS = {"bash that only exits": "exit 0", "bash with one empty awk": "awk 'BEGIN {}'"}
 
