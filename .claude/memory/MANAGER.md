@@ -13,7 +13,7 @@ this file is state. History is git's.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
 last clear: 0 at this save; the app compacts it next, and the boundary
 after that is a clear. The start line came as a message from the planner (#405,
-#427). Sizes: this block 200 lines and 10673 bytes (budget 300 / 18,000).
+#427). Sizes: this block 201 lines and 10769 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -38,11 +38,12 @@ closeout pull (#407 has the rules).
    branches read as merged at `6c4c049`), Ben's merge word. The first real
    sweep on GitHub keeps his word (issues/389 issuecomment-8003508087).
    F5 (ADR-0020 line 206) goes to the planner at the merge.
-2. **#368** (low): Ben answered (a), run the security review again
-   (issues/368 issuecomment-8033870243); the builder is resumed. Next: its
-   PR (closes #368 and #167), the review, the re-proof and Ben's merge
-   word: `tools/reproof.py` keeps it (#353), and the question says that
-   the script no longer runs the tests.
+2. **PR #428 (#368)** (low), closes #368 and #167. Reviewed at `b658244`:
+   nothing blocking; sent back to its builder for two lost test proofs, F1
+   and F2 (pull/428 issuecomment-8034322058). Next: read those two tests at
+   the new head, Green there, the re-proof, Ben's merge word:
+   `tools/reproof.py` keeps it (#353), and the question says that the
+   script no longer runs the tests.
 3. **#289, step 2** (high): the builder is resumed from its plan
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
@@ -94,7 +95,7 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PR #424 (Next 1) waits at the builder's answer. Three builders, each
+PRs #424 and #428 (Next 1 and 2) wait at their builders. Three builders, each
 resumed on 2026-12-24:
 
 - **t389-sweep,** #389, low, branch `worktree-t389-sweep`, session
@@ -147,8 +148,8 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
   PR #418's two passes, 114,129 and 111,500;
   PR #419's full review at high, 67,324, and its re-check, 52,723 (one
   pass, not in the count); PR #421's document review, 108,695;
-  PR #422's full review at low, 69,271, and PR #424's, 82,868 (one pass
-  each, not in the count).
+  PR #422's full review at low, 69,271, PR #424's, 82,868, and PR #428's,
+  66,625 (one pass each, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
