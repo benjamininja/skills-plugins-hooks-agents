@@ -8,11 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 07:10 local time, by session
+2026-12-24, the save at 215K tokens, by session
 3a641822-5a2b-4a33-bfbb-b2eec6f2a89d, named **tools-builder-manager**.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
-last clear: 0. The start line came as a message from the planner (#405,
-#427). Sizes: this block 194 lines and 10331 bytes (budget 300 / 18,000).
+last clear: 0 at this save; the app compacts it next, and the boundary
+after that is a clear. The start line came as a message from the planner (#405,
+#427). Sizes: this block 200 lines and 10673 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -46,7 +47,8 @@ closeout pull (#407 has the rules).
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
    file with `--guard-baseline`, and the timing rows on a busy machine.
-   Two review passes. Ben's merge word.
+   Two review passes. Ben's merge word. Commit one, the switch, is pushed
+   at `66e604d`.
 4. **#380:** post the memory figure at each of the first ten dispatches;
    3 of 10 are posted (issues/380 issuecomment-8006995238). The floors are
    tuned once from the ten. A refusal under `-Apply` is still to be seen.
@@ -72,6 +74,10 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
+- On Ben: one Decision of this manager (Session
+  3a641822-5a2b-4a33-bfbb-b2eec6f2a89d): "A refused probe script of #289's
+  builder: keep it refused?" (issues/289 issuecomment-8034175402). It blocks
+  nothing.
 - On Ben: two Actions, both the planner's: "Two numbers in the user
   settings file: the git guard's limit and the automatic compact" and
   "Turn off the Claude app's Browser tools switch". Both name
