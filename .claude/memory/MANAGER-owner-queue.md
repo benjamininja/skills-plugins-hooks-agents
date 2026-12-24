@@ -21,32 +21,33 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, by session fd7f844c-7667-4519-a07a-131386d782cf, named
-**tools-owner-queue-manager**, prepared for a clear on Ben's question (about
-255K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
-again after the clear. Sizes: this block 150 lines, 7833 bytes (budget 300 /
-18,000); the read list 38132 bytes.
+2026-12-24, by session b0feea44-6a3a-4055-bb5d-e15bdb9ae48d, named
+**tools-owner-queue-manager**, after its clear (before:
+fd7f844c-7667-4519-a07a-131386d782cf). Compacts since the last clear: 0. Ben
+ran `session-dispatch` in this session. Sizes: this block 156 lines, 8185
+bytes (budget 300 / 18,000); the read list 38132 bytes at the last prep.
 
 At this save `main`, the main checkout and the live clone stood level at
-`a116270` (PR #424). `main`'s CI there was still running: read it before
-anything merges.
+`a116270` (PR #424), and `main`'s CI there was green (run 51597414391).
 
 ### Next
 
 1. **#351's build, PR #429,** in its one answer round (two passes merged into
-   one list, pull/429 issuecomment-8034702567). F1 to F7 are blocking, and this
-   manager read each one in the code: all hold. F3 waits for the Tools
-   planner's ruling on issue 351. The builder also takes `main` in (PR #424)
-   and moves the session-dispatch version to 0.9.8. It was told to report on
-   the PR only, so read PR #429 and issue 351 first. When it has answered:
-   - a fresh `pr-code-reviewer` re-checks F1 to F7 at the new head, those only;
-   - read CI once; the plugin test on a clean export; the hygiene hook; post
-     the round's table and the re-proof on the PR;
-   - the dynasty planner's read: asked today at `dbe756f`, it comes on the PR
-     after its clear. The fix moves the head, so ask whether it still holds;
+   one list, pull/429 issuecomment-8034702567). The builder has pushed fixes
+   for F1 to F7 at `1bc58b7`, `main` taken in and session-dispatch at 0.9.8;
+   the planner ruled (a) on F3 (issues/351 issuecomment-8034763234). Its
+   answer comment on the PR is not posted yet. Done at `1bc58b7` by this
+   session: CI green and `CLEAN`; the plugin test on a clean export (202 pass,
+   0 fail); the hygiene hook passed. Left:
+   - when the answers are posted, a fresh `pr-code-reviewer` re-checks F1 to
+     F7 at the head, those only; then the round's table and the re-proof on
+     the PR. A moved head repeats the proofs;
+   - the dynasty planner's read, asked again today at `1bc58b7`;
    - then Ben's merge word by button here, at that head;
    - after the merge, one `Tier: unset` ticket for the advisories worth work
-     (F8, F9, F14, F16 first), its number to the planner.
+     (F8, F9, F16 first), its number to the planner. F14 is the planner's.
+     One more to weigh there: two managers of one project that both hold no
+     branch, where a clear of one takes over the other's record.
 2. **After its merge and the pulls:** one new role session's prompt says that it
    is tracked. The check of issuecomment-8002443859 is dropped: the restart
    left this build and is #426, the planner's.
@@ -64,16 +65,16 @@ anything merges.
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the Tools planner: the ruling on F3 of PR #429, on issue 351; and whether
-  F14 there (rule text that still asks for `/owner role planner`) is a ticket.
+- On builder `t351-claim`: its answer comment on PR #429. This session is
+  subscribed to its idle notice.
 - On the dynasty planner: its read of PR #429.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
 - Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
-  #351, high, no profile, `-NoSetup`. **PR #429** at `dbe756f`: CI green,
-  re-proof done there but for the review (pull/429 issuecomment-8034563747).
+  #351, high, no profile, `-NoSetup`. **PR #429** at `1bc58b7`: CI green, the
+  re-check of its review not started.
   Its two earlier sessions on this branch (5d2cb45a, b8a7b36d) have ended.
   Subscribe to its idle notice again if it still works.
 
@@ -97,7 +98,8 @@ file), tools-planner, dff-planner, dff-etl-manager and dff-app-manager (the
 dynasty project's managers, beside dff-builder-manager), personal-assistant,
 recovery-and-research. The general manager and dff-planner were sent this
 session's queue id on 2026-12-24; tools-planner has it from this session's
-report. After a clear, send them the new one.
+report. After a clear, send them the new one. The general manager's id since
+its clear today: 31d28da9-ae43-4341-94f2-58724f1c64bc.
 
 ### Reads and checks due
 
@@ -109,6 +111,10 @@ report. After a clear, send them the new one.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, the planner: F3 of PR #429 is (a): a role held with no branch
+  takes its first start line's, and a named claim leaves a record with no
+  branch alone and says so; F14 goes in the planner's own text PR (issues/351
+  issuecomment-8034763234).
 - 2026-12-24, this manager: a fresh builder finishes #351, since the last one
   stood at about 203K tokens (issues/351 issuecomment-8033864440).
 - 2026-12-24, the planner: the re-key sentence in `manager.md` goes into #351's
