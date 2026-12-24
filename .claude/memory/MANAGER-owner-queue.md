@@ -21,98 +21,127 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 15:55 UTC, by session 1cb0ecf1-3026-4636-a1d5-1d5458872913, named
-**tools-owner-queue-manager**, at about 265K tokens: the whole prep, for a
-clear. Compacts since the last clear: 0. Ben typed `session-dispatch` in this
-chat on 2026-12-24. This session dispatched one builder and merged nothing.
-It passed 215K in its first turn, by reading the mod's source, the mod's store
-and the planner's state beside the read list: the next start reads the read
-list only.
-Sizes: this block 174 lines, 9407 bytes (budget 300 / 18,000).
+2026-12-24, 16:11 UTC, by session 93389838-0fbe-4f62-9c3a-655a1e741fb9, named
+**tools-owner-queue-manager**. **Prepared** for its reset, on the
+`context-alarm` hook's word (252K tokens at the last alarm). Compacts since
+the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, in the session
+before this one (1cb0ecf1). It has not run in this session, which dispatched,
+re-proved and merged nothing.
+By its transcript, Ben typed this session's start line after a clear, so its
+first turn should have stopped once the rules were loaded. It read on, because
+its app prompt says that the first message comes from another session, and it
+passed 215K in that turn: every comment of #439 and #411, `parking.md`, six
+ranges of `register.tsx` and PR #437's rule text beside the read list. The next
+start reads the read list, then item 1 below with #439's last comment only. A
+read of the mod's code goes to a subagent.
+Sizes: this block 203 lines, 10915 bytes (budget 300 / 18,000); the read
+list 34986 bytes with it.
 
-At this save `main`, the main checkout and the live clone stood level at
-`71d6bae` (PR #435). `main`'s CI there was green.
+At this save `main` and the main checkout stand at `e9cc889` (PR #437, the
+reset rules), merged and pulled while this session ran. The live clone was not
+read after that merge.
 
 ### Next
 
-1. **#439: its builder is running** (In flight, below). When its PR is green:
-   CI at the head, the code review (medium tier), the re-proof with
-   `tools/reproof.py` from the live clone (the plugin test needs the merged
-   tree), then Ben's merge word by button here, since the paths are under
-   `plugins/` and `docs/adr/`. Merge without `--delete-branch`, tell the
-   general manager first, then the closeout pulls with their notice. Last, the
-   desktop check: a new role session is told its role in its first turn.
-2. **#411** (medium, `venv: light`) starts once #439's PR has merged: Ben's go
-   is given (issues/411 issuecomment-8038474851). Its brief goes on the ticket
-   first. It takes in F13, F14, F17, F20 and F21, the planner's direction (the
-   ticket's second comment), and F3 of PR #423's review as part of F20, with
-   one test for each of the two ways in (issues/411 issuecomment-8037840027).
+1. **#439, PR #440,** head `053a294`, mod 0.15.0, open since 16:04 UTC. In this
+   order:
+   - **Point 4 first.** Read #439's last comment for the planner's ruling (the
+     question: issues/439 issuecomment-8038893383). If it asks for code, the
+     builder gets one message with the link, and the head it then pushes is the
+     one to review. If there is no ruling yet, the PR waits for it.
+   - CI at the head, then the code review: medium tier, one pass, ruleset
+     `tools-code-review`.
+   - The re-proof with `tools/reproof.py` from the live clone (the plugin test
+     needs the merged tree). It needs Ben's `session-dispatch` word, typed or
+     carried over a reset.
+   - Ben's merge word by button here, since the paths are under `plugins/` and
+     `docs/adr/`. Tell the general manager first, merge without
+     `--delete-branch`, then the closeout pulls with their notice.
+   - The desktop check: a new role session is told its role in its first turn,
+     also when another session sent its start line.
+2. **#411** (medium, no profile, `venv: light`) starts once PR #440 has merged
+   and is pulled: Ben's go is given (issues/411 issuecomment-8038474851) and
+   its brief is on the ticket (issues/411 issuecomment-8038831376). The brief
+   holds unless PR #440 changed a function it names.
 3. **#343** (held): Ben's choice comes first, and the planner asks it. Two
    leftovers of PR #415 are on it (issuecomment-8002569138).
 4. **#438 with #334,** one brief (held); the rulings per point are in
    issues/438 issuecomment-8037457489.
 5. Then **#262**'s half in the mod, **#350, #185, #344, #347.** The `held`
    labels stay until each one's turn.
-6. Not ordered: #147, #202, #226, #229, #234.
+6. Not ordered: #147, #202, #226, #229, #234. A finding for #234's step 1 is on
+   it (issuecomment-8038812665).
 
 ### Waiting
 
-- On Ben: nothing in the queue. In chat: the clear; then, in the new session,
-  `session-dispatch`, needed for the re-proof and the merge of #439's PR.
-- On the planner: point 4 of #439's brief, what a session is told when a line
-  it was sent stops being true (issues/439 issuecomment-8038046333). The
-  builder reads the ruling on the ticket, and parks only that point without
-  one. Also the rule text for "CI for good" (issues/368
+- On Ben: nothing, in the queue or in chat. The next session asks for
+  `session-dispatch` only where the word does not carry over (`session-rules`,
+  `references/reset.md`).
+- On the planner: the reset of this session.
+- On the planner: point 4 of #439, what a session is told when a line it was
+  sent stops being true (issues/439 issuecomment-8038893383; sent by message
+  too). Also the rule text for "CI for good" (issues/368
   issuecomment-7997624638).
 
 ### In flight
 
-- **Builder `t439-role-line`,** ticket #439, session
-  c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e, medium, no profile, no setup, turn cap
-  80, from `71d6bae`, started 2026-12-24, 15:50 UTC. Its brief: issues/439
-  issuecomment-8038169984. It messages this session at a park, at a denied
-  call and when its PR is green.
-- No open PR of this lane.
+- **PR #440** (#439), head `053a294`: waits for point 4, the Windows shards
+  (running at this save; the other checks passed), the code review, the
+  re-proof and Ben's word.
+- **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
+  medium, no profile, no setup, turn cap 80, from `71d6bae`. Its PR is open and
+  its one parked item is point 4 (issues/439 issuecomment-8038841071). It is
+  kept until the merge.
 
-Worktrees (`closeout.py --list`, 2026-12-24, at the save before this one): merged and still
-there 1 (not this lane's), open PR 1, locked 1, refused for another reason 5.
-Loose local branches: 0. On origin the sweep would delete one, this lane's
-merged `worktree-t351-claim`. `closeout.py --branches` is dry run only in this
-lane until Ben's word for the first apply run, in the tools manager's chat.
+This lane's worktrees (`git worktree list`, this save): `t439-role-line`,
+locked while its builder lives, and the state branch's own. #351's branch is
+gone from origin. `closeout.py --branches` is dry run only in this lane until
+Ben's word for the first apply run, in the tools manager's chat.
 
 A builder's pytest `--basetemp` never goes under its worktree: the drift tests
 leave a broken link there, and `closeout.py` then refuses (seen on
 `t351-claim`; Ben let the two folders be deleted, 2026-12-24).
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
-merged as PR #413; nothing went wrong. #392, #351 and #439 were on Ben's
-go, so they do not count.
+merged as PR #413; nothing went wrong. #392, #351, #439 and #411 are on
+Ben's go, so they do not count.
 
 ### Peers
 
-Found by title in the app's session list at the send:
-tools-builder-manager (the general manager; it alone writes the queue
-file; id 836de11e-d050-473b-98da-2c2a97d8f2e9), tools-planner (id
-908dbc4b-91cc-4f53-aa68-c07fa658929d), dff-planner, dff-etl-manager and
-dff-app-manager (the dynasty project's managers, beside dff-builder-manager),
-personal-assistant, recovery-and-research. No id message was sent after this
-clear: the take-over was clean, and `parking.md` then asks for none. PR #435
-is merged; PR #437, the planner's rule text, is open and touches no file of
-this lane.
+The app's session ids, which a clear does not change; `SendMessage` takes them:
+
+- tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's
+  planner)
+- tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
+  manager; it alone writes the queue file)
+- dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
+- dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
+- dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
+- dff-app-manager: local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc
+- personal-assistant: local_28031f8d-7a44-45fd-be03-942abadaed2a
+- this session: local_cebbdac0-e37f-4974-91ef-046c7178ad30
+
+No id message was sent after this clear: the take-over was clean, and
+`parking.md` then asks for none.
 
 ### Reads and checks due
 
 - Before each merge `main`'s last finished run; after it, CI on `main`'s
   new commit.
-- Free memory before each dispatch, floor 7 GB (9.5 GB at this save). One full
-  test run on the machine at a time.
+- Free memory before each dispatch, floor 7 GB (9616 MB at the last one,
+  2026-12-24). One full test run on the machine at a time.
 - At the next clear with an open queue entry of this session: was its
   `Session:` line re-keyed? The one part of #351's live check not seen yet
-  (issues/351 issuecomment-8038046385).
+  (issues/351 issuecomment-8038046385); no entry was open at this clear either.
 - 2027-01-04: the second trial of #300 ends.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, this manager: #411's brief is written. F17 is left in
+  `bringToChat` only, and F21 stays at the two lookups it names; the other
+  eleven of that form are a finding on #234 (issues/411
+  issuecomment-8038831376, issues/234 issuecomment-8038812665).
 - 2026-12-24, Ben by button here: the go for #439 now and #411 once #439's PR
   has merged, "Both, in order" (issues/439 issuecomment-8038474832, issues/411
   issuecomment-8038474851).
