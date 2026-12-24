@@ -12,7 +12,7 @@ this file is state. History is git's.
 3a641822-5a2b-4a33-bfbb-b2eec6f2a89d, named **tools-builder-manager**.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
 last clear: 0. The start line came as a message from the planner (#405,
-#427). Sizes: this block 193 lines and 10345 bytes (budget 300 / 18,000).
+#427). Sizes: this block 192 lines and 10242 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -74,10 +74,9 @@ closeout pull (#407 has the rules).
 
 - On Ben: two Actions, both the planner's: "Two numbers in the user
   settings file: the git guard's limit and the automatic compact" and
-  "Turn off the Claude app's Browser tools switch". Their `Session:` lines
-  still name 580c6aaf-6ca1-4eda-88a6-66371bd8fee2 and are to be re-keyed
-  to 61630fa0-48f4-49a2-becd-776e29d8c1df; auto mode refused the edit, and
-  Ben is asked in this chat.
+  "Turn off the Claude app's Browser tools switch". Both name
+  61630fa0-48f4-49a2-becd-776e29d8c1df, re-keyed on 2026-12-24 on Ben's
+  button here.
 - On the planner: #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936); the
