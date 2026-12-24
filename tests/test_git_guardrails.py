@@ -1132,3 +1132,156 @@ def test_more_shell_forms_that_are_safe_pass(command, tool, on_feature):
 def test_a_quoted_refspec_naming_main_blocks(command, tool, on_feature):
     result = run_hook(command, project_dir=on_feature, tool=tool)
     assert result.returncode == 2, result.stderr.decode()
+
+
+# --- #289: the hook against its baseline (--guard-baseline <commit>) ----------
+# With the option set, every run of the hook in this file also runs the hook as
+# it stood at that commit, with the same input, environment and folder, and the
+# two must give the same exit code and the same stderr, byte for byte. Without
+# the option nothing here runs a second hook.
+
+_REAL_RUN = subprocess.run
+BASELINE_TIMEOUT = 120
+
+
+@pytest.fixture(scope="session")
+def baseline_hook(request, tmp_path_factory):
+    commit = request.config.getoption("--guard-baseline")
+    if not commit:
+        return None
+    top = HOOK.parents[2]
+    shown = _REAL_RUN(["git", "show", f"{commit}:{HOOK.relative_to(top).as_posix()}"],
+                      cwd=top, capture_output=True, check=True)
+    path = tmp_path_factory.mktemp("guard-baseline") / HOOK.name
+    path.write_bytes(shown.stdout)
+    return path
+
+
+def _is_hook_run(args):
+    return isinstance(args, (list, tuple)) and len(args) == 2 \
+        and args[0] == BASH and args[1] == str(HOOK)
+
+
+@pytest.fixture(autouse=True)
+def compare_with_baseline(baseline_hook, gh, monkeypatch):
+    if baseline_hook is None:
+        yield
+        return
+
+    def run(args, *rest, **kwargs):
+        result = _REAL_RUN(args, *rest, **kwargs)
+        if not _is_hook_run(args):
+            return result
+        # the gh shim logs its calls; the old hook's calls must not count
+        calls = gh / "calls"
+        saved = calls.read_bytes() if calls.exists() else None
+        old = _REAL_RUN([BASH, str(baseline_hook)], *rest, **{**kwargs, "timeout": BASELINE_TIMEOUT})
+        if saved is None:
+            calls.unlink(missing_ok=True)
+        else:
+            calls.write_bytes(saved)
+        assert (old.returncode, old.stderr) == (result.returncode, result.stderr), (
+            f"the hook differs from its baseline for input {kwargs.get('input')!r}: "
+            f"baseline {old.returncode} {old.stderr!r}, now {result.returncode} {result.stderr!r}")
+        return result
+
+    monkeypatch.setattr(subprocess, "run", run)
+    yield
+
+
+# Extra commands, run only under the option: whatever the hook does with them,
+# old and new must do the same.
+BASELINE_EXTRAS = [
+    # bytes above 127
+    "echo caf\u00e9 && git push origin main",
+    "git push origin caf\u00e9",
+    "git commit -m 'na\u00efve \u2014 x' && git push",
+    "& \u201cgit\u201d push origin main",
+    "\u201cgit\u201d checkout .",
+    "git push origin m\u00e4in",
+    # a segment that is only an echo option
+    "-n",
+    "-e",
+    "-E",
+    "-ne",
+    "-n; git push origin main",
+    "git status; -e; git reset --hard",
+    "-e && git clean -f",
+    # ten git segments
+    " && ".join(["git status"] * 10),
+    " && ".join(["git status"] * 9 + ["git push origin main"]),
+    "; ".join(["git log -1"] * 8 + ["git checkout main", "git push"]),
+    " | ".join(["git diff --stat"] * 10),
+    # the #168 spellings, one per character the readings treat specially
+    "g''it reset --hard",
+    'g"i"t clean -f',
+    "g\\it checkout .",
+    "g`it restore .",
+    "$G push origin main",
+    "${G} reset --hard",
+    "gi? reset --hard",
+    "gi[t] clean -f",
+    "gi* reset --hard",
+    "{g,}it reset --hard",
+    "(g)it reset --hard",
+    "(git reset --hard)",
+    "$(echo git) push origin main",
+    # commands that are not git, in each quoting style
+    'echo "hi"',
+    "echo 'hi'",
+    "echo $HOME",
+    "gh issue comment 1 --body-file x",
+    "ls *.txt",
+    "printf '%s\\n' a b",
+    "echo `date`",
+    "cat <<EOF\nhello\nEOF",
+    # PowerShell forms
+    "& git push origin main",
+    "& 'git' reset --hard",
+    "git push origin main 2>&1 | Out-Null",
+    "Get-ChildItem | Select-Object Name",
+    "& \"C:\\Program Files\\Git\\cmd\\git.exe\" push origin main",
+    # whitespace and line ends
+    "git\tpush origin main",
+    "git status\r\ngit push origin main",
+    "git push \\\norigin main",
+    "git push origin feat\\\n; git push",
+    # redirections, comments and switches
+    "git push origin feat >out 2>&1 && git checkout main && git push",
+    "git push origin feat # main",
+    "git restore --staged . && git restore .",
+    "git branch -D done # x",
+    "git -C //host/share push",
+]
+
+# The same, sent as raw bytes: bytes that are not valid UTF-8.
+BASELINE_RAW_EXTRAS = [
+    b"git push origin \xff",
+    b"\xffgit reset --hard",
+    b"echo \xc3 ; git push origin main",
+    b"g\xe2it reset --hard",
+    b"git checkout \x80 .",
+    b"git push origin ma\xc3in",
+    b"\xe2\x80 git clean -f",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", BASELINE_EXTRAS)
+def test_baseline_extra_command(command, tool, baseline_hook, on_main):
+    if baseline_hook is None:
+        pytest.skip("runs only with --guard-baseline")
+    run_hook(command, project_dir=on_main, tool=tool)
+    body = {"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {"command": command}}
+    run_payload(json.dumps(body, ensure_ascii=False), project_dir=on_main)
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", BASELINE_RAW_EXTRAS)
+def test_baseline_extra_raw_bytes(command, tool, baseline_hook, on_main):
+    if baseline_hook is None:
+        pytest.skip("runs only with --guard-baseline")
+    payload = b'{"tool_name": "' + tool.encode() + b'", "tool_input": {"command": "' + command + b'"}}'
+    env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_main)}
+    subprocess.run([BASH, str(HOOK)], input=payload, capture_output=True, env=env,
+                   cwd=str(on_main), timeout=30)

@@ -23,6 +23,15 @@ INDEX = "TEST_SHARD_INDEX"
 DIGEST_FILE = "TEST_SHARD_DIGEST_FILE"
 
 
+def pytest_addoption(parser):
+    # #289: also run the git guard hook as it stood at this commit, and
+    # require the same exit code and stderr (tests/test_git_guardrails.py).
+    parser.addoption(
+        "--guard-baseline", action="store", default=None, metavar="COMMIT",
+        help="compare every run of the git guard hook with the hook at COMMIT",
+    )
+
+
 def _shard():
     count, index = os.environ.get(COUNT), os.environ.get(INDEX)
     if count is None and index is None:
