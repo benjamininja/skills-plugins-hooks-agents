@@ -10,46 +10,52 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, before a compact. Read "Since the rebuild" under
+Last state-back: 2026-12-24, before a clear. Read "Since the rebuild" under
 Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 13:15 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
-Compacts since its last clear: 0. Boundary: a compact that Ben types (the app
-had made none at 299K); its next one is a clear.
-The Current block is 292 lines and 17585 bytes (budget 300 / 18,000); the
+2026-12-24, 13:45 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
+Compacts since its last clear: 1. **Prepared for a clear,** which Ben types.
+The Current block is 289 lines and 17475 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **Ben's morning rule (#427 issuecomment-8033305564):** he resets the
-  planners, each planner resets its managers, each manager its builders. The
-  first reset ran on 2026-12-24 (#427 issuecomment-8033331557); Ben typed
-  `session-dispatch` in both managers' chats that day. **Next, before all
-  else:** its text is written and pushed, branch `docs/reset-404` at `75efec9`
-  (worktree `reset-404`; plan gate passed, #404 issuecomment-8033790888; 133
-  tests pass). Left: the security review, the PR (own PR, today), the
-  `check-in-hygiene` report, one document review and Ben's merge word by the
-  tools manager, the pulls, the link to the other two planners, who change
-  their own start lines. If PR #424 or #351's merges first, the version goes
-  one up. Then the routine itself on #427, with Dugout's draft
-  (Dugout-Standard-App issues/30 issuecomment-8007003442).
-- **PR #424** (#389) is green and clean at `6c4c049`: review, re-proof and
-  Ben's word are next. The worktree `trial-404` can go.
+- **First: the planning with Ben (#433).** Ben asked on 2026-12-24 for the
+  lanes, for what 2026-12-23 left undone, unstarted or unplanned, and for work
+  for the managers. The look-back is done; its gaps are #430, #431 and #432.
+  **Next:** its section 3 by button, then the briefs of #203 and #192: the
+  general manager runs dry after PR #424, PR #428 and #289.
+- **Then, today, the reset rule (#427 issuecomment-8033305564):** the plan gate
+  has passed; the text is on `docs/reset-404` at `75efec9` (worktree
+  `reset-404`). **Left:** the six points of #404 issuecomment-8034671504 (the
+  security review runs inside that worktree, with no subagent running), the
+  PR, one review and Ben's merge word by the tools manager, the pulls. Then one
+  message to each other planner: the link, and for Dugout Standard its CI
+  ticket and the six trial reports, for dynasty the persona pages (#433). If PR
+  #424 or #351's merges first, the version goes one up. Then the routine on
+  #427, with Dugout's draft (Dugout-Standard-App issues/30
+  issuecomment-8007003442).
+- **The managers' context, at 13:29 UTC:** tools-builder-manager 243K, no
+  compact yet, saved and pushed; the app compacts it next.
+  tools-owner-queue-manager 191K, no compact. This planner resets each one when
+  it says that it is prepared, at its second 215K, and in the morning.
+- **PR #424** (#389; its first real delete run is on Ben's word) and **PR #428**
+  (#368) are back at their builders. The worktree `trial-404` can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24; two so far.
 - **Ben's two settings numbers** (lines 73 and 172 of his user settings
-  file) are an Action in the queue; both unchanged at 12:38 UTC on 2026-12-24.
+  file) are an Action in the queue; both unchanged at 13:25 UTC on 2026-12-24.
   When it is done: read both lines back, offer the commit of that tracked file,
   and take the count the private note names.
-- **The Browser tools switch still reads On** (12:40 UTC). Ben looked on the
-  Plugins page; it is in the app's Settings, page Code, "Let Claude use the
-  built-in browser". Read the setting back once he says it is off.
+- **The Browser switch still reads On** (13:26 UTC), though Ben set its tools to
+  Blocked and switched off Claude in Chrome (#405 issuecomment-8034672084).
+  Read it back, and compare this planner's first reply with 84,246.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
@@ -65,27 +71,20 @@ read list is about 41,300 bytes with it.
   2. **#388,** left: Dugout Standard's planner gets the link to the six
      trial reports (Dugout-Standard-App issues/30
      issuecomment-7997928527) with `lanes.md`.
-  3. **#410: Ben chose "Keep only the hook"** (issuecomment-8005265081).
-     **Next:** two build tickets. One PR in `project-memory-template`: the
-     deletions, the hook's range with a test, `CONTEXT.md` and `GLOSSARY.md`
-     both covered; settle first who builds there and from which checkout. One
-     PR here: the setup skill goes, the pin and the mentions move. Then one
-     line to dynasty's planner for its pin. Until the fix the
-     `check-in-hygiene` run at re-proof reads nothing; the queue manager has
-     not been told.
+  3. **#410: Ben chose "Keep only the hook"** (issuecomment-8005265081). The
+     two build tickets are #431, held until it is settled who builds in
+     `project-memory-template` and from which checkout, and #432 after it. Until
+     then the `check-in-hygiene` run at re-proof reads nothing.
   4. **#401's PR one,** after the reading rule: branch `docs/lanes-401`
      (`317ae65`), no PR yet. Read the work notes first (issues/401
      issuecomment-7998815336). Take `main` in, then changes 2 to 8 of the plan
      (issuecomment-7995919245); work in it by path, never by `cd`. Then
      `lanes.md` to the other two planners, the proof, the PR, one document
      review and Ben's merge word. It closes #232; #401 stays open for PR
-     two (who writes the queue), after #142. Also: file the second pass on
-     the lane templates (held on #388); ask Dugout Standard's planner for a
-     CI ticket for its browser suite; "managers open, which are idle" on
-     #396's weekly list; this repository's lane table for 6a.
-- **The mod's line.** #351's build is at `43d8f01`; a fresh builder does the
-  security review and the PR, with one line in `manager.md` (issues/351, the
-  planner's comment of 2026-12-24).
+     two (who writes the queue), after #142. #430 follows it.
+- **The mod's line.** #351's PR #429 has seven blocking findings, back at its
+  builder; F3 is ruled (issues/351 issuecomment-8034763234). After its merge the
+  reading rule's PR takes `/owner role planner` out of the rule text (its F14).
   Weigh #343's place in the order: it now holds an `Answer:` line that is
   replaced without a word, and #142's two leftovers
   (issuecomment-8002569138).
@@ -125,17 +124,14 @@ read list is about 41,300 bytes with it.
 - **#376 (owner-led):** after the first ten two-pass PRs, and the first
   ten role PRs reviewed, post the manager's token counts and ask Ben
   again.
-- **#389** has Ben's go (issues/389 issuecomment-7993340889); its first real
-  delete run is on Ben's word.
 
 **Older items, as of 2026-11-29, still open.**
 
 2. **#351's build (high): the way in and the claim.** Brief issues/351
    issuecomment-7256996313, with every later planner comment there. Its PR
    closes #351, #354, #225, #345 and #395. The queue manager asks Ben's go.
-3. **#368 (low, ruled 2026-12-23):** `reproof.py` drops its pytest step;
-   plan and brief in its body, and its PR closes #167. The rule text is in
-   the reading rule's PR.
+3. **#368 (low):** PR #428; it closes #167 too. The rule text is in the
+   reading rule's PR.
 4. **The one-writer line on the hook's file**
    (`hooks/git-guardrails/block-dangerous-git.sh`; issues/295
    issuecomment-7257522316): #289 step 2 (ruled, with its brief:
@@ -222,16 +218,16 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: this session's compact; two Actions, "Two numbers in the user
+- On Ben: this session's clear; two Actions, "Two numbers in the user
   settings file: the git guard's limit and the automatic compact" and "Turn off
   the Claude app's Browser tools switch" (both re-keyed to
   61630fa0-48f4-49a2-becd-776e29d8c1df on 2026-12-24).
-- Coming for Ben: his merge word on PR #424, #368 and
-  #351, asked by the managers;
+- Coming for Ben: the merge words on PR #424, PR #428 and #351's PR, asked by
+  the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
-- On the tools manager: PR #424; #368 (Ben: run the security review again);
-  #289 step 2, from its posted plan. On the queue manager: #351's PR.
+- On the tools manager: PR #424, PR #428, #289 step 2. On the queue manager:
+  #351's PR.
 - On the dynasty planner: its read of #351's PR.
 
 ### Peers
@@ -272,7 +268,9 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
-- 2026-12-24, Ben: he resets the planners, and each session resets the ones
+- 2026-12-24, the planner: the look-back on 2026-12-23 and its three tickets
+  (#433).
+- 2026-12-24, Ben: the owner resets the planners, and each session resets the ones
   under it, morning and day; his `session-dispatch` word carries over; own PR
   (#427 issuecomment-8033305564, #404 issuecomment-8033790888).
 - 2026-12-23, Ben: the reading rule as drafted, with "CI for good" in the same
