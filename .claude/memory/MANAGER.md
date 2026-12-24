@@ -8,13 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 09:15 local time, by session
+2026-12-24, about 09:35 local time, by session
 836de11e-d050-473b-98da-2c2a97d8f2e9, named **tools-builder-manager**,
-in work after a clear. Compacts since the last clear: 0. Ben has run
-`session-dispatch` in this session. The new queue id has gone to
-dff-builder-manager, dff-planner and tools-owner-queue-manager;
-tools-planner has it from this session's first report. No queue entry
-names this session. Sizes of this block: 217 lines and 12078 bytes (budget 300 / 18,000).
+saved at 215K tokens. Compacts since the last clear: 0. Ben typed
+`session-dispatch` in this chat on 2026-12-24. No queue entry names this
+session. Sizes of this block: 214 lines and 11860 bytes
+(budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `6491d6b` (PR #429, merged by the lane's manager); CI on `main` passed
@@ -30,18 +29,18 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **PR #435 (#434, low),** head `e8ced80`, closes #380 too. `main` is in it;
-   hygiene passed there. Running: one review pass at low, and CI. Next: post
-   the review and the re-proof, Ben's merge word (a change under
-   `plugins/`), merge **without** `--delete-branch`, closeout pulls.
-2. **PR #437, the reset rule:** the planner has ruled that the clears-only
-   text goes into this PR and asks that the review waits until the PR names
-   its new head (pull/437 issuecomment-8037326299). Then one document review
-   there, posted on the PR, and Ben's merge word. After PR #435 it takes
-   `main` in and a version above 0.9.10. Above the button
-   go two points: `session-dispatch` carries over a reset by the manager's
-   own planner; past 275K a manager goes to its planner in place of Ben,
-   which is the planner's reading of Ben's words, not a new answer.
+1. **PR #435 (#434, low),** head `e8ced80`, closes #380 too: **Green**
+   (pull/435 issuecomment-8037619943), review with no finding. Next: Ben's
+   merge word by button, merge **without** `--delete-branch`, closeout pulls,
+   closeout of t434-onefloor, then tell the planner so it bumps #437.
+2. **PR #437, the reset rule,** head `560a53e`: its document review is done,
+   no blocking finding, seven advisories, F1 to F6 advised for the same push
+   as the version bump (the review comment of 2026-12-24 on the PR). Next:
+   the planner's new head after PR #435; the manager reads that head's diff
+   against `560a53e` and CI, no second review; then Ben's merge word. Above
+   the button go: the `session-dispatch` word carries over a reset by the
+   manager's own planner (F4: for trial dispatches and merges on Green it is
+   the only word needed); the trial of one compact ends, clears only.
    Then **#203**, then **#192** (issues/433 issuecomment-8035614730); the
    planner's briefs are still to come. **#389** and **#436** hold the text
    for the merge flag; #436 waits on Ben's answer to the planner.
@@ -74,8 +73,7 @@ closeout pull (#407 has the rules).
 
 - On Ben: nothing. The queue is empty; its last entry, the two numbers in
   the user settings file, was removed on 2026-12-24 (record on #405).
-- On the planner: the text of the clears-only plan (#405, PR #437) and the
-  daily packet review Ben asked for (issues/427 issuecomment-8037100247).
+- On the planner: PR #437's new head, and the daily packet review Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: F5 of PR #424, ADR-0020 line 206 (sent 2026-12-24); the
   merge line's fix (#436).
 - On the planner: #363's text PR (ruled in issues/363
