@@ -459,7 +459,10 @@ test('a take-over that stops is said in the first request; a clean one says noth
 
   w.faults.key = undefined
   await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
-  expect(await told($)).not.toContain('stopped part way')
+  // The retry is clean: nothing is reported as not moved, and the earlier line is taken back (#439).
+  const clean = await told($)
+  expect(clean).not.toContain('not moved')
+  expect(clean).toContain('no longer holds')
   expect(w.record('old-1')?.state).toBe('ended')
   expect(w.store.has('delivered:new-1')).toBe(true)
 })
@@ -732,6 +735,8 @@ test('#439: each line goes once per change; a stopped take-over is not said agai
   expect(again).toContain('not moved: the noted records')
   expect(again).not.toContain('the delivered records')
   expect(again).not.toContain('holds the manager role')
+  // A changed text of a fact still true takes nothing back.
+  expect(again).not.toContain('no longer holds')
   expect(await live($, 'go on')).toEqual([])
 })
 
@@ -764,4 +769,69 @@ test('#439: after a compact the lines that are true go again with the next promp
   expect(after).toContain('holds the manager role')
   expect(after).toContain('/start-lines/new-1.md')
   expect(await live($, 'go on')).toEqual([])
+})
+
+// The planner's ruling on #439, point 4: a line that stops being true is taken back, once.
+
+test('#439: a stopped take-over that a later claim finished is taken back with the next prompt, once, and the role line is not sent again', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('stopped part way')
+  w.faults.key = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('is finished')
+  expect(back).toContain('no longer holds')
+  expect(back).toContain('nothing is to be sent to the manager')
+  expect(back).not.toContain('holds the manager role')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a line about records left alone is taken back when none is left', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('no state branch')
+  // The old record is gone; the next claim leaves nothing alone.
+  w.records.delete('old-1.json')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('no record of this session')
+  expect(back).toContain('no longer holds')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a lost role that is claimed again is taken back, with the role line, once each', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('holds the manager role')
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  const lost = await told($)
+  expect(lost).toContain('another session claimed the manager role')
+  // The start line needs no take-back: nothing says "holds" here, nor takes it back.
+  expect(lost).not.toContain('no longer holds')
+
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const again = await told($)
+  expect(again).toContain('this session holds its role again')
+  expect(again).toContain('no longer holds')
+  expect(again.split('holds the manager role')).toHaveLength(2)
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: when the lines are not known nothing is sent and nothing is taken back', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('stopped part way')
+  // An id that changed with no clear: no claim has run for it, so the record is not its own.
+  w.ids.now = 'other-1'
+  expect(await told($)).toBe('')
+  w.ids.now = 'new-1'
+  // The earlier line was neither taken back nor lost: the fact still holds and was sent.
+  expect(await told($)).toBe('')
 })

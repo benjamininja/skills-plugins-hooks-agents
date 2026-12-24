@@ -331,9 +331,17 @@ another (#161, the planner's ruling).
   sends the lines once more. After a compaction the lines that are true go
   again with the next prompt, since the summary takes them out of the
   conversation. The one line left in the composed prompt is the session's
-  own id. A line that stops being true (a stopped take-over that a later
-  claim finished) is not withdrawn yet; that answer is the planner's
-  (#439).
+  own id. A line handed over stays in the conversation, so one that stops
+  being true is taken back, once, by one line with a later prompt: a
+  stopped take-over that a later claim finished, no record left alone, or
+  a role claimed again after it was lost. The take-back says the earlier
+  line no longer holds and that nothing is to be sent to the manager for
+  it. The role line has none: no command gives a role up, so it ends only
+  through the lost-role line. A line whose words changed but whose fact
+  still holds is sent again and takes nothing back, and only a claim or a
+  read that succeeded ends a fact. A taken-back line leaves the sent
+  list, so it goes again if its fact returns (the planner's ruling on
+  #439).
 - **The start line after a clear.** The mod sends nothing into a
   just-cleared chat: after a clear the owner types the start line, or a
   manager's planner sends it at a reset (#427), and the claim runs from it.

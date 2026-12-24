@@ -966,9 +966,10 @@ const sentLines = new Map<string, Record<string, string>>()
  * prompt: a live session keeps the composed prompt of its first render, which
  * it stored before its claim (#439).
  */
-function roleLines($: EngineInterface, id: string): { key: string; text: string }[] {
-  // A record of another id is not this session's (a clear whose claim has not run).
-  if (self !== undefined && self.id !== id) return []
+function roleLines($: EngineInterface, id: string): { key: string; text: string }[] | undefined {
+  // Not known, so nothing is sent and nothing is taken back: a record of
+  // another id (a clear whose claim has not run), or a claim still running.
+  if ((self !== undefined && self.id !== id) || isClaiming) return undefined
   const lines: { key: string; text: string }[] = []
   if (self !== undefined)
     lines.push({
@@ -1003,27 +1004,50 @@ async function reclaim($: EngineInterface): Promise<void> {
 }
 
 /**
+ * What a session is told once when a line it was sent is no longer true (the
+ * planner's ruling on #439, point 4). A line handed over with a prompt stays
+ * in the conversation, and three of the four ask the session to do something.
+ * The start line needs none: no command gives a role up, so it ends only
+ * through `lost`, which says so itself.
+ */
+const TAKEN_BACK: Record<string, string> = {
+  stopped:
+    "owner-queue: the take-over of this session's role that an earlier owner-queue line said stopped part way is finished. That line no longer holds: nothing is to be sent to the manager for it.",
+  unbranched:
+    'owner-queue: no record of this session\'s kind with no state branch is left alone any more. The earlier owner-queue line about it no longer holds: nothing is to be sent to the manager for it.',
+  lost: 'owner-queue: this session holds its role again. The earlier owner-queue line, that another session claimed the role, no longer holds.',
+}
+
+/**
  * The role lines this session has not been sent, for the prompt that is
  * going to it (#439). A line is due when its text differs from what this id
- * was last sent; one that is no longer true is forgotten, so it is sent again
- * if it comes back. A cleared id's claim runs first: no read has come between
- * a `/clear` and its first prompt. A line that stops being true is not
- * answered yet (the planner's ruling on #439 point 4).
+ * was last sent; a changed text of a fact still true is sent and takes
+ * nothing back. A line that was sent and is no longer true (`stopped`,
+ * `unbranched`, `lost`) is taken back once, and leaves the sent list, so it
+ * goes again if the fact returns. Only a claim or a read that succeeded ends
+ * a fact: when the lines are not known (`roleLines` gives none), nothing is
+ * sent and nothing is taken back. A cleared id's claim runs first: no read
+ * has come between a `/clear` and its first prompt.
  */
 async function dueLines($: EngineInterface): Promise<string[]> {
   await reclaim($).catch(() => undefined)
   const id = await me($)
   if (id === undefined) return []
+  const known = roleLines($, id)
+  if (known === undefined) return []
   const was = sentLines.get(id) ?? {}
   const now: Record<string, string> = {}
+  const back: string[] = []
   const due: string[] = []
-  for (const { key, text } of roleLines($, id)) {
+  for (const { key, text } of known) {
     now[key] = text
     if (was[key] !== text) due.push(text)
   }
+  for (const key of Object.keys(was))
+    if (now[key] === undefined && TAKEN_BACK[key] !== undefined) back.push(TAKEN_BACK[key])
   sentLines.set(id, now)
 
-  return due
+  return [...back, ...due]
 }
 
 /**

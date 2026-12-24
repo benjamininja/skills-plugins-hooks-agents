@@ -81,7 +81,12 @@ failed re-key was a toast the session never read).
 - A cleared session restarts only when the owner types its start line or a
   manager's planner sends it at a reset (#427). A restart by the mod is a
   ticket of its own, with the routes that are left.
-- A line handed over with a prompt stays in the conversation. One that
-  stops being true (a stopped take-over that a later claim finished) is not
-  withdrawn yet; what the session is told then is the planner's to rule
-  (#439).
+- A line handed over with a prompt stays in the conversation, and three of
+  the four ask the session to do something. One that stops being true (a
+  stopped take-over that a later claim finished, no record left alone, a
+  lost role claimed again) is taken back once, with a later prompt, by one
+  line saying the earlier one no longer holds. The role line needs none,
+  since no command gives a role up. A changed text of a fact still true is
+  sent and takes nothing back; only a claim or a read that succeeded ends a
+  fact. A compact empties the list, so a fact that ended just before it is
+  not taken back (the planner's ruling on #439, 2026-12-24).
