@@ -565,8 +565,11 @@ test('a press on an entry that names no session reaches the registered planner o
   expect(text).not.toContain('which builder')
 
   // The quoted entry and the mod's instructions go beside the prompt, once.
+  // The planner's first prompt carries its role line (#439), and nothing of the entry.
   const other = await $.classic.UserPromptSubmit({ prompt: 'hello' })
-  expect(other.additionalContext ?? []).toHaveLength(0)
+  expect(other.additionalContext ?? []).toHaveLength(1)
+  expect(other.additionalContext?.[0]).toContain('holds the planner role')
+  expect(other.additionalContext?.[0]).not.toContain('Who merges')
   const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({ prompt: text })
   expect(context).toHaveLength(1)
   expect(context[0]).toContain('The request line above is the owner\'s')
@@ -675,6 +678,22 @@ const FREE_WORDS =
   'The entry draws no options. Ask the owner what to do, and say in the question itself that only a typed answer counts (Other). A label the owner picks stages nothing and leaves this request open: ask the same question again.'
 const LEFT_OPEN =
   'Bring to chat, d1: nothing was staged. A label was picked, but the prompt had no options to pick from; only typed text counts. The request stays open.'
+
+test('#439: the briefing still goes beside the request line when the planner\'s role line goes with the same prompt', async ($, on) => {
+  const { sent, ui } = await brought($, on, A)
+  // The planner has sent nothing else: its role line is due with this prompt.
+  const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({
+    prompt: sent[0].text,
+  })
+
+  expect(context).toHaveLength(2)
+  expect(context[0]).toContain("The request line above is the owner's")
+  expect(context[0]).toContain('pressed Bring to chat on entry')
+  expect(context[1]).toContain('holds the planner role')
+  const again = await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+  expect(again.additionalContext ?? []).toHaveLength(0)
+  await ui.unmount()
+})
 
 test('F16: the prompt for a decision with no options says that only typed text counts', async ($, on) => {
   const { sent, ui } = await brought($, on, FREE, FREE_FILE)
