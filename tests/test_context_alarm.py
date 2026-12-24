@@ -669,7 +669,7 @@ def test_it_writes_only_its_marks(env):
 
 def test_the_constants_are_named_at_the_top_of_the_script():
     lines = HOOK.read_text(encoding="utf-8").splitlines()
-    top = lines[:60]
+    top = lines[:70]
     assert f"LIMIT={LIMIT}" in top
     assert f"FIRM={FIRM}" in top
     assert f"STEP={STEP}" in top
@@ -1207,14 +1207,32 @@ def test_a_marker_far_back_in_the_transcript_counts(env):
     assert DONE in context_of(env.run())[0]
 
 
-def test_stop_not_compacted_gives_the_limit_text_once_then_waits_for_the_firm_one(env):
+def test_stop_not_compacted_follows_the_step_through_the_firm_and_the_late_text(env):
     role_transcript(env.transcript, at(LIMIT))
     data = json.loads(out(env.run("Stop")))
     assert data["decision"] == "block" and NOT_YET in data["reason"]
     role_transcript(env.transcript, at(LIMIT + STEP))
-    assert_silent(env.run("Stop"))
+    data = json.loads(out(env.run("Stop")))
+    assert data["decision"] == "block" and NOT_YET in data["reason"]
     role_transcript(env.transcript, at(FIRM))
     assert is_firm(json.loads(out(env.run("Stop")))["reason"])
+    role_transcript(env.transcript, at(LATE + STEP))
+    reason = json.loads(out(env.run("Stop")))["reason"]
+    assert f"past {LATE}, the size its clear should come before" in reason
+
+
+def test_stop_past_late_but_under_one_step_from_the_last_mark_stays_silent(env):
+    role_transcript(env.transcript, at(LATE - 1))
+    assert out(env.run("Stop"))
+    role_transcript(env.transcript, at(LATE + STEP - 2))
+    assert_silent(env.run("Stop"))
+
+
+def test_stop_with_less_than_one_step_of_growth_stays_silent(env):
+    role_transcript(env.transcript, at(LIMIT))
+    assert out(env.run("Stop"))
+    role_transcript(env.transcript, at(LIMIT + STEP - 1))
+    assert_silent(env.run("Stop"))
 
 
 def test_a_batch_not_compacted_gets_the_new_text_and_never_clears_a_mark(env):

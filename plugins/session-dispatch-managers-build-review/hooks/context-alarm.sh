@@ -27,7 +27,7 @@
 #      output. The script never exits with another code.
 #   5. It only reads, apart from its own marks: no network call, no git call,
 #      and none of the transcript's text in its output.
-#   6. LIMIT, FIRM and STEP are the named constants below.
+#   6. LIMIT, FIRM, LATE and STEP are the named constants below.
 #
 # The events (hook_event_name on stdin):
 #   UserPromptSubmit  size >= LIMIT: context for Claude.
@@ -35,10 +35,14 @@
 #                     next model request, so a long turn is warned too. It
 #                     never clears a mark: a compact is seen at SessionStart.
 #   Stop              the same, when stop_hook_active is not true: a block
-#                     whose reason continues the turn once.
+#                     whose reason continues the turn once. It follows the
+#                     same marks and STEP as the other events.
 #   SessionStart      registered with the matcher compact (hooks.json): a
 #                     role is told to read its state file first, a builder
 #                     its ticket's last state-back and its branch's log.
+#   PreCompact        what the app's own compact keeps: one constant text per
+#                     kind of session, none for a compact typed with
+#                     instructions of its own.
 #
 # Speed: under Git Bash a process start costs about 0.15 s, so the common path
 # runs one program (tail, for the end of the transcript) and does the rest in
@@ -328,12 +332,6 @@ session_kind || exit 0
 # program, and only now that a warning is about to be given.
 COMPACTED=0
 grep -qF -- '"subtype":"compact_boundary"' "$TRANSCRIPT" && COMPACTED=1
-# At Stop, a text that says to go on must not hold a finished session open: for
-# a session that has not compacted, the soft text comes once and then waits for
-# the firm one.
-if [[ "$EVENT" == "Stop" && "$LEVEL" == soft && "$COMPACTED" == 0 && "$MARK" =~ ^[0-9]+$ ]]; then
-  exit 0
-fi
 
 # A warning without a mark would repeat at every message, so a mark that cannot
 # be written means no warning.
