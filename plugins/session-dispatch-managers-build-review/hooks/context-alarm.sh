@@ -359,25 +359,24 @@ printf '%s %s\n' "$SIZE" "$NOW" >"$MARK_FILE" || exit 0
 P="context-alarm: this session context is about $SIZE tokens,"
 B="context-alarm: this builder context is about $SIZE tokens,"
 if [[ "$KIND" == builder ]]; then
-  if (( ! COMPACTED )); then
-    TEXT="$B past the limit of $LIMIT, and it has not compacted yet. Finish this step, then commit, push and post your state on your ticket, and go on; the app compacts you by itself. If that is already done, just go on."
-  elif [[ "$LEVEL" == firm ]]; then
-    TEXT="$B past the firm limit of $FIRM, and it has compacted once. Stop now. Commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
+  HAS="it has not compacted yet"
+  (( COMPACTED )) && HAS="it has compacted once"
+  if [[ "$LEVEL" == firm ]]; then
+    TEXT="$B past the firm limit of $FIRM, and $HAS. Stop now. Commit"
   else
-    TEXT="$B past the limit of $LIMIT, and it has compacted once. Finish this step, then commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
+    TEXT="$B past the limit of $LIMIT, and $HAS. Finish this step, then commit"
   fi
-elif (( ! COMPACTED )); then
-  if (( SIZE >= LATE )); then
-    TEXT="$P and the app has not compacted it. Take no new work, and hand over now as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
-  elif [[ "$LEVEL" == firm ]]; then
-    TEXT="$P past the firm limit of $FIRM, and it has not compacted since its last clear. If the save is not pushed yet, stop and do it now (session-rules, A role session's clear boundary). A compact can come, and what is in chat alone is lost then."
-  else
-    TEXT="$P past the limit of $LIMIT, and it has not compacted since its last clear. Finish this step, then save as session-rules says (A role session's clear boundary) and go on. If the save is already pushed, just go on."
-  fi
-elif [[ "$LEVEL" == firm ]]; then
-  TEXT="$P past the firm limit of $FIRM, and it has compacted since its last clear. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary). A compact loses detail. If the hand-over is already done, say so in one line."
+  TEXT="$TEXT, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch. If all of that is already done, say so in one line."
 else
-  TEXT="$P past the limit of $LIMIT in session-rules, and it has compacted since its last clear. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
+  HAS="it has not compacted since its last clear"
+  (( COMPACTED )) && HAS="it has compacted since its last clear"
+  if (( SIZE >= LATE )); then
+    TEXT="$P past $LATE, the size its clear should come before, and $HAS. Take no new work, and hand over now as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
+  elif [[ "$LEVEL" == firm ]]; then
+    TEXT="$P past the firm limit of $FIRM, and $HAS. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
+  else
+    TEXT="$P past the limit of $LIMIT in session-rules, and $HAS. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
+  fi
 fi
 
 if [[ "$EVENT" == "Stop" ]]; then

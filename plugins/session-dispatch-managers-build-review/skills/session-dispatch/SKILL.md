@@ -26,7 +26,7 @@ All of these hold, or there is no dispatch:
 - the owner has said, in this session, that this work is to be
   dispatched now. A stage in the project rules file says what may be
   dispatched and in what order; it is not, alone, the word to start.
-  A fresh builder in place of one that ended at its second save, or when
+  A fresh builder in place of one that ended at its save at 215K, or when
   the owner ended the day, needs no new word: the go on its ticket holds, unless the ticket has been held
   since (`references/dispatch.md`, "Follow up").
   **One exception.** A project rules file may name tiers, never above

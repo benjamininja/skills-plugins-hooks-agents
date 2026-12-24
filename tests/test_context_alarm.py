@@ -284,10 +284,10 @@ def test_a_builder_past_the_limit_is_told_to_save_and_end_the_turn(env):
     text, event = context_of(env.run())
     assert event == "UserPromptSubmit"
     assert f"{LIMIT} tokens" in text
-    for part in ("commit", "push", "post your state on your ticket", "has not compacted yet", "and go on",
-                 "the app compacts you by itself"):
+    for part in ("commit", "push", "post your state on your ticket", "has not compacted yet",
+                 "tell your manager and end the turn"):
         assert part in text
-    assert "end the turn" not in text and "start line" not in text
+    assert "go on;" not in text and "start line" not in text
     assert not is_firm(text)
 
 
@@ -527,7 +527,7 @@ def test_the_firm_text_comes_at_the_firm_limit(env):
     text, _ = context_of(env.run())
     assert is_firm(text)
     assert f"{FIRM} tokens" in text
-    assert "stop and do it now" in text and "has not compacted since its last clear" in text
+    assert "Stop now" in text and "has not compacted since its last clear" in text
     assert "268000" not in text
     assert env.marks() == ["sess-1", "sess-1.firm"]
 
@@ -1128,9 +1128,9 @@ KEEP_BUILDER_START = "Keep: the ticket number, the branch,"
 def test_role_not_compacted_at_the_limit_and_each_step(env):
     role_transcript(env.transcript, at(LIMIT))
     text, _ = context_of(env.run())
-    assert f"past the limit of {LIMIT}, and it {NOT_YET}. Finish this step, then save as session-rules says" in text
-    assert "and go on. If the save is already pushed, just go on." in text
-    assert "compacts it by itself" not in text
+    assert f"past the limit of {LIMIT} in session-rules, and it {NOT_YET}. Finish the current step" in text
+    assert "take no new work, then prepare for a clear as session-rules says" in text
+    assert "go on" not in text and "compacts it by itself" not in text
     role_transcript(env.transcript, at(LIMIT + STEP))
     text, _ = context_of(env.run())
     assert NOT_YET in text and not is_firm(text)
@@ -1139,15 +1139,15 @@ def test_role_not_compacted_at_the_limit_and_each_step(env):
 def test_role_not_compacted_at_the_firm_limit_once(env):
     role_transcript(env.transcript, at(FIRM))
     text, _ = context_of(env.run())
-    assert f"past the firm limit of {FIRM}, and it {NOT_YET}. If the save is not pushed yet, stop and do it now" in text
-    assert "what is in chat alone is lost then." in text
+    assert f"past the firm limit of {FIRM}, and it {NOT_YET}. Stop now: take no new work" in text
     assert_silent(env.run())
 
 
 def test_role_not_compacted_at_late_is_told_to_hand_over(env):
     role_transcript(env.transcript, at(LATE))
     text, _ = context_of(env.run())
-    assert "and the app has not compacted it. Take no new work, and hand over now as session-rules says" in text
+    assert f"past {LATE}, the size its clear should come before, and it {NOT_YET}." in text
+    assert "Take no new work, and hand over now as session-rules says" in text
     assert "/compact" not in text and is_firm(text) is False
     assert "268000" not in text
 
@@ -1163,21 +1163,22 @@ def test_role_compacted_at_the_limit_and_the_firm_limit(env):
     assert "268000" not in text
 
 
-def test_role_compacted_above_late_gets_no_late_text(env):
+def test_role_compacted_above_late_gets_the_late_text_too(env):
     role_transcript(env.transcript, COMPACT, at(LATE))
     text, _ = context_of(env.run())
-    assert DONE in text and "the app has not compacted it" not in text
+    assert f"past {LATE}, the size its clear should come before, and it {DONE}." in text
 
 
 def test_builder_not_compacted_at_the_limit_each_step_and_the_firm_limit(env):
-    expected = "and it has not compacted yet. Finish this step, then commit, push and post your state on your ticket, and go on; the app compacts you by itself. If that is already done, just go on."
+    ends = "push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch."
+    expected = f"and it has not compacted yet. Finish this step, then commit, {ends}"
     builder_transcript(env.transcript, at(LIMIT))
     assert expected in context_of(env.run())[0]
     builder_transcript(env.transcript, at(LIMIT + STEP))
     assert expected in context_of(env.run())[0]
     builder_transcript(env.transcript, at(FIRM))
     text, _ = context_of(env.run())
-    assert expected in text and f"past the limit of {LIMIT}" in text
+    assert f"past the firm limit of {FIRM}, and it has not compacted yet. Stop now. Commit, {ends}" in text
 
 
 def test_builder_compacted_at_the_limit_and_the_firm_limit(env):
