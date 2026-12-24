@@ -191,8 +191,15 @@ it does not see a branch deleted from a script, an alias or a terminal.
    matcher is `Bash|PowerShell`: both tools pass the command as
    `tool_input.command`.
 3. No other dependencies: it works with the shell tools already present in
-   Claude Code's Bash environment (`sed`, `grep`, `awk`). The shell
-   readings run in one `awk` program per command.
+   Claude Code's Bash environment (`sed`, `awk`). Since #289 a hook run
+   starts few programs, and their number does not grow with the command:
+   one `awk` run reads the hook input's `cwd` and builds every reading of
+   the command, and, when some reading names git, two `sed` runs take the
+   `-C` path and strip the global options for all readings at once. The
+   checks themselves are bash's own `[[ =~ ]]` and parameter expansion.
+   The lookups of a push that names no branch and of a force branch
+   delete (`git`, `gh`, `grep`, `tail`) come on top. A test counts the
+   starts.
 
 ## Tests
 

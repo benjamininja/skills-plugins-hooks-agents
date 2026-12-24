@@ -276,18 +276,13 @@ check_segment() {
   # Not a git invocation at all? Nothing to do.
   [[ "$seg" =~ $RE_GIT ]] || return 0
 
-  # Remember the first -C path (used to find the checked-out branch).
-  local cdir
-  cdir=$(echo "$seg" | sed -nE "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/p" \
-    | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/")
-
-  # `git <subcommand> ...` with global options removed, redirections
-  # (`>file`, `2>>file`, `<file`) and backslashes dropped, then every shell
-  # delimiter turned into a space and whitespace collapsed.
-  local pre flat
-  pre=$(echo "$seg" \
-    | sed -E "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
-    | sed -E 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
+  # The first -C path (used to find the checked-out branch), and `pre`:
+  # `git <subcommand> ...` with global options and redirections (`>file`,
+  # `2>>file`, `<file`) removed. Both were made for every reading at once
+  # (CDIRS and PRES, below); $2 is this reading's index. Then `flat`:
+  # backslashes dropped, every shell delimiter turned into a space and
+  # whitespace collapsed.
+  local cdir=${CDIRS[$2]-} pre=${PRES[$2]-} flat
   flat=${pre//"$BS"/}
   flat=${flat//$FLAT_TO_SPACE/' '}
   squeeze "$flat"; flat=$SQUEEZED
@@ -717,10 +712,35 @@ if [[ -z "$VIEWS" && -n "${COMMAND//[[:space:];&|]/}" ]]; then
   block "the hook could not read the command (no readings)"
 fi
 [[ "$COMMAND_JOINED" != "$COMMAND" ]] && VIEWS+=$'\n'"$MORE"
+NOTES=() TEXTS=()
 while IFS=$'\x1f' read -r note view; do
-  VIEW_NOTE=""
-  [[ -n "$note" ]] && VIEW_NOTE=" (cannot tell whether '$note' is git — name git literally)"
-  check_segment "$view"
+  NOTES+=("$note")
+  TEXTS+=("$view")
 done <<< "$VIEWS"
+
+# The four sed expressions of check_segment, each run once over every
+# reading, one reading a line (#289). For CDIRS a reading with no -C gives
+# an empty line (`z`), so line k is reading k's in both lists. They run only
+# when some reading passes check_segment's first test (RE_GIT): the rest
+# never read them.
+ANY_GIT=""
+for TEXT in "${TEXTS[@]}"; do [[ "$TEXT" =~ $RE_GIT ]] && { ANY_GIT=1; break; }; done
+CDIRS=() PRES=()
+if [[ -n "$ANY_GIT" ]]; then
+  CDIR_OUT=$(printf '%s\n' "${TEXTS[@]}" \
+    | sed -E -e "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/" -e 't q' -e 'z' \
+      -e ':q' -e 's/^"(.*)"$/\1/' -e "s/^'(.*)'\$/\1/")
+  PRE_OUT=$(printf '%s\n' "${TEXTS[@]}" \
+    | sed -E -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
+      -e 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
+  mapfile -t CDIRS <<< "$CDIR_OUT"
+  mapfile -t PRES <<< "$PRE_OUT"
+fi
+
+for ((k = 0; k < ${#TEXTS[@]}; k++)); do
+  VIEW_NOTE=""
+  [[ -n "${NOTES[k]}" ]] && VIEW_NOTE=" (cannot tell whether '${NOTES[k]}' is git — name git literally)"
+  check_segment "${TEXTS[k]}" "$k"
+done
 
 exit 0
