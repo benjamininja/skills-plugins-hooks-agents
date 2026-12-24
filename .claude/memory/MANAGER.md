@@ -8,18 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 13:40 local time, by session
-96bb403d-1c08-4c15-9f98-8df61f56c79e, named **tools-builder-manager** (app id
+2026-12-24, about 13:50 local time, by session
+ba9ff40c-b011-4a0a-a3c0-e97d11d50e7b, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps; read from
-the app on 2026-12-24). **Prepared for a reset or a clear,** at about 230K
-tokens: the start-up reads and one PR, from re-proof to closeout, took the
-whole window. Compacts since the last clear: 0. **Ben typed
-`session-dispatch` in this chat on 2026-12-24** and has not taken it back.
+the app on 2026-12-24). **At work, not prepared.** Started after Ben's clear at
+about 13:37; the new queue id went to the four peers of Next 1. Compacts since
+the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-24**,
+after that clear, and has not taken it back.
 After a reset by the planner under Peers that word carries over
 (`references/reset.md` of `session-rules`); after any other clear he types it
 again. No queue entry names this session.
-Sizes of this block: 256 lines and 14774 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 39093 bytes.
+Sizes of this block: 255 lines and 14709 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 39028 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `f407f43`
 (PR #445). CI on `main` passed there (run 51651652640). The hand-over is
@@ -40,12 +40,11 @@ closeout pull (#407 has the rules).
    `session-dispatch` word, with the whole `SKILL.md` of `session-dispatch`
    read as a file. The new queue id goes to dff-builder-manager, dff-planner,
    tools-planner and tools-owner-queue-manager.
-2. **PR #442** (#289 step 2, high, by t289-starts): **first in line.** At the
-   save its head was still `1b3bcbe`, CI green and `CLEAN`. The builder had
-   one changed test file not committed and two timing rows running (issues/289
-   issuecomment-8043267071 is its last state-back). Its message may have come
-   to this chat before the clear, so read the PR for its line
-   `F1 fixed at <sha>`. Then, in order:
+2. **PR #442** (#289 step 2, high, by t289-starts): **first in line.** At
+   13:40 its head was `462e826` (two more timing rows), CI running, the
+   builder at work and no F1 line on the PR (issues/289
+   issuecomment-8043267071 is its last state-back). Its idle notice comes to
+   this chat. Once the PR has its line `F1 fixed at <sha>`, in order:
    (a) CI and the hygiene hook at the new head. (b) A fresh reviewer re-checks
    F1 and the planner's two additions (issues/289 issuecomment-8040747047),
    and also reads the diff since `57a0d75`, which no pass has read; the
