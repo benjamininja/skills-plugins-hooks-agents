@@ -13,7 +13,7 @@ this file is state. History is git's.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
 last clear: 0 at this save; the app compacts it next, and the boundary
 after that is a clear. The start line came as a message from the planner (#405,
-#427). Sizes: this block 199 lines and 10692 bytes (budget 300 / 18,000).
+#427). Sizes: this block 199 lines and 10741 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -75,11 +75,11 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: two Actions, both the planner's: "Two numbers in the user
-  settings file: the git guard's limit and the automatic compact" and
-  "Turn off the Claude app's Browser tools switch". Both name
-  61630fa0-48f4-49a2-becd-776e29d8c1df, re-keyed on 2026-12-24 on Ben's
-  button here.
+- On Ben: nothing of this manager. The planner's two Actions, "Turn off the
+  Claude app's Browser tools switch" and "Two numbers in the user settings
+  file: the git guard's limit and the automatic compact" (Session
+  61630fa0-48f4-49a2-becd-776e29d8c1df), were ticked on 2026-12-24. They
+  are removed once the planner has read them.
 - On the planner: #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936); the
