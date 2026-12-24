@@ -22,22 +22,29 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-24, by session fd7f844c-7667-4519-a07a-131386d782cf, named
-**tools-owner-queue-manager**, after the dispatch on #351. Compacts since
-the last clear: 0. Ben ran `session-dispatch` in this session; after the
-next clear he types it again. Sizes: this block 137 lines, 6811 bytes
-(budget 300 / 18,000).
+**tools-owner-queue-manager**, the save at 215K tokens, before the app's own
+compact. Compacts since the last clear: 0; after that one, the next boundary
+is a clear. Ben ran `session-dispatch` in this session; after the next clear
+he types it again. Sizes: this block 149 lines, 7633 bytes (budget 300 /
+18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
 `742f659`, and `main`'s CI there was green.
 
 ### Next
 
-1. **#351's build.** A fresh builder `t351-claim` finishes it on the same
-   branch from `43d8f01` (issues/351 issuecomment-8033864440): one sentence in
-   `manager.md` (the planner's ruling, issuecomment-8033367902), the proofs, the
-   security review, the PR. It messages this manager when green. Then: re-proof
-   with two review passes (high tier), the hygiene hook run here, the dynasty
-   planner's read, then Ben's merge word.
+1. **#351's build, PR #429,** in its one answer round (two passes merged into
+   one list, pull/429 issuecomment-8034702567). F1 to F7 are blocking, and this
+   manager read each one in the code: all hold. F3 waits for the Tools
+   planner's ruling on issue 351. When the builder answers:
+   - a fresh `pr-code-reviewer` re-checks F1 to F7 at the new head, those only;
+   - read CI once; the plugin test on a clean export; the hygiene hook; post
+     the round's table and the re-proof on the PR;
+   - the dynasty planner's read: asked today at `dbe756f`, it comes on the PR
+     after its clear. The fix moves the head, so ask whether it still holds;
+   - then Ben's merge word by button here, at that head;
+   - after the merge, one `Tier: unset` ticket for the advisories worth work
+     (F8, F9, F14, F16 first), its number to the planner.
 2. **After its merge and the pulls:** one new role session's prompt says that it
    is tracked. The check of issuecomment-8002443859 is dropped: the restart
    left this build and is #426, the planner's.
@@ -55,15 +62,20 @@ At this save `main`, the main checkout and the live clone stood level at
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
+- On the Tools planner: the ruling on F3 of PR #429, on issue 351; and whether
+  F14 there (rule text that still asks for `/owner role planner`) is a ticket.
+- On the dynasty planner: its read of PR #429.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
 - Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
-  #351, high, no profile, `-NoSetup`, from `43d8f01`. No PR yet. Its two earlier
-  sessions on this branch (5d2cb45a, b8a7b36d) have ended. PR #424 carries the
-  same session-dispatch version, 0.9.7: the second to merge takes `main` in and
-  the next version.
+  #351, high, no profile, `-NoSetup`. **PR #429** at `dbe756f`: CI green,
+  re-proof done there but for the review (pull/429 issuecomment-8034563747).
+  An idle notice for the builder is subscribed. Its two earlier sessions on
+  this branch (5d2cb45a, b8a7b36d) have ended. PR #424 carries the same
+  session-dispatch version, 0.9.7: the second to merge takes `main` in and the
+  next version.
 
 The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
 still stand; remote branches of merged PRs are #389's sweep.
