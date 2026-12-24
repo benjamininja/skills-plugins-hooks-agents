@@ -92,7 +92,7 @@ the example settings files deny it.
 | `claude` | The Claude CLI: a name on `PATH` or a full path. |
 | `setup` | PowerShell lines run in the new worktree before the session starts, by default. Meant to be the light list. They run as written, which is why only the owner writes this file. See [Setup](#setup). |
 | `setupFull` | Optional. The full list, run in place of `setup` only with `-FullSetup`. Empty or missing: `-FullSetup` is refused. |
-| `memoryFloors` | Optional. A list of numbers of MB, the floors of the memory hold, by the count of this project's live builders. Empty or missing: `4096, 5632, 7168`. See [The memory hold](#the-memory-hold). The script reads it and never writes it. |
+| `memoryFloors` | Optional. A list of numbers of MB, the floors of the memory hold, by the count of this project's live builders. Empty or missing: the one value `7168`, the same floor at every count; a longer list of the project's own still rises with each live builder. See [The memory hold](#the-memory-hold). The script reads it and never writes it. |
 | `readLine` | The first lines of every builder's prompt. No double quote. |
 | `tiers` | Optional overrides of the tier table: `model`, `effort`, `turnCap` per tier. |
 
@@ -288,12 +288,14 @@ main checkout's `.claude\worktrees`. The floor for the new builder is
 the value of the floor list at that count: the first with no live
 builder, the second with one, and so on. Past the end of the list each
 further builder adds the list's last step. The script's own list is
-`4096, 5632, 7168`; the config's `memoryFloors` replaces it, so tuning
-is not a code change. The script reads the key and never writes it.
+the one value `7168` (7 GB), so the floor is the same at every count. The
+config's `memoryFloors` replaces it, so tuning is not a code change, and
+a longer list of the project's own still rises with each live builder
+as above. The script reads the key and never writes it.
 
 | Live builders | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| Floor, default list (MB) | 4096 | 5632 | 7168 | 8704 | 10240 |
+| Floor, default list (MB) | 7168 | 7168 | 7168 | 7168 | 7168 |
 
 - **With `-Apply`**, available memory below the floor refuses the run:
   the line names the figure read, the floor and the count, and says that

@@ -33,9 +33,10 @@
        this project's live builders, the rows of that read whose folder is
        under <main checkout>\.claude\worktrees. The floor for the new
        builder is the list's value at that count: memoryFloors of the
-       config (default 4096, 5632, 7168), the first with no live builder,
-       the second with one, and so on; past the end, each further builder
-       adds the list's last step. Available memory below the floor, or a
+       config (default one value, 7168, so the floor is the same at every
+       count). A longer list of the project's own still rises: the first
+       value with no live builder, the second with one, and so on; past
+       the end, each further builder adds the list's last step. Available memory below the floor, or a
        memory read that fails, refuses the run before anything is made.
        The rate of pages read in and the share of the commit limit in use
        are printed on the same line and decide nothing
@@ -187,9 +188,11 @@ if (-not $settingsRel) { Refuse 'the config file names no buildersSettings file'
 if ($readLine.Contains('"')) { Refuse 'the readLine of the config file holds a double quote' }
 
 # The floors of the memory hold, in MB, by the count of this project's live
-# builders. The script's own list is the default; the config may give its own
-# under memoryFloors. The script only reads the config, never writes it.
-$floors = @(Setting 'memoryFloors' @(4096, 5632, 7168))
+# builders. The script's own default is one value, 7168, so the floor is the
+# same at every count; the config may give a longer list under memoryFloors,
+# and that one still rises with each live builder. The script only reads the
+# config, never writes it.
+$floors = @(Setting 'memoryFloors' @(7168))
 foreach ($floor in $floors) {
     if ($floor -is [bool] -or $floor -isnot [ValueType] -or [double]$floor -le 0) {
         Refuse "memoryFloors in the config file must be a list of numbers of MB above zero: $floor"
