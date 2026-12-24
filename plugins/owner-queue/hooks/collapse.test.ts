@@ -41,7 +41,8 @@ async function setup($: any, on: any) {
     return { value: FILE }
   })
   on('fs.write', ($$: any, e: any) => {
-    writes.push(e.text)
+    // A claim writes the session's own record; only queue writes count here.
+    if (!String(e.path).replaceAll('\\', '/').includes('/sessions/')) writes.push(e.text)
 
     return { value: undefined }
   })
@@ -50,6 +51,10 @@ async function setup($: any, on: any) {
   }))
   on('session.id', () => ({ value: 'session-1' }))
   on('prompt.submit', ($$: any, e: any) => ({ text: e.text }))
+  // The owner's answer to the final question, for the Bring to chat case.
+  on('tool.call', () => ({
+    result: { answers: { 'Which one?': '(b) Two-key merge' } },
+  }))
   on('ui.status', () => ({ value: undefined }))
   on('ui.toast', () => ({ value: undefined }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
@@ -97,6 +102,31 @@ test('a press on Mark done closes the entry; Not done after all leaves it as it 
   expect(await ui.find({ key: 'submit' })).toBe(undefined)
   expect(await ui.find({ key: `done:${T1}` })).toBeDefined()
 
+  expect(writes).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('an entry that starts closed stays closed when the planner\'s question stages its answer', async ($, on) => {
+  const { ui, writes } = await setup($, on)
+  await $.command.run({ command: 'owner', args: 'role planner' })
+  await ui.press({ key: `bring:${A}` })
+  await ui.press({ key: `row:${A}` })
+  expect(await ui.find({ key: `pick:${A}:b` })).toBe(undefined)
+
+  await $.tool.call({
+    tool: 'AskUserQuestion',
+    questions: [
+      {
+        question: 'Which one?',
+        header: 'd1',
+        options: [{ label: '(a) The builder' }, { label: '(b) Two-key merge' }],
+        multiSelect: false,
+      },
+    ],
+  })
+  expect(await ui.find({ key: `pick:${A}:b` })).toBe(undefined)
+  expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
+  expect(await ui.find({ key: `pick:${B}:a` })).toBeDefined()
   expect(writes).toHaveLength(0)
   await ui.unmount()
 })

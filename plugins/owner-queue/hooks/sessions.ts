@@ -1,21 +1,18 @@
 import type { OwnerSeen } from '../types'
 
-/** The main-agent roles whose sessions are tracked (#161, Q3). Stage builders never are. */
-export const ROLES = [
-  'central-planner',
-  'central-builder-manager',
-  'tools-central-builder-manager',
-  'supabase-consultant',
-] as const
+/**
+ * The kinds of role session the mod tracks (#351, #354). A role is known by
+ * its kind, its project and its state branch, never by a per-project name.
+ */
+export const KINDS = ['planner', 'manager', 'assistant'] as const
+
+export type Kind = (typeof KINDS)[number]
 
 /** How often a tracked session writes its heartbeat: no more often than this. */
 export const HEARTBEAT_MS = 30000
 
 /** A record is stale, and its session stopped, after this many missed heartbeats. */
 export const MISSED_BEATS = 3
-
-/** The context size, in tokens, at which a session must prepare. */
-export const CONTEXT_LIMIT = 255000
 
 /** How long a session may sit idle after a turn before it prepares. */
 export const IDLE_MS = 45 * 60 * 1000
@@ -25,18 +22,28 @@ export const SESSIONS = 'sessions'
 export const REQUESTS = 'requests'
 export const START_LINES = 'start-lines'
 
-export type Trigger = 'context' | 'idle'
+export type Trigger = 'idle'
 
 /**
- * One tracked session's own record, `sessions/<id>.json`. Only that session
- * writes it.
+ * One tracked session's own record, `sessions/<id>.json`. That session writes
+ * it, except that a later claim of the same role marks it `ended`.
  */
 export type SessionRecord = {
   id: string
+  /** The kind, as the pane draws it. */
   role: string
+  /** The kind, the project (its queue file's path) and the state branch: the role's key. */
+  kind?: Kind
+  project?: string
+  branch?: string
   name: string
-  /** `cleared` when a `/clear` ended this id; the pane leaves it out. */
-  state: 'busy' | 'idle' | 'closed' | 'cleared'
+  /**
+   * `cleared` when a `/clear` ended this id, `ended` when a later claim of the
+   * same role took it over; the pane leaves both out.
+   */
+  state: 'busy' | 'idle' | 'closed' | 'cleared' | 'ended'
+  /** When the claim that ended it was made. */
+  endedAt?: number
   /** When the last main-loop turn started and ended; 0 before the first. */
   turnStart: number
   turnEnd: number
@@ -54,19 +61,48 @@ export type SessionRecord = {
   ran: number
   /** When each trigger last sent the prep instruction. */
   sent: Partial<Record<Trigger, number>>
-  /** The file time of a start line the `/clear` re-key moved here. */
+  /** The file time of a start line a claim moved here. */
   movedAt?: number
 }
 
 /** A prep request the pane writes, `requests/<id>.json`. Only the pane writes it. */
 export type PrepRequest = { at: number }
 
-/** The role a session was started with, `--agent <role>`, with any `plugin:` prefix cut. */
-export function roleOf(agentType: string | undefined): string | undefined {
-  if (!agentType) return undefined
-  const bare = agentType.slice(agentType.lastIndexOf(':') + 1)
+/** The kind a text names: exactly one of the three words, whole. None, or two, is no kind. */
+export function kindOf(text: string | undefined): Kind | undefined {
+  const found = new Set(
+    [...(text ?? '').toLowerCase().matchAll(/[a-z]+/g)]
+      .map(one => one[0])
+      .filter((word): word is Kind => (KINDS as readonly string[]).includes(word)),
+  )
 
-  return (ROLES as readonly string[]).includes(bare) ? bare : undefined
+  return found.size === 1 ? [...found][0] : undefined
+}
+
+/** The frame a message from another session arrives in, before its own text. */
+const PEER =
+  /^\s*Another Claude session sent a message:\s*(?:<cross-session-message[^>]*>\s*)?/i
+
+/**
+ * A role's start line, when the text is one: it begins `Act as the` (inside a
+ * peer message's frame, or bare) and holds `state branch`, in any letter case.
+ * The kind is read from the role's words, up to the first ` of ` or full stop;
+ * the branch is the name after `state branch`, with or without code marks.
+ */
+export function startLineOf(
+  text: string,
+): { kind: Kind | undefined; branch: string | undefined } | undefined {
+  // A start line copied from a role file may keep its `> ` quote marks.
+  const body = text.replace(PEER, '').replace(/^[ \t]*>[ \t]?/gm, '').trimStart()
+  const begun = /^act as the\s/i.exec(body)
+  if (!begun || !/state branch/i.test(body)) return undefined
+  const rest = body.slice(begun[0].length)
+  const cut = /\sof\s|\./i.exec(rest)
+  const words = cut ? rest.slice(0, cut.index) : rest
+  const named = /state branch\s*:?\s*(`?)([^\s`]+)\1/i.exec(body)
+  const branch = named?.[2].replace(/[.,;:]+$/, '')
+
+  return { kind: kindOf(words), branch: branch || undefined }
 }
 
 /** A session id as a file name: anything but letters, digits, `_` and `-` becomes `-`. */
@@ -104,10 +140,10 @@ export function recordOf(text: string): SessionRecord | undefined {
 /**
  * The three-way answer: a fresh heartbeat is running (busy or idle as
  * written), `closed` is closed, a stale heartbeat with no `closed` is stopped.
- * Undefined for an id a `/clear` ended.
+ * Undefined for an id a `/clear` or a later claim ended.
  */
 export function seenOf(one: SessionRecord, now: number): OwnerSeen | undefined {
-  if (one.state === 'cleared') return undefined
+  if (one.state === 'cleared' || one.state === 'ended') return undefined
   if (one.state === 'closed') return 'closed'
   if (now - one.beat > MISSED_BEATS * HEARTBEAT_MS) return 'stopped'
 
@@ -153,11 +189,6 @@ export function isArmed(one: SessionRecord, trigger: Trigger): boolean {
   return at === undefined || one.workStart > at
 }
 
-/** Whether the context trigger is due: at or past the limit, armed. */
-export function isContextDue(one: SessionRecord, isPromptFresh: boolean): boolean {
-  return one.tokens >= CONTEXT_LIMIT && !isPromptFresh && isArmed(one, 'context')
-}
-
 /** Whether the idle trigger is due: idle 45 minutes after a turn, armed. */
 export function isIdleDue(
   one: SessionRecord,
@@ -187,8 +218,6 @@ export function instruction(why: string, path: string): string {
 
 /** Why each trigger fired, as the instruction says it. */
 export const WHY = {
-  context: (tokens: number) =>
-    `context at ${tokens} tokens, at or past ${CONTEXT_LIMIT}: finish the current step, then prepare before any new work`,
   idle: () => `idle ${IDLE_MS / 60000} minutes`,
   request: () => 'End of Day, asked by the owner',
 } as const

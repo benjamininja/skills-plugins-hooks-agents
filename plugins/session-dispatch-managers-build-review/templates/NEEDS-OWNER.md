@@ -37,9 +37,10 @@ Format:
   refuses an entry with no `Session:` line or an empty one; the pane
   still reads an older entry without one.
   - A `/clear` gives a session a new id; a compaction keeps it. The
-    named session sends the manager its new id, and its entries are
-    re-keyed (`references/parking.md`, "The Session line
-    across a clear").
+    `owner-queue` mod's claim moves the entries to the new id. The
+    session sends the manager its new id only when the mod's line in
+    its prompt says the take-over stopped part way
+    (`references/parking.md`, "The Session line across a clear").
 - Secrets are named, never written. No personal details of the owner,
   and no name the project keeps private.
 
@@ -50,7 +51,9 @@ Answers:
   it leaves with its whole entry, once the answer is recorded.
 - `Post comment` in the pane writes `- Note: ...`: the owner's comment.
   The entry stays open, and may hold several. **No agent writes, edits
-  or removes a `Note:` line**; notes leave with the entry.
+  or removes a `Note:` line**; notes leave with the entry. A session
+  that receives one answers it in full (`references/parking.md`, "The
+  Note line and the Time line").
 - Every message the pane sends to a chat has a `Time:` line. Act on a
   pane answer only while its entry is still in this file; a message
   with an old time is a repeat.

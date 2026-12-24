@@ -7,7 +7,8 @@
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
-             [-FullSetup] [-NoSetup] [-Project <folder>] [-Apply]
+             [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-Project <folder>] [-Apply]
 ```
 
 It is a dry run unless `-Apply` is given. The dry run does not fetch: it
@@ -74,6 +75,25 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    nothing was stopped. Look before a second try.
    On a good dispatch it prints `started: <name>, pid <n>, session <id>`,
    and a `warning:` line if another new row has the same name.
+9. Right after that first read, and before step 5, the memory hold:
+   it reads the available memory (`scripts/read-memory.ps1`) and counts
+   the project's live builders (rows under its `.claude\worktrees`). The
+   floor is the config's `memoryFloors` value at that count (default
+   the one value `7168`, the same at every count; a longer list in the
+   project's config still rises with each live builder, and past the end
+   each builder adds the last step).
+   With `-Apply`, available memory below the floor, or a failed read,
+   refuses and makes nothing; the paging rate and the commit share are
+   printed on the same `memory:` line and decide nothing. A dry run
+   prints the line and a `hold:` line, and refuses nothing on memory.
+10. With `-Heavy` (the brief's `Heavy: yes`), the heavy hold: it refuses
+    when a live builder of a listed project is marked heavy, and names
+    it. The mark is a file in the builder's worktree admin folder, which
+    the script writes and git removes with the worktree. With
+    `-OverrideReason <text>` (the owner's word, for that dispatch only)
+    both holds print the figures, `override` and the reason, and let the
+    run go on; every other refusal stands. See the plugin README, The
+    memory hold.
 
 Run it from PowerShell, never from Git Bash: Git Bash rewrites a prompt
 that starts with a slash into a path.
@@ -101,6 +121,13 @@ message with a double quote, a leading hyphen or a trailing backslash,
 and prints `exit: <code>`). Never resume a builder that is still running, and never
 pass flags: either one starts a copy without the builder settings.
 The message holds no double quote.
+A builder that ended at its save at 215K, or when the owner ended the day
+(`session-rules`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
+that the row has left `claude agents --json`, and that its commits are
+pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
+`-Profile`, with `-Heavy` if its brief says so, and with `-NoSetup`: the
+worktree keeps its branch, its files and the environment of the first
+run. The brief says to go on from the ticket's last state-back.
 If a resume starts a copy anyway, stop that copy at once with
 `claude stop <its short id>`, check that it is gone, and record it on
 the ticket. The copy and the builder can share a name, so tell them
@@ -114,8 +141,14 @@ Never while it is still running, and only for a builder this session
 dispatched.
 
 1. For each open PR of that builder: re-prove Green, post the output on
-   the PR, then squash-merge. A PR that is not green is not merged; it
-   is listed for the owner.
+   the PR, then squash-merge it with `gh pr merge <url> --squash
+   --delete-branch`, which also deletes its branch on GitHub. A state
+   PR is merged without `--delete-branch`: a `state/*` branch is kept.
+   The builder's worktree still holds the branch, so the command may
+   exit non-zero because its local delete failed: read the PR with
+   `gh pr view <url>`; if it is merged, go on, and the branch on origin
+   is left to the sweep of origin (below).
+   A PR that is not green is not merged; it is listed for the owner.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
    `references/code-review.md`). On a PR in the two-pass class (a high
@@ -148,7 +181,8 @@ dispatched.
 5. Then run the branch sweep (below): `closeout.py <main checkout>
    --branches`, the dry run, then the same line with `--apply`. It
    deletes only a local branch no worktree holds whose tip is a merged
-   PR's, by the same merged test as step 3. A branch it keeps is reported
+   PR's, by the same merged test as step 3, and then the same for the
+   branches on origin (below). A branch it keeps is reported
    with its reason and is never deleted another way. The first apply run
    of the sweep in a project is made on the owner's word; until that word
    is given, the manager runs the dry run only and reports its count
@@ -226,8 +260,9 @@ names the git version. It acts only on a worktree that
 There is no force option. Its only deletes are `git worktree remove`
 without `--force`, then `git branch -D` of the builder's branches on the
 same merged test, and the branch sweep's `git branch -D` (below); its only other writes are the restore above and the
-unlock of a stale session lock. It never fetches, pushes, unlocks any
-other lock, prunes or deletes a remote ref. It prints
+unlock of a stale session lock, and the sweep's `git push origin --delete`
+of a branch on origin (below). It never fetches, pushes anything else, unlocks any
+other lock, prunes or deletes any other remote ref. It prints
 `removed` only when the folder is gone and git no longer lists it,
 whatever git's exit code; otherwise it prints what is left and exits 3.
 When any git read it needs fails, the verdict is a refusal with that
@@ -293,3 +328,28 @@ way: it goes to the owner as its own ruling. If a delete fails, the
 script prints git's line, goes on with the others and exits 1; a branch
 that could not be checked also exits 1. A run that deleted nothing
 because nothing was merged exits 0.
+
+**The sweep of origin** (#389) follows the local sweep in the same run
+and ends with its own line, `count of remote branches:`, the same
+verdicts plus `left alone (state/ or held by a worktree)`. It reads the
+branches with `git ls-remote --heads origin` (a read; it fetches
+nothing). With `--apply` it deletes a branch on origin, one `git push
+origin --delete <name>` and one printed line each, only when all hold:
+
+1. its tip is the head of a PR merged into the main branch, or an
+   ancestor of one. A tip that only sits on the remote main branch is
+   kept: this is narrower than the local test. A tip not held locally
+   is judged by equality with a merged PR's head alone; any other such
+   branch is `could not be checked` until `git fetch origin` brings it;
+2. it has no open PR and is not the base of one;
+3. it is not the main branch and its name does not start with `state/`;
+4. no worktree holds a branch of the same name, read again, with the
+   tips on origin, right before the deletes; each push carries
+   `--force-with-lease` on the tip read, so a commit pushed since is
+   not lost;
+5. every read gave a clear answer: `gh`, `git ls-remote` and the
+   worktree list. If one fails, at the first read or at the second,
+   none is deleted and the run exits 1.
+
+Every other branch on origin is left alone. The first apply run against
+GitHub is made on the owner's word, as the local one is.

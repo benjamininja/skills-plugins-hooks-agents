@@ -7,8 +7,10 @@ disable-model-invocation: true
 # Session dispatch
 
 For the builder manager only, and only when the owner has invoked this
-skill in the session. The rules every role keeps are in the
-`session-rules` skill of this plugin; load it first.
+skill in the session, or when that word carries over a reset by the
+manager's planner (`session-rules`, `references/reset.md`). The rules
+every role keeps are in the `session-rules` skill of this plugin; load
+it first.
 
 Everything here changes something outside the conversation: a session is
 started, a PR is merged, a branch or a worktree is deleted. So each step
@@ -24,6 +26,10 @@ All of these hold, or there is no dispatch:
 - the owner has said, in this session, that this work is to be
   dispatched now. A stage in the project rules file says what may be
   dispatched and in what order; it is not, alone, the word to start.
+  A fresh builder in place of one that ended at its save at 215K, or when
+  the owner ended the day, needs no new word: the go on its ticket holds,
+  unless the ticket has been held since (`references/dispatch.md`,
+  "Follow up").
   **One exception.** A project rules file may name tiers, never above
   low, whose tickets are dispatched without that word. It holds only
   for a ticket whose `Tier:` line the planner set, whose brief names
@@ -44,7 +50,20 @@ All of these hold, or there is no dispatch:
 - the project's `.claude/dispatch.json` exists, and the project is on
   the owner's list (`<user profile>/.claude/dispatch-projects.json`).
   The owner writes both; a session never does, and never runs the
-  script in a folder it made itself.
+  script in a folder it made itself;
+- the machine has the memory for one more builder. The script holds
+  this itself: the manager passes `-Heavy` when the brief says
+  `Heavy: yes` (a brief with no `Heavy:` line is not heavy), and the
+  dry run prints the available memory, the floor, the project's live
+  builders and whether an apply run would hold. A held dispatch is not
+  tried again unchanged. At a hold the manager tells the owner the
+  figure, the floor and how many role sessions stand, since each
+  standing session holds about 0.3 GB before any builder runs; closing
+  or archiving one is the owner's. The override, `-OverrideReason
+  <reason>`, is passed only on the owner's word for that dispatch,
+  given in the manager's chat, and the manager then posts one line on
+  the ticket with the figure, the floor and the reason. It lifts the
+  memory hold and the heavy hold and nothing else.
 
 ## Dispatch
 
@@ -94,10 +113,15 @@ other PR (the manager's
 own, the planner's) is merged only after the owner has approved that PR.
 `references/manager.md` has those merges and the planner's read.
 
-A project's re-proof is a committed script, run as one plain command
-under one exact allow rule: never a chained line, never a `cd` prefix,
-never an untracked script. A change to that script is a PR that gets the
-code review, because the allow rule trusts everything inside it (#117).
+What a manager runs on its own machine at re-proof is a committed
+script, run as one plain command under one allow rule that names the
+script and whose only wildcard is the script's arguments: never a chained
+line, never a `cd` prefix, never an untracked script. What the project's
+Green list gives to CI, to a hook's report or to the code review is read,
+as the project rules file says. A change to that script is a PR that gets
+the code review and keeps the owner's word ("Merging on Green" of
+`session-rules`), because the allow rule trusts everything inside it
+(#117).
 
 ## Closeout
 

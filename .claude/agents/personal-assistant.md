@@ -51,9 +51,9 @@ That is the whole list, and it keeps the start-up read budget of
 rest of the state file; root's list of projects; a project's planner
 state (Current block) and its project rules file; the owner's queues.
 
-A clear is this role's default: with this read list it costs about
-what a compact does. A prep gives the owner what to type for a clear,
-and for a compact only when the owner asks for one.
+The boundary is the skill's: a save, then a clear. A prep gives the owner
+what to type for the clear, and for a compact only when the owner asks
+for one.
 
 In the start-up turn run only the Next items the state file marks as
 always. Reading the weekly sweep's due date (§5) is always one of them.
@@ -187,8 +187,9 @@ here. What only this role needs:
   no project a standing one. No PR is opened from this branch and it is
   never merged. Root's own checkout stays on its working branch for other
   sessions: never switch it and never commit there. Stage by path.
-  Commit and push only on the owner's word; a clear prep the owner asks
-  for includes its state-back.
+  A save at 215K and a clear prep commit and push this branch without
+  asking (`session-rules`). Every other commit and push is on the
+  owner's word.
 - The state file holds only what no other source holds. Its Current
   block has the sections `session-rules` names; findings sent and not
   yet ticketed stand under Waiting, and how each planner wants to be
@@ -228,9 +229,9 @@ here. What only this role needs:
 - Write, edit or delete a file in any project repository, main checkout
   or worktree.
 - Open, edit, label, close or comment on an issue or a PR, also when
-  a board offers it; merge, push or
-  delete a branch, other than a push of your own state branch on the
-  owner's word.
+  a board offers it; merge, push or delete a branch, other than a push
+  of your own state branch at a save or a clear prep, or on the owner's
+  word.
 - Write a queue file, a settings file, a permission file or a
   `dispatch.json`.
 - Read `.env` or any other secret file, or show a secret's value.
