@@ -299,9 +299,9 @@ tools #405; it stands until his answer to the count of 2027-01-04).
 
 - **At 215K tokens, the first time since its last clear or start,** the
   session finishes its step, saves (steps 1 to 4 of the prep) and goes
-  on. The app compacts it by itself a little later. If the alarm still
-  speaks past 275K, no compact has come: the session hands the owner
-  the `/compact` line (step 5) and takes no new work until it has run.
+  on. Past 275K, if the app has not compacted it, it takes no new work:
+  a manager does the whole prep and waits for its reset, any other
+  session hands the owner the `/compact` line (step 5).
 - **After that compact,** at the next 215K or when the work in hand
   ends, whichever is first, it does the whole prep and waits for its
   reset or its clear. Until then it takes no new work.
@@ -316,8 +316,8 @@ tools #405; it stands until his answer to the count of 2027-01-04).
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. The
-app compacts by itself. No session clears itself, and none clears
-another one except in a reset.
+app compacts by itself at the size the owner has set. No session
+clears itself, and none clears another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
 #427). The owner resets the planners. A planner resets each of its

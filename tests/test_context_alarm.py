@@ -1129,7 +1129,8 @@ def test_role_not_compacted_at_the_limit_and_each_step(env):
     role_transcript(env.transcript, at(LIMIT))
     text, _ = context_of(env.run())
     assert f"past the limit of {LIMIT}, and it {NOT_YET}. Finish this step, then save as session-rules says" in text
-    assert "and go on; the app compacts it by itself. If the save is already pushed, just go on." in text
+    assert "and go on. If the save is already pushed, just go on." in text
+    assert "compacts it by itself" not in text
     role_transcript(env.transcript, at(LIMIT + STEP))
     text, _ = context_of(env.run())
     assert NOT_YET in text and not is_firm(text)
@@ -1143,11 +1144,11 @@ def test_role_not_compacted_at_the_firm_limit_once(env):
     assert_silent(env.run())
 
 
-def test_role_not_compacted_at_late_is_told_to_hand_over_the_compact_line(env):
+def test_role_not_compacted_at_late_is_told_to_hand_over(env):
     role_transcript(env.transcript, at(LATE))
     text, _ = context_of(env.run())
-    assert "and the app has not compacted it. Hand the owner the /compact line now" in text
-    assert "take no new work until it has run." in text and is_firm(text) is False
+    assert "and the app has not compacted it. Take no new work, and hand over now as session-rules says" in text
+    assert "/compact" not in text and is_firm(text) is False
     assert "268000" not in text
 
 
@@ -1165,7 +1166,7 @@ def test_role_compacted_at_the_limit_and_the_firm_limit(env):
 def test_role_compacted_above_late_gets_no_late_text(env):
     role_transcript(env.transcript, COMPACT, at(LATE))
     text, _ = context_of(env.run())
-    assert DONE in text and "Hand the owner the /compact line" not in text
+    assert DONE in text and "the app has not compacted it" not in text
 
 
 def test_builder_not_compacted_at_the_limit_each_step_and_the_firm_limit(env):

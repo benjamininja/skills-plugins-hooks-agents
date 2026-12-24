@@ -368,11 +368,11 @@ if [[ "$KIND" == builder ]]; then
   fi
 elif (( ! COMPACTED )); then
   if (( SIZE >= LATE )); then
-    TEXT="$P and the app has not compacted it. Hand the owner the /compact line now, as session-rules says (A role session's clear boundary), and take no new work until it has run."
+    TEXT="$P and the app has not compacted it. Take no new work, and hand over now as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
   elif [[ "$LEVEL" == firm ]]; then
-    TEXT="$P past the firm limit of $FIRM, and it has not compacted since its last clear. If the save is not pushed yet, stop and do it now (session-rules, A role session's clear boundary). A compact comes soon, and what is in chat alone is lost then."
+    TEXT="$P past the firm limit of $FIRM, and it has not compacted since its last clear. If the save is not pushed yet, stop and do it now (session-rules, A role session's clear boundary). A compact can come, and what is in chat alone is lost then."
   else
-    TEXT="$P past the limit of $LIMIT, and it has not compacted since its last clear. Finish this step, then save as session-rules says (A role session's clear boundary) and go on; the app compacts it by itself. If the save is already pushed, just go on."
+    TEXT="$P past the limit of $LIMIT, and it has not compacted since its last clear. Finish this step, then save as session-rules says (A role session's clear boundary) and go on. If the save is already pushed, just go on."
   fi
 elif [[ "$LEVEL" == firm ]]; then
   TEXT="$P past the firm limit of $FIRM, and it has compacted since its last clear. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary). A compact loses detail. If the hand-over is already done, say so in one line."

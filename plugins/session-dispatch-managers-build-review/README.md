@@ -523,16 +523,17 @@ bash, which Claude Code on Windows already needs (Git Bash).
 
 | Event | When | A role session is told | A builder is told |
 |---|---|---|---|
-| `UserPromptSubmit` | context at or past 215,000 tokens | the size, and whether it has compacted since its last clear. Not yet: finish this step, save as `session-rules` says ("A role session's clear boundary") and go on, the app compacts it by itself. Already: finish the current step, take no new work, prepare for a clear | the size, and whether it has compacted. Not yet: finish this step, commit, push, post your state on your ticket and go on, the app compacts you by itself. Already: also tell your manager and end the turn; a fresh builder goes on from your branch |
+| `UserPromptSubmit` | context at or past 215,000 tokens | the size, and whether it has compacted since its last clear. Not yet: finish this step, save as `session-rules` says ("A role session's clear boundary") and go on. Already: finish the current step, take no new work, prepare for a clear | the size, and whether it has compacted. Not yet: finish this step, commit, push, post your state on your ticket and go on, the app compacts you by itself. Already: also tell your manager and end the turn; a fresh builder goes on from your branch |
 | `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
 | `Stop` | the same, and `stop_hook_active` is false | the same, as the reason to continue the turn once | the same |
 | `PreCompact`, no matcher | before every compact, typed or automatic | what to keep: the role and its start line, the session id, the state file and last pushed commit, the owner's decisions in his own words, open questions, waits, background tasks, the step in hand. Printed as plain output, which the hooks page says becomes the compact's instructions. Nothing when the typed compact carries instructions of its own | what to keep: the ticket, branch, done condition and proof command, what is pushed, decisions and refused calls, the step in hand. Same rule for typed instructions |
 | `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; the next boundary is a clear | read your ticket's last state-back comment and your branch's log first |
 
 At 250,000 tokens each gets a firmer text, once. A role session that has not
-compacted is told to push its save if it has not, because a compact comes
-soon; from 275,000 (`LATE`) it is told to hand the owner the `/compact` line
-and take no new work until it has run. After a compact the firm text is
+compacted is told to push its save if it has not, because a compact can
+come; from 275,000 (`LATE`) it is told to take no new work and to hand over
+as `session-rules` says: a manager to its planner, which resets it, any other
+session to the owner, with the `/compact` line. After a compact the firm text is
 "stop now, save and hand over". It has a mark of its own, so the 20,000 step
 alone, which would give 235,000 and 255,000, does not decide when it comes.
 At `Stop`, a session that has not compacted gets the 215,000 text once and
@@ -603,10 +604,11 @@ not documented: the hook reads the line fields `isSidechain`, `type`,
 `usage`, the compact marker, the agent record, the origin of a message from
 another session and the wrapper text of such a message as the desktop app
 writes them today. A format change silences it, and it fails silent, not
-loud. **The automatic
-compact is the backstop**, at the `autoCompactWindow` the owner sets (300,000
-tokens at the time of writing). The hook also does not replace the
-`owner-queue` mod's idle trigger, End of Day or a stored start line, and it
+loud. **The automatic compact is the backstop**, at the `autoCompactWindow`
+the owner sets. At the time of writing that is 400,000 tokens for Opus 5.6 and
+300,000 for the other models, where the compacts seen came near 267,000. The
+hook also does not replace the `owner-queue` mod's idle trigger, End of Day or
+a stored start line, and it
 cannot type `/clear`. Its tests run on made-up transcripts under Git Bash;
 whether each of the three events reaches a desktop role session is checked by
 hand after the merge.
