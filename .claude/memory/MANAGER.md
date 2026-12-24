@@ -14,7 +14,7 @@ at its prep for **a clear**, on Ben's question in the chat. Compacts since
 the last clear: 0. After the clear Ben invokes `session-dispatch` again,
 and the new queue id goes to dff-builder-manager, dff-planner,
 tools-planner and tools-owner-queue-manager. No queue entry names this
-session. Sizes: this block 211 lines and 11418 bytes (budget 300 / 18,000).
+session. Sizes: this block 215 lines and 11708 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `a116270` (PR #424; session-dispatch plugin 0.9.7). Start check (role
@@ -65,15 +65,19 @@ closeout pull (#407 has the rules).
 7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    real edit of a root memory file in any session, read whether the hook's
    reminder printed, and note it on #241.
-8. **Next closeout:** the branch sweep runs without asking (issues/378
-   issuecomment-7992572492).
+8. **Next closeout:** no `--branches --apply` until Ben has given the word
+   of Next 1: since PR #424 the same line also deletes on GitHub. The dry
+   run is free. The word for the local sweep is issues/378
+   issuecomment-7992572492.
 9. #240's live check. #366, #404 and #405 are the planner's.
 10. **#416's live checks** are owed, though the merge closed the ticket: a
    role session started after the pull in which the warning came inside a
    turn (issues/416 issuecomment-8000954262), and one subagent batch read
    for `agent_id` (pull/419 issuecomment-8002786306).
-11. The first planner-run clear is tried on this session (#405; the result
-    goes on #391).
+11. **The first planner-run clear** worked on this session, 2026-12-24: the
+   planner cleared the chat on Ben's button and sent the start line, the
+   reads ran in that turn, and work began once Ben typed
+   `session-dispatch`. Post this on #391.
 
 ### Waiting
 
