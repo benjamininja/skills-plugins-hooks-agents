@@ -13,7 +13,7 @@ this file is state. History is git's.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
 last clear: 0 at this save; the app compacts it next, and the boundary
 after that is a clear. The start line came as a message from the planner (#405,
-#427). Sizes: this block 201 lines and 10769 bytes (budget 300 / 18,000).
+#427). Sizes: this block 199 lines and 10692 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -75,10 +75,6 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: one Decision of this manager (Session
-  3a641822-5a2b-4a33-bfbb-b2eec6f2a89d): "A refused probe script of #289's
-  builder: keep it refused?" (issues/289 issuecomment-8034175402). It blocks
-  nothing.
 - On Ben: two Actions, both the planner's: "Two numbers in the user
   settings file: the git guard's limit and the automatic compact" and
   "Turn off the Claude app's Browser tools switch". Both name
@@ -155,6 +151,8 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben in the pane: #289's bash probe script stays refused
+  (issues/289 issuecomment-8034175402 and the answer after it).
 - 2026-12-23, Ben by button here: PR #421 merged at `392f94c` (`742f659`;
   pull/421 issuecomment-8006955833), the assistant's unasked pushes and the
   loosened version test named; #368 started; the planner's two queue
