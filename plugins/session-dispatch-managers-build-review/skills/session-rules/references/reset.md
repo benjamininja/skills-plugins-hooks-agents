@@ -6,9 +6,11 @@ boundary". A planner reads this file before it resets a manager. A
 manager reads it in its first turn after a reset.
 
 **No tag, no reset.** A manager whose start line stands in no
-`cross-session-message` tag was not reset: the owner pasted the line, and
-his command waits behind the turn. It reads no further here and ends its
-turn with one line (`session-rules`, "A role session's first turn").
+`cross-session-message` tag was not reset: the owner pasted the line.
+Until the `session-dispatch` command has run, it waits behind the turn, so
+the manager reads no further here and ends its turn with one line
+(`session-rules`, "A role session's first turn"). Once it has run, only
+"Builders" below is for that manager.
 
 ## When
 
@@ -78,8 +80,9 @@ whose PR only waits for a review or for the merge word is not started.
 
 ## When it does not work
 
-If the app refuses the clear, or the start line does not arrive, the
-manager stays prepared. The owner has the lines to type from the manager's
-own hand-over; the planner says so in its chat, with a link to that chat.
-A refusal is not worked around, and no other session is asked to make the
-clear.
+If the app refuses the clear, the manager stays prepared, and the lines to
+type stand in its own hand-over: the planner tells the owner so, with a
+link to that chat. If the clear went through and the start line did not
+arrive, the hand-over is gone with it. Then the planner gives the owner
+the lines itself, the start line with the stop text. A refusal is not
+worked around, and no other session is asked to make the clear.

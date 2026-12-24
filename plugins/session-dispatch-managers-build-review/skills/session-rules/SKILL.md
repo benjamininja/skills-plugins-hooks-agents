@@ -381,8 +381,8 @@ is the same at every clear and holds no state, no list, no peers, no rule
 and no local path: a session finds its checkout and its worktree by the
 branch's name. In about 50 words it names the role and its repository,
 how to name the parties, the skill to load, the read list to follow and
-the role's state branch. A planner's also asks for the resets. The one
-pasted in a manager's chat adds the **stop text** after the names:
+the role's state branch. A planner's also asks for the resets. In the one
+pasted in a manager's chat the **stop text** replaces the `Load` sentence:
 
 > `<name>` typed this line: end this turn now, with one short reply and
 > no tool call. `<name>`'s session-dispatch command comes next, and it

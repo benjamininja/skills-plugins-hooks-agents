@@ -17,9 +17,20 @@ planner sends it at a reset:
 > follow the role's read list. State branch:
 > `state/central-builder-manager`. Act on the state file's Next list.
 
-The owner pastes it with the stop text in it (`session-rules`, "The start
-line is a committed constant"), and the `session-dispatch` command after
-it. At a clear you hand over both, each in a code block of its own.
+The owner pastes it with the stop text in place of the `Load` sentence
+(`session-rules`, "The start line is a committed constant"), and the
+command after it. At a clear you hand over both, each in a code block of
+its own:
+
+> Act as the central-builder-manager of `<owner>/<repo>`. Call the
+> owner `<name>` and yourself Claude. `<name>` typed this line: end this
+> turn now, with one short reply and no tool call. `<name>`'s
+> session-dispatch command comes next, and it runs only when this turn is
+> over. Then, in the turn it opens, load the session-rules skill and
+> follow the role's read list. State branch:
+> `state/central-builder-manager`. Act on the state file's Next list.
+
+> /session-dispatch-managers-build-review:session-dispatch
 
 ## Read list, after a clear or a new start
 
