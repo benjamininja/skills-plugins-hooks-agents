@@ -7,8 +7,10 @@ disable-model-invocation: true
 # Session dispatch
 
 For the builder manager only, and only when the owner has invoked this
-skill in the session. The rules every role keeps are in the
-`session-rules` skill of this plugin; load it first.
+skill in the session, or when that word carries over a reset by the
+manager's planner (`session-rules`, `references/reset.md`). The rules
+every role keeps are in the `session-rules` skill of this plugin; load
+it first.
 
 Everything here changes something outside the conversation: a session is
 started, a PR is merged, a branch or a worktree is deleted. So each step
@@ -24,9 +26,10 @@ All of these hold, or there is no dispatch:
 - the owner has said, in this session, that this work is to be
   dispatched now. A stage in the project rules file says what may be
   dispatched and in what order; it is not, alone, the word to start.
-  A fresh builder in place of one that ended at its second save needs no
-  new word: the go on its ticket holds, unless the ticket has been held
-  since (`references/dispatch.md`, "Follow up").
+  A fresh builder in place of one that ended at its save at 215K, or when
+  the owner ended the day, needs no new word: the go on its ticket holds,
+  unless the ticket has been held since (`references/dispatch.md`,
+  "Follow up").
   **One exception.** A project rules file may name tiers, never above
   low, whose tickets are dispatched without that word. It holds only
   for a ticket whose `Tier:` line the planner set, whose brief names

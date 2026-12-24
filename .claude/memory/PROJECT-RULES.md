@@ -99,8 +99,9 @@ Current block of [PLANNER.md](PLANNER.md), down to its `## Reference`
 line, from the planner's state branch; and each owner's queue file this
 file names. It runs `git fetch origin` first and reads the state file
 with `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
-never from a worktree's copy. It then runs `gh issue list --state open`
-and `gh pr list` for this repository, and acts on the Next list. The
+never from a worktree's copy. It then resets its managers
+(`session-rules`, "The reset"), runs `gh issue list --state open` and
+`gh pr list` for this repository, and acts on the Next list. The
 Reference part, an ADR or a brief is read when a step needs it.
 
 **The planner's state branch** is `state/tools-central-planner`. It
@@ -112,8 +113,9 @@ carries only `PLANNER.md` changes and is kept after each merge
 > Act as the central-planner of
 > `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
 > yourself Claude. Load the session-rules skill and follow the role's
-> read list. State branch: `state/tools-central-planner`. Act on the
-> state file's Next list.
+> read list. State branch: `state/tools-central-planner`. Reset each of
+> your managers that is prepared and has work, then act on the state
+> file's Next list.
 
 ## Green means all of
 

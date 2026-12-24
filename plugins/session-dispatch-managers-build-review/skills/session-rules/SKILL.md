@@ -27,13 +27,11 @@ Claude Code holds a typed command until the running turn ends. So a
 role session that still needs one from the owner (a manager
 `session-dispatch`, a planner `/owner role planner` where the project
 uses the `owner-queue` mod) ends its first turn as soon as this skill is
-loaded. It reads nothing else first, and writes one line, for example:
-"Rules loaded. A session-dispatch command that was already sent runs
-now. If none was sent, please type it." It does not ask again.
-
-The start-up reads are done in the turn that command opens. `/owner`
-opens none, so there the line also asks for a word to go on. A start
-line that came as a message from another session has no such stop.
+loaded. It reads nothing else first, and asks once, in one line: "Rules
+loaded. A session-dispatch command that was already sent runs now. If
+none was sent, please type it." `/owner` opens no turn, so there the
+line also asks for a word to go on. The start-up reads are done in the
+turn that opens. A start line sent by another session has no such stop.
 
 ## Tiers
 
@@ -109,7 +107,8 @@ double quote. Template:
 - Starting a builder, merging, or deleting a branch or a worktree on its
   own initiative. Only a manager does these, only for a named ticket,
   and only in a session where the owner has invoked the
-  `session-dispatch` skill. A merge there is of a Green PR, with the
+  `session-dispatch` skill, or where that word carries over a reset
+  ("The reset", below). A merge there is of a Green PR, with the
   owner's word wherever "Merging on Green" keeps it. The one exception: a session the owner tells
   directly to merge a named PR or delete a named branch or worktree does
   that item.
@@ -278,13 +277,13 @@ writes no file under `.claude/`.
 - At every PR seam and at 215K tokens it saves: it pushes its commits,
   then posts one comment on its ticket: what is done, what is next, what
   is open. The `context-alarm` hook of this plugin tells it the size.
-- **One compact, then a fresh builder** (the owner's trial, "A role
-  session's clear boundary", below). After its first save at 215K it
-  goes on, and the app compacts it by itself. At the next 215K it saves,
-  tells its manager and ends its turn. The manager starts a fresh
-  builder on the same branch, on the same go.
-- After a compact or a new dispatch it reads its ticket's comments and
-  its branch's log. That is enough to resume.
+- **After its save at 215K it ends, and a fresh builder goes on** (the
+  owner, tools #405). Then, or when the owner ends the day, it tells its
+  manager and ends its turn. The manager starts a fresh builder on the
+  same branch, on the same go.
+- A fresh builder reads its ticket's comments and its branch's log first.
+  That is enough to resume. A builder that the app has compacted reads
+  the same, then saves and ends.
 - Working notes and the body files of its commits and comments go in
   `builder-state/` at its worktree's top, which the project's
   `.gitignore` names. Nothing may depend on that folder surviving.
@@ -292,25 +291,20 @@ writes no file under `.claude/`.
 ### A role session's clear boundary
 
 A session run with a main-agent role (planner, manager, consultant)
-saves before a compact and prepares before a clear. A stage builder
-keeps the rules above instead.
+prepares before a clear. A stage builder keeps the rules above instead.
 
-**The boundary: save, one compact, then a clear** (the owner's trial,
-tools #405; it stands until his answer to the count of 2027-01-04).
+**The boundary: save, then a clear** (the owner, 2026-12-24, tools #405).
+No compact is planned.
 
-- **At 215K tokens, the first time since its last clear or start,** the
-  session finishes its step, saves (steps 1 to 4 of the prep) and goes
-  on. The app compacts it by itself a little later. If the alarm still
-  speaks past 275K, no compact has come: the session hands the owner
-  the `/compact` line (step 5) and takes no new work until it has run.
-- **After that compact,** at the next 215K or when the work in hand
-  ends, whichever is first, it does the whole prep and the owner types
-  the clear. Until then it takes no new work. If the owner is away it
-  stays prepared, and nothing is lost.
-- **A compact with no save before it is a fault.** The session saves at
-  once, notes the fault in Saved, and clears at its next step.
+- **At 215K tokens** the session finishes its step and does the whole
+  prep. Then it takes no new work and waits for its reset or its clear,
+  which comes before 275K.
+- **The app's automatic compact is only a safety net,** at the size the
+  owner has set. One that comes is a fault: the session saves at once,
+  notes the fault in Saved, and is cleared at its next step.
 - **A prepared session stays prepared.** A message from another session
-  gets one line and no work; only the owner's own words reopen it. A
+  gets one line and no work, except that a prepared planner still resets
+  a manager that asks. Only the owner's own words reopen it. A
   sender that knows the session is prepared puts what it has on the
   ticket, where the next start reads it. A hand-over asks the owner
   nothing but the clear: an open question waits in the state file or
@@ -318,21 +312,30 @@ tools #405; it stands until his answer to the count of 2027-01-04).
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. No
-session compacts or clears itself or another one: the app compacts by
-itself, and the owner types the rest.
+session clears itself, and none clears another one except in a reset.
 
-**A clear, compacted or not,** at the session's next step, when:
+**The reset: each session resets the ones under it** (the owner, tools
+#427). The owner resets the planners. A planner resets each of its
+managers that is prepared and has work: in its first turn after its own
+reset, and during the day when a manager says it is prepared. A manager
+replaces its builders in the morning; after a reset it still counts as
+the session that dispatched them. The owner's `session-dispatch`
+word carries over a reset by the manager's own planner, and then counts
+as invoked wherever a rule asks for that. The steps, the conditions for
+the word and the fallback are in `references/reset.md`: a planner reads
+it before it resets, a manager in its first turn after a reset.
+
+**A clear also comes,** at the session's next step, when:
 
 - it has been idle about 45 minutes (the `owner-queue` mod measures it);
-- the owner asks, in chat or from the `owner-queue` pane. End of Day is
-  a clear;
+- the owner asks, in chat or from the `owner-queue` pane;
 - a closeout pull's notice says that `session-rules`,
   `session-dispatch`, the session's role file, a hook or the
   `owner-queue` mod changed. This one waits for the next 215K or the
   end of the work in hand;
-- the owner will be away for more than about an hour: the prep before
-  the owner goes, the clear then or on return. A session left unprepared
-  is cleared on return and starts from the pushed state.
+- the owner ends the day, or will be away for more than about an hour:
+  the prep before, the clear or the reset on return. A manager left
+  unprepared prepares first; any other starts from the pushed state.
 
 **The prep, in order:**
 
@@ -340,28 +343,26 @@ itself, and the owner types the rest.
    is meant to last. Park or comment on its ticket what cannot finish.
 2. **Record.** Every decision, finding and open item since the last prep
    goes on its GitHub record, as above. What is in chat alone is lost at
-   the boundary.
+   the boundary. This step is a check: a decision of the owner and his
+   reason go on the ticket in the turn he gives them, not at the save.
 3. **State-back.** Rewrite the Current block of the role's state file
    ("A state file holds", below), trim it to its budget ("Budgets and
    the self-heal", below), commit it, push it to the role's state
    branch and confirm the push ("A role's state branch", below).
 4. **Flush memory**, only on a real signal.
-5. **Hand over, last.** The session tells the owner in its chat that it
-   is ready. In one message it gives what the owner types, each in a
-   code block of its own, so each can be copied alone:
-   - **for a compact, only when the app has not made it (above):** the
-     whole `/compact` line with its Keep text, which names what must
-     survive (the role, the session's id, where the state is, open
-     buttons, what is waited on); and the role's start line, as the
-     fallback if the compact fails or a clear is typed instead;
-   - **for a clear:** `/clear`, then `/owner role planner` for a planner
-     whose project uses the `owner-queue` mod, the full path of the
-     role's state file on this machine, and the role's start line.
+5. **Hand over, last.** A manager ends its own background commands and
+   sends its planner one line: prepared, with the pushed head. Any other
+   session gives the owner, in one message in its chat, what to type,
+   each in a code block of its own: `/clear`, then `/owner role planner`
+   for a planner whose project uses the `owner-queue` mod, the full path
+   of the role's state file on this machine, and the role's start line.
+   Only when the owner asks for a compact does it give the whole
+   `/compact` line in its place, with a Keep text that names what must
+   survive (the role, the session's id, where the state is, open
+   buttons, what is waited on).
 
-   The owner types the compact or the clear; a session never runs
-   either. Where the `owner-queue` mod has a route that stores the start
-   line, the session also stores it by that route; where the mod has
-   none, the message is the hand-over. If the session works on after the
+   Where the `owner-queue` mod has a route that stores the start line,
+   the session stores it there too. If the session works on after the
    prep, it repeats steps 2 to 5 before it ends the turn, so the pushed
    state is never older than its last turn.
 
@@ -371,22 +372,19 @@ state branch before it ends that turn. No other file is kept for the
 next session.
 
 **The start line is a committed constant.** It stands in the role file,
-is the same at every clear and holds no state. It names four things:
-
-1. the role and its repository;
-2. how to name the parties;
-3. the skill to load and the read list to follow;
-4. the role's state branch.
-
+is the same at every clear and holds no state. It names the role and its
+repository, how to name the parties, the skill to load, the read list to
+follow and the role's state branch. A planner's also asks for the resets.
 It holds no Do-first list, no peers, no waiting list, no rule and no
 local path: those stand in the state file, the role file and this
 skill, and a session finds its checkout and its worktree by the
-branch's name. Keep it to about 40 words. For example:
+branch's name. Keep it to about 50 words. For example:
 
 > Act as the central-planner of `<owner>/<repo>`. Call the owner
 > `<name>` and yourself Claude. Load the session-rules skill and follow
-> the role's read list. State branch: `state/central-planner`. Act on
-> the state file's Next list.
+> the role's read list. State branch: `state/central-planner`. Reset
+> each of your managers that is prepared and has work, then act on the
+> state file's Next list.
 
 **The read list** stands in the role file: the files a new session
 opens itself, in order and within the budget below (for example the
@@ -430,16 +428,14 @@ endings can add one byte a line.
 
 **After a compact, not a clear.** A compact keeps the session's id and
 leaves a summary; the skill and `CLAUDE.md` come back by themselves. The
-prep before it is the same (close the step, record, state-back), and
-the Waiting section of the Current block names each running background
-task by what it runs and what it waits for, with no local path. After
-the compact the session reads its state file's Current block first,
-before it acts. Where its summary and the file disagree on something it
-was about to act on, the file wins and the session tells the owner.
-Then it reads the issue list, the PR list and the owner's queue files
-it works from. It opens a rules file only when a step needs one, and
-says which and why. Its next boundary is a clear, which keeps the full
-start-up from the start line and the read list.
+Waiting section of the Current block names each running background task
+by what it runs and what it waits for, with no local path. After the
+compact the session reads its state file's Current block before it acts.
+Where its summary and the file disagree on something it was about to act
+on, the file wins and the session tells the owner. After the app's own
+compact it then saves, as "The boundary" above says. After one the owner
+asked for it goes on, and first reads the issue list, the PR list and
+the owner's queue files.
 
 **A role's state branch.** Each role has one fixed branch for its state
 file, and the role file names it. The usual form is
@@ -477,10 +473,10 @@ file, and the role file names it. The usual form is
 **A state file holds** one Current block, rewritten whole at every
 save, with these sections in this order:
 
-- **Saved:** the time and the session's id; whether the session has
-  compacted since its last clear; the block's
-  lines and bytes and the read list's bytes ("Budgets and the
-  self-heal", above).
+- **Saved:** the time and the session's id; whether it has compacted
+  since its last clear, and whether it is prepared; the block's lines and
+  bytes and the read list's bytes ("Budgets and the self-heal", above);
+  in a manager's, the day the owner typed `session-dispatch` there.
 - **Next:** the ordered list. Each item says what, its record (issue,
   PR or comment) and the next action.
 - **Waiting:** on the owner, each queue entry the session raised, by
@@ -488,7 +484,8 @@ save, with these sections in this order:
   blocks it.
 - **In flight** (a manager's file): each running builder with its id
   and ticket, and each open PR with its head and the gate it waits at.
-- **Peers:** names and ids.
+- **Peers:** names, and the app's own id of each session (`local_...`),
+  which a clear keeps. A manager's file always holds its planner's.
 - **Reads and checks due:** each with its date or trigger.
 - **Decided since the last merged state PR:** one line per decision,
   linked to its ticket comment. It is emptied when the state PR merges.

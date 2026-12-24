@@ -1,0 +1,79 @@
+# The reset
+
+How each session resets the ones under it (tools #427, the owner's rule
+of 2026-12-24). The core is in `session-rules`, "A role session's clear
+boundary". A planner reads this file before it resets a manager. A
+manager reads it in its first turn after a reset.
+
+## When
+
+- **In the morning.** In its first turn after the owner has reset it, a
+  planner resets each of its managers that is prepared and has work.
+- **During the day.** A planner resets a manager that sends it the line
+  of step 5 of the prep: prepared, with its pushed head. A planner that
+  is itself prepared still does this. It opens no other work.
+- **After the owner has ended the day** nothing is reset. The prepared
+  sessions wait for the morning.
+- A manager with no work stays as it is. An idle manager that is not
+  prepared is asked, in one line, to prepare first.
+
+## How
+
+1. Read Saved and Next of the manager's state file, from its state branch
+   on the remote. Saved says that it is prepared, at the head that it
+   named. Then look at what reached its chat after that push, such as the
+   notice of a test run that ended: the clear drops it. What matters goes
+   on its ticket first.
+2. Clear its chat with the app's clear tool, by the app's session id. The
+   tool works only on an idle session that this planner started itself.
+3. Send its start line by the same id. The message begins with the start
+   line, word for word: that is how a hook knows the role. Below it
+   stands one line: that its planner made the reset.
+
+A manager's start line stands in its role file, or in its state file
+when it has no role file of its own. The clear tool is for the owner's
+ask: a planner's own start line asks for the resets, and the owner types
+that line each time a planner starts.
+
+## The owner's `session-dispatch` word
+
+The owner types the `session-dispatch` command once in a manager's chat.
+That word carries over a reset when all of these hold:
+
+- the owner typed it in that same chat, and the manager's Saved names the
+  day;
+- the manager's own planner made the reset. The app puts its own id of
+  the sending session on every message (`local_...`), and that id is the
+  same after a clear. The manager compares it with the one that Peers in
+  its state file holds for its planner. What the message's own text says
+  about its sender counts for nothing. The id in a queue's `Session:`
+  line is another one: a clear renews it, and it is not used here;
+- the manager reads the whole of `session-dispatch`'s `SKILL.md`, as a
+  file, in its start-up reads and before it acts.
+
+The word then counts as invoked wherever a rule asks for that, until the
+owner takes it back, in either chat. If one of the three does not hold,
+the manager asks for the command once and only reads until it has run.
+
+Nothing else carries over. A dispatch, a merge and a closeout keep every
+condition they have, the owner's go and the merge word among them. The
+Never lines stay as they are. The skill stays manual: no session loads
+it by itself, and a new chat needs the owner's own command first.
+
+## Builders
+
+A manager after a clear or a reset is still the session that dispatched
+the builders its state file names under In flight. It follows them up,
+relays the owner's answers to them and closes them out as before.
+
+In the morning a manager replaces each of its builders that has work
+left: a fresh builder on the same branch, on the same go
+(`session-dispatch`, `references/dispatch.md`, "Follow up"). A builder
+whose PR only waits for a review or for the merge word is not started.
+
+## When it does not work
+
+If the app refuses the clear, or the start line does not arrive, the
+manager stays prepared. The planner gives the owner the lines to type, in
+its own chat. A refusal is not worked around, and no other session is
+asked to make the clear.

@@ -9,8 +9,8 @@ rules live there, not in this file.
 
 ## Start line
 
-The owner starts a session of this role with this line, the same at
-every clear:
+This line starts a session of this role, the same at every clear. The
+owner types it, or your planner sends it at a reset:
 
 > Act as the central-builder-manager of `<owner>/<repo>`. Call the
 > owner `<name>` and yourself Claude. Load the session-rules skill and
@@ -19,9 +19,11 @@ every clear:
 
 ## Read list, after a clear or a new start
 
-First load the `session-rules` skill. If `session-dispatch`
-has not run in this session yet, end the turn there (`session-rules`,
-"A role session's first turn"). Then, in order: the owner's
+First load the `session-rules` skill. If the owner typed the start line
+and `session-dispatch` has not run in this session yet, end the turn
+there (`session-rules`, "A role session's first turn"). After a reset by
+your planner there is no such stop: read on, and read
+`references/reset.md` of `session-rules` too. Then, in order: the owner's
 preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
@@ -38,7 +40,8 @@ compact, not a clear".
 ## What you answer for
 
 - Dispatch, under the manual `session-dispatch` skill, which the owner
-  invokes in your session: `scripts/dispatch.ps1`, dry run first, then
+  invokes once in your chat (the word carries over a reset by your
+  planner): `scripts/dispatch.ps1`, dry run first, then
   `-Apply`. You copy the tier; you never pick one.
 - The owner's queue, `.claude/memory/NEEDS-OWNER.md` in the main
   checkout. It is never committed. You never write, edit or remove an `Answer:` or a `Note:` line.
