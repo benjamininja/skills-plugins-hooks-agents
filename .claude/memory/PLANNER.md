@@ -10,35 +10,41 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, at the second 215K, prepared for a clear. Read "Since the
-rebuild" under Next first: it overrides the older items.
+Last state-back: 2026-12-24, prepared for a clear. Read "Since the rebuild"
+under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 14:50 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
-Compacts since its last clear: 1. Prepared for the clear, which Ben types.
-The Current block is 289 lines and 17754 bytes (budget 300 / 18,000); the
-read list is about 41,200 bytes with it.
+2026-12-24, 15:14 UTC, by session aa1d9f27-789e-46c7-a272-6eccf14954c3.
+Compacts since its last clear: 0. Prepared for the clear, which Ben types.
+The Current block is 293 lines and 17965 bytes (budget 300 / 18,000); the
+read list is about 41,200 bytes with it. This session passed 215K in its first
+turn: 83K at its first reply, the rest its start-up reads and PR #437's text.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First, the reset rule's PR #437** (#404, #427; `docs/reset-404` at
-  `dd5845f`): it waits for one document review and Ben's merge word, both by the
-  tools manager. This planner rules the review's findings; a fix is made in the
-  worktree `reset-404`. It names version 0.9.8, as #429 does, and #435 names
-  one too: the later merges bump. **After the merge:** read that both checkouts are pulled, then one message
-  to each other planner: the link, for Dugout Standard also its CI ticket and the
-  six trial reports, for dynasty the persona pages (#433).
+- **First, PR #437** (#404, #427, #405; `docs/reset-404` at `560a53e`, version
+  0.9.9). Ben ended the trial on 2026-12-24: **save at 215K, then a clear, no
+  compact planned; 400,000 stays as a safety net** (#405 issuecomment-8037098998).
+  The text is in, by the ruling in pull/437 issuecomment-8037326299. **Next:** read
+  its CI; one document review, then Ben's merge word, both by the tools manager.
+  This planner rules the findings; a fix is made in the worktree `reset-404`.
+  #435 takes `main` in after it. **After the merge:** one message to each other
+  planner: the link, for Dugout Standard also its CI ticket and the six trial
+  reports, for dynasty the persona pages (#433).
 - **Then ask Ben by button (#436, held):** does his merge word for a role's own PR
-  also cover removing that PR's worktree and branch? He asked for such a process on
-  2026-12-24. In the same button: `docs/trial-404` with its worktree, and the old
-  branches `docs/planner-state-1114b` and `-1114c`, can go now. #436 also holds the
-  merge-flag text (#389 issuecomment-8035645691); until it is built: merge without
+  also cover removing that PR's worktree and branch? `trial-404` and the two old
+  state branches are gone already, on his order. #436 also holds the merge-flag
+  text (#389 issuecomment-8035645691); until it is built: merge without
   `--delete-branch`.
+- **Ben asks for a daily review of what each role reads at its start** (his words:
+  #427 issuecomment-8037100247). Draft it with the routine on #427 and a budget for
+  the Reference block, then his plan gate by button.
+- **#425 and #420** waited for the trial, which has ended: rule both.
 - **The planning with Ben (#433) is answered** (issuecomment-8035614730): #203,
   then #192, then #191; a builder writes 6a's text, after Ben's plan gate and
   the reading rule; each planner looks back over the day every evening. **Next:**
@@ -50,21 +56,21 @@ read list is about 41,200 bytes with it.
 - **The memory floor is decided:** 7 GB for every start, builder or manager (#380
   issuecomment-8035825502). #434 (low) has PR #435, which closes #380. When it is
   merged: tell the other two planners. #379 keeps its first-reply figure.
-- **The managers' context:** both have saved past 215K, tools-builder-manager at
-  `16176d7`, tools-owner-queue-manager at `55e53b9`; neither had said that it is
-  prepared. Read Saved, then reset the one that is. Until the PR above is merged
-  Ben types `session-dispatch` in its chat after a reset.
-- **PR #424** (#389) is merged and its sweep has run on GitHub (105 deleted). Left for the planner: ADR-0020 line 206 still says that the script never deletes a
-  remote ref (F5, pull/424 issuecomment-8033948338).
+- **The resets** (Ben, #427 issuecomment-8033305564). tools-builder-manager is
+  prepared, its state at `725c90a`; tools-owner-queue-manager saved at `35e01d9`,
+  near 260K, and has not said that it is prepared: ask, then reset. Their start
+  lines: the role file, and issues/407 issuecomment-8007066865. Until PR #437 is
+  merged Ben types `session-dispatch` in each chat after a reset.
+- **ADR-0020, line 206,** still says that the script never deletes a remote ref
+  (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24; two so far.
-- **Ben's settings file:** line 73 is 120, saved at 14:10 UTC. The automatic
-  compact stays at 400,000: settled, with his reason (#405 issuecomment-8036614175),
-  never asked again. **Next:** offer the commit of that tracked file, by branch and
-  PR in its own repository, and take the count the private note names.
+- **Ben's settings file:** both numbers are right (120 and 400,000, read
+  2026-12-24) and the queue entry is gone. **Next:** offer the commit of that
+  tracked file (it shows as changed in its own repository), by branch and PR, and
+  take the count the private note names.
 - **The built-in browser stays on** (#405 issuecomment-8034981344). Never propose
-  the switch again. Its tools are set to Blocked on the Plugins page, which may
-  stop it: tell Ben.
+  the switch again. Its tools load in this session.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
@@ -90,13 +96,12 @@ read list is about 41,200 bytes with it.
      `lanes.md` to the other two planners, the proof, the PR, one document
      review and Ben's merge word. It closes #232; #401 stays open for PR
      two (who writes the queue), after #142. #430 follows it.
-- **The mod's line.** #351's PR #429 has seven blocking findings, back at its
-  builder; F3 is ruled (issues/351 issuecomment-8034763234). After its merge the
-  reading rule's PR takes `/owner role planner` out of the rule text (its F14).
-  Weigh #343's place in the order: it now holds an `Answer:` line that is
-  replaced without a word, and #142's two leftovers
-  (issuecomment-8002569138).
-  - #295: plan it again. Send the assistant the new Featured list.
+- **The mod's line.** #351 is merged (PR #429, `6491d6b`). The reading rule's PR
+  takes `/owner role planner` out of the rule text (its F14) and corrects the
+  re-key sentence in the tools manager's role file. The claim works from a typed
+  start line (#438 issuecomment-8037457489); seen at the next reset of a manager: a
+  start line alone, and a take-over. Tell each planner and manager so in one line.
+  Before #343: ask Ben its one choice, by button.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **Who clears:** the morning rule above. The restart of a cleared session by
@@ -131,9 +136,8 @@ read list is about 41,200 bytes with it.
 
 **Older items, as of 2026-11-29, still open.**
 
-2. **#351's build (high): the way in and the claim.** Brief issues/351
-   issuecomment-7256996313, with every later planner comment there. Its PR
-   closes #351, #354, #225, #345 and #395. The queue manager asks Ben's go.
+2. **#351** is done. Its PR closed or answers #354, #225, #345 and #395: check that
+   each is closed.
 3. **#368** is merged (PR #428, `64635c2`). Its rule text is in the reading
    rule's PR.
 4. **The one-writer line on the hook's file**
@@ -181,10 +185,11 @@ read list is about 41,200 bytes with it.
     since `1bbf198`, with line 168 and the table's version (the mod
     re-keys after a clear).
 12. **The one-writer line on the mod's file**
-    (`plugins/owner-queue/hooks/register.tsx`), in order: #351's build, #411, #262's mod half (held; now the session card,
-    issues/262 issuecomment-7993603602; lift when #351's PR merges), #334
-    (held), #350 (held), #185 (check its three questions of 2026-11-14
-    before its brief), #343, #344, #347 (held).
+    (`plugins/owner-queue/hooks/register.tsx`), in order (#407
+    issuecomment-8037458348): #411, #343 (moved up), #438 with #334 (one brief),
+    #262's mod half (issues/262 issuecomment-7993603602), #350, #185 (check its
+    three questions of 2026-11-14 before its brief), #344, #347. All but #411 and
+    #185 are held until their turn.
 13. **Owed:** ask dynasty whether #209 can go. **Briefs** (#192 and #203
     first, the manager can run them now): #191, #192 and #203 cite ADR-0018 and take #190's
     leftovers (issues/190 issuecomment-7244329463); #51, #52 and #53
@@ -216,12 +221,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: this session's clear; the merge word on PR #437, asked by the tools manager.
-- Coming for Ben: the merge words on #434 and #351's PR, asked by the managers;
-  those of #343 and 2027-01-04 (#300, #262); 6a's plan gate.
-- On the tools manager: PR #437, #434, #289 step 2. On the queue manager:
-  #351's PR.
-- On the dynasty planner: its read of #351's PR.
+- On Ben: this session's clear. No queue entry of this planner is open.
+- Coming for Ben: the merge words on PR #437 and PR #435, asked by the tools
+  manager; #411's go, asked by the queue manager; 2027-01-04 (#300, #262).
+- On the tools manager: PR #437, PR #435, #289 step 2.
 
 ### Peers
 
@@ -246,15 +249,11 @@ across a clear; the other managers are in the app's session list.
   role, split by model; clears, compacts and replies per role per
   day); then one button to Ben on the model only (#405).
 - 2027-01-04: #426 with the count: the restart after a clear, by button.
-- 2027-01-04: Ben's answer to that count goes into the rule and the alarm in
-  one PR, with #425's four findings (held until then).
-- 2027-01-04: with #425, whether the hook refuses new work past 275K; count typed
-  compacts, resets and app compacts apart (#405 issuecomment-8036603942).
+- 2027-01-04: count planner resets, typed compacts and app compacts apart, and
+  split at 2026-12-24, the day the trial ended (#405 issuecomment-8036603942).
 - 2027-01-04: also the 215K line of #391, from the same run, split at the
   day the new rule starts; builders counted too (#402 is merged).
   Then lift #403.
-- When #351's PR merges: lift #262's mod half, then #334 after it; send each planner and
-  manager the one line its brief names.
 - When #289 step 2's PR merges: lift #200.
 - When #295's PR merges: tell the dynasty planner (Next 16).
 - When a head of a one-writer line changes: send the assistant the new
@@ -262,6 +261,11 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben: clears only, no planned compact; the automatic one stays at
+  400,000 (#405 issuecomment-8037098998). The planner: it goes into PR #437
+  (pull/437 issuecomment-8037326299).
+- 2026-12-24, the planner: #438 is medium, with #334; #343 moves up (#407
+  issuecomment-8037458348).
 - 2026-12-24, Ben: the automatic compact stays at 400,000, a margin for a session
   that saves too late (#405 issuecomment-8036614175). The planner: past 275K a
   manager goes to its planner, not to Ben (issuecomment-8036603942).
