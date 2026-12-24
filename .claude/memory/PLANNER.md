@@ -17,9 +17,9 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 15:14 UTC, by session aa1d9f27-789e-46c7-a272-6eccf14954c3.
+2026-12-24, 15:17 UTC, by session aa1d9f27-789e-46c7-a272-6eccf14954c3.
 Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 293 lines and 17965 bytes (budget 300 / 18,000); the
+The Current block is 293 lines and 17932 bytes (budget 300 / 18,000); the
 read list is about 41,200 bytes with it. This session passed 215K in its first
 turn: 83K at its first reply, the rest its start-up reads and PR #437's text.
 
@@ -58,8 +58,8 @@ turn: 83K at its first reply, the rest its start-up reads and PR #437's text.
   merged: tell the other two planners. #379 keeps its first-reply figure.
 - **The resets** (Ben, #427 issuecomment-8033305564). tools-builder-manager:
   Ben cleared it on 2026-12-24, about 15:10 UTC; it works on #435, then #437.
-  tools-owner-queue-manager (near 260K) was asked to prepare and to send its head:
-  then reset it. Its start line: issues/407 issuecomment-8007066865. Until PR #437 is
+  tools-owner-queue-manager is cleared too: no reset is due. Its start line:
+  issues/407 issuecomment-8007066865. Until PR #437 is
   merged Ben types `session-dispatch` in each chat after a reset.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
@@ -96,12 +96,12 @@ turn: 83K at its first reply, the rest its start-up reads and PR #437's text.
      `lanes.md` to the other two planners, the proof, the PR, one document
      review and Ben's merge word. It closes #232; #401 stays open for PR
      two (who writes the queue), after #142. #430 follows it.
-- **The mod's line.** #351 is merged (PR #429, `6491d6b`). The reading rule's PR
-  takes `/owner role planner` out of the rule text (its F14) and corrects the
-  re-key sentence in the tools manager's role file. The claim works from a typed
-  start line (#438 issuecomment-8037457489); seen at the next reset of a manager: a
-  start line alone, and a take-over. Tell each planner and manager so in one line.
-  Before #343: ask Ben its one choice, by button.
+- **The mod's line. First: rule #439** (tier, place) and where the F3 note of PR
+  #423 goes (#411, last comment): the queue manager waits for the order. #351 is
+  merged (PR #429). The reading rule's PR takes `/owner role planner` out of the
+  rule text (its F14) and corrects the re-key sentence in the tools manager's role
+  file. The claim works live, by #439: tell each planner and manager so in one
+  line. Before #343: ask Ben its one choice, by button.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **Who clears:** the morning rule above. The restart of a cleared session by
