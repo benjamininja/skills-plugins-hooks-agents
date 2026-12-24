@@ -21,40 +21,44 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, by session b0feea44-6a3a-4055-bb5d-e15bdb9ae48d, named
-**tools-owner-queue-manager**, after PR #429's closeout, near 260K tokens.
-Compacts since the last clear: 0; the boundary after a compact is a clear.
-Ben ran `session-dispatch` in this session.
-Sizes: this block 143 lines, 7233 bytes (budget 300 / 18,000); the read list
-38132 bytes at the last prep.
+2026-12-24, by session ffe83552-7e26-4ed1-a6a5-18b873a6f86b, named
+**tools-owner-queue-manager**, at about 217K tokens: the whole prep, for a
+clear. Compacts since the last clear: 0. Ben has not run `session-dispatch`
+in this session, so it dispatched and merged nothing.
+Sizes: this block 155 lines, 8029 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`6491d6b` (PR #429). `main`'s CI there was green (run 51609056438).
+`6491d6b` (PR #429). `main`'s CI there was green.
 
 ### Next
 
-1. **The live check of #351,** merged as PR #429: one new desktop role
-   session's prompt says that it is tracked (the mod's 0.14.0 loads only in a
-   new session, so this manager's own next clear can show it). Record it on
-   issue 351. The restart after a clear is #426, the planner's.
-2. **#438,** the six advisories left by PR #429's review: `Tier: unset`, the
-   planner sets the tier and the place in the line.
-3. **#411** (medium) is next in the line: it needs Ben's go by button here
-   and a brief. Then **#262**'s half in the mod (held), then **#334**
-   (issues/351 issuecomment-8005392106).
-4. **#350, #185, #343, #344, #347,** in that order; all but #185
-   carry `held`. Two narrow leftovers of PR #415 are on #343
-   (issuecomment-8002569138), for its item 2.
-5. **`/owner role planner`:** read the mod's store again for the three
-   planners, which have been cleared since the last read. Again after each
-   clear, until #351.
-6. Not ordered: #147, #202, #226, #229, #234.
-7. **The next prep is at 215K tokens,** cleared by 250K.
+1. **#439,** the defect the live check of #351 found: after a claim by start
+   line the prompt never says that the session holds the role. Read its
+   labels and the last comment of #407 for the tier and the place. This
+   manager's advice: before #411.
+2. **#411** (medium, `venv: light`) is first in the planner's line of today
+   (issues/407 issuecomment-8037458348). Left: the brief as a comment on the
+   ticket, the dry run, then Ben's go by button here. The brief takes in F13,
+   F14, F17, F20 and F21, the planner's direction (the ticket's second
+   comment), and the F3 note of PR #423 if the planner keeps it there.
+3. **#343** (held): Ben's choice comes first, and the planner asks it. Two
+   leftovers of PR #415 are on it (issuecomment-8002569138).
+4. **#438 with #334,** one brief (held); the rulings per point are in
+   issues/438 issuecomment-8037457489.
+5. Then **#262**'s half in the mod, **#350, #185, #344, #347.** The `held`
+   labels stay until each one's turn.
+6. **The rest of the live check of #351:** a take-over of an earlier
+   session's record. This session's own clear shows it: the new session's
+   record is there, and this session's record says `ended`. Record it on
+   issue 351.
+7. Not ordered: #147, #202, #226, #229, #234.
 
 ### Waiting
 
-- On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner: the tier and the place of #438; the rule text for "CI for
+- On Ben: nothing in the queue. In chat: the clear; then, in the new
+  session, `session-dispatch`, and the go for the first ticket.
+- On the planner: the tier and the place of #439, and whether the F3 note
+  stays in #411 (asked by message, 2026-12-24); the rule text for "CI for
   good" (issues/368 issuecomment-7997624638).
 
 ### In flight
@@ -84,7 +88,9 @@ dynasty project's managers, beside dff-builder-manager), personal-assistant,
 recovery-and-research. The general manager and dff-planner were sent this
 session's queue id on 2026-12-24; tools-planner has it from this session's
 report. After a clear, send them the new one. The general manager's id since
-its clear today: 31d28da9-ae43-4341-94f2-58724f1c64bc.
+its clear today: 836de11e-d050-473b-98da-2c2a97d8f2e9. Its next planned merge
+is PR #435, which touches no file of this lane; PR #437 is the planner's
+rule text.
 
 ### Reads and checks due
 
@@ -96,6 +102,12 @@ its clear today: 31d28da9-ae43-4341-94f2-58724f1c64bc.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, the planner: the line after #351 is #411, #343, #438 with #334,
+  #262's mod half, #350, #185, #344, #347 (issues/407
+  issuecomment-8037458348); #438 is medium, points 4 and 5 need no code
+  (issues/438 issuecomment-8037457489).
+- 2026-12-24, this manager: the live check of #351, the claim works and the
+  prompt line does not (issues/351 issuecomment-8037488631, #439).
 - 2026-12-24, Ben by button here: PR #429 merged at `7def7de` (`6491d6b`;
   re-proof in pull/429 issuecomment-8036826203).
 - 2026-12-24, the planner: F3 of PR #429 is (a): a role held with no branch
