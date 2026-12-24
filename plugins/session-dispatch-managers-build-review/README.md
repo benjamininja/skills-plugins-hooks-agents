@@ -18,7 +18,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
 | `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
-| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 215,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
+| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 215,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact, and gives a compact's keep text (what the compact must keep) to each. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
 | `skills/session-dispatch` | The manager's procedures that change things: dispatch, merging a builder's PR, closeout. Manual only (`disable-model-invocation: true`): the owner invokes it in a manager's session. |
 | `templates/` | Blank files for a new project: three role files and the code reviewer agent, the config, the queue file, the project rules file, two state files, three example settings files, an example profiles file, a brief and a gap ticket. |
@@ -541,7 +541,9 @@ alone, which would give 235,000 and 255,000, does not decide when it comes.
 `Stop` follows the same marks and the same 20,000 step as the other events. The
 text past 275,000 comes at the first event after the firm text at which the
 size is 275,000 or more and has grown 20,000 past the last mark, so it can come
-up to 20,000 later.
+up to 20,000 later. A session whose first reading past 250,000 is already
+275,000 or more gets the text past 275,000 at once, and the firm text does not
+come.
 
 **Has it compacted?** Yes when its transcript holds a raw
 `"subtype":"compact_boundary"` record anywhere (a clear starts a new

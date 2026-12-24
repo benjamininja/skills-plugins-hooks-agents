@@ -1221,6 +1221,13 @@ def test_stop_not_compacted_follows_the_step_through_the_firm_and_the_late_text(
     assert f"past {LATE}, the size its clear should come before" in reason
 
 
+def test_stop_past_late_but_under_one_step_from_the_last_mark_stays_silent(env):
+    role_transcript(env.transcript, at(LATE - 1))
+    assert out(env.run("Stop"))
+    role_transcript(env.transcript, at(LATE + STEP - 2))
+    assert_silent(env.run("Stop"))
+
+
 def test_stop_with_less_than_one_step_of_growth_stays_silent(env):
     role_transcript(env.transcript, at(LIMIT))
     assert out(env.run("Stop"))
