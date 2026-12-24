@@ -1479,6 +1479,8 @@ TIMED = {
     "a message of 3,000 and a push": f"git commit -m '{words(3000)}' && git push origin feat",
     "a message of 20,000 and a push": f"git commit -m '{words(20_000)}' && git push origin feat",
     "5,000 quoted words and a push": "git commit -m " + "'a' " * 5000 + "&& git push origin feat",
+    "30 git segments of 1,990": " && ".join([f"git log -1 --grep '{words(1_973)}'"] * 30),
+    "one segment of 20,000, a push at its end": f"echo {words(19_973)} git push origin feat",
 }
 FLOORS = {"bash that only exits": "exit 0", "bash with one empty awk": "awk 'BEGIN {}'"}
 
