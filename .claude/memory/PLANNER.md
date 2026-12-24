@@ -10,34 +10,38 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, prepared for a clear. Read "Since the rebuild"
+Last state-back: 2026-12-24, at the end of the day. Read "Since the rebuild"
 under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 19:12 UTC, by session f76da8f7-099c-4220-82ef-5202ac0661a3 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear.
-Compacts since its last clear: 0. The alarm spoke at 220K, in its first working turn.
-The Current block is 246 lines and 15567 bytes (budget 300 / 18,000); the read list is
-about 39.8K bytes with it.
+2026-12-24, about 20:10 UTC, by session 768a4c92-cd87-4e5d-8d54-ef1c5287cdc3 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Ben ends the day without a clear**
+(his word at about 20:13 UTC): each session finishes the work in hand, and #449 is to be merged today. Compacts since its last clear: 0. The alarm spoke at 221K, in its first working turn.
+The Current block is 245 lines and 15655 bytes (budget 300 / 18,000); the read list is
+about 40K bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First, and the tools side's focal point (Ben, 2026-12-24): #405, context and tokens.** Its
-  body is the record now, corrected figure by figure. Ben gave no go on a limit: independent
-  research first, and no vendor claim as proof (issuecomment-8043303581). **Next, in order:**
-  1. The two reports named under Waiting: check the figures they turn on, take out what may not
-     be public, post each on #405, and put who ran each test into the body.
-  2. Ask Ben by button about the smaller start alone. On his yes the deny lists are a hand step
-     for him, each file in full (names: item 2, lever 1, issuecomment-8041837134; the tools file
-     keeps the six rules it has; dynasty and Dugout have no such file yet). They bind every
-     session opened in that folder, his own chats included.
-  3. Then the limit, or our own test of Opus 5.6, by button, on the independent evidence.
-  4. The cut list and the shorter save go into #404's text PR, through its plan gate.
+- **First (Ben, 2026-12-24): #405 is decided. Carry it out.** His three answers and the factors:
+  issuecomment-8044464758. The two reports: issuecomment-8043930087, issuecomment-8044076985. In order:
+  1. **#404's text PR, "Competence first":** its plan gate has passed (#404 issuecomment-8044465270).
+     **Next:** the short core and the step files of `session-rules`, the read lists and
+     `PROJECT-RULES.md` by role. The branch starts from `main` after #449's PR has merged, since both
+     change the same files. A subagent drafts the text from a brief, so that it does not fill this
+     chat. The approved reading-rule text (#404 issuecomment-8005955263) goes in. Then the exam of
+     old start against new, one document review, and Ben's merge word.
+  2. **The save script's ticket** (medium, a builder), from the same comment: file it.
+  3. **#449** (low): the save at 300,000 for every session, with ADR-0022. Sent to
+     tools-builder-manager at about 20:05 UTC. After its merge: the memory notes that name 215K.
+  4. **The deny lists, by Ben's hand:** he has the three commands in chat. At the next start in each
+     folder post the first reply's size on #405 (tools stood at 83,700 to 85,300). Once he has run
+     them, one line each to dff-planner and dugout-standard-planner: those lists keep pages, chat
+     drawings and file previews.
   5. Close or mark the older tickets by the table in issuecomment-8041184175.
   No other planning work goes before this. A manager's question is still answered.
 - **#417: PR #444 is merged** (`450681c`). Count the starts that Ben types, on #417: one of ten so
@@ -45,11 +49,9 @@ about 39.8K bytes with it.
   so is ruled with #443.
 - **Tiers owed:** #447 (`tools/reproof.py` loses a failing test's name) and #448 (eight advisory
   points of PR #440): tier, milestone, and #448's place in the mod's one-writer line.
-- **PR #445 (#436):** ruled (pull/445, the planner's comment of 2026-12-24). By Ben's hand
-  after it, with the two lines of #404: the `--delete-branch` lines of his preferences
-  file, and a deny rule for that flag in the managers' settings (its F6).
-- **PR #446 (#425)** is with the tools manager; the planner reads it when asked. Until PR #445
-  is merged: merge without `--delete-branch`.
+- **PR #445 (#436) is merged.** By Ben's hand after it, with the two lines of #404: the
+  `--delete-branch` lines of his preferences file, and a deny rule for that flag in the
+  managers' settings (its F6).
 - **Ben asks for a daily review of what each role reads at its start** (his words:
   #427 issuecomment-8037100247). Draft it with the routine on #427 and a budget for
   the Reference block, then his plan gate by button.
@@ -62,8 +64,8 @@ about 39.8K bytes with it.
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **Resets.** None is owed: this planner reset tools-builder-manager at 19:12 UTC (state 15842c7), and
-  tools-owner-queue-manager is at work since about 19:00 UTC. PR #440 and #446 are merged.
+- **Resets.** None is owed: tools-builder-manager was reset at 19:12 UTC and tools-owner-queue-manager
+  at about 19:20 UTC (from 833cb7c). Both are at work.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file:** dotclaude PR #21 is merged. Since then it holds one change that is not
@@ -94,9 +96,8 @@ about 39.8K bytes with it.
      `lanes.md` to the other two planners, the proof, the PR, one document
      review and Ben's merge word. It closes #232; #401 stays open for PR
      two (who writes the queue), after #142. #430 follows it.
-- **The mod's line:** PR #440 (#439) has one builder round left, by the ruling of
-  issuecomment-8039876443; then #443 (a start line sent by another session claims
-  nothing; needs Ben's go), then #411, with the queue manager. The
+- **The mod's line:** PR #440 is merged; #443 is with the queue manager (Ben's go is given), then
+  #411. The
   reading rule's PR takes `/owner role planner` out of the rule text (F14 of PR
   #429) and corrects the re-key sentence in the tools manager's role file. Before
   #343: ask Ben its one choice, by button.
@@ -201,17 +202,11 @@ about 39.8K bytes with it.
 
 ### Waiting
 
-- On Ben: this session's clear. No queue entry of this planner is open.
-- **On two subagents of this planner,** started at 18:49 and 18:56 UTC. A clear that Ben types leaves
-  them running, and their reports come to the next session. (a) The start-up reads item by item,
-  and the save's requests. (b) Independent evidence on 100,000 to 400,000 tokens, with a test design
-  of our own. Some of their shell calls were refused after 18:58 UTC: run again only what a report
-  says is missing (issuecomment-8043303581).
-- Coming for Ben: the buttons on #405 (Next, First); the merge words on PR #446, #445 and #442, from
-  the tools manager; the merge word on PR #440 and the go for #443, from the queue manager;
-  2027-01-04 (#300, #262).
-- On the tools manager: PR #442 (#289), PR #445 (#436), PR #446 (#425). On the queue
-  manager: PR #440, #443, #411.
+- On Ben: the three deny-list commands (Next, First, 4), and today the merge word on #449's PR, in the
+  tools manager's chat. No queue entry of this planner is open. No subagent of this planner is running.
+- Coming for Ben: the merge words on #449's PR and PR #442, from the tools manager; on #443's PR, from
+  the queue manager; 2027-01-04 (#300, #262, #405).
+- On the tools manager: #449, PR #442 (#289). On the queue manager: #443, #411.
 
 ### Peers
 
@@ -238,6 +233,9 @@ across a clear; the other managers are in the app's session list.
   2026-12-21 to 2027-01-04; post on #262 beside #258's baseline (by
   role, split by model; clears, compacts and replies per role per
   day); then one button to Ben on the model only (#405).
+- 2027-01-04: the first count for ADR-0022 (#449): self-found mistakes per 100 requests from
+  215,000 to 300,000 against 100,000 to 215,000 in the same sessions, by role; a planners' answer
+  needs until about the end of January.
 - 2027-01-04: #426 with the count: the restart after a clear, by button.
 - 2027-01-04: count planner resets, typed compacts and app compacts apart, and
   split at 2026-12-24, the day the trial ended (#405 issuecomment-8036603942).
@@ -253,8 +251,9 @@ across a clear; the other managers are in the app's session list.
 
 State PR #441 is merged (`500a008`, 2026-12-24).
 
-- 2026-12-24, Ben, typed at a button: no change of the save limit and no trial before independent
-  research; a vendor's claim is no proof of quality (#405 issuecomment-8043303581).
+- 2026-12-24, Ben by button: the save at 300,000 for all as a test, with its evidence and factors in
+  an ADR; the deny lists, with pages kept in dynasty; "Competence first" for the start-up reads
+  (#405 issuecomment-8044464758). It replaces his answer of the same day to wait for research.
 - 2026-12-24, Ben, typed: #405 is the focal point of the tools side (#405, "Ben's words").
 - 2026-12-24, Ben by button: the chat `tools-planner` stays the planner's, after the queue
   manager's start line was typed in it (#417 issuecomment-8042783185).
