@@ -12,7 +12,7 @@ this file is state. History is git's.
 3a641822-5a2b-4a33-bfbb-b2eec6f2a89d, named **tools-builder-manager**.
 Ben invoked `session-dispatch` here after the clear. Compacts since the
 last clear: 0. The start line came as a message from the planner (#405,
-#427). Sizes: this block 192 lines and 10242 bytes (budget 300 / 18,000).
+#427). Sizes: this block 194 lines and 10331 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `742f659` (session-dispatch plugin 0.9.6). Start check (role file,
@@ -83,9 +83,6 @@ closeout pull (#407 has the rules).
   reviewer-limits text (issues/363 issuecomment-7259067509). Until that
   merges, a ticket read by a reviewer is recorded as a stray and holds no
   merge.
-- On dff-planner: which dynasty manager gets the pull notices, now that
-  dff-app-manager and dff-etl-manager run beside an idle
-  dff-builder-manager (asked by message, 2026-12-23).
 - On the builders: each messages the manager by its name,
   tools-builder-manager.
 
@@ -120,6 +117,11 @@ fd7f844c-7667-4519-a07a-131386d782cf since its last clear), dff-planner,
 dff-builder-manager, dff-app-manager, dff-etl-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
+
+**Pull notices to dynasty** (dff-planner's answer, 2026-12-24): to
+dff-builder-manager alone. A pull that changes something under running
+builders (the dispatch or closeout script, a hook, a settings file; PR
+#424 is one) goes to dff-etl-manager and dff-app-manager too.
 
 ### Reads and checks due
 
