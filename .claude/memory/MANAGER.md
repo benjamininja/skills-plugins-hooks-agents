@@ -8,19 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 09:30 local time, by session
-836de11e-d050-473b-98da-2c2a97d8f2e9, named **tools-builder-manager**,
-at its prep for **a clear**, at about 235K tokens. Compacts since the last
-clear: 0. Ben typed `session-dispatch` in this chat on 2026-12-24; until
-PR #437 is live it is typed again after a clear. After the clear the new
-queue id goes to dff-builder-manager, dff-planner, tools-planner and
-tools-owner-queue-manager. No queue entry names this session. Sizes of
-this block: 214 lines and 11867 bytes (budget 300 / 18,000); the read
-list with it: 39234 bytes.
+2026-12-24, about 10:15 local time, by session
+a70639e0-f16b-42f4-a2ec-501b60774e8b, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps).
+**Prepared for its reset,** at about 225K tokens. Compacts since the last
+clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-24** and has
+not taken it back: after a reset by the planner under Peers the word carries
+over (`references/reset.md` of `session-rules`); after any other clear he
+types it again. No queue entry names this session. Sizes of this block:
+223 lines and 12374 bytes (budget 300 / 18,000); the read list with it:
+39705 bytes.
 
-`origin/main`, the main checkout and the live clone are level at
-`71d6bae` (PR #435); CI on `main` passed there (run 51613715130). The
-hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main`, the main checkout and the live clone are level at `e9cc889`
+(PR #437). CI on `main` passed there (run 51620264351). The hand-over is
+recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -31,49 +32,47 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **PR #437, the reset rule:** reviewed at `560a53e`, no blocking finding,
-   seven advisories (pull/437 issuecomment-8037649970). It now conflicts
-   with `main`: the planner was asked on 2026-12-24 to take `main` in, name
-   a version above 0.9.10 and fix F1 to F6 in the same push. Next: at the
-   new head read its diff against `560a53e`, CI and hygiene, post the
-   re-proof, no second review; then Ben's merge word. Above the button go:
-   the `session-dispatch` word carries over a reset by the manager's own
-   planner (F4: for trial dispatches and merges on Green it is the only
-   word needed); the trial of one compact ends, clears only.
-   Then **#203**, then **#192** (issues/433 issuecomment-8035614730); the
-   planner's briefs are still to come. **#389** and **#436** hold the text
-   for the merge flag; #436 waits on Ben's answer to the planner.
-2. **#289, step 2** (high): the builder is resumed from its plan
+1. **At the start after this reset:** check the three conditions for the
+   `session-dispatch` word (the day in Saved, the sender's app id against
+   Peers, the whole `SKILL.md` of `session-dispatch` read as a file). Note on
+   #427 whether the first reset under PR #437 worked. The new queue id goes to
+   dff-builder-manager, dff-planner, tools-planner and
+   tools-owner-queue-manager.
+2. **#203** (low), then **#192** (medium) (issues/433
+   issuecomment-8035614730): the planner's briefs are still to come. #203 may
+   go under the trial of #300; #192 needs Ben's go.
+3. **#289, step 2** (high): the builder is resumed from its plan
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
    file with `--guard-baseline`, and the timing rows on a busy machine.
    Two review passes. Ben's merge word. Pushed: the switch at `66e604d`,
-   route 1 at `240adc3`, and `f9773a7` after it (not read yet).
-3. **#420 stays open** for one record: an automatic compact whose summary
-   follows the Keep text. The planner was asked on 2026-12-24 whether it
-   closes without it; the answer comes on the ticket.
-4. **#425** is tier low, held until Ben's answer to the count of
-   2027-01-04. Nothing to do now.
-5. **#400's desktop check:** the role half is met (issues/400
+   route 1 at `240adc3`, route 3 at `f9773a7` (not read yet). If it says it
+   ended at 215K, a fresh builder goes on from its branch, on the same go
+   (`session-dispatch`, `references/dispatch.md`, "Follow up").
+4. **#436** (low, held) waits on Ben's answer to the planner: who removes a
+   role's own merged worktree and branch. `reset-404` (PR #437, merged) is one.
+   Until its text and #389's are built: merge without `--delete-branch`.
+5. **#425** (low, held): the trial it waited for has ended; the planner
+   rules it.
+6. **#400's desktop check:** the role half is met (issues/400
    issuecomment-7998815280). A builder's `Stop` and `SessionStart` are still
    to be seen.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    real edit of a root memory file in any session, read whether the hook's
    reminder printed, and note it on #241.
-7. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
+8. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
    words: issues/378 issuecomment-7992572492 and Decided, 2026-12-24).
-8. #240's live check. #366, #404 and #405 are the planner's.
-9. **#416's second live check** is owed, though the merge closed the
-   ticket: one subagent batch read for `agent_id` (pull/419
-   issuecomment-8002786306). The first is met (issues/416
-   issuecomment-8037826626).
+9. #240's live check. #366, #404 and #405 are the planner's.
+10. **#416's second live check** is owed, though the merge closed the
+    ticket: one subagent batch read for `agent_id` (pull/419
+    issuecomment-8002786306). The first is met (issues/416
+    issuecomment-8037826626).
 
 ### Waiting
 
-- On Ben: nothing. The queue is empty; its last entry, the two numbers in
-  the user settings file, was removed on 2026-12-24 (record on #405).
-- On the planner: PR #437's new head, #420's answer, and the daily packet
-  review Ben asked for (issues/427 issuecomment-8037100247).
+- On Ben: nothing. The queue is empty (read 2026-12-24).
+- On the planner: the briefs of #203 and #192, #425's ruling, and the daily
+  packet review Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: F5 of PR #424, ADR-0020 line 206 (sent 2026-12-24); the
   merge line's fix (#436).
 - On the planner: #363's text PR (ruled in issues/363
@@ -90,11 +89,9 @@ closeout pull (#407 has the rules).
 - **t289-starts,** #289, high, branch `worktree-t289-starts` at `f9773a7`,
   session 5de0bbdd-5ee8-4a66-8b11-d7a054541590: running.
 
-Worktrees: the state branches, `lanes-401`, `reset-404` and
-`t289-starts`. count of worktrees: open PR 1; refused for another reason 5;
-all else 0. count of loose branches: 0. On GitHub no branch is left
-without a purpose; the sweep of 2026-12-24 also took the lane's merged
-`worktree-t351-claim`.
+No PR of this manager's is open. Worktrees: the state branches, `lanes-401`,
+`t289-starts`, the lane's `t439-role-line`, and `reset-404`, which is merged and
+the planner's (Next 4). The last sweep was on 2026-12-24, before PR #437.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241, #353, #420, #368 and #434, all merged. None went wrong. The first
@@ -102,13 +99,22 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
 
-Found by title in the app's session list at the send (issues/356
-issuecomment-7259643554): tools-planner,
-tools-owner-queue-manager (the lane, #407; queue id
-ffe83552-7e26-4ed1-a6a5-18b873a6f86b since its last clear), dff-planner,
-dff-builder-manager, dff-app-manager, dff-etl-manager, dugout-standard-planner,
-dugout-standard-app-manager, dugout-standard-docs-manager,
-personal-assistant, recovery-and-research.
+The app's own ids, which a clear keeps (read from the app's session list on
+2026-12-24). A message goes to the id. A queue id is another one, and a clear
+renews it.
+
+- **tools-planner, this manager's planner:**
+  `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
+- tools-owner-queue-manager (the lane, #407):
+  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`
+- dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
+- dff-builder-manager: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
+- dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
+- dff-etl-manager: `local_8fe6efef-9e47-4026-9cf5-86c94975fbf0`
+- dugout-standard-planner: `local_c7832ab2-0100-4f84-8ce1-b1984368d05a`
+- dugout-standard-app-manager: `local_eb4ff6b3-19b3-4dda-98c5-f2310cb8c6e8`
+- dugout-standard-docs-manager: `local_e60bd92c-75b3-4555-8020-f152fbc1ae9b`
+- personal-assistant: `local_28031f8d-7a44-45fd-be03-942abadaed2a`
 
 **Pull notices to dynasty** (dff-planner's answer, 2026-12-24): to
 dff-builder-manager alone. A pull that changes something under running
@@ -143,6 +149,9 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here: PR #437 merged at `5544403` (`e9cc889`;
+  pull/437 issuecomment-8038757627), the two things the carried word alone
+  allows named above the button.
 - 2026-12-24, Ben by button here: PR #435 merged at `e8ced80` (`71d6bae`;
   pull/435 issuecomment-8037707281).
 - 2026-12-24, Ben by button here: clears only, no planned compact; the
