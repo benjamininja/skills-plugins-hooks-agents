@@ -23,7 +23,8 @@ every other branch alone. A branch is deleted only when all of these hold:
 1. no worktree holds it, the main checkout included, by
    `git worktree list --porcelain` read in the same run (and read again
    right before the deletes);
-2. it is not the main branch (read from refs/remotes/origin/HEAD);
+2. it is not the main branch (read from refs/remotes/origin/HEAD) and does not
+   start with `state/`;
 3. it is merged, by the same test as a builder's branch below: its tip is the
    head of a PR merged into the main branch or an ancestor of one, or its tip
    is an ancestor of the remote main branch and so holds no commit of its
@@ -836,13 +837,14 @@ def branch_count_line(counts):
 
 
 def loose_branches(project):
-    """(names, error): local branches no worktree holds, the main branch left out."""
+    """(names, error): local branches no worktree holds, the main branch and state/ left out."""
     code, out, err = git(project.main, "for-each-ref", "--format=%(refname)", "refs/heads/")
     if code != 0:
         return None, "git for-each-ref failed: " + (err.strip() or "exit %d" % code)
     held = {w["branch"] for w in project.worktrees if w["branch"]}
     names = [line[len("refs/heads/"):] for line in out.split("\n") if line.startswith("refs/heads/")]
-    return [b for b in names if b and b not in held and b != project.main_branch], None
+    return [b for b in names if b and b not in held and b != project.main_branch
+            and not b.startswith("state/")], None
 
 
 def branch_verdict(project, branch, tip=None):

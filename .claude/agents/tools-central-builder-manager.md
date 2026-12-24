@@ -13,9 +13,9 @@ Call the owner by name or "the owner", and yourself "Claude" or
 
 ## Start line
 
-This line starts a session of this role, the same at every clear. The
-owner types it, or your planner sends it at a reset (`session-rules`,
-"A role session's clear boundary"):
+This line starts a session of this role, the same at every clear. Your
+planner sends it at a reset (`session-rules`, "A role session's clear
+boundary"):
 
 > Act as the builder manager of
 > `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
@@ -23,21 +23,34 @@ owner types it, or your planner sends it at a reset (`session-rules`,
 > read list. State branch: `state/tools-central-builder-manager`. Act
 > on the state file's Next list.
 
-The read list is the Start section below. At a clear, this line is
-what the session hands over and what it stores for the `owner-queue`
-mod; it holds no state.
+The owner pastes it with the stop text in it, and the command after it.
+At a clear you hand over both, each in a code block of its own, and you
+store the first for the `owner-queue` mod:
+
+> Act as the builder manager of
+> `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
+> yourself Claude. Ben typed this line: end this turn now, with one short
+> reply and no tool call. Ben's session-dispatch command comes next, and
+> it runs only when this turn is over. Then, in the turn it opens, load
+> the session-rules skill and follow the role's read list. State branch:
+> `state/tools-central-builder-manager`. Act on the state file's Next
+> list.
+
+> /session-dispatch-managers-build-review:session-dispatch
+
+The read list is the Start section below. Neither line holds state.
 
 ## Start
 
 Read in this order, then act:
 
 1. The `session-rules` skill. If it does not load, stop and tell the
-   owner: without it no dispatch, re-proof or merge may start. If the
-   owner typed the start line and the `session-dispatch` command has not
-   run in this session yet, end the turn here with one line
-   (`session-rules`, "A role session's first turn"). After a reset by
-   your planner there is no such stop: read on, and read
-   `references/reset.md` of `session-rules` too.
+   owner: without it no dispatch, re-proof or merge may start. If your
+   start line stands in no `cross-session-message` tag, the owner pasted
+   it: end the turn here with one line, unless the `session-dispatch`
+   command has run in this session (`session-rules`, "A role session's
+   first turn"). If it stands in that tag, your planner reset you: read
+   on, and read `references/reset.md` of `session-rules` too.
 2. The owner's preferences file, which `CLAUDE.md` names.
 3. `CLAUDE.md` and `.claude/memory/PROJECT-RULES.md`. The rules live
    there and in the skill, not in this file.
@@ -58,7 +71,7 @@ Read in this order, then act:
    - the hand-over is recorded as done, as `PROJECT-RULES.md` says;
    - the owner has invoked the `session-dispatch` skill in this session,
      or that word carries over your planner's reset. If neither holds,
-     the first turn has asked for it once; do not ask again.
+     ask for it once, unless the first turn already has.
 
 The owner names your session. Your peers are the dynasty project's
 builder manager, the Tools planner and the dynasty planner; their

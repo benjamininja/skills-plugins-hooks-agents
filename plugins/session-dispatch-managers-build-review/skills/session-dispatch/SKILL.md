@@ -126,11 +126,13 @@ the code review and keeps the owner's word ("Merging on Green" of
 ## Closeout
 
 Only for a builder this session dispatched, only when it has stopped,
-and in the order of `references/dispatch.md`. Right after the merge, as
+or for the worktree of a planner's or a manager's own PR this session
+merged on the owner's word, and in the order of `references/dispatch.md`.
+Right after the merge, as
 one step with no separate word from the owner, the manager runs
-`scripts/closeout.py` for that builder: a dry run, then the same line
+`scripts/closeout.py` for that builder or worktree: a dry run, then the same line
 with `--apply`. The script alone removes the worktree and deletes the
 branch, and only when they hold nothing unmerged or uncommitted.
 Anything it refuses is listed for the owner and left where it is.
-Nothing else is deleted: not another session's branch or worktree, and
-nothing the owner has not named.
+Nothing else is deleted: not another session's branch or worktree, a
+`state/` branch or its worktree, and nothing the owner has not named.

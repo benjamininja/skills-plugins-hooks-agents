@@ -1514,6 +1514,13 @@ def test_remote_state_branch_is_never_deleted(proj, capsys):
     assert on_origin(proj, "state/planner") and "remote branch state/planner deleted" not in out
 
 
+def test_local_state_branch_is_never_swept(proj, capsys):
+    merged_loose(proj, "state/planner", 41)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert has_branch(proj, "state/planner"), out
+    assert "state/planner" not in out.split("count of remote branches")[0]
+
+
 def test_remote_branch_with_an_open_pr_is_kept(proj, capsys):
     tip = loose(proj, "feat-x")
     push(proj, "feat-x")
