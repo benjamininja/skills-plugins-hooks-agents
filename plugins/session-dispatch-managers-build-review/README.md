@@ -527,7 +527,7 @@ bash, which Claude Code on Windows already needs (Git Bash).
 |---|---|---|---|
 | `UserPromptSubmit` | context at or past 215,000 tokens | the size, and whether it has compacted since its last clear. Finish the current step, take no new work, prepare for a clear as `session-rules` says ("A role session's clear boundary") | the size, and whether it has compacted. Finish this step, commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch |
 | `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
-| `Stop` | the same, and `stop_hook_active` is false | the same, as the reason to continue the turn once | the same |
+| `Stop` | the same, and `stop_hook_active` is false | the same, as the reason of a block, on the same marks and step as the other events | the same |
 | `PreCompact`, no matcher | before every compact, typed or automatic | what to keep: the role and its start line, the session id, the state file and last pushed commit, the owner's decisions in his own words, open questions, waits, background tasks, the step in hand. Printed as plain output, which the hooks page says becomes the compact's instructions. Nothing when the typed compact carries instructions of its own | what to keep: the ticket, branch, done condition and proof command, what is pushed, decisions and refused calls, the step in hand. Same rule for typed instructions |
 | `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; a compact the owner did not ask for is a fault: save, note it, and hand over for the clear | read your ticket's last state-back comment and your branch's log first; then save, tell your manager and end the turn |
 
@@ -537,8 +537,10 @@ come before. The hand-over is the one `session-rules` names: a manager to its
 planner, which resets it, any other session to the owner. The firm text
 has a mark of its own, so the 20,000 step
 alone, which would give 235,000 and 255,000, does not decide when it comes.
-At `Stop`, a session that has not compacted gets the 215,000 text once and
-then waits for the firm one, so a finished session is not held open.
+`Stop` follows the same marks and the same 20,000 step as the other events. The
+text past 275,000 comes at the first event after the firm text at which the
+size is 275,000 or more and has grown 20,000 past the last mark, so it can come
+up to 20,000 later.
 
 **Has it compacted?** Yes when its transcript holds a raw
 `"subtype":"compact_boundary"` record anywhere (a clear starts a new
