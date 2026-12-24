@@ -19,8 +19,11 @@ manager reads it in its first turn after a reset.
 
 ## How
 
-1. Read the manager's state from its state branch on the remote. Its
-   Saved says that it is prepared, at the head that it named.
+1. Read Saved and Next of the manager's state file, from its state branch
+   on the remote. Saved says that it is prepared, at the head that it
+   named. Then look at what reached its chat after that push, such as the
+   notice of a test run that ended: the clear drops it. What matters goes
+   on its ticket first.
 2. Clear its chat with the app's clear tool, by the app's session id. The
    tool works only on an idle session that this planner started itself.
 3. Send its start line by the same id. The message begins with the start

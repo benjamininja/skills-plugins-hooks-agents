@@ -232,8 +232,8 @@ reset", with its conditions in `references/reset.md`.
 **What changes.** Until now every new conversation of a manager needed
 the owner's typed `session-dispatch` command before it could dispatch,
 merge or close out. The owner now resets only the planners, and each
-planner resets its managers. The word he typed once in a manager's chat
-holds across such a reset.
+planner resets its managers. The word the owner typed once in a
+manager's chat holds across such a reset.
 
 **Read against the three classes.**
 

@@ -32,10 +32,11 @@ Read in this order, then act:
 
 1. The `session-rules` skill. If it does not load, stop and tell the
    owner: without it no dispatch, re-proof or merge may start. If the
-   owner's `session-dispatch` command has not run in this session yet
-   and no such word carries over your planner's reset (that skill's
-   `references/reset.md`), end the turn here with one line
-   (`session-rules`, "A role session's first turn").
+   owner typed the start line and the `session-dispatch` command has not
+   run in this session yet, end the turn here with one line
+   (`session-rules`, "A role session's first turn"). After a reset by
+   your planner there is no such stop: read on, and read
+   `references/reset.md` of `session-rules` too.
 2. The owner's preferences file, which `CLAUDE.md` names.
 3. `CLAUDE.md` and `.claude/memory/PROJECT-RULES.md`. The rules live
    there and in the skill, not in this file.

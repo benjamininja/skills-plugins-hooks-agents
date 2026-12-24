@@ -338,8 +338,8 @@ it before it resets, a manager in its first turn after a reset.
   `owner-queue` mod changed. This one waits for the next 215K or the
   end of the work in hand;
 - the owner ends the day, or will be away for more than about an hour:
-  the prep before the owner goes, the clear or the reset on return. A
-  session left unprepared then starts from the pushed state.
+  the prep before, the clear or the reset on return. A manager left
+  unprepared prepares first; any other starts from the pushed state.
 
 **The prep, in order:**
 

@@ -375,9 +375,9 @@ elif (( ! COMPACTED )); then
     TEXT="$P past the limit of $LIMIT, and it has not compacted since its last clear. Finish this step, then save as session-rules says (A role session's clear boundary) and go on; the app compacts it by itself. If the save is already pushed, just go on."
   fi
 elif [[ "$LEVEL" == firm ]]; then
-  TEXT="$P past the firm limit of $FIRM, and it has compacted since its last clear. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary): state-back, then the clear and the start line for the owner. A compact loses detail. If the hand-over is already done, say so in one line."
+  TEXT="$P past the firm limit of $FIRM, and it has compacted since its last clear. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary). A compact loses detail. If the hand-over is already done, say so in one line."
 else
-  TEXT="$P past the limit of $LIMIT in session-rules, and it has compacted since its last clear. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand the owner the clear and the start line. If the prep is already done and handed over, say so in one line."
+  TEXT="$P past the limit of $LIMIT in session-rules, and it has compacted since its last clear. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
 fi
 
 if [[ "$EVENT" == "Stop" ]]; then

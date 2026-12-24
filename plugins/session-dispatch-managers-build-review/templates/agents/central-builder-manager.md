@@ -19,10 +19,11 @@ every clear:
 
 ## Read list, after a clear or a new start
 
-First load the `session-rules` skill. If `session-dispatch`
-has not run in this session yet, and no such word carries over your
-planner's reset (that skill's `references/reset.md`), end the turn there
-(`session-rules`, "A role session's first turn"). Then, in order: the owner's
+First load the `session-rules` skill. If the owner typed the start line
+and `session-dispatch` has not run in this session yet, end the turn
+there (`session-rules`, "A role session's first turn"). After a reset by
+your planner there is no such stop: read on, and read
+`references/reset.md` of `session-rules` too. Then, in order: the owner's
 preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
