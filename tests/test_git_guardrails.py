@@ -1448,8 +1448,15 @@ LONG_LINE_LIMIT = 20
 
 @pytest.mark.parametrize("command", [long_line(60_000), short_lines(500)], ids=["one-line", "500-lines"])
 def test_a_long_command_takes_little_time(command, on_feature):
+    # The hook alone: under --guard-baseline, run_hook would also run the old
+    # hook, which is the slow one. The baseline run compares long commands in
+    # test_baseline_extra_long_command.
+    body = {"hook_event_name": "PreToolUse", "tool_name": "Bash",
+            "tool_input": {"command": command, "description": "test"}}
+    env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_feature)}
     start = time.perf_counter()
-    result = run_hook(command, project_dir=on_feature)
+    result = _REAL_RUN([BASH, str(HOOK)], input=json.dumps(body).encode("utf-8"), capture_output=True,
+                       env=env, cwd=str(on_feature), timeout=60)
     elapsed = time.perf_counter() - start
     assert result.returncode == 0, result.stderr.decode()
     assert elapsed < LONG_LINE_LIMIT, f"{elapsed:.1f} s"
@@ -1469,6 +1476,7 @@ TIMED = {
     "one line of 20,000": long_line(20_000),
     "one line of 60,000": long_line(60_000),
     "500 short lines": short_lines(500),
+    "a message of 3,000 and a push": f"git commit -m '{words(3000)}' && git push origin feat",
 }
 FLOORS = {"bash that only exits": "exit 0", "bash with one empty awk": "awk 'BEGIN {}'"}
 
