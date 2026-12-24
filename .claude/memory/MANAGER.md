@@ -8,16 +8,16 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 10:15 local time, by session
-a70639e0-f16b-42f4-a2ec-501b60774e8b, named **tools-builder-manager** (app id
+2026-12-24, about 10:40 local time, by session
+32d0743e-85ea-499b-9e48-19fc556bbdb5, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps).
-**Prepared for its reset,** at about 265K tokens. Compacts since the last
+**Prepared for its reset,** at about 245K tokens. Compacts since the last
 clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-24** and has
 not taken it back: after a reset by the planner under Peers the word carries
 over (`references/reset.md` of `session-rules`); after any other clear he
 types it again. No queue entry names this session. Sizes of this block:
-235 lines and 13302 bytes (budget 300 / 18,000); the read list with it:
-40633 bytes.
+246 lines and 14228 bytes (budget 300 / 18,000); the read list with it:
+41559 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `e9cc889`
 (PR #437). CI on `main` passed there (run 51620264351). The hand-over is
@@ -32,37 +32,47 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **At the start after this reset:** check the three conditions for the
-   `session-dispatch` word (the day in Saved, the sender's app id against
-   Peers, the whole `SKILL.md` of `session-dispatch` read as a file). Note on
-   #427 whether the first reset under PR #437 worked. The new queue id goes to
+1. **At the start:** a start line in no `cross-session-message` tag is Ben's
+   own, and his command waits behind the turn: end it at once (issues/417
+   issuecomment-8039383263). After the planner's reset: the three conditions
+   for the `session-dispatch` word, with the whole `SKILL.md` of
+   `session-dispatch` read as a file. The new queue id goes to
    dff-builder-manager, dff-planner, tools-planner and
-   tools-owner-queue-manager.
-2. **PR #441,** the planner's state PR (`PLANNER.md` only), at `9293106`:
-   read Green, then Ben's merge word by button. Merge without
-   `--delete-branch`: the state branch stays. **After it, no sweep with
-   `--apply` until #436 is built or that branch has a new commit:**
-   `closeout.py` would take the planner's state worktree (issues/436
+   tools-owner-queue-manager; the last session sent none. The first reset under
+   PR #437 did not reach this chat (issues/427 issuecomment-8039621953). That
+   session passed 215K in eight minutes: one item at a time, and
+   `references/dispatch.md` only when a dispatch is next.
+2. **PR #442** (#289 step 2, high) at `57a0d75`. Done there: CI read once, every
+   required check passes and the state is `CLEAN`; the hygiene hook passed on the
+   whole diff. **The two cold review passes were running at this save:** if no
+   review comment stands on the PR, start both again.
+   **Left:** (a) the whole test file with the option, one background run on
+   Windows; the detached worktree `reproof-442` stands at the head for it:
+   `env -C <that worktree> <main checkout>/.venv/Scripts/python.exe -m pytest
+   -q tests/test_git_guardrails.py --guard-baseline 742f659`. The old hook takes
+   seconds a run, so expect an hour or more. (b) The five timing rows of
+   issues/289 issuecomment-8004362676 and one of ten git segments, twenty runs
+   each, on the PR's head while the machine is busy. (c) The re-proof comment,
+   then Ben's merge word by button. (d) Remove `reproof-442`.
+3. **PR #441,** the planner's state PR (`PLANNER.md` only): read its head again,
+   since the planner has saved after `9293106`; read Green, then Ben's merge word
+   by button. Merge without `--delete-branch`: the state branch stays. **After
+   it, no sweep with `--apply` until #436 is built or that branch has a new
+   commit:** `closeout.py` would take the planner's state worktree (issues/436
    issuecomment-8038686872).
-3. **#436 and #425** (low, no longer held; each body is the brief): both may
-   go under the trial of #300, in either order. The second to merge bumps the
-   plugin's version again.
-4. **`reset-404`,** the merged worktree and branch of PR #437: Ben answered
+4. **#436 and #425** (low; each body is the brief): both may go under the trial
+   of #300, in either order. Checked on 2026-12-24 at 16:30 UTC: `tier:low` and
+   no `held` label, no `Held:` line, files and proof named, `Profile: none`,
+   `venv: light`, `Heavy: no`. The second to merge bumps the plugin's version
+   again.
+5. **`reset-404`,** the merged worktree and branch of PR #437: Ben answered
    that his merge word for a role's own PR covers removing both (the same
    comment on #436), only when the closeout script finds them merged, clean
    and not in use. Dry run first, for that one name. Until #389's text is
    built: merge without `--delete-branch`.
-5. **#203** (low), then **#192** (medium) (issues/433
+6. **#203** (low), then **#192** (medium) (issues/433
    issuecomment-8035614730): the planner's briefs are still to come. #203 may
    go under the trial; #192 needs Ben's go.
-6. **#289, step 2** (high): the builder is resumed from its plan
-   (issues/289 issuecomment-8007082643); Ben's go is issues/289
-   issuecomment-8005499047. At re-proof the manager runs the whole test
-   file with `--guard-baseline`, and the timing rows on a busy machine.
-   Two review passes. Ben's merge word. **PR #442 is open at `57a0d75`,** green by
-   the builder's check (issues/289 issuecomment-8039039933): **the re-proof is
-   next,** with `--guard-baseline 742f659`. A baseline run of the builder's over
-   the PR's extra commands was still going; its result comes on #289.
 7. **#400's desktop check:** the role half is met (issues/400
    issuecomment-7998815280). A builder's `Stop` and `SessionStart` are still
    to be seen.
@@ -80,7 +90,7 @@ closeout pull (#407 has the rules).
 ### Waiting
 
 - On Ben in the queue: nothing. It is empty (read 2026-12-24).
-- On Ben, once asked: the merge words for PR #441 (Next 2) and PR #442 (Next 6).
+- On Ben, once asked: the merge words for PR #441 (Next 3) and PR #442 (Next 2).
 - On Ben: the known defect that a manager's prep gives him no reset prompts. He
   is getting it resolved (issues/427 issuecomment-8039131153). Until then this
   manager ends every prep with the lines in its own chat.
@@ -98,12 +108,13 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-- **t289-starts,** #289, high, branch `worktree-t289-starts` at `f9773a7`,
-  session 5de0bbdd-5ee8-4a66-8b11-d7a054541590: its PR #442 waits for the re-proof.
+- **t289-starts,** #289, high, branch `worktree-t289-starts` at `57a0d75`,
+  session 5de0bbdd-5ee8-4a66-8b11-d7a054541590: its PR #442 is in re-proof, and its own
+  baseline run over the extra commands still went on at 10:35.
 
-Open PRs: #441 at `9293106`, the planner's (Next 2), and #442 (Next 6). Worktrees: the state branches, `lanes-401`,
-`t289-starts`, the lane's `t439-role-line`, and `reset-404`, which is merged and
-the planner's (Next 4). The last sweep was on 2026-12-24, before PR #437.
+Open PRs: #441, the planner's (Next 3), #442 (Next 2), and the lane's #440. Worktrees: the state branches,
+`lanes-401`, `t289-starts`, `reproof-442` (this manager's, for Next 2), the lane's `t439-role-line`, and `reset-404`, which is merged and
+the planner's (Next 5). The last sweep was on 2026-12-24, before PR #437.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
 #241, #353, #420, #368 and #434, all merged. None went wrong. The first
