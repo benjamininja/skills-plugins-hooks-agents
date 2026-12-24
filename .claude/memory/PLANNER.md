@@ -21,7 +21,7 @@ Last state-back: 2026-12-24, at the end of the day, written new after the accura
 pass done** (#427 issuecomment-8044727734): the block was written new, and the state of every ticket
 and PR in it was read on GitHub at 20:00 UTC and again at this save. Not checked again: the content of the older comments
 that it links. Ben ends the day without a clear; the next start reads this. Compacts since the last
-clear: 0. The block is 124 lines and 8716 bytes (budget 300 / 18,000).
+clear: 0. The block is 126 lines and 8934 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -31,8 +31,10 @@ clear: 0. The block is 124 lines and 8716 bytes (budget 300 / 18,000).
    drafts the text on a branch from `main`; nothing blocks it any more (PR #452 and #451 are merged).
    Then the exam of old start against new, one document review, and Ben's merge word.
 2. **#443, part two.** Part one is merged (PR #450, `28391c8`). **The live run is this planner's next
-   reset of tools-owner-queue-manager:** the mod then keeps the events of that chat's first turn, and
-   the manager reads them. After it: F11 to Ben by button (may any session give a role to a chat by a
+   reset of tools-owner-queue-manager:** the mod then keeps the events of that chat's first turn
+   (events/<session id>.json in its data folder), and the manager reads them. Mod 0.16.0 loads at an
+   app start, not at a clear, so ask Ben first whether he has restarted the app since 21:20 UTC on
+   2026-12-24; without that the run shows nothing. After it: F11 to Ben by button (may any session give a role to a chat by a
    sent start line, or only the role's planner? facts: pull/450 issuecomment-8046054630), then the
    brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
    ADR-0021.
