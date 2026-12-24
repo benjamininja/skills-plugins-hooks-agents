@@ -52,6 +52,47 @@
 
 set -uo pipefail
 
+# --- patterns (#289) ---------------------------------------------------------
+# Every pattern the hook matches with, and the parts they are built from, set
+# here and nowhere else: tests/test_git_guardrails.py compiles each one. A
+# pattern that does not compile makes `[[ =~ ]]` return 2, which reads as no
+# match and would let a command pass.
+
+# tool_input.command, as a JSON string body: any run of escaped chars (\x)
+# or non-quote/non-backslash chars, up to the closing unescaped quote.
+RAW_RE='.*"command"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*'
+
+# Rule B's plain push (see USE_HOOK_CWD below).
+PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9._-]*)?[[:space:]]*$'
+
+# A value for a global option: "quoted", 'quoted', or a bare word.
+VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
+# git's global options that can sit between `git` and the subcommand.
+GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path)"
+
+# Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
+ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
+END='([[:space:]]|$)'
+
+# The checks of check_segment, in the order they run.
+RE_GIT='(^|[^[:alnum:]_.-])git(\.exe)?([[:space:]]|$)'
+RE_RESET="git reset${ARGS}--hard${END}"
+RE_CLEAN="git clean${ARGS}(-[[:alnum:]]*f[[:alnum:]]*|--force)${END}"
+RE_BRANCH="git branch${END}"
+# `.` and its other spellings: `./`, `./.`, `./*`, `..`
+RE_CHECKOUT_DOT="git checkout${ARGS}\.[./*]*${END}"
+RE_RESTORE_DOT="git restore${ARGS}\.[./*]*${END}"
+RE_STAGED="[[:space:]](--staged|-S)${END}"
+RE_WORKTREE="[[:space:]](--worktree|-W)${END}"
+RE_SWITCH="git (checkout|switch)${END}"
+RE_CREATE='(-[[:alpha:]]*[bBcC]|--create|--force-create|--orphan)'
+RE_NAMED='(main|master)'
+RE_SET_SWITCH="git (checkout|switch)${ARGS}(${RE_CREATE}[[:space:]]+${RE_NAMED}${END}|-[[:alpha:]]*[bBcC]${RE_NAMED}${END}|--[[:alpha:]-]+=${RE_NAMED}${END})"
+RE_TO_MAIN="git (checkout|switch)${ARGS}${RE_NAMED}${END}"
+RE_PUSH="git push${END}"
+RE_PUSH_MAIN="(^|[[:space:]:+]|refs/heads/)(main|master)${END}"
+# --- end of patterns ---------------------------------------------------------
+
 # Builtins only up to the one awk run below (#289): each program started
 # costs a fork and an exec, which is slow on Windows.
 IFS= read -rd '' INPUT
@@ -59,11 +100,19 @@ IFS= read -rd '' INPUT
 while [[ "$INPUT" == *$'\n' ]]; do INPUT=${INPUT%$'\n'}; done
 
 BS='\'
+# Character sets for check_segment, as `tr` had them: for `flat`, quotes,
+# backticks, parentheses, braces, `$` and tab become spaces; for `sw_all`,
+# quotes, backticks and backslashes are deleted, and the rest become spaces.
+FLAT_TO_SPACE=$'["\'`(){}$\t]'
+SW_DELETE=$'["\'`\\\\]'
+SW_TO_SPACE=$'[(){}$\t]'
+# As `tr -s ' '`: each run of spaces becomes one, into SQUEEZED.
+squeeze() {
+  SQUEEZED=$1
+  while [[ "$SQUEEZED" == *'  '* ]]; do SQUEEZED=${SQUEEZED//'  '/' '}; done
+}
 
-# tool_input.command, as a JSON string body: any run of escaped chars (\x)
-# or non-quote/non-backslash chars, up to the closing unescaped quote. The
-# input's newlines count as spaces.
-RAW_RE='.*"command"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*'
+# The command (RAW_RE above); the input's newlines count as spaces.
 RAW=""
 [[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
 [[ -z "$RAW" ]] && exit 0
@@ -109,8 +158,7 @@ HOOK_CWD=""
 # variable, `$` or env prefix; no global git option, no other push flag and no
 # refspec. Anything else, even a command close to a plain push, uses the
 # lookup as before: the command's own -C, then CLAUDE_PROJECT_DIR, then $PWD.
-# The same for the Bash and the PowerShell tool.
-PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9._-]*)?[[:space:]]*$'
+# The same for the Bash and the PowerShell tool. The pattern is PLAIN_PUSH.
 USE_HOOK_CWD=""
 [[ "$COMMAND" =~ $PLAIN_PUSH ]] && USE_HOOK_CWD=1
 
@@ -121,15 +169,6 @@ block() {
   echo "BLOCKED: '$COMMAND' — $1${VIEW_NOTE}. The user has prevented you from doing this." >&2
   exit 2
 }
-
-# A value for a global option: "quoted", 'quoted', or a bare word.
-VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
-# git's global options that can sit between `git` and the subcommand.
-GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path)"
-
-# Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
-ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
-END='([[:space:]]|$)'
 
 # Set when an earlier segment of the same command switches to main/master.
 SWITCHED_TO_MAIN=""
@@ -235,7 +274,7 @@ check_segment() {
   local seg="$1"
 
   # Not a git invocation at all? Nothing to do.
-  echo "$seg" | grep -qE '(^|[^[:alnum:]_.-])git(\.exe)?([[:space:]]|$)' || return 0
+  [[ "$seg" =~ $RE_GIT ]] || return 0
 
   # Remember the first -C path (used to find the checked-out branch).
   local cdir
@@ -249,29 +288,28 @@ check_segment() {
   pre=$(echo "$seg" \
     | sed -E "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
     | sed -E 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
-  flat=$(echo "$pre" \
-    | tr -d '\\' | tr "\"'\`(){}\$\t" '         ' | tr -s ' ')
+  flat=${pre//"$BS"/}
+  flat=${flat//$FLAT_TO_SPACE/' '}
+  squeeze "$flat"; flat=$SQUEEZED
 
   # --- Blanket-blocked destructive commands ---
-  if echo "$flat" | grep -qE "git reset${ARGS}--hard${END}"; then
+  if [[ "$flat" =~ $RE_RESET ]]; then
     block "matches blanket-blocked pattern 'git reset --hard'"
   fi
-  if echo "$flat" | grep -qE "git clean${ARGS}(-[[:alnum:]]*f[[:alnum:]]*|--force)${END}"; then
+  if [[ "$flat" =~ $RE_CLEAN ]]; then
     block "matches blanket-blocked pattern 'git clean -f'"
   fi
-  if echo "$flat" | grep -qE "git branch${END}"; then
+  if [[ "$flat" =~ $RE_BRANCH ]]; then
     check_force_branch_delete "$flat" "$pre" "$cdir"
   fi
-  # `.` and its other spellings: `./`, `./.`, `./*`, `..`
-  if echo "$flat" | grep -qE "git checkout${ARGS}\.[./*]*${END}"; then
+  if [[ "$flat" =~ $RE_CHECKOUT_DOT ]]; then
     block "matches blanket-blocked pattern 'git checkout .'"
   fi
-  if echo "$flat" | grep -qE "git restore${ARGS}\.[./*]*${END}"; then
+  if [[ "$flat" =~ $RE_RESTORE_DOT ]]; then
     # `git restore --staged .` only unstages; the working tree is untouched.
     local args
     args=$(uncommented "$flat")
-    if ! echo "$args" | grep -qE -- "[[:space:]](--staged|-S)${END}" \
-       || echo "$args" | grep -qE -- "[[:space:]](--worktree|-W)${END}"; then
+    if ! [[ "$args" =~ $RE_STAGED ]] || [[ "$args" =~ $RE_WORKTREE ]]; then
       block "matches blanket-blocked pattern 'git restore .'"
     fi
   fi
@@ -281,10 +319,10 @@ check_segment() {
   # spaces, so a split name (`ma''in`) reads as `main`. `sw_all` keeps a
   # comment: text after a `#` can set the switch.
   local sw_all
-  sw_all=$(echo "$pre" | tr -d "\"'\`\\\\" | tr '(){}$\t' '      ' | tr -s ' ')
-  if echo "$sw_all" | grep -qE "git (checkout|switch)${END}"; then
-    local create='(-[[:alpha:]]*[bBcC]|--create|--force-create|--orphan)'
-    local named='(main|master)'
+  sw_all=${pre//$SW_DELETE/}
+  sw_all=${sw_all//$SW_TO_SPACE/' '}
+  squeeze "$sw_all"; sw_all=$SQUEEZED
+  if [[ "$sw_all" =~ $RE_SWITCH ]]; then
     local set_switch t set_hit=""
     set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
     # Setting reads the text both ways, quotes deleted (`ma''in`) and quotes
@@ -295,7 +333,7 @@ check_segment() {
     # spelled short with `=` (`--cre=main`, `--force-c=main`, `--orph=main`),
     # any other option in between: a later push is on main. Set the switch.
     for t in "$sw_all" "$flat"; do
-      if echo "$t" | grep -qE "git (checkout|switch)${ARGS}(${create}[[:space:]]+${named}${END}|-[[:alpha:]]*[bBcC]${named}${END}|--[[:alpha:]-]+=${named}${END})"; then
+      if [[ "$t" =~ $RE_SET_SWITCH ]]; then
         set_hit=1
       fi
     done
@@ -307,7 +345,7 @@ check_segment() {
       SWITCHED_TO_MAIN="$set_switch"
     else
       for t in "$sw_all" "$flat"; do
-        if echo "$t" | grep -qE "git (checkout|switch)${ARGS}${named}${END}"; then
+        if [[ "$t" =~ $RE_TO_MAIN ]]; then
           SWITCHED_TO_MAIN="$set_switch"
         fi
       done
@@ -315,12 +353,12 @@ check_segment() {
   fi
 
   # --- Branch-aware push guard ---
-  if echo "$flat" | grep -qE "git push${END}"; then
+  if [[ "$flat" =~ $RE_PUSH ]]; then
     local rest="${flat#*git push}"   # text after the FIRST `git push`
 
     # An explicit main/master target: `main`, `HEAD:main`, `:main`,
     # `+main`, `refs/heads/main`.
-    if echo "$rest" | grep -qE "(^|[[:space:]:+]|refs/heads/)(main|master)${END}"; then
+    if [[ "$rest" =~ $RE_PUSH_MAIN ]]; then
       block "pushes directly to main/master — push a feature branch and open a PR instead"
     fi
 

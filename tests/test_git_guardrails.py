@@ -7,6 +7,7 @@ both slipped past the original literal-string match).
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -1264,6 +1265,84 @@ BASELINE_RAW_EXTRAS = [
     b"git push origin ma\xc3in",
     b"\xe2\x80 git clean -f",
 ]
+
+
+def _pattern_block():
+    text = HOOK.read_text(encoding="utf-8")
+    start = text.index("# --- patterns (#289)")
+    end = text.index("# --- end of patterns", start)
+    return text, text[start:end]
+
+
+def test_every_pattern_the_hook_matches_with_compiles(tmp_path):
+    # A pattern that does not compile makes `[[ =~ ]]` return 2, which reads
+    # as no match and lets the command pass: each must return 0 or 1.
+    text, block = _pattern_block()
+    names = re.findall(r"^([A-Z_]+)=", block, flags=re.M)
+    assert names
+    code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    used = re.findall(r"=~\s+(\S+)", code)
+    assert used
+    for word in used:
+        assert word.startswith("$") and word[1:] in names, f"`=~ {word}` is not a pattern of the block"
+    script = tmp_path / "patterns.sh"
+    lines = [block, *(f'[[ "x" =~ ${n} ]]; echo "{n} $?"' for n in names)]
+    script.write_bytes("\n".join(lines).encode("utf-8"))
+    out = subprocess.run([BASH, str(script)], capture_output=True, timeout=30).stdout.decode()
+    codes = dict(line.split() for line in out.splitlines())
+    assert sorted(codes) == sorted(names)
+    assert {n: c for n, c in codes.items() if c not in ("0", "1")} == {}
+
+
+# --- #289: the programs one hook run starts -----------------------------------
+COUNTED = ["cat", "sed", "awk", "grep", "tr", "tail"]
+# The ruling's table on #289: at most this many, and no more for ten git
+# segments than for one.
+MOST_STARTS = {
+    "echo hi": 1,
+    "git status": 6,
+    "git status && git log -1 && git diff --stat": 6,
+    " && ".join(["git status"] * 10): 6,
+}
+
+
+def _counting_bash():
+    # Git's bin/bash.exe puts /usr/bin before the PATH it inherits, so a shim
+    # cannot shadow a program there; its usr/bin/bash.exe is tried instead.
+    if sys.platform == "win32":
+        candidate = Path(BASH).parent.parent / "usr" / "bin" / "bash.exe"
+        return str(candidate) if candidate.exists() else BASH
+    return BASH
+
+
+def test_the_hook_starts_few_programs(tmp_path, on_feature):
+    bash = _counting_bash()
+    found = _REAL_RUN([bash, "-c", "type -P " + " ".join(COUNTED)], capture_output=True,
+                      timeout=30, check=True).stdout.decode().split()
+    assert len(found) == len(COUNTED)
+    shims = tmp_path / "count-shims"
+    shims.mkdir()
+    log = tmp_path / "starts.log"
+    for name, real in zip(COUNTED, found):
+        shim = shims / name
+        shim.write_bytes(f'#!/bin/bash\necho {name} >> "{log.as_posix()}"\nexec "{real}" "$@"\n'.encode())
+        shim.chmod(0o755)
+    env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_feature),
+           "PATH": f"{shims}{os.pathsep}{os.environ['PATH']}"}
+    counts = {}
+    for command in MOST_STARTS:
+        log.write_bytes(b"")
+        body = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}}
+        result = _REAL_RUN([bash, str(HOOK)], input=json.dumps(body).encode(), capture_output=True,
+                           env=env, cwd=str(on_feature), timeout=60)
+        assert result.returncode == 0, result.stderr.decode()
+        counts[command] = log.read_text().split()
+    if sys.platform == "win32" and not counts["echo hi"]:
+        pytest.skip("the shims are not reached on this bash: the count runs on Ubuntu")
+    assert counts["echo hi"] == ["awk"]
+    assert {c: len(s) for c, s in counts.items() if len(s) > MOST_STARTS[c]} == {}
+    one, ten = list(MOST_STARTS)[1], list(MOST_STARTS)[3]
+    assert sorted(counts[one]) == sorted(counts[ten])
 
 
 @pytest.mark.parametrize("tool", TOOLS)
