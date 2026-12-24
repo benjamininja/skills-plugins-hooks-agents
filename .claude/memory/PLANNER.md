@@ -17,9 +17,9 @@ rebuild" under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 14:16 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
+2026-12-24, 14:18 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
 Compacts since its last clear: 0. Saved past 270K for a compact, which Ben types.
-The Current block is 290 lines and 17509 bytes (budget 300 / 18,000); the
+The Current block is 290 lines and 17458 bytes (budget 300 / 18,000); the
 read list is about 41,000 bytes with it.
 
 ### Next
@@ -34,11 +34,11 @@ read list is about 41,000 bytes with it.
 - **Today, the reset rule (#427 issuecomment-8033305564):** the six points of
   #404 issuecomment-8034671504 are in and pushed: `docs/reset-404` at `c446d05`,
   version 0.9.8. PR #429 names the same version, and #434 takes one too: the
-  later merges bump again. **Left:** take `main` in; two time-limit tests of
-  `test_context_alarm.py` (a batch with a 1 MB input, an event on 15 MB) failed
-  while nine test parts ran at once, so read their run alone (the other 321
-  passed); the security review inside that worktree with no subagent running; the
-  PR, one review and Ben's merge word by the tools manager; the pulls. Then one
+  later merges bump again. **Left:** take `main` in (all 323
+  touched tests passed at `c446d05`, the two time-limit ones in a run of their
+  own); the security review inside that worktree with no subagent running (the
+  session's shell already stands there); the PR, one review and Ben's merge word
+  by the tools manager; the pulls. Then one
   message to each other planner: the link, and for Dugout Standard its CI ticket
   and the six trial reports, for dynasty the persona pages (#433).
 - **The planning with Ben (#433) is answered** (issuecomment-8035614730): #203,
