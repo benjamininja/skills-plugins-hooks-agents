@@ -25,11 +25,12 @@ This file stands in for `MANAGER.md` in that read list.
 **tools-owner-queue-manager**, at its first 215K tokens since the clear.
 Compacts since the last clear: 0; the app's compact is expected next, and the
 boundary after it is a clear. Ben ran `session-dispatch` in this session.
-Sizes: this block 161 lines, 8460 bytes (budget 300 / 18,000); the read list
+Sizes: this block 165 lines, 8741 bytes (budget 300 / 18,000); the read list
 38132 bytes at the last prep.
 
 At this save `main`, the main checkout and the live clone stood level at
-`a116270` (PR #424), and `main`'s CI there was green (run 51597414391).
+`64635c2` (PR #428, by the general manager); read `main`'s CI there before
+the next merge. PR #428 shares no file with PR #429.
 
 ### Next
 
@@ -41,12 +42,15 @@ At this save `main`, the main checkout and the live clone stood level at
    - check that the diff since `1bc58b7` holds F7, N1 and at most the two
      sentences named there; read the fixes and their tests in the code, or
      start a fresh `pr-code-reviewer` on F7 and N1 only;
-   - at the new head: CI once, the plugin test on a clean export, the hygiene
-     hook; post the re-proof on the PR;
+   - at the new head: CI once, `tools/reproof.py` from the live clone (since
+     PR #428 it runs the plugin test and no pytest), the hygiene hook; post
+     the re-proof on the PR;
    - the dynasty planner read it at `1bc58b7`: no breach, three notes
      (pull/429 issuecomment-8035547745). A fix that changes no design does
      not ask for a new read;
-   - then Ben's merge word by button here, at that head;
+   - then Ben's merge word by button here, at that head. Merge without
+     `--delete-branch`: that flag also removes the builder's worktree, past
+     the checks of `closeout.py` (issues/389 issuecomment-8035645691);
    - after the merge, one `Tier: unset` ticket for the advisories worth work
      (F8, which is also dff-planner's note 3; F9, F16; N2; dff-planner's
      note 2), its number to the planner. F14 is the planner's. One more to
