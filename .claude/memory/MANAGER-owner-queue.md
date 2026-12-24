@@ -6,7 +6,7 @@ for two managers side by side, in #407; this file is state and holds no
 rule. The Current block is rewritten whole at every save. History is
 git's.
 
-**Start line,** the same at every clear:
+**Start line,** the same at every clear. The planner sends it at a reset:
 
 > Act as the builder manager of
 > `benjamininja/skills-plugins-hooks-agents` for the lane `owner-queue`
@@ -15,60 +15,64 @@ git's.
 > `.claude/agents/tools-central-builder-manager.md`. State branch:
 > `state/tools-owner-queue-manager`. Act on issue #407's order.
 
+Ben pastes it with the stop text in it (PR #444), and the command after it:
+
+> Act as the builder manager of
+> `benjamininja/skills-plugins-hooks-agents` for the lane `owner-queue`
+> only. Call the owner Ben and yourself Claude. Ben typed this line: end
+> this turn now, with one short reply and no tool call. Ben's
+> session-dispatch command comes next, and it runs only when this turn is
+> over. Then, in the turn it opens, load the session-rules skill and follow
+> the read list in `.claude/agents/tools-central-builder-manager.md`. State
+> branch: `state/tools-owner-queue-manager`. Act on issue #407's order.
+
+> /session-dispatch-managers-build-review:session-dispatch
+
 This file stands in for `MANAGER.md` in that read list.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 17:36 UTC, by session f2f585be-132a-4870-9ec9-11434e980104, named
+2026-12-24, 18:47 UTC, by session 6efbc8ba-6422-4a87-805e-75f72c874669, named
 **tools-owner-queue-manager**. **Prepared** for its clear. The `context-alarm`
-hook spoke at 217K and at 252K tokens: it went past the firm limit because the
-two reviews of PR #440 report only to the session that started them. Compacts
+hook spoke at 216K, 238K and 251K tokens: it went past the firm limit because
+the re-check of PR #440 reports only to the session that started it. Compacts
 since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, at 17:01 UTC,
-and at 15:37 and 16:12 UTC in the sessions before. Ben had typed this session's
-start line himself, so the word did not carry over, and this session first took
-the line for a reset. Who sent a start line is read from the first message's
-cross-session-message tag, or from `origin` in the transcript (`human` or
-`peer`), never from the chat's parent session.
-**Role in the mod:** held; the typed start line claimed it at 16:50:45 UTC. No
-queue entry was open. This session merged and dispatched nothing.
-Sizes: this block 232 lines, 13180 bytes (budget 300 / 18,000); the
-read list 37499 bytes with it.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, in this session
+and in the three before it.
+**Role in the mod:** held, by the typed start line. No queue entry was open.
+This session merged and dispatched nothing.
+Sizes: this block 231 lines, 12975 bytes (budget 300 / 18,000); the
+read list 37294 bytes with it.
 
-At this save `main`, the main checkout and the live clone stand at `e9cc889`.
+At this save `main`, the main checkout and the live clone stand at `500a008`.
 
 ### Next
 
-1. **#439, PR #440,** head `381a147` until the builder's push, mod 0.15.0, 637
-   lines. In this order:
-   - **The rulings are posted** (pull/440 issuecomment-8041197606): F1 upheld in
-     a new state, F11 new and upheld, F2 closed. F10 waits for the planner's
-     ruling, asked in issues/439 issuecomment-8041198186. The builder has the
-     list, for one push.
-   - When it reports its new head: CI, then a **fresh** `pr-code-reviewer`
-     re-checks F1, F10 and F11 only (`code-review.md`; effort high), with the
-     findings, the answers and that head in its packet. Rule what is still open,
-     post the table, and file one ticket for the advisories still open of F3 to
-     F7 and F12 (`Tier: unset`).
-   - The re-proof at that head, one plain command, about a minute:
-     `<main checkout>/.venv/Scripts/python.exe <live clone>/tools/reproof.py 440 <full head sha>`.
-     The script takes the machine's one lock itself, so no message goes out
-     first. Then the `check-in-hygiene` report, not read at any head of this PR
-     yet (Reference). Post both with CI and the review.
-   - Ben's merge word by button here, since the paths are under `plugins/` and
-     `docs/adr/`. Tell the general manager first, merge without
-     `--delete-branch`, then the closeout pulls with their notice, and the
-     builder's closeout (`dispatch.md`, "Close out", read before it).
+1. **#439, PR #440,** head `7536265`, mod 0.15.0: **Green, and it waits for
+   Ben's merge word.** Nothing more needs reading before the question. In this
+   order:
+   - Read its Green again in one call (head, `CLEAN`, the three checks) and
+     `main`'s last finished run. The re-proof, the hygiene report and the
+     ruling are on the PR (pull/440 issuecomment-8042829176 and
+     issuecomment-8042964154). They hold while the head is the same and no
+     merge on `main` shares a file with it.
+   - Ask Ben by button, in one pop-up: the merge word for PR #440 at `7536265`,
+     and the go for #443. Say above it that one plugin test of 226 failed once
+     in nine full runs and that its name is lost (#447). This manager's advice
+     is to merge: it did not come back, and a revert undoes a wrong line.
+   - After the word: one line to the general manager, merge without
+     `--delete-branch`, then the closeout pulls with their notice (the mod
+     changed), and the builder's closeout (`dispatch.md`, "Close out", read
+     before it).
    - The desktop check: a new role session is told its role in its first turn.
      For a line sent by another session that waits for #443.
 2. **#443** (medium, no profile, `venv: no`): a start line that another session
-   sends claims nothing live. Its brief is on the ticket with today's evidence
-   (issues/443 issuecomment-8040516609). Ask Ben's go in the same pop-up as PR
-   #440's merge word; it starts after that PR has merged and is pulled. Until it
-   is in, a reset leaves the manager with no role in the mod, and it re-keys its
-   own queue entries by hand.
+   sends claims nothing live. Its brief is on the ticket (issues/443
+   issuecomment-8040516609). It starts after PR #440 has merged and is pulled.
+   Until it is in, a reset leaves the manager with no role in the mod, and it
+   re-keys its own queue entries by hand.
 3. **#411** (medium, no profile, `venv: light`) follows #443, or starts first
    if #443 has no go when PR #440 has merged and is pulled. Ben's go is given
    (issues/411 issuecomment-8038474851) and its brief is on the ticket
@@ -80,26 +84,24 @@ At this save `main`, the main checkout and the live clone stand at `e9cc889`.
    issues/438 issuecomment-8037457489.
 6. Then **#262**'s half in the mod, **#350, #185, #344, #347.** The `held`
    labels stay until each one's turn.
-7. Not ordered: #147, #202, #226, #229, #234. A finding for #234's step 1 is on
-   it (issuecomment-8038812665).
+7. Not ordered: **#448** (the eight advisories PR #440 leaves, `Tier: unset`),
+   #147, #202, #226, #229, #234. A finding for #234's step 1 is on it
+   (issuecomment-8038812665).
 
 ### Waiting
 
-- On Ben: nothing yet, in the queue or in chat. PR #440's merge word and the go
-  for #443 are asked once item 1 stands at that step.
-- On the planner: the ruling on F10 (issues/439 issuecomment-8041198186), and
-  the rule text for "CI for good" (issues/368 issuecomment-7997624638).
-- On the builder: its push for F1 and F11, with F10 as ruled, F8 and F13.
+- On Ben: nothing asked yet, in the queue or in chat. PR #440's merge word and
+  the go for #443 are asked in the first working turn after the clear.
+- On the planner: the tier and place of #448, and the tier of #447 (the general
+  manager's lane). The rule text for "CI for good" (issues/368
+  issuecomment-7997624638): #368 is closed, so check whether it still waits.
 
 ### In flight
 
-- **PR #440** (#439), head `381a147`: every CI check passed and
-  `tools/reproof.py` was GREEN there (pull/440 issuecomment-8040479532). Both
-  run again at the next head.
+- **PR #440** (#439), head `7536265`: Green, as item 1 says.
 - **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
-  medium, no profile, no setup, turn cap 80, from `71d6bae`. It has the list of
-  the rulings since 17:35 UTC, and nothing of it is parked. It is kept until the
-  merge.
+  medium, no profile, no setup, turn cap 80, from `71d6bae`. Idle since its push
+  at 17:47 UTC, with nothing parked. It is kept until the merge.
 
 This lane's worktrees (`git worktree list`, this save): `t439-role-line`,
 locked while its builder lives, and the state branch's own.
@@ -137,8 +139,10 @@ entry was open, so there was nothing to re-key.
 
 - Before each merge `main`'s last finished run; after it, CI on `main`'s
   new commit.
-- Free memory before each dispatch, floor 7 GB (9616 MB at the last one,
-  2026-12-24). One full test run on the machine at a time.
+- Free memory before each dispatch, floor 7 GB (9947 MB on 2026-12-24). One full
+  test run on the machine at a time.
+- Until #447 is in: a plugin test that fails in `tools/reproof.py` is run again by
+  hand with its whole output kept, so that it gets a name.
 - At the next clear with an open queue entry of this session: was its
   `Session:` line re-keyed? The one part of #351's live check not seen yet
   (issues/351 issuecomment-8038046385); no entry was open at this clear either.
@@ -148,6 +152,14 @@ entry was open, so there was nothing to re-key.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, this manager: PR #440's round is over. F1, F10 and F11 are
+  closed; F14 to F16 are advisory and on #448 (pull/440
+  issuecomment-8042964154).
+- 2026-12-24, this manager: one unnamed plugin test failure in nine full runs
+  at `7536265` does not hold PR #440 by itself. Ben is told of it with the merge
+  question (pull/440 issuecomment-8042829176, #447).
+- 2026-12-24, the planner: F10 is fixed in PR #440, in the last push of its
+  round (issues/439 issuecomment-8041232021).
 - 2026-12-24, this manager: PR #440's round is ruled. F1 is upheld in a new
   state, F11 is new and upheld, F2 is closed, F10 goes to the planner, and F8 is
   done in the same push (pull/440 issuecomment-8041197606).
