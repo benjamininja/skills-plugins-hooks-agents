@@ -1253,7 +1253,18 @@ BASELINE_EXTRAS = [
     "git restore --staged . && git restore .",
     "git branch -D done # x",
     "git -C //host/share push",
+    # an escaped backslash before a deleted line end (security review, #289)
+    "x\\\\\r\n\ngit re\\\nset --hard",
+    "x\\\\\\\n\ngit cl\\\nean -f",
 ]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_join_does_not_fuse_words_that_sed_kept_apart(tool, on_feature):
+    # `\\` before a line continuation: the joined text keeps the `\` and the
+    # `;` of the next line end, as sed's one pass did, so `git` stays a word.
+    result = run_hook("x\\\\\r\n\ngit re\\\nset --hard", project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
 
 # The same, sent as raw bytes: bytes that are not valid UTF-8.
 BASELINE_RAW_EXTRAS = [

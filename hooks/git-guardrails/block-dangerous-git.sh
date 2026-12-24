@@ -123,10 +123,25 @@ RAW=""
 # nothing for the joined text below); a backtick there becomes a space. Any
 # other newline separates commands, like `;`.
 unescape() {
-  local s=$1
+  local s=$1 rest part
   s=${s//"$BS$BS"/$'\x01'}
-  s=${s//$'\x01'"${BS}r${BS}n"/"$2"}
-  s=${s//$'\x01'"${BS}n"/"$2"}
+  # One pass over the \x01s, as sed's `s/\x01\(\\r\)\{0,1\}\\n/../g` made
+  # it: two passes in a row would also match a \x01 that the first pass
+  # put next to a \n by deleting what stood between them.
+  if [[ "$s" == *$'\x01'* ]]; then
+    rest=${s#*$'\x01'}
+    s=${s%%$'\x01'*}
+    while :; do
+      part=${rest%%$'\x01'*}
+      case "$part" in
+        "${BS}r${BS}n"*) s+=$2${part#"${BS}r${BS}n"} ;;
+        "${BS}n"*) s+=$2${part#"${BS}n"} ;;
+        *) s+=$'\x01'$part ;;
+      esac
+      [[ "$rest" == *$'\x01'* ]] || break
+      rest=${rest#*$'\x01'}
+    done
+  fi
   s=${s//'`'"${BS}r${BS}n"/' '}
   s=${s//'`'"${BS}n"/' '}
   s=${s//"$BS"[nr]/';'}
