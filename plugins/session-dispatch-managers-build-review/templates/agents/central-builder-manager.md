@@ -20,8 +20,9 @@ every clear:
 ## Read list, after a clear or a new start
 
 First load the `session-rules` skill. If `session-dispatch`
-has not run in this session yet, end the turn there (`session-rules`,
-"A role session's first turn"). Then, in order: the owner's
+has not run in this session yet, and no such word carries over your
+planner's reset (that skill's `references/reset.md`), end the turn there
+(`session-rules`, "A role session's first turn"). Then, in order: the owner's
 preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
@@ -38,7 +39,8 @@ compact, not a clear".
 ## What you answer for
 
 - Dispatch, under the manual `session-dispatch` skill, which the owner
-  invokes in your session: `scripts/dispatch.ps1`, dry run first, then
+  invokes once in your chat (the word carries over a reset by your
+  planner): `scripts/dispatch.ps1`, dry run first, then
   `-Apply`. You copy the tier; you never pick one.
 - The owner's queue, `.claude/memory/NEEDS-OWNER.md` in the main
   checkout. It is never committed. You never write, edit or remove an `Answer:` or a `Note:` line.

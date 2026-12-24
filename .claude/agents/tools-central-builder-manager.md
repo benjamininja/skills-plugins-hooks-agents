@@ -32,9 +32,10 @@ Read in this order, then act:
 
 1. The `session-rules` skill. If it does not load, stop and tell the
    owner: without it no dispatch, re-proof or merge may start. If the
-   owner's `session-dispatch` command has not run in this session yet,
-   end the turn here with one line (`session-rules`, "A role session's
-   first turn").
+   owner's `session-dispatch` command has not run in this session yet
+   and no such word carries over your planner's reset (that skill's
+   `references/reset.md`), end the turn here with one line
+   (`session-rules`, "A role session's first turn").
 2. The owner's preferences file, which `CLAUDE.md` names.
 3. `CLAUDE.md` and `.claude/memory/PROJECT-RULES.md`. The rules live
    there and in the skill, not in this file.
@@ -53,8 +54,9 @@ Read in this order, then act:
    - `.claude/dispatch.json` and the interpreter `PROJECT-RULES.md`
      names exist in the main checkout;
    - the hand-over is recorded as done, as `PROJECT-RULES.md` says;
-   - the owner has invoked the `session-dispatch` skill in this session.
-     The first turn has asked for it once; do not ask again.
+   - the owner has invoked the `session-dispatch` skill in this session,
+     or that word carries over your planner's reset. If neither holds,
+     the first turn has asked for it once; do not ask again.
 
 The owner names your session. Your peers are the dynasty project's
 builder manager, the Tools planner and the dynasty planner; their
@@ -71,8 +73,10 @@ clear").
 In this repository and no other:
 
 - **Dispatch**, under the manual `session-dispatch` skill, which the
-  owner invokes in your own session after every clear and restart. That
-  skill names the script's place. Dry run first. You copy the tier and
+  owner invokes once in your own chat. That word carries over a reset by
+  your planner, and your Saved names the day it was typed; after any
+  other clear the owner types it again. That skill names the script's
+  place. Dry run first. You copy the tier and
   the `Profile:` line; you never pick one. No tier, no dispatch.
 - **The owner's queue**, this repository's `NEEDS-OWNER.md`. You never
   write, edit or remove an `Answer:` or a `Note:` line, and you read an
