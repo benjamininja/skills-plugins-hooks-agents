@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 19:54 UTC, by session 029328e6-8abd-49f0-b7da-62f7ad7de29a, named
+2026-12-24, 19:57 UTC, by session 029328e6-8abd-49f0-b7da-62f7ad7de29a, named
 **tools-owner-queue-manager**. **Prepared** for its clear. The `context-alarm`
 hook spoke at 222K tokens, in its first working turn. Compacts since the last
 clear: 0.
@@ -44,8 +44,8 @@ too, after his own start line. No reset carried the word here.
 claimed it in the first turn. The mod's line in the prompt names the start line
 file that the last step of the prep writes.
 This session dispatched #443's second builder. It merged nothing.
-Sizes: this block 240 lines, 13778 bytes (budget 300 / 18,000); the
-read list 38254 bytes with it.
+Sizes: this block 241 lines, 13824 bytes (budget 300 / 18,000); the
+read list 38300 bytes with it.
 
 At this save `main`, the main checkout and the live clone stand at `f407f43`, and
 CI on it passed. `closeout.py --list`: locked 2, refused for another reason 5,
@@ -55,11 +55,10 @@ every other count 0.
 ### Next
 
 1. **#443, in flight** (below). By its plan (issues/443 issuecomment-8044090511)
-   PR one holds the claim and a recorder, and PR two takes the recorder out. Left
-   of PR one: one line in a test, the reviews and the PR (issues/443
-   issuecomment-8044488468). On the builder's message: the re-proof, the code
-   review, Ben's merge word at the head. That message may have reached the prepared
-   session, so look at the PR list and the ticket's last comment first.
+   PR one holds the claim and a recorder, and PR two takes the recorder out. **PR
+   one is #450.** On the builder's message: the re-proof, the code review, Ben's
+   merge word at the head. That message may have reached the prepared session, so
+   read the PR and the ticket's last comment first.
    - PR one says Part of #443 and closes nothing. After its merge come the live
      order, the live check and PR two, by a fresh builder on the same go.
    - After its first merge the live run is this manager's: the next reset by the
@@ -99,7 +98,9 @@ every other count 0.
 - **Builder `t443-sent-line`**, session 0d88792e-c527-4651-bd5b-40796c256629,
   ticket #443, medium, no profile, no setup, on branch `worktree-t443-sent-line`
   from `41a256a` (issues/443 issuecomment-8044488468). The first builder ended at
-  its 215K save and is stopped. No PR is open in this lane.
+  its 215K save and is stopped.
+- **PR #450** at `5c47539`, 387 changed lines, Windows CI still running at this
+  save. It waits for the builder's message, then for the re-proof and the review.
 
 This lane's worktrees (`git worktree list`, this save) are that builder's and the
 state branch's. `closeout.py --branches` is dry run only in this lane until Ben's
