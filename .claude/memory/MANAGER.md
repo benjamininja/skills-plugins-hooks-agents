@@ -15,12 +15,12 @@ clear: 0. Ben typed `session-dispatch` in this chat on 2026-12-24; until
 PR #437 is live it is typed again after a clear. After the clear the new
 queue id goes to dff-builder-manager, dff-planner, tools-planner and
 tools-owner-queue-manager. No queue entry names this session. Sizes of
-this block: 217 lines and 11989 bytes (budget 300 / 18,000); the read
-list with it: 39356 bytes.
+this block: 214 lines and 11867 bytes (budget 300 / 18,000); the read
+list with it: 39234 bytes.
 
 `origin/main`, the main checkout and the live clone are level at
-`71d6bae` (PR #435). The hand-over is recorded (issues/228
-issuecomment-7017901725).
+`71d6bae` (PR #435); CI on `main` passed there (run 51613715130). The
+hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -31,10 +31,7 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **CI on `main` at `71d6bae`,** run 51613715130, was still running at this
-   save. Read it before anything merges. Red means a revert PR and an
-   Action for Ben.
-2. **PR #437, the reset rule:** reviewed at `560a53e`, no blocking finding,
+1. **PR #437, the reset rule:** reviewed at `560a53e`, no blocking finding,
    seven advisories (pull/437 issuecomment-8037649970). It now conflicts
    with `main`: the planner was asked on 2026-12-24 to take `main` in, name
    a version above 0.9.10 and fix F1 to F6 in the same push. Next: at the
@@ -46,27 +43,27 @@ closeout pull (#407 has the rules).
    Then **#203**, then **#192** (issues/433 issuecomment-8035614730); the
    planner's briefs are still to come. **#389** and **#436** hold the text
    for the merge flag; #436 waits on Ben's answer to the planner.
-3. **#289, step 2** (high): the builder is resumed from its plan
+2. **#289, step 2** (high): the builder is resumed from its plan
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
    file with `--guard-baseline`, and the timing rows on a busy machine.
    Two review passes. Ben's merge word. Pushed: the switch at `66e604d`,
    route 1 at `240adc3`, and `f9773a7` after it (not read yet).
-4. **#420 stays open** for one record: an automatic compact whose summary
+3. **#420 stays open** for one record: an automatic compact whose summary
    follows the Keep text. The planner was asked on 2026-12-24 whether it
    closes without it; the answer comes on the ticket.
-5. **#425** is tier low, held until Ben's answer to the count of
+4. **#425** is tier low, held until Ben's answer to the count of
    2027-01-04. Nothing to do now.
-6. **#400's desktop check:** the role half is met (issues/400
+5. **#400's desktop check:** the role half is met (issues/400
    issuecomment-7998815280). A builder's `Stop` and `SessionStart` are still
    to be seen.
-7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    real edit of a root memory file in any session, read whether the hook's
    reminder printed, and note it on #241.
-8. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
+7. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
    words: issues/378 issuecomment-7992572492 and Decided, 2026-12-24).
-9. #240's live check. #366, #404 and #405 are the planner's.
-10. **#416's second live check** is owed, though the merge closed the
+8. #240's live check. #366, #404 and #405 are the planner's.
+9. **#416's second live check** is owed, though the merge closed the
    ticket: one subagent batch read for `agent_id` (pull/419
    issuecomment-8002786306). The first is met (issues/416
    issuecomment-8037826626).
