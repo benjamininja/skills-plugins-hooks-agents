@@ -34,50 +34,44 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 18:47 UTC, by session 6efbc8ba-6422-4a87-805e-75f72c874669, named
+2026-12-24, 19:15 UTC, by session b2592c74-597b-40d3-b33f-3bcf9c29231c, named
 **tools-owner-queue-manager**. **Prepared** for its clear. The `context-alarm`
-hook spoke at 216K, 238K and 251K tokens: it went past the firm limit because
-the re-check of PR #440 reports only to the session that started it. Compacts
-since the last clear: 0.
+hook spoke at 218K and 239K tokens, in its first working turn. Compacts since
+the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-24, in this session
-and in the three before it.
-**Role in the mod:** held, by the typed start line. No queue entry was open.
-This session merged and dispatched nothing.
-Sizes: this block 231 lines, 12975 bytes (budget 300 / 18,000); the
-read list 37294 bytes with it.
+and in the four before it.
+**Role in the mod:** held, by the typed start line with the stop text in it
+(issues/443 issuecomment-8043610223). No queue entry was open.
+This session merged PR #440 and closed out its builder. It dispatched nothing.
+Sizes: this block 226 lines, 12641 bytes (budget 300 / 18,000); the
+read list 36960 bytes with it.
 
-At this save `main`, the main checkout and the live clone stand at `500a008`.
+At this save `main`, the main checkout and the live clone stand at `ca50d73`.
+`closeout.py --list`: locked 2, refused for another reason 5, every other count
+0, no loose branch. Its sweep of GitHub, dry run: merged 4, left alone 6.
 
 ### Next
 
-1. **#439, PR #440,** head `7536265`, mod 0.15.0: **Green, and it waits for
-   Ben's merge word.** Nothing more needs reading before the question. In this
-   order:
-   - Read its Green again in one call (head, `CLEAN`, the three checks) and
-     `main`'s last finished run. The re-proof, the hygiene report and the
-     ruling are on the PR (pull/440 issuecomment-8042829176 and
-     issuecomment-8042964154). They hold while the head is the same and no
-     merge on `main` shares a file with it.
-   - Ask Ben by button, in one pop-up: the merge word for PR #440 at `7536265`,
-     and the go for #443. Say above it that one plugin test of 226 failed once
-     in nine full runs and that its name is lost (#447). This manager's advice
-     is to merge: it did not come back, and a revert undoes a wrong line.
-   - After the word: one line to the general manager, merge without
-     `--delete-branch`, then the closeout pulls with their notice (the mod
-     changed), and the builder's closeout (`dispatch.md`, "Close out", read
-     before it).
-   - The desktop check: a new role session is told its role in its first turn.
-     For a line sent by another session that waits for #443.
-2. **#443** (medium, no profile, `venv: no`): a start line that another session
-   sends claims nothing live. Its brief is on the ticket (issues/443
-   issuecomment-8040516609). It starts after PR #440 has merged and is pulled.
-   Until it is in, a reset leaves the manager with no role in the mod, and it
-   re-keys its own queue entries by hand.
-3. **#411** (medium, no profile, `venv: light`) follows #443, or starts first
-   if #443 has no go when PR #440 has merged and is pulled. Ben's go is given
+1. **#443** (medium, no profile, `venv: no`), **dispatched first:** a start line
+   that another session sends claims nothing live. Ben's go is given (issues/443
+   issuecomment-8043272632), so nothing is asked again.
+   - The brief is the one code block of issuecomment-8040516609. Written to a
+     file, it holds no double quote.
+   - The dry run passed at `ca50d73` (issuecomment-8043610223), with
+     `-Name t443-sent-line -Tier medium -NoSetup`. Read `dispatch.md`, check that
+     the main checkout is level with `origin/main`, make the dry run again, then
+     `-Apply`.
+   - After its first merge the live run is this manager's: the next reset by the
+     planner. Until it is in, a reset leaves the manager with no role in the mod,
+     and it re-keys its own queue entries by hand.
+2. **#439's desktop check.** The merge closed the ticket, and the check is still
+   owed. Mod 0.15.0 is live since the pull, so the first turn after this clear
+   shows whether a session is told its role, its state branch and the path of its
+   start line. Note what was seen on #439.
+3. **#411** (medium, no profile, `venv: light`) follows #443. Ben's go is given
    (issues/411 issuecomment-8038474851) and its brief is on the ticket
    (issues/411 issuecomment-8038831376). The brief holds unless a merge before it
-   changed a function it names.
+   changed a function it names: PR #440 changed `register.tsx`, so check.
 4. **#343** (held): Ben's choice comes first, and the planner asks it. Two
    leftovers of PR #415 are on it (issuecomment-8002569138).
 5. **#438 with #334,** one brief (held); the rulings per point are in
@@ -90,31 +84,28 @@ At this save `main`, the main checkout and the live clone stand at `500a008`.
 
 ### Waiting
 
-- On Ben: nothing asked yet, in the queue or in chat. PR #440's merge word and
-  the go for #443 are asked in the first working turn after the clear.
-- On the planner: the tier and place of #448, and the tier of #447 (the general
-  manager's lane). The rule text for "CI for good" (issues/368
+- On Ben: nothing, in the queue or in chat.
+- On the planner, asked on 2026-12-24: the tier and place of #448, and the tier of
+  #447 (the general manager's lane). The rule text for "CI for good" (issues/368
   issuecomment-7997624638): #368 is closed, so check whether it still waits.
 
 ### In flight
 
-- **PR #440** (#439), head `7536265`: Green, as item 1 says.
-- **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
-  medium, no profile, no setup, turn cap 80, from `71d6bae`. Idle since its push
-  at 17:47 UTC, with nothing parked. It is kept until the merge.
+- No builder runs and no PR is open in this lane.
 
-This lane's worktrees (`git worktree list`, this save): `t439-role-line`,
-locked while its builder lives, and the state branch's own.
+This lane's one worktree (`git worktree list`, this save) is the state branch's.
+The branch `worktree-t439-role-line` on GitHub is left to the sweep.
 `closeout.py --branches` is dry run only in this lane until Ben's word for the
-first apply run, in the tools manager's chat.
+first apply run, in the tools manager's chat, and the general manager holds every
+apply run until PR #445 is merged and pulled.
 
 A builder's pytest `--basetemp` never goes under its worktree: the drift tests
 leave a broken link there, and `closeout.py` then refuses (seen on
 `t351-claim`; Ben let the two folders be deleted, 2026-12-24).
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
-merged as PR #413; nothing went wrong. #392, #351, #439 and #411 are on
-Ben's go, so they do not count.
+merged as PR #413; nothing went wrong. #392, #351, #439, #411 and #443
+are on Ben's go, so they do not count.
 
 ### Peers
 
@@ -123,8 +114,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them:
 - tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's
   planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
-  manager; it alone writes the queue file; its queue id is
-  0d04ec85-7668-435e-a53f-e2e9ecb67fe9 since its clear of 2026-12-24)
+  manager; it alone writes the queue file; a clear renews
+  its queue id)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
 - dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
@@ -132,14 +123,14 @@ The app's session ids, which a clear does not change; `SendMessage` takes them:
 - personal-assistant: local_28031f8d-7a44-45fd-be03-942abadaed2a
 - this session: local_cebbdac0-e37f-4974-91ef-046c7178ad30
 
-No id message was sent after this clear: the mod made no claim, but no queue
+The general manager has this session's queue id, sent with the merge line. No queue
 entry was open, so there was nothing to re-key.
 
 ### Reads and checks due
 
 - Before each merge `main`'s last finished run; after it, CI on `main`'s
   new commit.
-- Free memory before each dispatch, floor 7 GB (9947 MB on 2026-12-24). One full
+- Free memory before each dispatch, floor 7 GB (10,790 MB on 2026-12-24). One full
   test run on the machine at a time.
 - Until #447 is in: a plugin test that fails in `tools/reproof.py` is run again by
   hand with its whole output kept, so that it gets a name.
@@ -152,6 +143,10 @@ entry was open, so there was nothing to re-key.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here, one pop-up: PR #440 merged at `7536265`
+  (`ca50d73`; pull/440 issuecomment-8043366299), the one unnamed test failure
+  named above the button; and the go for #443, before #411 (issues/443
+  issuecomment-8043272632).
 - 2026-12-24, this manager: PR #440's round is over. F1, F10 and F11 are
   closed; F14 to F16 are advisory and on #448 (pull/440
   issuecomment-8042964154).
@@ -287,3 +282,9 @@ entry was open, so there was nothing to re-key.
   `plugins/owner-queue` into the scratchpad, then `claude plugin test` on
   that folder. For the check that new tests fail on older code, put the old
   `register.tsx` into a second export (PR #415).
+- A message to a busy session is read only at its next step. PRs #446 and #440
+  merged six seconds apart that way (pull/440 issuecomment-8043366299): when the
+  general manager has a Green PR of its own in line, settle the order first.
+- At the start, the general manager's state file and the app's session list are
+  not needed: the peers' ids stand above. With both read, a session passed 215K
+  tokens in its first working turn (2026-12-24).
