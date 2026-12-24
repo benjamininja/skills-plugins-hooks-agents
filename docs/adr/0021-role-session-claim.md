@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told)
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revision 2: #443
 
 ## Context
 
@@ -112,3 +112,43 @@ by its start line was never told that it holds the role.
 - **A start line that another session sends** (a manager's planner at a
   reset, #427) does not claim live yet, so it is not told either; that is
   #443. The decision above still names it as a way in.
+
+## Revision 2 (2026-12-24): where a start line is read
+
+Ticket: tools #443, mod 0.16.0. Where this section differs from the text
+above, this section is current, and it ends the open item at the end of
+Revision 1.
+
+**What changes.** The decision above reads the first prompt at
+`prompt.submit`. The engine's type file says that event is raised for
+another session's message (origin `peer`), yet a session whose **first**
+prompt was a start line that its planner sent, at a reset (#427), held no
+role in the mod: no record, no role line, no re-keyed queue entries, in
+two live resets (mod 0.14.0 and 0.15.0). The same text typed in the same
+chat claimed at once. The mod was loaded, and the start-line reader gave
+the right kind and branch for the exact text, so the fault was where the
+mod reads, not what it reads.
+
+- **The first prompt's text is read at every event that carries it:**
+  `session.receive` (a delivery, before it is queued), `prompt.submit`,
+  the settings event `classic.UserPromptSubmit`, and `turn.start`.
+  Whichever comes first claims. The reads run one after the other, so a
+  later one never runs ahead of a claim still in flight, and returns at
+  once after it. A claim that one event made is not made again by another.
+- **`prompt.submit` keeps its rule:** any first prompt of a session with no
+  role is read there, and an agent role claims at it. **The other three
+  read a start line only**, so another first prompt, or a slash command
+  that reaches the settings event, does not use up the first prompt there.
+- **What a claim, a take-over and a take-back do is unchanged,** and so are
+  the lines the session is told (Revision 1). A claim made at
+  `classic.UserPromptSubmit` or before it tells the session in the turn the
+  message opens; one made at `turn.start` tells it with the next prompt.
+- **A recorder, for the live run.** Until the order of events a live
+  session raises for such a message is known, mod 0.16.0 writes, once per
+  session, `events/<id>.json` in its own data folder (gitignored): each
+  event the first prompt raised, in order, its time, its origin kind and
+  whether its text reads as a start line. **No text of a prompt is
+  recorded.** The recorder is a measuring tool: it leaves again in the
+  next PR, which also sets the test of the order to the one seen.
+- **What was seen live** is on tools #443 and is written here when the
+  recorder leaves. *Pending the live reset.*

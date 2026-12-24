@@ -73,7 +73,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.15.0'
+const VERSION = '0.16.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -494,6 +494,23 @@ let titled: string | undefined
 let firstRead: string | undefined
 
 let isClaiming = false
+
+/**
+ * The reads of a first prompt, one after the other (#443). Four events carry
+ * the text of a prompt, and a live session may raise any of them first: each
+ * asks, and a later one waits for an earlier one's claim to finish before it
+ * reads `firstRead`, so it never runs ahead of a claim still in flight.
+ */
+let firstChain: Promise<void> = Promise.resolve()
+
+/**
+ * What the mod heard of the first prompt of this session, in the order it was
+ * raised, for the live run of #443 (the recorder leaves in the next PR). No
+ * text is kept, only the event, its time, its origin kind and whether the text
+ * it carried reads as a start line. `undefined` once it is written.
+ */
+type Heard = { event: string; at: number; origin?: string; isLine?: boolean }
+let heard: Heard[] | undefined = []
 
 /**
  * The last claim that went through: which role, and whether it finished,
@@ -1103,8 +1120,16 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * holds no role: a start line claims its kind and branch. An agent role's kind
  * is claimed here too, with the start line's branch, or with none named when
  * the prompt is no start line. A slash command is not a prompt here.
+ *
+ * `isLineOnly` is for the events after `prompt.submit` (#443): there only a
+ * text that is a start line may claim, so another first prompt, or a slash
+ * command that reaches the settings event, does not use up the first prompt.
  */
-async function firstPrompt($: EngineInterface, text: string): Promise<void> {
+async function firstPrompt(
+  $: EngineInterface,
+  text: string,
+  isLineOnly = false,
+): Promise<void> {
   if (self !== undefined) {
     // A role held with no state branch takes the branch of its first start
     // line of the same kind (F3 of PR #429's review, the planner's ruling (a)).
@@ -1119,11 +1144,59 @@ async function firstPrompt($: EngineInterface, text: string): Promise<void> {
   }
   const id = await me($)
   if (id === undefined || firstRead === id) return
-  firstRead = id
   const line = startLineOf(text)
+  if (isLineOnly && line === undefined) return
+  firstRead = id
   const kind = pending?.kind ?? line?.kind
   if (kind === undefined) return
   await claim($, kind, line?.branch, pending?.name)
+}
+
+/**
+ * A first-prompt read from one of the events that carry the text (#443). Reads
+ * run one after the other, so whichever event comes first claims and the others
+ * return at `firstRead`, or at the held branch, after it. `prompt.submit` reads
+ * any first prompt; the others read a start line only. A text that is no start
+ * line returns before anything is queued.
+ */
+function firstOf($: EngineInterface, text: string, isLineOnly: boolean): Promise<void> {
+  if (isLineOnly && startLineOf(text) === undefined) return Promise.resolve()
+  const run = firstChain.then(() => firstPrompt($, text, isLineOnly))
+  firstChain = run.catch(() => undefined)
+
+  return run
+}
+
+/** Notes one event of the first prompt for the live run of #443; never any text. */
+async function hear(
+  $: EngineInterface,
+  event: string,
+  origin?: string,
+  text?: string,
+): Promise<void> {
+  if (heard === undefined) return
+  const one: Heard = { event, at: await stamp($) }
+  if (origin !== undefined) one.origin = origin
+  if (text !== undefined) one.isLine = startLineOf(text) !== undefined
+  heard?.push(one)
+}
+
+/**
+ * At the first main-loop `turn.start`: writes what was heard, once, as
+ * `events/<id>.json` in the mod's data folder (gitignored), and stops.
+ */
+async function heardWrite($: EngineInterface): Promise<void> {
+  const list = heard
+  if (list === undefined) return
+  heard = undefined
+  const id = await me($)
+  if (id === undefined) return
+  await $.fs
+    .write(
+      eventsPath($, id),
+      `${JSON.stringify({ mod: VERSION, id, events: list }, null, 2)}\n`,
+    )
+    .catch(() => undefined)
 }
 
 /** `/owner role <kind> [<state branch>]`: any other word is refused. */
@@ -2569,6 +2642,9 @@ function dataDir($: EngineInterface): string {
 
 const recordPath = ($: EngineInterface, id: string) =>
   `${dataDir($)}/${SESSIONS}/${fileName(id)}.json`
+/** The events a session's first prompt raised, for the live run of #443 (leaves with the recorder). */
+const eventsPath = ($: EngineInterface, id: string) =>
+  `${dataDir($)}/events/${fileName(id)}.json`
 const requestPath = ($: EngineInterface, id: string) =>
   `${dataDir($)}/${REQUESTS}/${fileName(id)}.json`
 
@@ -2918,6 +2994,8 @@ export const register: Register = (on, settings) => {
   pending = undefined
   titled = undefined
   firstRead = undefined
+  firstChain = Promise.resolve()
+  heard = []
   sentLines.clear()
   claimed = undefined
   recordsRead = false
@@ -2956,17 +3034,36 @@ export const register: Register = (on, settings) => {
   // Tracked sessions (#161, #351): the main thread only. A subagent's start
   // (`agent_id`) is not one. An agent role's name gives a kind by rule 2.
   on('classic.SessionStart', async ($, e, next) => {
-    if (e.agent_id === undefined)
+    if (e.agent_id === undefined) {
+      // A new id begins its first prompt's list; a compact or a resume keeps it.
+      if (heard === undefined && e.source !== 'compact' && e.source !== 'resume') heard = []
+      await hear($, 'classic.SessionStart', e.source)
       await enroll($, e.session_id, e.agent_type, e.session_title, e.source)
+    }
 
     return next(e)
   }).catch(($, e, next) => next(e))
 
   // The first prompt of a session with no role, before its turn: a start line
   // claims the role, so a take-over that stopped is said in the first request.
+  // A message another session sends may reach the mod at another event first
+  // (#443): `session.receive`, the settings event and `turn.start` read it too,
+  // a start line only, and whichever comes first claims.
+  on('session.receive', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      await hear($, 'session.receive', e.origin?.kind, e.text)
+      await firstOf($, e.text, true).catch(() =>
+        $.ui.toast('owner-queue: the start line could not be read for a claim'),
+      )
+    }
+
+    return next(e)
+  }).catch(($, e, next) => next(e))
+
   on('prompt.submit', async ($, e, next) => {
+    await hear($, 'prompt.submit', e.origin?.kind, e.text)
     if (e.command === undefined)
-      await firstPrompt($, e.text).catch(() =>
+      await firstOf($, e.text, false).catch(() =>
         $.ui.toast('owner-queue: the start line could not be read for a claim'),
       )
 
@@ -2974,6 +3071,11 @@ export const register: Register = (on, settings) => {
   }).catch(($, e, next) => next(e))
 
   on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      await hear($, 'turn.start', undefined, e.text)
+      await firstOf($, e.text, true).catch(() => undefined)
+      await heardWrite($)
+    }
     if (e.agentId === undefined) await reclaim($).catch(() => undefined)
     if (e.agentId === undefined && self !== undefined) {
       self.state = 'busy'
@@ -3118,6 +3220,10 @@ export const register: Register = (on, settings) => {
   // differs from what this session id was last sent; Bring to chat's
   // briefing stays first.
   on('classic.UserPromptSubmit', async ($, e, next) => {
+    await hear($, 'classic.UserPromptSubmit', e.source, e.prompt)
+    // A message that opens a session may reach the mod here first (#443): a
+    // start line claims before the lines are read, so they go with this prompt.
+    await firstOf($, e.prompt, true).catch(() => undefined)
     const done = await next(e)
     const beside = outgoing.get(e.prompt)
     if (beside !== undefined) outgoing.delete(e.prompt)
