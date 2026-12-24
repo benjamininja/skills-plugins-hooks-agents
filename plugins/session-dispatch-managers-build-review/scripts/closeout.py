@@ -23,7 +23,8 @@ every other branch alone. A branch is deleted only when all of these hold:
 1. no worktree holds it, the main checkout included, by
    `git worktree list --porcelain` read in the same run (and read again
    right before the deletes);
-2. it is not the main branch (read from refs/remotes/origin/HEAD);
+2. it is not the main branch (read from refs/remotes/origin/HEAD) and does not
+   start with `state/`;
 3. it is merged, by the same test as a builder's branch below: its tip is the
    head of a PR merged into the main branch or an ancestor of one, or its tip
    is an ancestor of the remote main branch and so holds no commit of its
@@ -56,6 +57,9 @@ whether or not anything was deleted.
 It acts only on a worktree that `git worktree list --porcelain` names and that
 sits directly under <main checkout>/.claude/worktrees. A worktree is removed
 only when all of these hold:
+
+- its branch does not start with `state/`: a role's state worktree is refused,
+  in --list and by name, and a `state/` branch named with --branch is kept;
 
 - its branch is merged: the tip is the head of a PR merged into the main
   branch (read from refs/remotes/origin/HEAD; a PR merged into any other base
@@ -593,6 +597,8 @@ def judge(project, wt):
     if wt["bare"]:
         v.reasons.append("a bare entry")
         return v
+    if (wt["branch"] or "").startswith("state/"):
+        v.reasons.append(f"state branch {wt['branch']}: a role's state worktree is never removed")
     tip = project.oid("refs/heads/" + wt["branch"]) if wt["branch"] else project.oid(wt["head"] or "")
     v.state, v.detail = project.merge_state(tip, wt["branch"])
     return v
@@ -665,6 +671,8 @@ def still_listed(project, path):
 
 def delete_branch(project, branch, worktrees):
     """Delete a local branch on the merged test. Returns (deleted, reason)."""
+    if branch.startswith("state/"):
+        return False, f"branch {branch} is a state branch: never deleted"
     if any(w["branch"] == branch for w in worktrees):
         return False, f"branch {branch} is checked out in a worktree"
     tip = project.oid("refs/heads/" + branch)
@@ -829,13 +837,14 @@ def branch_count_line(counts):
 
 
 def loose_branches(project):
-    """(names, error): local branches no worktree holds, the main branch left out."""
+    """(names, error): local branches no worktree holds, the main branch and state/ left out."""
     code, out, err = git(project.main, "for-each-ref", "--format=%(refname)", "refs/heads/")
     if code != 0:
         return None, "git for-each-ref failed: " + (err.strip() or "exit %d" % code)
     held = {w["branch"] for w in project.worktrees if w["branch"]}
     names = [line[len("refs/heads/"):] for line in out.split("\n") if line.startswith("refs/heads/")]
-    return [b for b in names if b and b not in held and b != project.main_branch], None
+    return [b for b in names if b and b not in held and b != project.main_branch
+            and not b.startswith("state/")], None
 
 
 def branch_verdict(project, branch, tip=None):
@@ -1102,6 +1111,8 @@ def builder_mode(project, name, branches, apply):
 
 def check_branch(project, branch, own):
     """Dry-run view of an extra branch."""
+    if branch.startswith("state/"):
+        return False, f"kept: branch {branch} is a state branch: never deleted"
     tip = project.oid("refs/heads/" + branch)
     if tip is None:
         return False, f"kept: branch {branch} not found"

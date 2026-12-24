@@ -16,10 +16,8 @@ own "Never" lines) are in the project rules file, which the role file
 names. Where the two disagree, the project rules file wins, except that
 it never loosens a line under "Never" below.
 
-This skill is rules only. It starts no session, merges nothing and
-deletes nothing. Starting a builder, merging a PR and closing a builder
-out are in the `session-dispatch` skill of this plugin, which no
-session loads on its own: the owner invokes it in a manager's session.
+This skill is rules only. Dispatch, merging and closeout are in the
+`session-dispatch` skill, which the owner invokes in a manager's session.
 
 ## A role session's first turn
 
@@ -114,9 +112,11 @@ double quote. Template:
   and only in a session where the owner has invoked the
   `session-dispatch` skill, or where that word carries over a reset
   ("The reset", below). A merge there is of a Green PR, with the
-  owner's word wherever "Merging on Green" keeps it. The one exception: a session the owner tells
-  directly to merge a named PR or delete a named branch or worktree does
-  that item.
+  owner's word wherever "Merging on Green" keeps it, and that word for a
+  planner's or a manager's own PR covers its worktree and branch, removed
+  by the closeout script's checks (never a `state/` branch or its
+  worktree). The one exception: a session the owner tells directly to
+  merge a named PR or delete a named branch or worktree does that item.
 - Weakening a test, a check or a rule to make work pass.
 - A secret's value in a file, a ticket or a chat. Secrets are named.
 - The project's own "Never" lines, in the project rules file.

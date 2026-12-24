@@ -697,6 +697,40 @@ def test_extra_branches(proj, capsys):
     assert not has_branch(proj, "feat-merged") and has_branch(proj, "feat-open")
 
 
+def merged_state_worktree(proj, name="st", number=9):
+    wt = add_worktree(proj.main, name, "state/planner")
+    commit_file(wt, "PLANNER.md", "x\n", "state")
+    tip = git(wt, "rev-parse", "HEAD").stdout.strip()
+    squash(proj, "state/planner")
+    proj.set_prs([{"number": number, "headRefName": "state/planner", "headRefOid": tip}])
+    return wt
+
+
+def test_state_worktree_refused_by_name(proj, capsys):
+    wt = merged_state_worktree(proj)
+    for extra in ((), ("--apply",)):
+        code, out = run_closeout(capsys, proj.main, "st", *extra)
+        assert code == 1, out
+        assert "st: refused: state branch state/planner" in out
+        assert wt.exists() and has_branch(proj, "state/planner")
+
+
+def test_state_worktree_refused_in_list(proj, capsys):
+    wt = merged_state_worktree(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert "st: refused: state branch state/planner" in out
+    assert "would remove" not in out and wt.exists()
+
+
+def test_state_branch_named_with_branch_is_kept(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    git(wt, "branch", "state/planner")
+    for extra in ((), ("--apply",)):
+        code, out = run_closeout(capsys, proj.main, "b1", *extra, "--branch", "state/planner")
+        assert "kept: branch state/planner" in out and "state branch" in out
+    assert has_branch(proj, "state/planner") and not has_branch(proj, "worktree-b1")
+
+
 def test_list_mode(proj, capsys):
     merged_builder(proj, "m1", number=1)
     w2 = add_worktree(proj.main, "e1")  # no commit of its own
@@ -1478,6 +1512,13 @@ def test_remote_state_branch_is_never_deleted(proj, capsys):
     assert "kept: remote branch state/planner: a state branch" in out
     assert remote_count(out) == counted(alone=1)
     assert on_origin(proj, "state/planner") and "remote branch state/planner deleted" not in out
+
+
+def test_local_state_branch_is_never_swept(proj, capsys):
+    merged_loose(proj, "state/planner", 41)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert has_branch(proj, "state/planner"), out
+    assert "state/planner" not in out.split("count of remote branches")[0]
 
 
 def test_remote_branch_with_an_open_pr_is_kept(proj, capsys):
