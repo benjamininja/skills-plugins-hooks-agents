@@ -25,7 +25,7 @@ This file stands in for `MANAGER.md` in that read list.
 **tools-owner-queue-manager**, at its first 215K tokens since the clear.
 Compacts since the last clear: 0; the app's compact is expected next, and the
 boundary after it is a clear. Ben ran `session-dispatch` in this session.
-Sizes: this block 165 lines, 8741 bytes (budget 300 / 18,000); the read list
+Sizes: this block 152 lines, 7893 bytes (budget 300 / 18,000); the read list
 38132 bytes at the last prep.
 
 At this save `main`, the main checkout and the live clone stood level at
@@ -34,21 +34,9 @@ the next merge. PR #428 shares no file with PR #429.
 
 ### Next
 
-1. **#351's build, PR #429,** sent back to the builder on 2026-12-24 for F7
-   and N1 (pull/429 issuecomment-8035648814): F1 to F6 are closed, F7 is
-   upheld with two new inputs (done marks said twice, an older delivered
-   answer over a newer one). The builder pushes, posts a sha per item, then
-   its proofs. Then:
-   - check that the diff since `1bc58b7` holds F7, N1 and at most the two
-     sentences named there; read the fixes and their tests in the code, or
-     start a fresh `pr-code-reviewer` on F7 and N1 only;
-   - at the new head: CI once, `tools/reproof.py` from the live clone (since
-     PR #428 it runs the plugin test and no pytest), the hygiene hook; post
-     the re-proof on the PR;
-   - the dynasty planner read it at `1bc58b7`: no breach, three notes
-     (pull/429 issuecomment-8035547745). A fix that changes no design does
-     not ask for a new read;
-   - then Ben's merge word by button here, at that head. Merge without
+1. **#351's build, PR #429,** is Green at `7def7de` (pull/429
+   issuecomment-8036826203): F1 to F7 and N1 are closed. Left:
+   - Ben's merge word by button here, at `7def7de`. Merge without
      `--delete-branch`: that flag also removes the builder's worktree, past
      the checks of `closeout.py` (issues/389 issuecomment-8035645691);
    - after the merge, one `Tier: unset` ticket for the advisories worth work
@@ -74,16 +62,15 @@ the next merge. PR #428 shares no file with PR #429.
 
 ### Waiting
 
-- On Ben: nothing. No queue entry and no open button of this lane.
-- On builder `t351-claim`: the push for F7 and N1. This session is subscribed
-  to its idle notice; the subscription is lost at a clear.
+- On Ben: the merge word for PR #429 at `7def7de`, asked by button in this
+  chat. No queue entry of this lane.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
 - Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
-  #351, high, no profile, `-NoSetup`. **PR #429** at `1bc58b7`: not Green, F7
-  upheld; a new head is to come.
+  #351, high, no profile, `-NoSetup`. **PR #429** at `7def7de`: Green, waits
+  for Ben's word; the builder is idle.
   Its two earlier sessions on this branch (5d2cb45a, b8a7b36d) have ended.
   Subscribe to its idle notice again if it still works.
 
