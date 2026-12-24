@@ -106,6 +106,22 @@ BS='\'
 FLAT_TO_SPACE=$'["\'`(){}$\t]'
 SW_DELETE=$'["\'`\\\\]'
 SW_TO_SPACE=$'[(){}$\t]'
+# True when the text in $1 matches the pattern named by $2 (a pattern of the
+# block above). A text with a byte above 127 goes to `grep -E`, as before
+# #289: grep and bash's own `=~` disagree on such bytes (with `\xffgit`, grep
+# finds `git` as a word and bash does not), and grep's answer is the one the
+# rules were written against. Plain ASCII is matched by bash itself.
+matches() {
+  if has_high_byte "$1"; then
+    echo "$1" | grep -qE -- "${!2}"
+  else
+    [[ "$1" =~ ${!2} ]]
+  fi
+}
+has_high_byte() {
+  local LC_ALL=C
+  [[ "$1" == *[$'\x80'-$'\xff']* ]]
+}
 # As `tr -s ' '`: each run of spaces becomes one, into SQUEEZED.
 squeeze() {
   SQUEEZED=$1
@@ -289,7 +305,7 @@ check_segment() {
   local seg="$1"
 
   # Not a git invocation at all? Nothing to do.
-  [[ "$seg" =~ $RE_GIT ]] || return 0
+  matches "$seg" RE_GIT || return 0
 
   # The first -C path (used to find the checked-out branch), and `pre`:
   # `git <subcommand> ...` with global options and redirections (`>file`,
@@ -303,23 +319,23 @@ check_segment() {
   squeeze "$flat"; flat=$SQUEEZED
 
   # --- Blanket-blocked destructive commands ---
-  if [[ "$flat" =~ $RE_RESET ]]; then
+  if matches "$flat" RE_RESET; then
     block "matches blanket-blocked pattern 'git reset --hard'"
   fi
-  if [[ "$flat" =~ $RE_CLEAN ]]; then
+  if matches "$flat" RE_CLEAN; then
     block "matches blanket-blocked pattern 'git clean -f'"
   fi
-  if [[ "$flat" =~ $RE_BRANCH ]]; then
+  if matches "$flat" RE_BRANCH; then
     check_force_branch_delete "$flat" "$pre" "$cdir"
   fi
-  if [[ "$flat" =~ $RE_CHECKOUT_DOT ]]; then
+  if matches "$flat" RE_CHECKOUT_DOT; then
     block "matches blanket-blocked pattern 'git checkout .'"
   fi
-  if [[ "$flat" =~ $RE_RESTORE_DOT ]]; then
+  if matches "$flat" RE_RESTORE_DOT; then
     # `git restore --staged .` only unstages; the working tree is untouched.
     local args
     args=$(uncommented "$flat")
-    if ! [[ "$args" =~ $RE_STAGED ]] || [[ "$args" =~ $RE_WORKTREE ]]; then
+    if ! matches "$args" RE_STAGED || matches "$args" RE_WORKTREE; then
       block "matches blanket-blocked pattern 'git restore .'"
     fi
   fi
@@ -332,7 +348,7 @@ check_segment() {
   sw_all=${pre//$SW_DELETE/}
   sw_all=${sw_all//$SW_TO_SPACE/' '}
   squeeze "$sw_all"; sw_all=$SQUEEZED
-  if [[ "$sw_all" =~ $RE_SWITCH ]]; then
+  if matches "$sw_all" RE_SWITCH; then
     local set_switch t set_hit=""
     set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
     # Setting reads the text both ways, quotes deleted (`ma''in`) and quotes
@@ -343,7 +359,7 @@ check_segment() {
     # spelled short with `=` (`--cre=main`, `--force-c=main`, `--orph=main`),
     # any other option in between: a later push is on main. Set the switch.
     for t in "$sw_all" "$flat"; do
-      if [[ "$t" =~ $RE_SET_SWITCH ]]; then
+      if matches "$t" RE_SET_SWITCH; then
         set_hit=1
       fi
     done
@@ -355,7 +371,7 @@ check_segment() {
       SWITCHED_TO_MAIN="$set_switch"
     else
       for t in "$sw_all" "$flat"; do
-        if [[ "$t" =~ $RE_TO_MAIN ]]; then
+        if matches "$t" RE_TO_MAIN; then
           SWITCHED_TO_MAIN="$set_switch"
         fi
       done
@@ -363,12 +379,12 @@ check_segment() {
   fi
 
   # --- Branch-aware push guard ---
-  if [[ "$flat" =~ $RE_PUSH ]]; then
+  if matches "$flat" RE_PUSH; then
     local rest="${flat#*git push}"   # text after the FIRST `git push`
 
     # An explicit main/master target: `main`, `HEAD:main`, `:main`,
     # `+main`, `refs/heads/main`.
-    if [[ "$rest" =~ $RE_PUSH_MAIN ]]; then
+    if matches "$rest" RE_PUSH_MAIN; then
       block "pushes directly to main/master — push a feature branch and open a PR instead"
     fi
 
@@ -739,7 +755,7 @@ done <<< "$VIEWS"
 # when some reading passes check_segment's first test (RE_GIT): the rest
 # never read them.
 ANY_GIT=""
-for TEXT in "${TEXTS[@]}"; do [[ "$TEXT" =~ $RE_GIT ]] && { ANY_GIT=1; break; }; done
+for TEXT in "${TEXTS[@]}"; do matches "$TEXT" RE_GIT && { ANY_GIT=1; break; }; done
 CDIRS=() PRES=()
 if [[ -n "$ANY_GIT" ]]; then
   CDIR_OUT=$(printf '%s\n' "${TEXTS[@]}" \

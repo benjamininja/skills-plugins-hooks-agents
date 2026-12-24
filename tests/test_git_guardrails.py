@@ -1295,7 +1295,13 @@ def test_every_pattern_the_hook_matches_with_compiles(tmp_path):
     used = re.findall(r"=~\s+(\S+)", code)
     assert used
     for word in used:
+        if word == "${!2}":  # matches(): $2 names a pattern, checked below
+            continue
         assert word.startswith("$") and word[1:] in names, f"`=~ {word}` is not a pattern of the block"
+    named = re.findall(r'\bmatches\s+"[^"]*"\s+([A-Za-z_]+)', code)
+    assert named
+    for word in named:
+        assert word in names, f"`matches ... {word}` is not a pattern of the block"
     script = tmp_path / "patterns.sh"
     lines = [block, *(f'[[ "x" =~ ${n} ]]; echo "{n} $?"' for n in names)]
     script.write_bytes("\n".join(lines).encode("utf-8"))
