@@ -187,7 +187,7 @@ here. What only this role needs:
   no project a standing one. No PR is opened from this branch and it is
   never merged. Root's own checkout stays on its working branch for other
   sessions: never switch it and never commit there. Stage by path.
-  A save at 215K and a clear prep commit and push this branch without
+  A save at 300K and a clear prep commit and push this branch without
   asking (`session-rules`). Every other commit and push is on the
   owner's word.
 - The state file holds only what no other source holds. Its Current
