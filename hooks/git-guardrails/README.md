@@ -202,11 +202,11 @@ it does not see a branch deleted from a script, an alias or a terminal.
    five programs (`sed`, `tr`, `grep`, `tail`, `grep`), and a `git
    checkout` or `git switch` two `sed` runs; the lookups of a push that
    names no branch and of a force branch delete (`git`, `gh`, `grep`,
-   `sed`) come on top. A text over 2,000 characters (the hook input, or one
-   reading) is read with `tr`, `sed` and `grep` as before #289, whose time
-   grows in line with the text, where bash's own matching grows faster. A
-   test counts the starts on short commands, and another puts a time
-   limit on long ones.
+   `sed`) come on top. A hook input over 2,000 characters is read out of
+   its JSON with `tr` and `sed` as before #289, whose time grows in line
+   with the input, where bash's own matching of the whole input grows
+   faster. A test counts the starts on short commands, and another puts a
+   time limit on long ones.
 
 ## Tests
 

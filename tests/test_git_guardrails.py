@@ -1477,6 +1477,8 @@ TIMED = {
     "one line of 60,000": long_line(60_000),
     "500 short lines": short_lines(500),
     "a message of 3,000 and a push": f"git commit -m '{words(3000)}' && git push origin feat",
+    "a message of 20,000 and a push": f"git commit -m '{words(20_000)}' && git push origin feat",
+    "5,000 quoted words and a push": "git commit -m " + "'a' " * 5000 + "&& git push origin feat",
 }
 FLOORS = {"bash that only exits": "exit 0", "bash with one empty awk": "awk 'BEGIN {}'"}
 

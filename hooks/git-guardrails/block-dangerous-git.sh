@@ -107,20 +107,20 @@ BS='\'
 FLAT_TO_SPACE=$'["\'`(){}$\t]'
 SW_DELETE=$'["\'`\\\\]'
 SW_TO_SPACE=$'[(){}$\t]'
-# A text longer than LONG characters is read with the programs the hook ran
-# before #289 (`sed`, `tr`, `grep`), whose time grows in line with the text.
-# Bash's own matching and cutting take time that grows faster than that, so on
-# a long text they cost more than the few programs they save.
+# A hook input longer than LONG characters is read with the `tr` and `sed`
+# lines the hook ran before #289, whose time grows in line with the input.
+# Bash's own `=~` on RAW_RE and the cuts of `unescape` take time that grows
+# faster than that, so on a long input they cost more than the few programs
+# they save.
 LONG=2000
 is_long() { ((${#1} > LONG)); }
 # True when the text in $1 matches the pattern named by $2 (a pattern of the
-# block above). A long text, or one with a byte above 127, goes to `grep -E`,
-# as before #289: grep and bash's own `=~` disagree on such bytes (with
-# `\xffgit`, grep finds `git` as a word and bash does not), and grep's answer
-# is the one the rules were written against. Short plain ASCII is matched by
-# bash itself.
+# block above). A text with a byte above 127 goes to `grep -E`, as before
+# #289: grep and bash's own `=~` disagree on such bytes (with `\xffgit`, grep
+# finds `git` as a word and bash does not), and grep's answer is the one the
+# rules were written against. Plain ASCII is matched by bash itself.
 matches() {
-  if is_long "$1" || has_high_byte "$1"; then
+  if has_high_byte "$1"; then
     echo "$1" | grep -qE -- "${!2}"
   else
     [[ "$1" =~ ${!2} ]]
@@ -336,13 +336,9 @@ check_segment() {
   # backslashes dropped, every shell delimiter turned into a space and
   # whitespace collapsed.
   local cdir=${CDIRS[$2]-} pre=${PRES[$2]-} flat
-  if is_long "$pre"; then
-    flat=$(echo "$pre" | tr -d '\\' | tr "\"'\`(){}\$\t" '         ' | tr -s ' ')
-  else
-    flat=${pre//"$BS"/}
-    flat=${flat//$FLAT_TO_SPACE/' '}
-    squeeze "$flat"; flat=$SQUEEZED
-  fi
+  flat=${pre//"$BS"/}
+  flat=${flat//$FLAT_TO_SPACE/' '}
+  squeeze "$flat"; flat=$SQUEEZED
 
   # --- Blanket-blocked destructive commands ---
   if matches "$flat" RE_RESET; then
@@ -371,13 +367,9 @@ check_segment() {
   # spaces, so a split name (`ma''in`) reads as `main`. `sw_all` keeps a
   # comment: text after a `#` can set the switch.
   local sw_all
-  if is_long "$pre"; then
-    sw_all=$(echo "$pre" | tr -d "\"'\`\\\\" | tr '(){}$\t' '      ' | tr -s ' ')
-  else
-    sw_all=${pre//$SW_DELETE/}
-    sw_all=${sw_all//$SW_TO_SPACE/' '}
-    squeeze "$sw_all"; sw_all=$SQUEEZED
-  fi
+  sw_all=${pre//$SW_DELETE/}
+  sw_all=${sw_all//$SW_TO_SPACE/' '}
+  squeeze "$sw_all"; sw_all=$SQUEEZED
   if matches "$sw_all" RE_SWITCH; then
     local set_switch t set_hit=""
     set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
