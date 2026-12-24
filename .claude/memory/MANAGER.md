@@ -11,16 +11,16 @@ this file is state. History is git's.
 2026-12-24, about 14:00 local time, by session
 ba9ff40c-b011-4a0a-a3c0-e97d11d50e7b, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps; read from
-the app on 2026-12-24). **Prepared for a reset or a clear,** at about 230K
-tokens: the start-up reads, the wait for a builder and the check of one ticket
-took the whole window. Started after Ben's clear at about 13:37. Compacts since
+the app on 2026-12-24). **At work, not prepared:** it saved at about 230K
+tokens, and Ben reopened it by button at 13:59, to go on here without a clear
+(issues/449 issuecomment-8044777547). Started after his clear at about 13:37. Compacts since
 the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-24**,
 after that clear, and has not taken it back.
 After a reset by the planner under Peers that word carries over
 (`references/reset.md` of `session-rules`); after any other clear he types it
 again. No queue entry names this session.
-Sizes of this block: 250 lines and 14502 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 38821 bytes.
+Sizes of this block: 257 lines and 14946 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 39265 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `f407f43`
 (PR #445). CI on `main` passed there (run 51651652640). The hand-over is
@@ -61,11 +61,13 @@ closeout pull (#407 has the rules).
    rows, by the option `--guard-timing <commit>`, alone on the machine as far
    as this project goes, else as in issuecomment-8040330477. (e) The re-proof
    comment, Ben's merge word by button, and `reproof-442` removed.
-3. **#449** (low, the planner's order of 2026-12-24: ahead of other new work;
-   the context alarm moves to 300K). Dispatch it under the trial once the
-   planner has settled two lines of its brief. The check and the ready prompt
-   are at issues/449 issuecomment-8044600446. It changes a hook and rule text,
-   so Ben's merge word stays. Until it is merged, 215K holds here too.
+3. **#449** (low; the context alarm moves to 300K): **Ben wants it live today,
+   ahead of PR #442.** Dispatched as t449-alarm-300k (issues/449
+   issuecomment-8044777547). When its PR is green: one full review at low, the
+   re-proof, Ben's merge word by button, both pulls with the notices, the
+   closeout. The planner's own PR for the two role files goes under the same
+   word. The planner asked for one line when the PR is open and one when it is
+   live. Nothing else new is dispatched on 2026-12-24.
 4. **This manager's state PR,** from its state branch to `main`: it merges
    cleanly (read on 2026-12-24) and empties Decided, about 130 lines of this
    block. Open it before the question of 2 (e) and name both PRs in that one
@@ -90,11 +92,11 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben in the queue: nothing. It is empty (read 2026-12-24, 19:39 UTC).
+- On Ben in the queue: one Decision, the lane's: Builders: may a builder put
+  back its own committed version of a file? (#443, Session
+  029328e6-8abd-49f0-b7da-62f7ad7de29a). It blocks nothing.
 - On Ben, once asked: the merge word for PR #442 and for this manager's
   state PR (Next 2 and 4).
-- On the planner: two lines of #449's brief that a builder's settings refuse,
-  sent as a message on 2026-12-24 (issues/449 issuecomment-8044600446).
 - On the planner: the briefs of #203 and #192, and the daily packet review
   Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: what #400's builder half still needs, and a ruling on the
@@ -114,6 +116,8 @@ closeout pull (#407 has the rules).
 
 - **t289-starts,** #289, high, branch `worktree-t289-starts`, from `1b3bcbe`,
   session ffad768a-fb5b-4209-b5f0-2ed7b5d80760: at work, PR #442 open.
+- **t449-alarm-300k,** #449, low, branch `worktree-t449-alarm-300k`, from
+  `f407f43`, session 2984c462-5b1b-4c5f-a014-8bf754ca3653: at work, no PR yet.
 - No reviewer, no test run and no background command of this manager is
   running.
 
@@ -124,7 +128,7 @@ was on 2026-12-24, after PR #445: five branches on GitHub deleted, none loose
 here (issues/436 issuecomment-8044048832).
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
-#241, #353, #420, #368, #434, #425 and #436, all merged. **One counts as gone
+#241, #353, #420, #368, #434, #425 and #436, all merged, and #449, at work. **One counts as gone
 wrong,** by the rule's letter: #436, a blocking finding upheld (F1 of PR #445;
 the cause is in issues/436 issuecomment-8044048832). The other seven had no
 blocking finding. The first trial's list and count are at issues/300
@@ -168,6 +172,9 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here: go on in this chat without a clear, #449
+  first, then PR #442, nothing else new today (issues/449
+  issuecomment-8044777547).
 - 2026-12-24, Ben by button here: PR #445 merged at `c7c3b4d` (`f407f43`;
   pull/445 issuecomment-8043848495), and pulled.
 - 2026-12-24, Ben by button here: PR #446 merged at `242338f` (`52d5a41`;
