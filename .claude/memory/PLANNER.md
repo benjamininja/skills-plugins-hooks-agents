@@ -17,10 +17,10 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 19:00 UTC, by session f76da8f7-099c-4220-82ef-5202ac0661a3 (app id
+2026-12-24, 19:12 UTC, by session f76da8f7-099c-4220-82ef-5202ac0661a3 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear.
 Compacts since its last clear: 0. The alarm spoke at 220K, in its first working turn.
-The Current block is 246 lines and 15527 bytes (budget 300 / 18,000); the read list is
+The Current block is 246 lines and 15567 bytes (budget 300 / 18,000); the read list is
 about 39.8K bytes with it.
 
 ### Next
@@ -62,8 +62,8 @@ about 39.8K bytes with it.
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **Resets.** None is owed: Ben cleared and started tools-builder-manager himself at 18:43 UTC, and
-  tools-owner-queue-manager was at work at 18:44 UTC.
+- **Resets.** None is owed: this planner reset tools-builder-manager at 19:12 UTC (state 15842c7), and
+  tools-owner-queue-manager is at work since about 19:00 UTC. PR #440 and #446 are merged.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file:** dotclaude PR #21 is merged. Since then it holds one change that is not
