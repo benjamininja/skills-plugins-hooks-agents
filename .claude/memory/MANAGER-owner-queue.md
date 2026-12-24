@@ -22,21 +22,23 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-24, by session fd7f844c-7667-4519-a07a-131386d782cf, named
-**tools-owner-queue-manager**, the save at 215K tokens, before the app's own
-compact. Compacts since the last clear: 0; after that one, the next boundary
-is a clear. Ben ran `session-dispatch` in this session; after the next clear
-he types it again. Sizes: this block 149 lines, 7633 bytes (budget 300 /
-18,000).
+**tools-owner-queue-manager**, prepared for a clear on Ben's question (about
+255K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
+again after the clear. Sizes: this block 150 lines, 7833 bytes (budget 300 /
+18,000); the read list 38132 bytes.
 
 At this save `main`, the main checkout and the live clone stood level at
-`742f659`, and `main`'s CI there was green.
+`a116270` (PR #424). `main`'s CI there was still running: read it before
+anything merges.
 
 ### Next
 
 1. **#351's build, PR #429,** in its one answer round (two passes merged into
    one list, pull/429 issuecomment-8034702567). F1 to F7 are blocking, and this
    manager read each one in the code: all hold. F3 waits for the Tools
-   planner's ruling on issue 351. When the builder answers:
+   planner's ruling on issue 351. The builder also takes `main` in (PR #424)
+   and moves the session-dispatch version to 0.9.8. It was told to report on
+   the PR only, so read PR #429 and issue 351 first. When it has answered:
    - a fresh `pr-code-reviewer` re-checks F1 to F7 at the new head, those only;
    - read CI once; the plugin test on a clean export; the hygiene hook; post
      the round's table and the re-proof on the PR;
@@ -72,17 +74,16 @@ At this save `main`, the main checkout and the live clone stood level at
 - Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
   #351, high, no profile, `-NoSetup`. **PR #429** at `dbe756f`: CI green,
   re-proof done there but for the review (pull/429 issuecomment-8034563747).
-  An idle notice for the builder is subscribed. Its two earlier sessions on
-  this branch (5d2cb45a, b8a7b36d) have ended. PR #424 carries the same
-  session-dispatch version, 0.9.7: the second to merge takes `main` in and the
-  next version.
+  Its two earlier sessions on this branch (5d2cb45a, b8a7b36d) have ended.
+  Subscribe to its idle notice again if it still works.
 
 The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
 still stand; remote branches of merged PRs are #389's sweep.
 
-Worktrees (`closeout.py --list`, 2026-12-23, at this save): merged and
-still there 0, open PR 2, locked 1, refused for another reason 4. Loose
-branches: 0.
+Worktrees (`closeout.py --list`, 2026-12-24, at this save): merged and still
+there 1 (not this lane's), open PR 1, locked 1, refused for another reason 6.
+Loose branches: 0. `closeout.py --branches` is dry run only in this lane until
+Ben's word for the first apply run, in the tools manager's chat.
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
 merged as PR #413; nothing went wrong. #392 and #351 were on Ben's go, so
