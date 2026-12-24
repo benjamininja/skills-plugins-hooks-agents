@@ -127,7 +127,8 @@ function world(on: On, files: Map<string, string>) {
   })
   on('fs.write', async ($$, e) => {
     const k = key(e.path)
-    if (!files.has(k)) {
+    // A session's own record is not a queue write: it is not counted.
+    if (!files.has(k) || k.includes('/sessions/')) {
       files.set(k, e.text)
 
       return { value: undefined }
@@ -148,6 +149,16 @@ function world(on: On, files: Map<string, string>) {
     }
   })
   on('fs.exists', ($$, e) => ({ value: files.has(key(e.path)) }))
+  // The session records a claim reads, in the mod's own folder.
+  on('fs.list', ($$, e) => {
+    const dir = `${key(e.path ?? '')}/`
+    const value = [...files.keys()]
+      .filter(path => path.startsWith(dir) && !path.slice(dir.length).includes('/'))
+      .map(path => ({ name: path.slice(dir.length), kind: 'file' as const, size: 1, mtimeMs: 0, isLink: false }))
+    if (value.length === 0) throw new Error('ENOENT')
+
+    return { value }
+  })
   on('process.run', () => ({
     value: { exitCode: 128, stdout: '', stderr: 'not a repository' },
   }))
@@ -296,6 +307,7 @@ test('a re-key and a Submit: a Submit that lands in the re-key keeps its Answer 
   const files = new Map([[OWN, OWN_FILE]])
   const w = world(on, files)
 
+  await $.command.run({ command: 'owner', args: 'role manager state/manager' })
   await $.session.end(ENDED)
   w.ids.now = 'session-2'
   // The Submit of another pane lands after the re-key read, before its write.
@@ -315,7 +327,7 @@ test('a re-key and a Submit: a Submit that lands in the re-key keeps its Answer 
   expect(w.attempts).toBe(2)
   expect(text).toContain('- Answer: (b) Two-key merge | pane, 2026-12-23 12:00:00, session session-1\n')
   expect(text.split('\n').filter(one => one.startsWith('- Session: session-1'))).toHaveLength(0)
-  expect(w.toasts).toContain("Re-keyed 2 entries to this session's new id")
+  expect(w.toasts).toContain("Re-keyed 2 entries to this session's id")
 })
 
 test('a Submit that is refused three times writes nothing, keeps what was staged and stores no record; pressed again, it writes once', async ($, on) => {

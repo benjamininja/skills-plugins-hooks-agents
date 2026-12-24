@@ -28,6 +28,7 @@ merged ADR. A row is added in the same PR that adds the ADR
 | [0018](0018-threat-model-for-role-sessions.md) | A threat model for role sessions | accepted, revised | 2026-11-14 | Revision 1 (2026-12-24) |
 | [0019](0019-on-call-subagents-for-niche-roles.md) | On-call subagents for niche roles | accepted | 2026-11-23 | none |
 | [0020](0020-builder-environment-lifetime.md) | A builder's environment: light at dispatch, removed at closeout by one script | accepted | 2026-11-23 | none |
+| [0021](0021-role-session-claim.md) | A role session is known by its kind, its project and its state branch, and claims its role | accepted | 2026-12-23 | none |
 
 An ADR on an open pull request (0016, 0017, 0018, 0020) adds its own row in that
 pull request, so `tests/test_adr_readme.py` passes on the merged tree.
