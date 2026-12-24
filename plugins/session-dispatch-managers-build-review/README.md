@@ -18,7 +18,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
 | `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
-| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 215,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact, and gives a compact's keep text (what the compact must keep) to each. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
+| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 300,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact, and gives a compact's keep text (what the compact must keep) to each. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
 | `skills/session-dispatch` | The manager's procedures that change things: dispatch, merging a builder's PR, closeout. Manual only (`disable-model-invocation: true`): the owner invokes it in a manager's session. |
 | `templates/` | Blank files for a new project: three role files and the code reviewer agent, the config, the queue file, the project rules file, two state files, three example settings files, an example profiles file, a brief and a gap ticket. |
@@ -526,24 +526,24 @@ bash, which Claude Code on Windows already needs (Git Bash).
 
 | Event | When | A role session is told | A builder is told |
 |---|---|---|---|
-| `UserPromptSubmit` | context at or past 215,000 tokens | the size, and whether it has compacted since its last clear. Finish the current step, take no new work, prepare for a clear as `session-rules` says ("A role session's clear boundary") | the size, and whether it has compacted. Finish this step, commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch |
+| `UserPromptSubmit` | context at or past 300,000 tokens | the size, and whether it has compacted since its last clear. Finish the current step, take no new work, prepare for a clear as `session-rules` says ("A role session's clear boundary") | the size, and whether it has compacted. Finish this step, commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch |
 | `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
 | `Stop` | the same, and `stop_hook_active` is false | the same, as the reason of a block, on the same marks and step as the other events | the same |
 | `PreCompact`, no matcher | before every compact, typed or automatic | what to keep: the role and its start line, the session id, the state file and last pushed commit, the owner's decisions in his own words, open questions, waits, background tasks, the step in hand. Printed as plain output, which the hooks page says becomes the compact's instructions. Nothing when the typed compact carries instructions of its own | what to keep: the ticket, branch, done condition and proof command, what is pushed, decisions and refused calls, the step in hand. Same rule for typed instructions |
 | `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; a compact the owner did not ask for is a fault: save, note it, and hand over for the clear | read your ticket's last state-back comment and your branch's log first; then save, tell your manager and end the turn |
 
-At 250,000 tokens each gets a firmer text, once: "stop now, save and hand
-over". From 275,000 (`LATE`) a role session is told that its clear should have
+At 335,000 tokens each gets a firmer text, once: "stop now, save and hand
+over". From 360,000 (`LATE`) a role session is told that its clear should have
 come before. The hand-over is the one `session-rules` names: a manager to its
 planner, which resets it, and every role session, a manager too, to the
 owner, with the lines to type. The firm text
 has a mark of its own, so the 20,000 step
-alone, which would give 235,000 and 255,000, does not decide when it comes.
+alone, which would give 320,000 and 340,000, does not decide when it comes.
 `Stop` follows the same marks and the same 20,000 step as the other events. The
-text past 275,000 comes at the first event after the firm text at which the
-size is 275,000 or more and has grown 20,000 past the last mark, so it can come
-up to 20,000 later. A session whose first reading past 250,000 is already
-275,000 or more gets the text past 275,000 at once, and the firm text does not
+text past 360,000 comes at the first event after the firm text at which the
+size is 360,000 or more and has grown 20,000 past the last mark, so it can come
+up to 20,000 later. A session whose first reading past 335,000 is already
+360,000 or more gets the text past 360,000 at once, and the firm text does not
 come.
 
 **Has it compacted?** Yes when its transcript holds a raw
