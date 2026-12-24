@@ -63,5 +63,6 @@ state file holds"), so a new session can resume from the repository
 alone. Nothing is stacked: history is git's. The Waiting section lists
 each open entry the session raised,
 with its title and the `Session:` id it names. A `/clear` gives a new
-id, so a session re-keys its entries after one (`references/parking.md`
-in `session-rules`, "The Session line across a clear").
+id, and the `owner-queue` mod moves the entries by a claim
+(`references/parking.md` in `session-rules`, "The Session line across a
+clear").
