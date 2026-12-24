@@ -82,8 +82,10 @@ because the cleared session is not opened again. The `owner-queue` mod
 moves the entries by a claim (tools ADR-0021):
 
 - **The claim.** A role session holds its role by its kind, its project
-  and its state branch. Its start line claims it, or `/owner role`, and
-  after a `/clear` the mod claims again by itself at the first read. The
+  and its state branch. Its start line claims it, or `/owner role`. After
+  a `/clear` in the desktop app, where a new session starts at its first
+  message, the start line is what claims; where the id changes inside one
+  process, the mod claims again by itself at the first read. The
   claim takes over from the role's earlier session: each `- Session:`
   line that names the earlier id, in every queue the mod reads, and the
   mod's records of what that session was told. It never touches an

@@ -44,8 +44,8 @@ failed re-key was a toast the session never read).
   what was not moved; a failed read counts as stopped.
 - **The re-key by a previous id is retired,** with its wait and its toasts. A
   session with no role is no longer moved at a clear.
-- **After a clear the owner types the start line, and the claim runs from
-  it.** The mod sends nothing into a just-cleared chat: in the desktop app a
+- **After a clear the owner types the start line, or a manager's planner
+  sends it (#427), and the claim runs from it.** The mod sends nothing into a just-cleared chat: in the desktop app a
   clear ends the old session with reason `other` and the new one starts only
   at its first message, so no route the mod has could send it there (the
   planner's ruling on #351, 2026-12-23).
