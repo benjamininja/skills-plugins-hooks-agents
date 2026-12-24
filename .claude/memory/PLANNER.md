@@ -20,7 +20,7 @@ under Next first: it overrides the older items.
 2026-12-24, 16:26 UTC, by session 5189bf29-1060-409c-9a1d-e878023532ef (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 Compacts since its last clear: 0. Prepared for the clear, which Ben types.
-The Current block is 299 lines and 18042 bytes (budget 300 / 18,000); the read list is
+The Current block is 298 lines and 17936 bytes (budget 300 / 18,000); the read list is
 about 42,400 bytes with it. It passed 215K in its first turn, the fourth planner in a
 row, on Ben's own ask (#417).
 
@@ -48,11 +48,10 @@ row, on Ben's own ask (#417).
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **The resets** (Ben, #427 issuecomment-8033305564): the first live run under PR #437.
-  tools-owner-queue-manager was cleared and started at 16:24 UTC on 2026-12-24.
-  **tools-builder-manager is still to be reset** (his button covers both): it was
-  working then. When it is idle, clear it and send its role file's start line, with one
-  line on who made the reset. Then note on #427 whether his word carried over in both.
+- **The resets** (Ben, #427 issuecomment-8033305564): none is due. The first live run
+  under PR #437 is tools-owner-queue-manager, cleared and started at 16:24 UTC on
+  2026-12-24. Note on #427 whether his word carried over there. Ben restarted
+  tools-builder-manager by hand at 16:23; it runs, so never clear it for this.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
@@ -244,8 +243,8 @@ across a clear; the other managers are in the app's session list.
 ### Decided since the last merged state PR
 
 - 2026-12-24, Ben: the stop line in the start line he pastes, and all his lines in every
-  manager's hand-over (#417 issuecomment-8039383263); both Tools managers reset by the
-  planner today.
+  manager's hand-over (#417 issuecomment-8039383263); the queue manager's
+  reset by the planner.
 - 2026-12-24, Ben: his merge word for a role's own PR also covers removing its worktree
   and branch (#436 issuecomment-8038686872); his two settings numbers are committed.
 - 2026-12-24, the planner: `closeout.py` refuses `state/` branches (the same comment);
