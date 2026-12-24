@@ -598,7 +598,11 @@ function rekeyed(
   return { text: lines.join('\n'), count }
 }
 
-/** Moves the record `<name>:<from>` to `<name>:<to>`, joined with one already there. */
+/**
+ * Copies the record `<name>:<from>` to `<name>:<to>`, joined with one already
+ * there. The earlier record stays: the take-over removes it once the Session
+ * lines have moved (F7 of PR #429's review).
+ */
 async function shift<T>(
   $: EngineInterface,
   name: string,
@@ -613,7 +617,6 @@ async function shift<T>(
     `${name}:${to}`,
     join(await held<T>($, `${name}:${to}`, none), was),
   )
-  await $.store.delete(`${name}:${from}`)
 }
 
 /**
@@ -728,26 +731,41 @@ async function takeOver(
     }
   }
   let count = 0
-  await step('the delivered records', () =>
-    shift<OwnerAnswers>($, 'delivered', from, to, {}, (into, was) => ({
-      ...into,
-      ...was,
-    })),
-  )
-  await step('the noted records', () =>
-    shift<OwnerNotes>($, 'noted', from, to, {}, (into, was) => ({
-      ...into,
-      ...Object.fromEntries(
-        Object.entries(was).map(([place, lines]) => [
-          place,
-          [...new Set([...(into[place] ?? []), ...lines])],
-        ]),
-      ),
-    })),
-  )
-  await step('the done marks', () =>
-    shift<string[]>($, 'done', from, to, [], (into, was) => [...new Set([...into, ...was])]),
-  )
+  // The delivered, noted and done records are copied first and the earlier
+  // ones taken away only once every Session line has moved: until then a
+  // running earlier session still finds what it was told (F7).
+  const kept = [
+    {
+      what: 'the delivered records',
+      name: 'delivered',
+      run: () =>
+        shift<OwnerAnswers>($, 'delivered', from, to, {}, (into, was) => ({
+          ...into,
+          ...was,
+        })),
+    },
+    {
+      what: 'the noted records',
+      name: 'noted',
+      run: () =>
+        shift<OwnerNotes>($, 'noted', from, to, {}, (into, was) => ({
+          ...into,
+          ...Object.fromEntries(
+            Object.entries(was).map(([place, lines]) => [
+              place,
+              [...new Set([...(into[place] ?? []), ...lines])],
+            ]),
+          ),
+        })),
+    },
+    {
+      what: 'the done marks',
+      name: 'done',
+      run: () =>
+        shift<string[]>($, 'done', from, to, [], (into, was) => [...new Set([...into, ...was])]),
+    },
+  ]
+  for (const one of kept) await step(one.what, one.run)
   await step('the Bring to chat requests', () => follow($, from, to))
   await step('the start line', () => moveStartLine($, from, to))
   for (const one of await every($))
@@ -759,13 +777,29 @@ async function takeOver(
 
         return { text: made.count > 0 ? made.text : undefined, result: made }
       })
-      if (done.kind === 'missing') return
+      // No file is nothing to move; one that is there but cannot be read
+      // (a lock on Windows) stops the take-over (F6).
+      if (done.kind === 'missing') {
+        if (await isThere($, one.file)) throw new Error('the queue file could not be read')
+        return
+      }
       if (done.kind === 'busy' || done.kind === 'failed')
         throw new Error(done.kind === 'busy' ? 'the queue file kept changing' : done.why)
       count += done.result.count
     })
+  if (missed.length === 0)
+    for (const one of kept) await step(one.what, () => $.store.delete(`${one.name}:${from}`))
 
   return count
+}
+
+/** True unless the file is known to be absent: a check that fails counts as there. */
+async function isThere($: EngineInterface, file: string): Promise<boolean> {
+  try {
+    return await $.fs.exists(file)
+  } catch {
+    return true
+  }
 }
 
 /**
@@ -802,8 +836,15 @@ async function claim(
       one.state !== 'ended' &&
       one.project !== undefined &&
       sameFile(one.project, project)
-    let branch = named
-    if (branch === undefined) {
+    // With none named, a session that holds this kind keeps its own branch, or
+    // its lack of one, before any other's (F1, F2 of PR #429's review); a
+    // reclaim after a clear passes the branch it holds the same way.
+    const isHeld =
+      named === undefined &&
+      self?.kind === kind &&
+      (self.id === id || self.state === 'cleared')
+    let branch = isHeld ? self?.branch : named
+    if (branch === undefined && !isHeld) {
       // Every record no claim has ended counts: a clear in the desktop app
       // ends a record as closed, and it is still the role's last session.
       const running = [
@@ -844,12 +885,15 @@ async function claim(
     }
     pending = undefined
     lost = undefined
-    await save($)
+    // A claim made on purpose writes over this session's own ended record (F4).
+    await save($, true)
     let count = 0
     for (const one of earlier) {
-      const before = missed.length
-      count += await takeOver($, one.id, id, missed)
-      if (missed.length > before) continue
+      // Each record's own failures decide its end mark (F5).
+      const mine: string[] = []
+      count += await takeOver($, one.id, id, mine)
+      for (const what of mine) if (!missed.includes(what)) missed.push(what)
+      if (mine.length > 0) continue
       try {
         await $.fs.write(
           recordPath($, one.id),
@@ -2386,11 +2430,12 @@ let isUnsaved = false
  * other panes would then draw this running session as stopped; the next
  * heartbeat writes it again.
  */
-async function save($: EngineInterface): Promise<void> {
+async function save($: EngineInterface, isClaim = false): Promise<void> {
   if (self === undefined) return
   // A later claim of this role by another session ended this record: stop
-  // tracking, and say so in the composed prompt (item 10 of #351).
-  const was = await readRecord($, self.id)
+  // tracking, and say so in the composed prompt (item 10 of #351). This
+  // session's own claim writes over it (F4 of PR #429's review).
+  const was = isClaim ? undefined : await readRecord($, self.id)
   if (was?.state === 'ended') {
     lost = { kind: self.kind ?? 'planner', branch: self.branch, at: was.endedAt ?? (await stamp($)) }
     self = undefined
@@ -2552,6 +2597,9 @@ async function beat($: EngineInterface): Promise<void> {
  */
 async function moveStartLine($: EngineInterface, from: string, to: string): Promise<void> {
   const text = await slurp($, startLinePath($, from))
+  // A start line that is there but cannot be read stops the take-over (F6).
+  if (text === undefined && (await startLineStat($, from)) !== undefined)
+    throw new Error('the start line could not be read')
   if (text === undefined || text === '') return
   await $.fs.write(startLinePath($, to), text)
   await $.fs.write(startLinePath($, from), '')

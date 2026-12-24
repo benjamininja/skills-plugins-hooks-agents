@@ -36,11 +36,13 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   const sent: string[] = []
   const toasts: string[] = []
   const ids = { now: 'old-1' }
-  const faults: { key?: string } = {}
+  // A store key, or every key a pattern matches, that cannot be read; a path
+  // part whose read, or whose write, is refused (a lock on Windows).
+  const faults: { key?: string; keys?: RegExp; read?: string; write?: string } = {}
   const time = mock.clock(on, { now: NOW })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => {
-    if (e.key === faults.key) throw new Error('the store is gone')
+    if (e.key === faults.key || faults.keys?.test(e.key) === true) throw new Error('the store is gone')
 
     return { value: store.get(e.key) }
   })
@@ -83,6 +85,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   })
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
+    if (faults.read !== undefined && slash(e.path).includes(faults.read)) throw new Error('EBUSY')
     const record = named(e.path, 'sessions')
     const line = named(e.path, 'start-lines')
     const text =
@@ -96,6 +99,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
     return { value: text }
   })
   on('fs.write', ($$, e) => {
+    if (faults.write !== undefined && slash(e.path).includes(faults.write)) throw new Error('EBUSY')
     const record = named(e.path, 'sessions')
     const line = named(e.path, 'start-lines')
     if (record !== undefined) records.set(record, e.text)
@@ -441,4 +445,110 @@ test('a take-over that stops is said in the first request; a clean one says noth
   expect(await composed($)).not.toContain('stopped part way')
   expect(w.record('old-1')?.state).toBe('ended')
   expect(w.store.has('delivered:new-1')).toBe(true)
+})
+
+// The review of PR #429, F1 to F7.
+
+test('F1: /owner role with no branch in a session that holds one keeps its own branch, and takes no other', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('docs-1')]]))
+  w.other('docs-1', { branch: 'state/docs-manager' })
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('new-1')?.branch).toBe(BRANCH)
+  await $.command.run({ command: 'owner', args: 'role manager' })
+  expect(w.record('new-1')?.branch).toBe(BRANCH)
+  expect(w.record('docs-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('docs-1'))
+})
+
+test('F2: a clear inside one process keeps a record with no branch to its own, and takes no other branch', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('a-1', 'b-1')]]))
+  w.ids.now = 'a-1'
+  await $.command.run({ command: 'owner', args: 'role manager' })
+  expect(w.record('a-1')?.branch).toBe(undefined)
+  w.other('b-1', { branch: 'state/b-manager' })
+  await $.session.end(CLEAR('a-1'))
+  w.ids.now = 'a-2'
+  await read($)
+  expect(w.record('a-2')?.kind).toBe('manager')
+  expect(w.record('a-2')?.branch).toBe(undefined)
+  expect(w.record('a-1')?.state).toBe('ended')
+  expect(w.record('b-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('a-2', 'b-1'))
+})
+
+test('F4: a session whose record a later claim ended takes its role back, and is tracked again', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  // Session b-1 claimed the role since, and ended this record.
+  w.files.set(OWN, queue('b-1'))
+  w.other('b-1', {})
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.record('new-1')?.state).not.toBe('ended')
+  expect(w.record('b-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('new-1'))
+  expect(await composed($)).not.toContain('another session claimed')
+})
+
+test('F5: one step that fails for two earlier records leaves both of them, and neither is marked ended', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1', 'old-2')]]), {
+    'delivered:old-1': { a: 'given' },
+    'delivered:old-2': { b: 'given' },
+  })
+  w.other('old-1', { beat: NOW - 2 })
+  w.other('old-2', { beat: NOW - 1 })
+  w.faults.keys = /^delivered:old-/
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(w.record('old-2')?.state).toBe('idle')
+  expect(await composed($)).toContain('stopped part way')
+})
+
+test('F6: a queue file that is there but cannot be read stops the take-over; none at all is clean', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', {})
+  w.faults.read = 'NEEDS-OWNER.md'
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(await composed($)).toContain('stopped part way')
+})
+
+test('F6: an earlier start line that is there but cannot be read stops the take-over', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', {})
+  w.lines.set('old-1.md', { text: 'the start line', mtime: 0 })
+  w.faults.read = 'start-lines/old-1.md'
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(await composed($)).toContain('not moved: the start line')
+})
+
+test('F7: the earlier records stay until the Session lines have moved, so a running earlier session sends no answer again', async ($, on) => {
+  const place = `${OWN}|decision:Entry 1`
+  const w = world(on, new Map([[OWN, queue('old-1')]]), {
+    'delivered:old-1': { [place]: 'given' },
+    'noted:old-1': { [place]: ['a note'] },
+  })
+  w.other('old-1', {})
+  w.faults.write = 'NEEDS-OWNER.md'
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.files.get(OWN)).toBe(queue('old-1'))
+  expect(w.store.get('delivered:old-1')).toEqual({ [place]: 'given' })
+  expect(w.store.get('noted:old-1')).toEqual({ [place]: ['a note'] })
+  expect(w.record('old-1')?.state).toBe('idle')
+
+  w.faults.write = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.files.get(OWN)).toBe(queue('new-1'))
+  expect(w.store.has('delivered:old-1')).toBe(false)
+  expect(w.store.has('noted:old-1')).toBe(false)
+  expect(w.store.get('delivered:new-1')).toEqual({ [place]: 'given' })
+  expect(w.store.get('noted:new-1')).toEqual({ [place]: ['a note'] })
+  expect(w.record('old-1')?.state).toBe('ended')
 })
