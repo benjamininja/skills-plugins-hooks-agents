@@ -79,7 +79,8 @@ closeout pull (#407 has the rules).
   Claude app's Browser tools switch" and "Two numbers in the user settings
   file: the git guard's limit and the automatic compact" (Session
   61630fa0-48f4-49a2-becd-776e29d8c1df), were ticked on 2026-12-24. They
-  are removed once the planner has read them.
+  are removed once the planner has recorded them on #405. The first holds a
+  Note of Ben's: he keeps the switch on.
 - On the planner: #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936); the
