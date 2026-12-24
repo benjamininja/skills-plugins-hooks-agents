@@ -8,18 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 13:50 local time, by session
+2026-12-24, about 14:00 local time, by session
 ba9ff40c-b011-4a0a-a3c0-e97d11d50e7b, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps; read from
-the app on 2026-12-24). **At work, not prepared.** Started after Ben's clear at
-about 13:37; the new queue id went to the four peers of Next 1. Compacts since
+the app on 2026-12-24). **Prepared for a reset or a clear,** at about 230K
+tokens: the start-up reads, the wait for a builder and the check of one ticket
+took the whole window. Started after Ben's clear at about 13:37. Compacts since
 the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-24**,
 after that clear, and has not taken it back.
 After a reset by the planner under Peers that word carries over
 (`references/reset.md` of `session-rules`); after any other clear he types it
 again. No queue entry names this session.
-Sizes of this block: 255 lines and 14709 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 39028 bytes.
+Sizes of this block: 250 lines and 14502 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 38821 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `f407f43`
 (PR #445). CI on `main` passed there (run 51651652640). The hand-over is
@@ -38,17 +39,19 @@ closeout pull (#407 has the rules).
    own, and his command waits behind the turn: end it at once, with no tool
    call. After the planner's reset: the three conditions for the
    `session-dispatch` word, with the whole `SKILL.md` of `session-dispatch`
-   read as a file. The new queue id goes to dff-builder-manager, dff-planner,
-   tools-planner and tools-owner-queue-manager.
+   read as a file. The new queue id goes to dff-planner, tools-planner and
+   tools-owner-queue-manager. dff-builder-manager reads it from Saved above
+   (dynasty issues/884 issuecomment-8044481099), so push this file right after
+   the start.
 2. **PR #442** (#289 step 2, high, by t289-starts): **first in line.** At
-   13:40 its head was `462e826` (two more timing rows), CI running, the
-   builder at work and no F1 line on the PR (issues/289
-   issuecomment-8043267071 is its last state-back). Its idle notice comes to
-   this chat. Once the PR has its line `F1 fixed at <sha>`, in order:
-   (a) CI and the hygiene hook at the new head. (b) A fresh reviewer re-checks
-   F1 and the planner's two additions (issues/289 issuecomment-8040747047),
-   and also reads the diff since `57a0d75`, which no pass has read; the
-   security review stopped at `0af48c7`, so the packet names what came after.
+   the save its head was `462e826`, CI green and `CLEAN`, and the builder was
+   running its proof there (issues/289 issuecomment-8043267071 is its last
+   state-back). Its message may have come to this chat before the clear, so
+   read the PR for its line `F1 fixed at <sha>`. Then, in order:
+   (a) CI and the hygiene hook at the new head. (b) A fresh reviewer, on
+   the packet of issues/289 issuecomment-8044601231: it re-checks F1 and the
+   planner's two additions and reads the diff since `57a0d75`, which no pass
+   has read. Fill in the packet's four marked places.
    (c) The whole test file with the option, in shards started together:
    `TEST_SHARD_COUNT=6 TEST_SHARD_INDEX=<0 to 5> env -C <reproof-442>
    <main checkout>/.venv/Scripts/python.exe -m pytest -q
@@ -58,31 +61,40 @@ closeout pull (#407 has the rules).
    rows, by the option `--guard-timing <commit>`, alone on the machine as far
    as this project goes, else as in issuecomment-8040330477. (e) The re-proof
    comment, Ben's merge word by button, and `reproof-442` removed.
-3. **This manager's state PR,** from its state branch to `main`: it merges
+3. **#449** (low, the planner's order of 2026-12-24: ahead of other new work;
+   the context alarm moves to 300K). Dispatch it under the trial once the
+   planner has settled two lines of its brief. The check and the ready prompt
+   are at issues/449 issuecomment-8044600446. It changes a hook and rule text,
+   so Ben's merge word stays. Until it is merged, 215K holds here too.
+4. **This manager's state PR,** from its state branch to `main`: it merges
    cleanly (read on 2026-12-24) and empties Decided, about 130 lines of this
    block. Open it before the question of 2 (e) and name both PRs in that one
    question. The branch and its worktree stay.
-4. **#203** (low), then **#192** (medium) (issues/433
+5. **#203** (low), then **#192** (medium) (issues/433
    issuecomment-8035614730): the planner's briefs are still to come. #203 may
    go under the trial; #192 needs Ben's go.
-5. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    real edit of a root memory file in any session, read whether the hook's
    reminder printed, and note it on #241.
-6. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
+7. **Closeouts** run the sweep, local and on GitHub, without asking (Ben's
    words: issues/378 issuecomment-7992572492 and Decided, 2026-12-24). It is
    no longer on hold: the script refuses every `state/` branch and worktree
    since PR #445. Merge without `--delete-branch`. Nothing is owed.
-7. #240's live check. #366, #404 and #405 are the planner's.
-8. **#416's second live check** is owed, though the merge closed the
+8. #240's live check. #366, #404 and #405 are the planner's.
+9. **#416's second live check** is owed, though the merge closed the
    ticket: one subagent batch read for `agent_id` (pull/419
-   issuecomment-8002786306). The reviewer of 2 (b) is a chance to read it.
+   issuecomment-8002786306). The reviewer of 2 (b) is a chance to read it:
+   the hook ends a subagent's batch before any mark, so a reviewer past the
+   limit must show no alarm text in its own transcript.
    The first is met (issues/416 issuecomment-8037826626).
 
 ### Waiting
 
-- On Ben in the queue: nothing. It is empty (read 2026-12-24, 19:15 UTC).
+- On Ben in the queue: nothing. It is empty (read 2026-12-24, 19:39 UTC).
 - On Ben, once asked: the merge word for PR #442 and for this manager's
-  state PR (Next 2 and 3).
+  state PR (Next 2 and 4).
+- On the planner: two lines of #449's brief that a builder's settings refuse,
+  sent as a message on 2026-12-24 (issues/449 issuecomment-8044600446).
 - On the planner: the briefs of #203 and #192, and the daily packet review
   Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: what #400's builder half still needs, and a ruling on the
@@ -149,25 +161,8 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 - Hygiene: the hook reads staged changes only (#410). In a temporary
   detached worktree of the head: `git reset --soft <merge base>`, run
   `pre_commit run check-in-hygiene`, `git reset --soft <head>`, remove it.
-- Reviewer tokens for #376's count: PR #397's document review, 91,107;
-  PR #399's full review at low, 53,931 (one pass, not in the count);
-  PR #372's two passes, 145,842 and 137,215, and its re-check, 78,837;
-  PR #406's two passes, 85,488 and 76,552, and its re-check, 50,814;
-  PR #408's and PR #409's full reviews at low, 50,899 and 48,191 (one
-  pass each, not in the count);
-  PR #412's full review at low, 63,163 (one pass, not in the count);
-  PR #414's two passes, 106,795 and 103,145, and its re-check, 72,407;
-  PR #418's two passes, 114,129 and 111,500;
-  PR #419's full review at high, 67,324, and its re-check, 52,723 (one
-  pass, not in the count); PR #421's document review, 108,695;
-  PR #422's full review at low, 69,271, PR #424's, 82,868, with
-  its re-check, 69,908, and PR #428's, 66,625 (one pass each, not in the
-  count).
-- More reviewer tokens: PR #435's full review at low, 48,573 (one pass,
-  not in the count); PR #437's document review, 144,832; PR #442's two passes,
-  305,080 and 345,170; PR #445's full review at low, 256,081, and its
-  re-check, 113,474, PR #444's document review, 268,720, and PR #446's full review at low, 148,930 (one
-  pass each, not in the count).
+- Reviewer tokens for #376's count: the list to 2026-12-24 is at issues/376
+  issuecomment-8044603556. A new review's tokens go in a comment there.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
