@@ -534,7 +534,8 @@ bash, which Claude Code on Windows already needs (Git Bash).
 At 250,000 tokens each gets a firmer text, once: "stop now, save and hand
 over". From 275,000 (`LATE`) a role session is told that its clear should have
 come before. The hand-over is the one `session-rules` names: a manager to its
-planner, which resets it, any other session to the owner. The firm text
+planner, which resets it, and every role session, a manager too, to the
+owner, with the lines to type. The firm text
 has a mark of its own, so the 20,000 step
 alone, which would give 235,000 and 255,000, does not decide when it comes.
 At `Stop`, a session that has not compacted gets the 215,000 text once and
