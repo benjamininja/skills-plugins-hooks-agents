@@ -21,51 +21,50 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, by session ffe83552-7e26-4ed1-a6a5-18b873a6f86b, named
-**tools-owner-queue-manager**, at about 217K tokens: the whole prep, for a
-clear. Compacts since the last clear: 0. Ben has not run `session-dispatch`
-in this session, so it dispatched and merged nothing.
-Sizes: this block 155 lines, 8029 bytes (budget 300 / 18,000).
+2026-12-24, by session 1cb0ecf1-3026-4636-a1d5-1d5458872913, named
+**tools-owner-queue-manager**, restarted by the Tools planner with the start
+line, at about 220K tokens: a save. Compacts since the last clear: 0. Ben has
+not typed `session-dispatch` in this chat since the clear, so it dispatched
+and merged nothing. It passed 215K in its first turn, by reading the mod's
+source, the mod's store and the planner's state beside the read list: the
+next start reads the read list only.
+Sizes: this block 161 lines, 8570 bytes (budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`6491d6b` (PR #429). `main`'s CI there was green.
+`71d6bae` (PR #435). `main`'s CI there was green.
 
 ### Next
 
-1. **#439,** the defect the live check of #351 found: after a claim by start
-   line the prompt never says that the session holds the role. Read its
-   labels and the last comment of #407 for the tier and the place. This
-   manager's advice: before #411.
-2. **#411** (medium, `venv: light`) is first in the planner's line of today
-   (issues/407 issuecomment-8037458348). Left: the brief as a comment on the
-   ticket, the dry run, then Ben's go by button here. The brief takes in F13,
+1. **#439** (medium, `Profile: none`, `venv: no`, `Heavy: no`) is first on the
+   line (issues/407 issuecomment-8037840823). The draft brief is on the ticket
+   (issuecomment-8038046333). Left: the planner's ruling on its point 4, the
+   final brief as a comment, the dry run, then Ben's go by button here. One
+   question may name #439 and #411, as two PRs in that order.
+2. **#411** (medium, `venv: light`), right after it. Its brief takes in F13,
    F14, F17, F20 and F21, the planner's direction (the ticket's second
-   comment), and the F3 note of PR #423 if the planner keeps it there.
+   comment), and F3 of PR #423's review as part of F20, with one test for each
+   of the two ways in (issues/411 issuecomment-8037840027).
 3. **#343** (held): Ben's choice comes first, and the planner asks it. Two
    leftovers of PR #415 are on it (issuecomment-8002569138).
 4. **#438 with #334,** one brief (held); the rulings per point are in
    issues/438 issuecomment-8037457489.
 5. Then **#262**'s half in the mod, **#350, #185, #344, #347.** The `held`
    labels stay until each one's turn.
-6. **The rest of the live check of #351:** a take-over of an earlier
-   session's record. This session's own clear shows it: the new session's
-   record is there, and this session's record says `ended`. Record it on
-   issue 351.
-7. Not ordered: #147, #202, #226, #229, #234.
+6. Not ordered: #147, #202, #226, #229, #234.
 
 ### Waiting
 
-- On Ben: nothing in the queue. In chat: the clear; then, in the new
-  session, `session-dispatch`, and the go for the first ticket.
-- On the planner: the tier and the place of #439, and whether the F3 note
-  stays in #411 (asked by message, 2026-12-24); the rule text for "CI for
-  good" (issues/368 issuecomment-7997624638).
+- On Ben: nothing in the queue. In chat: `session-dispatch`, asked for in this
+  session's first turn; then the go for #439 and #411.
+- On the planner: point 4 of #439's draft brief, what a session is told when a
+  line it was sent stops being true (issues/439 issuecomment-8038046333); the
+  rule text for "CI for good" (issues/368 issuecomment-7997624638).
 
 ### In flight
 
 - No builder and no open PR of this lane.
 
-Worktrees (`closeout.py --list`, 2026-12-24, at this save): merged and still
+Worktrees (`closeout.py --list`, 2026-12-24, at the save before this one): merged and still
 there 1 (not this lane's), open PR 1, locked 1, refused for another reason 5.
 Loose local branches: 0. On origin the sweep would delete one, this lane's
 merged `worktree-t351-claim`. `closeout.py --branches` is dry run only in this
@@ -83,25 +82,32 @@ they do not count.
 
 Found by title in the app's session list at the send:
 tools-builder-manager (the general manager; it alone writes the queue
-file), tools-planner, dff-planner, dff-etl-manager and dff-app-manager (the
-dynasty project's managers, beside dff-builder-manager), personal-assistant,
-recovery-and-research. The general manager and dff-planner were sent this
-session's queue id on 2026-12-24; tools-planner has it from this session's
-report. After a clear, send them the new one. The general manager's id since
-its clear today: 836de11e-d050-473b-98da-2c2a97d8f2e9. Its next planned merge
-is PR #435, which touches no file of this lane; PR #437 is the planner's
-rule text.
+file; id 836de11e-d050-473b-98da-2c2a97d8f2e9), tools-planner (id
+908dbc4b-91cc-4f53-aa68-c07fa658929d), dff-planner, dff-etl-manager and
+dff-app-manager (the dynasty project's managers, beside dff-builder-manager),
+personal-assistant, recovery-and-research. No id message was sent after this
+clear: the take-over was clean, and `parking.md` then asks for none. PR #435
+is merged; PR #437, the planner's rule text, is open and touches no file of
+this lane.
 
 ### Reads and checks due
 
 - Before each merge `main`'s last finished run; after it, CI on `main`'s
   new commit.
-- Free memory before each dispatch, floor 7 GB. One full test run on the
-  machine at a time.
+- Free memory before each dispatch, floor 7 GB (9.5 GB at this save). One full
+  test run on the machine at a time.
+- At the next clear with an open queue entry of this session: was its
+  `Session:` line re-keyed? The one part of #351's live check not seen yet
+  (issues/351 issuecomment-8038046385).
 - 2027-01-04: the second trial of #300 ends.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, the planner: #439 is medium and first on the line, with the
+  direction for its brief (issues/439 issuecomment-8037837855); F3 of PR #423's
+  review joins #411 (issues/411 issuecomment-8037840027); one go may name both.
+- 2026-12-24, this manager: a take-over after a clear works live, for two
+  sessions (issues/351 issuecomment-8038046385).
 - 2026-12-24, the planner: the line after #351 is #411, #343, #438 with #334,
   #262's mod half, #350, #185, #344, #347 (issues/407
   issuecomment-8037458348); #438 is medium, points 4 and 5 need no code
