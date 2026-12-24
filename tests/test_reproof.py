@@ -50,11 +50,10 @@ BASE = {
     "shared.txt": "base\n",
 }
 
-MERGED_TEST = (
+MERGED_SCRIPT = (
     "from pathlib import Path\n"
-    "def test_main_only():\n"
-    "    assert (Path(__file__).resolve().parent.parent / 'MAIN_ONLY.txt').exists()\n"
-)
+    "assert (Path(__file__).resolve().parent.parent / 'MAIN_ONLY.txt').exists()\n"
+) + BUILD_CATALOG.format("catalog\\n")
 
 
 def git(cwd, *args):
@@ -96,7 +95,7 @@ def scenario(tmp_path, pr_files=None, main_files=None, pr_remove=()):
     git(tmp_path, "clone", "-q", str(origin), str(clone))
 
     git(work, "checkout", "-q", "-b", "pr")
-    write(work, {"tests/test_merged.py": MERGED_TEST, **(pr_files or {})})
+    write(work, {"PR_ONLY.txt": "x\n", **(pr_files or {})})
     for name in pr_remove:
         (work / name).unlink()
     head = commit(work, "pr")
@@ -216,7 +215,8 @@ def spy_on_run(monkeypatch):
 
 
 def is_pytest(cmd):
-    return cmd[1:3] == ["-m", "pytest"]
+    # pytest as any word of the command: an argument, or the tail of a path to its script
+    return any(re.split(r"[\\/]", arg)[-1] in ("pytest", "pytest.exe", "py.test") for arg in cmd)
 
 
 def test_every_step_keeps_the_hour(tmp_path, export_area, monkeypatch, capsys):
@@ -229,11 +229,13 @@ def test_every_step_keeps_the_hour(tmp_path, export_area, monkeypatch, capsys):
 
 
 def test_a_full_run_starts_no_pytest(tmp_path, export_area, monkeypatch, capsys):
+    stub_claude(monkeypatch, (0, "ok\n", ""))
     calls = spy_on_run(monkeypatch)
-    clone, head, _ = scenario(tmp_path)
+    clone, head, _ = scenario(tmp_path, pr_files=OWNER_QUEUE_FILE)
     code, out = reproof_run(clone, head, capsys)
     assert code == 0, out
-    assert calls
+    assert "PASS  plugin test" in out
+    assert any(cmd[0] == "claude" for cmd, _ in calls)
     assert not [cmd for cmd, _ in calls if is_pytest(cmd)]
     assert "PASS  pytest" not in out
 
@@ -300,14 +302,28 @@ def test_the_export_has_a_git_index_for_steps_that_list_files(tmp_path, export_a
     assert list(export_area.iterdir()) == []
 
 
-def test_failing_build_catalog_exits_nonzero_and_removes_the_export(tmp_path, export_area, capsys):
+def test_the_export_is_the_merged_tree(tmp_path, export_area, capsys):
+    # MAIN_ONLY.txt is on main only; the script asserts it is in the export.
+    clone, head, _ = scenario(tmp_path, pr_files={"tools/build_catalog.py": MERGED_SCRIPT})
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 0, out
+    assert "PASS  build_catalog" in out
+    assert list(export_area.iterdir()) == []
+
+
+def test_a_failing_step_exits_nonzero_and_the_later_steps_still_run(
+    tmp_path, export_area, monkeypatch, capsys
+):
+    stub_claude(monkeypatch, (0, "ok\n", ""))
     clone, head, _ = scenario(
-        tmp_path, pr_files={"tools/build_catalog.py": "raise SystemExit(3)\n"}
+        tmp_path,
+        pr_files={"tools/build_catalog.py": "raise SystemExit(3)\n", **OWNER_QUEUE_FILE},
     )
     code, out = reproof_run(clone, head, capsys)
     assert code == 1
     assert "RESULT: NOT GREEN" in out
     assert "FAIL  build_catalog" in out
+    assert "PASS  plugin test" in out
     assert list(export_area.iterdir()) == []
 
 
