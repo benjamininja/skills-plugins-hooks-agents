@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 10:00 local time, by session
-31d28da9-ae43-4341-94f2-58724f1c64bc, named **tools-builder-manager**,
-at its prep for **a clear**. Compacts since the last clear: 0. After the
-clear Ben invokes `session-dispatch` again, and the new queue id goes to
-dff-builder-manager, dff-planner, tools-planner and
-tools-owner-queue-manager. No queue entry names this session. Sizes: this
-block 217 lines and 12063 bytes (budget 300 / 18,000).
+2026-12-24, about 09:15 local time, by session
+836de11e-d050-473b-98da-2c2a97d8f2e9, named **tools-builder-manager**,
+in work after a clear. Compacts since the last clear: 0. Ben has run
+`session-dispatch` in this session. The new queue id has gone to
+dff-builder-manager, dff-planner and tools-owner-queue-manager;
+tools-planner has it from this session's first report. No queue entry
+names this session. Sizes of this block: 217 lines and 12078 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `6491d6b` (PR #429, merged by the lane's manager); CI on `main` passed
@@ -30,15 +30,15 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **PR #435 (#434, low),** head `8135ebb`, green by its builder's check; it
-   closes #380 too. Its message did not reach this manager. Next: one review
-   pass at low with `tools-code-review`, a merge of `main` if `plugin.json`
-   conflicts (it names 0.9.10; #429 took 0.9.8), the re-proof, Ben's merge
-   word (a change under `plugins/`), merge **without** `--delete-branch`.
-2. **PR #437, the reset rule,** head `dd5845f`: **held.** Its text still has
-   the trial with one compact, which Ben has ended (pull/437
-   issuecomment-8037099617). The planner rules it; then one document review
-   at the new head, posted on the PR, and Ben's merge word. Above the button
+1. **PR #435 (#434, low),** head `e8ced80`, closes #380 too. `main` is in it;
+   hygiene passed there. Running: one review pass at low, and CI. Next: post
+   the review and the re-proof, Ben's merge word (a change under
+   `plugins/`), merge **without** `--delete-branch`, closeout pulls.
+2. **PR #437, the reset rule:** the planner has ruled that the clears-only
+   text goes into this PR and asks that the review waits until the PR names
+   its new head (pull/437 issuecomment-8037326299). Then one document review
+   there, posted on the PR, and Ben's merge word. After PR #435 it takes
+   `main` in and a version above 0.9.10. Above the button
    go two points: `session-dispatch` carries over a reset by the manager's
    own planner; past 275K a manager goes to its planner in place of Ben,
    which is the planner's reading of Ben's words, not a new answer.
@@ -49,8 +49,8 @@ closeout pull (#407 has the rules).
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
    file with `--guard-baseline`, and the timing rows on a busy machine.
-   Two review passes. Ben's merge word. Commit one, the switch, is pushed
-   at `66e604d`.
+   Two review passes. Ben's merge word. Pushed: the switch at `66e604d`
+   and route 1 at `240adc3`.
 4. **#420 stays open** for one record: an automatic compact whose summary
    follows the Keep text. By Ben's plan of today no compact is planned, so
    ask the planner whether the ticket closes without it.
@@ -72,9 +72,8 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: nothing. The planner has read the record on #405, so the ticked
-  entry "Two numbers in the user settings file" can leave the queue. Auto
-  mode refused one edit of that file today; use the owner-queue CLI.
+- On Ben: nothing. The queue is empty; its last entry, the two numbers in
+  the user settings file, was removed on 2026-12-24 (record on #405).
 - On the planner: the text of the clears-only plan (#405, PR #437) and the
   daily packet review Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: F5 of PR #424, ADR-0020 line 206 (sent 2026-12-24); the
@@ -91,8 +90,8 @@ closeout pull (#407 has the rules).
 ### In flight
 
 - **t434-onefloor,** #434, low, branch `worktree-t434-onefloor`, session
-  cc8095c3-c6c9-48fb-b7dd-5d6a1bf19d1a: done, idle, waits at PR #435.
-- **t289-starts,** #289, high, branch `worktree-t289-starts` at `66e604d`,
+  cc8095c3-c6c9-48fb-b7dd-5d6a1bf19d1a: PR #435 at `e8ced80`.
+- **t289-starts,** #289, high, branch `worktree-t289-starts` at `240adc3`,
   session 5de0bbdd-5ee8-4a66-8b11-d7a054541590: running.
 
 t351-claim and PR #429 are the lane's. A report of that builder that lands
@@ -112,7 +111,7 @@ first trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-b0feea44-6a3a-4055-bb5d-e15bdb9ae48d since its last clear), dff-planner,
+ffe83552-7e26-4ed1-a6a5-18b873a6f86b since its last clear), dff-planner,
 dff-builder-manager, dff-app-manager, dff-etl-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
