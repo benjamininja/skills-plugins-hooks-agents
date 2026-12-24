@@ -56,10 +56,10 @@ turn: 83K at its first reply, the rest its start-up reads and PR #437's text.
 - **The memory floor is decided:** 7 GB for every start, builder or manager (#380
   issuecomment-8035825502). #434 (low) has PR #435, which closes #380. When it is
   merged: tell the other two planners. #379 keeps its first-reply figure.
-- **The resets** (Ben, #427 issuecomment-8033305564). tools-builder-manager is
-  prepared, its state at `725c90a`; tools-owner-queue-manager saved at `35e01d9`,
-  near 260K, and has not said that it is prepared: ask, then reset. Their start
-  lines: the role file, and issues/407 issuecomment-8007066865. Until PR #437 is
+- **The resets** (Ben, #427 issuecomment-8033305564). tools-builder-manager:
+  Ben cleared it on 2026-12-24, about 15:10 UTC; it works on #435, then #437.
+  tools-owner-queue-manager (near 260K) was asked to prepare and to send its head:
+  then reset it. Its start line: issues/407 issuecomment-8007066865. Until PR #437 is
   merged Ben types `session-dispatch` in each chat after a reset.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
