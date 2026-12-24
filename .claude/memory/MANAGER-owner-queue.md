@@ -22,37 +22,25 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-24, by session b0feea44-6a3a-4055-bb5d-e15bdb9ae48d, named
-**tools-owner-queue-manager**, at about 252K tokens, saved for the app's
-compact. Compacts since the last clear: 0; the boundary after it is a clear.
+**tools-owner-queue-manager**, after PR #429's closeout, near 260K tokens.
+Compacts since the last clear: 0; the boundary after a compact is a clear.
 Ben ran `session-dispatch` in this session.
-Sizes: this block 153 lines, 7919 bytes (budget 300 / 18,000); the read list
+Sizes: this block 143 lines, 7233 bytes (budget 300 / 18,000); the read list
 38132 bytes at the last prep.
 
 At this save `main`, the main checkout and the live clone stood level at
-`6491d6b` (PR #429). `main`'s CI there (run 51609056438) was still running:
-read it before anything merges; red is a revert PR and an Action.
+`6491d6b` (PR #429). `main`'s CI there was green (run 51609056438).
 
 ### Next
 
-1. **After PR #429's merge** (Ben's word at `7def7de`, by button here; merged
-   as `6491d6b`; #351, #354, #225, #345, #395 closed). The pulls are done and
-   the notice went to both planners, the general manager and
-   dff-builder-manager. Left:
-   - `main`'s CI at `6491d6b`, above;
-   - the general manager waits for one line with the new heads before it
-     merges or pulls;
-   - closeout of builder `t351-claim`: `claude stop 0361a1ab`, then
-     `closeout.py <main checkout> t351-claim`, dry run and `--apply`, then
-     `claude rm 0361a1ab` only on `removed`. Its worktree holds nothing but
-     posted drafts, a venv and test temp folders;
-   - one `Tier: unset` ticket for the advisories worth work (F8, which is
-     also dff-planner's note 3; F9; F16; N2; dff-planner's note 2; and two
-     managers of one project that both hold no branch, where a clear of one
-     takes over the other's record), its number to the planner. F14 is the
-     planner's.
-2. **The live check of #351:** one new desktop role session's prompt says that
-   it is tracked. The restart after a clear is #426, the planner's.
-3. **#411** (medium), then **#262**'s half in the mod (held), then **#334**
+1. **The live check of #351,** merged as PR #429: one new desktop role
+   session's prompt says that it is tracked (the mod's 0.14.0 loads only in a
+   new session, so this manager's own next clear can show it). Record it on
+   issue 351. The restart after a clear is #426, the planner's.
+2. **#438,** the six advisories left by PR #429's review: `Tier: unset`, the
+   planner sets the tier and the place in the line.
+3. **#411** (medium) is next in the line: it needs Ben's go by button here
+   and a brief. Then **#262**'s half in the mod (held), then **#334**
    (issues/351 issuecomment-8005392106).
 4. **#350, #185, #343, #344, #347,** in that order; all but #185
    carry `held`. Two narrow leftovers of PR #415 are on #343
@@ -66,20 +54,22 @@ read it before anything merges; red is a revert PR and an Action.
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
+- On the planner: the tier and the place of #438; the rule text for "CI for
+  good" (issues/368 issuecomment-7997624638).
 
 ### In flight
 
-- Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4: its PR
-  is merged and it is idle; only its closeout is left. No open PR of this lane.
-
-The remote branch `worktree-t351-claim` still stands, and
-`worktree-t142-writeguard` and `worktree-t392-options` did at the last prep; remote branches of merged PRs are #389's sweep.
+- No builder and no open PR of this lane.
 
 Worktrees (`closeout.py --list`, 2026-12-24, at this save): merged and still
-there 1 (not this lane's), open PR 1, locked 1, refused for another reason 6.
-Loose branches: 0. `closeout.py --branches` is dry run only in this lane until
-Ben's word for the first apply run, in the tools manager's chat.
+there 1 (not this lane's), open PR 1, locked 1, refused for another reason 5.
+Loose local branches: 0. On origin the sweep would delete one, this lane's
+merged `worktree-t351-claim`. `closeout.py --branches` is dry run only in this
+lane until Ben's word for the first apply run, in the tools manager's chat.
+
+A builder's pytest `--basetemp` never goes under its worktree: the drift tests
+leave a broken link there, and `closeout.py` then refuses (seen on
+`t351-claim`; Ben let the two folders be deleted, 2026-12-24).
 
 **Second-trial dispatches of #300** by this manager: #374 (2026-12-23),
 merged as PR #413; nothing went wrong. #392 and #351 were on Ben's go, so
