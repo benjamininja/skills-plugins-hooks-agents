@@ -57,6 +57,9 @@ It acts only on a worktree that `git worktree list --porcelain` names and that
 sits directly under <main checkout>/.claude/worktrees. A worktree is removed
 only when all of these hold:
 
+- its branch does not start with `state/`: a role's state worktree is refused,
+  in --list and by name, and a `state/` branch named with --branch is kept;
+
 - its branch is merged: the tip is the head of a PR merged into the main
   branch (read from refs/remotes/origin/HEAD; a PR merged into any other base
   does not count) or an ancestor of one, or the tip (a detached HEAD
@@ -593,6 +596,8 @@ def judge(project, wt):
     if wt["bare"]:
         v.reasons.append("a bare entry")
         return v
+    if (wt["branch"] or "").startswith("state/"):
+        v.reasons.append(f"state branch {wt['branch']}: a role's state worktree is never removed")
     tip = project.oid("refs/heads/" + wt["branch"]) if wt["branch"] else project.oid(wt["head"] or "")
     v.state, v.detail = project.merge_state(tip, wt["branch"])
     return v
@@ -665,6 +670,8 @@ def still_listed(project, path):
 
 def delete_branch(project, branch, worktrees):
     """Delete a local branch on the merged test. Returns (deleted, reason)."""
+    if branch.startswith("state/"):
+        return False, f"branch {branch} is a state branch: never deleted"
     if any(w["branch"] == branch for w in worktrees):
         return False, f"branch {branch} is checked out in a worktree"
     tip = project.oid("refs/heads/" + branch)
@@ -1102,6 +1109,8 @@ def builder_mode(project, name, branches, apply):
 
 def check_branch(project, branch, own):
     """Dry-run view of an extra branch."""
+    if branch.startswith("state/"):
+        return False, f"kept: branch {branch} is a state branch: never deleted"
     tip = project.oid("refs/heads/" + branch)
     if tip is None:
         return False, f"kept: branch {branch} not found"

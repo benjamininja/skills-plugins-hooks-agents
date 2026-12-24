@@ -430,11 +430,12 @@ branches:`. With `--apply` it deletes one, by `git push origin --delete
 <name>`, only when its tip is the head of a PR merged into the main
 branch or an ancestor of one, it has no open PR and is not the base of one, it is not the main
 branch and does not start with `state/`, and no worktree holds a branch
-of its name. If a read fails, none is deleted. A builder's PR is merged
-with `gh pr merge <url> --squash --delete-branch`; a state PR without
-`--delete-branch`. The builder's worktree still holds the branch, so
-that command may exit non-zero because its local delete failed; read
-the PR, and if it is merged the sweep of origin takes the branch.
+of its name. If a read fails, none is deleted. Every PR is merged with
+`gh pr merge <url> --squash`, never with the delete flag: `gh` would
+remove the worktree before the script's checks. The script removes the
+worktree, and the sweep of origin deletes the branch. The script also
+refuses a worktree on a `state/` branch, and keeps a `state/` branch
+named with `--branch`.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it

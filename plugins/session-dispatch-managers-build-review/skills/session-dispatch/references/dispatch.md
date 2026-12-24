@@ -137,18 +137,22 @@ name.
 
 ## Close out, only when a builder has stopped
 
-Never while it is still running, and only for a builder this session
-dispatched.
+Never while it is still running. Two cases only: a builder this session
+dispatched, and the worktree of a planner's or a manager's own PR that
+this session merged on the owner's word, which that word covers. The
+second is the worktree `closeout.py <main checkout> --list` shows as
+`would remove (merged, PR #<n>)` for that PR; the script's checks
+decide, and a refusal goes to the owner's queue. The pull, the dry run,
+the same line with `--apply` and the branch sweep run for it as for a
+builder; `claude rm` does not, the role session goes on. A
+worktree on a `state/` branch is never removed.
 
 1. For each open PR of that builder: re-prove Green, post the output on
-   the PR, then squash-merge it with `gh pr merge <url> --squash
-   --delete-branch`, which also deletes its branch on GitHub. A state
-   PR is merged without `--delete-branch`: a `state/*` branch is kept.
-   The builder's worktree still holds the branch, so the command may
-   exit non-zero because its local delete failed: read the PR with
-   `gh pr view <url>`; if it is merged, go on, and the branch on origin
-   is left to the sweep of origin (below).
-   A PR that is not green is not merged; it is listed for the owner.
+   the PR, then squash-merge it with `gh pr merge <url> --squash`, never
+   with `--delete-branch`: `gh` would remove the worktree before the
+   script's checks. The script removes the worktree and the sweep of
+   origin (below) deletes the branch on GitHub; a `state/*` branch is
+   kept. A PR that is not green is not merged; it is listed for the owner.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
    `references/code-review.md`). On a PR in the two-pass class (a high
@@ -295,9 +299,10 @@ normally locked by git and counts as locked; an unlocked worktree just
 dispatched counts as "no commit of its own", so read that number
 against the builders running. A folder git does not know, or a git
 record whose folder is gone, is listed for the owner; pruning stays the
-manager's command. Closeout itself stays only for a builder this
-session dispatched: for the first cleanup, the owner names from the
-list the worktrees no manager dispatched.
+manager's command. Closeout itself stays for a builder this session
+dispatched and for the worktree of a planner's or a manager's own PR
+this session merged on the owner's word: for the first cleanup, the
+owner names from the list any other worktree.
 
 **The branch sweep** (`--branches`, #378) acts on loose branches: local
 branches that no worktree holds, the main checkout included. It prints
