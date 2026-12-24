@@ -142,6 +142,10 @@ dispatched.
    the PR, then squash-merge it with `gh pr merge <url> --squash
    --delete-branch`, which also deletes its branch on GitHub. A state
    PR is merged without `--delete-branch`: a `state/*` branch is kept.
+   The builder's worktree still holds the branch, so the command may
+   exit non-zero because its local delete failed: read the PR with
+   `gh pr view <url>`; if it is merged, go on, and the branch on origin
+   is left to the sweep of origin (below).
    A PR that is not green is not merged; it is listed for the owner.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
@@ -335,12 +339,15 @@ origin --delete <name>` and one printed line each, only when all hold:
    kept: this is narrower than the local test. A tip not held locally
    is judged by equality with a merged PR's head alone; any other such
    branch is `could not be checked` until `git fetch origin` brings it;
-2. it has no open PR;
+2. it has no open PR and is not the base of one;
 3. it is not the main branch and its name does not start with `state/`;
 4. no worktree holds a branch of the same name, read again, with the
-   tips on origin, right before the deletes;
+   tips on origin, right before the deletes; each push carries
+   `--force-with-lease` on the tip read, so a commit pushed since is
+   not lost;
 5. every read gave a clear answer: `gh`, `git ls-remote` and the
-   worktree list. If one fails, none is deleted and the run exits 1.
+   worktree list. If one fails, at the first read or at the second,
+   none is deleted and the run exits 1.
 
 Every other branch on origin is left alone. The first apply run against
 GitHub is made on the owner's word, as the local one is.

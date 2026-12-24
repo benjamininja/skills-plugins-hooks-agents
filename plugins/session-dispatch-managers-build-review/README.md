@@ -426,11 +426,13 @@ the owner's word.
 `git ls-remote --heads origin`, and ends with `count of remote
 branches:`. With `--apply` it deletes one, by `git push origin --delete
 <name>`, only when its tip is the head of a PR merged into the main
-branch or an ancestor of one, it has no open PR, it is not the main
+branch or an ancestor of one, it has no open PR and is not the base of one, it is not the main
 branch and does not start with `state/`, and no worktree holds a branch
 of its name. If a read fails, none is deleted. A builder's PR is merged
 with `gh pr merge <url> --squash --delete-branch`; a state PR without
-`--delete-branch`.
+`--delete-branch`. The builder's worktree still holds the branch, so
+that command may exit non-zero because its local delete failed; read
+the PR, and if it is merged the sweep of origin takes the branch.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it

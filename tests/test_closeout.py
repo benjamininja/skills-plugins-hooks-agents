@@ -1648,3 +1648,69 @@ def test_remote_tip_moved_before_the_delete_is_kept(proj, capsys, monkeypatch):
     assert code == 1, out
     assert "kept: remote branch feat-a: could not be checked: its tip moved during the run" in out
     assert on_origin(proj, "feat-a")
+
+
+def test_remote_first_worktree_read_fails_second_succeeds_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.worktree_branches
+    calls = []
+
+    def flaky(project):
+        calls.append(1)
+        return None if len(calls) == 1 else real(project)
+    monkeypatch.setattr(closeout, "worktree_branches", flaky)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "no remote branch is deleted" in out
+    assert "kept: remote branch feat-a: could not be checked: git worktree list failed" in out
+    assert remote_count(out) == counted(unchecked=1)
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_branch_that_is_the_base_of_an_open_pr_is_kept(proj, capsys):
+    tip = loose(proj, "feat-a")
+    squash(proj, "feat-a")
+    push(proj, "feat-a")
+    proj.set_prs([
+        {"number": 61, "headRefName": "feat-a", "headRefOid": tip},
+        {"number": 62, "headRefName": "feat-b", "headRefOid": "2" * 40, "state": "OPEN",
+         "baseRefName": "feat-a"}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-a: open PR: PR #62 is open with it as its base" in out
+    assert remote_count(out) == counted(open=1)
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_tip_on_main_that_a_merged_pr_of_its_name_holds_is_deleted(proj, capsys):
+    tip = loose(proj, "feat-a", commits=2)
+    squash(proj, "feat-a")
+    first = git(proj.main, "rev-parse", "main~1").stdout.strip()  # on origin/main, and under the PR head
+    git(proj.main, "push", "-q", "origin", f"{first}:refs/heads/feat-a")
+    proj.set_prs([{"number": 63, "headRefName": "feat-a", "headRefOid": tip}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #63)" in out
+    assert not on_origin(proj, "feat-a")
+
+
+def test_remote_commit_pushed_after_the_last_read_is_not_deleted(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.remote_branches
+    calls = []
+
+    def racing(project):
+        names, err = real(project)
+        calls.append(1)
+        if len(calls) == 2:  # the read right before the deletes: a commit lands after it
+            tip = names["feat-a"]
+            new = git(project.main, "commit-tree", tip + "^{tree}", "-p", tip, "-m", "late").stdout.strip()
+            git(project.main, "push", "-q", "origin", f"{new}:refs/heads/feat-a")
+        return names, err
+    monkeypatch.setattr(closeout, "remote_branches", racing)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-a: git push --delete failed:" in out
+    assert on_origin(proj, "feat-a")

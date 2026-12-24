@@ -42,7 +42,8 @@ Branches on origin, read live with `git ls-remote --heads origin`, get the same
 verdicts and their own count line, "count of remote branches". With --apply one is
 deleted, by `git push origin --delete <name>`, one line each, only when all hold:
 its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
-that only sits on the remote main branch is kept); it has no open PR; it is not the
+that only sits on the remote main branch is kept); it has no open PR and is not the
+base of one; it is not the
 main branch and does not start with `state/`; no worktree holds a branch of the
 same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
 local is checked only by equality with a merged PR's head, else it could not be
@@ -852,12 +853,21 @@ def branch_verdict(project, branch, tip=None):
         tip = project.oid("refs/heads/" + branch)
         if tip is None:
             return KEEP_UNCHECKED, "its commit cannot be read", None
+    if remote:
+        based = [p for p in project.open_prs if p.get("baseRefName") == branch]
+        if based:
+            return KEEP_OPEN, f"PR #{based[0]['number']} is open with it as its base", tip
     try:
         state, detail = project._merge_state(tip, branch)
+        if state == EMPTY and remote:
+            # on the main branch already: it goes only if a merged PR of its name holds it
+            for p in project.prs:
+                if (p.get("headRefName") == branch and project.oid(p["headRefOid"]) is not None
+                        and project.ancestor(tip, p["headRefOid"])):
+                    return SWEEP, f"{MERGED}, PR #{p['number']}", tip
+            return KEEP_NOPR, f"{detail} and no merged PR's head holds it", tip
     except Refusal as e:
         return KEEP_UNCHECKED, str(e), tip
-    if state == EMPTY and remote:
-        return KEEP_NOPR, f"{detail} and no merged PR's head holds it", tip
     if state in (MERGED, EMPTY):
         return SWEEP, f"{state}, {detail}", tip
     if state == OPEN:
@@ -969,7 +979,8 @@ def remote_mode(project, apply):
     held = worktree_branches(project)
     counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
     todo, code = [], 0
-    if held is None:
+    unread = held is None
+    if unread:
         print("note: git worktree list failed: no remote branch is deleted")
         code = 1
         held = set()
@@ -984,6 +995,8 @@ def remote_mode(project, apply):
         verdict, reason, tip = branch_verdict(project, b, names[b])
         if verdict == SWEEP and b.startswith("-"):
             verdict, reason = KEEP_UNCHECKED, "its name starts with a hyphen"
+        if verdict == SWEEP and unread:
+            verdict, reason = KEEP_UNCHECKED, "git worktree list failed"
         counts[verdict] += 1
         if verdict == SWEEP:
             todo.append((b, reason, tip))
@@ -1009,7 +1022,9 @@ def remote_mode(project, apply):
                 print(f"kept: remote branch {b}: {KEEP_UNCHECKED}: {why}")
                 code = 1
             else:
-                rc, _, gerr = git(project.main, "push", "origin", "--delete", b)
+                # the lease: a commit pushed since the read above makes git refuse
+                rc, _, gerr = git(project.main, "push", f"--force-with-lease=refs/heads/{b}:{tip}",
+                                  "origin", "--delete", b)
                 if rc == 0:
                     print(f"remote branch {b} deleted ({reason})")
                 else:
@@ -1107,7 +1122,8 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true", help="act; without it, a dry run")
     ap.add_argument("--list", action="store_true", help="list every worktree; changes nothing")
     ap.add_argument("--branches", action="store_true",
-                    help="list local branches no worktree holds; with --apply, delete the merged ones")
+                    help="list local branches no worktree holds, then the branches on origin; "
+                         "with --apply, delete the merged ones")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:  # argparse has printed the usage
