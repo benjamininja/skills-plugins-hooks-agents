@@ -17,10 +17,10 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, about 20:10 UTC, by session 768a4c92-cd87-4e5d-8d54-ef1c5287cdc3 (app id
+2026-12-24, about 20:00 UTC, by session 768a4c92-cd87-4e5d-8d54-ef1c5287cdc3 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Ben ends the day without a clear**
-(his word at about 20:13 UTC): each session finishes the work in hand, and #449 is to be merged today. Compacts since its last clear: 0. The alarm spoke at 221K, in its first working turn.
-The Current block is 245 lines and 15655 bytes (budget 300 / 18,000); the read list is
+(his word at about 19:48 UTC): each session finishes the work in hand, and #449 is to be merged today. Compacts since its last clear: 0. The alarm spoke at 221K, in its first working turn.
+The Current block is 246 lines and 15724 bytes (budget 300 / 18,000); the read list is
 about 40K bytes with it.
 
 ### Next
@@ -37,7 +37,7 @@ about 40K bytes with it.
      old start against new, one document review, and Ben's merge word.
   2. **The save script's ticket** (medium, a builder), from the same comment: file it.
   3. **#449** (low): the save at 300,000 for every session, with ADR-0022. Sent to
-     tools-builder-manager at about 20:05 UTC. After its merge: the memory notes that name 215K.
+     tools-builder-manager at about 19:47 UTC. After its merge: the memory notes that name 215K.
   4. **The deny lists, by Ben's hand:** he has the three commands in chat. At the next start in each
      folder post the first reply's size on #405 (tools stood at 83,700 to 85,300). Once he has run
      them, one line each to dff-planner and dugout-standard-planner: those lists keep pages, chat
@@ -89,7 +89,8 @@ about 40K bytes with it.
      two build tickets are #431, held until it is settled who builds in
      `project-memory-template` and from which checkout, and #432 after it. Until
      then the `check-in-hygiene` run at re-proof reads nothing.
-  4. **#401's PR one,** after the reading rule: branch `docs/lanes-401`
+  4. **#401's PR one,** after the reading rule (evidence for its merge wait: pull/440
+     issuecomment-8043366299): branch `docs/lanes-401`
      (`317ae65`), no PR yet. Read the work notes first (issues/401
      issuecomment-7998815336). Take `main` in, then changes 2 to 8 of the plan
      (issuecomment-7995919245); work in it by path, never by `cd`. Then
