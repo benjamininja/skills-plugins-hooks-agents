@@ -8,18 +8,16 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-23, about 14:20 local time, by session
-380800ca-7edc-4378-9813-f9897c0c8f9a, named **tools-builder-manager**,
-at its prep for **a clear**: Ben ended the day (#427). Compacts since the
-last clear: 0. After the clear Ben invokes `session-dispatch` again, and
-the new queue id goes to dff-builder-manager, dff-planner, tools-planner
-and tools-owner-queue-manager. One queue entry names this session (Waiting).
-Sizes: this block 197 lines and 10791 bytes (budget 300 / 18,000).
+2026-12-24, about 07:10 local time, by session
+3a641822-5a2b-4a33-bfbb-b2eec6f2a89d, named **tools-builder-manager**.
+Ben invoked `session-dispatch` here after the clear. Compacts since the
+last clear: 0. The start line came as a message from the planner (#405,
+#427). Sizes: this block 193 lines and 10345 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`742f659` (PR #421; session-dispatch plugin 0.9.6). Start
-check (role file, Start 7): all three points hold; the hand-over is
-recorded (issues/228 issuecomment-7017901725).
+`742f659` (session-dispatch plugin 0.9.6). Start check (role file,
+Start 7): all three points hold; the hand-over is recorded (issues/228
+issuecomment-7017901725).
 
 ### Next
 
@@ -30,27 +28,25 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-0. CI on `main` at `742f659` is read: success (run of PR #421's merge).
-   No new builder and no merge ran after Ben ended the day.
-1. **PR #424 (#389)** (low), version 0.9.7, head `6c4c049` with `main` in;
-   its CI was running at this save. Next: CI at the head, the review (low),
-   the re-proof with the dry run of `--branches` on this repository (the
-   manager runs it and posts the count line), Ben's merge word. The first
-   real sweep on GitHub keeps his word (issues/389
-   issuecomment-8003508087). State-back: issues/389 issuecomment-8007168194.
-2. **#368** (low): pushed at `abced89`, 66 tests pass, no PR. Its security
-   review read nothing (issues/368 issuecomment-8007059832). Ben's answer
-   to the queue entry says how the review is run; relay it word for word.
-   The branch is from `fd743b0`, so it takes `main` in first. Then the PR
-   (closes #368 and #167), the review, the re-proof and Ben's merge word:
-   `tools/reproof.py` keeps it (#353), and the question says that the
-   script no longer runs the tests.
-3. **#289, step 2** (high): stopped before its first commit; the plan and
-   two open points are at issues/289 issuecomment-8007082643. Next: resume
-   it (`resume_plain.ps1` if it is not listed) to go on from that plan;
-   Ben's go holds (issues/289 issuecomment-8005499047). At re-proof the
-   manager runs the whole test file with `--guard-baseline`, and the timing
-   rows on a busy machine. Two review passes. Ben's merge word.
+0. CI on `main` at `742f659` is read: success.
+1. **PR #424 (#389)** (low), version 0.9.7. Reviewed at `6c4c049`: two
+   blocking findings, F1 and F2, both confirmed in the code; the builder
+   is resumed to answer once (pull/424 issuecomment-8033948338). Next: a
+   fresh reviewer re-checks the two at the new head, the ruling, the
+   re-proof there (CI, hygiene, the dry run of `--branches`; 104 remote
+   branches read as merged at `6c4c049`), Ben's merge word. The first real
+   sweep on GitHub keeps his word (issues/389 issuecomment-8003508087).
+   F5 (ADR-0020 line 206) goes to the planner at the merge.
+2. **#368** (low): Ben answered (a), run the security review again
+   (issues/368 issuecomment-8033870243); the builder is resumed. Next: its
+   PR (closes #368 and #167), the review, the re-proof and Ben's merge
+   word: `tools/reproof.py` keeps it (#353), and the question says that
+   the script no longer runs the tests.
+3. **#289, step 2** (high): the builder is resumed from its plan
+   (issues/289 issuecomment-8007082643); Ben's go is issues/289
+   issuecomment-8005499047. At re-proof the manager runs the whole test
+   file with `--guard-baseline`, and the timing rows on a busy machine.
+   Two review passes. Ben's merge word.
 4. **#380:** post the memory figure at each of the first ten dispatches;
    3 of 10 are posted (issues/380 issuecomment-8006995238). The floors are
    tuned once from the ten. A refusal under `-Apply` is still to be seen.
@@ -76,12 +72,12 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: one Decision of this manager (Session
-  380800ca-7edc-4378-9813-f9897c0c8f9a): "Run #368's security review again,
-  now on committed work". Two Actions, both the planner's (Session
-  580c6aaf-6ca1-4eda-88a6-66371bd8fee2): "Two numbers in the user settings
-  file: the git guard's limit and the automatic compact" and "Turn off the
-  Claude app's Browser tools switch".
+- On Ben: two Actions, both the planner's: "Two numbers in the user
+  settings file: the git guard's limit and the automatic compact" and
+  "Turn off the Claude app's Browser tools switch". Their `Session:` lines
+  still name 580c6aaf-6ca1-4eda-88a6-66371bd8fee2 and are to be re-keyed
+  to 61630fa0-48f4-49a2-becd-776e29d8c1df; auto mode refused the edit, and
+  Ben is asked in this chat.
 - On the planner: #363's text PR (ruled in issues/363
   issuecomment-8004478161; until it merges every brief whose builder runs
   the review carries the subagent line of issuecomment-7258333936); the
@@ -96,18 +92,17 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-PR #424 (Next 1), head `6c4c049`, waits at CI and the review. Three
-builders, each at the end of its turn, worktree clean:
+PR #424 (Next 1) waits at the builder's answer. Three builders, each
+resumed on 2026-12-24:
 
-- **t389-sweep,** #389, low, branch `worktree-t389-sweep` at `6c4c049`
-  (pushed), session 0b7a508f-217c-4b26-a460-e67dc2733338.
-- **t368-pytest-step,** #368, low, branch `worktree-t368-pytest-step` at
-  `abced89` (pushed), session 90471bb0-9a79-486f-bfbc-d70032f93202.
-- **t289-starts,** #289, high, branch `worktree-t289-starts` at `742f659`
-  (no commit of its own, not pushed), session
+- **t389-sweep,** #389, low, branch `worktree-t389-sweep`, session
+  0b7a508f-217c-4b26-a460-e67dc2733338.
+- **t368-pytest-step,** #368, low, branch `worktree-t368-pytest-step`,
+  session 90471bb0-9a79-486f-bfbc-d70032f93202.
+- **t289-starts,** #289, high, branch `worktree-t289-starts`, session
   5de0bbdd-5ee8-4a66-8b11-d7a054541590.
 
-Worktrees (`closeout.py --list`, at this prep): merged and still there 1;
+Worktrees (`closeout.py --list`, at the prep of 2026-12-23): merged and still there 1;
 no commit of its own 0; unknown 0; open PR 1; locked 3; no readable
 HEAD 0; refused for another reason 4; outside the folder 0. Loose
 branches: 0 in every bucket. The planner's `docs/trial-404` (PR #421,
@@ -122,7 +117,7 @@ trial's list and count are at issues/300 issuecomment-7914307505.
 Found by title in the app's session list at the send (issues/356
 issuecomment-7259643554): tools-planner,
 tools-owner-queue-manager (the lane, #407; queue id
-6d372e7e-138b-4383-a014-86ee7e8958d8 since its last clear), dff-planner,
+fd7f844c-7667-4519-a07a-131386d782cf since its last clear), dff-planner,
 dff-builder-manager, dff-app-manager, dff-etl-manager, dugout-standard-planner,
 dugout-standard-app-manager, dugout-standard-docs-manager,
 personal-assistant, recovery-and-research.
@@ -145,7 +140,8 @@ personal-assistant, recovery-and-research.
   PR #418's two passes, 114,129 and 111,500;
   PR #419's full review at high, 67,324, and its re-check, 52,723 (one
   pass, not in the count); PR #421's document review, 108,695;
-  PR #422's full review at low, 69,271 (one pass, not in the count).
+  PR #422's full review at low, 69,271, and PR #424's, 82,868 (one pass
+  each, not in the count).
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
