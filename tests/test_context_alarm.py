@@ -304,7 +304,7 @@ def test_a_builder_past_the_firm_limit_gets_the_firm_text(env):
     assert "has compacted once" in text
     assert "Stop now" in text
     assert "post your state on your ticket" in text
-    assert "353000" not in text
+    assert "268000" not in text
 
 
 def test_a_builder_stop_past_the_limit_blocks_with_the_builder_text(env):
@@ -502,7 +502,7 @@ def test_a_small_reading_after_a_warning_clears_the_marks(env):
 def test_a_small_drop_with_no_compact_does_not_warn_again(env):
     role_transcript(env.transcript, at(315_000))
     context_of(env.run())
-    role_transcript(env.transcript, at(229_900))
+    role_transcript(env.transcript, at(314_900))
     assert_silent(env.run())
     role_transcript(env.transcript, at(FIRM))
     assert is_firm(context_of(env.run())[0])
@@ -532,7 +532,7 @@ def test_the_firm_text_comes_at_the_firm_limit(env):
     assert is_firm(text)
     assert f"{FIRM} tokens" in text
     assert "Stop now" in text and "has not compacted since its last clear" in text
-    assert "353000" not in text
+    assert "268000" not in text
     assert env.marks() == ["sess-1", "sess-1.firm"]
 
 
@@ -1153,7 +1153,7 @@ def test_role_not_compacted_at_late_is_told_to_hand_over(env):
     assert f"past {LATE}, the size its clear should come before, and it {NOT_YET}." in text
     assert "Take no new work, and hand over now as session-rules says" in text
     assert "/compact" not in text and is_firm(text) is False
-    assert "353000" not in text
+    assert "268000" not in text
 
 
 def test_role_compacted_at_the_limit_and_the_firm_limit(env):
@@ -1164,7 +1164,7 @@ def test_role_compacted_at_the_limit_and_the_firm_limit(env):
     role_transcript(env.transcript, COMPACT, at(FIRM))
     text, _ = context_of(env.run())
     assert f"past the firm limit of {FIRM}, and it {DONE}. Stop now" in text
-    assert "353000" not in text
+    assert "268000" not in text
 
 
 def test_role_compacted_above_late_gets_the_late_text_too(env):

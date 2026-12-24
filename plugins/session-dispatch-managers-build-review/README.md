@@ -612,8 +612,8 @@ not documented: the hook reads the line fields `isSidechain`, `type`,
 another session and the wrapper text of such a message as the desktop app
 writes them today. A format change silences it, and it fails silent, not
 loud. **The automatic compact is the backstop**, at the `autoCompactWindow`
-the owner sets. At the time of writing that is 400,000 tokens for Opus 5.6 and
-300,000 for the other models, where the compacts seen came near 267,000. The
+the owner sets. It has to stand well above `LATE` for every model a session
+runs on, or the compact comes before the alarm. The
 hook also does not replace the `owner-queue` mod's idle trigger, End of Day or
 a stored start line, and it
 cannot type `/clear`. Its tests run on made-up transcripts under Git Bash;
