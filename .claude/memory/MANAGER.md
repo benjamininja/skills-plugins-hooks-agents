@@ -8,17 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-24, about 09:35 local time, by session
+2026-12-24, about 09:30 local time, by session
 836de11e-d050-473b-98da-2c2a97d8f2e9, named **tools-builder-manager**,
-saved at 215K tokens. Compacts since the last clear: 0. Ben typed
-`session-dispatch` in this chat on 2026-12-24. No queue entry names this
-session. Sizes of this block: 214 lines and 11860 bytes
-(budget 300 / 18,000).
+at its prep for **a clear**, at about 235K tokens. Compacts since the last
+clear: 0. Ben typed `session-dispatch` in this chat on 2026-12-24; until
+PR #437 is live it is typed again after a clear. After the clear the new
+queue id goes to dff-builder-manager, dff-planner, tools-planner and
+tools-owner-queue-manager. No queue entry names this session. Sizes of
+this block: 216 lines and 12012 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
-`6491d6b` (PR #429, merged by the lane's manager); CI on `main` passed
-there (run 51609056438). The hand-over is
-recorded (issues/228 issuecomment-7017901725).
+`71d6bae` (PR #435). The hand-over is recorded (issues/228
+issuecomment-7017901725).
 
 ### Next
 
@@ -29,18 +30,18 @@ enters what that manager sends, and never re-proves, merges or closes out
 the lane's PRs. Each tells the other in one line before a merge or a
 closeout pull (#407 has the rules).
 
-1. **PR #435 (#434, low),** head `e8ced80`, closes #380 too: **Green**
-   (pull/435 issuecomment-8037619943), review with no finding. Next: Ben's
-   merge word by button, merge **without** `--delete-branch`, closeout pulls,
-   closeout of t434-onefloor, then tell the planner so it bumps #437.
-2. **PR #437, the reset rule,** head `560a53e`: its document review is done,
-   no blocking finding, seven advisories, F1 to F6 advised for the same push
-   as the version bump (the review comment of 2026-12-24 on the PR). Next:
-   the planner's new head after PR #435; the manager reads that head's diff
-   against `560a53e` and CI, no second review; then Ben's merge word. Above
-   the button go: the `session-dispatch` word carries over a reset by the
-   manager's own planner (F4: for trial dispatches and merges on Green it is
-   the only word needed); the trial of one compact ends, clears only.
+1. **CI on `main` at `71d6bae`,** run 51613715130, was still running at this
+   save. Read it before anything merges. Red means a revert PR and an
+   Action for Ben.
+2. **PR #437, the reset rule:** reviewed at `560a53e`, no blocking finding,
+   seven advisories (pull/437 issuecomment-8037649970). It now conflicts
+   with `main`: the planner was asked on 2026-12-24 to take `main` in, name
+   a version above 0.9.10 and fix F1 to F6 in the same push. Next: at the
+   new head read its diff against `560a53e`, CI and hygiene, post the
+   re-proof, no second review; then Ben's merge word. Above the button go:
+   the `session-dispatch` word carries over a reset by the manager's own
+   planner (F4: for trial dispatches and merges on Green it is the only
+   word needed); the trial of one compact ends, clears only.
    Then **#203**, then **#192** (issues/433 issuecomment-8035614730); the
    planner's briefs are still to come. **#389** and **#436** hold the text
    for the merge flag; #436 waits on Ben's answer to the planner.
@@ -48,11 +49,11 @@ closeout pull (#407 has the rules).
    (issues/289 issuecomment-8007082643); Ben's go is issues/289
    issuecomment-8005499047. At re-proof the manager runs the whole test
    file with `--guard-baseline`, and the timing rows on a busy machine.
-   Two review passes. Ben's merge word. Pushed: the switch at `66e604d`
-   and route 1 at `240adc3`.
+   Two review passes. Ben's merge word. Pushed: the switch at `66e604d`,
+   route 1 at `240adc3`, and `f9773a7` after it (not read yet).
 4. **#420 stays open** for one record: an automatic compact whose summary
-   follows the Keep text. By Ben's plan of today no compact is planned, so
-   ask the planner whether the ticket closes without it.
+   follows the Keep text. The planner was asked on 2026-12-24 whether it
+   closes without it; the answer comes on the ticket.
 5. **#425** is tier low, held until Ben's answer to the count of
    2027-01-04. Nothing to do now.
 6. **#400's desktop check:** the role half is met (issues/400
@@ -73,7 +74,8 @@ closeout pull (#407 has the rules).
 
 - On Ben: nothing. The queue is empty; its last entry, the two numbers in
   the user settings file, was removed on 2026-12-24 (record on #405).
-- On the planner: PR #437's new head, and the daily packet review Ben asked for (issues/427 issuecomment-8037100247).
+- On the planner: PR #437's new head, #420's answer, and the daily packet
+  review Ben asked for (issues/427 issuecomment-8037100247).
 - On the planner: F5 of PR #424, ADR-0020 line 206 (sent 2026-12-24); the
   merge line's fix (#436).
 - On the planner: #363's text PR (ruled in issues/363
@@ -87,22 +89,18 @@ closeout pull (#407 has the rules).
 
 ### In flight
 
-- **t434-onefloor,** #434, low, branch `worktree-t434-onefloor`, session
-  cc8095c3-c6c9-48fb-b7dd-5d6a1bf19d1a: PR #435 at `e8ced80`.
-- **t289-starts,** #289, high, branch `worktree-t289-starts` at `240adc3`,
+- **t289-starts,** #289, high, branch `worktree-t289-starts` at `f9773a7`,
   session 5de0bbdd-5ee8-4a66-8b11-d7a054541590: running.
 
-t351-claim and PR #429 are the lane's. A report of that builder that lands
-here goes on to that manager by its app session id.
-
-Worktrees: `trial-404` is removed on Ben's word (#436). The others are
-state branches, `lanes-401`, `reset-404` and the running builders'. On
-GitHub no branch is left without a purpose.
+Worktrees: the state branches, `lanes-401`, `reset-404` and
+`t289-starts`. count of worktrees: open PR 1; refused for another reason 5;
+all else 0. count of loose branches: 0. On GitHub no branch is left
+without a purpose; the sweep of 2026-12-24 also took the lane's merged
+`worktree-t351-claim`.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373,
-#241, #353 and #420 (all merged) and #368, all
-merged, and #434 (PR #435 open). None went wrong. The
-first trial's list and count are at issues/300 issuecomment-7914307505.
+#241, #353, #420, #368 and #434, all merged. None went wrong. The first
+trial's list and count are at issues/300 issuecomment-7914307505.
 
 ### Peers
 
@@ -140,11 +138,15 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
   PR #422's full review at low, 69,271, PR #424's, 82,868, with
   its re-check, 69,908, and PR #428's, 66,625 (one pass each, not in the
   count).
+- More reviewer tokens: PR #435's full review at low, 48,573 (one pass,
+  not in the count); PR #437's document review, 144,832.
 - PR #386's F1 is read: the first scheduled `vendor-check` run on Python
   3.15 passed on 2026-12-21 (run 50905770485).
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here: PR #435 merged at `e8ced80` (`71d6bae`;
+  pull/435 issuecomment-8037707281).
 - 2026-12-24, Ben by button here: clears only, no planned compact; the
   automatic compact stays on at 400000 as a safety net; claims are verified,
   not assumed (issues/405 issuecomment-8037098998).
