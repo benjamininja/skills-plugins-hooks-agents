@@ -275,12 +275,14 @@ another (#161, the planner's ruling).
   A session holds a role by a claim, which comes three ways:
   - its first prompt is a start line: it begins `Act as the` and holds
     `state branch`, typed, or sent by another session inside its frame
-    (a message that only quotes one claims nothing; one that another
-    session sends is read the same way but does not claim live yet, #443).
-    The kind is read from
+    (a message that only quotes one claims nothing). The kind is read from
     the role's words, the branch from the name after `State branch:`, with
-    or without code marks. Only the first prompt is read, and a slash
-    command is not one;
+    or without code marks. Only the first prompt is read (but see the next
+    sentence: a start line also claims as a later message when
+    `prompt.submit` did not hear the first one), and a slash
+    command is not one. A message another session sends may reach the mod
+    at any of several events first (0.16.0, #443: see "Where a start line
+    is read"), so the same line is read at each, and the first claims;
   - `/owner role <kind> [<state branch>]`. Any other word is refused, with
     a toast naming the three kinds. With no branch named, the one branch
     the project's records of that kind name is taken; with more than one,
@@ -293,7 +295,8 @@ another (#161, the planner's ruling).
 
   A start line with no kind, such as the consultant's, claims nothing.
   Stage builders and sessions with no role are never tracked and write
-  nothing. A compaction and a resume keep the id and claim nothing: the
+  no record; the recorder of 0.16.0 (below) is the one exception, and
+  writes `events/<id>.json` at the first turn of any main session. A compaction and a resume keep the id and claim nothing: the
   session keeps the record it has.
 - **The claim.** It takes over from every earlier record of the same kind,
   project and branch that no claim has ended, oldest first: its `Session:`
@@ -326,8 +329,11 @@ another (#161, the planner's ruling).
   claim before its `next`, which runs the settings hooks), so a start
   line the owner types and an agent role's first prompt tell the session
   in the turn that prompt opens. A start line that another session sends
-  (a manager's planner at a reset) is not claimed live yet, so it is not
-  told either: that is #443. `/owner role` tells it
+  (a manager's planner at a reset) claims from whichever event carries it
+  first (0.16.0, #443; "Where a start line is read"): from any event
+  before `turn.start` (`session.receive`, `prompt.submit` or the settings
+  event), the session is told in the turn that message opens, and from
+  `turn.start` with its next prompt. `/owner role` tells it
   with the next prompt. After a `/clear` that keeps the process, the new
   id's claim runs first, at that prompt. A line goes when its text
   differs from what this session id was last sent: once per change, and a
@@ -353,10 +359,28 @@ another (#161, the planner's ruling).
   stopped part way included, leaves the line as it was sent. A taken-back line leaves the sent list, so it goes again if its
   fact returns (the planner's ruling on #439).
 - **The start line after a clear.** The mod sends nothing into a
-  just-cleared chat: after a clear the owner types the start line, and
-  the claim runs from it. A manager's planner sends it at a reset too
-  (#427), but the claim does not run from a start line that another
-  session sends yet: that is #443.
+  just-cleared chat: after a clear the start line is typed by the owner,
+  or sent by a manager's planner at a reset (#427). The claim runs from a
+  typed one; that a sent one claims in a live session is built in 0.16.0
+  (#443; the next item) and is checked live at the next reset by a
+  planner, so it is not yet seen to work.
+- **Where a start line is read (0.16.0, #443).** A message that opens a
+  session made no claim live in 0.14.0 and 0.15.0, though the type file
+  says `prompt.submit` is raised for a peer's message, and the same text
+  typed in the same chat claimed at once. The mod now reads the first
+  prompt's text at every event that carries it: `session.receive` (the
+  delivery, before it is queued), `prompt.submit`, the settings event
+  `classic.UserPromptSubmit` and `turn.start`. `prompt.submit` reads any
+  first prompt, as before (an agent role claims at it too). The other three
+  read **a start line only**, so another first prompt or a slash command
+  does not use up the first prompt there. The reads run one after the
+  other, so whichever event comes first claims, and the later ones return
+  at once. An agent role whose first message is no start line still claims
+  only where `prompt.submit` is raised. What a claim or a take-over does is
+  unchanged. The order of
+  events seen in a live session that a planner reset is on #443 (**to be
+  set**: until the recorder leaves in the next PR, the mod writes it in
+  `events/`, below).
 - **The store.** Three folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
   The plugin's `.gitignore` names all three, so they are never committed:
@@ -371,6 +395,12 @@ another (#161, the planner's ruling).
     owner presses End of Day.
   - `start-lines/<id>.md`: the session's start line, and nothing else.
     Only the session writes it, whole, in the last step of its prep.
+  - `events/<id>.json` (0.16.0, #443; leaves with the recorder in the
+    next PR, and the plugin's `.gitignore` names it too): the events the
+    first prompt of a session raised that the mod heard, in the order
+    raised, each with its time and its origin kind, and whether the text it
+    carried reads as a start line. It holds no text of a prompt, and is
+    written once per session, at its first turn.
 
   The records are files, not keys in the mod's `$.store`, because `$.store`
   is one JSON file with no compare-and-set: two sessions writing it at the
