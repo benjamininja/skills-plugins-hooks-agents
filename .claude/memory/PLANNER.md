@@ -10,17 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, in the morning, a save at 215K. Read "Since
-the rebuild" under Next first: it overrides the older items.
+Last state-back: 2026-12-24, before a compact. Read "Since the rebuild" under
+Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 12:46 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
-Compacts since its last clear: 0. Boundary: this save is the one at 215K; the
-app compacts near 367K while Ben's number stays at 400000.
-The Current block is 290 lines and 17406 bytes (budget 300 / 18,000); the
+2026-12-24, 13:15 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
+Compacts since its last clear: 0. Boundary: a compact that Ben types (the app
+had made none at 299K); its next one is a clear.
+The Current block is 292 lines and 17585 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
@@ -28,15 +28,17 @@ read list is about 41,300 bytes with it.
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
 - **Ben's morning rule (#427 issuecomment-8033305564):** he resets the
-  planners, each planner resets its managers, each manager its builders;
-  prepared in the afternoon, cleared in the morning. The first reset ran on
-  2026-12-24 (#427 issuecomment-8033331557). **Next, before all else:** its own
-  small text PR, rules 2, 3 and 4 of #404 again (#404
-  issuecomment-8033332103): plan gate with Ben, the branch, one document
-  review, his merge word, the link to the other two planners. Until it is live
-  Ben types `session-dispatch` once per manager. Then the routine itself on
-  #427, with Dugout's draft (Dugout-Standard-App issues/30
-  issuecomment-8007003442).
+  planners, each planner resets its managers, each manager its builders. The
+  first reset ran on 2026-12-24 (#427 issuecomment-8033331557); Ben typed
+  `session-dispatch` in both managers' chats that day. **Next, before all
+  else:** its text is written and pushed, branch `docs/reset-404` at `75efec9`
+  (worktree `reset-404`; plan gate passed, #404 issuecomment-8033790888; 133
+  tests pass). Left: the security review, the PR (own PR, today), the
+  `check-in-hygiene` report, one document review and Ben's merge word by the
+  tools manager, the pulls, the link to the other two planners, who change
+  their own start lines. If PR #424 or #351's merges first, the version goes
+  one up. Then the routine itself on #427, with Dugout's draft
+  (Dugout-Standard-App issues/30 issuecomment-8007003442).
 - **PR #424** (#389) is green and clean at `6c4c049`: review, re-proof and
   Ben's word are next. The worktree `trial-404` can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
@@ -220,11 +222,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: the `session-dispatch` command in both managers' chats (asked 12:47
-  UTC); two Actions, "Two numbers in the user settings file: the git guard's
-  limit and the automatic compact" and "Turn off the Claude app's Browser tools
-  switch". Their Session line still names 580c6aaf-6ca1-4eda-88a6-66371bd8fee2;
-  the tools manager re-keys both once it may write.
+- On Ben: this session's compact; two Actions, "Two numbers in the user
+  settings file: the git guard's limit and the automatic compact" and "Turn off
+  the Claude app's Browser tools switch" (both re-keyed to
+  61630fa0-48f4-49a2-becd-776e29d8c1df on 2026-12-24).
 - Coming for Ben: his merge word on PR #424, #368 and
   #351, asked by the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
@@ -271,8 +272,9 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
-- 2026-12-24, Ben: each morning he resets the planners, and each session resets
-  the ones under it (#427 issuecomment-8033305564).
+- 2026-12-24, Ben: he resets the planners, and each session resets the ones
+  under it, morning and day; his `session-dispatch` word carries over; own PR
+  (#427 issuecomment-8033305564, #404 issuecomment-8033790888).
 - 2026-12-23, Ben: the reading rule as drafted, with "CI for good" in the same
   PR (#404 issuecomment-8006595680).
 - 2026-12-23, the planner: the restart after a clear leaves #351's build and is
