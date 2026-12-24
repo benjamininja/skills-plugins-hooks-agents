@@ -22,32 +22,38 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-24, by session b0feea44-6a3a-4055-bb5d-e15bdb9ae48d, named
-**tools-owner-queue-manager**, after its clear (before:
-fd7f844c-7667-4519-a07a-131386d782cf). Compacts since the last clear: 0. Ben
-ran `session-dispatch` in this session. Sizes: this block 156 lines, 8185
-bytes (budget 300 / 18,000); the read list 38132 bytes at the last prep.
+**tools-owner-queue-manager**, at its first 215K tokens since the clear.
+Compacts since the last clear: 0; the app's compact is expected next, and the
+boundary after it is a clear. Ben ran `session-dispatch` in this session.
+Sizes: this block 161 lines, 8460 bytes (budget 300 / 18,000); the read list
+38132 bytes at the last prep.
 
 At this save `main`, the main checkout and the live clone stood level at
 `a116270` (PR #424), and `main`'s CI there was green (run 51597414391).
 
 ### Next
 
-1. **#351's build, PR #429,** in its one answer round (two passes merged into
-   one list, pull/429 issuecomment-8034702567). The builder has pushed fixes
-   for F1 to F7 at `1bc58b7`, `main` taken in and session-dispatch at 0.9.8;
-   the planner ruled (a) on F3 (issues/351 issuecomment-8034763234). Its
-   answer comment on the PR is not posted yet. Done at `1bc58b7` by this
-   session: CI green and `CLEAN`; the plugin test on a clean export (202 pass,
-   0 fail); the hygiene hook passed. Left:
-   - when the answers are posted, a fresh `pr-code-reviewer` re-checks F1 to
-     F7 at the head, those only; then the round's table and the re-proof on
-     the PR. A moved head repeats the proofs;
-   - the dynasty planner's read, asked again today at `1bc58b7`;
+1. **#351's build, PR #429,** sent back to the builder on 2026-12-24 for F7
+   and N1 (pull/429 issuecomment-8035648814): F1 to F6 are closed, F7 is
+   upheld with two new inputs (done marks said twice, an older delivered
+   answer over a newer one). The builder pushes, posts a sha per item, then
+   its proofs. Then:
+   - check that the diff since `1bc58b7` holds F7, N1 and at most the two
+     sentences named there; read the fixes and their tests in the code, or
+     start a fresh `pr-code-reviewer` on F7 and N1 only;
+   - at the new head: CI once, the plugin test on a clean export, the hygiene
+     hook; post the re-proof on the PR;
+   - the dynasty planner read it at `1bc58b7`: no breach, three notes
+     (pull/429 issuecomment-8035547745). A fix that changes no design does
+     not ask for a new read;
    - then Ben's merge word by button here, at that head;
    - after the merge, one `Tier: unset` ticket for the advisories worth work
-     (F8, F9, F16 first), its number to the planner. F14 is the planner's.
-     One more to weigh there: two managers of one project that both hold no
-     branch, where a clear of one takes over the other's record.
+     (F8, which is also dff-planner's note 3; F9, F16; N2; dff-planner's
+     note 2), its number to the planner. F14 is the planner's. One more to
+     weigh there: two managers of one project that both hold no branch,
+     where a clear of one takes over the other's record;
+   - the pull notice says that each role session sends its id once more, since
+     records from before this version hold no kind.
 2. **After its merge and the pulls:** one new role session's prompt says that it
    is tracked. The check of issuecomment-8002443859 is dropped: the restart
    left this build and is #426, the planner's.
@@ -65,16 +71,15 @@ At this save `main`, the main checkout and the live clone stood level at
 ### Waiting
 
 - On Ben: nothing. No queue entry and no open button of this lane.
-- On builder `t351-claim`: its answer comment on PR #429. This session is
-  subscribed to its idle notice.
-- On the dynasty planner: its read of PR #429.
+- On builder `t351-claim`: the push for F7 and N1. This session is subscribed
+  to its idle notice; the subscription is lost at a clear.
 - On the planner: the rule text for "CI for good" and #368's future (issues/368 issuecomment-7997624638).
 
 ### In flight
 
 - Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
-  #351, high, no profile, `-NoSetup`. **PR #429** at `1bc58b7`: CI green, the
-  re-check of its review not started.
+  #351, high, no profile, `-NoSetup`. **PR #429** at `1bc58b7`: not Green, F7
+  upheld; a new head is to come.
   Its two earlier sessions on this branch (5d2cb45a, b8a7b36d) have ended.
   Subscribe to its idle notice again if it still works.
 
