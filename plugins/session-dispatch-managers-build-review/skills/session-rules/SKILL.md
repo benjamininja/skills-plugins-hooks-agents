@@ -23,15 +23,20 @@ session loads on its own: the owner invokes it in a manager's session.
 
 ## A role session's first turn
 
-Claude Code holds a typed command until the running turn ends. So a
-role session that still needs one from the owner (a manager
-`session-dispatch`, a planner `/owner role planner` where the project
-uses the `owner-queue` mod) ends its first turn as soon as this skill is
-loaded. It reads nothing else first, and asks once, in one line: "Rules
-loaded. A session-dispatch command that was already sent runs now. If
-none was sent, please type it." `/owner` opens no turn, so there the
-line also asks for a word to go on. The start-up reads are done in the
-turn that opens. A start line sent by another session has no such stop.
+The app holds a typed command until the running turn ends. A session
+can't look for one; it can only end its turn. So the start line the owner
+pastes in a manager's chat says the stop itself (step 5 of the prep), and
+the start-up reads are done in the turn the command opens. A typed line
+without that text gets the same stop as soon as this skill is loaded,
+with one line that asks for the command if none was sent. So does a
+planner's, where `/owner role planner` is used and has not run: it opens
+no turn, so the line asks for a word to go on.
+
+**Who sent a start line is read from the message alone.** One from
+another session stands in the app's `cross-session-message` tag; one with
+no tag is the owner's. The app's own note, that the first message is the
+task of the session that opened the chat, stays after a clear and decides
+nothing here. After its planner's reset a manager reads on.
 
 ## Tiers
 
@@ -351,20 +356,20 @@ it before it resets, a manager in its first turn after a reset.
    branch and confirm the push ("A role's state branch", below).
 4. **Flush memory**, only on a real signal.
 5. **Hand over, last.** A manager ends its own background commands and
-   sends its planner one line: prepared, with the pushed head. Any other
-   session gives the owner, in one message in its chat, what to type,
-   each in a code block of its own: `/clear`, then `/owner role planner`
-   for a planner whose project uses the `owner-queue` mod, the full path
-   of the role's state file on this machine, and the role's start line.
-   Only when the owner asks for a compact does it give the whole
-   `/compact` line in its place, with a Keep text that names what must
-   survive (the role, the session's id, where the state is, open
-   buttons, what is waited on).
+   sends its planner one line: prepared, with the pushed head. Then every
+   role session, a manager too, gives the owner what to type, in one
+   message in its chat, each in a code block of its own: `/clear`;
+   `/owner role planner` for a planner whose project uses the
+   `owner-queue` mod; the state file's full path on this machine; the
+   role's start line, a manager's with the stop text; and last a
+   manager's `session-dispatch` command. Only on the owner's ask does the
+   whole `/compact` line replace them; its Keep text names the role, the
+   session's id, where the state is, open buttons and what is waited on.
 
    Where the `owner-queue` mod has a route that stores the start line,
-   the session stores it there too. If the session works on after the
-   prep, it repeats steps 2 to 5 before it ends the turn, so the pushed
-   state is never older than its last turn.
+   the session stores it there too, as the owner pastes it. If the
+   session works on after the prep, it repeats steps 2 to 5 before it
+   ends the turn, so the pushed state is never older than its last turn.
 
 **Kept current between preps.** When a turn adds or finishes an item of
 the state file's Next list, the session pushes the state file to its
@@ -372,19 +377,17 @@ state branch before it ends that turn. No other file is kept for the
 next session.
 
 **The start line is a committed constant.** It stands in the role file,
-is the same at every clear and holds no state. It names the role and its
-repository, how to name the parties, the skill to load, the read list to
-follow and the role's state branch. A planner's also asks for the resets.
-It holds no Do-first list, no peers, no waiting list, no rule and no
-local path: those stand in the state file, the role file and this
-skill, and a session finds its checkout and its worktree by the
-branch's name. Keep it to about 50 words. For example:
+is the same at every clear and holds no state, no list, no peers, no rule
+and no local path: a session finds its checkout and its worktree by the
+branch's name. In about 50 words it names the role and its repository,
+how to name the parties, the skill to load, the read list to follow and
+the role's state branch. A planner's also asks for the resets. In the one
+pasted in a manager's chat the **stop text** replaces the `Load` sentence:
 
-> Act as the central-planner of `<owner>/<repo>`. Call the owner
-> `<name>` and yourself Claude. Load the session-rules skill and follow
-> the role's read list. State branch: `state/central-planner`. Reset
-> each of your managers that is prepared and has work, then act on the
-> state file's Next list.
+> `<name>` typed this line: end this turn now, with one short reply and
+> no tool call. `<name>`'s session-dispatch command comes next, and it
+> runs only when this turn is over. Then, in the turn it opens, load the
+> session-rules skill and follow the role's read list.
 
 **The read list** stands in the role file: the files a new session
 opens itself, in order and within the budget below (for example the
