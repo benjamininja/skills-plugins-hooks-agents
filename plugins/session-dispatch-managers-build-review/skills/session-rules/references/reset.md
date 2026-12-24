@@ -5,6 +5,11 @@ of 2026-12-24). The core is in `session-rules`, "A role session's clear
 boundary". A planner reads this file before it resets a manager. A
 manager reads it in its first turn after a reset.
 
+**No tag, no reset.** A manager whose start line stands in no
+`cross-session-message` tag was not reset: the owner pasted the line, and
+his command waits behind the turn. It reads no further here and ends its
+turn with one line (`session-rules`, "A role session's first turn").
+
 ## When
 
 - **In the morning.** In its first turn after the owner has reset it, a
@@ -27,8 +32,8 @@ manager reads it in its first turn after a reset.
 2. Clear its chat with the app's clear tool, by the app's session id. The
    tool works only on an idle session that this planner started itself.
 3. Send its start line by the same id. The message begins with the start
-   line, word for word: that is how a hook knows the role. Below it
-   stands one line: that its planner made the reset.
+   line, word for word and with no stop text: that is how a hook knows
+   the role. Below it stands one line: that its planner made the reset.
 
 A manager's start line stands in its role file, or in its state file
 when it has no role file of its own. The clear tool is for the owner's
@@ -74,6 +79,7 @@ whose PR only waits for a review or for the merge word is not started.
 ## When it does not work
 
 If the app refuses the clear, or the start line does not arrive, the
-manager stays prepared. The planner gives the owner the lines to type, in
-its own chat. A refusal is not worked around, and no other session is
-asked to make the clear.
+manager stays prepared. The owner has the lines to type from the manager's
+own hand-over; the planner says so in its chat, with a link to that chat.
+A refusal is not worked around, and no other session is asked to make the
+clear.
