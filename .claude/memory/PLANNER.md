@@ -17,31 +17,33 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 17:49 UTC, by session 2bc551fa-f45d-48a1-aa04-49eef78ac2e0 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-Compacts since its last clear: 0. **Reopened by Ben at about 17:10 UTC** for the research on
-#405; he set this chat's context to 500,000 for it. Not prepared.
-The Current block is 288 lines and 17906 bytes (budget 300 / 18,000); the read list is
-about 42,400 bytes with it. It passed 215K in its first turn, the sixth in a row.
+2026-12-24, 18:38 UTC, by session 05f71e4a-20a8-4bf6-974b-7d8c1cdb65eb (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear.
+Compacts since its last clear: 0. The alarm spoke at 231K, in its first working turn; it
+finished the step on #405 and saved.
+Ben typed the queue manager's start line in this chat by mistake and chose by button that it
+stays the planner's. The `session-dispatch` typed with it is not used here.
+The Current block is 244 lines and 15015 bytes (budget 300 / 18,000); the read list is
+about 39,500 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First: Ben's question, what start-up and wind-down cost, and the best method** (#405:
-  his words issuecomment-8040569677; the table of tickets and how each loop closes
-  issuecomment-8041184175). Eight counts and readings by subagents; what is not on #405 as a
-  comment has to be run again. Then one current record in #405's body, one
-  recommendation to him by button, and the older tickets closed with a link to it.
-- **#417's text is PR #444** (`25a824d`): reviewed, its four points fixed; the tools manager
-  asks Ben's merge word. After the merge, count the next ten starts that he types, on
-  #417. Until then every manager ends its prep with his lines in its own chat.
+- **First: the answer to Ben's question on start-up and wind-down** (#405: his words
+  issuecomment-8040569677). All eight results are on the ticket; the draft of the record is
+  issuecomment-8042783398. **Next:** check the figures it keeps against the results it links,
+  make it #405's body, ask Ben its one question by button, then close or mark the older
+  tickets by the table in issuecomment-8041184175. No count is run again. On his yes: the
+  deny list in full, as a hand step for him (item 2, lever 1: issuecomment-8041837134).
+- **#417: PR #444 is merged** (`450681c`). Count the next ten starts that Ben types, on #417.
+  A first note is there (issuecomment-8042783185): the stop worked, in the wrong chat.
+  Whether the mod says so is ruled with #443.
 - **PR #445 (#436):** ruled (pull/445, the planner's comment of 2026-12-24). By Ben's hand
   after it, with the two lines of #404: the `--delete-branch` lines of his preferences
   file, and a deny rule for that flag in the managers' settings (its F6).
-- **#436 and #425 are ready, low and not held;** the tools manager dispatches them.
-  Until #436 is built: merge without `--delete-branch`.
-- **The state PR** is open for Ben's merge word (Waiting). Its merge empties Decided.
+- **PR #446 (#425)** is with the tools manager; the planner reads it when asked. Until PR #445
+  is merged: merge without `--delete-branch`.
 - **Ben asks for a daily review of what each role reads at its start** (his words:
   #427 issuecomment-8037100247). Draft it with the routine on #427 and a budget for
   the Reference block, then his plan gate by button.
@@ -54,9 +56,8 @@ about 42,400 bytes with it. It passed 215K in its first turn, the sixth in a row
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **Resets.** tools-builder-manager is prepared at `366f4e5` and is reset by this planner
-  right after this save. tools-owner-queue-manager is prepared at `2108db6`: reset it when
-  PR #440's builder has pushed, since nothing in its list moves before that.
+- **Resets.** None is owed: both managers were at work at 18:30 UTC, tools-owner-queue-manager
+  on a start line that Ben typed.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
@@ -114,6 +115,7 @@ about 42,400 bytes with it. It passed 215K in its first turn, the sixth in a row
   half of its desktop check is met (issuecomment-7998815280). **To rule:**
   what the builder half still needs, against the ticket's Proof and the
   ruling in issuecomment-7993602414.
+  Also why 7 of 122 sessions past 215K got no alarm (#405 issuecomment-8042657727, side finding).
 - **#390:** answer the assistant's five findings, a ticket or "rejected"
   each (issuecomment-7998097579). Post the trimmed sizes there; it closes
   when the first weekly report is on #396 (proposed for 2026-12-30).
@@ -208,10 +210,9 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben: this session's clear. No queue entry of this planner is open.
-- Coming for Ben: the fix for his question on #405, from this planner; the merge words on
-  PR #444, the state PR (#441) and PR #440 and the go for #443, each asked by its
-  manager; 2027-01-04 (#300, #262).
-- On the tools manager: PR #444's review, PR #442, the state PR, #436, #425. On the queue
+- Coming for Ben: the one question on #405, from this planner; the merge word on PR #440 and
+  the go for #443, from the queue manager; 2027-01-04 (#300, #262).
+- On the tools manager: PR #442 (#289), PR #445 (#436), PR #446 (#425). On the queue
   manager: PR #440, #443, #411.
 
 ### Peers
@@ -228,6 +229,9 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
+- Before 2027-01-04: file a ticket for `tools/usage.py`: the right weights, and a split into
+  start-up, work and wind-down. Without it the counts below cannot be compared with those of
+  2026-12-24 (#405 issuecomment-8042783398, loose ends).
 - 2027-01-04: run `tools/usage.py tags --only manager` over 2026-12-21
   to 2027-01-04 and post the shares on #317 beside #263's; the same
   day, the trial's second count on #300 and Ben's button; and the wave
@@ -249,58 +253,10 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
-- 2026-12-24, the planner: PR #440's plan read, and #443 as a ticket of its own before
-  #411 (#439 issuecomment-8039876443).
-- 2026-12-24, Ben: the stop line in the start line he pastes, and all his lines in every
-  manager's hand-over (#417 issuecomment-8039383263); the queue manager's
-  reset by the planner.
-- 2026-12-24, Ben: his merge word for a role's own PR also covers removing its worktree
-  and branch (#436 issuecomment-8038686872); his two settings numbers are committed.
-- 2026-12-24, the planner: `closeout.py` refuses `state/` branches (the same comment);
-  #439's point 4 (issuecomment-8038723875); #425 is one small build
-  (issuecomment-8038789317).
-- 2026-12-24, Ben: clears only, no planned compact; the automatic one stays at
-  400,000 (#405 issuecomment-8037098998). The planner: it goes into PR #437
-  (pull/437 issuecomment-8037326299).
-- 2026-12-24, the planner: #439 is medium and first in the mod's line; F3 of PR #423
-  joins #411 (#407 issuecomment-8037840823); #420 closes without a live record.
-- 2026-12-24, the planner: #438 is medium, with #334; #343 moves up (#407
-  issuecomment-8037458348).
-- 2026-12-24, Ben: the automatic compact stays at 400,000, a margin for a session
-  that saves too late (#405 issuecomment-8036614175). The planner: past 275K a
-  manager goes to its planner, not to Ben (issuecomment-8036603942).
-- 2026-12-24, Ben: #433's three answers (issuecomment-8035614730); one memory
-  floor of 7 GB (#380 issuecomment-8035825502).
-- 2026-12-24, the planner: the look-back on 2026-12-23 and its three tickets
-  (#433).
-- 2026-12-24, Ben: the owner resets the planners, and each session resets the ones
-  under it, morning and day; his `session-dispatch` word carries over; own PR
-  (#427 issuecomment-8033305564, #404 issuecomment-8033790888).
-- 2026-12-23, Ben: the reading rule as drafted, with "CI for good" in the same
-  PR (#404 issuecomment-8006595680).
-- 2026-12-23, the planner: the restart after a clear leaves #351's build and is
-  #426 (issuecomment-8006637179).
-- 2026-12-23, the planner: #368 drops the pytest step (issuecomment-8005836336);
-  #425 waits for 2027-01-04 (issuecomment-8005837066).
-- 2026-12-23, Ben: the reading rule's PR before the lanes, #323's figures on
-  2027-01-04 (#405 issuecomment-8005262215); `project-memory-template` keeps
-  only its hook (#410 issuecomment-8005265081).
-- 2026-12-23, the planner: #289's route and brief (issuecomment-8005418659);
-  #351 does not wait for #334 (issuecomment-8005392106).
-- 2026-12-23, the planner: the version pin becomes a floor (pull/421
-  issuecomment-8004478402); #363's line goes in, no new nudge
-  (issuecomment-8004478161).
-- 2026-12-23, Ben: #289 first in the hook's line (#289 issuecomment-8003962330).
-- 2026-12-23, Ben: one text PR for the trial, the short first turn and "a
-  prepared session stays prepared" (#404 issuecomment-8003078643).
-- 2026-12-23, Ben: the alarm after every step, the automatic compact at
-  400K, effort is his own (default medium) (#405 issuecomment-8000445862).
-- 2026-12-23, Ben: the queue manager first (#407).
-- 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
-  request, fold back; a small template table; 7 GB for now; an
-  `owner-queue` build manager; each project owns its CI (issues/401
-  issuecomment-7995919245).
-- 2026-12-23, Ben: exact models per builder tier, held (#403).
+State PR #441 is merged (`500a008`, 2026-12-24).
+
+- 2026-12-24, Ben by button: the chat `tools-planner` stays the planner's, after the queue
+  manager's start line was typed in it (#417 issuecomment-8042783185).
 
 ## Reference
 
