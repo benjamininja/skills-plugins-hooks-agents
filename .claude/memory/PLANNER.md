@@ -17,9 +17,9 @@ Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 13:43 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
+2026-12-24, 13:47 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
 Compacts since its last clear: 1. **Prepared for a clear,** which Ben types.
-The Current block is 291 lines and 17631 bytes (budget 300 / 18,000); the
+The Current block is 294 lines and 17815 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
@@ -30,23 +30,26 @@ read list is about 41,300 bytes with it.
   lanes, for what 2026-12-23 left undone, unstarted or unplanned, and for work
   for the managers. The look-back is done; its gaps are #430, #431 and #432.
   **Next:** its section 3 by button, then the briefs of #203 and #192: the
-  general manager runs dry after PR #424, PR #428 and #289.
+  general manager runs dry after PR #428 and #289.
 - **Then, today, the reset rule (#427 issuecomment-8033305564):** the plan gate
   has passed; the text is on `docs/reset-404` at `75efec9` (worktree
   `reset-404`). **Left:** the six points of #404 issuecomment-8034671504 (the
   security review runs inside that worktree, with no subagent running), the
   PR, one review and Ben's merge word by the tools manager, the pulls. Then one
   message to each other planner: the link, and for Dugout Standard its CI
-  ticket and the six trial reports, for dynasty the persona pages (#433). If PR
-  #424 or #351's merges first, the version goes one up. Then the routine on
+  ticket and the six trial reports, for dynasty the persona pages (#433). The
+  branch takes `main` in (no conflict) and its version becomes 0.9.8, one more
+  if #351's PR merges first. Then the routine on
   #427, with Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
 - **The managers' context, at 13:29 UTC:** tools-builder-manager 243K, no
   compact yet, saved and pushed; the app compacts it next.
   tools-owner-queue-manager 191K, no compact. This planner resets each one when
   it says that it is prepared, at its second 215K, and in the morning.
-- **PR #424** (#389; its first real delete run is on Ben's word) and **PR #428**
-  (#368) are back at their builders. The worktree `trial-404` can go.
+- **PR #424** (#389) is merged as plugin 0.9.7; its first real delete run is on
+  Ben's word. Left for the planner: ADR-0020 line 206 still says that the script
+  never deletes a remote ref (F5, pull/424 issuecomment-8033948338). **PR #428**
+  (#368) is at its builder. The worktree `trial-404` can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24; two so far.
 - **Ben's two settings numbers** (lines 73 and 172 of the user settings file):
@@ -55,8 +58,8 @@ read list is about 41,300 bytes with it.
   changed, offer the commit of that tracked file and take the count the private
   note names; if not, tell Ben that the file is not saved.
 - **The built-in browser stays on:** Ben's note on the queue entry, 2026-12-24,
-  "I want to keep this". Never propose the switch again. Owed: this on #405,
-  the two rows of #433 that name the switch, and a memory. Its tools are set to
+  "I want to keep this" (#405 issuecomment-8034981344). Never propose the switch
+  again. Owed: the two rows of #433 that name it, and a memory. Its tools are set to
   Blocked on the Plugins page, which may stop it: tell Ben.
 - **Ben's feedback, 2026-12-24:** at the alarm, save and hand over at once; the
   rest waits for the next session. This one went on from 230K to 310K. Owed: a
@@ -224,11 +227,11 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 ### Waiting
 
 - On Ben: this session's clear; the two settings numbers (above).
-- Coming for Ben: the merge words on PR #424, PR #428 and #351's PR, asked by
+- Coming for Ben: the merge words on PR #428 and #351's PR, asked by
   the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
   delete run.
-- On the tools manager: PR #424, PR #428, #289 step 2. On the queue manager:
+- On the tools manager: PR #428, #289 step 2. On the queue manager:
   #351's PR.
 - On the dynasty planner: its read of #351's PR.
 
