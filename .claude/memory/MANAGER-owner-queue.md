@@ -34,83 +34,72 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 20:08 UTC, by session 029328e6-8abd-49f0-b7da-62f7ad7de29a, named
-**tools-owner-queue-manager**. **Prepared** for its clear, at about 238K tokens.
-Compacts since the last clear: 0.
-**The evening pass is made** at this save (issues/427 issuecomment-8044727734):
-every ticket, PR and comment this block cites was read on GitHub, and the eight
-peers in the app. Not checked: the Reference part, line by line.
+2026-12-24, 21:31 UTC, by session 029328e6-8abd-49f0-b7da-62f7ad7de29a, named
+**tools-owner-queue-manager**. **Prepared** for its clear, at about 350K tokens.
+Compacts since the last clear: 0. It went past its save to finish PR #450, on Ben's
+word to finish the work in hand tonight, as the planner reported it.
+**The evening pass** (issues/427 issuecomment-8044727734) was made twice: every line
+at 20:07 UTC, and what had changed since then at this save, after PR #450's closeout.
+Not checked: the Reference part, line by line.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-24.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
 typed. The mod's start line file holds that line whole.
-Sizes: this block 122 lines, 6614 bytes (budget 300 / 18,000); the
-read list 31090 bytes with it.
+Sizes: this block 118 lines, 6230 bytes (budget 300 / 18,000); the
+read list 30706 bytes with it.
 
-At this save `main`, the main checkout and the live clone stand at `f407f43`, and
-CI on it passed. `closeout.py --list`: open PR 1, locked 3, refused for another
-reason 5, every other count 0; loose branches, every count 0. Its sweep of GitHub,
-dry run: left alone (state/ or held by a worktree) 7, every other count 0.
+At this save `main`, the main checkout and the live clone stand at `28391c8`, and
+CI on it passed. `closeout.py --list`: open PR 2, locked 1, refused for another
+reason 3, every other count 0; loose branches, every count 0. Its sweep of GitHub,
+dry run: left alone (state/ or held by a worktree) 5, every other count 0.
 
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933).
 
-1. **PR #450** (#443, part one) at `5c47539`: Green by the builder's report, CI passed,
-   the merge state is clean (issues/443 issuecomment-8044820609). Next action: the
-   re-proof with `tools/reproof.py` from the live clone, one review pass (medium, 387
-   changed lines), then Ben's merge word by button. None of the three has started.
-   - After the merge: the notice, the two pulls, the builder's closeout. The PR
-     closes nothing; #443 stays open.
-2. **#443's live check, then its part two.** With PR #450 the mod writes
-   `events/<session id>.json` in its data folder at each session's first turn. The
-   case that counts is a start line another session sends. Next action: post that
-   order on #443, check the claim (record, role line, re-keyed entries), then
-   dispatch a fresh builder for part two on Ben's go (issues/443
-   issuecomment-8043272632): the recorder leaves, the test takes the order seen, mod
-   0.17.0.
-   - The session that is reset must have started its process after the pull: a clear
-     keeps the mod its process loaded (Reference).
-   - Until then a reset leaves this manager with no role in the mod (issues/443
-     issuecomment-8043958283).
-3. **#411** (medium, no profile, `venv: light`) follows #443. Ben's go is given
-   (issues/411 issuecomment-8038474851). Next action: check its brief (issues/411
-   issuecomment-8038831376) against `register.tsx` as it then is, since PRs #440 and
-   #450 changed that file, and add two things: the three places of the mod's version
+1. **#443's live run.** Part one is merged and pulled (PR #450, mod 0.16.0). The
+   planner's next reset of this chat is the case. Next action, in the first turn after
+   it: read `events/<this session's id>.json` in the mod's folder of the live clone,
+   check the claim, and post both on #443. The steps are in issues/443
+   issuecomment-8046806262.
+   - It shows something only if this chat's process started after the pull (21:20 UTC
+     on 2026-12-24): a clear keeps the mod the process loaded (Reference). If it is
+     older, the run waits for the next app start and the mod makes no claim at the
+     reset.
+2. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
+   a fresh builder. It waits for the live run and for Ben's answer on F11, which the
+   planner asks by button. Next action then: write its brief from issues/443
+   issuecomment-8046806262, and dispatch it.
+3. **#411** (medium, no profile, `venv: light`) comes after the live run. Ben's go is
+   given (issues/411 issuecomment-8038474851). Next action: check its brief (issues/411
+   issuecomment-8038831376) against `register.tsx` at `main`, since PRs #440 and #450
+   changed that file, and add two things: the three places of the mod's version
    (Reference), and the new tests first, seen to fail before the change is written.
+   One builder at a time writes that file, so it and part two never run together.
 4. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
    Two leftovers of PR #415 are on it (issuecomment-8002569138).
-5. **#438 with #334,** one brief (both held). The rulings per point are in issues/438
-   issuecomment-8037457489. #334's `Held:` line still names an older order.
+5. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
+   issues/438 issuecomment-8037457489. #334's `Held:` line still names an older order.
 6. **#350, #185, #344, #347** (all held but #185). Before #185's brief: its three
    questions of 2026-11-14. **#262**'s half in the mod stood before these four.
    Nothing of it is built until #405's record stands, and then it may close
    (issues/262 issuecomment-8041200108).
-7. Not ordered: **#448** (`Tier: unset`), #147, #202, #226, #229, #234. A finding for
-   #234's step 1 is on it (issuecomment-8038812665).
+7. Not ordered: #147, #202, #226, #229, #234. A finding for #234's step 1 is on it
+   (issuecomment-8038812665).
 
 ### Waiting
 
-- On Ben: one Decision, in the queue since tonight: "Builders: may a builder put back
-  its own committed version of a file?" (#443). It blocks nothing. `Session:`
-  029328e6-8abd-49f0-b7da-62f7ad7de29a, no `Id:` line. A start line Ben types makes
-  the mod re-key it. After a reset this manager sends the general manager its new id.
-- Coming for Ben, not to be asked yet: the merge word on PR #450.
-- On the planner: the tiers of #447 and #448, and #448's place; Ben's choice for #343;
-  the rule text for "CI for good", Ben's answer of 2026-12-23 (issues/368
-  issuecomment-7997624638), which goes in #404's text PR (issues/404
+- On Ben: nothing. This session has no entry in the queue.
+- Coming for Ben, asked by the planner: who may give a role to a chat by a sent start
+  line (F11, pull/450 issuecomment-8046054630), before part two's brief; and the
+  choice of #343.
+- On the planner: the rule text for "CI for good", Ben's answer of 2026-12-23
+  (issues/368 issuecomment-7997624638), which goes in #404's text PR (issues/404
   issuecomment-8006595680). `PROJECT-RULES.md` still holds the old lines.
 
 ### In flight
 
-- **Builder `t443-sent-line`**, session 0d88792e-c527-4651-bd5b-40796c256629, #443,
-  medium, no profile, no setup. Its turn is over and it stands idle. The review
-  round is answered by it, or by a fresh one on its branch.
-- **PR #450**, `worktree-t443-sent-line` at `5c47539`. Gate: the re-proof and the
-  review, then Ben's merge word.
-
-This lane's worktrees are that builder's and the state branch's. The branch sweep
-(`closeout.py --branches`) is dry run only: no record of Ben's word for the first
-apply run was found on #389.
+Nothing: no builder and no open PR in this lane. Its one worktree is the state
+branch's.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
@@ -119,12 +108,12 @@ went wrong.
 ### Peers
 
 The app's session ids, which a clear does not change; `SendMessage` takes them. All
-were read in the app at this save:
+were read in the app on 2026-12-24 at 20:04 UTC:
 
 - tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's
   planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
-  manager; it alone writes the queue file; its queue id since tonight is
+  manager; it alone writes the queue file; its queue id since then is
   ba9ff40c-b011-4a0a-a3c0-e97d11d50e7b, and a clear renews it)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
@@ -135,11 +124,12 @@ were read in the app at this save:
 
 ### Reads and checks due
 
-- At PR #450's re-proof, and until #447 is in: a plugin test that fails in
+- Until #447 is in (low, the general manager's lane): a plugin test that fails in
   `tools/reproof.py` is run again by hand with its whole output kept, so that it gets
   a name.
-- At the next clear: was the open entry's `Session:` line re-keyed? It is the one part
-  of #351's live check not seen yet (issues/351 issuecomment-8038046385).
+- At the first clear or reset with an open queue entry of this session: was its
+  `Session:` line re-keyed? It is the one part of #351's live check not seen yet
+  (issues/351 issuecomment-8038046385). No entry is open now.
 - With #411: the staging of the pop-up's answer is still unseen live (issues/411
   issuecomment-7999515654).
 - At the next check-in with Ben: the first state PR of this branch. None was ever
@@ -148,9 +138,15 @@ were read in the app at this save:
 
 ### Decided since the last merged state PR
 
-Trimmed in the evening pass of 2026-12-24. What is still in force stands above, or in
-Reference, with its record. The 46 lines that stood here are on their tickets, and the
-last full list is at `7b3933f` of this branch.
+The list was trimmed on 2026-12-24. The older lines are on their tickets, and the last
+full list is at `7b3933f` of this branch. Decided since:
+
+- 2026-12-24, Ben by button here: PR #450 merged at `0fdfa10` (`28391c8`; pull/450
+  issuecomment-8046563944).
+- 2026-12-24, Ben in the pane: no new rule on `git restore`; a brief asks for the new
+  tests first, seen to fail (issues/443 issuecomment-8045874709).
+- 2026-12-24, this manager: PR #450's review round is over, F1 closed (pull/450
+  issuecomment-8046075182).
 
 ## Reference
 
