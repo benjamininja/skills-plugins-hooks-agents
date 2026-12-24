@@ -73,7 +73,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.14.0'
+const VERSION = '0.15.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -475,7 +475,7 @@ async function slurp($: EngineInterface, file: string): Promise<string | undefin
   }
 }
 
-/** A take-over that stopped part way, until the next claim: the composed prompt says so (#345). */
+/** A take-over that stopped part way, until the next claim: the session is sent a line (#345, #439). */
 let stopped: { kind: Kind; branch?: string; missed: string[] } | undefined
 
 /** Records of this session's kind with no state branch that its named claim left alone (F3). */
@@ -494,6 +494,17 @@ let titled: string | undefined
 let firstRead: string | undefined
 
 let isClaiming = false
+
+/**
+ * The last claim that went through: which role, and whether it finished,
+ * with every session record read whole and nothing missed. Only such a
+ * claim can end a fact that a line told the session (#439): one that read
+ * nothing, or not all, or stopped part way, knows nothing of the other sessions.
+ */
+let claimed: { kind: Kind; branch?: string; isDone: boolean } | undefined
+
+/** True when the last `records` call read the listing and every record in it. */
+let recordsRead = false
 
 /** A store record the claim must read: a failed read throws, and is never taken for an empty one. */
 async function held<T>($: EngineInterface, key: string, none: T): Promise<T> {
@@ -658,19 +669,29 @@ function branchWords(branch: string | undefined): string {
  * listed record that cannot be read throws, so the claim says it stopped.
  */
 async function records($: EngineInterface): Promise<SessionRecord[]> {
+  recordsRead = false
   const folder = `${dataDir($)}/${SESSIONS}`
   let entries: { name: string; kind: string }[] = []
   try {
     entries = [...(await $.fs.list(folder))]
   } catch {
+    // No folder is read, and no record. A folder that is there and cannot be
+    // listed is not read (#439): the claim goes on as before with no records.
+    recordsRead = !(await isThere($, folder))
+
     return []
   }
   const out: SessionRecord[] = []
+  let isWhole = true
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
     const one = recordOf(await $.fs.read(`${folder}/${entry.name}`))
     if (one !== undefined) out.push(one)
+    // A record read while its own session rewrites it can come back empty or
+    // cut: it is skipped as before, but the read is not whole (F11 of #440).
+    else isWhole = false
   }
+  recordsRead = isWhole
 
   return out
 }
@@ -835,6 +856,9 @@ async function claim(
     } catch {
       missed.push('the session records')
     }
+    // Whether the other sessions' records were read: when not, `all` is empty
+    // and says nothing about them (#439).
+    const isRead = recordsRead
     const isSame = (one: SessionRecord) =>
       one.id !== id &&
       one.kind === kind &&
@@ -876,7 +900,8 @@ async function claim(
       branch === undefined
         ? []
         : all.filter(one => isSame(one) && one.branch === undefined).map(one => one.id)
-    unbranched = alone.length > 0 ? { kind, ids: alone } : undefined
+    // A read that failed knows no record: the earlier value stays (#439).
+    if (isRead) unbranched = alone.length > 0 ? { kind, ids: alone } : undefined
     const was = self?.id === id ? self : await readRecord($, id)
     self = {
       id,
@@ -927,6 +952,7 @@ async function claim(
         missed.push('the planner registration')
       }
     stopped = missed.length > 0 ? { kind, branch, missed } : undefined
+    claimed = { kind, branch, isDone: isRead && missed.length === 0 }
     if (count > 0)
       $.ui.toast(
         `Re-keyed ${count} ${count === 1 ? 'entry' : 'entries'} to this session's id`,
@@ -947,9 +973,60 @@ async function claim(
   }
 }
 
-/** The line the composed prompt holds after a take-over that stopped (#345). */
+/** The line the session is sent after a take-over that stopped (#345, #439). */
 function stoppedLine(one: { kind: Kind; branch?: string; missed: string[] }): string {
   return `owner-queue: the take-over of this session's ${one.kind} role (${branchWords(one.branch)}) stopped part way; not moved: ${one.missed.join('; ')}. Send this session's id to the manager, and check the Session lines by hand (session-rules, parking.md, "The Session line across a clear").`
+}
+
+/**
+ * What each session id was last sent of the four role lines, by line, as the
+ * text sent (#439). A compact empties its id's entry, since the summary takes
+ * the lines out of the conversation; a new id has been sent nothing. Held in
+ * memory: a reload sends the lines that are true once more, which is harmless.
+ */
+const sentLines = new Map<string, Record<string, SentLine>>()
+
+/** A line as it was sent, with the role it is about (its kind, and its branch where it names one). */
+type SentLine = { text: string; kind: Kind; branch?: string }
+
+/**
+ * The four role lines as they are true now, each under its own key. They come
+ * from a claim and are handed over beside the prompt, not in the composed
+ * prompt: a live session keeps the composed prompt of its first render, which
+ * it stored before its claim (#439).
+ */
+function roleLines(
+  $: EngineInterface,
+  id: string,
+): ({ key: string } & SentLine)[] | undefined {
+  // Not known, so nothing is sent and nothing is taken back: a record of
+  // another id (a clear whose claim has not run), or a claim still running.
+  if ((self !== undefined && self.id !== id) || isClaiming) return undefined
+  const lines: ({ key: string } & SentLine)[] = []
+  if (self !== undefined)
+    lines.push({
+      key: 'start-line',
+      kind: self.kind ?? 'planner',
+      branch: self.branch,
+      text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
+    })
+  if (stopped !== undefined)
+    lines.push({ key: 'stopped', kind: stopped.kind, branch: stopped.branch, text: stoppedLine(stopped) })
+  if (unbranched !== undefined)
+    lines.push({
+      key: 'unbranched',
+      kind: unbranched.kind,
+      text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
+    })
+  if (lost !== undefined)
+    lines.push({
+      key: 'lost',
+      kind: lost.kind,
+      branch: lost.branch,
+      text: `owner-queue: another session claimed the ${lost.kind} role of this project, ${branchWords(lost.branch)}, at ${new Date(lost.at).toISOString()}. This session is no longer tracked: its queue entries and records went to that session. Tell the owner before acting as that role.`,
+    })
+
+  return lines
 }
 
 /**
@@ -962,6 +1039,63 @@ async function reclaim($: EngineInterface): Promise<void> {
   const id = await me($)
   if (id === undefined || id === self.id) return
   await claim($, self.kind, self.branch, self.role)
+}
+
+/**
+ * What a session is told once when a line it was sent is no longer true (the
+ * planner's ruling on #439, point 4). A line handed over with a prompt stays
+ * in the conversation, and three of the four ask the session to do something.
+ * The start line needs none: no command gives a role up, so it ends only
+ * through `lost`, which says so itself.
+ */
+const TAKEN_BACK: Record<string, string> = {
+  stopped:
+    "owner-queue: the take-over of this session's role that an earlier owner-queue line said stopped part way is finished. That line no longer holds: nothing is to be sent to the manager for it.",
+  unbranched:
+    'owner-queue: no record of this session\'s kind with no state branch is left alone any more. The earlier owner-queue line about it no longer holds: nothing is to be sent to the manager for it.',
+  lost: 'owner-queue: this session holds its role again. The earlier owner-queue line, that another session claimed the role, no longer holds.',
+}
+
+/**
+ * The role lines this session has not been sent, for the prompt that is
+ * going to it (#439). A line is due when its text differs from what this id
+ * was last sent; a changed text of a fact still true is sent and takes
+ * nothing back. A line that was sent and is no longer true (`stopped`,
+ * `unbranched`, `lost`) is taken back once, and leaves the sent list, so it
+ * goes again if the fact returns. Only a claim that finished
+ * (every session record read whole, nothing missed) ends a fact, and only a
+ * fact about the role it claimed (the same kind and, for a line that names
+ * one, the same branch): any other claim leaves the line as it was sent. When the lines are not
+ * known (`roleLines` gives none), nothing is sent and nothing is taken back.
+ * A cleared id's claim runs first: no read has come between a `/clear` and its
+ * first prompt.
+ */
+async function dueLines($: EngineInterface): Promise<string[]> {
+  await reclaim($).catch(() => undefined)
+  const id = await me($)
+  if (id === undefined) return []
+  const known = roleLines($, id)
+  if (known === undefined) return []
+  const was = sentLines.get(id) ?? {}
+  const now: Record<string, SentLine> = {}
+  const back: string[] = []
+  const due: string[] = []
+  for (const { key, ...line } of known) {
+    now[key] = line
+    if (was[key]?.text !== line.text) due.push(line.text)
+  }
+  for (const [key, old] of Object.entries(was)) {
+    if (now[key] !== undefined || TAKEN_BACK[key] === undefined) continue
+    const isEnded =
+      claimed?.isDone === true &&
+      claimed.kind === old.kind &&
+      (key === 'unbranched' || claimed.branch === old.branch)
+    if (isEnded) back.push(TAKEN_BACK[key])
+    else now[key] = old
+  }
+  sentLines.set(id, now)
+
+  return [...back, ...due]
 }
 
 /**
@@ -2460,7 +2594,7 @@ let isUnsaved = false
 async function save($: EngineInterface, isClaim = false): Promise<void> {
   if (self === undefined) return
   // A later claim of this role by another session ended this record: stop
-  // tracking, and say so in the composed prompt (item 10 of #351). This
+  // tracking, and say so with the session's next prompt (item 10 of #351, #439). This
   // session's own claim writes over it (F4 of PR #429's review).
   const was = isClaim ? undefined : await readRecord($, self.id)
   if (was?.state === 'ended') {
@@ -2524,6 +2658,9 @@ async function enroll(
 ): Promise<void> {
   titled = title?.trim() || titled
   if (!id) return
+  // A compaction takes the role lines out of the conversation: the next
+  // prompt carries the ones that are true again (#439).
+  if (source === 'compact') sentLines.delete(id)
   if (source !== 'compact' && source !== 'resume') {
     // An agent role's kind is held, not claimed: the first prompt claims it,
     // so a start line there can name the branch (ADR-0021).
@@ -2534,7 +2671,18 @@ async function enroll(
     return
   }
   const was = self?.id === id ? self : await readRecord($, id)
-  if (was?.kind === undefined || was.state === 'ended' || was.state === 'cleared') return
+  if (was?.kind === undefined) return
+  // A session opened again after another session claimed its role: its record
+  // says `ended`, which only a claim writes. It is told so with its next
+  // prompt, as `save` does for a running one (F10 of PR #440, #439). No claim,
+  // take-over or end mark changes: it does not take the role back by itself.
+  if (was.state === 'ended') {
+    lost = { kind: was.kind, branch: was.branch, at: was.endedAt ?? (await stamp($)) }
+    if (self?.id === id) self = undefined
+
+    return
+  }
+  if (was.state === 'cleared') return
   const now = await stamp($)
   const isCompact = source === 'compact'
   self = {
@@ -2770,6 +2918,9 @@ export const register: Register = (on, settings) => {
   pending = undefined
   titled = undefined
   firstRead = undefined
+  sentLines.clear()
+  claimed = undefined
+  recordsRead = false
   isClaiming = false
   isQueued = false
   isTending = false
@@ -2923,38 +3074,6 @@ export const register: Register = (on, settings) => {
             },
           ]
         : []),
-      // The write route (#161): the exact file a tracked session's start
-      // line goes to.
-      ...(self === undefined
-        ? []
-        : [
-            {
-              id: 'owner-queue:start-line',
-              text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
-              scope: 'session' as const,
-            },
-          ]),
-      ...(stopped === undefined
-        ? []
-        : [{ id: 'owner-queue:stopped', text: stoppedLine(stopped), scope: 'session' as const }]),
-      ...(unbranched === undefined
-        ? []
-        : [
-            {
-              id: 'owner-queue:unbranched',
-              text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
-              scope: 'session' as const,
-            },
-          ]),
-      ...(lost === undefined
-        ? []
-        : [
-            {
-              id: 'owner-queue:lost',
-              text: `owner-queue: another session claimed the ${lost.kind} role of this project, ${branchWords(lost.branch)}, at ${new Date(lost.at).toISOString()}. This session is no longer tracked: its queue entries and records went to that session. Tell the owner before acting as that role.`,
-              scope: 'session' as const,
-            },
-          ]),
     ]
     if (added.length === 0) return made
 
@@ -2990,13 +3109,24 @@ export const register: Register = (on, settings) => {
   // instructions beside the owner's request line, not inside it. The mod's
   // own `prompt.submit` hook does not hear its own submit; the settings
   // event core raises for it does.
+  // The same event hands the session its role lines (#439): the claim, the
+  // take-over that stopped, the records left alone and the role another
+  // session took. The composed prompt cannot: a live session keeps the one it
+  // stored at its first render. The mod's `prompt.submit` hook has claimed
+  // before this runs (its `next` runs the settings hooks), and `reclaim`
+  // answers a `/clear` that no read has met. A line goes when its text
+  // differs from what this session id was last sent; Bring to chat's
+  // briefing stays first.
   on('classic.UserPromptSubmit', async ($, e, next) => {
     const done = await next(e)
     const beside = outgoing.get(e.prompt)
-    if (beside === undefined) return done
-    outgoing.delete(e.prompt)
+    if (beside !== undefined) outgoing.delete(e.prompt)
+    // A fault in the lines must not cost the briefing.
+    const lines = await dueLines($).catch(() => [])
+    const added = [...(beside === undefined ? [] : [beside]), ...lines]
+    if (added.length === 0) return done
 
-    return { ...done, additionalContext: [...(done.additionalContext ?? []), beside] }
+    return { ...done, additionalContext: [...(done.additionalContext ?? []), ...added] }
   }).catch(($, e, next) => next(e))
 
   on('tool.call', async ($, e, next) => {

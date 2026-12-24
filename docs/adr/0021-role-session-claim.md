@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439
 
 ## Context
 
@@ -70,3 +70,45 @@ failed re-key was a toast the session never read).
   claims the role. A message that only quotes a start line does not.
 - A cleared session restarts only when the owner types its start line. A
   restart by the mod is a ticket of its own, with the routes that are left.
+
+## Revision 1 (2026-12-24): how the session is told
+
+Ticket: tools #439, mod 0.15.0. Where this section differs from the text
+above, this section is current.
+
+**What changes.** The text above says that a take-over that stops part
+way, and a lost role, are said "in the session's prompt", and the mod put
+the role line there too. A live session keeps the composed prompt of its
+first render, which it stored before the claim, so a session that claimed
+by its start line was never told that it holds the role.
+
+- **The session is told by `additionalContext`.** The role line, the
+  stopped take-over, the records left alone and the lost role are handed
+  over from the mod's `classic.UserPromptSubmit` hook, the route Bring to
+  chat uses, beside the prompt. The composed prompt keeps only the
+  session's own id. After a `/clear` that keeps the process, the new id's
+  claim runs first, at that prompt.
+- **A line goes when its text differs from what that session id was last
+  sent:** once per change. A new id has been sent nothing. A compaction
+  empties the list, so the lines that are true go again with the next
+  prompt.
+- **A line that stops being true is taken back, once.** A line handed over
+  with a prompt stays in the conversation, and three of the four ask the
+  session to do something. When a `stopped`, `unbranched` or `lost` line
+  was sent and is no longer true, a later prompt carries one line saying
+  that the earlier one no longer holds (the planner's ruling on #439). The
+  role line has none. A changed text of a fact still true is sent and takes
+  nothing back.
+- **Only a claim that finished ends a fact,** and only a fact about the
+  role it claimed (its kind and, for a line that names one, its branch).
+  A claim that could not read every session record whole, or stopped part
+  way, or was of another role, leaves the line as it was sent. A compaction
+  empties the list, so a fact that ended just before it is not taken back.
+- **A session opened again after another session claimed its role** finds
+  its own record `ended`. It is told so with its next prompt, once, as a
+  running session is; no claim, take-over or end mark changes, and it does
+  not take the role back by itself (the planner's ruling on #439, F10 of
+  PR #440).
+- **A start line that another session sends** (a manager's planner at a
+  reset, #427) does not claim live yet, so it is not told either; that is
+  #443. The decision above still names it as a way in.
