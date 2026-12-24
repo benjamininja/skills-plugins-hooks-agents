@@ -10,37 +10,35 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, at the first 215K after a clear. Read "Since the
+Last state-back: 2026-12-24, at the second 215K, prepared for a clear. Read "Since the
 rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 14:18 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
-Compacts since its last clear: 0. Saved past 270K for a compact, which Ben types.
-The Current block is 290 lines and 17458 bytes (budget 300 / 18,000); the
-read list is about 41,000 bytes with it.
+2026-12-24, 14:50 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
+Compacts since its last clear: 1. Prepared for the clear, which Ben types.
+The Current block is 289 lines and 17754 bytes (budget 300 / 18,000); the
+read list is about 41,200 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First, the tools manager's question:** `gh pr merge --delete-branch` also
-  removes the builder's worktree, past the checks of `closeout.py` (#389
-  issuecomment-8035645691). Ruled for now: merge without the flag, the sweep
-  deletes the branch. **Next:** one low ticket for `dispatch.md`, the README and
-  the managers' settings example.
-- **Today, the reset rule (#427 issuecomment-8033305564):** the six points of
-  #404 issuecomment-8034671504 are in and pushed: `docs/reset-404` at `c446d05`,
-  version 0.9.8. PR #429 names the same version, and #434 takes one too: the
-  later merges bump again. **Left:** take `main` in (all 323
-  touched tests passed at `c446d05`, the two time-limit ones in a run of their
-  own); the security review inside that worktree with no subagent running (the
-  session's shell already stands there); the PR, one review and Ben's merge word
-  by the tools manager; the pulls. Then one
-  message to each other planner: the link, and for Dugout Standard its CI ticket
-  and the six trial reports, for dynasty the persona pages (#433).
+- **First, the reset rule's PR #437** (#404, #427; `docs/reset-404` at
+  `dd5845f`): it waits for one document review and Ben's merge word, both by the
+  tools manager. This planner rules the review's findings; a fix is made in the
+  worktree `reset-404`. It names version 0.9.8, as #429 does, and #435 names
+  one too: the later merges bump. **After the merge:** read that both checkouts are pulled, then one message
+  to each other planner: the link, for Dugout Standard also its CI ticket and the
+  six trial reports, for dynasty the persona pages (#433).
+- **Then ask Ben by button (#436, held):** does his merge word for a role's own PR
+  also cover removing that PR's worktree and branch? He asked for such a process on
+  2026-12-24. In the same button: `docs/trial-404` with its worktree, and the old
+  branches `docs/planner-state-1114b` and `-1114c`, can go now. #436 also holds the
+  merge-flag text (#389 issuecomment-8035645691); until it is built: merge without
+  `--delete-branch`.
 - **The planning with Ben (#433) is answered** (issuecomment-8035614730): #203,
   then #192, then #191; a builder writes 6a's text, after Ben's plan gate and
   the reading rule; each planner looks back over the day every evening. **Next:**
@@ -50,22 +48,20 @@ read list is about 41,000 bytes with it.
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
 - **The memory floor is decided:** 7 GB for every start, builder or manager (#380
-  issuecomment-8035825502). #434 (low) builds it and closes #380. When it is
+  issuecomment-8035825502). #434 (low) has PR #435, which closes #380. When it is
   merged: tell the other two planners. #379 keeps its first-reply figure.
-- **The managers' context, at 13:57 UTC:** tools-builder-manager 146K,
-  tools-owner-queue-manager 147K. This planner resets each one when it says that
-  it is prepared, at its second 215K, and in the morning.
-- **PR #424** (#389) is merged; its first real delete run is on Ben's word. Left
-  for the planner: ADR-0020 line 206 still says that the script never deletes a
-  remote ref (F5, pull/424 issuecomment-8033948338). The worktree `trial-404`
-  can go.
+- **The managers' context:** both have saved past 215K, tools-builder-manager at
+  `16176d7`, tools-owner-queue-manager at `55e53b9`; neither had said that it is
+  prepared. Read Saved, then reset the one that is. Until the PR above is merged
+  Ben types `session-dispatch` in its chat after a reset.
+- **PR #424** (#389) is merged and its sweep has run on GitHub (105 deleted). Left for the planner: ADR-0020 line 206 still says that the script never deletes a
+  remote ref (F5, pull/424 issuecomment-8033948338).
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24; two so far.
-- **Ben's two settings numbers** (lines 73 and 172 of the user settings file):
-  Ben marked the Action done, but at 13:51 UTC the file on disk still held 30
-  and 400000, last written on 2026-12-23. Tell Ben, and tell the tools manager
-  that the entry stays open. Once the file is changed: the commit of that
-  tracked file, and the count the private note names.
+- **Ben's settings file:** line 73 is 120, saved at 14:10 UTC. The automatic
+  compact stays at 400,000: settled, with his reason (#405 issuecomment-8036614175),
+  never asked again. **Next:** offer the commit of that tracked file, by branch and
+  PR in its own repository, and take the count the private note names.
 - **The built-in browser stays on** (#405 issuecomment-8034981344). Never propose
   the switch again. Its tools are set to Blocked on the Plugins page, which may
   stop it: tell Ben.
@@ -220,12 +216,10 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: this session's compact; the save of the settings file (above).
-- Coming for Ben: the merge words on the reset rule, #434 and
-  #351's PR, asked by the managers;
-  those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
-  delete run.
-- On the tools manager: #434, #289 step 2. On the queue manager:
+- On Ben: this session's clear; the merge word on PR #437, asked by the tools manager.
+- Coming for Ben: the merge words on #434 and #351's PR, asked by the managers;
+  those of #343 and 2027-01-04 (#300, #262); 6a's plan gate.
+- On the tools manager: PR #437, #434, #289 step 2. On the queue manager:
   #351's PR.
 - On the dynasty planner: its read of #351's PR.
 
@@ -254,6 +248,8 @@ across a clear; the other managers are in the app's session list.
 - 2027-01-04: #426 with the count: the restart after a clear, by button.
 - 2027-01-04: Ben's answer to that count goes into the rule and the alarm in
   one PR, with #425's four findings (held until then).
+- 2027-01-04: with #425, whether the hook refuses new work past 275K; count typed
+  compacts, resets and app compacts apart (#405 issuecomment-8036603942).
 - 2027-01-04: also the 215K line of #391, from the same run, split at the
   day the new rule starts; builders counted too (#402 is merged).
   Then lift #403.
@@ -266,6 +262,9 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben: the automatic compact stays at 400,000, a margin for a session
+  that saves too late (#405 issuecomment-8036614175). The planner: past 275K a
+  manager goes to its planner, not to Ben (issuecomment-8036603942).
 - 2026-12-24, Ben: #433's three answers (issuecomment-8035614730); one memory
   floor of 7 GB (#380 issuecomment-8035825502).
 - 2026-12-24, Ben: the built-in browser stays on (the queue entry's note).
