@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -1381,3 +1382,147 @@ def test_baseline_extra_raw_bytes(command, tool, baseline_hook, on_main):
     env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_main)}
     subprocess.run([BASH, str(HOOK)], input=payload, capture_output=True, env=env,
                    cwd=str(on_main), timeout=30)
+
+
+# --- #289: long commands --------------------------------------------------------
+# A text the length of a long commit message, a heredoc or a generated file.
+def words(n):
+    return ("lorem ipsum dolor sit amet " * (n // 27 + 1))[:n]
+
+
+def long_line(n):
+    return f"printf '%s' '{words(n)}' > notes.txt; git status"
+
+
+def short_lines(n):
+    body = "\n".join(f"line {i} of the notes" for i in range(n))
+    return f"cat > notes.txt <<'EOF'\n{body}\nEOF\ngit status"
+
+
+LONG = words(3000)
+# Long commands for the baseline run, by name: what the hook does with them,
+# old and new must do the same.
+BASELINE_LONG_EXTRAS = {
+    "long-pass": long_line(3000),
+    "long-reset": f"printf '%s' '{LONG}' > notes.txt; git reset --hard",
+    "long-message-push-main": f"git commit -m '{LONG} \u2014 end' && git push origin main",
+    "long-message-bare-push": f'git commit -m "{LONG}" && git push',
+    "long-heredoc-checkout": short_lines(150).replace("git status", "git checkout ."),
+    "long-continuation": f"echo {LONG} \\\n; git cl\\\nean -f",
+    "long-escapes": f'echo "{LONG}\\\\" ; g\'\'it reset --hard',
+    "long-powershell": f"Set-Content n.txt '{LONG}'; & 'git' push origin main",
+    "long-branch-delete": f"git branch -D feat # {LONG}",
+    "long-dollar": f"echo $HOME {LONG}; $G reset --hard",
+    "long-backslashes": "echo " + "\\\\" * 1500 + " && git push origin main",
+    "long-double-spaces": "git commit -m '" + "a  " * 1000 + "' && git push origin main",
+    "long-quotes": "echo " + '\\"x' * 1000 + " && git restore .",
+    "long-switch": f"git switch main # {LONG}\ngit push",
+}
+BASELINE_LONG_RAW_EXTRAS = {
+    "long-raw-high-bytes": b"git commit -m '" + b"\xff" * 2500 + b"' ; git reset --hard",
+    "long-raw-utf8": b"echo '" + "caf\u00e9 ".encode() * 600 + b"' ; git push origin main",
+}
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", BASELINE_LONG_EXTRAS.values(), ids=BASELINE_LONG_EXTRAS.keys())
+def test_baseline_extra_long_command(command, tool, baseline_hook, on_main):
+    if baseline_hook is None:
+        pytest.skip("runs only with --guard-baseline")
+    run_hook(command, project_dir=on_main, tool=tool)
+    body = {"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {"command": command}}
+    run_payload(json.dumps(body, ensure_ascii=False), project_dir=on_main)
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", BASELINE_LONG_RAW_EXTRAS.values(), ids=BASELINE_LONG_RAW_EXTRAS.keys())
+def test_baseline_extra_long_raw_bytes(command, tool, baseline_hook, on_main):
+    test_baseline_extra_raw_bytes(command, tool, baseline_hook, on_main)
+
+
+# The time a hook run takes grows in line with the command (#289, F1). The
+# limit is generous, for a busy shared runner; a hook whose time grows with the
+# square of a line's length takes minutes here.
+LONG_LINE_LIMIT = 20
+
+
+@pytest.mark.parametrize("command", [long_line(60_000), short_lines(500)], ids=["one-line", "500-lines"])
+def test_a_long_command_takes_little_time(command, on_feature):
+    start = time.perf_counter()
+    result = run_hook(command, project_dir=on_feature)
+    elapsed = time.perf_counter() - start
+    assert result.returncode == 0, result.stderr.decode()
+    assert elapsed < LONG_LINE_LIMIT, f"{elapsed:.1f} s"
+
+
+# --- #289: the timing (--guard-timing <commit>) -------------------------------
+# Times the hook and the hook as it stood at <commit> on the same inputs, prints
+# the rows and asserts that the hook is no slower at each. A measurement on
+# this machine, not a CI gate: without the option it is skipped.
+TIMING_RUNS, TIMING_OLD_RUNS, TIMING_TIMEOUT = 5, 3, 900
+TIMED = {
+    "echo hi": "echo hi",
+    "git status": "git status",
+    "three git segments": "git status && git log -1 && git diff --stat",
+    "ten git segments": " && ".join(["git status"] * 10),
+    "one line of 5,000": long_line(5_000),
+    "one line of 20,000": long_line(20_000),
+    "one line of 60,000": long_line(60_000),
+    "500 short lines": short_lines(500),
+}
+FLOORS = {"bash that only exits": "exit 0", "bash with one empty awk": "awk 'BEGIN {}'"}
+
+
+@pytest.fixture(scope="session")
+def timing_hook(request, tmp_path_factory):
+    commit = request.config.getoption("--guard-timing")
+    if not commit:
+        pytest.skip("runs only with --guard-timing")
+    top = HOOK.parents[2]
+    shown = _REAL_RUN(["git", "show", f"{commit}:{HOOK.relative_to(top).as_posix()}"],
+                      cwd=top, capture_output=True, check=True)
+    path = tmp_path_factory.mktemp("guard-timing") / HOOK.name
+    path.write_bytes(shown.stdout)
+    return commit, path
+
+
+def _timed(args, payload, cwd):
+    env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(cwd)}
+    start = time.perf_counter()
+    result = _REAL_RUN(args, input=payload, capture_output=True, env=env, cwd=str(cwd),
+                       timeout=TIMING_TIMEOUT)
+    return time.perf_counter() - start, result
+
+
+def _row(name, times):
+    times = sorted(times)
+    return f"{name}: median {times[len(times) // 2] * 1000:.0f} ms, worst {times[-1] * 1000:.0f} ms"
+
+
+@pytest.mark.parametrize("name", FLOORS)
+def test_timing_floor(name, timing_hook, on_feature, capsys):
+    times = [_timed([BASH, "-c", FLOORS[name]], b"", on_feature)[0] for _ in range(TIMING_RUNS)]
+    with capsys.disabled():
+        print(f"\n[git-guardrails time] {_row(name, times)}")
+
+
+@pytest.mark.parametrize("name", TIMED)
+def test_timing_against_the_old_hook(name, timing_hook, on_feature, capsys):
+    commit, old_hook = timing_hook
+    body = {"hook_event_name": "PreToolUse", "tool_name": "Bash",
+            "tool_input": {"command": TIMED[name], "description": "timing"}}
+    payload = json.dumps(body).encode("utf-8")
+    new, old = [], []
+    # the runs alternate, so a change in the machine's load falls on both
+    for n in range(TIMING_RUNS):
+        elapsed, result = _timed([BASH, str(HOOK)], payload, on_feature)
+        assert result.returncode == 0, result.stderr.decode()
+        new.append(elapsed)
+        if n < TIMING_OLD_RUNS:
+            elapsed, result = _timed([BASH, str(old_hook)], payload, on_feature)
+            assert result.returncode == 0, result.stderr.decode()
+            old.append(elapsed)
+    with capsys.disabled():
+        print(f"\n[git-guardrails time] {name} ({len(TIMED[name]):,} characters): "
+              f"new {_row('', new)[2:]}; old at {commit} {_row('', old)[2:]}")
+    assert sorted(new)[len(new) // 2] <= sorted(old)[len(old) // 2]

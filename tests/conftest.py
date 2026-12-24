@@ -30,6 +30,12 @@ def pytest_addoption(parser):
         "--guard-baseline", action="store", default=None, metavar="COMMIT",
         help="compare every run of the git guard hook with the hook at COMMIT",
     )
+    # #289: time the git guard hook against the hook at this commit, on short
+    # and long commands. A local measurement, never a CI gate.
+    parser.addoption(
+        "--guard-timing", action="store", default=None, metavar="COMMIT",
+        help="time the git guard hook against the hook at COMMIT",
+    )
 
 
 def _shard():

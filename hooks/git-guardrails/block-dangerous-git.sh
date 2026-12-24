@@ -24,7 +24,8 @@
 #     10 s cap). No branch named, a pattern, `$`, a backtick, or a missing or
 #     failing gh all block.
 #   - No jq dependency: the command string is pulled out of the hook JSON
-#     with sed, honoring escaped quotes (jq isn't reliably on PATH here).
+#     with bash's own `=~` (with sed for a long input), honoring escaped
+#     quotes (jq isn't reliably on PATH here).
 #
 # How a command is read (each step exists because a real bypass got through
 # without it — see tests/test_git_guardrails.py):
@@ -106,13 +107,20 @@ BS='\'
 FLAT_TO_SPACE=$'["\'`(){}$\t]'
 SW_DELETE=$'["\'`\\\\]'
 SW_TO_SPACE=$'[(){}$\t]'
+# A text longer than LONG characters is read with the programs the hook ran
+# before #289 (`sed`, `tr`, `grep`), whose time grows in line with the text.
+# Bash's own matching and cutting take time that grows faster than that, so on
+# a long text they cost more than the few programs they save.
+LONG=2000
+is_long() { ((${#1} > LONG)); }
 # True when the text in $1 matches the pattern named by $2 (a pattern of the
-# block above). A text with a byte above 127 goes to `grep -E`, as before
-# #289: grep and bash's own `=~` disagree on such bytes (with `\xffgit`, grep
-# finds `git` as a word and bash does not), and grep's answer is the one the
-# rules were written against. Plain ASCII is matched by bash itself.
+# block above). A long text, or one with a byte above 127, goes to `grep -E`,
+# as before #289: grep and bash's own `=~` disagree on such bytes (with
+# `\xffgit`, grep finds `git` as a word and bash does not), and grep's answer
+# is the one the rules were written against. Short plain ASCII is matched by
+# bash itself.
 matches() {
-  if has_high_byte "$1"; then
+  if is_long "$1" || has_high_byte "$1"; then
     echo "$1" | grep -qE -- "${!2}"
   else
     [[ "$1" =~ ${!2} ]]
@@ -128,9 +136,16 @@ squeeze() {
   while [[ "$SQUEEZED" == *'  '* ]]; do SQUEEZED=${SQUEEZED//'  '/' '}; done
 }
 
-# The command (RAW_RE above); the input's newlines count as spaces.
+# The command (RAW_RE above); the input's newlines count as spaces. A long
+# input is read with the hook's `tr` and `sed` of before #289 (LONG, above),
+# here and for COMMAND and COMMAND_JOINED below.
 RAW=""
-[[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
+if is_long "$INPUT"; then
+  RAW=$(printf '%s' "$INPUT" | tr '\n' ' ' \
+    | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p')
+else
+  [[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
+fi
 [[ -z "$RAW" ]] && exit 0
 
 # JSON-unescape what matters for matching, into UNESCAPED. \x01 stands in
@@ -167,7 +182,14 @@ unescape() {
   s=${s//$'\x01'/"$BS"}
   UNESCAPED=$s
 }
-unescape "$RAW" ' '
+# The same, for a long input, with the sed lines of before #289.
+unescape_long() {
+  UNESCAPED=$(printf '%s' "$1" | sed -e 's/\\\\/\x01/g' \
+    -e "s/\x01\(\\\\r\)\{0,1\}\\\\n/$2/g" -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
+    -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
+    -e 's/\x01/\\/g')
+}
+if is_long "$INPUT"; then unescape_long "$RAW" ' '; else unescape "$RAW" ' '; fi
 COMMAND=$UNESCAPED
 
 # The top-level `cwd` of the hook input: the folder the tool call starts in.
@@ -314,9 +336,13 @@ check_segment() {
   # backslashes dropped, every shell delimiter turned into a space and
   # whitespace collapsed.
   local cdir=${CDIRS[$2]-} pre=${PRES[$2]-} flat
-  flat=${pre//"$BS"/}
-  flat=${flat//$FLAT_TO_SPACE/' '}
-  squeeze "$flat"; flat=$SQUEEZED
+  if is_long "$pre"; then
+    flat=$(echo "$pre" | tr -d '\\' | tr "\"'\`(){}\$\t" '         ' | tr -s ' ')
+  else
+    flat=${pre//"$BS"/}
+    flat=${flat//$FLAT_TO_SPACE/' '}
+    squeeze "$flat"; flat=$SQUEEZED
+  fi
 
   # --- Blanket-blocked destructive commands ---
   if matches "$flat" RE_RESET; then
@@ -345,9 +371,13 @@ check_segment() {
   # spaces, so a split name (`ma''in`) reads as `main`. `sw_all` keeps a
   # comment: text after a `#` can set the switch.
   local sw_all
-  sw_all=${pre//$SW_DELETE/}
-  sw_all=${sw_all//$SW_TO_SPACE/' '}
-  squeeze "$sw_all"; sw_all=$SQUEEZED
+  if is_long "$pre"; then
+    sw_all=$(echo "$pre" | tr -d "\"'\`\\\\" | tr '(){}$\t' '      ' | tr -s ' ')
+  else
+    sw_all=${pre//$SW_DELETE/}
+    sw_all=${sw_all//$SW_TO_SPACE/' '}
+    squeeze "$sw_all"; sw_all=$SQUEEZED
+  fi
   if matches "$sw_all" RE_SWITCH; then
     local set_switch t set_hit=""
     set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
@@ -717,7 +747,7 @@ NR == 1 { print cwd_of($0); next }
 redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; }
 # Bash removes a backslash-newline and joins the words around it. The command
 # reads it as a space; the joined text is read as well.
-unescape "$RAW" ''
+if is_long "$INPUT"; then unescape_long "$RAW" ''; else unescape "$RAW" ''; fi
 COMMAND_JOINED=$UNESCAPED
 AWK_IN=${INPUT//[$'\n\t\r']/ }
 redirects "$COMMAND"

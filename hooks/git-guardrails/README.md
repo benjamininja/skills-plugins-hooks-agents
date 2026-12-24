@@ -136,7 +136,8 @@ this is a behavior adaptation.
 - **No `jq` dependency.** Upstream's script requires `jq` to parse
   `tool_input.command`; `jq` is not reliably on `PATH` in this machine's Git
   Bash, so extraction uses a regular expression in bash itself (`=~`; it
-  was `sed` before #289). It honors escaped quotes, so a command
+  was `sed` before #289, and still is for a hook input over 2,000
+  characters). It honors escaped quotes, so a command
   containing `"` (a quoted path, a commit message) is read in full — the
   original extraction stopped at the first quote and missed everything after
   it.
@@ -191,15 +192,21 @@ it does not see a branch deleted from a script, an alias or a terminal.
    matcher is `Bash|PowerShell`: both tools pass the command as
    `tool_input.command`.
 3. No other dependencies: it works with the shell tools already present in
-   Claude Code's Bash environment (`sed`, `awk`). Since #289 a hook run
-   starts few programs, and their number does not grow with the command:
-   one `awk` run reads the hook input's `cwd` and builds every reading of
-   the command, and, when some reading names git, two `sed` runs take the
-   `-C` path and strip the global options for all readings at once. The
-   checks themselves are bash's own `[[ =~ ]]` and parameter expansion.
-   The lookups of a push that names no branch and of a force branch
-   delete (`git`, `gh`, `grep`, `tail`) come on top. A test counts the
-   starts.
+   Claude Code's Bash environment (`sed`, `awk`, `tr`, `grep`). Since #289
+   a hook run starts few programs, and their number does not grow with
+   the number of git segments: one `awk` run reads the hook input's `cwd`
+   and builds every reading of the command, and, when some reading names
+   git, two `sed` runs take the `-C` path and strip the global options for
+   all readings at once. The checks themselves are bash's own `[[ =~ ]]`
+   and parameter expansion. A push that is not blocked by its target adds
+   five programs (`sed`, `tr`, `grep`, `tail`, `grep`), and a `git
+   checkout` or `git switch` two `sed` runs; the lookups of a push that
+   names no branch and of a force branch delete (`git`, `gh`, `grep`,
+   `sed`) come on top. A text over 2,000 characters (the hook input, or one
+   reading) is read with `tr`, `sed` and `grep` as before #289, whose time
+   grows in line with the text, where bash's own matching grows faster. A
+   test counts the starts on short commands, and another puts a time
+   limit on long ones.
 
 ## Tests
 

@@ -11,7 +11,7 @@ configured via `settings.json`) that belong to this central repo.
 `git push` is now **branch-aware** — blocked only when the target is
 `main`/`master`, feature-branch pushes are allowed (upstream blanket-blocks
 all push); `reset --hard`/`clean -f(d)`/`branch -D`/`checkout .`/`restore .`
-stay blanket-blocked, unchanged. No `jq` dependency (uses `sed`). See its
+stay blanket-blocked, unchanged. No `jq` dependency (bash's own matching, and `sed` for a long input). See its
 own README for the full adaptation rationale, the layered-defense caveat
 (only intercepts Claude Code's own Bash-tool git calls, not a direct
 terminal push or another machine), and install steps.
