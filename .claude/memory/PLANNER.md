@@ -17,9 +17,9 @@ Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 13:45 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
+2026-12-24, 13:43 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
 Compacts since its last clear: 1. **Prepared for a clear,** which Ben types.
-The Current block is 289 lines and 17475 bytes (budget 300 / 18,000); the
+The Current block is 291 lines and 17631 bytes (budget 300 / 18,000); the
 read list is about 41,300 bytes with it.
 
 ### Next
@@ -49,13 +49,18 @@ read list is about 41,300 bytes with it.
   (#368) are back at their builders. The worktree `trial-404` can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24; two so far.
-- **Ben's two settings numbers** (lines 73 and 172 of his user settings
-  file) are an Action in the queue; both unchanged at 13:25 UTC on 2026-12-24.
-  When it is done: read both lines back, offer the commit of that tracked file,
-  and take the count the private note names.
-- **The Browser switch still reads On** (13:26 UTC), though Ben set its tools to
-  Blocked and switched off Claude in Chrome (#405 issuecomment-8034672084).
-  Read it back, and compare this planner's first reply with 84,246.
+- **Ben's two settings numbers** (lines 73 and 172 of the user settings file):
+  Ben marked the Action done, but at 13:41 UTC the file still held 30 and
+  400000, last written on 2026-12-23. Read it back at the start. If it is
+  changed, offer the commit of that tracked file and take the count the private
+  note names; if not, tell Ben that the file is not saved.
+- **The built-in browser stays on:** Ben's note on the queue entry, 2026-12-24,
+  "I want to keep this". Never propose the switch again. Owed: this on #405,
+  the two rows of #433 that name the switch, and a memory. Its tools are set to
+  Blocked on the Plugins page, which may stop it: tell Ben.
+- **Ben's feedback, 2026-12-24:** at the alarm, save and hand over at once; the
+  rest waits for the next session. This one went on from 230K to 310K. Owed: a
+  memory.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
@@ -218,10 +223,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: this session's clear; two Actions, "Two numbers in the user
-  settings file: the git guard's limit and the automatic compact" and "Turn off
-  the Claude app's Browser tools switch" (both re-keyed to
-  61630fa0-48f4-49a2-becd-776e29d8c1df on 2026-12-24).
+- On Ben: this session's clear; the two settings numbers (above).
 - Coming for Ben: the merge words on PR #424, PR #428 and #351's PR, asked by
   the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
@@ -268,6 +270,7 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben: the built-in browser stays on (the queue entry's note).
 - 2026-12-24, the planner: the look-back on 2026-12-23 and its three tickets
   (#433).
 - 2026-12-24, Ben: the owner resets the planners, and each session resets the ones
@@ -295,8 +298,7 @@ across a clear; the other managers are in the app's session list.
   builders included (#405 issuecomment-8002442576).
 - 2026-12-23, Ben: the alarm after every step, the automatic compact at
   400K, effort is his own (default medium) (#405 issuecomment-8000445862).
-- 2026-12-23, Ben: the queue manager first (#407); Browser tools off (#405
-  issuecomment-7996676877).
+- 2026-12-23, Ben: the queue manager first (#407).
 - 2026-12-23, Ben: #401 in two PRs; three uses of a manager; open on
   request, fold back; a small template table; 7 GB for now; an
   `owner-queue` build manager; each project owns its CI (issues/401
