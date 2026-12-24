@@ -17,24 +17,28 @@ under Next first: it overrides the older items.
 
 ### Saved
 
-2026-12-24, 17:09 UTC, by session 2bc551fa-f45d-48a1-aa04-49eef78ac2e0 (app id
+2026-12-24, 17:49 UTC, by session 2bc551fa-f45d-48a1-aa04-49eef78ac2e0 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 Compacts since its last clear: 0. **Reopened by Ben at about 17:10 UTC** for the research on
 #405; he set this chat's context to 500,000 for it. Not prepared.
-The Current block is 283 lines and 17355 bytes (budget 300 / 18,000); the read list is
+The Current block is 288 lines and 17906 bytes (budget 300 / 18,000); the read list is
 about 42,400 bytes with it. It passed 215K in its first turn, the sixth in a row.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First: Ben's question, what start-up and wind-down cost, and the real fix** (his
-  words and this planner's own figures: #405 issuecomment-8040569677). The two counts
-  follow it there; if they do not, run them first. Then the fix, by button.
-- **#417's text is PR #444** (`ba87847`): the tools manager starts its document review
-  and rules the findings, then Ben's merge word. After the merge, count the next ten
-  starts that he types, on #417. Until then every manager ends its prep with his
-  lines in its own chat.
+- **First: Ben's question, what start-up and wind-down cost, and the best method** (#405:
+  his words issuecomment-8040569677; the table of tickets and how each loop closes
+  issuecomment-8041184175). Eight counts and readings by subagents; what is not on #405 as a
+  comment has to be run again. Then one current record in #405's body, one
+  recommendation to him by button, and the older tickets closed with a link to it.
+- **#417's text is PR #444** (`25a824d`): reviewed, its four points fixed; the tools manager
+  asks Ben's merge word. After the merge, count the next ten starts that he types, on
+  #417. Until then every manager ends its prep with his lines in its own chat.
+- **PR #445 (#436):** ruled (pull/445, the planner's comment of 2026-12-24). By Ben's hand
+  after it, with the two lines of #404: the `--delete-branch` lines of his preferences
+  file, and a deny rule for that flag in the managers' settings (its F6).
 - **#436 and #425 are ready, low and not held;** the tools manager dispatches them.
   Until #436 is built: merge without `--delete-branch`.
 - **The state PR** is open for Ben's merge word (Waiting). Its merge empties Decided.
@@ -50,9 +54,9 @@ about 42,400 bytes with it. It passed 215K in its first turn, the sixth in a row
   itself and puts the matching rules in the brief. Then the routine on #427,
   with the look-back and Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **No reset is due.** Ben restarted both managers himself on 2026-12-24 (16:42 and
-  16:50 UTC), and his command ran in both. The first live run of a planner's reset:
-  #427 issuecomment-8039877208.
+- **Resets.** tools-builder-manager is prepared at `366f4e5` and is reset by this planner
+  right after this save. tools-owner-queue-manager is prepared at `2108db6`: reset it when
+  PR #440's builder has pushed, since nothing in its list moves before that.
 - **ADR-0020, line 206,** still says that the script never deletes a remote ref
   (F5, pull/424 issuecomment-8033948338): goes in 6a's PR.
 - **Ben's settings file** is committed (dotclaude PR #21). **Next,** from 2026-12-26:
