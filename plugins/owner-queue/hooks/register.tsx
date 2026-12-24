@@ -478,6 +478,9 @@ async function slurp($: EngineInterface, file: string): Promise<string | undefin
 /** A take-over that stopped part way, until the next claim: the composed prompt says so (#345). */
 let stopped: { kind: Kind; branch?: string; missed: string[] } | undefined
 
+/** Records of this session's kind with no state branch that its named claim left alone (F3). */
+let unbranched: { kind: Kind; ids: string[] } | undefined
+
 /** When a later claim by another session ended this session's role (item 10 of #351). */
 let lost: { kind: Kind; branch?: string; at: number } | undefined
 
@@ -865,6 +868,13 @@ async function claim(
     const earlier = all
       .filter(one => isSame(one) && one.branch === branch)
       .sort((a, b) => a.beat - b.beat)
+    // A named claim leaves a record of its kind with no branch alone, and
+    // says so (F3, the planner's ruling (a)): nobody named that record.
+    const alone =
+      branch === undefined
+        ? []
+        : all.filter(one => isSame(one) && one.branch === undefined).map(one => one.id)
+    unbranched = alone.length > 0 ? { kind, ids: alone } : undefined
     const was = self?.id === id ? self : await readRecord($, id)
     self = {
       id,
@@ -955,7 +965,18 @@ async function reclaim($: EngineInterface): Promise<void> {
  * the prompt is no start line. A slash command is not a prompt here.
  */
 async function firstPrompt($: EngineInterface, text: string): Promise<void> {
-  if (self !== undefined) return
+  if (self !== undefined) {
+    // A role held with no state branch takes the branch of its first start
+    // line of the same kind (F3 of PR #429's review, the planner's ruling (a)).
+    // The checks that need no call come first, so no other prompt waits.
+    const kind = self.kind
+    if (kind === undefined || self.branch !== undefined) return
+    const held = startLineOf(text)
+    if (held?.kind !== kind || held.branch === undefined) return
+    if ((await me($)) === self?.id) await claim($, kind, held.branch, self.role)
+
+    return
+  }
   const id = await me($)
   if (id === undefined || firstRead === id) return
   firstRead = id
@@ -2910,6 +2931,15 @@ export const register: Register = (on, settings) => {
       ...(stopped === undefined
         ? []
         : [{ id: 'owner-queue:stopped', text: stoppedLine(stopped), scope: 'session' as const }]),
+      ...(unbranched === undefined
+        ? []
+        : [
+            {
+              id: 'owner-queue:unbranched',
+              text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
+              scope: 'session' as const,
+            },
+          ]),
       ...(lost === undefined
         ? []
         : [

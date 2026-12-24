@@ -528,6 +528,34 @@ test('F6: an earlier start line that is there but cannot be read stops the take-
   expect(await composed($)).toContain('not moved: the start line')
 })
 
+test('F3: a role held with no branch takes the branch of its first start line of the same kind', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'p-1'
+  await $.command.run({ command: 'owner', args: 'role planner' })
+  expect(w.record('p-1')?.branch).toBe(undefined)
+  // A start line of another kind gives no branch.
+  await say($, MANAGER)
+  expect(w.record('p-1')?.kind).toBe('planner')
+  expect(w.record('p-1')?.branch).toBe(undefined)
+  await say($, PLANNER)
+  expect(w.record('p-1')?.kind).toBe('planner')
+  expect(w.record('p-1')?.branch).toBe('state/tools-central-planner')
+})
+
+test('F3: a named claim leaves a record of its kind with no branch alone, and says so in the prompt', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('new-1')?.branch).toBe(BRANCH)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('old-1', 'other-9'))
+  const text = await composed($)
+  expect(text).toContain('old-1')
+  expect(text).toContain('no state branch')
+  expect(text).toContain("until the queue's manager re-keys them")
+})
+
 test('F7: the earlier records stay until the Session lines have moved, so a running earlier session sends no answer again', async ($, on) => {
   const place = `${OWN}|decision:Entry 1`
   const w = world(on, new Map([[OWN, queue('old-1')]]), {
