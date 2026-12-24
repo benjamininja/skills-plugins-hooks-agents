@@ -44,7 +44,9 @@ That word carries over a reset when all of these hold:
 - the owner typed it in that same chat, and the manager's Saved names the
   day;
 - the manager's own planner made the reset, and the start line came from
-  that planner's session;
+  that planner's session. The manager reads the sender from what the app
+  puts on the message, never from the message's own text, and compares it
+  with the planner under Peers in its state file;
 - the manager reads the whole of `session-dispatch`'s `SKILL.md`, as a
   file, in its start-up reads and before it acts.
 
