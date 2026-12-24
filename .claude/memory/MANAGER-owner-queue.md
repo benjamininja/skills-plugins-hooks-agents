@@ -21,33 +21,26 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-23, by session 6d372e7e-138b-4383-a014-86ee7e8958d8, named
-**tools-owner-queue-manager**, at the end of the day, ready for a clear
-(about 250K tokens). Compacts since the last clear: 0. Ben types `session-dispatch`
-again after the clear. Sizes: this block 139 lines, 6991 bytes (budget 300 /
-18,000).
+2026-12-24, by session fd7f844c-7667-4519-a07a-131386d782cf, named
+**tools-owner-queue-manager**, after the dispatch on #351. Compacts since
+the last clear: 0. Ben ran `session-dispatch` in this session; after the
+next clear he types it again. Sizes: this block 137 lines, 6811 bytes
+(budget 300 / 18,000).
 
 At this save `main`, the main checkout and the live clone stood level at
-`742f659` (PR #421, new session-rules and role files, by the general
-manager's report). `main`'s CI there was still running: read it before
-anything merges.
+`742f659`, and `main`'s CI there was green.
 
 ### Next
 
-1. **#351's build.** Builder `t351-claim` was told on 2026-12-23 at about 20:05
-   UTC to finish its step, push, post its state on #351 and end its turn (Ben
-   ended the day). At this save its branch `worktree-t351-claim` stood at
-   `7d60ab3`: the early claim and the rule text are done. Read the ticket's
-   last state-back and the branch's log first. Then:
-   - no PR yet: send it on, by a message while it is listed, else by a fresh
-     dispatch on the same branch. Left at this save: take `main` in (PR #421
-     changed the version line), build the planner's ruling (issues/351
-     issuecomment-8006637179), the proofs, the security review, the PR;
-   - a green PR: re-proof with two review passes (high tier), the dynasty
-     planner's read, then Ben's merge word.
+1. **#351's build.** A fresh builder `t351-claim` finishes it on the same
+   branch from `43d8f01` (issues/351 issuecomment-8033864440): one sentence in
+   `manager.md` (the planner's ruling, issuecomment-8033367902), the proofs, the
+   security review, the PR. It messages this manager when green. Then: re-proof
+   with two review passes (high tier), the hygiene hook run here, the dynasty
+   planner's read, then Ben's merge word.
 2. **After its merge and the pulls:** one new role session's prompt says that it
    is tracked. The check of issuecomment-8002443859 is dropped: the restart
-   left this build and gets a ticket of its own, the planner's to file.
+   left this build and is #426, the planner's.
 3. **#411** (medium), then **#262**'s half in the mod (held), then **#334**
    (issues/351 issuecomment-8005392106).
 4. **#350, #185, #343, #344, #347,** in that order; all but #185
@@ -66,10 +59,11 @@ anything merges.
 
 ### In flight
 
-- Builder `t351-claim`, session b8a7b36d-8d4a-46d2-81bf-426d4983cb3c, ticket
-  #351, high, no profile, from `081b282`, at `7d60ab3` at this save. No PR
-  yet. PR #424 shares the session-dispatch version line with it. The first builder on this branch
-  handed over at its context limit and was stopped.
+- Builder `t351-claim`, session 0361a1ab-b3a8-4102-91e6-e076581405c4, ticket
+  #351, high, no profile, `-NoSetup`, from `43d8f01`. No PR yet. Its two earlier
+  sessions on this branch (5d2cb45a, b8a7b36d) have ended. PR #424 carries the
+  same session-dispatch version, 0.9.7: the second to merge takes `main` in and
+  the next version.
 
 The remote branches `worktree-t142-writeguard` and `worktree-t392-options`
 still stand; remote branches of merged PRs are #389's sweep.
@@ -89,7 +83,7 @@ tools-builder-manager (the general manager; it alone writes the queue
 file), tools-planner, dff-planner, dff-etl-manager and dff-app-manager (the
 dynasty project's managers, beside dff-builder-manager), personal-assistant,
 recovery-and-research. The general manager and dff-planner were sent this
-session's queue id on 2026-12-23; tools-planner gets it with this session's
+session's queue id on 2026-12-24; tools-planner has it from this session's
 report. After a clear, send them the new one.
 
 ### Reads and checks due
@@ -102,6 +96,10 @@ report. After a clear, send them the new one.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, this manager: a fresh builder finishes #351, since the last one
+  stood at about 203K tokens (issues/351 issuecomment-8033864440).
+- 2026-12-24, the planner: the re-key sentence in `manager.md` goes into #351's
+  PR (issues/351 issuecomment-8033367902).
 - 2026-12-23, the planner: the restart after a clear leaves #351's build; the
   assistant is enough as built; the dynasty start lines are used whole; two
   tests more (issues/351 issuecomment-8006637179).
