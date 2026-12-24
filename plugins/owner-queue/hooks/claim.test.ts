@@ -556,6 +556,62 @@ test('F3: a named claim leaves a record of its kind with no branch alone, and sa
   expect(text).toContain("until the queue's manager re-keys them")
 })
 
+test('F7, the re-check: a done mark moves at once, so a stopped take-over that is tried again does not say it twice', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]), { 'done:old-1': ['Action: one, marked done'] })
+  w.other('old-1', {})
+  w.faults.write = 'NEEDS-OWNER.md'
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(w.store.has('done:old-1')).toBe(false)
+  expect(w.store.get('done:new-1')).toEqual(['Action: one, marked done'])
+  // The new session says the mark and empties its record; the retry adds nothing.
+  w.store.set('done:new-1', [])
+  w.faults.write = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.store.get('done:new-1')).toEqual([])
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test(
+  'F7, the re-check: a retried take-over keeps what the new session was told over the earlier record',
+  { options: { queues: [DYN] } },
+  async ($, on) => {
+    const place = `${OWN}|decision:Entry 1`
+    const files = new Map([
+      [OWN, queue('old-1')],
+      [DYN, queue('old-1')],
+    ])
+    const w = world(on, files, { 'delivered:old-1': { [place]: 'A' } })
+    w.other('old-1', {})
+    w.faults.write = 'dynasty'
+    w.ids.now = 'new-1'
+    await say($, MANAGER)
+    expect(w.files.get(OWN)).toBe(queue('new-1'))
+    expect(w.record('old-1')?.state).toBe('idle')
+    // The owner changed the answer to B, and the new session was told so.
+    w.store.set('delivered:new-1', { [place]: 'B' })
+    w.faults.write = undefined
+    await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+    expect(w.store.get('delivered:new-1')).toEqual({ [place]: 'B' })
+    expect(w.files.get(DYN)).toBe(queue('new-1'))
+  },
+)
+
+test('N1: a claim that cannot write its own record ends no other record, and says so', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  w.files.set(OWN, queue('b-1'))
+  w.other('b-1', {})
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  w.faults.write = 'sessions/new-1.json'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.record('b-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('b-1'))
+  expect(await composed($)).toContain("not moved: this session's own record")
+})
+
 test('F7: the earlier records stay until the Session lines have moved, so a running earlier session sends no answer again', async ($, on) => {
   const place = `${OWN}|decision:Entry 1`
   const w = world(on, new Map([[OWN, queue('old-1')]]), {

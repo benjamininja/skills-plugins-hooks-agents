@@ -734,17 +734,19 @@ async function takeOver(
     }
   }
   let count = 0
-  // The delivered, noted and done records are copied first and the earlier
-  // ones taken away only once every Session line has moved: until then a
-  // running earlier session still finds what it was told (F7).
+  // The delivered and noted records are copied first and the earlier ones
+  // taken away only once every Session line has moved: until then a running
+  // earlier session still finds what it was told (F7).
   const kept = [
     {
       what: 'the delivered records',
       name: 'delivered',
       run: () =>
+        // What the new session was told wins over the earlier record, so a
+        // retried take-over sends no answer again (F7, the re-check).
         shift<OwnerAnswers>($, 'delivered', from, to, {}, (into, was) => ({
-          ...into,
           ...was,
+          ...into,
         })),
     },
     {
@@ -761,14 +763,14 @@ async function takeOver(
           ),
         })),
     },
-    {
-      what: 'the done marks',
-      name: 'done',
-      run: () =>
-        shift<string[]>($, 'done', from, to, [], (into, was) => [...new Set([...into, ...was])]),
-    },
   ]
   for (const one of kept) await step(one.what, one.run)
+  // A done mark is a message not yet said: it moves at once and is not kept,
+  // so a take-over tried again never says it twice (F7, the re-check).
+  await step('the done marks', async () => {
+    await shift<string[]>($, 'done', from, to, [], (into, was) => [...new Set([...into, ...was])])
+    await $.store.delete(`done:${from}`)
+  })
   await step('the Bring to chat requests', () => follow($, from, to))
   await step('the start line', () => moveStartLine($, from, to))
   for (const one of await every($))
@@ -897,8 +899,12 @@ async function claim(
     lost = undefined
     // A claim made on purpose writes over this session's own ended record (F4).
     await save($, true)
+    // A claim that cannot write its own record ends no other one (N1 of the
+    // re-check): the next save would read the old end mark and drop the role.
+    const isOwnUnsaved = isUnsaved
+    if (isOwnUnsaved) missed.push("this session's own record")
     let count = 0
-    for (const one of earlier) {
+    for (const one of isOwnUnsaved ? [] : earlier) {
       // Each record's own failures decide its end mark (F5).
       const mine: string[] = []
       count += await takeOver($, one.id, id, mine)
@@ -929,7 +935,7 @@ async function claim(
 
     return [
       `This session holds the ${kind} role of ${project}, ${branchWords(branch)}.`,
-      ...(earlier.length > 0
+      ...(earlier.length > 0 && !isOwnUnsaved
         ? [`It took over from ${earlier.length} earlier ${earlier.length === 1 ? 'session' : 'sessions'}.`]
         : []),
       ...(kind === 'planner'
