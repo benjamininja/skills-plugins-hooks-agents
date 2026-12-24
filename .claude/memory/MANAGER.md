@@ -10,10 +10,11 @@ this file is state. History is git's.
 
 2026-12-24, about 08:30 local time, by session
 31d28da9-ae43-4341-94f2-58724f1c64bc, named **tools-builder-manager**,
-its save at 215K tokens before the app's own compact. Compacts since the last clear: 0. Ben has invoked
+its save past 215K tokens, before the app's own compact. Compacts since
+the last clear: 0. Ben has invoked
 `session-dispatch` in this session, and the new queue id has gone to the
 four peers that use it. No queue entry names this session. Sizes: this
-block 210 lines and 11452 bytes (budget 300 / 18,000).
+block 213 lines and 11578 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are level at
 `64635c2` (PR #428); CI on `main` passed there. Start check (role file,
@@ -69,11 +70,11 @@ closeout pull (#407 has the rules).
 
 ### Waiting
 
-- On Ben: the planner's Action on two numbers in the user settings file
-  (Session 61630fa0-48f4-49a2-becd-776e29d8c1df, #405). It is ticked, but
-  the planner asks for it open again: read at 14:17 UTC, line 73 is done
-  (120) and line 172 still holds 400000. **Auto mode refused this manager's
-  edit of the entry**; Ben is asked in this chat whether to allow it.
+- On Ben: nothing. The queue holds one ticked entry, the planner's "Two
+  numbers in the user settings file". Ben **rejected** its line 172 (the
+  compact stays at 400000) and it is never asked again; line 73 is done
+  (the record is the last comment of this manager on #405). The entry is
+  not reopened; it is removed once the planner has read that record.
 - On the planner: F5 of PR #424, ADR-0020 line 206 (sent 2026-12-24); the
   merge line's fix (Next 1, sent 2026-12-24).
 - On the planner: #363's text PR (ruled in issues/363
@@ -150,6 +151,8 @@ builders (the dispatch or closeout script, a hook, a settings file; PR
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, Ben by button here: the automatic compact for Opus 5.6 stays
+  at 400000; the change to 300000 is rejected (#405).
 - 2026-12-24, Ben by button here: PR #428 merged at `0c52794` (`64635c2`;
   pull/428 issuecomment-8035546447), the dropped test run named.
 - 2026-12-24, the planner's ruling: merge without `--delete-branch` until
