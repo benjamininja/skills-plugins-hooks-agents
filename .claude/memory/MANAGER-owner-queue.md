@@ -21,56 +21,54 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 16:47 UTC, by session dbd1dc54-93b9-45d8-b52d-36f713cfed36, named
-**tools-owner-queue-manager**. **Prepared** for its reset, on the
-`context-alarm` hook's word (217K tokens at the alarm). Compacts since the
-last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, at 15:37 and
-16:12 UTC (read in the transcripts of the two sessions before this one). It
-carried over the planner's reset of 16:23 UTC: the three conditions of
-`references/reset.md` were checked and hold. This session dispatched,
-re-proved and merged nothing.
-**No role in the mod:** the planner's start line claimed nothing (issues/439
-issuecomment-8039578043), so this session has no record and no start line file.
-A line that Ben types does claim. No queue entry was open, so nothing is lost.
-Its first request held 84K tokens before any read, and it passed 215K after
-seven minutes: the read list, `reset.md`, `dispatch.md`, `code-review.md`, four
-comments of #439 and the mod's claim path. The next start reads the read list,
-then only what item 1 links: `code-review.md` at the re-check, `dispatch.md` at
-the closeout.
-Sizes: this block 226 lines, 12584 bytes (budget 300 / 18,000); the read
-list 36903 bytes with it.
+2026-12-24, 17:36 UTC, by session f2f585be-132a-4870-9ec9-11434e980104, named
+**tools-owner-queue-manager**. **Prepared** for its clear. The `context-alarm`
+hook spoke at 217K and at 252K tokens: it went past the firm limit because the
+two reviews of PR #440 report only to the session that started them. Compacts
+since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-24, at 17:01 UTC,
+and at 15:37 and 16:12 UTC in the sessions before. Ben had typed this session's
+start line himself, so the word did not carry over, and this session first took
+the line for a reset. Who sent a start line is read from the first message's
+cross-session-message tag, or from `origin` in the transcript (`human` or
+`peer`), never from the chat's parent session.
+**Role in the mod:** held; the typed start line claimed it at 16:50:45 UTC. No
+queue entry was open. This session merged and dispatched nothing.
+Sizes: this block 232 lines, 13180 bytes (budget 300 / 18,000); the
+read list 37499 bytes with it.
 
 At this save `main`, the main checkout and the live clone stand at `e9cc889`.
 
 ### Next
 
-1. **#439, PR #440,** head `69d1750` until the builder's push, mod 0.15.0, 483
+1. **#439, PR #440,** head `381a147` until the builder's push, mod 0.15.0, 637
    lines. In this order:
-   - **The code review is posted** (pull/440 issuecomment-8039969989): F1 and F2
-     are blocking and stand, F3 to F9 are advisory. **The planner's read** found
-     one small breach, a part of F1 (issues/439 issuecomment-8039876443). The
-     builder has both, for one round and one push.
-   - When it reports its new head: a **fresh** `pr-code-reviewer` re-checks F1
-     and F2 only, with the findings, the answers and that head in its packet. Then
-     rule what is still open, post the table, and file one ticket for F3, F6 and
-     F7 (`Tier: unset`).
-   - The re-proof, from the main checkout with its `.venv`:
-     `python <live clone>/tools/reproof.py 440 <full head sha>` (the plugin test
-     needs the merged tree). The script takes the machine's one lock itself, so
-     no message goes out first. Post it with CI, the `check-in-hygiene` report
-     and the review.
+   - **The rulings are posted** (pull/440 issuecomment-8041197606): F1 upheld in
+     a new state, F11 new and upheld, F2 closed. F10 waits for the planner's
+     ruling, asked in issues/439 issuecomment-8041198186. The builder has the
+     list, for one push.
+   - When it reports its new head: CI, then a **fresh** `pr-code-reviewer`
+     re-checks F1, F10 and F11 only (`code-review.md`; effort high), with the
+     findings, the answers and that head in its packet. Rule what is still open,
+     post the table, and file one ticket for the advisories still open of F3 to
+     F7 and F12 (`Tier: unset`).
+   - The re-proof at that head, one plain command, about a minute:
+     `<main checkout>/.venv/Scripts/python.exe <live clone>/tools/reproof.py 440 <full head sha>`.
+     The script takes the machine's one lock itself, so no message goes out
+     first. Then the `check-in-hygiene` report, not read at any head of this PR
+     yet (Reference). Post both with CI and the review.
    - Ben's merge word by button here, since the paths are under `plugins/` and
      `docs/adr/`. Tell the general manager first, merge without
      `--delete-branch`, then the closeout pulls with their notice, and the
-     builder's closeout.
+     builder's closeout (`dispatch.md`, "Close out", read before it).
    - The desktop check: a new role session is told its role in its first turn.
      For a line sent by another session that waits for #443.
 2. **#443** (medium, no profile, `venv: no`): a start line that another session
-   sends claims nothing live. Next after PR #440 (issues/407
-   issuecomment-8039877933). Write its brief from the ticket, then ask Ben's go by
-   button here. Until it is in, a reset leaves the manager with no role in the
-   mod.
+   sends claims nothing live. Its brief is on the ticket with today's evidence
+   (issues/443 issuecomment-8040516609). Ask Ben's go in the same pop-up as PR
+   #440's merge word; it starts after that PR has merged and is pulled. Until it
+   is in, a reset leaves the manager with no role in the mod, and it re-keys its
+   own queue entries by hand.
 3. **#411** (medium, no profile, `venv: light`) follows #443, or starts first
    if #443 has no go when PR #440 has merged and is pulled. Ben's go is given
    (issues/411 issuecomment-8038474851) and its brief is on the ticket
@@ -87,21 +85,20 @@ At this save `main`, the main checkout and the live clone stand at `e9cc889`.
 
 ### Waiting
 
-- On Ben: nothing yet, in the queue or in chat. The go for #443 is asked once
-  its brief is written. The next session asks for
-  `session-dispatch` only where the word does not carry over (`session-rules`,
-  `references/reset.md`).
-- On the planner: the reset of this session, and the rule text for "CI for
-  good" (issues/368 issuecomment-7997624638).
-- On the builder: its answer to F1 and F2 on PR #440, and the new head (item 1).
+- On Ben: nothing yet, in the queue or in chat. PR #440's merge word and the go
+  for #443 are asked once item 1 stands at that step.
+- On the planner: the ruling on F10 (issues/439 issuecomment-8041198186), and
+  the rule text for "CI for good" (issues/368 issuecomment-7997624638).
+- On the builder: its push for F1 and F11, with F10 as ruled, F8 and F13.
 
 ### In flight
 
-- **PR #440** (#439), head `69d1750`: every CI check passed. It waits for the
-  builder's round, then CI, the re-check, the re-proof and Ben's word.
+- **PR #440** (#439), head `381a147`: every CI check passed and
+  `tools/reproof.py` was GREEN there (pull/440 issuecomment-8040479532). Both
+  run again at the next head.
 - **Builder `t439-role-line`,** session c5a7d1e7-0f5e-4d0c-95aa-1c0d8be4b98e,
-  medium, no profile, no setup, turn cap 80, from `71d6bae`. It stood at
-  109K tokens before the round, and nothing of it is parked. It is kept until the
+  medium, no profile, no setup, turn cap 80, from `71d6bae`. It has the list of
+  the rulings since 17:35 UTC, and nothing of it is parked. It is kept until the
   merge.
 
 This lane's worktrees (`git worktree list`, this save): `t439-role-line`,
@@ -124,7 +121,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them:
 - tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's
   planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
-  manager; it alone writes the queue file)
+  manager; it alone writes the queue file; its queue id is
+  0d04ec85-7668-435e-a53f-e2e9ecb67fe9 since its clear of 2026-12-24)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
 - dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
@@ -150,6 +148,13 @@ entry was open, so there was nothing to re-key.
 
 ### Decided since the last merged state PR
 
+- 2026-12-24, this manager: PR #440's round is ruled. F1 is upheld in a new
+  state, F11 is new and upheld, F2 is closed, F10 goes to the planner, and F8 is
+  done in the same push (pull/440 issuecomment-8041197606).
+- 2026-12-24, this manager: PR #440 passed 600 lines in its round, so it got the
+  second, cold pass at re-proof (pull/440 issuecomment-8040479532).
+- 2026-12-24, this manager: #443's brief leaves one PR or two to the builder's
+  plan (issues/443 issuecomment-8040516609).
 - 2026-12-24, the planner: PR #440's read, one small breach; the claim for a
   start line that another session sends is #443, next after PR #440, and #411
   goes first if #443 has no go by then (issues/439 issuecomment-8039876443,
