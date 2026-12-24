@@ -10,60 +10,55 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, before a clear. Read "Since the rebuild" under
-Next first: it overrides the older items.
+Last state-back: 2026-12-24, at the first 215K after a clear. Read "Since the
+rebuild" under Next first: it overrides the older items.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 13:47 UTC, by session 61630fa0-48f4-49a2-becd-776e29d8c1df.
-Compacts since its last clear: 1. **Prepared for a clear,** which Ben types.
-The Current block is 294 lines and 17815 bytes (budget 300 / 18,000); the
-read list is about 41,300 bytes with it.
+2026-12-24, 14:03 UTC, by session f60df8da-0d6e-4f7f-a8fc-9c77ace2880e.
+Compacts since its last clear: 0. Not prepared: saved at its first 215K, and at
+work. The Current block is 289 lines and 17343 bytes (budget 300 / 18,000);
+the read list is about 40,800 bytes with it.
 
 ### Next
 
 **Since the rebuild (2026-12-20).** These come before the older items below.
 
-- **First: the planning with Ben (#433).** Ben asked on 2026-12-24 for the
-  lanes, for what 2026-12-23 left undone, unstarted or unplanned, and for work
-  for the managers. The look-back is done; its gaps are #430, #431 and #432.
-  **Next:** its section 3 by button, then the briefs of #203 and #192: the
-  general manager runs dry after PR #428 and #289.
-- **Then, today, the reset rule (#427 issuecomment-8033305564):** the plan gate
-  has passed; the text is on `docs/reset-404` at `75efec9` (worktree
-  `reset-404`). **Left:** the six points of #404 issuecomment-8034671504 (the
-  security review runs inside that worktree, with no subagent running), the
+- **First: the planning with Ben (#433),** his ask of 2026-12-24, 13:26 UTC.
+  The facts for its section 3 are ready. **Next:** the buttons, then the briefs
+  of #203 and #192 (Ben's goes of 2026-11-14 are on both). #192's first step
+  needs `code.claude.com`, which the builders' settings file does not allow: the
+  planner reads those pages itself and puts the matching rules in the brief.
+  #191 comes after them.
+- **Then, today, the reset rule (#427 issuecomment-8033305564):** the six points
+  of #404 issuecomment-8034671504 are in and pushed: `docs/reset-404` at
+  `c446d05`, with `main` taken in and version 0.9.8. PR #429 names the same
+  version: the second to merge takes 0.9.9. **Left:** the result of the touched
+  tests, the security review inside that worktree with no subagent running, the
   PR, one review and Ben's merge word by the tools manager, the pulls. Then one
-  message to each other planner: the link, and for Dugout Standard its CI
-  ticket and the six trial reports, for dynasty the persona pages (#433). The
-  branch takes `main` in (no conflict) and its version becomes 0.9.8, one more
-  if #351's PR merges first. Then the routine on
-  #427, with Dugout's draft (Dugout-Standard-App issues/30
+  message to each other planner: the link, and for Dugout Standard its CI ticket
+  and the six trial reports, for dynasty the persona pages (#433). Then the
+  routine on #427, with Dugout's draft (Dugout-Standard-App issues/30
   issuecomment-8007003442).
-- **The managers' context, at 13:29 UTC:** tools-builder-manager 243K, no
-  compact yet, saved and pushed; the app compacts it next.
-  tools-owner-queue-manager 191K, no compact. This planner resets each one when
-  it says that it is prepared, at its second 215K, and in the morning.
-- **PR #424** (#389) is merged as plugin 0.9.7; its first real delete run is on
-  Ben's word. Left for the planner: ADR-0020 line 206 still says that the script
-  never deletes a remote ref (F5, pull/424 issuecomment-8033948338). **PR #428**
-  (#368) is at its builder. The worktree `trial-404` can go.
+- **The managers' context, at 13:57 UTC:** tools-builder-manager 146K,
+  tools-owner-queue-manager 147K. This planner resets each one when it says that
+  it is prepared, at its second 215K, and in the morning.
+- **PR #424** (#389) is merged; its first real delete run is on Ben's word. Left
+  for the planner: ADR-0020 line 206 still says that the script never deletes a
+  remote ref (F5, pull/424 issuecomment-8033948338). The worktree `trial-404`
+  can go.
 - **#417: Ben chose "No hook, count first"** (issuecomment-8003961673). The
   count of ten manager starts runs from 2026-12-24; two so far.
 - **Ben's two settings numbers** (lines 73 and 172 of the user settings file):
-  Ben marked the Action done, but at 13:41 UTC the file still held 30 and
-  400000, last written on 2026-12-23. Read it back at the start. If it is
-  changed, offer the commit of that tracked file and take the count the private
-  note names; if not, tell Ben that the file is not saved.
-- **The built-in browser stays on:** Ben's note on the queue entry, 2026-12-24,
-  "I want to keep this" (#405 issuecomment-8034981344). Never propose the switch
-  again. Owed: the two rows of #433 that name it, and a memory. Its tools are set to
-  Blocked on the Plugins page, which may stop it: tell Ben.
-- **Ben's feedback, 2026-12-24:** at the alarm, save and hand over at once; the
-  rest waits for the next session. This one went on from 230K to 310K. Owed: a
-  memory.
+  Ben marked the Action done, but at 13:51 UTC the file on disk still held 30
+  and 400000, last written on 2026-12-23. Tell Ben, and tell the tools manager
+  that the entry stays open. Once the file is changed: the commit of that
+  tracked file, and the count the private note names.
+- **The built-in browser stays on** (#405 issuecomment-8034981344). Never propose
+  the switch again. Its tools are set to Blocked on the Plugins page, which may
+  stop it: tell Ben.
 - **Read at start:** the private memory note `parked-messages-2026-12-23`.
   Its first item is answered; its second goes with #390's five findings.
 - **Ben's order: the planning of the memory and token work** (#405).
@@ -97,10 +92,10 @@ read list is about 41,300 bytes with it.
   replaced without a word, and #142's two leftovers
   (issuecomment-8002569138).
   - #295: plan it again. Send the assistant the new Featured list.
-- **The memory measurement (#379, issuecomment-7995920147), due now.** The
-  sampler's file: the memory note `memory-sampler-2026-12-23`. The peak per role
-  and per test run goes on #379 and #380, then one button to Ben for the final
-  floors. Until then the floor for opening a manager is 7 GB available.
+- **The memory measurement is counted** (#379 issuecomment-8035457570). **Next:** one
+  button to Ben on the final floors of #380: available memory was under the top
+  floor in 14 of 361 minutes, and reserved memory, which the hold only prints,
+  reached 96.6% of its limit.
 - **Beside it: context management, parent #405** (the order and Ben's answers
   of 2026-12-23). Prepare at 215K, clear by 250K, builders included.
   - **Who clears:** the morning rule above. The restart of a cleared session by
@@ -226,7 +221,7 @@ form is a hand step for Ben. A `tools/` ticket proved by pytest says
 
 ### Waiting
 
-- On Ben: this session's clear; the two settings numbers (above).
+- On Ben: the buttons of #433, section 3; the two settings numbers (above).
 - Coming for Ben: the merge words on PR #428 and #351's PR, asked by
   the managers;
   those of #343 and 2027-01-04 (#300, #262); 6a's plan gate; #389's first
@@ -249,7 +244,6 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
-- 2026-12-24: the memory sampler's file (Next, the memory measurement).
 - 2027-01-04: run `tools/usage.py tags --only manager` over 2026-12-21
   to 2027-01-04 and post the shares on #317 beside #263's; the same
   day, the trial's second count on #300 and Ben's button; and the wave
