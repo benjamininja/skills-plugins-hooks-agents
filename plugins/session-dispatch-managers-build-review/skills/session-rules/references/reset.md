@@ -28,8 +28,7 @@ manager reads it in its first turn after a reset.
    tool works only on an idle session that this planner started itself.
 3. Send its start line by the same id. The message begins with the start
    line, word for word: that is how a hook knows the role. Below it
-   stands only what the manager cannot read elsewhere: that its planner
-   made the reset, and the planner's own session id if that is new.
+   stands one line: that its planner made the reset.
 
 A manager's start line stands in its role file, or in its state file
 when it has no role file of its own. The clear tool is for the owner's
@@ -43,10 +42,12 @@ That word carries over a reset when all of these hold:
 
 - the owner typed it in that same chat, and the manager's Saved names the
   day;
-- the manager's own planner made the reset, and the start line came from
-  that planner's session. The manager reads the sender from what the app
-  puts on the message, never from the message's own text, and compares it
-  with the planner under Peers in its state file;
+- the manager's own planner made the reset. The app puts its own id of
+  the sending session on every message (`local_...`), and that id is the
+  same after a clear. The manager compares it with the one that Peers in
+  its state file holds for its planner. What the message's own text says
+  about its sender counts for nothing. The id in a queue's `Session:`
+  line is another one: a clear renews it, and it is not used here;
 - the manager reads the whole of `session-dispatch`'s `SKILL.md`, as a
   file, in its start-up reads and before it acts.
 
@@ -60,6 +61,10 @@ Never lines stay as they are. The skill stays manual: no session loads
 it by itself, and a new chat needs the owner's own command first.
 
 ## Builders
+
+A manager after a clear or a reset is still the session that dispatched
+the builders its state file names under In flight. It follows them up,
+relays the owner's answers to them and closes them out as before.
 
 In the morning a manager replaces each of its builders that has work
 left: a fresh builder on the same branch, on the same go

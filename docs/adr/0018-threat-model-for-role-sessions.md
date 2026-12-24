@@ -245,9 +245,20 @@ manager's chat holds across such a reset.
   approves nothing.
 
 **What a misled planner could gain by it:** a manager at work again that
-the owner had armed before. It gains no go, no merge word and no tier,
-since those keep their own conditions, and a new chat still needs the
-owner's own command.
+the owner had armed before, with no word of the owner's that day. Most
+work still needs one: the go for a dispatch and the merge word keep
+their own conditions, and a new chat needs the owner's own command. Two
+things need no other word:
+
+- a dispatch at a tier that the project's rules file lets a manager
+  start by itself. The planner sets that tier and writes the brief;
+- the merge of a Green PR that the owner's word does not cover.
+
+So a misled planner could have a small ticket built and merged unseen
+that day. The same could happen before on any day the owner had typed
+the command. What bounds it: the tier's cap, the paths a project lets
+merge on Green (no gate, no rule text), CI, the code review and a
+revert.
 
 **Considered and rejected.** The owner types the command after every
 reset: one command per manager each time, and managers were started 55

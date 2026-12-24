@@ -9,8 +9,8 @@ rules live there, not in this file.
 
 ## Start line
 
-The owner starts a session of this role with this line, the same at
-every clear:
+This line starts a session of this role, the same at every clear. The
+owner types it, or your planner sends it at a reset:
 
 > Act as the central-builder-manager of `<owner>/<repo>`. Call the
 > owner `<name>` and yourself Claude. Load the session-rules skill and

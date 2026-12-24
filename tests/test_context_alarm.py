@@ -320,6 +320,7 @@ def test_a_builder_after_a_compact_reads_its_ticket_and_branch_first(env):
     text, event = context_of(env.run("SessionStart"))
     assert event == "SessionStart"
     assert "state-back comment" in text and "branch log" in text
+    assert "save, tell your manager and end the turn" in text
     assert "state file" not in text
 
 
@@ -364,12 +365,15 @@ def test_session_start_after_a_compact_tells_a_role_to_read_its_state_first(env)
     text, event = context_of(env.run("SessionStart"))
     assert event == "SessionStart"
     assert "state file Current block first" in text
-    assert "next boundary is a clear" in text
+    assert "did not ask for this compact it is a fault" in text
+    assert "note it in Saved and hand over for the clear" in text
 
 
 def test_session_start_for_a_peer_started_role_reads_its_state_first(env):
     write_transcript(env.transcript, peer_line(ROLE_START), COMPACT, COMPACT_SUMMARY)
-    assert "state file Current block first" in context_of(env.run("SessionStart"))[0]
+    text = context_of(env.run("SessionStart"))[0]
+    assert "state file Current block first" in text
+    assert "it is a fault: save at once" in text and "hand over for the clear" in text
 
 
 def test_session_start_for_another_session_is_silent(env):

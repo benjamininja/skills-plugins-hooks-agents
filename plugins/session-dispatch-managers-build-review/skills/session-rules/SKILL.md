@@ -303,7 +303,8 @@ No compact is planned.
   owner has set. One that comes is a fault: the session saves at once,
   notes the fault in Saved, and is cleared at its next step.
 - **A prepared session stays prepared.** A message from another session
-  gets one line and no work; only the owner's own words reopen it. A
+  gets one line and no work, except that a prepared planner still resets
+  a manager that asks. Only the owner's own words reopen it. A
   sender that knows the session is prepared puts what it has on the
   ticket, where the next start reads it. A hand-over asks the owner
   nothing but the clear: an open question waits in the state file or
@@ -317,7 +318,8 @@ session clears itself, and none clears another one except in a reset.
 #427). The owner resets the planners. A planner resets each of its
 managers that is prepared and has work: in its first turn after its own
 reset, and during the day when a manager says it is prepared. A manager
-replaces its builders in the morning. The owner's `session-dispatch`
+replaces its builders in the morning; after a reset it still counts as
+the session that dispatched them. The owner's `session-dispatch`
 word carries over a reset by the manager's own planner, and then counts
 as invoked wherever a rule asks for that. The steps, the conditions for
 the word and the fallback are in `references/reset.md`: a planner reads
@@ -427,12 +429,13 @@ endings can add one byte a line.
 **After a compact, not a clear.** A compact keeps the session's id and
 leaves a summary; the skill and `CLAUDE.md` come back by themselves. The
 Waiting section of the Current block names each running background task
-by what it runs and what it waits for, with no local path. After the compact the session reads its state file's
-Current block before it acts. Where its summary and the file disagree on
-something it was about to act on, the file wins and the session tells
-the owner. Then it reads the issue list, the PR list and the owner's
-queue files it works from, and a rules file only when a step needs one.
-Its next boundary is a clear, with the full start-up.
+by what it runs and what it waits for, with no local path. After the
+compact the session reads its state file's Current block before it acts.
+Where its summary and the file disagree on something it was about to act
+on, the file wins and the session tells the owner. After the app's own
+compact it then saves, as "The boundary" above says. After one the owner
+asked for it goes on, and first reads the issue list, the PR list and
+the owner's queue files.
 
 **A role's state branch.** Each role has one fixed branch for its state
 file, and the role file names it. The usual form is
@@ -481,7 +484,8 @@ save, with these sections in this order:
   blocks it.
 - **In flight** (a manager's file): each running builder with its id
   and ticket, and each open PR with its head and the gate it waits at.
-- **Peers:** names and ids.
+- **Peers:** names, and the app's own id of each session (`local_...`),
+  which a clear keeps. A manager's file always holds its planner's.
 - **Reads and checks due:** each with its date or trigger.
 - **Decided since the last merged state PR:** one line per decision,
   linked to its ticket comment. It is emptied when the state PR merges.

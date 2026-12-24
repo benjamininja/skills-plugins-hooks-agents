@@ -529,7 +529,7 @@ bash, which Claude Code on Windows already needs (Git Bash).
 | `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
 | `Stop` | the same, and `stop_hook_active` is false | the same, as the reason to continue the turn once | the same |
 | `PreCompact`, no matcher | before every compact, typed or automatic | what to keep: the role and its start line, the session id, the state file and last pushed commit, the owner's decisions in his own words, open questions, waits, background tasks, the step in hand. Printed as plain output, which the hooks page says becomes the compact's instructions. Nothing when the typed compact carries instructions of its own | what to keep: the ticket, branch, done condition and proof command, what is pushed, decisions and refused calls, the step in hand. Same rule for typed instructions |
-| `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; the next boundary is a clear | read your ticket's last state-back comment and your branch's log first |
+| `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; a compact the owner did not ask for is a fault: save, note it, and hand over for the clear | read your ticket's last state-back comment and your branch's log first; then save, tell your manager and end the turn |
 
 At 250,000 tokens each gets a firmer text, once: "stop now, save and hand
 over". From 275,000 (`LATE`) a role session is told that its clear should have

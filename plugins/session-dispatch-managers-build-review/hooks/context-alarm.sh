@@ -264,9 +264,9 @@ read_size() {
 if [[ "$EVENT" == "SessionStart" ]]; then
   session_kind || exit 0
   if [[ "$KIND" == "builder" ]]; then
-    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win."}}'
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win. Then save, tell your manager and end the turn (session-rules, A builder'"'"'s state)."}}'
   else
-    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. The next boundary is a clear, not a second compact (session-rules, A role session'"'"'s clear boundary)."}}'
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. If the owner did not ask for this compact it is a fault: save at once, note it in Saved and hand over for the clear (session-rules, A role session'"'"'s clear boundary)."}}'
   fi
   exit 0
 fi

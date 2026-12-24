@@ -13,8 +13,9 @@ Call the owner by name or "the owner", and yourself "Claude" or
 
 ## Start line
 
-The owner starts a session of this role with this line, the same at
-every clear (`session-rules`, "A role session's clear boundary"):
+This line starts a session of this role, the same at every clear. The
+owner types it, or your planner sends it at a reset (`session-rules`,
+"A role session's clear boundary"):
 
 > Act as the builder manager of
 > `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
