@@ -19,8 +19,8 @@ after that clear, and has not taken it back.
 After a reset by the planner under Peers that word carries over
 (`references/reset.md` of `session-rules`); after any other clear he types it
 again. No queue entry names this session.
-Sizes of this block: 257 lines and 14946 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 39265 bytes.
+Sizes of this block: 259 lines and 15170 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 39489 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `f407f43`
 (PR #445). CI on `main` passed there (run 51651652640). The hand-over is
@@ -65,8 +65,10 @@ closeout pull (#407 has the rules).
    ahead of PR #442.** Dispatched as t449-alarm-300k (issues/449
    issuecomment-8044777547). When its PR is green: one full review at low, the
    re-proof, Ben's merge word by button, both pulls with the notices, the
-   closeout. The planner's own PR for the two role files goes under the same
-   word. The planner asked for one line when the PR is open and one when it is
+   closeout. The planner's PR #451 (the two role-file lines, at `f043be1`)
+   merges right after it, on one word that names both, and the same reviewer
+   reads both diffs. Once live: the evening's state pass in four steps, Ben's
+   order (issues/427 issuecomment-8044727734). The planner asked for one line when the PR is open and one when it is
    live. Nothing else new is dispatched on 2026-12-24.
 4. **This manager's state PR,** from its state branch to `main`: it merges
    cleanly (read on 2026-12-24) and empties Decided, about 130 lines of this
@@ -121,7 +123,7 @@ closeout pull (#407 has the rules).
 - No reviewer, no test run and no background command of this manager is
   running.
 
-Open PRs: #442.
+Open PRs: #442, and the planner's #451 (Next 3).
 Worktrees: the three state branches, `lanes-401` (the planner's),
 `t289-starts` and `reproof-442` (this manager's, for Next 2). The last sweep
 was on 2026-12-24, after PR #445: five branches on GitHub deleted, none loose
