@@ -77,6 +77,14 @@ export type OwnerBring = {
   title: string
   /** When the owner pressed, as `YYYY-MM-DD HH:MM`. */
   time: string
+  /**
+   * The request's own mark: three characters of `a-z` and `0-9`, made at the
+   * press and different from the mark of every request in the store. The final
+   * question's header is the place, a space and this mark (`d1 k3f`): a
+   * place is one that entries take in turn, a mark names one request. A
+   * request stored before marks (0.16.0) has none.
+   */
+  mark?: string
   /** Sent to the session the entry's `Session:` line names, not to the planner. */
   isNamed?: boolean
   /** The entry's place (`d2`) the prompt named, once it was sent. */

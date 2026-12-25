@@ -5,27 +5,32 @@ re-proof. The reviewer finds. Where a finding is blocking, the builder
 answers once, a fresh reviewer re-checks, and the manager decides.
 **One kind of reviewer per PR:** the project's specialist auditor
 where the PR is on that auditor's list in the project rules file, and
-otherwise the `pr-code-reviewer` agent
-(`templates/agents/pr-code-reviewer.md` in this plugin); never both. Where a PR is on more than one auditor's list, or
-is wider than the list it is on, the project rules file says which
-reviewer reads it, and that reviewer's packet names every ruleset that
-applies. **One pass by default; two for heavy work** ("Two passes",
+otherwise the `pr-code-reviewer` agent; never both. Where a PR is on more
+than one auditor's list, or is wider than the list it is on, the project
+rules file says which reviewer reads it, and that reviewer's packet names
+every ruleset that applies. **One pass by default; two for heavy work** ("Two passes",
 below). A second pass is a fresh run of the same kind of reviewer.
 Each repo has its own ruleset skill, which the packet names.
 The reviewer reads the diff itself; it runs no other review tool and
-starts no agent. Why it is built this way: tools ADR-0015 (Revision 2
-dropped the code-review fork; Revision 3 added the second pass, the
-document review, the bypass and the review of role PRs).
+starts no agent. Why it is built this way: tools ADR-0015.
 
 ## Which PRs
 
 | PR | Review |
 |---|---|
 | A builder PR that touches a path the ruleset counts as code | Full, at the tier's effort. Rule and skill text inside it is checked too, against the rules the ruleset names for text. |
-| A builder PR that changes gate text: a gate in `session-rules` "Merging on Green", or a path the project rules file keeps under the owner's merge word as a gate; the ruleset lists them | Full, as code. |
+| A builder PR that changes gate text: a gate in `references/merge.md`, "Merging on Green", or a path the project rules file keeps under the owner's merge word as a gate; the ruleset lists them | Full, as code. |
 | A builder PR that changes only other rule or skill text | The document review, if the ruleset asks for one; otherwise none. |
 | A planner's or a manager's own PR that changes rule text | One document review. The manager starts it before it asks the owner's merge question. |
 | A state-back, a sync, a data PR the ruleset skips | None. |
+
+## The size of rule text
+
+Budgets, in lines and bytes of the committed file (tools #390, #404): a
+project rules file 320 / 20,000; a role file 250 / 14,000; the `SKILL.md`
+of `session-rules` 550 / 29,000, and each file under its `references/` 200
+/ 10,000. A PR that takes one past its budget trims as much as it adds.
+Whoever opens the PR counts, and the manager recounts at re-proof.
 
 ## Effort
 
@@ -40,9 +45,8 @@ document review, the bypass and the review of role PRs).
   ruleset pattern to the diff and reads the code each hunk calls. At
   `high` it also traces each changed path's callers and inputs, and
   looks for the concrete input that breaks it.
-- A document review (the light review, before Revision 3) checks the
-  diff only against the rules the ruleset names for text, at `low`.
-  A role's PR has no ticket tier; its document review runs at `low`.
+- A document review checks the diff only against the rules the ruleset
+  names for text, at `low`, on a role's PR with no ticket tier too.
 - Every review runs on Opus: the reviewer agent's file pins
   `model: opus`, whatever model the manager runs.
 
@@ -72,8 +76,6 @@ line or the owner's word still can.
   head. It drops the second pass; one review always stays. A planner
   or a manager may recommend it. The manager posts one line on the PR:
   bypassed, by the owner, and the reason.
-- **First settings.** The high tier and the 600 lines are counted again
-  after the first ten two-pass PRs, with their token cost (below).
 
 ## The packet
 
@@ -91,9 +93,8 @@ packet, never the builder's reasoning.
 - **Worktree:** the builder's worktree, which is at the PR's head during
   re-proof; for a role's own PR, a checkout at its head that the
   manager names.
-- **Ruleset:** the repo's ruleset skill, by name, and its path in the
-  repo (for example `skills/tools-code-review`). It is read from
-  `origin/main`, never from the PR branch.
+- **Ruleset:** the repo's ruleset skill, by name, and its path. It is read
+  from `origin/main`, never from the PR branch.
 - **Round:** first, or re-check. A re-check also carries the first
   findings, the builder's answer to each and the new head.
 - **Returns:** the findings, as below. Nothing else is posted or written.
@@ -120,7 +121,7 @@ Each finding has an id (`F1`, `F2`…), the file and line, the ruleset
 pattern it falls under (or `general` for one outside the ruleset),
 its class, and one sentence on the defect. That short form is fixed:
 the manager posts the findings as the reviewer returned them and adds
-only its ruling on each.
+only its ruling on each. The ruleset says which patterns are blocking in its repo.
 
 - **Blocking** names the concrete input or state that triggers it. A
   finding of a blocking class with no concrete trigger is advisory.
@@ -133,17 +134,14 @@ only its ruling on each.
   not on what the code does) is not ruled by the manager. It goes to
   the planner, who puts it to the owner as a choice.
 
-The ruleset says which patterns are blocking in its repo.
-
 ## The round, once
 
 1. **The review.** The reviewer returns its findings to the manager. On
    a two-pass PR the manager waits for both and merges them into one
    list ("Two passes", above). The manager posts the list on the PR as
    one comment, and tells the builder, or on a role's own PR its
-   author.
-   No blocking finding: the manager says so on the PR, and the round is
-   over. Steps 2 to 4 are for blocking findings only.
+   author. No blocking finding: the manager says so on the PR, and the
+   round is over. Steps 2 to 4 are for blocking findings only.
 2. **The builder's answer**, once, as one comment on the PR, one line per
    blocking finding: `F1 fixed at <sha>`, or `F1 disputed: <reason>`.
    It pushes its fixes, then messages the manager.
@@ -178,8 +176,7 @@ finding:
 - An advisory the manager judges worth later work goes in one ticket
   per PR, `Tier: unset`. The others need no ticket.
 
-**The Green item:** no blocking finding the manager upheld is still
-open.
+**The Green item:** no blocking finding the manager upheld is still open.
 
 ## Updating a ruleset
 
@@ -191,10 +188,8 @@ merges. A repo's project rules file may add its own promotion rule.
 
 ## The cost count
 
-The tools repo's `tools/usage.py` does not count subagent runs, so the
-manager writes
-down each reviewer run's tokens from the run's own report, on the PR's
-review comment. After the first ten two-pass PRs, and separately after
+The manager writes down each reviewer run's tokens from the run's own
+report, on the PR's review comment. After the first ten two-pass PRs, and separately after
 the first ten role PRs reviewed, the planner posts the counts on tools
 #376 and asks the owner again: the high tier, the 600 lines and the
 Opus pin are first settings. A review lead session, one that only
