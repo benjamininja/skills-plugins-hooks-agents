@@ -34,75 +34,76 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 15:31 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
-**tools-owner-queue-manager**, reset by its planner that day. **Not prepared**: at
-work. Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the reset.
-**Role in the mod:** not claimed since the reset (mod 0.16.0 misses a sent start line, #443).
-Sizes: this block 115 lines, 6058 bytes (budget 300 / 18,000).
+2026-12-25, 15:43 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
+**tools-owner-queue-manager**. **Prepared** for the end of the day, at about 310K tokens.
+Compacts since the last clear: 0. No background command runs.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
+planner's reset of that day.
+**Role in the mod:** none seen since that reset; a sent start line gives none before mod
+0.18.0 (issues/443 issuecomment-8068617083).
+**Accuracy pass:** made at this save. Every ticket, PR and comment named in this block was
+read on GitHub, and the peers' ids in the app's list. Not checked: this session's own app
+id, which the list leaves out. Of the Reference part, the lines with a comment's number
+were read there and the ways of working were used today; the notes on `--basetemp`, on
+`sessions` listings and on #443's first builder rest on earlier saves.
+Sizes: this block 117 lines, 6375 bytes (budget 300 / 18,000). The read list, by its files:
+37,545 bytes.
 
-`main` and both checkouts stood at `cb69a32` (PR #458, mod 0.17.0), its CI green.
+`main` and both checkouts stood at `d09a87b` (PR #466, session-dispatch 0.9.17);
+its CI on that commit was still running when read.
 
 ### Next
 
-The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
-issuecomment-8066855403, issuecomment-8067181641).
+The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8066855403,
+issuecomment-8067181641).
 
-1. **#411 is done:** PR #458 merged as `cb69a32`, builder closed out. Left: the live
-   look, under Reads and checks due.
-2. **#229 and #455 with #443's role fix, one PR, medium:** dispatched to `t455-pane` on
-   Ben's button; the brief as sent is issues/455 issuecomment-8069604505. Next action,
-   when it reports: the review (two passes at 600 lines or more), CI, the hygiene hook,
-   `tools/reproof.py`, Ben's merge word. If it parks at its plan, read issues/455.
-3. **F18 of PR #458** is mended in the planner's PR #466, by its report; it is live when
-   that PR merges.
-4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
-   a fresh builder, after item 2's merge. The planner's brief is issues/443
-   issuecomment-8069752827. Next action then: read its line facts and its version again
-   on `main`, dispatch. One builder at a time writes `register.tsx`.
-5. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
-   Two leftovers of PR #415 are on it (issuecomment-8002569138).
-6. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
-   issues/438 issuecomment-8037457489. #334's `Held:` line still names an older order.
-7. **#350, #185, #344, #347** (all held but #185). Before #185's brief: its three
-   questions of 2026-11-14. **#262**'s half in the mod stood before these four.
-   Nothing of it is built until #405's record stands, and then it may close
-   (issues/262 issuecomment-8041200108).
-8. Not ordered: #147, #202, #226, #234. A finding for #234's step 1 is on it
-   (issuecomment-8038812665).
+1. **PR #470** (#229 and #455, with #443's role fix; medium, mod 0.18.0), head `d80ea02`:
+   green by the builder's check, not reviewed. Next action: the steps and the packet in
+   pull/470 issuecomment-8070188885: two cold passes, CI, the hygiene hook,
+   `tools/reproof.py`, Ben's merge word. The merge waits for the checks on `main`'s
+   newest commit (#407). Then closeout and both pulls.
+2. **The live looks after that merge,** under Reads and checks due. One of them, a reset by
+   the planner that gives this session its role, opens item 3.
+3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
+   planner's brief is issues/443 issuecomment-8069752827. Next action, once items 1 and 2
+   are done: read its line numbers again on `main`, fill in the version, dispatch a fresh
+   builder. One builder at a time writes `register.tsx`.
+4. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
+   PR #415 are on it (issuecomment-8002569138). Next action: its brief, once the planner
+   lifts the hold.
+5. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
+   issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
+6. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+   are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
+   filter.
+7. **#262's half in the mod** (held) stood before item 6. Nothing of it is built until the
+   record on #405 stands; then it closes or gets a new scope (issues/262
+   issuecomment-8041200108).
+8. Not ordered by the planner: #147, #202, #226, #234.
 
 ### Waiting
 
-- On Ben: nothing. This session has no entry in the queue.
-- Coming for Ben, asked by the planner: the choice of #343.
-- On the planner: the rule text for "CI for good", Ben's answer of 2026-12-23
-  (issues/368 issuecomment-7997624638), which goes in #404's text PR (issues/404
-  issuecomment-8006595680). `PROJECT-RULES.md` still holds the old lines.
+- On Ben: no queue entry of this session. The merge word for PR #470 is asked by button
+  after its review.
+- On the planner: Ben's choice for #343, and the order of item 8.
 
 ### In flight
 
-- `t455-pane`, tickets #455 and #229, session 1e75bbce-5ef5-4415-b13f-ed105655768c, on
-  branch `worktree-t455-pane`, pushed at `e81406a`, no PR yet. The second builder on it:
-  the first saved at 305K tokens (issues/455 issuecomment-8069927662). Left: one failing
-  test, the texts, the PR. It messages this manager by name; if no message is there,
-  read #455's comments and the PR list. No size alarm (#468): a background command of
-  this session watches its transcript and ends at 300K or a compact. No message to it
-  before that.
+- PR #470 on `worktree-t455-pane`, at item 1's gate. Its builder ended at the PR seam and
+  its session is stopped (1e75bbce-5ef5-4415-b13f-ed105655768c). The worktree stays until
+  the closeout. A blocking finding goes to a fresh builder on the same branch and go.
 
-**Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
-manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
-went wrong.
+**Second trial of #300** (to 2027-01-04): this manager dispatched one ticket without Ben's
+word, #374, merged as PR #413. Nothing went wrong.
 
 ### Peers
 
-The app's session ids, which a clear does not change; `SendMessage` takes them. All
-were read in the app on 2026-12-24 at 20:04 UTC:
+The app's session ids, which a clear does not change; `SendMessage` takes them. Read in
+the app on 2026-12-25 at 15:42 UTC:
 
-- tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's
-  planner)
-- tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
-  manager; it alone writes the queue file; its queue id since then is
-  1acb8949-e6ee-4311-b9a5-b8d06e027475, and a clear renews it)
+- tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's planner)
+- tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general manager;
+  it alone writes the queue file)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
 - dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
@@ -112,38 +113,39 @@ were read in the app on 2026-12-24 at 20:04 UTC:
 
 ### Reads and checks due
 
-- Until #447 is in (low, the general manager's lane): a plugin test that fails in
-  `tools/reproof.py` is run again by hand with its whole output kept, so that it gets
-  a name.
-- At the first clear or reset with an open queue entry of this session: was its
-  `Session:` line re-keyed? It is the one part of #351's live check not seen yet
-  (issues/351 issuecomment-8038046385). No entry is open now.
-- #411, live, in a chat that runs mod 0.17.0 or later: one final question's answer is
-  staged (its chip reads like `d1 k3f`), and two presses on one entry, the second before
-  the first final question shows (pull/458 issuecomment-8069465879).
-- At the next check-in with Ben: the first state PR of this branch. None was ever
-  opened.
+- After PR #470's merge, live (issues/455 issuecomment-8070160653): a card shows its
+  session's full name; how the filter and the cards look; a planner's reset gives the
+  role.
+- #411, live, in a chat on mod 0.17.0 or later (pull/458 issuecomment-8069465879): one
+  final question's answer is staged, its chip like `d1 k3f`; then two presses on one
+  entry, the second before the first final question shows.
+- At a clear or reset with an open queue entry of this session: was its `Session:` line
+  re-keyed (issues/351 issuecomment-8038046385)?
+- Until #468 is closed: a builder's size is read from its transcript. A message from its
+  manager stops the builder's own alarm.
+- Until #447 is closed: a plugin test that fails in `tools/reproof.py` is run again on a
+  clean export with its whole output kept, for its name.
+- At the next check-in with Ben: the first state PR of this branch. None was ever opened.
 - 2027-01-04: the second trial of #300 ends.
 
 ### Decided since the last merged state PR
 
-The list was trimmed on 2026-12-24. The older lines are on their tickets, and the last
-full list is at `7b3933f` of this branch. Decided since:
+The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
-- 2026-12-25, Ben by button here: PR #458 merged at `c8993a0` (`cb69a32`; pull/458
+- 2026-12-25, Ben by button here: PR #458 merged at `c8993a0` as `cb69a32` (pull/458
   issuecomment-8069484404).
 - 2026-12-25, the planner: #229, #455 and the card names are one brief (issues/455
   issuecomment-8067690809, issuecomment-8067884588).
-- 2026-12-25, Ben by button here: #229 and #455 come right after #411 (issues/407
-  issuecomment-8067181641).
-- 2026-12-25, Ben by button here: #411 is built before #443's live run (issues/407
-  issuecomment-8066855403).
-- 2026-12-24, Ben by button here: PR #450 merged at `0fdfa10` (`28391c8`; pull/450
+- 2026-12-25, Ben by button in the planner's chat: #443's role fix goes in the pane PR
+  (issues/443 issuecomment-8068908711).
+- 2026-12-25, Ben by button in the planner's chat: a sent start line gives a role only when
+  the role is free (issues/443 issuecomment-8067226317).
+- 2026-12-25, Ben by button here: #229 and #455 right after #411 (issues/407
+  issuecomment-8067181641), and #411 before #443's live run (issuecomment-8066855403).
+- 2026-12-24, Ben by button here: PR #450 merged at `0fdfa10` as `28391c8` (pull/450
   issuecomment-8046563944).
 - 2026-12-24, Ben in the pane: no new rule on `git restore`; a brief asks for the new
   tests first, seen to fail (issues/443 issuecomment-8045874709).
-- 2026-12-24, this manager: PR #450's review round is over, F1 closed (pull/450
-  issuecomment-8046075182).
 
 ## Reference
 
@@ -161,7 +163,7 @@ full list is at `7b3933f` of this branch. Decided since:
 - A fresh builder on an open PR's branch: stop the old session by its short
   id, then dispatch with the same `-Name`. The script keeps the worktree and
   the branch as they are, and the new session takes over the stale lock
-  (proven on PR #415, 2026-12-23).
+  (proven on PR #415, and on #455 with `-NoSetup`, 2026-12-25).
 - The mod's version stands in three places: `plugin.json`, `VERSION` in
   `register.tsx`, and its assertion in `answer.test.ts`. A brief names all three:
   #443's first builder missed the third, and that test fails with no line given.
@@ -177,8 +179,7 @@ full list is at `7b3933f` of this branch. Decided since:
   general manager has a Green PR of its own in line, settle the order first.
 - At the start, the general manager's state file and the app's session list are
   not needed: the peers' ids stand above. Of the issues, `gh issue list --label
-  lane:owner-queue` lists this lane's. Sessions 939647cc and 029328e6 passed 215K
-  tokens in their first working turn (2026-12-24).
+  lane:owner-queue` lists this lane's.
 - Which mod a session runs: compare its process's `startedAt` in
   `claude agents --json` with the live clone's pull in `git reflog`. A `/clear`
   keeps the process, and the process keeps the mod it loaded (issues/439
@@ -186,6 +187,7 @@ full list is at `7b3933f` of this branch. Decided since:
 - A count over transcripts prints counts only. A listing of the mod's `sessions`
   folder is one row per session, and it is long.
 - A builder's pytest `--basetemp` never goes under its worktree: the drift tests
-  leave a broken link there, and `closeout.py` then refuses (seen on `t351-claim`).
+  leave a broken link there, and `closeout.py` then refuses
+  (seen on `t351-claim`; its record was not looked up on 2026-12-25).
 - Builders stay refused `git commit --amend`, by Ben's button of 2026-12-23
   (pull/372 issuecomment-7998094976).
