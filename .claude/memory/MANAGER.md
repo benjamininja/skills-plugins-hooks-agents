@@ -17,11 +17,11 @@ not prepared.** Compacts since the last clear: 0. **Ben typed
 Peers; after any other clear he types it again. No queue entry names this
 session.
 
-Sizes of this block: 131 lines and 6850 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 31326 bytes.
+Sizes of this block: 118 lines and 6024 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 30500 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `d036006`
-(PR #453, this manager's state). The hand-over is recorded (issues/228
+`origin/main`, the main checkout and the live clone are level at `cea6811`
+(PR #442), and CI on `main` passed there. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -36,20 +36,15 @@ one line before a merge or a closeout pull.
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
    tools-owner-queue-manager get it by message. Done on 2026-12-25.
-2. **PR #442** (#289 step 2, high, by t289-starts), head `17e4031`: CI green,
-   `CLEAN`, the hygiene hook passed, F9 and F12 closed with no blocking finding
-   open (pull/442 issuecomment-8067077652). Left: the result of the full
-   comparison run (In flight), the re-proof comment, Ben's merge word by
-   button, both pulls with the notices (a hook changes), the closeout of
-   t289-starts, `reproof-442` removed, and one ticket, `Tier: unset`, for F13
-   and F14.
-3. **PR #457** (#454, medium, by t454-usage): **back with its builder** since
-   2026-12-25 for F1 to F9 and the Done line (pull/457
-   issuecomment-8067902533). When its answers are on the PR: a fresh
-   reviewer re-checks F1 to F9, and this manager runs `split` again over the
-   real store with `--from 2026-12-21 --to 2026-12-24T17:15`, planner and
-   manager rows added, against 28/43/29 and 12/55/33. Two paths under `tools/`
-   and `tests/`, so it merges on Green alone.
+2. **PR #457** (#454, medium, by t454-usage): **back with its builder** since
+   2026-12-25 for F1, F14, F15 (a, b), F17 and F18, and a table in the PR body
+   (pull/457 issuecomment-8068404032). When its answers are there: run each
+   trigger of that comment through the code, run `split` and `lives` over the
+   real store again (`--from 2026-12-21 --to 2026-12-24T17:15`), read Green,
+   post the re-proof. A new review only if more changed than those findings.
+   Two paths under `tools/` and `tests/`, so it merges on Green alone.
+3. **#461** (`Tier: unset`), two test gaps left by PR #442: the planner sets the
+   tier and its place behind #295. Tell it at the next message.
 4. **#203** (low), then **#192** (medium): the planner's briefs are still to
    come (issues/433 issuecomment-8035614730; neither ticket has changed since
    2026-11-29). #203 may go under the trial of #300; #192 needs Ben's go.
@@ -61,13 +56,12 @@ one line before a merge or a closeout pull.
 ### Waiting
 
 - On Ben in the queue: nothing. It is empty (read 2026-12-25).
-- On Ben, once asked: the merge word for PR #442 (Next 2).
-- On the builder t454-usage: its message (Next 3).
+- On the builder t454-usage: its message (Next 2).
 - On the planner, by its own message for the next working day: what #400's
   builder half still needs and the `skill-catalog-health` check that is
   cancelled when a builder starts (issues/400 issuecomment-8044052298), and
   whether #436 counts as gone wrong in the trial of #300.
-- On the planner: one question on #289, asked in private on 2026-12-24.
+- On the planner: two private points on the guard hook, sent on 2026-12-25.
 - On the planner's text PRs, each read as not merged on 2026-12-24:
   - ADR-0020 line 206 still says that the closeout script never deletes a
     remote ref (F5 of PR #424's review);
@@ -78,20 +72,12 @@ one line before a merge or a closeout pull.
 
 ### In flight
 
-- **t289-starts,** #289, high, branch `worktree-t289-starts`, session
-  ffad768a-fb5b-4209-b5f0-2ed7b5d80760: ended its turn on 2026-12-24, 23:28 UTC,
-  with F9 answered; it waits for the re-proof of PR #442.
 - **t454-usage,** #454, medium, branch `worktree-t454-usage`, session
   4013ca89-3e46-4250-9992-fa8e6cf83cc3: at work on the review of PR #457.
-- A background run of this manager: the whole of `tests/test_git_guardrails.py`
-  with `--guard-baseline 742f659` at `17e4031`, 8 shards at once, in
-  `reproof-442`. It reports in this chat when it ends. If it is lost, it is run
-  again: `TEST_SHARD_COUNT=8 TEST_SHARD_INDEX=<0 to 7> env -C <reproof-442>
-  <main checkout>/.venv/Scripts/python.exe -m pytest -q
-  tests/test_git_guardrails.py --guard-baseline 742f659`, about 30 minutes.
+- No reviewer, no test run and no background command of this manager is running.
 
-Open PRs: #442, #457. Worktrees of this manager: its state branch, `t289-starts`,
-`t454-usage` and `reproof-442` (detached at `17e4031`).
+Open PRs: #457. Worktrees of this manager: its state branch and `t454-usage`.
+The last sweep was after PR #442: one branch on GitHub deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
 #353, #420, #368, #434, #425, #436 and #449, all merged. **One counts as gone
@@ -131,7 +117,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
-- 2026-12-25: PR #453 merged at `ebdacbe` on Ben's word by button here.
+- 2026-12-25: PR #453 merged at `ebdacbe` and PR #442 at `17e4031`, each on
+  Ben's word by button here.
 - 2026-12-25: the go for #454, by button here (issues/454
   issuecomment-8067147026).
 
@@ -217,7 +204,8 @@ dff-etl-manager and dff-app-manager too.
 - A builder's worktree and branch go only through `closeout.py`; `claude rm
   <id>` comes after it has printed `removed`.
 - The git-guardrails hook reads a `gh ... --body` text too: a comment
-  that quotes a force branch delete is blocked. Post with `--body-file`.
+  that quotes a force branch delete is blocked. Post with `--body-file`, and write that
+  file with the Write tool: a here-document in the command is read too.
 - A finding about deny rules goes to the planner; the rules live in
   Ben's settings files, which no session writes.
 - Never `cd` (Bash) or `Set-Location` (PowerShell) into a builder
