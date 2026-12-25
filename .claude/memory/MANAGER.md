@@ -43,9 +43,7 @@ one line before a merge or a closeout pull.
    planner's ruling (section N of the draft advisory); no detail goes on
    GitHub before the PR, and at the PR only what the code does now. At
    re-proof the manager runs the hook tests itself. Ben's word for the merge.
-4. **PR #466 is merged** at `d09a87b` (pull/466 issuecomment-8070155589). Left
-   of its closeout: the detached worktree exam-new, which the closeout script
-   refuses; its removal is asked of Ben.
+4. **PR #466** is merged and closed out (pull/466 issuecomment-8070155589).
 5. **PR #469** (#468, low, by t468-alarm-grep, under the trial of #300): the
    alarm hook of a builder. It takes `main` in at version 0.9.18; PR #467 takes
    0.9.19 and #192 takes 0.9.20. Then: the review (full, low), the re-proof with
