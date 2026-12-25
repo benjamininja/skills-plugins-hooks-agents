@@ -10,32 +10,33 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 15:10 UTC, at work.
+Last state-back: 2026-12-25, 15:14 UTC, the prep for a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 15:10 UTC, by session 77df2dcf-4967-4417-be7e-f32765fe01f8 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts
-since the last clear: 0. Both managers were reset before this start and are at work; none was reset in it.
-Read again today: items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The
-block was 148 lines and 10912 bytes at the last trim (budget 300 / 18,000).
+2026-12-25, 15:14 UTC, by session 77df2dcf-4967-4417-be7e-f32765fe01f8 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about
+300,000 tokens. Compacts since the last clear: 0. No manager was reset in it: Ben cleared tools-builder-manager
+himself at about 15:05 UTC. Read again today: items 1 to 5 and 11, Waiting, and what was decided today; the
+rest on 2026-12-24. The block is 147 lines and 11033 bytes (budget 300 / 18,000).
 
 ### Next
 
 **The primary task is item 1** (Ben asked for it on 2026-12-25; #405 issuecomment-8066920098).
 
-1. **#404's text PR, "Competence first", is PR #466** (`4aaeaa5`), the focal point of the tools side (Ben, #405).
-   What is in it and what to look at: #404, the comment "the draft is mended"; the PR's body. **Next, in this order:** (a) done: the document
-   review had no blocking finding, and its six advisories are mended at `89a1e6f` (pull/466
-   issuecomment-8069266654); (b) done: Ben's go for all three roles
-   (issues/404 issuecomment-8069358770); (c) **the exam runs** in the background of this session since about
-   15:01 UTC: 30 sessions, then the blind scoring (two scorers), then the hold rules of the private note, item 6.
-   The script and its answers are in this session's scratchpad. The detached worktrees `exam-old` (`a0f5288`) and
-   `exam-new` (`89a1e6f`) go after it. Scores go on #404 and to tools-builder-manager, which waits for them; (d) Ben's merge word, in the manager's chat. PR #462 merges
-   first, then this one takes `main` in and `plugin.json` goes one higher. After the merge: #460 off hold, one line to the other two planners (their role files send a builder to
-   `references/builder.md`). Work in the worktree `competence-404` by path, never by `cd`.
+1. **#404's text PR, "Competence first", is PR #466** (`0f6c5f0`), the focal point of the tools side (Ben, #405).
+   Its document review had no blocking finding, and the six advisories are mended (pull/466
+   issuecomment-8069266654). `main` at `cb69a32` is in, with F18 of PR #458, and `plugin.json` is 0.9.17; PR #467
+   takes the same number, so whoever merges second goes one higher.
+   **The exam** has Ben's go for all three roles (issues/404 issuecomment-8069358770). It tests `89a1e6f`; the
+   head differs from it in one line of `parking.md` and in `main`. **Next, in this order:** (a) is the run
+   finished: 30 answer files, else start the script again, it keeps what is done; (b) the blind scoring, by the
+   second script; (c) the hold rules; (d) the scores on #404 and to tools-builder-manager, which waits for them to
+   ask Ben for the merge word; (e) remove the worktrees `exam-old` and `exam-new`. Where the scripts are and how
+   they are called: the private note, item 6. After the merge: #460 off hold, one line to the other two planners
+   (their role files send a builder to `references/builder.md`). Work in the worktree `competence-404` by path.
 2. **#443, part two's brief** (the role fix itself rides first in the brief of #229 with #455, by Ben's button:
    issues/443 issuecomment-8068908711): F11 as decided (issuecomment-8067226317), what is left of F3 to F5 (pull/450
    issuecomment-8045444727), and lines 130 to 132 of ADR-0021.
@@ -91,13 +92,14 @@ block was 148 lines and 10912 bytes at the last trim (budget 300 / 18,000).
 ### Waiting
 
 - **On Ben:** nothing from this planner. The merge words come from the managers.
-- **On the tools manager:** #459 (the save script; PR #467, two review passes) and #464 (the hook's small change,
-  with #461; its question on one test is ruled, in the draft advisory, section N); #463, now PR #465 (low, due
-  before 2027-01-04); PR #462 (#203), read by both planners with no breach, for Ben's word; #468, then #192.
-- **On the queue manager:** #411 (PR #458, ruled: a header of its own for each request, pull/458
-  issuecomment-8068813618; no second read if it is built so), then #229 with #455 on one brief, the role fix of
+- **On the tools manager:** #459 (PR #467, `a022e59`: review, then Ben's word); #464 (the hook's small change, with
+  #461; its question on one test is ruled, in the draft advisory, section N); #468, then #192, on Ben's go. #203 (PR
+  #462) and #463 (PR #465) have merged. It asks whether #436 counts as gone wrong in the trial of #300: yes, by
+  the rule's letter, told to it today.
+- **On the queue manager:** #411 has merged (PR #458, `cb69a32`). Now #229 with #455 on one brief, the role fix of
   #443 first in it (issues/455 issuecomment-8067690809, issuecomment-8067884588).
-- **Running here:** the exam of #404, until its 30 answer files are written. No subagent.
+- **Running in the background of this chat:** the exam of #404, since 15:01 UTC, about 30 minutes in all. It writes
+  one answer file a session and outlives a typed clear. No subagent.
 
 ### Peers
 
