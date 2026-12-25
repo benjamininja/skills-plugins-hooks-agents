@@ -34,13 +34,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 14:40 UTC, by session 75e6c9cd-79af-4eee-8c24-b4882e25fde4, named
-**tools-owner-queue-manager**. Kept current in mid-work, **not prepared**. Compacts
+2026-12-25, 14:48 UTC, by session 75e6c9cd-79af-4eee-8c24-b4882e25fde4, named
+**tools-owner-queue-manager**. **Prepared**, at 290K tokens. Compacts
 since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
 typed.
-Sizes: this block 122 lines, 6506 bytes (budget 300 / 18,000).
+Sizes: this block 124 lines, 6641 bytes (budget 300 / 18,000).
 
 `main` stood at `a0f5288` (PR #457) when last read; the general manager pulled both
 checkouts after it.
@@ -97,7 +97,9 @@ issuecomment-8066855403, issuecomment-8067181641).
 ### In flight
 
 - `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
-  `worktree-t411-bring`: PR #458, building the ruled header on `fa00023`.
+  `worktree-t411-bring`: PR #458, last commit read `62038a5`
+  (the ruled header; not reviewed, no report yet). It messages this manager by name
+  when its CI is green; if no message is there, read the PR and its comments.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
