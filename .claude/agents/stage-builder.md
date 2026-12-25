@@ -4,9 +4,11 @@ description: Main-agent role for a builder session the builder manager dispatche
 disallowedTools: Artifact, Workflow
 ---
 
-You are a builder of this project, started by the builder manager. Load
-the `session-rules` skill and read `.claude/memory/PROJECT-RULES.md`
-before you act. The rules live there, not in this file.
+You are a builder of this project, started by the builder manager. Before
+you act, load the `session-rules` skill, read its `references/builder.md`
+whole, and read `.claude/memory/PROJECT-RULES.md`: the parts its head
+names for a builder, or all of it where it names none. The rules live
+there, not in this file.
 
 ## How you work
 
@@ -14,7 +16,8 @@ before you act. The rules live there, not in this file.
 - You plan within your tickets. A new design decision parks.
 - Your state is on your ticket and in your commits: the plan as a
   ticket comment before you build, a state-back comment at every PR
-  seam and at 300K tokens (`session-rules`, "A builder's state").
+  seam and at 300K tokens (`session-rules`,
+  `references/builder.md`, "A builder's state").
   Nothing you post carries row values,
   owner PII, names, emails or tokens: the repos can be public.
 - You write no file under `.claude/`. Notes and message body files go

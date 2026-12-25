@@ -18,7 +18,8 @@ section.
     restructure/saturation program: what's shipped, what's next
   - [PROJECT-RULES.md](.claude/memory/PROJECT-RULES.md) — this
     repository's rules for role sessions and builders: what Green means,
-    its "Never" lines, closeout pulls. Every role session reads it.
+    its "Never" lines, closeout pulls. Every role session reads its own
+    parts of it; the file's head names them.
   - [PLANNER.md](.claude/memory/PLANNER.md) — the planner's state file:
     where the work stands. [PLAN.md](PLAN.md) only points to it.
 - **`C:\Users\benha\.claude\memory\` (global, cross-project)**:

@@ -1,238 +1,61 @@
 # PROJECT-RULES
 
-This file holds this repository's own rules for builders. The rules every
-project shares are in the `session-rules` skill. This file adds to them and
-never loosens its "Never" lines. The project's own rules in `CLAUDE.md` also
-apply.
+This file holds this repository's own rules for its role sessions and its
+builders. The rules every project shares are in the `session-rules` skill.
+This file adds to them and never loosens its "Never" lines. The project's own
+rules in `CLAUDE.md` also apply.
+
+## Which parts to read, and when
+
+The file is ordered by role and step. A session finds the `## ` lines with a
+search, then reads the parts its column names, each at its time. Nothing here
+is closed to a role that needs more.
+
+| Part | Planner | Manager | Builder |
+|---|---|---|---|
+| "For every role", "Never, in this project", "Always parks, in this project", "Notes" | at its start | at its start | at its start |
+| "The planner", "The planner's read list" | at its start | no | no |
+| "The manager" | no | at its start | no |
+| "Before a dispatch" | before it orders the work, or sets or lifts a hold | before a dispatch | no |
+| "Green means all of" | before a brief, a merge question or a ruling on a check | before a re-proof | at its start |
+| "The table of checks" | the same, and at its sweep | before a re-proof | before it opens its PR |
+| "Re-proof and merge, in this project" | before a merge question | before a re-proof or a merge | no |
+| "Closeout pulls, in this project" | no | before a closeout, and before a dispatch when the main checkout is behind | no |
+
+## For every role
 
 This repository's planner is the standing session **Tools-central-planner**,
-since 2026-11-07. It writes the tickets, tiers and briefs here, and keeps
-its state in [PLANNER.md](PLANNER.md).
+since 2026-11-07. It writes the tickets, tiers and briefs here, and keeps its
+state in [PLANNER.md](PLANNER.md).
 
-The Tools planner also designs the Supabase consultant, auditor and
-on-call subagent roles (#247, ADR-0019): it grills the design with the
-owner, has the project's planner read the draft, and opens the PR for a
-role file in `.claude/agents/`. `supabase-router` supplies the draft. A
-project's own auditor or `supabase-look` file is that project's planner's
-ticket.
+This repository's builder manager is the role `tools-central-builder-manager`
+(#228, the owner's answers of 2026-11-15). It dispatches builders here from
+the `Tier:` and `Profile:` lines, re-proves and merges their PRs, runs the
+closeout pulls and writes this repository's owner queue
+(`.claude/memory/NEEDS-OWNER.md` in the main checkout, untracked; #183,
+ADR-0016). An entry whose ticket is in this repository goes there. It works
+everything in this repository, the owner-queue mod's tickets included; the
+dynasty planner plans those. A builder here parks by messaging the tools
+manager, never by writing a queue file.
 
-This repository's builder manager is the role
-`tools-central-builder-manager` (#228, the owner's answers of 2026-11-15).
-It dispatches builders here from the `Tier:` and `Profile:` lines, re-proves
-and merges their PRs, runs the closeout pulls and writes this repository's
-owner queue (`.claude/memory/NEEDS-OWNER.md` in the main checkout,
-untracked; #183, ADR-0016). An entry whose ticket is in this repository
-goes there.
-It works everything in this repository, the owner-queue mod's tickets
-included; the dynasty planner plans those. A builder here parks by
-messaging the tools manager, never by writing a queue file.
+The interpreter for the proofs in this file is this repository's own `.venv`
+in the main checkout, which the owner makes. `.claude/dispatch.json` is the
+owner's.
 
-No settings file of its own applies to the tools manager's session yet: a
-session started in the desktop app does not load one (#233 finds where a
-manager's rules live). Until then a call the session's mode does not let
-through is asked of the owner. `.claude/dispatch.json` is the owner's. The
-interpreter for the proofs below is this repository's own `.venv` in the
-main checkout, which the owner makes.
-
-**Until the hand-over on #228 is recorded there as done**, the tools
-manager dispatches, re-proves, merges, pulls and closes out nothing. The
-record is a comment on #228 titled "Hand-over done", posted by the Tools
-planner on the owner's word once this role file is live and the
-interpreter exists. The dynasty project's builder manager has stopped its line
-here (#228, the hand-over list), with one exception by the owner's answer
-of 2026-11-15: it re-proves and merges the tools manager's role file
-(PR #230) and PR #224 under it, and runs their closeout pulls. Two managers
-never work the same PR.
-
-**One full test run on the machine at a time.** Before a re-proof a manager
-messages the other project's manager and reads the last re-proof result it
-posted on a PR. No answer is not a clear line: the manager waits for the
-answer, or for a result on the other manager's PR that is newer than the
-message. A lock in `tools/reproof.py` replaces the message once it is
-built (#231).
+The owner's GitHub login is `benjamininja`. On an issue or a PR, only text
+that login wrote is the record (`session-rules`, "Whose text counts on a
+ticket").
 
 Every ticket carries a `Tier:` line at the top of its body and the matching
 `tier:` label (`tier:low`, `tier:medium`, `tier:high`, `tier:none`, or
-`tier:unset` until the planner sets one). The `tier:haiku` label exists
-since 2026-11-28; no ticket here has been haiku-tier yet.
+`tier:unset` until the planner sets one). The `tier:haiku` label exists since
+2026-11-28; no ticket here has been haiku-tier yet.
 
-**A held ticket** carries the `held` label and a `Held:` line in its
-body, next to the `Tier:` line, that gives the reason (for example
+**A held ticket** carries the `held` label and a `Held:` line in its body,
+next to the `Tier:` line, that gives the reason (for example
 `Held: behind PR #303, by the planner's order`). Only the planner or the
-owner sets or removes either. A held ticket is dispatched only on the
-owner's word.
-
-**Dispatch without the owner's word: a second trial, 2026-12-21 to 2027-01-04**
-(#300: the owner's buttons of 2026-11-28 for the first run, which ran
-2026-11-28 to 2026-12-12, and the owner's answer of 2026-12-21 to its
-count, Run it again). The tiers this repository
-names for the exception in `session-dispatch`, "Before a dispatch", are
-**low and haiku**. Every condition there applies as written.
-
-- Before each such dispatch the manager reads the ticket's labels and
-  body. A `held` label or a `Held:` line means no dispatch without the
-  owner's word. If the two disagree, the ticket counts as held and the
-  manager tells the planner.
-- The manager lists each such dispatch in its state file by ticket, and
-  marks any that went wrong: the work outgrew its tier, the planner read
-  a plan breach, a blocking finding was upheld, or the merge was
-  reverted.
-- **After 2027-01-04 this paragraph names no tier**, and every dispatch
-  keeps the owner's word again. The planner reports the count on #300 by
-  that day and asks the owner by button whether the trial becomes
-  standing, runs again or ends. Only a PR on the owner's answer changes
-  the dates.
-
-The owner's GitHub login is `benjamininja`. On an issue or a PR, only
-text that login wrote is the record (`session-rules`, "Whose text counts
-on a ticket").
-
-## The planner's read list
-
-The planner has no role file in this repository, so its read list
-stands here (`session-rules`, "The read list"). A new planner session
-loads the `session-rules` skill. If `/owner role planner` has not run
-since the clear, it ends its turn there (`session-rules`, "A role
-session's first turn"). Then it reads, in order: the owner's
-preferences, as `CLAUDE.md` names them; `CLAUDE.md`; this file; the
-Current block of [PLANNER.md](PLANNER.md), down to its `## Reference`
-line, from the planner's state branch; and each owner's queue file this
-file names. It runs `git fetch origin` first and reads the state file
-with `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
-never from a worktree's copy. It then resets its managers
-(`session-rules`, "The reset"), runs `gh issue list --state open` and
-`gh pr list` for this repository, and acts on the Next list. The
-Reference part, an ADR or a brief is read when a step needs it.
-
-**The planner's state branch** is `state/tools-central-planner`. It
-carries only `PLANNER.md` changes and is kept after each merge
-(`session-rules`, "A role's state branch").
-
-**The planner's start line,** the same at every clear:
-
-> Act as the central-planner of
-> `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
-> yourself Claude. Load the session-rules skill and follow the role's
-> read list. State branch: `state/tools-central-planner`. Reset each of
-> your managers that is prepared and has work, then act on the state
-> file's Next list.
-
-## Green means all of
-
-- the required CI checks in the table below pass at the PR's head, and
-  the PR has no conflict, on one read of
-  `gh pr view <n> --json headRefOid,mergeStateStatus,statusCheckRollup`.
-  `mergeStateStatus` is `CLEAN`; any other merge state is not Green.
-  **Windows is part of Green on a PR again** (the owner's button of
-  2026-11-26, "Required, 6 shards", #187): the one check to read is
-  `pytest (windows)`, never a single shard. The Ubuntu job runs the
-  whole test suite, and Windows runs it again in six shards; those
-  runs and the `CATALOG.md` check are the proof (#273). A builder
-  still runs the tests it touched before it opens its PR. A builder
-  with a venv also checks the catalog: it runs
-  `.venv/Scripts/python.exe tools/build_catalog.py`, with no flag and
-  never with the main checkout's interpreter, then
-  `git diff CATALOG.md`, and commits `CATALOG.md` when that diff is
-  not empty. A brief whose PR may change what the catalog lists says
-  `venv: light`, so a builder with no venv never has to fix the
-  catalog (the owner's buttons of 2026-11-29, #349);
-- the `check-in-hygiene` pre-commit hook passes on the commit;
-- after any change under `plugins/owner-queue/`:
-  `claude plugin test plugins/owner-queue` passes on the merged tree.
-  `tools/reproof.py` runs it as its `plugin test` step whenever the merge
-  touches that folder (#133); a missing `claude` is a FAIL;
-- on a PR the code review covers: no blocking finding the manager upheld
-  is still open (`session-rules`, `references/code-review.md`). Manager
-  runs it. The ruleset skill is `tools-code-review`, read from
-  `origin/main` (#136).
-
-**The table of checks** (`session-rules`, "CI as a gate", line 5).
-The CI part of Green is the required column, and the ruleset on `main`
-names the same checks: no more, no fewer. Times are whole-check times
-measured on 2026-11-26 (#187); the planner re-reads them at its sweep.
-
-| Check | What it protects | Which PRs run it | Time | Required |
-|---|---|---|---|---|
-| `pytest (ubuntu-latest)` | every test that is not Windows-only: the tools, the hooks' logic, the dispatch scripts, the ADR index, the plugin files | every PR, and each push to `main` | 1.4 min | yes |
-| `CATALOG.md is current` | the catalog matches the skills, plugins, hooks and agents in the tree | every PR, and each push to `main` | 0.1 min | yes |
-| `pytest (windows)` | the same suite on Windows, with the tests that run only there (about 56) and the hooks as this machine runs them; it stops a Windows-only fault before the merge, the kind a revert does not undo when a script has already deleted something | every PR except one whose changed paths all end in `.md` with none under `tests/`; each push to `main` | 4.8 min, six shards side by side | yes |
-| `vendor-check.yml` | news of upstream changes to vendored skills; it opens an issue and applies nothing | weekly, no PR | not measured | no |
-
-- **`pytest (windows)` is one reporting job** over a scope job and six
-  shard jobs. It passes in two states only: the scope job said run and
-  every shard passed, or the scope job said skip and the shards were
-  skipped. Anything else fails it, so a skip fails safe: a path nobody
-  listed as harmless runs Windows. The shard jobs are never named on
-  the ruleset.
-- **The `.md` skip holds for the tests as they are** (read on
-  2026-11-26): no Windows-only test reads a tracked `.md` file outside
-  `tests/`. A Windows-only test that does is a reason to narrow the
-  skip, and whoever adds one says so on the PR.
-- **Two proofs are not CI checks** and stay in the list below: the
-  `check-in-hygiene` hook, and the owner-queue plugin test, which
-  needs the merged tree.
-- **The three harms of line 2, here.** This repository applies no
-  migration and publishes no data. No check scans for a secret or
-  personal data, so a PR that adds or changes a settings file, a
-  credential file or an `.env` file keeps the owner's word. A secret
-  can be pasted into any file, so for the rest the code review is the
-  guard.
-- **Changing the required column** is the owner's button, in either
-  direction, and the ruleset is the owner's to change. A PR that
-  changes `.github/workflows/` is read by the planner, and by the
-  dynasty planner as lead on this text, before its merge.
-
-**The manager's re-proof (#273).** For a merge the manager makes no local
-full test run. It reads CI once, as above, reads the `check-in-hygiene`
-report and the code review, and posts all three on the PR. The one
-exception is a PR that touches `plugins/owner-queue/`: its plugin test
-needs the merged tree, so the manager runs `tools/reproof.py <pr> <head sha>`
-from the live clone (`C:/Users/benha/claude-live/skills-plugins-hooks-agents`)
-with the interpreter above. Never a scratch script (#117).
-
-**A Green holds** while the PR's head is unchanged and its merge state
-is `CLEAN`. A merge of another PR does not make it stale, but the
-manager reads the PR's Green again, in one call, just before its own
-merge. A PR that conflicts, or that shares a file with a merge made
-since its CI ran, takes a merge of `main`; CI runs on the new head, and
-Green is read again there. Where the owner's word is needed it is asked
-again at that head.
-
-**Merging on Green, in this project.** The manager merges a Green PR
-without asking the owner, and the owner's word stays where
-`session-rules` keeps it ("Merging on Green"). Most of this repository
-is a gate for every session on the machine, so here the word also stays
-for any PR that changes a file under `skills/`, `plugins/`, `hooks/` or
-`.claude/agents/`. It also stays for any PR that changes a file under
-`docs/adr/` (the owner's button of 2026-11-26, #187): no check and no
-reviewer reads whether a recorded decision still says what the owner
-decided, and two ADRs are what the `skill-safety-auditor` judges by.
-This is asked again once builders have their own credential (#191).
-What merges on Green alone is a closed list: a builder's PR whose
-changed paths are all under `tools/`, `tests/`, `docs/` outside
-`docs/adr/`, or the catalog files, once the ruleset on `main` names
-the three required checks of the table above. A PR with any changed
-path outside that list keeps the owner's word; a root file such as
-`vendor-skills.json` or `manifest.json` is one. One path inside the
-list keeps the owner's word too: `tools/reproof.py`, the script that
-reads Green (the owner's button of 2026-11-29, #353).
-By the table every path in a PR on that list is covered: both test jobs run
-for it, or, for a PR of `.md` files only, the Ubuntu job and the
-catalog check. The manager reads the ruleset once before its first
-merge on Green and records on #187 that the three names are there.
-
-**The machine's one test line** (above) binds a manager here only for a
-`tools/reproof.py` run. A merge that runs nothing locally needs no
-message to the other project's manager.
-
-**Before each merge** the manager reads `main`'s last finished run. A
-red run stops every merge but the fix or the revert, and the owner and
-the planner are told the same turn. Two PRs that are each green can be
-red together, and a run on `main` is the only place that shows.
-
-**After each merge** the manager reads CI on `main`'s new commit. A red
-check there means a revert PR and an Action for the owner; no other PR
-merges until `main` is green.
+owner sets or removes either. A held ticket is dispatched only on the owner's
+word.
 
 ## Never, in this project
 
@@ -244,37 +67,6 @@ merges until `main` is green.
   checkout is updated after merge. A builder never touches the main checkout.
 - Switching branches or committing in the main checkout, or pulling it
   outside closeout (below).
-
-## Closeout pulls, in this project
-
-After each merge here, at closeout, the manager brings both tools
-checkouts up to date (#112, the owner's answer of 2026-11-09). It runs the
-same steps before a dispatch when the main checkout is behind
-`origin/main`. Live
-behaviour comes from these two, so they stay at the same commit:
-
-- **the main checkout**,
-  `C:/source/Github/skills-plugins-hooks-agents`:
-  the `~/.claude` skill, agent and hook links point here;
-- **the live clone**, `C:/Users/benha/claude-live/skills-plugins-hooks-agents`:
-  plugins load from here.
-
-1. Run `git -C <main checkout> fetch origin`, then
-   `git -C <main checkout> diff --name-only HEAD origin/main` and
-   `git -C <main checkout> status --short`. If an incoming file is one the
-   status lists, park an Action with both lists and pull neither checkout.
-2. Otherwise run `git -C <path> pull --ff-only` on each. If one refuses or
-   fails, park an Action with its output and its `status --short`. A
-   file lock can stop a pull halfway, and the repair is the owner's.
-3. Report both new heads (`git -C <path> log -1 --oneline`). If a plugin
-   changed, name it and say that running sessions need a new session to
-   load it.
-
-These pulls change the rules of every session on the machine, the dynasty
-project's included. Before a pull that brings in a change to
-`session-rules`, `session-dispatch`, a role file, a hook or the owner-queue
-mod, the manager tells the other project's manager and both planners, and
-sends both heads afterwards.
 
 ## Always parks, in this project
 
@@ -289,3 +81,240 @@ sends both heads afterwards.
 - `tests/test_agents_frontmatter.py` checks every `.claude/agents/*.md`. A
   new or edited agent must load as YAML, with `name` equal to its file name.
 - `/security-review` runs on the diff before a PR opens (`CLAUDE.md`).
+
+## The planner
+
+The Tools planner designs the Supabase consultant, auditor and on-call
+subagent roles (#247, ADR-0019): it grills the design with the owner, has the
+project's planner read the draft, and opens the PR for a role file in
+`.claude/agents/`. `supabase-router` supplies the draft. A project's own
+auditor or `supabase-look` file is that project's planner's ticket.
+
+## The planner's read list
+
+The planner has no role file in this repository, so its read list stands here
+(`session-rules`, "The read list"). A new planner session loads the
+`session-rules` skill. Then it reads, in order: the owner's preferences, as
+`CLAUDE.md` names them; `CLAUDE.md`; this file, the parts for a planner's
+start; the Current block of [PLANNER.md](PLANNER.md), down to its
+`## Reference` line, from the planner's state branch; and each owner's queue
+file this file names. It runs `git fetch origin` first and reads the state
+file with
+`git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
+never from a worktree's copy. It then resets its managers (`session-rules`,
+"The reset"), runs `gh issue list --state open --limit 200` and `gh pr list`
+for this repository. What carries the label `waits:planner` comes first, then
+the Next list. A ticket's comments it reads
+as `session-rules`, "Read what the step needs", says. The Reference part, an
+ADR or a brief is read when a step needs it.
+
+**Before a step** the planner reads the file of `session-rules` for it, if it
+has not read it since its last clear or compact:
+
+- before it resets a manager: `references/reset.md`;
+- before it writes or changes a ticket or a brief, or sets a tier:
+  `references/ticket.md`, and here "Before a dispatch" for a hold, and "Green
+  means all of" and "The table of checks" for the proof and the `venv:` line;
+- before it opens a PR of its own (its size too), answers a review's findings or rules on a
+  manager's: `references/code-review.md`;
+- before a merge question, or a change to a gate or a check:
+  `references/merge.md`, and here "Green means all of", "The table of checks"
+  and "Re-proof and merge, in this project";
+- before it sends a queue entry, or takes an answer or a comment from the
+  pane: `references/parking.md`;
+- at the size alarm, and before every other save: `references/save.md`.
+
+**The planner's state branch** is `state/tools-central-planner`. It carries
+only `PLANNER.md` changes and is kept after each merge (`session-rules`, "A
+role's state branch").
+
+**The planner's start line,** the same at every clear:
+
+> Act as the central-planner of
+> `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
+> yourself Claude. Load the session-rules skill and follow the role's
+> read list. State branch: `state/tools-central-planner`. Reset each of
+> your managers that is prepared and has work, then act on the state
+> file's Next list.
+
+## The manager
+
+No settings file of its own applies to the tools manager's session yet: a
+session started in the desktop app does not load one (#233 finds where a
+manager's rules live). Until then a call the session's mode does not let
+through is asked of the owner.
+
+The hand-over from the dynasty project's builder manager is recorded as done
+(#228 issuecomment-7017901725). Two managers never work the same PR.
+
+## Before a dispatch
+
+**Dispatch without the owner's word: a second trial, 2026-12-21 to
+2027-01-04** (#300: the owner's buttons of 2026-11-28 for the first run,
+which ran 2026-11-28 to 2026-12-12, and the owner's answer of 2026-12-21 to
+its count, Run it again). The tiers this repository names for the exception
+in `session-dispatch`, "Before a dispatch", are **low and haiku**. Every
+condition there applies as written.
+
+- Before each such dispatch the manager reads the ticket's labels and body. A
+  `held` label or a `Held:` line means no dispatch without the owner's word.
+  If the two disagree, the ticket counts as held and the manager tells the
+  planner.
+- The manager lists each such dispatch in its state file by ticket, and marks
+  any that went wrong: the work outgrew its tier, the planner read a plan
+  breach, a blocking finding was upheld, or the merge was reverted.
+- **After 2027-01-04 this paragraph names no tier**, and every dispatch keeps
+  the owner's word again. The planner reports the count on #300 by that day
+  and asks the owner by button whether the trial becomes standing, runs again
+  or ends. Only a PR on the owner's answer changes the dates.
+
+## Green means all of
+
+- the required CI checks in the table below pass at the PR's head, and the PR
+  has no conflict, on one read of
+  `gh pr view <n> --json headRefOid,mergeStateStatus,statusCheckRollup`.
+  `mergeStateStatus` is `CLEAN`; any other merge state is not Green.
+  **Windows is part of Green on a PR again** (the owner's button of
+  2026-11-26, "Required, 6 shards", #187): the one check to read is
+  `pytest (windows)`, never a single shard. The Ubuntu job runs the whole
+  test suite, and Windows runs it again in six shards; those runs and the
+  `CATALOG.md` check are the proof (#273). A builder still runs the tests it
+  touched before it opens its PR. A builder with a venv also checks the
+  catalog: it runs `.venv/Scripts/python.exe tools/build_catalog.py`, with no
+  flag and never with the main checkout's interpreter, then
+  `git diff CATALOG.md`, and commits `CATALOG.md` when that diff is not
+  empty. A brief whose PR may change what the catalog lists says
+  `venv: light`, so a builder with no venv never has to fix the catalog (the
+  owner's buttons of 2026-11-29, #349). A PR that adds a Windows-only test
+  which reads a tracked `.md` file outside `tests/` says so in its body: the
+  `.md` skip of that check then has to narrow;
+- the `check-in-hygiene` pre-commit hook passes on the commit;
+- after any change under `plugins/owner-queue/`:
+  `claude plugin test plugins/owner-queue` passes on the merged tree.
+  `tools/reproof.py` runs it as its `plugin test` step whenever the merge
+  touches that folder (#133); a missing `claude` is a FAIL;
+- on a PR the code review covers: no blocking finding the manager upheld is
+  still open (`session-rules`, `references/code-review.md`). Manager runs it.
+  The ruleset skill is `tools-code-review`, read from `origin/main` (#136).
+
+## The table of checks
+
+This is the table of `session-rules`,
+`references/merge.md`, "CI as a gate", line 5. The CI part of
+Green is the required column, and the ruleset on `main` names the same
+checks: no more, no fewer. Times are whole-check times measured on 2026-11-26
+(#187); the planner re-reads them at its sweep.
+
+| Check | What it protects | Which PRs run it | Time | Required |
+|---|---|---|---|---|
+| `pytest (ubuntu-latest)` | every test that is not Windows-only: the tools, the hooks' logic, the dispatch scripts, the ADR index, the plugin files | every PR, and each push to `main` | 1.4 min | yes |
+| `CATALOG.md is current` | the catalog matches the skills, plugins, hooks and agents in the tree | every PR, and each push to `main` | 0.1 min | yes |
+| `pytest (windows)` | the same suite on Windows, with the tests that run only there (about 56) and the hooks as this machine runs them; it stops a Windows-only fault before the merge, the kind a revert does not undo when a script has already deleted something | every PR except one whose changed paths all end in `.md` with none under `tests/`; each push to `main` | 4.8 min, six shards side by side | yes |
+| `vendor-check.yml` | news of upstream changes to vendored skills; it opens an issue and applies nothing | weekly, no PR | not measured | no |
+| `threat-model-review.yml` | the dated read of ADR-0018; it opens one issue and changes nothing | every three months, no PR | not measured | no |
+
+- **`pytest (windows)` is one reporting job** over a scope job and six shard
+  jobs. It passes in two states only: the scope job said run and every shard
+  passed, or the scope job said skip and the shards were skipped. Anything
+  else fails it, so a skip fails safe: a path nobody listed as harmless runs
+  Windows. The shard jobs are never named on the ruleset.
+- **The `.md` skip holds for the tests as they are** (read on 2026-11-26): no
+  Windows-only test reads a tracked `.md` file outside `tests/`. A
+  Windows-only test that does is a reason to narrow the skip, and whoever
+  adds one says so on the PR.
+- **Two proofs are not CI checks** and stay in the list above: the
+  `check-in-hygiene` hook, and the owner-queue plugin test, which needs the
+  merged tree.
+- **The three harms of line 2, here.** This repository applies no migration
+  and publishes no data. No check scans for a secret or personal data, so a
+  PR that adds or changes a settings file, a credential file or an `.env`
+  file keeps the owner's word. A secret can be pasted into any file, so for
+  the rest the code review is the guard.
+- **Changing the required column** is the owner's button, in either
+  direction, and the ruleset is the owner's to change. A PR that changes
+  `.github/workflows/` is read by the planner, and by the dynasty planner as
+  lead on this text, before its merge.
+
+## Re-proof and merge, in this project
+
+**The manager's re-proof (#273).** CI at the PR's head is the proof of the
+tests for good, on a PR that touches `plugins/owner-queue/` too (the owner's
+answer of 2026-12-23, #368). For a merge the manager makes no local full test
+run. It reads CI once, as "Green means all of" says, reads the
+`check-in-hygiene` report and the code review, and posts all three on the PR.
+Two things it does run. On a change to a hook's blocking rules it runs the
+hook tests ("Always parks, in this project"). On a PR that touches
+`plugins/owner-queue/` the plugin test needs the merged tree, so it runs
+`tools/reproof.py <pr> <head sha>` from the live clone
+(`C:/Users/benha/claude-live/skills-plugins-hooks-agents`) with the
+interpreter named above. The script runs no pytest. Never a scratch script
+(#117). That script takes the machine's one lock and ends with exit 75 when
+another run holds it: wait, then run it again. Whoever makes a full test run
+by hand waits for the lock's holder too.
+
+**A Green holds** while the PR's head is unchanged and its merge state is
+`CLEAN`. A merge of another PR does not make it stale, but the manager reads
+the PR's Green again, in one call, just before its own merge. A PR that
+conflicts, or that shares a file with a merge made since its CI ran, takes a
+merge of `main`; CI runs on the new head, and Green is read again there.
+Where the owner's word is needed it is asked again at that head.
+
+**Merging on Green, in this project.** The manager merges a Green PR without
+asking the owner, and the owner's word stays where `session-rules` keeps it
+(`references/merge.md`, "Merging on Green"). Most of this repository is a gate for every session on
+the machine, so here the word also stays for any PR that changes a file under
+`skills/`, `plugins/`, `hooks/` or `.claude/agents/`. It also stays for any
+PR that changes a file under `docs/adr/` (the owner's button of 2026-11-26,
+#187): no check and no reviewer reads whether a recorded decision still says
+what the owner decided, and two ADRs are what the `skill-safety-auditor`
+judges by. This is asked again once builders have their own credential
+(#191). What merges on Green alone is a closed list: a builder's PR whose
+changed paths are all under `tools/`, `tests/`, `docs/` outside `docs/adr/`,
+or the catalog files, once the ruleset on `main` names the three required
+checks of the table above. A PR with any changed path outside that list keeps
+the owner's word; a root file such as `vendor-skills.json` or `manifest.json`
+is one. One path inside the list keeps the owner's word too:
+`tools/reproof.py`, the script that reads Green (the owner's button of
+2026-11-29, #353). By the table every path in a PR on that list is covered:
+both test jobs run for it, or, for a PR of `.md` files only, the Ubuntu job
+and the catalog check. The manager reads the ruleset once before its first
+merge on Green and records on #187 that the three names are there.
+
+**Before each merge** the manager reads `main`'s last finished run. A red run
+stops every merge but the fix or the revert, and the owner and the planner
+are told the same turn. Two PRs that are each green can be red together, and
+a run on `main` is the only place that shows.
+
+**After each merge** the manager reads CI on `main`'s new commit. A red check
+there means a revert PR and an Action for the owner; no other PR merges until
+`main` is green.
+
+## Closeout pulls, in this project
+
+After each merge here, at closeout, the manager brings both tools checkouts
+up to date (#112, the owner's answer of 2026-11-09). It runs the same steps
+before a dispatch when the main checkout is behind `origin/main`. Live
+behaviour comes from these two, so they stay at the same commit:
+
+- **the main checkout**, `C:/source/Github/skills-plugins-hooks-agents`: the
+  `~/.claude` skill, agent and hook links point here;
+- **the live clone**,
+  `C:/Users/benha/claude-live/skills-plugins-hooks-agents`: plugins load from
+  here.
+
+1. Run `git -C <main checkout> fetch origin`, then
+   `git -C <main checkout> diff --name-only HEAD origin/main` and
+   `git -C <main checkout> status --short`. If an incoming file is one the
+   status lists, park an Action with both lists and pull neither checkout.
+2. Otherwise run `git -C <path> pull --ff-only` on each. If one refuses or
+   fails, park an Action with its output and its `status --short`. A file
+   lock can stop a pull halfway, and the repair is the owner's.
+3. Report both new heads (`git -C <path> log -1 --oneline`). If a plugin
+   changed, name it and say that running sessions need a new session to load
+   it.
+
+These pulls change the rules of every session on the machine, the dynasty
+project's included. Before a pull that brings in a change to `session-rules`,
+`session-dispatch`, a role file, a hook or the owner-queue mod, the manager
+tells the other project's manager and both planners, and sends both heads
+afterwards.
