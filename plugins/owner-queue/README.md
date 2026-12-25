@@ -199,7 +199,10 @@ the mod stages its answer for `Submit`.
   decision with no options drawn). An answered entry has none. A press
   writes nothing to the queue file and does not wait for `Submit`: it puts
   a request in the mod's store and toasts where it went. A second press
-  sends the entry again.
+  sends the entry again and replaces the first request. The answer to the
+  first request's pop-up, if it is still open, stages nothing and gets a
+  toast that says its request was replaced; the newer request stays open and
+  its own pop-up is answered as usual (0.17.0).
 - **The hold.** With no planner registered, a request for the planner is
   held and the toast says to type `/owner role planner` in the planner's
   chat. With the receiving session drawn as stopped or closed, it waits
@@ -209,7 +212,11 @@ the mod stages its answer for `Submit`.
   `Sent to the planner` on one the planner has picked up, and
   `Waiting for the planner` on one it has not picked up yet. A request
   whose queue file could not be read is kept, not dropped, until a read
-  finds its entry answered, or two reads in a row find it gone. An option changed after the prompt went out
+  finds its entry answered, or two reads in a row find it gone. A request
+  that was already sent goes the same way, on the same two reads (0.17.0), so
+  a later entry that takes the same place is brought as usual; an answer that
+  still comes for a request dropped so gets the toast that its entry is no
+  longer open. An option changed after the prompt went out
   stages nothing when the final answer picks it. A planner that
   registers takes every request for its queue that waits for a planner,
   held or left with an earlier planner, never one sent to a named session.

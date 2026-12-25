@@ -1,6 +1,6 @@
 # The owner's questions on a queue entry go to its session's chat, else to the planner
 
-- Status: accepted
+- Status: accepted; revised 2026-12-25 (Revision 1 below: a second press, and a sent request that outlives its entry)
 - Date: 2026-11-29; revised 2026-12-21, before its first merge (the
   button is Bring to chat), and 2026-12-23 (what the pane draws before a
   pickup)
@@ -124,3 +124,24 @@ on its answer, so it holds the entry's context.
   one; the prompt names the rule.
 - A move of the registration at a `/clear`, and tracking a planner for the
   prep triggers, are left to tools #351.
+
+## Revision 1 (2026-12-25): a second press, and a sent request that outlives its entry
+
+Ticket: tools #411 (F13, F20 and F21 of the review of PR #372, and F3 of the
+review of PR #423; owner-queue 0.17.0). The text above is history; these two
+points are what is now current, and nothing else in this ADR changes.
+
+- **A second press replaces the first request, and an answer to the replaced
+  one is never silent.** Each request is numbered, one above the request it
+  replaced. A final answer whose pop-up opened before the newest request's
+  prompt had reached the session belongs to a replaced request: it stages
+  nothing, a toast says so, and the newer request stays open for its own
+  pop-up. This replaces the line under Consequences that reads a question
+  headed with the same place as the final one, for that case only.
+- **A request that was sent is dropped like one that was not.** The rule of
+  "A request is dropped only on reads that show its entry closed" applies to
+  a sent request too: its own queue file read in that refresh, and the entry
+  answered there, or absent there on two reads in a row. A later entry that
+  takes the same place is then brought as usual. An answer that still comes
+  for a request dropped this way gets the toast that its entry is no longer
+  open.

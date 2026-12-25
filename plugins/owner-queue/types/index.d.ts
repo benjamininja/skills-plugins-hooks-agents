@@ -77,6 +77,11 @@ export type OwnerBring = {
   title: string
   /** When the owner pressed, as `YYYY-MM-DD HH:MM`. */
   time: string
+  /**
+   * Which press this is for its entry: one above the request it replaced.
+   * Settle tells a prompt's answer from a replaced one's by it (F13 of #372).
+   */
+  n?: number
   /** Sent to the session the entry's `Session:` line names, not to the planner. */
   isNamed?: boolean
   /** The entry's place (`d2`) the prompt named, once it was sent. */

@@ -73,7 +73,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.16.0'
+const VERSION = '0.17.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -1398,6 +1398,24 @@ async function bringKeys($: EngineInterface): Promise<string[]> {
   }
 }
 
+/**
+ * The keys of a record that name the entry `place` names, whatever the
+ * spelling of the queue path (`sameFile`, as `itemOf` compares it).
+ */
+function spelledAs(record: Record<string, unknown>, place: string): string[] {
+  return Object.keys(record).filter(
+    key =>
+      key === place ||
+      (sameFile(pathOf(key), pathOf(place)) &&
+        entryOf(key, false) === entryOf(place, false)),
+  )
+}
+
+/** A record's value for the entry `place` names, under any spelling of its path. */
+function viaPlace<T>(record: Record<string, T>, place: string): T | undefined {
+  return record[place] ?? record[spelledAs(record, place)[0]]
+}
+
 /** The open entry a request names, among the items read. */
 function itemOf(items: OwnerItem[], place: string): OwnerItem | undefined {
   return items.find(
@@ -1431,25 +1449,39 @@ async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
   const planner = isNamed ? undefined : await plannerOf($, file)
   const into = `${BRING}${isNamed ? named : (planner?.id ?? HELD)}`
   const place = at(item, file)
-  // One request per entry: a press again replaces any earlier one.
+  // One request per entry: a press again replaces any earlier one. The earlier
+  // records are found by the entry, whatever the spelling of its path (F21 of
+  // #372), and numbered: the new request is one above the highest (F13).
+  const earlier: { key: string; was: OwnerBrings; spelled: string[] }[] = []
+  let last = 0
   for (const key of await bringKeys($)) {
-    if (key === into) continue
     const was = await kept<OwnerBrings>($, key, {})
-    if (was[place] === undefined) continue
-    const left = { ...was }
-    delete left[place]
-    await (Object.keys(left).length === 0
-      ? $.store.delete(key)
-      : $.store.set(key, left))
+    const spelled = spelledAs(was, place)
+    if (spelled.length === 0) continue
+    earlier.push({ key, was, spelled })
+    for (const old of spelled) last = Math.max(last, was[old].n ?? 0)
   }
   const { day, time } = await clock($)
   const one: OwnerBring = {
     kind: item.kind,
     title: item.title,
     time: `${day} ${time.slice(0, 5)}`,
+    n: last + 1,
     ...(isNamed ? { isNamed: true } : {}),
   }
-  await $.store.set(into, { ...(await kept<OwnerBrings>($, into, {})), [place]: one })
+  // The new record is written before an old one is removed, so a write that
+  // fails in between loses nothing (F17 of #372).
+  const there = { ...(await kept<OwnerBrings>($, into, {})) }
+  for (const old of spelledAs(there, place)) delete there[old]
+  await $.store.set(into, { ...there, [place]: one })
+  for (const { key, was, spelled } of earlier) {
+    if (key === into) continue
+    const left = { ...was }
+    for (const old of spelled) delete left[old]
+    await (Object.keys(left).length === 0
+      ? $.store.delete(key)
+      : $.store.set(key, left))
+  }
   const row = known.sessions.find(session => session.id === planner?.id)
   const why =
     named === undefined
@@ -1500,7 +1532,27 @@ async function bringsOf(
  * mod's `classic.UserPromptSubmit` hook hands the model beside it: the quoted
  * entry and the mod's instructions, which are not the owner's words.
  */
-const outgoing = new Map<string, string>()
+const outgoing = new Map<string, Briefed[]>()
+
+/**
+ * One prompt's briefing, and which request it belongs to. Two presses on one
+ * entry in one minute give one text, so a text holds a queue of briefings,
+ * taken in the order the prompts were submitted (F14 of #372).
+ */
+type Briefed = { briefing: string; place: string; n: number }
+
+/**
+ * By request place, the press number of the newest prompt that reached this
+ * session. A pop-up that opened before its request's prompt reached the
+ * session belongs to an earlier press (F13 of #372).
+ */
+const reached = new Map<string, number>()
+
+/**
+ * Requests this copy sent and then dropped because their entry closed, by
+ * `<store key>|<place header>`: an answer that still comes gets its toast.
+ */
+const dropped = new Set<string>()
 
 /**
  * The entry quoted as queue content, every line neutral: its title, each
@@ -1593,9 +1645,10 @@ async function pickup(
     const now = { ...held }
     const due: { item: OwnerItem; place: string; one: OwnerBring }[] = []
     for (const [place, one] of Object.entries(held)) {
-      if (one.isSent) continue
       const item = itemOf(items, place)
       const seen = `${key}|${place}`
+      // A sent request is looked at too: it goes with its entry, under the
+      // same two guards as one not sent yet (F20 of #372, F3 of #423).
       if (item === undefined) {
         if (!read.some(file => sameFile(file, pathOf(place)))) {
           absent.delete(seen)
@@ -1613,18 +1666,23 @@ async function pickup(
         }
         absent.delete(seen)
         delete now[place]
-        $.ui.toast(`Bring to chat: ${one.title} is no longer open; nothing was sent`)
+        reached.delete(place)
+        // A pop-up for a sent request may still be open: its answer is toasted.
+        if (one.isSent && one.place !== undefined) dropped.add(`${key}|${one.place}`)
+        else $.ui.toast(`Bring to chat: ${one.title} is no longer open; nothing was sent`)
         continue
       }
       absent.delete(seen)
+      if (one.isSent) continue
       const spot = placeOf(items, item)
+      dropped.delete(`${key}|${spot}`)
       // The options as the prompt quoted them, for settle's check (F12 of #372).
       const sent = options(item).map(({ key, text }) => ({ key, text }))
       now[place] = { ...one, place: spot, isSent: true, options: sent }
       due.push({ item, place, one })
     }
     if (JSON.stringify(now) === JSON.stringify(held)) return
-    await $.store.set(key, now)
+    await (Object.keys(now).length === 0 ? $.store.delete(key) : $.store.set(key, now))
     for (const { item, place, one } of due) {
       const spot = now[place]?.place ?? ''
       // The owner's words hold no agent-written text: the place, the queue's
@@ -1634,11 +1692,20 @@ async function pickup(
         ?.value.trim()
       const named = id !== undefined && /^[da]\d+$/i.test(id) ? `, entry ${id}` : ''
       const text = `Bring to chat: ${spot}, queue ${labelOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
-      outgoing.set(text, briefing(item, spot, wrote[place] ?? []))
+      const brief: Briefed = {
+        briefing: briefing(item, spot, viaPlace(wrote, place) ?? []),
+        place,
+        n: one.n ?? 0,
+      }
+      outgoing.set(text, [...(outgoing.get(text) ?? []), brief])
       $.prompt.submit({ text, asUser: true }).catch(async () => {
-        outgoing.delete(text)
+        // Only this prompt's own briefing goes back; a later press keeps its.
+        const rest = (outgoing.get(text) ?? []).filter(other => other !== brief)
+        if (rest.length === 0) outgoing.delete(text)
+        else outgoing.set(text, rest)
         const back = await kept<OwnerBrings>($, key, {})
-        if (back[place] !== undefined)
+        // A press that came since replaced this request: it is not put back.
+        if (back[place] !== undefined && (back[place].n ?? 0) === (one.n ?? 0))
           await $.store.set(key, { ...back, [place]: one })
       })
     }
@@ -1677,6 +1744,7 @@ async function settle(
   $: EngineInterface,
   questions: Asked[],
   ran: unknown,
+  opened: Map<string, number>,
 ): Promise<void> {
   const mine = await me($)
   if (mine === undefined) return
@@ -1692,11 +1760,36 @@ async function settle(
       one.place !== undefined &&
       questions.some(asked => norm(asked.header) === one.place),
   )
-  if (hits.length === 0) return
+  if (hits.length === 0) {
+    // A request dropped because its entry closed still gets its word (F20).
+    const header = questions
+      .map(asked => norm(asked.header))
+      .find(one => dropped.has(`${key}|${one}`))
+    if (header !== undefined) {
+      dropped.delete(`${key}|${header}`)
+      $.ui.toast(
+        `Bring to chat, ${header}: nothing was staged, the entry is no longer open. Press Bring to chat again if wanted.`,
+      )
+    }
+
+    return
+  }
   const [[place, one]] = hits
   const spot = one.place ?? ''
   const none = (why: string) =>
     $.ui.toast(`Bring to chat, ${spot}: nothing was staged, ${why}. Press Bring to chat again if wanted.`)
+  // F13 of #372: a pop-up that opened before this request's prompt reached the
+  // session was asked for an earlier press, which this one replaced. It stages
+  // nothing and spends nothing; the newer request's own pop-up is still to come.
+  // A pop-up with no prompt noted for the place is read as the current one.
+  const early = opened.get(place)
+  if (hits.length === 1 && early !== undefined && early < (one.n ?? 0)) {
+    $.ui.toast(
+      `Bring to chat, ${spot}: nothing was staged. That answer was to a request the owner replaced by pressing Bring to chat again; the newer request stays open.`,
+    )
+
+    return
+  }
   const done = (ran ?? {}) as { deny?: unknown; isError?: unknown; result?: unknown }
   const result = (done.result ?? {}) as {
     answers?: Record<string, unknown>
@@ -1747,7 +1840,10 @@ async function settle(
     typed === ''
   if (!isFree) {
     const left = { ...held }
-    for (const [at] of hits) delete left[at]
+    for (const [at] of hits) {
+      delete left[at]
+      reached.delete(at)
+    }
     await (Object.keys(left).length === 0 ? $.store.delete(key) : $.store.set(key, left))
   }
   if (why !== undefined || item === undefined || final === undefined) {
@@ -3002,6 +3098,9 @@ export const register: Register = (on, settings) => {
   isWarned = false
   unmoved.clear()
   gone.clear()
+  outgoing.clear()
+  reached.clear()
+  dropped.clear()
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -3219,21 +3318,28 @@ export const register: Register = (on, settings) => {
     // start line claims before the lines are read, so they go with this prompt.
     await firstOf($, e.prompt, true).catch(() => undefined)
     const done = await next(e)
-    const beside = outgoing.get(e.prompt)
-    if (beside !== undefined) outgoing.delete(e.prompt)
+    // One briefing for this prompt: the first of the text, in submit order.
+    const [beside, ...later] = outgoing.get(e.prompt) ?? []
+    if (beside !== undefined) {
+      if (later.length === 0) outgoing.delete(e.prompt)
+      else outgoing.set(e.prompt, later)
+      reached.set(beside.place, beside.n)
+    }
     // A fault in the lines must not cost the briefing.
     const lines = await dueLines($).catch(() => [])
-    const added = [...(beside === undefined ? [] : [beside]), ...lines]
+    const added = [...(beside === undefined ? [] : [beside.briefing]), ...lines]
     if (added.length === 0) return done
 
     return { ...done, additionalContext: [...(done.additionalContext ?? []), ...added] }
   }).catch(($, e, next) => next(e))
 
   on('tool.call', async ($, e, next) => {
+    // Which prompts had reached the session when this pop-up opened (F13).
+    const opened = new Map(reached)
     const ran = await next(e)
     // A fault here must not reach the hook's catch, which would run the call again.
     if (e.tool === 'AskUserQuestion' && e.agentId === undefined)
-      await settle($, e.questions as Asked[], ran).catch(() =>
+      await settle($, e.questions as Asked[], ran, opened).catch(() =>
         $.ui.toast('Bring to chat: the final answer could not be read; nothing was staged'),
       )
     void refresh($)
