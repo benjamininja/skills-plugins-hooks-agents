@@ -10,17 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 13:50 UTC, the prep for a clear.
+Last state-back: 2026-12-25, 14:12 UTC, in mid-work.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 13:50 UTC, by session 2d513766-3724-499d-889b-9b1c75f29791 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about
-285,000 tokens. Compacts since the last clear: 0. Ben reset this planner and the tools managers himself this
-morning. Read again today: items 1, 2 and 11, Waiting, and what was decided today. The rest was last checked
-in the accuracy pass of 2026-12-24. The block is 146 lines and 10726 bytes (budget 300 / 18,000).
+2026-12-25, 14:12 UTC, by session fa66c308-2e7c-4549-9c59-595b630cd391 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). Kept current in mid-work, **not
+prepared**. Compacts since the last clear: 0. Ben cleared this planner today; neither tools manager was
+prepared, so none was reset. The block is 147 lines and 10992 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -31,7 +30,7 @@ in the accuracy pass of 2026-12-24. The block is 146 lines and 10726 bytes (budg
    the PR holds is in one list: #404 issuecomment-8044863419. **The first draft is on the branch**
    `docs/competence-first-404` (`726ed46`), not reviewed, no PR yet. Its report, the planner's rulings and the
    five next steps: #404 issuecomment-8067882541. **Next:** a fresh reader compares old and new rule by rule,
-   without that list; then the catalog, the security review and the PR; the exam, one document review, Ben's
+   without that list (started 2026-12-25, see Waiting): rule its findings, mend the draft; then the catalog, the security review and the PR; the exam, one document review, Ben's
    merge word. The exam (24 questions) stays off GitHub because of its answer key: the private note, item 6,
    names its place. Its open point for the draft: who works the owner-queue tickets (or leave it to item 7).
    Work in the worktree `competence-404` by path, never by `cd`: the app moves the session with it.
@@ -44,12 +43,12 @@ in the accuracy pass of 2026-12-24. The block is 146 lines and 10726 bytes (budg
    events is seen, the claim is not (issuecomment-8067740743); the run needs a chat that Ben leaves to the planner.
    **Next:** after #411's merge, the build of #229 with #455 and the live run, the brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
    ADR-0021.
-3. **The briefs of #203 and #192.** The tools manager has no other new work without them. Ben's order is
-   #203, #192, #191 (#433 issuecomment-8035614730). #192's first step needs `code.claude.com`, which the
-   builders' settings do not allow: the planner reads those pages and puts the matching rules in the
-   brief. All three cite ADR-0018 and take #190's leftovers (issues/190 issuecomment-7244329463).
-4. **The save script's ticket** (medium, a builder): what it does is in #404 issuecomment-8044465270. And a
-   small one: the alarm's own lines name the save file (#404 issuecomment-8067882541, step 3).
+3. **The brief of #192.** #203's is done (issues/203 issuecomment-8068330317): the manager dispatches it, and
+   this planner reads its PR before Ben's merge word. Ben's order is #203, #192, #191 (#433
+   issuecomment-8035614730). #192's first step needs `code.claude.com`, which the builders' settings do not
+   allow: the planner reads those pages and puts the matching rules in the brief. #192 and #191 cite ADR-0018
+   and take #190's leftovers (issues/190 issuecomment-7244329463).
+4. **#460** (low, held): the alarm's lines name the save file. Take the hold off when item 1's PR has merged.
 5. **#400, two rulings:** what the builder half still needs, with a hook cancelled at a builder's start
    (issuecomment-8044052298), and why 7 of 122 sessions past the limit got no alarm (#405
    issuecomment-8042657727).
@@ -69,8 +68,7 @@ in the accuracy pass of 2026-12-24. The block is 146 lines and 10726 bytes (budg
 9. **#390:** the assistant's five findings, a ticket or "rejected" each (issuecomment-7998097579), with
    the second item of the private memory note `parked-messages-2026-12-23` (read it at the start).
 10. **#433:** Dugout's eight facts, a place for each (issuecomment-8038208887).
-11. **#456, the inbox for messages between sessions** (owner-led): the count and the planner's reading are in its
-    body. After item 1.
+11. **#456, the inbox** (owner-led): nothing to do before the count of 2027-01-04 (below).
 12. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
     who types a clear in his preferences file; a deny rule for that flag in the managers' settings
     (F6, pull/445); and the line on a compact at a seam in his root `CLAUDE.md` (#410).
@@ -97,14 +95,15 @@ in the accuracy pass of 2026-12-24. The block is 146 lines and 10726 bytes (budg
 
 ### Waiting
 
-- **On Ben:** his answer on #456, whether to plan the inbox with no manager. He asked who cleans it and what a clear
-  right after reading does; both are answered there (issuecomment-8067599897, issuecomment-8067795236). Ask again
-  by button, once. The merge words come from the managers.
+- **On Ben:** nothing of this planner's. The merge words come from the managers.
 - **On the tools manager:** PR #442 (#289): its review is closed, the full comparison run was still going, then it asks
-  Ben for the merge word. And #454 (`tools/usage.py`): PR #457 is open.
-- **On the queue manager:** #411 (PR #458 is open), then #229 with #455 on one brief (issues/455 issuecomment-8067690809; the card
+  Ben for the merge word. And #454 (`tools/usage.py`): PR #457 is
+  back with its builder. Then #203, and #459 (the save script, medium) on Ben's go.
+- **On the queue manager:** #411 (PR #458, in its review round; read by this planner at `feffb8e`: no breach,
+  pull/458 issuecomment-8068213554; a second read only if the round goes past F1 to F5), then #229 with #455 on one brief (issues/455 issuecomment-8067690809; the card
   names first, issuecomment-8067884588).
-- No subagent of this planner is running.
+- **One subagent runs:** the fresh reader of item 1, `origin/main` against `origin/docs/competence-first-404`.
+  It reports in this chat. If a clear drops it, it is started again.
 
 ### Peers
 
@@ -129,7 +128,8 @@ across a clear; the other managers are in the app's session list.
   count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405
   issuecomment-8036603942); the trial of #300 with Ben's button (its list: issues/436
   issuecomment-8044048832); the wave-manager trial (#323); one button on the model, then #403 is lifted;
-  and #426, the restart after a clear.
+  #426, the restart after a clear; and #456, late and lost messages before and after #404's merge, with Ben's
+  question (issues/456 issuecomment-8068258314).
 - **End of January:** ADR-0022's count for planners alone.
 - **#417:** count the starts that Ben types: one of ten so far, and one in a wrong chat counted apart
   (issuecomment-8043324622).
@@ -157,6 +157,7 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-25, Ben by button: a sent start line gives a role only when the role is free (issues/443
   issuecomment-8067226317).
 - 2026-12-25, the planner: #411 goes ahead of the rest of #443 (#407 issuecomment-8066704370).
+- 2026-12-25, Ben by button: #456 is counted first; nothing is built now (issues/456 issuecomment-8068258314).
 
 ## Reference
 
