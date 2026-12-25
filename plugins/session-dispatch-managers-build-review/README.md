@@ -194,6 +194,9 @@ with an empty bypass list:
 - **Where a push to any branch starts workflows,** skip the test push:
   the proof is the API read and the next normal run.
 
+The threat model is ADR-0018, and `threat-model-review.yml` opens an issue
+for its review every three months.
+
 ## The permission mode
 
 There is no key for the permission mode. The script starts every builder

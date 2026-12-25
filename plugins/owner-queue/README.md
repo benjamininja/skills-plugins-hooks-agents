@@ -199,7 +199,8 @@ the mod stages its answer for `Submit`.
   decision with no options drawn). An answered entry has none. A press
   writes nothing to the queue file and does not wait for `Submit`: it puts
   a request in the mod's store and toasts where it went. A second press
-  sends the entry again.
+  sends the entry again and replaces the first request, with a mark of its
+  own (0.17.0, below).
 - **The hold.** With no planner registered, a request for the planner is
   held and the toast says to type `/owner role planner` in the planner's
   chat. With the receiving session drawn as stopped or closed, it waits
@@ -209,7 +210,11 @@ the mod stages its answer for `Submit`.
   `Sent to the planner` on one the planner has picked up, and
   `Waiting for the planner` on one it has not picked up yet. A request
   whose queue file could not be read is kept, not dropped, until a read
-  finds its entry answered, or two reads in a row find it gone. An option changed after the prompt went out
+  finds its entry answered, or two reads in a row find it gone. A request
+  that was already sent goes the same way, on the same two reads (0.17.0), so
+  a later entry that takes the same place is brought as usual; an answer that
+  still comes for a request dropped so gets the toast that its entry is no
+  longer open. An option changed after the prompt went out
   stages nothing when the final answer picks it. A planner that
   registers takes every request for its queue that waits for a planner,
   held or left with an earlier planner, never one sent to a named session.
@@ -229,14 +234,38 @@ the mod stages its answer for `Submit`.
   only those are the owner's comment, so a line that only looks
   pane-written is not taken for the owner's. The
   prompt asks for one final question, alone in its call and single-select,
-  headed with the entry's place (`d2`); for a decision its options are the
+  headed with the request's own header (0.17.0): the entry's place (`d2`), a
+  space and the request's mark, for example `d2 k3f`; for a decision its options are the
   entry's options, each label starting with its key, and for an action
   `Mark done` and `Keep open`. For a decision the pane draws no options
   for, the prompt says the entry draws no options, and that the final question
   must say that only a typed answer counts (Other), since a label picked there
   stages nothing (0.13.3).
+- **The mark, and how an answer is matched (0.17.0).** A place (`d1`) is one
+  that entries take in turn, so it names no request. Each press makes a mark
+  for its request: three characters of `a-z` and `0-9`, different from the
+  mark of every request in the store. It is kept in the stored request, so it
+  holds through a reload of the mod and a `/clear`. The final question's
+  header is the place, a space and the mark (the chip reads `d1 k3f`), and
+  the receiving copy stages an answer only when the question's header, read
+  trimmed and in lower case, equals the header of an open, sent request under
+  that session's key. The checks after that are as before. Nothing is matched
+  by the place alone, not even when one request is open. Two answers get a
+  toast and stage nothing, and spend nothing: a header of that form that
+  names no open request (the request was replaced by a second press, answered,
+  moved to another session, or its entry closed), and the place alone while a
+  sent request holds it (the mark was left out; the toast names each request
+  that holds the place, by its title and with its own header). With no request
+  open for a place, a question headed with it is no concern of the mod. A
+  request stored by 0.16.0 has no mark: a sent one is matched by nothing, and
+  one not sent yet gets its mark as it is sent. The session is trusted to
+  copy the header as told. A header that only nearly matches (`d1k3f`,
+  `d1-k3f`, `d1 k3`) is not of the form of a mark or the place alone, so it
+  stages nothing and gets no toast; the request stays open for the right
+  header. A request moved at a claim or a planner's registration gets
+  a new mark when it is sent again.
 - **The final answer.** The receiving copy reads the answer to the question
-  headed with that place. Typed text (or an answer that is no label) is
+  with that header. Typed text (or an answer that is no label) is
   `(other)` text on a decision and a comment on an action; an answer equal
   to a label is that option, `Mark done` a done mark, `Keep open` nothing,
   except that text the owner typed for a decision whose prompt had no
