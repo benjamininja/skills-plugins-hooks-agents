@@ -46,7 +46,7 @@ Current block, read from your state branch with `git fetch origin`,
 then
 `git show origin/state/central-builder-manager:.claude/memory/MANAGER.md`;
 the owner's queue file. Then run the list of issues that changed since your
-state file's Saved time (`gh issue list --search "updated:>=<time>"`), the
+state file's Saved time (`gh issue list --search "updated:>=<time>" --limit 100`), the
 open PR list and `claude agents --json`. Act on the state file's Next list. The state
 file's Reference part is read when a step needs it.
 

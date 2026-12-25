@@ -107,7 +107,7 @@ manager has re-proved every item of the project's Green list itself and
 posted the output on the PR. Then one squash-merge. A PR that is not
 green is not merged. A builder's PR for a dispatched ticket needs no
 further word from the owner, except where `session-rules` keeps the
-owner's word ("Merging on Green": a gate change, a path no required
+owner's word (its `references/merge.md`, "Merging on Green": a gate change, a path no required
 check covers, the parking list, a migration or published data); any
 other PR (the manager's
 own, the planner's) is merged only after the owner has approved that PR.
@@ -119,7 +119,7 @@ script and whose only wildcard is the script's arguments: never a chained
 line, never a `cd` prefix, never an untracked script. What the project's
 Green list gives to CI, to a hook's report or to the code review is read,
 as the project rules file says. A change to that script is a PR that gets
-the code review and keeps the owner's word ("Merging on Green" of
+the code review and keeps the owner's word ("Merging on Green" in `references/merge.md` of
 `session-rules`), because the allow rule trusts everything inside it
 (#117).
 

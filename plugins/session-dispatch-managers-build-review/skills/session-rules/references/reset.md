@@ -43,6 +43,15 @@ when it has no role file of its own. The clear tool is for the owner's
 ask: a planner's own start line asks for the resets, and the owner types
 that line each time a planner starts.
 
+Two things stop a reset, and both are looked for first:
+
+- **The chat is open on the owner's screen,** is pinned, or has a question
+  open. The app then refuses the clear. The planner tells the owner which
+  chat to leave, or the owner types the lines there.
+- **A background run of the manager must finish.** The clear by tool stops
+  it; a `/clear` that the owner types does not. A manager that says so in
+  Saved and in its line is reset when the run has ended.
+
 ## The owner's `session-dispatch` word
 
 The owner types the `session-dispatch` command once in a manager's chat.

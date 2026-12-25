@@ -32,7 +32,7 @@ is. A builder reads its file at its start, before it acts.
 | a builder's first act | `references/builder.md` |
 | writing or changing a ticket or a brief, setting a tier, a dispatch | `references/ticket.md` |
 | a save: at the size alarm, before a clear, at the end of the day | `references/save.md` |
-| starting a reviewer, or a role session's answer to or ruling on its findings | `references/code-review.md` |
+| opening a PR of rule text, starting a reviewer, or a role session's answer to or ruling on its findings | `references/code-review.md` |
 | a re-proof, a merge, a merge question, a change to a gate or a CI check | `references/merge.md` |
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
 | a reset of a manager, and a manager's first turn after one | `references/reset.md` |
@@ -150,7 +150,9 @@ brief asks for, is not a workaround.
 **Probe scripts and one-shot scripts, in every project,** have rules of
 their own in `references/builder.md`. A planner reads them before it puts
 `Profile: probe` or `Profile: oneshot` on a ticket, and a manager before
-it dispatches such a ticket, takes its entry or closes it out.
+it dispatches such a ticket, takes its entry or closes it out. For a probe
+script a manager also reads "Reading the web" there: at closeout it checks
+that the script reads each host's `robots.txt` first.
 
 ## Reading the web
 
@@ -221,16 +223,17 @@ prepares before a clear. A stage builder keeps the rules above instead.
 No compact is planned.
 
 - **At 300K tokens** the session finishes its step and does the whole prep
-  ("The prep", below). Then it takes no new work and waits for its reset
+  (`references/save.md`). Then it takes no new work and waits for its reset
   or its clear, which comes before 360K.
 - **The app's automatic compact is only a safety net,** at the size the
   owner has set. One that comes is a fault: the session saves at once,
   notes the fault in Saved, and is cleared at its next step.
-- **A prepared session stays prepared.** When a message wakes it, it notes
-  one line and does no work, except that a prepared planner still resets a
-  manager that asks. Only the owner's own words reopen it. A sender that
-  knows the session is prepared puts what it has on the ticket, where the
-  next start reads it. A hand-over asks the owner nothing but the clear:
+- **A prepared session stays prepared.** When a message wakes it, it
+  replies in one line that asks the sender to put the matter on the ticket,
+  touches no file and does no work, except that a prepared planner still
+  resets a manager that asks. Only the owner's own words reopen it. A
+  sender that knows the session is prepared puts what it has on the ticket
+  at once, where the next start reads it. A hand-over asks the owner nothing but the clear:
   an open question waits in the state file or the queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
@@ -262,8 +265,9 @@ it before it resets, a manager in its first turn after a reset.
   first; any other starts from the pushed state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
-record, state-back, flush memory, hand over. Read that file before the
-first of these steps at every save, whoever asked for it, and follow it.
+record, state-back, flush memory, hand over. A session that has not read
+that file since its last clear or compact reads it before the first of
+these steps, whoever asked for the save, and follows it.
 It also holds "A state file holds", "The start line is a committed
 constant" with the stop text, and "Budgets and the self-heal".
 
@@ -289,12 +293,13 @@ reading: a session that needs more opens more.
 
 - **A ticket or a PR:** its body and its last three comments, with their
   authors (the first command below). An older comment is opened by the
-  link that names it. A PR's comments are read whole once, before its
-  merge question.
+  link that names it. Two are read whole: the ticket of a queue entry,
+  before the entry is worked, and a PR's comments, before its merge, by
+  whoever merges it.
 - **A ticket's or a PR's comments, at a start:** all since the last save,
   all that the state file links, and one line for each older one (the
-  second command, with the state file's Saved time in UTC, as
-  `2026-12-24T17:49:00Z`).
+  second command, with the state file's Saved time in UTC, then the
+  third).
 - **More than about 30 KB in one read** (10,000 tokens) goes to a
   subagent, which returns the conclusion with its links or lines. What a
   decision, a merge or a question to the owner leans on is then opened
@@ -310,7 +315,8 @@ reading: a session that needs more opens more.
 
 ```
 gh issue view <n> --json author,body,comments --jq '.author.login, .body, (.comments[-3:][] | .url, .author.login, .body)'
-gh issue view <n> --json comments --jq '.comments[] | if .createdAt >= "<time>" then .url, .author.login, .body else [.url, .author.login, (.body | split("\n")[0][:160])] | join(" ") end'
+gh api "repos/{owner}/{repo}/issues/<n>/comments?since=2026-12-24T17:49:00Z&per_page=100" --jq '.[] | .html_url, .user.login, .body'
+gh issue view <n> --json comments --jq '.comments[] | [.createdAt, .url, .author.login, .body[0:160]] | @tsv'
 ```
 
 **After a compact, not a clear,** the session reads its state file's
@@ -415,6 +421,9 @@ file names that message.
   and what the receiver is to do, then the link. The record's text is
   not repeated in the message.
 - **Several items for one session go in one message.**
+- **A role session that stands still until a planner answers** also sets
+  the label `waits:planner` on the ticket or PR that holds the ask (tools
+  #456). The planner answers there and takes the label off.
 - **No reply to a report that asks nothing.** A session answers a
   message only when the message asks something, when the report is
   wrong against the record, or when its own next step changes what the
@@ -431,6 +440,9 @@ file names that message.
   project rules file is the manager's copy, and where they disagree the
   tracker wins.
 - Does not build and does not dispatch.
+- Answers what carries the label `waits:planner` before its own Next list,
+  and looks for it again between two items of that list
+  (`gh issue list --label waits:planner`, and the same with `gh pr list`).
 - Sends the manager a ready queue entry for anything it leaves with the
   owner.
 - A gap it finds becomes a ticket with tier, evidence, cost, place,

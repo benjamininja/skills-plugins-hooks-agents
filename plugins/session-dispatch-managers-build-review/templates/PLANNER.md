@@ -4,7 +4,7 @@ Where the work stands, so a new session can resume from the repository
 alone. Rules are in the `session-rules` skill and in
 `PROJECT-RULES.md`; this file is state and holds no rule. The Current
 block is rewritten whole at every save. History is git's: nothing is
-stacked here (`session-rules`, "A state file holds").
+stacked here (`session-rules`, `references/save.md`, "A state file holds").
 
 ## Current
 

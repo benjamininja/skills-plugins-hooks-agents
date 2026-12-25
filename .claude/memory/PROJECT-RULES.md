@@ -103,7 +103,8 @@ file with
 `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
 never from a worktree's copy. It then resets its managers (`session-rules`,
 "The reset"), runs `gh issue list --state open --limit 200` and `gh pr list`
-for this repository, and acts on the Next list. A ticket's comments it reads
+for this repository. What carries the label `waits:planner` comes first, then
+the Next list. A ticket's comments it reads
 as `session-rules`, "Read what the step needs", says. The Reference part, an
 ADR or a brief is read when a step needs it.
 
@@ -112,13 +113,13 @@ has not read it since its last clear or compact:
 
 - before it resets a manager: `references/reset.md`;
 - before it writes or changes a ticket or a brief, or sets a tier:
-  `references/ticket.md`, and here "Before a dispatch" for a hold and "Green
-  means all of" for the proof and the `venv:` line;
-- before it opens a PR of its own, answers a review's findings or rules on a
+  `references/ticket.md`, and here "Before a dispatch" for a hold, and "Green
+  means all of" and "The table of checks" for the proof and the `venv:` line;
+- before it opens a PR of its own (its size too), answers a review's findings or rules on a
   manager's: `references/code-review.md`;
 - before a merge question, or a change to a gate or a check:
-  `references/merge.md`, "Green means all of" and "Re-proof and merge, in
-  this project" here;
+  `references/merge.md`, and here "Green means all of", "The table of checks"
+  and "Re-proof and merge, in this project";
 - before it sends a queue entry, or takes an answer or a comment from the
   pane: `references/parking.md`;
 - at the size alarm, and before every other save: `references/save.md`.
@@ -143,14 +144,8 @@ session started in the desktop app does not load one (#233 finds where a
 manager's rules live). Until then a call the session's mode does not let
 through is asked of the owner.
 
-**Until the hand-over on #228 is recorded there as done**, the tools manager
-dispatches, re-proves, merges, pulls and closes out nothing. The record is a
-comment on #228 titled "Hand-over done", posted by the Tools planner on the
-owner's word once this role file is live and the interpreter exists. The
-dynasty project's builder manager has stopped its line here (#228, the
-hand-over list), with one exception by the owner's answer of 2026-11-15: it
-re-proves and merges the tools manager's role file (PR #230) and PR #224
-under it, and runs their closeout pulls. Two managers never work the same PR.
+The hand-over from the dynasty project's builder manager is recorded as done
+(#228 issuecomment-7017901725). Two managers never work the same PR.
 
 ## Before a dispatch
 
@@ -190,7 +185,9 @@ condition there applies as written.
   `git diff CATALOG.md`, and commits `CATALOG.md` when that diff is not
   empty. A brief whose PR may change what the catalog lists says
   `venv: light`, so a builder with no venv never has to fix the catalog (the
-  owner's buttons of 2026-11-29, #349);
+  owner's buttons of 2026-11-29, #349). A PR that adds a Windows-only test
+  which reads a tracked `.md` file outside `tests/` says so in its body: the
+  `.md` skip of that check then has to narrow;
 - the `check-in-hygiene` pre-commit hook passes on the commit;
 - after any change under `plugins/owner-queue/`:
   `claude plugin test plugins/owner-queue` passes on the merged tree.
@@ -202,7 +199,8 @@ condition there applies as written.
 
 ## The table of checks
 
-This is the table of `session-rules`, "CI as a gate", line 5. The CI part of
+This is the table of `session-rules`,
+`references/merge.md`, "CI as a gate", line 5. The CI part of
 Green is the required column, and the ruleset on `main` names the same
 checks: no more, no fewer. Times are whole-check times measured on 2026-11-26
 (#187); the planner re-reads them at its sweep.
@@ -213,6 +211,7 @@ checks: no more, no fewer. Times are whole-check times measured on 2026-11-26
 | `CATALOG.md is current` | the catalog matches the skills, plugins, hooks and agents in the tree | every PR, and each push to `main` | 0.1 min | yes |
 | `pytest (windows)` | the same suite on Windows, with the tests that run only there (about 56) and the hooks as this machine runs them; it stops a Windows-only fault before the merge, the kind a revert does not undo when a script has already deleted something | every PR except one whose changed paths all end in `.md` with none under `tests/`; each push to `main` | 4.8 min, six shards side by side | yes |
 | `vendor-check.yml` | news of upstream changes to vendored skills; it opens an issue and applies nothing | weekly, no PR | not measured | no |
+| `threat-model-review.yml` | the dated read of ADR-0018; it opens one issue and changes nothing | every three months, no PR | not measured | no |
 
 - **`pytest (windows)` is one reporting job** over a scope job and six shard
   jobs. It passes in two states only: the scope job said run and every shard
@@ -243,12 +242,15 @@ tests for good, on a PR that touches `plugins/owner-queue/` too (the owner's
 answer of 2026-12-23, #368). For a merge the manager makes no local full test
 run. It reads CI once, as "Green means all of" says, reads the
 `check-in-hygiene` report and the code review, and posts all three on the PR.
-The one script it runs is for a PR that touches `plugins/owner-queue/`: its
-plugin test needs the merged tree, so the manager runs
+Two things it does run. On a change to a hook's blocking rules it runs the
+hook tests ("Always parks, in this project"). On a PR that touches
+`plugins/owner-queue/` the plugin test needs the merged tree, so it runs
 `tools/reproof.py <pr> <head sha>` from the live clone
 (`C:/Users/benha/claude-live/skills-plugins-hooks-agents`) with the
 interpreter named above. The script runs no pytest. Never a scratch script
-(#117).
+(#117). That script takes the machine's one lock and ends with exit 75 when
+another run holds it: wait, then run it again. Whoever makes a full test run
+by hand waits for the lock's holder too.
 
 **A Green holds** while the PR's head is unchanged and its merge state is
 `CLEAN`. A merge of another PR does not make it stale, but the manager reads
@@ -259,7 +261,7 @@ Where the owner's word is needed it is asked again at that head.
 
 **Merging on Green, in this project.** The manager merges a Green PR without
 asking the owner, and the owner's word stays where `session-rules` keeps it
-("Merging on Green"). Most of this repository is a gate for every session on
+(`references/merge.md`, "Merging on Green"). Most of this repository is a gate for every session on
 the machine, so here the word also stays for any PR that changes a file under
 `skills/`, `plugins/`, `hooks/` or `.claude/agents/`. It also stays for any
 PR that changes a file under `docs/adr/` (the owner's button of 2026-11-26,

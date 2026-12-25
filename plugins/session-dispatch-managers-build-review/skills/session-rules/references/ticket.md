@@ -20,6 +20,16 @@ checkout's packages, so it can't prove a change to them. A brief has its
 `Heavy:` line, which `SKILL.md`, "A brief", explains. A brief holds no
 double quote. Template: `templates/brief.md` in this plugin.
 
+What the builder can do limits what a brief may ask, so whoever writes one
+knows these three:
+
+- each command in it has a form of "Command forms a builder's mode lets
+  through" in `references/builder.md`;
+- a builder writes no file under `.claude/` (the same file, "A builder's
+  state"), so a change there is no builder's work;
+- a `Review: two` line on the ticket asks for two review passes
+  (`references/code-review.md`, "Two passes").
+
 ## Hosts and profiles
 
 - A planner who names hosts in a brief checks their `robots.txt` first

@@ -100,7 +100,8 @@ compact:
 - in your first turn after a reset: `reset.md`;
 - before a dispatch: `ticket.md`, and "Before a dispatch" of
   `PROJECT-RULES.md`;
-- before you start a reviewer, or answer or rule on findings:
+- before you open a PR of rule text, start a reviewer, or answer or rule on
+  findings:
   `code-review.md`;
 - before a re-proof, a merge or a merge question: `merge.md`, and "Green
   means all of", "The table of checks" and "Re-proof and merge, in this
@@ -133,7 +134,7 @@ In this repository and no other:
   it; it runs no pytest.
 - **The merge**, head-pinned, and only in a session where the owner
   has invoked `session-dispatch`. A Green PR merges without asking the
-  owner, except where `session-rules` ("Merging on Green") or
+  owner, except where `session-rules` (`references/merge.md`, "Merging on Green") or
   `PROJECT-RULES.md` keeps the owner's word; post the one line on the
   PR at each merge (#273). Where the word is kept, ask for it by button
   in your own chat, at the head you re-proved. One question

@@ -1,8 +1,9 @@
 # A save
 
-A role session reads this file before the first step of every prep: at
-the size alarm, before any clear, when the owner or the `owner-queue` mod
-asks for one, and at the end of the day. When a save is due, what a
+A role session reads this file before the first step of a prep, unless it
+has read it since its last clear or compact. A prep comes at the size
+alarm, before any clear, when the owner or the `owner-queue` mod asks for
+one, and at the end of the day. When a save is due, what a
 prepared session does and who clears it are in `SKILL.md`, "A role
 session's clear boundary". A builder's save is in `references/builder.md`.
 
@@ -21,7 +22,9 @@ session's clear boundary". A builder's save is in `references/builder.md`.
    branch and confirm the push ("A role's state branch", below).
 4. **Flush memory**, only on a real signal.
 5. **Hand over, last.** A manager ends its own background commands and
-   sends its planner one line: prepared, with the pushed head. Then every
+   sends its planner one line: prepared, with the pushed head. One whose
+   run must finish leaves it running and says so in Saved and in that
+   line: its reset comes when the run has ended. Then every
    role session, a manager too, gives the owner what to type, in one
    message in its chat, each in a code block of its own: `/clear`; the
    state file's full path on this machine; the role's start line, a
@@ -57,8 +60,9 @@ session still has the context.
 A state file holds one Current block, rewritten whole at every save, with
 these sections in this order:
 
-- **Saved:** the time and the session's id; whether it has compacted
-  since its last clear, and whether it is prepared; the block's lines and
+- **Saved:** the time in UTC and the session's id; whether it has
+  compacted since its last clear, and whether it is prepared; at the end
+  of the day, the accuracy pass (above); the block's lines and
   bytes and the read list's bytes ("Budgets and the self-heal", below);
   in a manager's, the day the owner typed `session-dispatch` there.
 - **Next:** the ordered list. Each item says what, its record (issue,
@@ -111,11 +115,11 @@ The branch, its name and how a new session reads it are in `SKILL.md`.
 
 ## Budgets and the self-heal
 
-First settings (tools #390), in lines and bytes: a state file's Current
-block 300 / 18,000, its Decided section included; a project rules file 320
-/ 20,000; a role file 250 / 14,000; the `SKILL.md` of this skill 760 /
-42,000. Bytes are those of the committed file (`git show <ref>:<path>`),
-not of a Windows working copy, whose line endings can add one byte a line.
+A state file's Current block has 300 lines / 18,000 bytes, its Decided
+section included (tools #390). The budgets of the rules files stand in
+`references/code-review.md`, "The size of rule text". Bytes are those of
+the committed file (`git show <ref>:<path>`), not of a Windows working
+copy, whose line endings can add one byte a line.
 
 - At the state-back before every clear the session trims its Current
   block: a done item leaves once its GitHub record exists, linked by
@@ -126,8 +130,6 @@ not of a Windows working copy, whose line endings can add one byte a line.
   last trimmed value, the session trims before it takes new work. A
   block over budget because of Decided asks for its state PR's merge. A
   file that is not its own goes on the weekly sweep's report.
-- A PR that takes a rules file, a role file or this skill past its
-  budget trims as much as it adds.
 - **A role's context at its first reply has a ceiling of 90,000 tokens.**
   The weekly sweep reads it from the transcripts, with the size after the
   start-up reads (tools #396); the session does not. Over it, the planner

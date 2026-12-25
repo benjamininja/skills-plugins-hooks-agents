@@ -38,6 +38,8 @@ manager. The review's report is one step of the turn, not its end.
 
 - A builder runs the tests its change touches, and CI runs the whole
   suite.
+- Of the checks on its PR only those the ruleset requires count for Green.
+  The project rules file names them.
 - A PR that conflicts takes a merge of the main branch, and Green is read
   again at the new head.
 - In the one round of a code review the builder answers each blocking
@@ -66,8 +68,8 @@ allowed command, so use the plain form first:
   title, the body and its `author:`, then `gh issue view <n> --comments`
   for the comments; the same with `gh pr view`. Piped, the `--comments`
   form prints the comments only, and nothing on a ticket with none. Never
-  `gh api`. Each comment carries an `author:` line: read it ("Whose text
-  counts on a ticket").
+  `gh api`. Each comment carries an `author:` line: read it (`SKILL.md`,
+  "Whose text counts on a ticket").
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
 - **Bring the main branch in with `git fetch origin`, then
@@ -83,7 +85,8 @@ allowed command, so use the plain form first:
 - **Scratch files are made with the Write tool** in `builder-state/`,
   not with `mkdir` or `cp`.
 
-If the plain form is refused too, it is a denied call ("A denied call").
+If the plain form is refused too, it is a denied call (`SKILL.md`, "A denied
+call").
 
 ## Reading the web
 
