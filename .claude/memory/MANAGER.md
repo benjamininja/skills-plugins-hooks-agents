@@ -17,8 +17,8 @@ not prepared.** Compacts since the last clear: 0. **Ben typed
 Peers; after any other clear he types it again. No queue entry names this
 session.
 
-Sizes of this block: 128 lines and 6652 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 31128 bytes.
+Sizes of this block: 131 lines and 6850 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 31326 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `d036006`
 (PR #453, this manager's state). The hand-over is recorded (issues/228
@@ -43,10 +43,13 @@ one line before a merge or a closeout pull.
    button, both pulls with the notices (a hook changes), the closeout of
    t289-starts, `reproof-442` removed, and one ticket, `Tier: unset`, for F13
    and F14.
-3. **PR of t454-usage** (#454, medium): re-proof when it reports green. The run
-   over the real transcript store, 2026-12-21 to 2026-12-24, is this manager's,
-   against the figures in the ticket's Done line. Two paths under `tools/` and
-   `tests/`, so it merges on Green alone.
+3. **PR #457** (#454, medium, by t454-usage): **back with its builder** since
+   2026-12-25 for F1 to F9 and the Done line (pull/457
+   issuecomment-8067902533). When its answers are on the PR: a fresh
+   reviewer re-checks F1 to F9, and this manager runs `split` again over the
+   real store with `--from 2026-12-21 --to 2026-12-24T17:15`, planner and
+   manager rows added, against 28/43/29 and 12/55/33. Two paths under `tools/`
+   and `tests/`, so it merges on Green alone.
 4. **#203** (low), then **#192** (medium): the planner's briefs are still to
    come (issues/433 issuecomment-8035614730; neither ticket has changed since
    2026-11-29). #203 may go under the trial of #300; #192 needs Ben's go.
@@ -79,7 +82,7 @@ one line before a merge or a closeout pull.
   ffad768a-fb5b-4209-b5f0-2ed7b5d80760: ended its turn on 2026-12-24, 23:28 UTC,
   with F9 answered; it waits for the re-proof of PR #442.
 - **t454-usage,** #454, medium, branch `worktree-t454-usage`, session
-  4013ca89-3e46-4250-9992-fa8e6cf83cc3: at work since 2026-12-25, about 07:15.
+  4013ca89-3e46-4250-9992-fa8e6cf83cc3: at work on the review of PR #457.
 - A background run of this manager: the whole of `tests/test_git_guardrails.py`
   with `--guard-baseline 742f659` at `17e4031`, 8 shards at once, in
   `reproof-442`. It reports in this chat when it ends. If it is lost, it is run
@@ -87,7 +90,7 @@ one line before a merge or a closeout pull.
   <main checkout>/.venv/Scripts/python.exe -m pytest -q
   tests/test_git_guardrails.py --guard-baseline 742f659`, about 30 minutes.
 
-Open PRs: #442. Worktrees of this manager: its state branch, `t289-starts`,
+Open PRs: #442, #457. Worktrees of this manager: its state branch, `t289-starts`,
 `t454-usage` and `reproof-442` (detached at `17e4031`).
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
