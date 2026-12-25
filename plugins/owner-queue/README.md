@@ -303,8 +303,9 @@ another (#161, the planner's ruling).
   words, whole. The project is the queue file the session reads as its own.
   A session holds a role by a claim, which comes three ways:
   - its first prompt is a start line: it begins `Act as the` and holds
-    `state branch`, typed, or sent by another session inside its frame
-    (a message that only quotes one claims nothing). The kind is read from
+    `state branch`, typed, or sent by another session inside its frame (the
+    heading and the tag, or the tag alone since 0.18.0; a message that only
+    quotes one claims nothing). The kind is read from
     the role's words, the branch from the name after `State branch:`, with
     or without code marks. Only the first prompt is read (but see the next
     sentence: a start line also claims as a later message when
@@ -421,7 +422,8 @@ another (#161, the planner's ruling).
     time of its last turn start and end, its context tokens, and a
     heartbeat written every 30 seconds.
   - `requests/<id>.json`: a prep request. Only the pane writes it, when the
-    owner presses End of Day.
+    owner presses End of Day (its time alone) or Prepare (0.18.0: its time
+    and `"why": "prepare"`).
   - `start-lines/<id>.md`: the session's start line, and nothing else.
     Only the session writes it, whole, in the last step of its prep.
   - `events/<id>.json` (0.16.0, #443; leaves with the recorder in the
@@ -459,14 +461,81 @@ another (#161, the planner's ruling).
   - the owner pressed End of Day.
 
   The mod sends no context trigger (#395, 0.14.0).
-- **Start lines**, a section of the pane: one row per tracked session,
-  with its name, role and state, the start line's time and `fresh`,
-  `stale` or `used`, and `Copy start line`, which copies the file whole.
+- **Start lines**, a page of the pane (0.18.0; a section of the queue page
+  before): one card per tracked session, with a name, its role and state,
+  and `Copy start line`, which copies the file whole. The rest of the card
+  is under "What is new in 0.18.0" below.
 - **End of Day**, in the pane's top row beside `Refresh`: it writes a prep
   request for every running tracked session with no fresh start line. Each
   takes it at its next read, once its turn has ended. A stopped or closed
   session is drawn in red as "no start line, closed" (or "stopped"); its
   last start line stays as it was.
+- **Prepare** (0.18.0), on a card beside `Copy start line`: the same
+  request, for that one session, with a reason of its own. `requests/<id>.json`
+  holds `{ "at": <time>, "why": "prepare" }`, and the session's prompt says
+  the prep is for a clear: `session-rules` plans no compact, and one is
+  asked only on the owner's own word. `why` is a fixed key, never free text:
+  the mod chooses the words. A busy session takes it after its turn, as at
+  End of Day, and the toast says so. With a fresh start line, or a session
+  that is not running (stopped or closed), nothing is written and the toast
+  says why. A request file of 0.17.0, which holds its time alone, is still
+  read, as End of Day's. When a prep is sent by itself (the idle trigger)
+  is unchanged.
+
+### What is new in 0.18.0 (#455, #229, and the first item of #443)
+
+- **The role fix (#443).** A start line another session sends claims when
+  the `cross-session-message` tag is its whole frame. The engine hands the
+  mod the tag without the heading "Another Claude session sent a message:"
+  and adds the heading only to the transcript's row, so a start line sent in
+  the tag alone was never read as one. The heading and the tag are now each
+  optional, and both are matched at the start of the text only: the bare
+  text, the heading with the tag, and the tag alone claim; a text that only
+  mentions the tag further on claims nothing.
+- **Card names.** The app sets a session's title a few milliseconds after
+  `classic.SessionStart`, so nine of ten role sessions read only `manager` or
+  `planner` on their card. The mod now reads `session_title` again at
+  `classic.UserPromptSubmit`: a claim made there takes it, and a session that
+  already holds a role has its record corrected and saved. A later rename
+  changes the card the same way. With no title at all the card shows the
+  project and the state branch, never the bare kind. **Not proven here:** that
+  the desktop app fills `session_title` at that event. The type file marks it
+  optional, and only a live look at a new session shows it; where it is
+  empty, the project and branch are what the owner sees.
+- **The project filter (#229).** With more than one queue read, a `Project:`
+  select at the top of the pane: `All` first, then each project. The view
+  starts on All and keeps its choice for the session. It narrows the queue
+  and the Start lines page. A line under it, `Open:`, gives each project's
+  open decisions and actions whatever is shown, and a project with an
+  answer, a done mark or a comment staged on it carries `(answer staged)`
+  there and in the select, so nothing on a hidden project is missed. Submit,
+  Clear and their count act on every project, as before. The version line,
+  Refresh, End of Day and the warning for a file that is not the main
+  checkout's stay visible whatever the filter shows. Expand all and Collapse
+  all act on the entries shown. With one queue no filter is drawn. A
+  filter that names a queue no longer read shows All.
+- **The pane's two pages.** `Queue` and `Start lines (n)`, as two buttons in
+  the top row. The pane opens on the queue.
+- **A Start lines card** shows the session's name, its role and state, and
+  its project (the cards are grouped under it), then four values, each with
+  its own label, since the start line file's time was read as the check-in:
+  `Context` in tokens, `Last turn ended`, `Last check-in` (the heartbeat) and
+  `Start line file written` with `fresh`, `stale` or `used`. A value the
+  record does not have, such as the context before its first measure or a
+  turn end before the first turn, is drawn as `unknown`, never as zero.
+  Times are kept to the minute, so a heartbeat changes the roster at most
+  once a minute and the card is not redrawn at every read; no age
+  ("5 minutes ago") is drawn.
+- **The due mark.** A running card carries `Due to prepare` when its context
+  is 300,000 tokens or more, or its session has been idle 45 minutes after a
+  turn, and it has no fresh start line. It is worked out at each read and
+  sends nothing: the idle trigger of "The triggers" is the only one that
+  does, and it is unchanged.
+- **What only a live look can show.** How the pane draws the `Project:`
+  select and the cards on a real surface (the test host proves the keys, the
+  labels and the state, not the layout); whether the app fills
+  `session_title` at `classic.UserPromptSubmit`; and that a start line a
+  planner sends in the tag alone claims in a live reset.
 - **A claim's start line.** The claim moves the start line to the new id:
   the new file gets the text, the old one is emptied, and the row says
   `used` until the session writes a new one. An ended or cleared id's row
