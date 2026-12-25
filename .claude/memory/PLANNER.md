@@ -10,33 +10,30 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 14:40 UTC, in mid-work.
+Last state-back: 2026-12-25, 14:48 UTC, the prep for a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 14:40 UTC, by session d4bc82cb-3dc5-45f3-b7b9-cd202fee35d9 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). At work, **not prepared**. Compacts since the
-last clear: 0. No manager was due for a reset at this session's start. Read again today: items 1 to 4 and 11,
-Waiting, and what was decided today; the rest on 2026-12-24. The block is 146 lines and 10683 bytes (budget
+2026-12-25, 14:48 UTC, by session d4bc82cb-3dc5-45f3-b7b9-cd202fee35d9 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about 305,000
+tokens. Compacts since the last clear: 0. No manager was due for a reset. Read again today: items 1 to 4 and 11,
+Waiting, and what was decided today; the rest on 2026-12-24. The block is 144 lines and 10548 bytes (budget
 300 / 18,000).
 
 ### Next
 
 **The primary task is item 1** (Ben asked for it on 2026-12-25; #405 issuecomment-8066920098).
 
-1. **#404's text PR, "Competence first".** #405 is the tools side's focal point (Ben) and is decided
-   (#405 issuecomment-8044464758); the plan gate has passed (#404 issuecomment-8044465270). All that the PR
-   holds: #404 issuecomment-8044863419. The first draft is `docs/competence-first-404` (`726ed46`), no PR yet.
-   **The comparison is done and ruled: #404 issuecomment-8068487652.** **Next:** mend the draft by that table,
-   with the two lines on a reset (#427 issuecomment-8068486761), the label `waits:planner` (Ben's yes: issues/456
-   issuecomment-8068908236) and a row for `threat-model-review.yml` in the table of checks (pull/462
-   issuecomment-8068814085); take `main` in;
-   then steps 2 to 5 of issuecomment-8067882541: the catalog, the security review, the PR, the exam, one
-   document review, Ben's merge word. The exam stays off GitHub because of its answer key: the private note,
-   item 6, names its place. Open: who works the owner-queue tickets (or leave it to item 7). Work in the
-   worktree `competence-404` by path, never by `cd`: the app moves the session with it.
+1. **#404's text PR, "Competence first", is PR #466** (`4aaeaa5`), the focal point of the tools side (Ben, #405).
+   What is in it and what to look at: #404, the comment "the draft is mended"; the PR's body. **Next, in this order:**
+   (a) answer the document review's blocking findings, once each (tools-builder-manager starts it and rules);
+   (b) work out what the exam costs (30 fresh sessions and the scoring; the private note, item 6, names its place;
+   pin the new side to the head after the review) and tell Ben before it starts; (c) the exam; (d) Ben's merge
+   word, in the manager's chat. `plugin.json` also goes to 0.9.16 in PR #462: whoever merges second goes one
+   higher. After the merge: #460 off hold, one line to the other two planners (their role files send a builder to
+   `references/builder.md`). Work in the worktree `competence-404` by path, never by `cd`.
 2. **#443, part two's brief** (the role fix itself rides first in the brief of #229 with #455, by Ben's button:
    issues/443 issuecomment-8068908711): F11 as decided (issuecomment-8067226317), what is left of F3 to F5 (pull/450
    issuecomment-8045444727), and lines 130 to 132 of ADR-0021.
@@ -99,6 +96,7 @@ Waiting, and what was decided today; the rest on 2026-12-24. The block is 146 li
 - **On the queue manager:** #411 (PR #458, ruled: a header of its own for each request, pull/458
   issuecomment-8068813618; no second read if it is built so), then #229 with #455 on one brief, the role fix of
   #443 first in it (issues/455 issuecomment-8067690809, issuecomment-8067884588).
+- **On the tools manager, for this planner:** the document review of PR #466.
 - No subagent of this planner is running.
 
 ### Peers
