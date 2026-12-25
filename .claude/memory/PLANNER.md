@@ -10,20 +10,20 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 15:46 UTC, the prep for the night.
+Last state-back: 2026-12-25, 15:51 UTC, the prep for the night.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 15:46 UTC, by session 90b10c9b-07ce-4e8c-a8ef-950b2b17224e (app id
+2026-12-25, 15:51 UTC, by session 90b10c9b-07ce-4e8c-a8ef-950b2b17224e (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for the end of the day: Ben
 winds down and clears this chat in the morning. Compacts since the last clear: 0. No manager was reset today by
 this session: neither was prepared at its start.
 **Accuracy pass:** made at this save. Every ticket and PR this file names was read for its state on GitHub in one
 call, and the Reference part was cut to what still holds. Not checked: the wording of each older comment that a
 line links to, and the app ids of the other projects' sessions.
-The block is 127 lines and 9411 bytes (budget 300 / 18,000).
+The block is 131 lines and 9687 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -31,22 +31,25 @@ The block is 127 lines and 9411 bytes (budget 300 / 18,000).
 reached each manager's chat after its last push, then reset each one that is prepared and has work. Both have work
 (Waiting). Then give Ben a short brief: what waits on him, what each lane does next, what was not reset and why.
 
-1. **#427, the text PR of the daily routine.** Ben approved the draft (issuecomment-8070088931): one new step file,
+1. **#472, the CPU at 100%** (Ben asked for it for this morning). First step:
+   its question 1, one idle session with the owner-queue mod and one without it, on a quiet machine, before the
+   lanes start. Then his button on what changes. Two short readings of 2026-12-25 are on it.
+2. **#427, the text PR of the daily routine.** Ben approved the draft (issuecomment-8070088931): one new step file,
    `references/day.md`, about 60 lines, and a row in the core's table. The planner writes it, in a worktree of its
    own from `origin/main`. Tonight is its first trial: note on #427 how long the wind-down took, who was asked
    twice, what was lost. #471 is its script.
-2. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
+3. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
    same files. Work notes: issuecomment-7998815336; changes 2 to 8 of the plan: issuecomment-7995919245; the merge
    wait: issuecomment-8070104111. Work in it by path, never by `cd`. `lanes.md` then goes to the other two planners,
    with the six trial reports for Dugout's (Dugout-Standard-App issues/30 issuecomment-7997928527). It closes #232;
    #430 follows it.
-3. **The rule-text PR 6a (#212),** after item 2: first the wording to Ben at its plan gate, then the brief, and a
+4. **The rule-text PR 6a (#212),** after item 3: first the wording to Ben at its plan gate, then the brief, and a
    medium builder writes the PR (Ben, #433 issuecomment-8035614730). What it holds: issuecomment-8044863088,
    issuecomment-8067691950, issuecomment-8070141631 and issuecomment-8070214488. It closes #212, #356, #358, #359.
-4. **#191** (high), to be planned after #192: what to find out first is issuecomment-8070214753; it cites ADR-0018
+5. **#191** (high), to be planned after #192: what to find out first is issuecomment-8070214753; it cites ADR-0018
    and takes #190's leftovers (issues/190 issuecomment-7244329463).
-5. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
-6. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
+6. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
+7. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
    who types a clear in his preferences file; a deny rule for that flag in the managers' settings
    (F6, pull/445); the line on a compact at a seam in his root `CLAUDE.md` (#410); and
    `readLine` in his `.claude/dispatch.json` (R19 of #404 issuecomment-8068487652).
@@ -76,10 +79,11 @@ reached each manager's chat after its last push, then reset each one that is pre
 
 ### Waiting
 
-- **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203. By its
-  message it also asks him to let it remove the worktree `exam-new`: the exam is over and nothing in it is needed.
+- **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203. The
+  exam's two worktrees are removed.
 - **On the tools manager**(not yet prepared when this was pushed; read its Saved): PR #467 (#459), the re-check of two blocking
-  findings, then Ben's word; PR #469 (#468), its review, then Ben's word; #464, still building; #192, on Ben's go.
+  findings, then Ben's word; PR #469 (#468), its review, then Ben's word; #464, still building; #192, ended at its
+  first seam tonight, and a fresh builder goes on tomorrow on the same go.
 - **On the queue manager,** prepared at `3ec8ce3`: PR #470 (#229 and #455, `d80ea02`), review, then Ben's word.
 - **Running in the background of this chat:** nothing. No subagent.
 
