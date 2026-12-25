@@ -1598,6 +1598,50 @@ def test_463_4_another_act_in_the_same_command_stays_an_act(tmp_path, cmd):
     assert kind_of(tmp_path, "Bash", {"command": cmd}) == "act"
 
 
+@pytest.mark.parametrize("cmd", [  # F1: the target is the word after the redirect, not the last word
+    f"cat > {SCRATCH}/msg.md <<'EOF'\nbody\nEOF",
+    f"python x.py > {SCRATCH}/out.txt 2>&1",
+    f"echo x >> {SCRATCH}/a.txt 2>/dev/null",
+])
+def test_463_f1_the_target_of_a_redirect_is_the_word_after_it(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "closing"
+
+
+@pytest.mark.parametrize("cmd", [  # F2: only a write can be a scratchpad write
+    f"gh pr merge 7 --squash --body-file {SCRATCH}/b.md",
+    f"gh pr merge 7 > {SCRATCH}/out.txt",
+    f"python tools/closeout.py 457 > {SCRATCH}/log.txt",
+    f"git push origin work {SCRATCH}/x",
+    f"rm {SCRATCH}/a.txt",
+])
+def test_463_f2_a_command_that_is_not_a_write_never_counts_as_one(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "act"
+
+
+@pytest.mark.parametrize("cmd,kind", [  # F3 and F4: the cmdlet's target, not a path anywhere
+    (f"Set-Content -Path C:/repo/x.md -Value (Get-Content {SCRATCH}/a.md -Raw)", "act"),
+    (f"Set-Content -Path {SCRATCH}/a.md -Value (Get-Content C:/repo/x.md -Raw)", "closing"),
+    (f"Out-File {SCRATCH}/a.md", "closing"),
+    (f"Copy-Item a.md -Destination {SCRATCH} -Force", "closing"),
+    (f"Copy-Item {SCRATCH}/a.md -Destination C:/repo/a.md", "act"),
+    (f"Remove-Item {SCRATCH}/a.md", "act"),
+])
+def test_463_f3_f4_a_cmdlet_is_read_by_its_target(tmp_path, cmd, kind):
+    assert kind_of(tmp_path, "PowerShell", {"command": cmd}) == kind
+
+
+@pytest.mark.parametrize("name,cmd,kind", [  # F6: a scratchpad path held in a variable
+    ("Bash", f'S={SCRATCH}; cat > "$S/m.md"', "closing"),
+    ("Bash", f'S="{SCRATCH}"\ncp "$S/a" "$S/b"', "closing"),
+    ("Bash", f'S="{SCRATCH}"; cp "$S/a" C:/repo/x.md', "act"),
+    ("Bash", f'S="{SCRATCH}"; cat > C:/repo/x.md', "act"),
+    ("PowerShell", f"$s='{SCRATCH}'; Set-Content -Path \"$s\\a.md\" -Value y", "closing"),
+    ("PowerShell", f"$s='{SCRATCH}'; Set-Content -Path C:/repo/a.md -Value y", "act"),
+])
+def test_463_f6_a_variable_that_holds_the_scratchpad_is_followed(tmp_path, name, cmd, kind):
+    assert kind_of(tmp_path, name, {"command": cmd}) == kind
+
+
 def test_463_4_a_save_that_holds_a_comment_is_still_a_save(tmp_path):
     cmd = "gh issue comment 5 --body-file b.md; git push origin state/the-role"
     assert kind_of(tmp_path, "Bash", {"command": cmd}) == "save"
