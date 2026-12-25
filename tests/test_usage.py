@@ -31,13 +31,17 @@ PRIVATE = (TITLE, PROMPT, RESULT, PATH, "private-folder", "someone", "proj-alpha
 
 
 def reply(mid, ts, *, model="claude-sonnet-5-5", i=100_000, cw=0, cr=0, out=0, stop="end_turn",
-          calls=(), side=False, usage_=True):
+          calls=(), side=False, usage_=True, cw1h=None, cw5m=None):
     content = [{"type": "text", "text": "REPLY-TEXT"}]
     content += [{"type": "tool_use", "id": cid, "name": name, "input": inp} for cid, name, inp in calls]
     msg = {"id": mid, "model": model, "content": content, "stop_reason": stop}
     if usage_:
-        msg["usage"] = {"input_tokens": i, "cache_creation_input_tokens": cw,
+        marked = cw1h is not None or cw5m is not None
+        msg["usage"] = {"input_tokens": i, "cache_creation_input_tokens": cw or (cw1h or 0) + (cw5m or 0),
                         "cache_read_input_tokens": cr, "output_tokens": out}
+        if marked:  # the store's own mark of a one-hour and a five-minute cache write (#454)
+            msg["usage"]["cache_creation"] = {"ephemeral_5m_input_tokens": cw5m or 0,
+                                              "ephemeral_1h_input_tokens": cw1h or 0}
     return {"type": "assistant", "timestamp": ts, "isSidechain": side, "message": msg}
 
 
@@ -108,10 +112,10 @@ def store(tmp_path):
 
 
 def test_unit_is_input_plus_weighted_parts():
-    assert usage.eq(1, 1, 1, 1) == pytest.approx(1 + 1.25 + 0.1 + 5)
-    r = usage.Reply("x", "", "m", 10, 100, 1000, 5, 0)
-    assert r.eq == pytest.approx(10 + 125 + 100 + 25)
+    r = usage.Reply("x", "", "claude-opus-5-6", 10, 100, 1000, 5, 0, cw1h=100)
+    assert r.eq == pytest.approx(10 + 200 + 50 + 25)
     assert r.ctx == 1110
+    assert usage.Reply("x", "", "claude-opus-5-6", 10, 100, 1000, 5, 0).eq == pytest.approx(10 + 125 + 50 + 25)
 
 
 def test_a_reply_is_counted_once_across_files_in_sorted_order(store):
@@ -677,9 +681,9 @@ def test_bad_dates_and_reversed_window_are_refused(store):
 # ---- compacts, trial, context, fail soft ---------------------------------------------
 
 
-def compact(ts, pre=150_000, post=20_000):
+def compact(ts, pre=150_000, post=20_000, trigger="manual"):
     return {"type": "system", "subtype": "compact_boundary", "timestamp": ts,
-            "compactMetadata": {"trigger": "manual", "preTokens": pre, "postTokens": post, "durationMs": 5}}
+            "compactMetadata": {"trigger": trigger, "preTokens": pre, "postTokens": post, "durationMs": 5}}
 
 
 def summary(ts):
@@ -1057,3 +1061,270 @@ def test_the_code_holds_no_machine_path_and_reads_no_environment():
     src = SCRIPT.read_text(encoding="utf-8")
     for word in ("C:\\", "C:/", "/Users/", "/home/", "benha", "os.environ", "getenv", "shell=True"):
         assert word not in src
+
+
+# ---- #454 point 1 and 2: the weights, and the old ones on request -------------------------
+
+
+def test_point1_each_cache_write_kind_and_the_read_have_their_weight(tmp_path):
+    s = stop_session(tmp_path, [
+        reply("a", T(21), model="claude-opus-5-6", i=0, cw1h=1000),
+        reply("b", T(21), model="claude-sonnet-5-5", i=0, cw5m=1000),
+        reply("c", T(21), model="claude-opus-5-6", i=0, cr=1000),
+        reply("d", T(21), model="claude-opus-5-6", i=10, out=10),
+    ])
+    # a one-hour write 2, a five-minute write 1.25, a cache read 0.05, output 5, input 1
+    assert [r.eq for r in s.replies] == pytest.approx([2000, 1250, 50, 60])
+    assert (s.replies[0].cw1h, s.replies[0].cw5m, s.replies[1].cw1h, s.replies[1].cw5m) == (1000, 0, 0, 1000)
+
+
+def weights_store(tmp_path):
+    s = tmp_path / "store"
+    write(s / "C--x" / "wwww0001-0000.jsonl", [
+        title("a planner"), user(PROMPT, T(21)),
+        reply("w1", T(21, "10:00:00"), model="claude-opus-5-6", i=0, cw1h=1_000_000),
+        reply("w2", T(21, "10:00:01"), model="claude-sonnet-5-5", i=0, cw5m=1_000_000),
+        reply("w3", T(21, "10:00:02"), model="claude-opus-5-6", i=0, cr=1_000_000),
+        reply("w4", T(21, "10:00:03"), model="claude-haiku-4-5", i=1_000_000),
+        reply("w5", T(21, "10:00:04"), model="claude-opus-5-6", i=0, cw=1000),  # no mark
+    ])
+    return s
+
+
+def test_point1_a_model_with_no_known_weights_is_counted_apart_and_named(tmp_path, capsys):
+    s = weights_store(tmp_path)
+    out = run(capsys, "baseline", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    # opus one-hour 2.0 + sonnet five-minute 1.25 + opus read 0.05 + the unmarked 1000 at 1.25
+    assert "total inEq: 3.3M" in out
+    note = next(ln for ln in out.splitlines() if "weights unknown" in ln)
+    assert "haiku-4-5" in note and "replies=1" in note
+    mark = next(ln for ln in out.splitlines() if "no one-hour or five-minute mark" in ln)
+    assert "tokens=1000" in mark and "replies=1" in mark
+
+
+def test_point1_the_docstring_states_the_weights_and_the_unknown_model_rule():
+    doc = " ".join(usage.__doc__.split())
+    assert "one-hour cache write" in doc and "five-minute" in doc and "cache read" in doc
+    assert "counted apart" in doc and "named in the output" in doc
+
+
+def test_point2_the_old_weights_stay_on_one_option_and_every_report_names_its_weights(tmp_path, capsys):
+    s = weights_store(tmp_path)
+    w = ("--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    new = run(capsys, "baseline", *w)
+    old = run(capsys, "baseline", *w, "--weights", "old")
+    assert new.splitlines()[0].startswith("weights: new") and old.splitlines()[0].startswith("weights: old")
+    # old: 1.25 + 1.25 + 0.1 + haiku 1.0 + 0.00125 (every model is weighed, every write is 1.25)
+    assert "total inEq: 3.6M" in old
+    assert "weights unknown" not in old
+    for cmd in ("ledger", "startup", "tags", "split", "bands", "lives"):
+        assert run(capsys, cmd, *w).splitlines()[0].startswith("weights: new")
+        assert run(capsys, cmd, *w, "--weights", "old").splitlines()[0].startswith("weights: old")
+    f = str(s / "C--x" / "wwww0001-0000.jsonl")
+    for cmd in ("reads", "turns"):
+        assert run(capsys, cmd, f, "--weights", "old").splitlines()[0].startswith("weights: old")
+
+
+def test_point2_an_unknown_weights_name_is_refused(tmp_path):
+    s = weights_store(tmp_path)
+    with pytest.raises(SystemExit):
+        usage.main(["baseline", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21",
+                    "--weights", "middle"])
+
+
+# ---- #454 point 3: start-up, work and wind-down ------------------------------------------
+
+PLANNER_MD = "C:/x/.claude/memory/PLANNER.md"
+
+
+def split_records():
+    """Seven replies a minute apart (the last one 15 minutes later), the context
+    crossing 215,000 at the fourth: a read; a scratch write (the first act); a PR; a PR
+    comment at 220K; two state saves; a closing reply."""
+    return [
+        title("a planner"), user(PROMPT, T(21, "10:00:00")),
+        reply("r1", T(21, "10:00:00"), i=100_000, out=1, stop="tool_use",
+              calls=[("u1", "Read", {"file_path": PATH})]),
+        reply("r2", T(21, "10:01:00"), i=110_000, out=2, stop="tool_use",
+              calls=[("u2", "Write", {"file_path": "C:/x/builder-state/note.md"})]),
+        reply("r3", T(21, "10:02:00"), i=200_000, out=3, stop="tool_use",
+              calls=[("u3", "Bash", {"command": "gh pr create --title x"})]),
+        reply("r4", T(21, "10:03:00"), i=220_000, out=4, stop="tool_use",
+              calls=[("u4", "Bash", {"command": "gh issue comment 5 --body-file x"})]),
+        reply("r5", T(21, "10:04:00"), i=230_000, out=5, stop="tool_use",
+              calls=[("u5", "Edit", {"file_path": PLANNER_MD})]),
+        reply("r6", T(21, "10:05:00"), i=240_000, out=6, stop="tool_use",
+              calls=[("u6", "Bash", {"command": "git push origin state/the-role"})]),
+        reply("r7", T(21, "10:20:00"), i=240_000, out=7),
+    ]
+
+
+def split_session(tmp_path):
+    return stop_session(tmp_path, split_records())
+
+
+def test_point3_labels_by_the_first_act_the_alarm_and_the_last_run_of_saves(tmp_path):
+    s = split_session(tmp_path)
+    by_alarm, by_saves = usage.split_labels(s.counted(), 215_000)
+    assert by_alarm == ["start-up", "start-up", "work", "wind-down", "wind-down", "wind-down", "wind-down"]
+    assert by_saves == ["start-up", "start-up", "work", "work", "wind-down", "wind-down", "wind-down"]
+
+
+def test_point3_each_part_has_requests_active_minutes_output_and_cost(tmp_path):
+    s = split_session(tmp_path)
+    by_alarm, _ = usage.split_labels(s.counted(), 215_000)
+    t = usage.part_totals(s.counted(), by_alarm)
+    assert [(p, t[p]["n"], t[p]["min"], t[p]["out"]) for p in ("start-up", "work", "wind-down")] == [
+        ("start-up", 2, 1.0, 3), ("work", 1, 1.0, 3),
+        # the 15-minute wait before the last reply is not active time
+        ("wind-down", 4, 3.0, 22)]
+    assert t["start-up"]["cost"] == pytest.approx(100_000 + 5 + 110_000 + 10)
+
+
+def test_point3_the_split_subcommand_prints_both_wind_down_definitions(tmp_path, capsys):
+    s = tmp_path / "store"
+    write(s / "C--x" / "split0001-0000.jsonl", split_records())
+    out = run(capsys, "split", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    lines = out.splitlines()
+    a = next(k for k, ln in enumerate(lines) if "wind-down: from the alarm on" in ln)
+    b = next(k for k, ln in enumerate(lines) if "wind-down: the last run of state saves only" in ln)
+    assert "215000" in lines[a]
+    rows_a = [ln.split() for ln in lines[a + 2:a + 5]]
+    rows_b = [ln.split() for ln in lines[b + 2:b + 5]]
+    # part, requests, share, active minutes, share, output tokens, share, cost (k units), share
+    assert rows_a[0][:7] == ["start-up", "2", "29%", "1.0", "20%", "3", "11%"]
+    assert rows_a[2][:5] == ["wind-down", "4", "57%", "3.0", "60%"]
+    assert rows_b[1][:5] == ["work", "2", "29%", "2.0", "40%"]
+    assert rows_b[2][:5] == ["wind-down", "3", "43%", "2.0", "40%"]
+
+
+def test_point3_no_state_save_means_no_last_run_and_no_act_means_all_start_up(tmp_path):
+    s = stop_session(tmp_path, [
+        reply("a", T(21, "10:00:00"), i=100_000, stop="tool_use", calls=[("u1", "Read", {"file_path": PATH})]),
+        reply("b", T(21, "10:01:00"), i=100_000, stop="tool_use", calls=[("u2", "Bash", {"command": "ls -l"})]),
+        reply("c", T(21, "10:02:00"), i=100_000, stop="tool_use",
+              calls=[("u3", "Bash", {"command": "git commit -m x"})]),
+        reply("d", T(21, "10:03:00"), i=100_000),
+    ])
+    by_alarm, by_saves = usage.split_labels(s.counted(), 215_000)
+    assert by_alarm == by_saves == ["start-up", "start-up", "start-up", "work"]
+    quiet = stop_session(tmp_path, [reply("a", T(21), stop="tool_use",
+                                           calls=[("u1", "Read", {"file_path": PATH})]), reply("b", T(21))])
+    assert usage.split_labels(quiet.counted(), 215_000)[0] == ["start-up", "start-up"]
+
+
+def test_point3_a_compact_starts_a_new_stretch_with_its_own_three_parts(tmp_path):
+    s = stop_session(tmp_path, [
+        reply("a", T(21, "10:00:00"), stop="tool_use", calls=[("u1", "Read", {"file_path": PATH})]),
+        reply("b", T(21, "10:01:00"), stop="tool_use", calls=[("u2", "Write", {"file_path": PATH})]),
+        reply("c", T(21, "10:02:00"), stop="tool_use", calls=[("u3", "Write", {"file_path": PATH})]),
+        compact(T(21, "10:03:00")),
+        reply("d", T(21, "10:04:00"), stop="tool_use", calls=[("u4", "Read", {"file_path": PATH})]),
+        reply("e", T(21, "10:05:00"), stop="tool_use", calls=[("u5", "Write", {"file_path": PATH})]),
+        reply("f", T(21, "10:06:00"), stop="tool_use", calls=[("u6", "Write", {"file_path": PATH})]),
+    ])
+    st = usage.stretches(s)
+    assert [x.began for x in st] == ["new start", "compact typed"]
+    assert [x.ended for x in st] == ["compact typed", "end of file"]
+    assert [usage.split_labels(x.replies, 10**9)[0] for x in st] == [
+        ["start-up", "start-up", "work"], ["start-up", "start-up", "work"]]
+
+
+def test_point3_the_docstring_gives_both_definitions_of_wind_down():
+    doc = " ".join(usage.__doc__.split())
+    assert "start-up" in doc and "up to and including the first act" in doc
+    assert "from the alarm on" in doc and "last run of state saves" in doc
+    assert "active minutes" in doc
+
+
+# ---- #454 point 4: requests by context size ------------------------------------------------
+
+
+def test_point4_the_bands_have_their_edges_at_100k_215k_300k_and_360k():
+    assert usage.BAND_EDGES == (100_000, 215_000, 300_000, 360_000)
+    got = [usage.band_of(c) for c in (99_999, 100_000, 214_999, 215_000, 299_999, 300_000, 359_999, 360_000)]
+    assert got == ["<100k", "100-215k", "100-215k", "215-300k", "215-300k", "300-360k", "300-360k", ">=360k"]
+
+
+def test_point4_the_bands_subcommand_counts_requests_per_role(tmp_path, capsys):
+    s = tmp_path / "store"
+    ctxs = (99_999, 100_000, 214_999, 215_000, 299_999, 300_000, 359_999, 360_000)
+    write(s / "C--x" / "band0001-0000.jsonl", [title("a planner"), user(PROMPT, T(21))] + [
+        reply(f"b{k}", T(21, f"10:00:{k:02d}"), i=c - 7, cw=5, cr=2) for k, c in enumerate(ctxs)])
+    write(s / "C--x" / "band0002-0000.jsonl", [title("a manager"), user(PROMPT, T(21)),
+                                               reply("m1", T(21, "11:00:00"), i=50_000)])
+    out = run(capsys, "bands", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    planner = next(ln for ln in out.splitlines() if ln.startswith("planner"))
+    assert "requests=8" in planner
+    assert "<100k=1 100-215k=2 215-300k=2 300-360k=2 >=360k=1" in planner
+    manager = next(ln for ln in out.splitlines() if ln.startswith("manager"))
+    assert "requests=1" in manager and "<100k=1 100-215k=0" in manager
+
+
+# ---- #454 point 5: how each session life began and ended -----------------------------------
+
+
+def clear_cmd(ts):
+    return user("<command-name>/clear</command-name>\n<command-message>clear</command-message>", ts)
+
+
+def lives_store(tmp_path):
+    s = tmp_path / "store"
+    write(s / "C--x" / "life0001-0000.jsonl", [
+        title("the planner"), clear_cmd(T(21, "09:00:00")), reply("l1", T(21, "09:00:05")),
+        compact(T(21, "09:10:00"), trigger="manual"), summary(T(21, "09:10:01")),
+        reply("l2", T(21, "09:10:05")),
+        compact(T(21, "09:20:00"), trigger="auto"), reply("l3", T(21, "09:20:05"))])
+    write(s / "C--x" / "life0002-0000.jsonl", [
+        title("the manager"), user(PROMPT, T(21, "10:00:00")), reply("m1", T(21, "10:00:05")),
+        reply("m2", T(21, "10:01:00"))])
+    write(s / "C--x" / "life0003-0000.jsonl", [
+        title("the planner"), user(PROMPT, T(21, "13:00:00")), reply("p1", T(21, "13:00:05"))])
+    return s
+
+
+def test_point5_a_clear_a_compact_by_the_app_and_a_typed_compact_are_counted_apart(tmp_path, capsys):
+    s = lives_store(tmp_path)
+    out = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21T09:00", "--to", "2026-11-21T12:00")
+    lines = out.splitlines()
+    k = next(k for k, ln in enumerate(lines) if ln.startswith("== planner"))
+    assert "lives=3" in lines[k]
+    assert lines[k + 1].strip() == ("began: clear=1 compact-by-app=1 compact-typed=1 compact-other=0 "
+                                    "new-start=0")
+    assert lines[k + 2].strip() == ("ended: clear=0 compact-by-app=1 compact-typed=1 compact-other=0 "
+                                    "end-of-file=1")
+    k = next(k for k, ln in enumerate(lines) if ln.startswith("== manager"))
+    assert "lives=1" in lines[k] and "new-start=1" in lines[k + 1] and "end-of-file=1" in lines[k + 2]
+
+
+def test_point5_the_window_starts_and_ends_at_a_time_of_day(tmp_path, capsys):
+    s = lives_store(tmp_path)
+    whole = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    assert "== planner: lives=4" in whole  # the 13:00 file joins
+    mid = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21T09:30", "--to", "2026-11-21T10:30")
+    assert "== manager" in mid and "== planner" not in mid
+    # a bound is inclusive to the minute
+    edge = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21T10:00", "--to", "2026-11-21T10:00")
+    assert "== manager" in edge
+    for lo, hi in (("2026-11-21T25:00", "2026-11-22"), ("2026-11-21T10:00", "2026-11-21T09:59"),
+                   ("2026-11-21T1:00", "2026-11-22")):
+        with pytest.raises(SystemExit):
+            usage.main(["lives", "--store", str(s), "--from", lo, "--to", hi])
+
+
+def test_point5_a_clear_inside_a_file_ends_the_stretch_before_it(tmp_path):
+    s = stop_session(tmp_path, [
+        reply("a", T(21, "10:00:00")), clear_cmd(T(21, "10:01:00")), reply("b", T(21, "10:01:05"))])
+    st = usage.stretches(s)
+    assert [(x.began, x.ended) for x in st] == [("new start", "clear"), ("clear", "end of file")]
+    # a file quoting the command later in a longer text is not a clear
+    q = stop_session(tmp_path, [reply("a", T(21)), user("see <command-name>/clear</command-name> here", T(21)),
+                                reply("b", T(21))])
+    assert len(usage.stretches(q)) == 1
+
+
+def test_every_new_subcommand_prints_no_transcript_text(store, compact_store, capsys):
+    w = ["--from", "2026-11-01", "--to", "2026-11-30"]
+    for cmd in ("split", "bands", "lives"):
+        run(capsys, cmd, "--store", str(store), *w)
+        run(capsys, cmd, "--store", str(compact_store), *w)
