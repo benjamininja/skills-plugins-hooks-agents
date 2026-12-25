@@ -10,17 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, in the morning, at the first work of the day.
+Last state-back: 2026-12-25, 13:50 UTC, the prep for a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-25, about 13:00 UTC, by session 2d513766-3724-499d-889b-9b1c75f29791 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Ben
-reset this planner and both tools managers himself this morning; no reset was made by the planner.
-Compacts since the last clear: 0. The last accuracy pass over the whole block was made on 2026-12-24.
-Since then only the items that moved were read again. The block is 145 lines and 10609 bytes (budget 300 / 18,000).
+2026-12-25, 13:50 UTC, by session 2d513766-3724-499d-889b-9b1c75f29791 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about
+285,000 tokens. Compacts since the last clear: 0. Ben reset this planner and the tools managers himself this
+morning. Read again today: items 1, 2 and 11, Waiting, and what was decided today. The rest was last checked
+in the accuracy pass of 2026-12-24. The block is 147 lines and 10791 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -28,14 +28,13 @@ Since then only the items that moved were read again. The block is 145 lines and
 
 1. **#404's text PR, "Competence first".** #405 is the tools side's focal point (Ben) and is decided
    (#405 issuecomment-8044464758). The plan gate has passed (#404 issuecomment-8044465270). All that
-   the PR holds is in one list: #404 issuecomment-8044863419. **In work since 2026-12-25:** a subagent
-   drafts the text on the branch `docs/competence-first-404`, uncommitted. **Next:** read its report and its
-   table of moved text, rule its open decisions, commit and push. Then the exam of old start against new,
-   one document review, and Ben's merge word.
-   The exam is written (24 questions, by an agent that did not see the draft); it stays off GitHub because of
-   its answer key, and the private note names its place. Its four contradictions in today's text are checked
-   in the draft: who works the owner-queue tickets, a read of `main` or a wait, the message before a re-proof,
-   and that a prepared planner still resets a manager.
+   the PR holds is in one list: #404 issuecomment-8044863419. **The first draft is on the branch**
+   `docs/competence-first-404` (`726ed46`), not reviewed, no PR yet. Its report, the planner's rulings and the
+   five next steps: #404 issuecomment-8067882541. **Next:** a fresh reader compares old and new rule by rule,
+   without that list; then the catalog, the security review and the PR; the exam, one document review, Ben's
+   merge word. The exam (24 questions) stays off GitHub because of its answer key: the private note, item 6,
+   names its place. Its open point for the draft: who works the owner-queue tickets (or leave it to item 7).
+   Work in the worktree `competence-404` by path, never by `cd`: the app moves the session with it.
 2. **#443, part two.** Part one is merged (PR #450, `28391c8`). **The live run did not take place on
    2026-12-25:** Ben typed the start lines (#407 issuecomment-8066704370). It is now this planner's next
    reset of either tools manager: the mod keeps the events of that chat's first turn (events/<session id>.json
@@ -49,7 +48,8 @@ Since then only the items that moved were read again. The block is 145 lines and
    #203, #192, #191 (#433 issuecomment-8035614730). #192's first step needs `code.claude.com`, which the
    builders' settings do not allow: the planner reads those pages and puts the matching rules in the
    brief. All three cite ADR-0018 and take #190's leftovers (issues/190 issuecomment-7244329463).
-4. **The save script's ticket** (medium, a builder): what it does is in #404 issuecomment-8044465270.
+4. **The save script's ticket** (medium, a builder): what it does is in #404 issuecomment-8044465270. And a
+   small one: the alarm's own lines name the save file (#404 issuecomment-8067882541, step 3).
 5. **#400, two rulings:** what the builder half still needs, with a hook cancelled at a builder's start
    (issuecomment-8044052298), and why 7 of 122 sessions past the limit got no alarm (#405
    issuecomment-8042657727).
@@ -97,13 +97,15 @@ Since then only the items that moved were read again. The block is 145 lines and
 
 ### Waiting
 
-- **On Ben:** his answer on #456, whether to plan an inbox that empties itself (asked in this chat on 2026-12-25,
-  issues/456 issuecomment-8067599897). The merge words on PR #453 and PR #442 come from the tools manager,
+- **On Ben:** his answer on #456, whether to plan the inbox with no manager. He asked who cleans it and what a clear
+  right after reading does; both are answered there (issuecomment-8067599897, issuecomment-8067795236). Ask again
+  by button, once. The merge words on PR #453 and PR #442 come from the tools manager,
   the second when its re-check and re-proof are done.
-- **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`; and #454 (medium, `tools/usage.py`),
-  with Ben's go of 2026-12-25 (issues/454 issuecomment-8066918298), to be dispatched. **On the queue manager:** #411, then #229 with
-  #455 on the approved brief (issues/455 issuecomment-8067690809).
-- **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`.
+- **On the tools manager:** PR #442 (#289): its review is closed, the full comparison run was still going, then it asks
+  Ben for the merge word. And #454 (`tools/usage.py`), with its builder.
+- **On the queue manager:** #411, then #229 with #455 on one brief (issues/455 issuecomment-8067690809; the card
+  names first, issuecomment-8067884588).
+- No subagent of this planner is running.
 
 ### Peers
 
