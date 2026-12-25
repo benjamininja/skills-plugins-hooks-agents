@@ -148,9 +148,9 @@ quote, as one the pane's own record holds is the owner's comment. The
 `Time:` line is the press time: a request that was held is not a
 repeat. The receiving session reads the entry's notes and the ticket's
 comments first, works the entry through with the owner in pop-ups, and
-ends on one final question alone in its call, single-select, headed
-with the entry's place (`d2`). The pane stages that answer; it is the
-owner's only once the owner presses Submit, as for any press (tools
+ends on one final question alone in its call, single-select, under the
+header that the mod's prompt gives, copied exactly. The pane stages that
+answer; it is the owner's only once the owner presses Submit, as for any press (tools
 ADR-0014).
 
 Every message the pane sends to a chat carries a `Time:` line. A
