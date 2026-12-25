@@ -8,14 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-25, about 09:03 local time, by session
-5df3c3ca-33e4-4ac3-80e4-010a17fc5f05, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
-for a clear,** at about 305K tokens. Compacts since the last clear: 0. **Ben typed
+2026-12-25, about 09:12 local time, by session
+1acb8949-e6ee-4311-b9a5-b8d06e027475, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,
+not prepared.** Compacts since the last clear: 0. **Ben typed
 `session-dispatch` in this chat on 2026-12-25,** after his clear at about
-06:47, and has not taken it back; it carried over the planner's reset of that
-morning, and carries over another. After any other clear he types it again. One
-queue entry names this session (Waiting): the next start re-keys it.
+09:05, and it carries over a reset by the planner. After any other clear he
+types it again. One queue entry names this session (Waiting), re-keyed.
 
 Sizes of this block: 135 lines and 6980 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
@@ -60,7 +59,7 @@ one line before a merge or a closeout pull.
 ### Waiting
 
 - On Ben in the queue: "Start the threat-model reminder twice by hand (#203)",
-  Session 5df3c3ca-33e4-4ac3-80e4-010a17fc5f05. When it is ticked: read both
+  Session 1acb8949-e6ee-4311-b9a5-b8d06e027475. When it is ticked: read both
   runs, post them on #203 and close it.
 - On the two builders: their messages (Next 2, 3).
 - On the planner, by its own message for the next working day: what #400's
