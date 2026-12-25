@@ -86,6 +86,7 @@ function world(on: On) {
   on('turn.complete', () => ({ text: '' }))
   on('session.measure', ($$, e) => ({ changed: e.changed }))
   on('classic.SessionStart', () => ({}))
+  on('classic.UserPromptSubmit', () => ({}))
   on('prompt.submit', ($$, e) => {
     if (e.text !== FIRST) sent.push(e.text)
 
@@ -919,7 +920,7 @@ test('#455: Prepare on this busy session waits for the end of its turn, then sen
   await end($, 't1')
   expect(w.sent).toHaveLength(1)
   expect(w.sent[0]).toContain('for a clear')
-  await read($)
+  await ui.press({ key: 'refresh' })
   expect(w.sent).toHaveLength(1)
   await ui.unmount()
 })

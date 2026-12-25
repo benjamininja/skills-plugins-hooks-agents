@@ -135,8 +135,24 @@ export type OwnerSeen = 'busy' | 'idle' | 'stopped' | 'closed'
 export type OwnerSession = {
   id: string
   role: string
+  /** The title the app gave, or with none the project and the state branch. */
   name: string
   seen: OwnerSeen
+  /** The queue file of the session's project; none when the record names none. */
+  project?: string
+  /** The project's name as its group is headed with. */
+  group?: string
+  /** The context in tokens; left out when the record has none (not zero). */
+  tokens?: number
+  /** When the last turn ended, as `YYYY-MM-DD HH:MM`; left out before the first. */
+  turnEnd?: string
+  /**
+   * The last check-in (the heartbeat), to the minute, so the roster changes at
+   * most once a minute for it and not at every read.
+   */
+  checkIn: string
+  /** Why it is due to prepare, worked out at the read; a mark only, nothing is sent. */
+  due?: 'context' | 'idle'
   /** The start line's file, when it holds text. */
   prompt?: {
     path: string
@@ -182,6 +198,10 @@ declare module 'claude-code' {
       writing: string[]
       /** Counts the key presses in a comment box, to redraw what was typed. */
       strokes: number
+      /** The project filter: `all`, or a queue file's path. Starts on `all`. */
+      filter: string
+      /** The page drawn: the queue, or the Start lines. Starts on the queue. */
+      page: 'queue' | 'lines'
     }
   }
 }

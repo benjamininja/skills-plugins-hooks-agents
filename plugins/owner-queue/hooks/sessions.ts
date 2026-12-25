@@ -65,8 +65,19 @@ export type SessionRecord = {
   movedAt?: number
 }
 
-/** A prep request the pane writes, `requests/<id>.json`. Only the pane writes it. */
-export type PrepRequest = { at: number }
+/**
+ * A prep request the pane writes, `requests/<id>.json`. Only the pane writes
+ * it. End of Day writes its time alone, as 0.17.0 did; Prepare (0.18.0) adds
+ * `why: 'prepare'`, a fixed key and never free text: the mod chooses the words.
+ */
+export type PrepRequest = { at: number; why?: 'prepare' }
+
+/**
+ * The context size at which a card is marked as due to prepare (session-rules,
+ * "A role session's clear boundary"). A mark only: nothing is sent at this size
+ * (#395), and when a prep is sent by itself does not change.
+ */
+export const CONTEXT_DUE = 300000
 
 /** The kind a text names: exactly one of the three words, whole. None, or two, is no kind. */
 export function kindOf(text: string | undefined): Kind | undefined {
@@ -79,9 +90,15 @@ export function kindOf(text: string | undefined): Kind | undefined {
   return found.size === 1 ? [...found][0] : undefined
 }
 
-/** The frame a message from another session arrives in, before its own text. */
+/**
+ * The frame a message from another session arrives in, before its own text:
+ * the heading and the `cross-session-message` tag, each optional (#443). The
+ * engine hands the mod the tag without the heading, and adds the heading only
+ * when it writes the transcript's row. Both are matched at the start only, so
+ * a text that mentions the tag further on is not framed.
+ */
 const PEER =
-  /^\s*Another Claude session sent a message:\s*(?:<cross-session-message[^>]*>\s*)?/i
+  /^\s*(?:Another Claude session sent a message:\s*)?(?:<cross-session-message[^>]*>\s*)?/i
 
 /**
  * A role's start line, when the text is one: it begins `Act as the` (inside a
@@ -220,7 +237,56 @@ export function instruction(why: string, path: string): string {
 export const WHY = {
   idle: () => `idle ${IDLE_MS / 60000} minutes`,
   request: () => 'End of Day, asked by the owner',
+  // The prep for a clear: session-rules plans no compact, and one stays on the
+  // owner's explicit ask.
+  prepare: () => 'Prepare, asked by the owner from the Start lines page: the prep for a clear',
 } as const
+
+/** The reason a prep request carries: End of Day's words unless it says `prepare`. */
+export function whyOf(asked: Partial<PrepRequest> | undefined): string {
+  return asked?.why === 'prepare' ? WHY.prepare() : WHY.request()
+}
+
+/** A number with a comma between its thousands, whatever the machine's locale. */
+export function thousands(n: number): string {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+}
+
+/**
+ * The name a card is drawn under. A title the app gave stays as it is. With no
+ * title the record's name is still its kind, and the bare kind tells nothing:
+ * the card shows the project and the state branch (the role's own name when it
+ * names no branch), as #455 asks.
+ */
+export function cardName(
+  one: Pick<SessionRecord, 'name' | 'kind' | 'role' | 'branch'>,
+  project: string | undefined,
+): string {
+  const name = one.name.trim()
+  if (name !== '' && name.toLowerCase() !== one.kind) return name
+
+  return [project, one.branch ?? one.role].filter(Boolean).join(', ')
+}
+
+/**
+ * Why a running session is due to prepare, or undefined: 300,000 tokens or
+ * more, or idle for `IDLE_MS` after a turn, with no fresh start line. Worked
+ * out at each read from the clock, so the card changes once, when it flips.
+ * A mark only: `tend` decides when a prep is sent, and that is unchanged.
+ */
+export function dueOf(
+  one: SessionRecord,
+  now: number,
+  isPromptFresh: boolean,
+): 'context' | 'idle' | undefined {
+  const seen = seenOf(one, now)
+  if (seen === undefined || isDown(seen) || isPromptFresh) return undefined
+  if (one.tokens >= CONTEXT_DUE) return 'context'
+  if (one.state === 'idle' && one.turnEnd > 0 && now - one.turnEnd >= IDLE_MS)
+    return 'idle'
+
+  return undefined
+}
 
 /** The word the pane draws for a session's state. */
 export function wordOf(seen: OwnerSeen): string {
