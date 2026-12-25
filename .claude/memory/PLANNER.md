@@ -20,8 +20,8 @@ Last state-back: 2026-12-25, 14:24 UTC, the prep for a clear.
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about
 315,000 tokens. Compacts since the last clear: 0. tools-builder-manager was reset by this planner at about
 14:23 UTC; tools-owner-queue-manager is at work, at about 250,000 tokens at 14:16 UTC. Read again today:
-items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The block is 154 lines and
-11499 bytes (budget 300 / 18,000).
+items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The block is 153 lines and
+11588 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -30,7 +30,9 @@ items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24
 0. **First, a ruling that a builder waits for:** PR #458, a header of its own for each request, for example
    "d1 k3f", or another way (the queue manager's question, findings and advice: pull/458
    issuecomment-8068476438). It changes the words of the final question, which ADR-0014 fixes (`d2`, `a1`):
-   weigh whether that is Ben's to decide. Then **#461** (unset): its tier and place; it can ride with the
+   weigh whether that is Ben's to decide. **Then the read of PR #462** (#203, Green at `a3a7359`): "no breach" or
+   "plan breach"; Ben's merge word is asked after it. Then the open point of #454, whose PR #457 has merged: what
+   counts as the last run of state saves (pull/457 issuecomment-8068631494). Then **#461** (unset): its tier and place; it can ride with the
    private note's item 7. Then look whether tools-builder-manager's sent start line gave it its role (#443).
    **Then two buttons for Ben** (he raised both today). (a) The label `waits:planner`, for sessions that
    wait for a planner: into #404's text PR (the planner's advice), or not; facts and proposal: issues/456
@@ -104,8 +106,7 @@ items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24
 ### Waiting
 
 - **On Ben:** the two buttons of item 0, not asked yet. The merge words come from the managers.
-- **On the tools manager:** #454 (`tools/usage.py`, PR #457), back with its builder. Then #203, and #459 (the
-  save script, medium) on Ben's go.
+- **On the tools manager:** #459 (the save script, medium) on Ben's go. #454 is merged, #203 is PR #462.
 - **On the queue manager:** #411 (PR #458, re-check running at `fa00023`; read by this planner at `feffb8e`: no breach,
   pull/458 issuecomment-8068213554; a second read only if the round goes past F1 to F5), then #229 with #455 on one brief (issues/455 issuecomment-8067690809; the card
   names first, issuecomment-8067884588).
@@ -128,8 +129,6 @@ across a clear; the other managers are in the app's session list.
 - **From 2026-12-26:** the count that the private note names.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
-- **Before 2027-01-04:** #454 merged (`tools/usage.py`: the weights and the split). Without it the counts below
-  can't be compared.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
   count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405
   issuecomment-8036603942); the trial of #300 with Ben's button (its list: issues/436
