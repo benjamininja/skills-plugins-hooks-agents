@@ -45,7 +45,7 @@ All of these hold, or there is no dispatch:
   such tier keeps the owner's word for every dispatch;
 - the brief is written to a file and holds no double quote;
 - a brief whose work changes the project's list of packages says
-  `venv: full` (`session-rules`, "A brief"). One that says anything
+  `venv: full` (`session-rules`, `references/ticket.md`). One that says anything
   else goes back to the planner;
 - the project's `.claude/dispatch.json` exists, and the project is on
   the owner's list (`<user profile>/.claude/dispatch-projects.json`).

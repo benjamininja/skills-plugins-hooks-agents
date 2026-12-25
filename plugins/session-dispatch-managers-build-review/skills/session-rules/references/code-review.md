@@ -30,7 +30,7 @@ Budgets, in lines and bytes of the committed file (tools #390, #404): a
 project rules file 320 / 20,000; a role file 250 / 14,000; the `SKILL.md`
 of `session-rules` 550 / 29,000, and each file under its `references/` 200
 / 10,000. A PR that takes one past its budget trims as much as it adds.
-Whoever opens the PR counts first, and the reviewer checks it.
+Whoever opens the PR counts, and the manager recounts at re-proof.
 
 ## Effort
 

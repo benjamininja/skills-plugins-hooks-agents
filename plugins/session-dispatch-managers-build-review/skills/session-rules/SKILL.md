@@ -233,8 +233,9 @@ No compact is planned.
   touches no file and does no work, except that a prepared planner still
   resets a manager that asks. Only the owner's own words reopen it. A
   sender that knows the session is prepared puts what it has on the ticket
-  at once, where the next start reads it. A hand-over asks the owner nothing but the clear:
-  an open question waits in the state file or the queue.
+  at once, where the next start reads it. A hand-over asks the owner
+  nothing but the clear: an open question waits in the state file or the
+  queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. No
@@ -260,9 +261,9 @@ it before it resets, a manager in its first turn after a reset.
   `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
 - the owner ends the day, or will be away for more than about an hour:
-  the prep before, with the accuracy pass of `references/save.md` in it,
-  the clear or the reset on return. A manager left unprepared prepares
-  first; any other starts from the pushed state.
+  the prep before, the clear or the reset on return. At the end of the day
+  the prep holds the accuracy pass of `references/save.md`. A manager left
+  unprepared prepares first; any other starts from the pushed state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
 record, state-back, flush memory, hand over. A session that has not read
@@ -423,7 +424,8 @@ file names that message.
 - **Several items for one session go in one message.**
 - **A role session that stands still until a planner answers** also sets
   the label `waits:planner` on the ticket or PR that holds the ask (tools
-  #456). The planner answers there and takes the label off.
+  #456). The planner answers there and takes the label off. A role whose
+  file bars it from labels only sends its message.
 - **No reply to a report that asks nothing.** A session answers a
   message only when the message asks something, when the report is
   wrong against the record, or when its own next step changes what the

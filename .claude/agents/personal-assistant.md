@@ -121,7 +121,8 @@ here. What only this role needs:
 - **The weekly sweep**, on the owner's standing word (tools #390, #396).
   Once a week, by a due date in your state file, measure read-only:
   each project's core files against the budgets in `session-rules`
-  (`references/save.md`, "Budgets and the self-heal"); each role's
+  (`references/save.md`, "Budgets and the self-heal", for state files, and
+  `references/code-review.md`, "The size of rule text"); each role's
   start-up baseline, from its Saved line and from
   `tools/usage.py startup`, with the week's trend; each role over the
   ceiling of 90,000 tokens at its first reply, named; the file that grew

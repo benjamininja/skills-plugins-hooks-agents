@@ -24,9 +24,11 @@ session's clear boundary". A builder's save is in `references/builder.md`.
 5. **Hand over, last.** A manager ends its own background commands and
    sends its planner one line: prepared, with the pushed head. One whose
    run must finish leaves it running and says so in Saved and in that
-   line: its reset comes when the run has ended. Then every
-   role session, a manager too, gives the owner what to type, in one
-   message in its chat, each in a code block of its own: `/clear`; the
+   line. The run's end wakes it: it puts the result on the run's ticket
+   and sends its planner one line more, that the run has ended. The reset
+   comes after that line. After the prepared line every role session, a
+   manager too, gives the owner what to type, in one message in its chat,
+   each in a code block of its own: `/clear`; the
    state file's full path on this machine; the role's start line, a
    manager's with the stop text; and last a manager's `session-dispatch`
    command. Only on the owner's ask does the whole `/compact` line replace

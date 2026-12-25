@@ -18,7 +18,7 @@ is closed to a role that needs more.
 | "The manager" | no | at its start | no |
 | "Before a dispatch" | before it orders the work, or sets or lifts a hold | before a dispatch | no |
 | "Green means all of" | before a brief, a merge question or a ruling on a check | before a re-proof | at its start |
-| "The table of checks" | the same, and at its sweep | before a re-proof | no |
+| "The table of checks" | the same, and at its sweep | before a re-proof | before it opens its PR |
 | "Re-proof and merge, in this project" | before a merge question | before a re-proof or a merge | no |
 | "Closeout pulls, in this project" | no | before a closeout, and before a dispatch when the main checkout is behind | no |
 

@@ -50,7 +50,8 @@ Two things stop a reset, and both are looked for first:
   chat to leave, or the owner types the lines there.
 - **A background run of the manager must finish.** The clear by tool stops
   it; a `/clear` that the owner types does not. A manager that says so in
-  Saved and in its line is reset when the run has ended.
+  Saved and in its line is reset after its second line, that the run has
+  ended.
 
 ## The owner's `session-dispatch` word
 
