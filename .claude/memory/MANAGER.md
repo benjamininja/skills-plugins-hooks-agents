@@ -17,12 +17,12 @@ not prepared.** Compacts since the last clear: 0. **Ben typed
 Peers; after any other clear he types it again. No queue entry names this
 session.
 
-Sizes of this block: 159 lines and 8562 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 33038 bytes.
+Sizes of this block: 128 lines and 6652 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 31128 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `28391c8`
-(PR #450, the lane's), and CI on `main` passed there (run 51668260464). The hand-over is
-recorded (issues/228 issuecomment-7017901725).
+`origin/main`, the main checkout and the live clone are level at `d036006`
+(PR #453, this manager's state). The hand-over is recorded (issues/228
+issuecomment-7017901725).
 
 ### Next
 
@@ -36,27 +36,20 @@ one line before a merge or a closeout pull.
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
    tools-owner-queue-manager get it by message. Done on 2026-12-25.
-2. **PR #442** (#289 step 2, high, by t289-starts): F9 is answered, `F9 fixed
-   at a461042`; **the head is `17e4031`**, CI is green there and the merge
-   state is `CLEAN` (read 2026-12-25). **At re-proof.** Left, in order:
-   (a) the hygiene hook at the head; (b) the manager's own times on 40 lines
-   with a dash in each against the old hook, and a fresh reviewer on the diff
-   since `462e826`; (c) the whole test file with the option, in 8 shards
-   started together, in the detached worktree `reproof-442` at the head:
-   `TEST_SHARD_COUNT=8 TEST_SHARD_INDEX=<0 to 7> env -C <reproof-442>
-   <main checkout>/.venv/Scripts/python.exe -m pytest -q
-   tests/test_git_guardrails.py --guard-baseline 742f659` (29 minutes at
-   `462e826`, with no difference, pull/442 issuecomment-8047388893); (d) the
-   re-proof comment, Ben's merge word by button, both pulls with the notices (a
-   hook changes), and `reproof-442` removed.
-3. **This manager's state PR,** from its state branch to `main`; it empties
-   Decided. PR #453 is open. It was asked for on 2026-12-24 and got no answer
-   before the clear; it is asked again at its new head. The branch and its
-   worktree stay.
+2. **PR #442** (#289 step 2, high, by t289-starts), head `17e4031`: CI green,
+   `CLEAN`, the hygiene hook passed, F9 and F12 closed with no blocking finding
+   open (pull/442 issuecomment-8067077652). Left: the result of the full
+   comparison run (In flight), the re-proof comment, Ben's merge word by
+   button, both pulls with the notices (a hook changes), the closeout of
+   t289-starts, `reproof-442` removed, and one ticket, `Tier: unset`, for F13
+   and F14.
+3. **PR of t454-usage** (#454, medium): re-proof when it reports green. The run
+   over the real transcript store, 2026-12-21 to 2026-12-24, is this manager's,
+   against the figures in the ticket's Done line. Two paths under `tools/` and
+   `tests/`, so it merges on Green alone.
 4. **#203** (low), then **#192** (medium): the planner's briefs are still to
    come (issues/433 issuecomment-8035614730; neither ticket has changed since
    2026-11-29). #203 may go under the trial of #300; #192 needs Ben's go.
-   Nothing new is dispatched on 2026-12-24.
 5. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
@@ -64,9 +57,9 @@ one line before a merge or a closeout pull.
 
 ### Waiting
 
-- On Ben in the queue: nothing. It is empty (read 2026-12-24, 21:12 UTC).
-- On Ben, once asked: the merge word for PR #442 and for this manager's state
-  PR (Next 2 and 3).
+- On Ben in the queue: nothing. It is empty (read 2026-12-25).
+- On Ben, once asked: the merge word for PR #442 (Next 2).
+- On the builder t454-usage: its message (Next 3).
 - On the planner, by its own message for the next working day: what #400's
   builder half still needs and the `skill-catalog-health` check that is
   cancelled when a builder starts (issues/400 issuecomment-8044052298), and
@@ -85,15 +78,17 @@ one line before a merge or a closeout pull.
 - **t289-starts,** #289, high, branch `worktree-t289-starts`, session
   ffad768a-fb5b-4209-b5f0-2ed7b5d80760: ended its turn on 2026-12-24, 23:28 UTC,
   with F9 answered; it waits for the re-proof of PR #442.
-- No reviewer, no test run and no background command of this manager is
-  running.
+- **t454-usage,** #454, medium, branch `worktree-t454-usage`, session
+  4013ca89-3e46-4250-9992-fa8e6cf83cc3: at work since 2026-12-25, about 07:15.
+- A background run of this manager: the whole of `tests/test_git_guardrails.py`
+  with `--guard-baseline 742f659` at `17e4031`, 8 shards at once, in
+  `reproof-442`. It reports in this chat when it ends. If it is lost, it is run
+  again: `TEST_SHARD_COUNT=8 TEST_SHARD_INDEX=<0 to 7> env -C <reproof-442>
+  <main checkout>/.venv/Scripts/python.exe -m pytest -q
+  tests/test_git_guardrails.py --guard-baseline 742f659`, about 30 minutes.
 
-Open PRs: #442, and #453, this manager's state PR.
-Worktrees: the three state branches, `lanes-401` (the planner's),
-`t289-starts` and `reproof-442` (this
-manager's, detached at `57a0d75`, for Next 2). The last sweep was after PR
-#451: two branches on GitHub deleted, none loose (issues/449
-issuecomment-8046406423).
+Open PRs: #442. Worktrees of this manager: its state branch, `t289-starts`,
+`t454-usage` and `reproof-442` (detached at `17e4031`).
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
 #353, #420, #368, #434, #425, #436 and #449, all merged. **One counts as gone
@@ -133,37 +128,26 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
-- **Merged on Ben's word by button here,** each with its record on the PR.
-  2026-12-24: #452, #451, #445, #446, #444, #441, #437, #435, #428, #424.
-  2026-12-23: #421, #422, #414, #419, #412, #418, #409, #406, #399, #397,
-  #383. 2026-12-21: #394, #387, #386, #381, #377. On Green alone: #408.
-- 2026-12-24: go on in this chat without a clear, #449 first, then PR #442,
-  nothing else new that day (issues/449 issuecomment-8044777547).
-- 2026-12-24: the automatic compact is 500,000 for Opus 5.6 and 400,000 for
-  every other model, set by his own hand (issues/449
-  issuecomment-8046287883). It replaces the figures of the days before.
-- 2026-12-24: clears only, no planned compact; claims are verified, not
-  assumed (issues/405 issuecomment-8037098998). A daily review of every
-  role's packet, for truth as well as size (issues/427
-  issuecomment-8037100247).
-- 2026-12-24, in the pane: no new allow rule for a builder's restore; a brief
-  asks for new tests first, seen to fail (issues/443
-  issuecomment-8045874709). #289's bash probe script stays refused (issues/289
-  issuecomment-8034175402).
-- 2026-12-23: the go for #289's step 2 (issues/289 issuecomment-8005499047).
-  #388's five skills start on their own as designed and write a file only when
-  asked (issues/388 issuecomment-8000049501). In the pane: #400's Node script
-  stays refused.
-- The branch sweep runs without asking, here and on GitHub (issues/378
-  issuecomment-7992572492; the first GitHub sweep is on #389).
-- 2026-11-29: `tools/board.py` stays refused to builders, and live board tests
-  stay with the manager (issues/365 issuecomment-7258856763). Builders stay
-  refused `git config user.email` (#340). The `web-fetch` subagent is an
-  allowed route under two conditions (issues/359 issuecomment-7258054000).
-  #363's brief line and stop check, in order (issues/363
-  issuecomment-7258333936).
+- 2026-12-25: PR #453 merged at `ebdacbe` on Ben's word by button here.
+- 2026-12-25: the go for #454, by button here (issues/454
+  issuecomment-8067147026).
 
 ## Reference
+
+### Ben's answers that still stand
+
+- Clears only, no planned compact (issues/405 issuecomment-8037098998). The
+  automatic compact is his number (issues/449 issuecomment-8046287883).
+- The branch sweep runs without asking, here and on GitHub (issues/378
+  issuecomment-7992572492).
+- Refused to builders: `tools/board.py`, whose live tests stay with the manager
+  (issues/365 issuecomment-7258856763); `git config user.email` (#340); a new
+  allow rule for a restore (issues/443 issuecomment-8045874709); #289's bash
+  probe script (issues/289 issuecomment-8034175402); #400's Node script.
+- The `web-fetch` subagent is an allowed route under two conditions (issues/359
+  issuecomment-7258054000).
+- #388's five skills start on their own and write a file only when asked
+  (issues/388 issuecomment-8000049501).
 
 ### Dispatch, as proven
 
