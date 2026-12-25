@@ -204,9 +204,8 @@ session_kind() {
   [[ -n "$data" ]] || return 1
   # One grep finds the lines that hold a marker (the first 20 of them); a line
   # is judged with each marker it holds. A grep that is missing or fails finds
-  # no role.
-  # -b puts each line's byte offset in front of it; a line that starts past
-  # HEAD_BYTES is not part of the head.
+  # no role. -b puts each line's byte offset in front of it; a line that starts
+  # past HEAD_BYTES is not part of the head.
   while IFS= read -r line; do
     (( ${line%%:*} < HEAD_BYTES )) || break
     line=${line#*:}
