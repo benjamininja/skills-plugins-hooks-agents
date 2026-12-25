@@ -167,8 +167,8 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 #  - builder: the agent record near the top names BUILDER_AGENT. A string of
 #    that shape inside a message arrives with its quotes escaped, so only a
 #    real record matches.
-# Each place a phrase occurs is checked with the whole of its line, and the
-# first 20 are enough.
+# Each line that holds a phrase is checked as a whole, and the first 20 such
+# lines are enough.
 PEER_MARKER='Another Claude session sent a message:'
 re_peer='Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
 QUEUE_LINE='{"type":"queue-operation","operation":"enqueue"'
@@ -196,28 +196,28 @@ role_line() {
   fi
 }
 session_kind() {
-  local data rest marker before after line_start line_end line n=0
+  local data marker line
   KIND=''
   # The start of the file is read by bash itself (a read at the end of the file
   # returns non-zero with the data already in place).
   IFS= read -r -N "$HEAD_BYTES" data <"$TRANSCRIPT"
   [[ -n "$data" ]] || return 1
-  for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
-    rest=$data
-    while [[ $rest == *"$marker"* ]] && (( n++ < 20 )); do
-      before=${rest%%"$marker"*}
-      after=${rest:${#before}+${#marker}}
-      line_start=${before%$'\n'*}
-      [[ $line_start == "$before" ]] || line_start=${before:${#line_start}+1}
-      line_end=${after%%$'\n'*}
-      line=$line_start$marker$line_end
+  # One grep finds the lines that hold a marker (the first 20 of them); a line
+  # is judged with each marker it holds. A grep that is missing or fails finds
+  # no role.
+  # -b puts each line's byte offset in front of it; a line that starts past
+  # HEAD_BYTES is not part of the head.
+  while IFS= read -r line; do
+    (( ${line%%:*} < HEAD_BYTES )) || break
+    line=${line#*:}
+    for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
+      [[ $line == *"$marker"* ]] || continue
       if role_line "$line" "$marker"; then
         KIND=role
         return 0
       fi
-      rest=$after
     done
-  done
+  done < <(grep -a -b -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER" -- "$TRANSCRIPT")
   if [[ $data == *'"agentSetting":"'"$BUILDER_AGENT"'"'* ]]; then
     KIND=builder
     return 0
