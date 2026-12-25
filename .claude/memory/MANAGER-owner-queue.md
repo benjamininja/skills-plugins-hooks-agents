@@ -34,42 +34,44 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 13:14 UTC, by session b94b0d2b-328a-40c9-8147-dd8d383e3671, named
-**tools-owner-queue-manager**. A save in the middle of work: **not prepared** for a
-clear. Compacts since the last clear: 0.
+2026-12-25, 13:27 UTC, by session b94b0d2b-328a-40c9-8147-dd8d383e3671, named
+**tools-owner-queue-manager**. **Prepared** for its clear, on Ben's ask. Compacts
+since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
 typed. The mod's start line file holds that line whole.
-Sizes: this block 118 lines, 6144 bytes (budget 300 / 18,000); the
-read list 30620 bytes with it.
+Sizes: this block 119 lines, 6164 bytes (budget 300 / 18,000); the
+read list 30640 bytes with it.
 
-At this save `main`, the main checkout and the live clone stand at `28391c8`, and
-CI on it passed. `closeout.py --list`: no commit of its own 1, open PR 3, locked 1,
-refused for another reason 3, every other count 0; loose branches, every count 0.
+At this save `main` stands at `d036006` (PR #453, a state file). The main checkout and
+the live clone were at `28391c8` when last read: before the next dispatch, read both and
+make the closeout pull if it is still owed.
 
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
 issuecomment-8066855403, issuecomment-8067181641).
 
-1. **#411** (medium): its builder runs since 2026-12-25, on Ben's button of that day
-   (issues/411 issuecomment-8066855506). Next action, when it reports its PR green: the
-   planner's read, one review pass, the re-proof with `tools/reproof.py`, then Ben's
-   merge word.
-2. **#229 and #455,** the pane's project filter and the Start lines page, right after
-   #411 by Ben's button of 2026-12-25 (issues/407 issuecomment-8067181641). #455 has no
-   tier yet, and both need a brief. Next action: the planner's tier and brief, then
+1. **#443's live run, in the first turn after this clear.** If the start line stood in a
+   `cross-session-message` tag, that turn is the case: read
+   `events/<this session's id>.json` in the mod's folder of the live clone, check the
+   claim, and post both on #443 (steps: issues/443 issuecomment-8046806262). If Ben
+   typed the line, it is not, and the run waits for the planner's next reset of a tools
+   manager (issues/443 issuecomment-8066855598).
+2. **#411** (medium): its builder runs since 2026-12-25 (issues/411
+   issuecomment-8066855506); its plan is issuecomment-8066954023. Next action, when it
+   reports its PR green: the planner's read, one review pass, the re-proof with
+   `tools/reproof.py`, then Ben's merge word.
+3. **#229 and #455,** the pane's project filter and the Start lines page, right after
+   #411 by Ben's button (issues/407 issuecomment-8067181641). A draft brief for both is
+   on #455 (issuecomment-8067425299). Next action: the planner's tier and approval, then
    dispatch once #411 has merged.
-3. **#443's live run.** The planner's next reset of a tools manager is the case; both
-   processes run mod 0.16.0 since 2026-12-25 (issues/443 issuecomment-8066855598). Next
-   action, in the first turn after it: read `events/<this session's id>.json` in the
-   mod's folder of the live clone, check the claim, and post both on #443. The steps
-   are in issues/443 issuecomment-8046806262.
 4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
-   a fresh builder. It waits for the live run, for item 2's merges and for Ben's answer on
-   F11, which the planner asks by button. Next action then: write its brief from
-   issues/443 issuecomment-8046806262, at version 0.18.0, and dispatch it. One builder
-   at a time writes `register.tsx`.
+   a fresh builder, after the live run and item 3's merges. F11 is decided: a sent line
+   gives a role only when the role is free (issues/443 issuecomment-8067226317). Next
+   action then: write its brief from that comment and issuecomment-8046806262, with the
+   version one higher than `main`'s, and dispatch it. One builder at a time writes
+   `register.tsx`.
 5. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
    Two leftovers of PR #415 are on it (issuecomment-8002569138).
 6. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
@@ -84,10 +86,8 @@ issuecomment-8066855403, issuecomment-8067181641).
 ### Waiting
 
 - On Ben: nothing. This session has no entry in the queue.
-- Coming for Ben, asked by the planner: who may give a role to a chat by a sent start
-  line (F11, pull/450 issuecomment-8046054630), before part two's brief; and the
-  choice of #343.
-- On the planner: #455's tier, and the briefs of #229 and #455 (item 2 of Next).
+- Coming for Ben, asked by the planner: the choice of #343.
+- On the planner: #455's tier, and its word on the draft brief (item 3 of Next).
 - On the planner: the rule text for "CI for good", Ben's answer of 2026-12-23
   (issues/368 issuecomment-7997624638), which goes in #404's text PR (issues/404
   issuecomment-8006595680). `PROJECT-RULES.md` still holds the old lines.
@@ -95,7 +95,8 @@ issuecomment-8066855403, issuecomment-8067181641).
 ### In flight
 
 - `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
-  `worktree-t411-bring` from `28391c8`. No PR yet.
+  `worktree-t411-bring` from `28391c8`. No PR yet; at this save it was busy
+  with its tests.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
