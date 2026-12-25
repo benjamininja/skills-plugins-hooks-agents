@@ -34,42 +34,30 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 14:54 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
+2026-12-25, 15:13 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
 **tools-owner-queue-manager**, reset by its planner that day. **Not prepared**: at
 work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the reset.
-**Role in the mod:** manager, with this state branch, not checked since the
-reset.
-Sizes: this block 122 lines, 6562 bytes (budget 300 / 18,000).
+**Role in the mod:** not claimed since the reset (mod 0.16.0 misses a sent start line, #443).
+Sizes: this block 113 lines, 6002 bytes (budget 300 / 18,000).
 
-`main` stood at `a0f5288` (PR #457) when last read; the general manager pulled both
-checkouts after it.
+`main` and both checkouts stood at `cb69a32` (PR #458, mod 0.17.0), its CI green.
 
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
 issuecomment-8066855403, issuecomment-8067181641).
 
-1. **#411, PR #458** (medium, mod 0.17.0), read at `62038a5`. F6 and F7 are closed by the
-   planner's ruled header, `d1 k3f` (pull/458 issuecomment-8068813618). Two cold passes
-   over the whole PR found F12 and F13, both blocking, both upheld, both new against
-   `main`; the PR went back with F14 and a README line for the same round (pull/458
-   issuecomment-8069215039). CI, the hygiene hook and the re-proof (260) were green.
-2. **Next action,** when `t411-bring` reports: a fresh reviewer re-checks F12, F13 and
-   the lines changed for them, no third read of the whole PR; then CI, the hygiene hook,
-   `tools/reproof.py` and Ben's merge word. After the merge: closeout, both pulls, and a
-   live look at two presses on one entry. F18, a line of `parking.md`, is with the
-   planner for its PR #466, best merged before this PR.
-3. **#229 and #455, one brief, one PR, medium,** right after #411's merge, on Ben's
-   button (issues/407 issuecomment-8067181641). First item: #443's role fix, a start line
-   in the tag alone, by Ben's button in the planner's chat (issues/443
-   issuecomment-8068908711). Then the card names (issues/455 issuecomment-8067884588;
-   cause and tests: issuecomment-8067630642), then the draft brief
-   (issuecomment-8067425299) with the planner's three additions
-   (issuecomment-8067690809). Next action: read the line facts again on `main` after the
-   merge, write the brief out, dispatch.
+1. **#411 is done:** PR #458 merged as `cb69a32`, builder closed out. Left: the live
+   look, under Reads and checks due.
+2. **#229 and #455 with #443's role fix, one PR, medium:** dispatched to `t455-pane` on
+   Ben's button; the brief as sent is issues/455 issuecomment-8069604505. Next action,
+   when it reports: the review (two passes at 600 lines or more), CI, the hygiene hook,
+   `tools/reproof.py`, Ben's merge word. If it parks at its plan, read issues/455.
+3. **F18 of PR #458:** `references/parking.md` still heads the final question with the
+   place alone. Asked of the planner for its PR #466 (pull/458 issuecomment-8069215039).
 4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
-   a fresh builder, after item 3's merge. The live run is done: a sent line gave no role,
+   a fresh builder, after item 2's merge. The live run is done: a sent line gave no role,
    twice (issues/443 issuecomment-8068617083). F11 is decided: a sent line gives a role
    only when the role is free (issuecomment-8067226317). Next action then: write its
    brief from those and issuecomment-8046806262, with the version one higher than
@@ -95,9 +83,9 @@ issuecomment-8066855403, issuecomment-8067181641).
 
 ### In flight
 
-- `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
-  `worktree-t411-bring`: PR #458, at work on F12 and F13. It messages this manager by
-  name when its CI is green; if no message is there, read the PR and its comments.
+- `t455-pane`, tickets #455 and #229, session 441fcda0-3f2b-4b42-b4ba-3f77791adcc7, on
+  branch `worktree-t455-pane`, base `cb69a32`, no PR yet. It messages this manager by
+  name; if no message is there, read #455's comments and the PR list.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
@@ -112,7 +100,7 @@ were read in the app on 2026-12-24 at 20:04 UTC:
   planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
   manager; it alone writes the queue file; its queue id since then is
-  870fe17e-fc73-42cb-8487-dc52105460cd, and a clear renews it)
+  1acb8949-e6ee-4311-b9a5-b8d06e027475, and a clear renews it)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
 - dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
@@ -128,8 +116,9 @@ were read in the app on 2026-12-24 at 20:04 UTC:
 - At the first clear or reset with an open queue entry of this session: was its
   `Session:` line re-keyed? It is the one part of #351's live check not seen yet
   (issues/351 issuecomment-8038046385). No entry is open now.
-- With #411: the staging of the pop-up's answer is still unseen live (issues/411
-  issuecomment-7999515654).
+- #411, live, in a chat that runs mod 0.17.0 or later: one final question's answer is
+  staged (its chip reads like `d1 k3f`), and two presses on one entry, the second before
+  the first final question shows (pull/458 issuecomment-8069465879).
 - At the next check-in with Ben: the first state PR of this branch. None was ever
   opened.
 - 2027-01-04: the second trial of #300 ends.
@@ -139,6 +128,8 @@ were read in the app on 2026-12-24 at 20:04 UTC:
 The list was trimmed on 2026-12-24. The older lines are on their tickets, and the last
 full list is at `7b3933f` of this branch. Decided since:
 
+- 2026-12-25, Ben by button here: PR #458 merged at `c8993a0` (`cb69a32`; pull/458
+  issuecomment-8069484404).
 - 2026-12-25, the planner: #229, #455 and the card names are one brief (issues/455
   issuecomment-8067690809, issuecomment-8067884588).
 - 2026-12-25, Ben by button here: #229 and #455 come right after #411 (issues/407
