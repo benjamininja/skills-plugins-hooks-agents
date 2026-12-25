@@ -13,6 +13,7 @@ In this order, stopping at the first step that fails:
    name does not begin with `state/`: refused.
 2. Refuses if anything but the one state file is changed or staged there, and
    names what it found (untracked files do not count: only the state file is added).
+   Also refused: the state file unmerged, or holding conflict marker lines.
 3. Counts the block from `## Current` to `## Reference` (to the end of the file when
    there is no Reference line), in lines and bytes, as git would commit it (the
    clean filters of `core.autocrlf` and `.gitattributes` applied). Over 300 lines or
@@ -29,7 +30,10 @@ In this order, stopping at the first step that fails:
 6. Stores the start line when given --start-line-from and --start-line-to: the
    block quote under the first mention of "start line" in that file, up to the next
    heading. More than one quote, or none, stores nothing and says so, unless
-   --pick N names the quote (1-based). It is always written whole, even when its
+   --pick N names the quote (1-based). The quote must be a start line as the mod
+   reads one (begins `Act as the`, holds `state branch`) and name the branch being
+   saved, else nothing is stored and the old file stays. It is always written whole
+   (a temporary file, then a replace), even when its
    text is unchanged, so its file time moves (the owner-queue mod calls a start
    line fresh only when its file time is at or after the session's last turn
    start). The target is an existing folder named `start-lines`, a `.md` file.
@@ -111,10 +115,16 @@ def plural(n, word):
 def clean_path(raw):
     p = raw.replace("\\", "/")
     bad = (not p or p.startswith("/") or re.match(r"^[A-Za-z]:", p) is not None
-           or any(seg in ("..", "") for seg in p.split("/")))
+           or any(seg in ("..", "") for seg in p.split("/")[:-1])
+           or p.split("/")[-1] in ("", ".", ".."))
     if bad:
         refuse("the state file's path must be a path inside the repository: " + raw)
-    return p
+    return "/".join(seg for seg in p.split("/") if seg != ".")
+
+
+def same_path(a, b):
+    """Two repository paths are the same file; letter case counts only on Windows."""
+    return os.path.normcase(a) == os.path.normcase(b)
 
 
 def find_worktree(branch):
@@ -130,14 +140,18 @@ def find_worktree(branch):
     refuse("no worktree has " + branch + " checked out")
 
 
-def other_changes(worktree, rel):
-    """Paths other than the state file that are changed or staged."""
+UNMERGED = ("DD", "AU", "UD", "UA", "DU", "AA", "UU")
+
+
+def worktree_changes(worktree, rel):
+    """(paths other than the state file that are changed or staged, whether the
+    state file itself is unmerged)."""
     code, out, err = run(["git", "status", "--porcelain", "-z", "--untracked-files=no"],
-                         worktree)[0:3]
+                         worktree)
     if code != 0:
         refuse("git status failed in the state worktree", text(err).strip())
     entries = text(out).split("\0")
-    found, i = [], 0
+    found, unmerged, i = [], False, 0
     while i < len(entries):
         e = entries[i]
         i += 1
@@ -148,9 +162,18 @@ def other_changes(worktree, rel):
             paths.append(entries[i])
             i += 1
         for p in paths:
-            if p != rel:
+            if not same_path(p, rel):
                 found.append(p)
-    return found
+            elif e[:2] in UNMERGED:
+                unmerged = True
+    return found, unmerged
+
+
+def has_conflict_markers(data):
+    """A conflict's marker lines are in the text (a merge resolved by `git add` alone)."""
+    lines = data.splitlines()
+    return (any(x.startswith(b"<<<<<<< ") for x in lines)
+            and any(x.startswith(b">>>>>>> ") for x in lines))
 
 
 def committed_bytes(worktree, rel):
@@ -180,10 +203,14 @@ def count_block(data):
     return len(block), sum(len(x) for x in block)
 
 
+class ReadFailed(Exception):
+    """The remote branch could not be read."""
+
+
 def remote_head(cwd, branch):
     code, out, err = git(cwd, "ls-remote", "origin", "refs/heads/" + branch)
     if code != 0:
-        stop("not saved: could not read the remote branch: " + err)
+        raise ReadFailed(err)
     for line in out.splitlines():
         sha, _, ref = line.partition("\t")
         if ref == "refs/heads/" + branch:
@@ -197,18 +224,23 @@ def read_back(cwd, branch):
 
 def check_remote_ancestor(worktree, branch):
     """Fetch, and stop unless the remote head (if any) is an ancestor of HEAD."""
-    remote = remote_head(worktree, branch)
+    try:
+        remote = remote_head(worktree, branch)
+    except ReadFailed as e:
+        stop("not saved: could not read the remote branch: " + str(e),
+             "nothing was committed or pushed.")
     if remote is None:
         return None
     code, out, err = git(worktree, "fetch", "origin", "refs/heads/" + branch)
     if code != 0:
-        stop("not saved: fetch failed: " + err)
+        stop("not saved: fetch failed: " + err, "nothing was committed or pushed.")
     code, out, err = git(worktree, "merge-base", "--is-ancestor", remote, "HEAD")
     if code == 1:
         stop("stop: the remote head " + remote + " is not an ancestor of the local branch.",
              "not saved: nothing was committed or pushed. Bring the branch in line by hand.")
     if code != 0:
-        stop("not saved: could not compare the remote head with the local one: " + err)
+        stop("not saved: could not compare the remote head with the local one: " + err,
+             "nothing was committed or pushed.")
     return remote
 
 
@@ -233,9 +265,19 @@ def commit_and_push(worktree, branch, rel, message, remote):
         refspec = "refs/heads/%s:refs/heads/%s" % (branch, branch)
         code, out, err = git(worktree, "push", "origin", refspec)
         if code != 0:
-            stop("stop: the push was refused: " + (err or out),
-                 "committed locally as %s; not saved: the remote does not hold it. "
-                 "Run the same call again once the cause is gone." % head)
+            problem = err or out
+            try:
+                seen = read_back(worktree, branch)
+            except ReadFailed as e:
+                stop("stop: the push ended with an error: " + problem,
+                     "committed locally as %s; the remote could not be read to see whether "
+                     "it holds it (%s). Run the same call again." % (head, e))
+            if seen != head:
+                stop("stop: the push was refused: " + problem,
+                     "committed locally as %s; not saved: the remote does not hold it. "
+                     "Run the same call again once the cause is gone." % head)
+            warn("note: the push ended with an error but the remote holds the commit: "
+                 + problem)
     return head, committed
 
 
@@ -281,15 +323,39 @@ def extract_start_line(path, pick):
     return "\n\n".join(paras), None
 
 
-def store_start_line(src, pick, dest):
+def start_line_problem(body, branch):
+    """Why the text is not this session's start line, or None. The owner-queue mod's
+    own test (`startLineOf`, plugins/owner-queue/hooks/sessions.ts): the text begins
+    `Act as the` and holds `state branch`; and here the branch it names is the one
+    being saved, so another lane's line is never stored."""
+    if not re.match(r"^act as the\s", body.lstrip(), re.I) or \
+            not re.search(r"state branch", body, re.I):
+        return 'the quote does not begin "Act as the" and hold "state branch"'
+    named = re.search(r"state branch\s*:?\s*(`?)([^\s`]+)\1", body, re.I)
+    found = re.sub(r"[.,;:]+$", "", named.group(2)) if named else None
+    if found != branch:
+        return "the quote names the state branch %s, not %s" % (found, branch)
+    return None
+
+
+def store_start_line(src, pick, dest, branch):
     """(True, note) when stored, else (False, reason)."""
     body, why = extract_start_line(src, pick)
     if body is None:
         return False, why
+    why = start_line_problem(body, branch)
+    if why:
+        return False, why
+    tmp = dest + ".tmp"
     try:
-        with open(dest, "w", encoding="utf-8", newline="\n") as f:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             f.write(body + "\n")
+        os.replace(tmp, dest)
     except OSError as e:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
         return False, "could not write " + dest + ": " + str(e)
     return True, "%d bytes at %s" % (len(body.encode("utf-8")) + 1, dest)
 
@@ -333,15 +399,21 @@ def save(args):
     worktree = find_worktree(branch)
     if not os.path.isfile(os.path.join(worktree, rel)):
         refuse("the state file is not in the state worktree: " + rel)
-    others = other_changes(worktree, rel)
+    others, unmerged = worktree_changes(worktree, rel)
     if others:
         refuse("other files are changed or staged in the state worktree: "
                + ", ".join(others))
+    if unmerged:
+        refuse("the state file is unmerged (a merge conflict): " + rel,
+               "Resolve it, then call again.")
 
     data = committed_bytes(worktree, rel)
-    counts = count_block(data) if data is not None else None
     if data is None:
         refuse("git could not read the state file: " + rel)
+    if has_conflict_markers(data):
+        refuse("the state file holds conflict marker lines (<<<<<<< and >>>>>>>): " + rel,
+               "Resolve it, then call again.")
+    counts = count_block(data)
     if counts is None:
         refuse("the state file has no `## Current` line: " + rel)
     n_lines, n_bytes = counts
@@ -365,7 +437,13 @@ def save(args):
     message = args.message or "docs(state): %s save" % branch
     head, committed = commit_and_push(worktree, branch, rel, message, remote)
 
-    seen = read_back(worktree, branch)
+    try:
+        seen = read_back(worktree, branch)
+    except ReadFailed as e:
+        stop("stop: the push went through but the remote head could not be read back: "
+             + str(e),
+             "committed locally as %s and pushed; not confirmed: that the remote holds it. "
+             "Run the same call again." % head)
     if seen != head:
         stop("stop: the remote head differs after the push: remote %s, local %s."
              % (seen, head),
@@ -378,7 +456,7 @@ def save(args):
     if dest is None:
         say("start line: not asked")
         return 0
-    ok, note = store_start_line(args.start_line_from, args.pick, dest)
+    ok, note = store_start_line(args.start_line_from, args.pick, dest, branch)
     if not ok:
         stop("start line: not stored (%s)" % note,
              "saved: the state file, committed and pushed. Not saved: the start line.")

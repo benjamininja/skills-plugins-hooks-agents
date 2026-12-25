@@ -40,6 +40,7 @@ def state_text(block_lines=5, extra=""):
 
 class Scratch:
     def __init__(self, tmp_path):
+        self.tmp = tmp_path
         self.remote = tmp_path / "remote.git"
         self.main = tmp_path / "main-checkout"
         self.state = tmp_path / "state-wt"
@@ -383,11 +384,14 @@ def test_other_remote_branches_stay_as_they_were(s):
 ONE_QUOTE = (
     "# Rules\n\nSome text.\n\n**The planner's start line,** the same at every clear:\n\n"
     "> Act as the central-planner of\n> `owner/repo`. Call the owner Ben.\n"
-    "> Load the skill.\n\n## Next heading\n\n> not this one\n")
+    "> Load the skill. State branch: `state/test-role`.\n\n## Next heading\n\n"
+    "> not this one\n")
+ONE_QUOTE_TEXT = ("Act as the central-planner of `owner/repo`. Call the owner Ben. "
+                  "Load the skill. State branch: `state/test-role`.")
 THREE_QUOTES = (
     "# Role\n\n## Start line\n\nThis line starts a session:\n\n"
-    "> Act as the manager. Reset form.\n\n"
-    "> Act as the manager. Ben typed this line: stop.\n\n"
+    "> Act as the manager. Reset form. State branch: `state/test-role`.\n\n"
+    "> Act as the manager. Ben typed this line: stop. State branch: `state/test-role`.\n\n"
     "> /some:command\n\n## Start\n\n> later quote\n")
 
 
@@ -404,8 +408,7 @@ def test_start_line_is_stored_whole(s, tmp_path):
     s.write(state_text(6))
     r = s.save("--start-line-from", src, "--start-line-to", dest)
     assert r.returncode == 0, out(r)
-    assert dest.read_text(encoding="utf-8").strip() == (
-        "Act as the central-planner of `owner/repo`. Call the owner Ben. Load the skill.")
+    assert dest.read_text(encoding="utf-8").strip() == ONE_QUOTE_TEXT
     assert "start line: stored" in r.stdout
 
 
@@ -444,7 +447,7 @@ def test_pick_names_the_quote_to_store(s, tmp_path):
     r = s.save("--start-line-from", src, "--pick", "2", "--start-line-to", dest)
     assert r.returncode == 0, out(r)
     assert dest.read_text(encoding="utf-8").strip() == (
-        "Act as the manager. Ben typed this line: stop.")
+        "Act as the manager. Ben typed this line: stop. State branch: `state/test-role`.")
 
 
 def test_pick_out_of_range_stores_nothing(s, tmp_path):
@@ -501,3 +504,207 @@ def test_start_line_options_come_as_a_pair(s, tmp_path):
     for r in (one, two):
         assert r.returncode == 2
         assert "refused" in out(r) and "together" in out(r)
+
+
+# ---- review round one (#467): F1 to F7 ----------------------------------------
+
+def inproc(monkeypatch, s):
+    """The script as a module, run in this process from the main checkout."""
+    spec = importlib.util.spec_from_file_location("save_state_ip", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.chdir(s.main)
+    for k, v in GIT_ENV.items():
+        monkeypatch.setenv(k, v)
+    return mod
+
+
+def old_start_line(s, tmp_path):
+    """A stored start line the tests must see kept."""
+    dest = start_dir(tmp_path) / "abc.md"
+    dest.write_text("OLD GOOD LINE\n", encoding="utf-8")
+    return dest
+
+
+def test_f1_an_unmerged_state_file_refuses(s):
+    base = s.head()
+    topic = s.tmp / "topic-wt"
+    git(s.main, "worktree", "add", "-b", "topic", str(topic), base)
+    (topic / FILE).write_bytes(state_text(5).replace("line 0", "theirs").encode())
+    git(topic, "commit", "-am", "theirs")
+    s.write(state_text(5).replace("line 0", "ours"))
+    git(s.state, "commit", "-am", "ours")
+    git(s.state, "push", "origin", BRANCH)
+    git(s.state, "merge", "topic", check=False)
+    assert "UU" in git(s.state, "status", "--porcelain")
+    before, remote = s.head(), s.remote_head()
+    r = s.save()
+    assert r.returncode == 2
+    assert "refused" in out(r) and "unmerged" in out(r)
+    assert s.head() == before
+    assert s.remote_head() == remote
+    assert "<<<<<<<" in s.file.read_text(encoding="utf-8")
+
+
+def test_f1_conflict_marker_lines_in_the_file_refuse(s):
+    s.write(state_text(5, extra="<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> topic\n"))
+    before = s.head()
+    r = s.save()
+    assert r.returncode == 2
+    assert "refused" in out(r) and "marker" in out(r)
+    assert s.head() == before
+
+
+def test_f2_a_slash_command_is_not_a_start_line(s, tmp_path):
+    src = tmp_path / "role.md"
+    src.write_text(THREE_QUOTES, encoding="utf-8")
+    dest = old_start_line(s, tmp_path)
+    s.write(state_text(6))
+    r = s.save("--start-line-from", src, "--pick", "3", "--start-line-to", dest)
+    assert r.returncode == 1
+    assert "not stored" in out(r) and "Act as the" in out(r)
+    assert dest.read_text(encoding="utf-8") == "OLD GOOD LINE\n"
+    assert s.remote_head() == s.head()
+
+
+def test_f2_another_lanes_start_line_is_not_stored(s, tmp_path):
+    src = tmp_path / "role.md"
+    src.write_text(ONE_QUOTE.replace("state/test-role", "state/other-lane"),
+                   encoding="utf-8")
+    dest = old_start_line(s, tmp_path)
+    s.write(state_text(6))
+    r = s.save("--start-line-from", src, "--start-line-to", dest)
+    assert r.returncode == 1
+    assert "not stored" in out(r) and "state/other-lane" in out(r)
+    assert dest.read_text(encoding="utf-8") == "OLD GOOD LINE\n"
+
+
+def test_f2_a_bare_quote_mark_is_not_stored(s, tmp_path):
+    src = tmp_path / "bare.md"
+    src.write_text("# T\n\nThe start line:\n\n>\n\n## H\n", encoding="utf-8")
+    dest = old_start_line(s, tmp_path)
+    s.write(state_text(6))
+    r = s.save("--start-line-from", src, "--start-line-to", dest)
+    assert r.returncode == 1
+    assert dest.read_text(encoding="utf-8") == "OLD GOOD LINE\n"
+
+
+def test_f3_a_failed_read_back_names_the_commit_and_the_push(s, monkeypatch, capsys):
+    mod = inproc(monkeypatch, s)
+
+    def broken(cwd, branch):
+        raise mod.ReadFailed("network down")
+
+    monkeypatch.setattr(mod, "read_back", broken)
+    s.write(state_text(8))
+    code = mod.main([BRANCH, FILE])
+    text = capsys.readouterr()
+    both = text.out + text.err
+    assert code == 1
+    assert "network down" in both and "pushed" in both and s.head() in both
+    assert s.remote_head() == s.head()
+
+
+def test_f4_a_push_that_errors_but_landed_is_not_called_unsaved(s, monkeypatch, capsys):
+    mod = inproc(monkeypatch, s)
+    real = mod.run
+
+    def timed_out(args, cwd):
+        code, o, e = real(args, cwd)
+        return (1, b"", b"timed out") if "push" in args else (code, o, e)
+
+    monkeypatch.setattr(mod, "run", timed_out)
+    s.write(state_text(8))
+    code = mod.main([BRANCH, FILE])
+    both = "".join(capsys.readouterr())
+    assert code == 0, both
+    assert "remote holds the commit" in both
+    assert s.remote_head() == s.head()
+
+
+def test_f4_a_push_error_with_an_unreadable_remote_says_it_is_unknown(
+        s, monkeypatch, capsys):
+    mod = inproc(monkeypatch, s)
+    real = mod.run
+
+    def push_fails(args, cwd):
+        return (1, b"", b"timed out") if "push" in args else real(args, cwd)
+
+    def broken(cwd, branch):
+        raise mod.ReadFailed("network down")
+
+    monkeypatch.setattr(mod, "run", push_fails)
+    monkeypatch.setattr(mod, "read_back", broken)
+    s.write(state_text(8))
+    code = mod.main([BRANCH, FILE])
+    both = "".join(capsys.readouterr())
+    assert code == 1
+    assert "could not be read to see whether it holds it" in both
+    assert "does not hold it" not in both
+
+
+def test_f5_a_failed_start_line_write_keeps_the_old_one(s, tmp_path, monkeypatch, capsys):
+    mod = inproc(monkeypatch, s)
+    src = tmp_path / "rules.md"
+    src.write_text(ONE_QUOTE, encoding="utf-8")
+    dest = old_start_line(s, tmp_path)
+
+    def broken(a, b):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(mod.os, "replace", broken)
+    s.write(state_text(6))
+    code = mod.main([BRANCH, FILE, "--start-line-from", str(src),
+                     "--start-line-to", str(dest)])
+    both = "".join(capsys.readouterr())
+    assert code == 1
+    assert "not stored" in both
+    assert dest.read_text(encoding="utf-8") == "OLD GOOD LINE\n"
+    assert not list(dest.parent.glob("*.tmp"))
+
+
+def test_f6_a_leading_dot_slash_names_the_same_file(s):
+    s.write(state_text(6))
+    r = s.run(BRANCH, "./" + FILE)
+    assert r.returncode == 0, out(r)
+    assert s.remote_head() == s.head()
+
+
+def test_f7_a_commit_a_hook_refuses_is_a_stop(s):
+    hook = s.main / ".git" / "hooks" / "pre-commit"
+    hook.write_text("#!/bin/sh\necho 'hook says no' >&2\nexit 1\n")
+    hook.chmod(hook.stat().st_mode | stat.S_IEXEC)
+    s.write(state_text(6))
+    before = s.head()
+    r = s.save()
+    assert r.returncode == 1
+    assert "not saved" in out(r) and "commit failed" in out(r)
+    assert s.head() == before
+    assert s.remote_head() == before
+
+
+def test_f7_an_unreadable_remote_stops_before_the_commit(s):
+    git(s.main, "remote", "set-url", "origin", str(s.tmp / "nowhere.git"))
+    s.write(state_text(6))
+    before = s.head()
+    r = s.save()
+    assert r.returncode == 1
+    assert "could not read the remote" in out(r) and "nothing was committed" in out(r)
+    assert s.head() == before
+
+
+def test_f7_a_failed_fetch_stops_before_the_commit(s, monkeypatch, capsys):
+    mod = inproc(monkeypatch, s)
+    real = mod.run
+
+    def fetch_fails(args, cwd):
+        return (1, b"", b"boom") if "fetch" in args else real(args, cwd)
+
+    monkeypatch.setattr(mod, "run", fetch_fails)
+    s.write(state_text(6))
+    before = s.head()
+    code = mod.main([BRANCH, FILE])
+    both = "".join(capsys.readouterr())
+    assert code == 1
+    assert "fetch failed" in both and "nothing was committed" in both
+    assert s.head() == before
