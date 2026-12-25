@@ -86,6 +86,7 @@ function world(on: On) {
   on('turn.complete', () => ({ text: '' }))
   on('session.measure', ($$, e) => ({ changed: e.changed }))
   on('classic.SessionStart', () => ({}))
+  on('classic.UserPromptSubmit', () => ({}))
   on('prompt.submit', ($$, e) => {
     if (e.text !== FIRST) sent.push(e.text)
 
@@ -254,6 +255,31 @@ test('a start line sent by another session in its frame is one; a message that q
   const quoting = `Here is the start line I would use:\n\n${LINES.toolsPlanner}`
   expect(startLineOf(quoting)).toBe(undefined)
   expect(startLineOf(`Another Claude session sent a message:\n<cross-session-message from="x">\nPlease check this one: ${LINES.toolsPlanner}\n</cross-session-message>`)).toBe(undefined)
+})
+
+test('#443: heading and tag are each optional; a tag only mentioned further on frames nothing', () => {
+  const want = { kind: 'planner', branch: 'state/tools-central-planner' }
+  const tag = (text: string) => `<cross-session-message from="x">\n${text}\n</cross-session-message>`
+  // The tag alone: the form the engine hands the mod before it adds the heading.
+  expect(startLineOf(tag(LINES.toolsPlanner))).toEqual(want)
+  // The two forms that matched before, and the bare text, still do.
+  expect(startLineOf(LINES.toolsPlanner)).toEqual(want)
+  expect(startLineOf(`Another Claude session sent a message:\n${tag(LINES.toolsPlanner)}`)).toEqual(want)
+  expect(startLineOf(`Another Claude session sent a message:\n${LINES.toolsPlanner}`)).toEqual(want)
+  // A text that only mentions the tag, or the heading, further on is no start line.
+  expect(startLineOf(`Please use this one: ${tag(LINES.toolsPlanner)}`)).toBe(undefined)
+  expect(startLineOf(`Here is the plan.\n${tag(LINES.toolsPlanner)}`)).toBe(undefined)
+  expect(startLineOf(`Here is the plan.\nAnother Claude session sent a message:\n${tag(LINES.toolsPlanner)}`)).toBe(undefined)
+})
+
+test('#455: the Prepare request asks for the prep for a clear, in words of its own', () => {
+  const text = instruction(WHY.prepare(), '/data/start-lines/planner-1.md')
+
+  expect(text).toContain('owner-queue: prepare now (')
+  expect(text).toContain('for a clear')
+  expect(text).not.toContain('End of Day')
+  expect(text.toLowerCase()).not.toContain('compact')
+  expect(text).toContain('/data/start-lines/planner-1.md')
 })
 
 test('a tracked role registers, and its id prints its start line path', async ($, on) => {
@@ -454,6 +480,8 @@ test('End of Day skips a fresh start line, asks a busy one, and flags a closed o
   // This session is idle: it takes its own request at once.
   expect(w.sent).toHaveLength(1)
   expect(w.sent[0]).toContain('End of Day')
+  // The cards are on the Start lines page (#455).
+  await ui.press({ key: 'page:lines' })
   expect(await ui.find({ text: /no start line, closed/ })).toBeDefined()
   expect(await ui.find({ text: /consult-1 \(supabase-consultant\): running, idle/ })).toBeDefined()
   await ui.unmount()
@@ -467,6 +495,7 @@ test('a stale heartbeat with no closed shows as stopped; closed shows as closed'
   w.other('tools-1', { role: 'tools-central-builder-manager', state: 'closed' })
   await read($)
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'page:lines' })
 
   expect(await ui.find({ text: /manager-1 \(central-builder-manager\): stopped/ })).toBeDefined()
   expect(await ui.find({ text: /tools-1 \(tools-central-builder-manager\): closed/ })).toBeDefined()
@@ -493,6 +522,7 @@ test('a start line is read whole, and Copy start line copies the newest text', a
   })
   await read($)
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'page:lines' })
 
   expect(await ui.find({ text: /Start lines \(1\)/ })).toBeDefined()
   expect(await ui.find({ text: /Start line .*: fresh/ })).toBeDefined()
@@ -526,6 +556,7 @@ test('a claim moves the start line to the new id and marks it used; the earlier 
   expect(w.record('planner-1')?.state).toBe('ended')
   expect(w.record('planner-2')?.kind).toBe('planner')
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'page:lines' })
   expect(await ui.find({ text: /Start line .*: used/ })).toBeDefined()
   expect(await ui.find({ key: 'start-line:planner-2' })).toBeDefined()
   expect(await ui.find({ key: 'start-line:planner-1' })).toBe(undefined)
@@ -567,5 +598,370 @@ test('Submit to a closed tracked session says the item is held, and the pane lis
   )
   expect(await ui.find({ text: /Held for sessions not running \(1\)/ })).toBeDefined()
   expect(await ui.find({ text: /Answer: .*Who merges/ })).toBeDefined()
+  await ui.unmount()
+})
+
+// ---- #455: the card names, the Start lines page, the due mark and Prepare ----
+
+const TOOLS = 'C:/work/tools/.claude/memory/NEEDS-OWNER.md'
+const TWO = { options: { queues: [TOOLS] } }
+const two = (n: number) => String(n).padStart(2, '0')
+/** A time as the pane draws it, to the minute, in this machine's zone. */
+const minute = (ms: number) => {
+  const at = new Date(ms)
+
+  return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())} ${two(at.getHours())}:${two(at.getMinutes())}`
+}
+const mount = ($: Engine) => $.ui.mount({ ...PANE, surface: 'terminal' })
+/** A prompt as the settings event hears it, with the title the app gave, if it gave one. */
+const prompt = ($: Engine, title?: string) =>
+  $.classic.UserPromptSubmit({
+    prompt: 'go on',
+    ...(title === undefined ? {} : { session_title: title }),
+  } as never)
+/** The request file the pane wrote for a session, parsed. */
+const request = (w: ReturnType<typeof world>, id: string) => {
+  const one = w.files.get(`${w.root()}/requests/${id}.json`)
+
+  return one === undefined ? undefined : JSON.parse(one.text)
+}
+
+test('#455: the pane opens on the queue; the cards are on the Start lines page, and the queue is not', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await read($)
+  const ui = await mount($)
+
+  expect(await ui.find({ key: 'row:decision:Who merges' })).toBeDefined()
+  expect(await ui.find({ text: /\(central-planner\): running/ })).toBe(undefined)
+  expect(await ui.find({ key: 'page:queue' })).toBeDefined()
+  expect(await ui.find({ key: 'page:lines' })).toBeDefined()
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /\(central-planner\): running, idle/ })).toBeDefined()
+  expect(await ui.find({ key: 'row:decision:Who merges' })).toBe(undefined)
+  // The top row stays on both pages.
+  expect(await ui.find({ key: 'refresh' })).toBeDefined()
+  expect(await ui.find({ key: 'end-of-day' })).toBeDefined()
+  await ui.press({ key: 'page:queue' })
+  expect(await ui.find({ key: 'row:decision:Who merges' })).toBeDefined()
+  expect(await ui.find({ text: /\(central-planner\): running/ })).toBe(undefined)
+  await ui.unmount()
+  expect(w.sent).toHaveLength(0)
+})
+
+test('#455: a start with no title, then a prompt that carries one, gives the full name on the card', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  expect(w.record('planner-1')?.name).toBe('planner')
+
+  await prompt($, 'Tools planner')
+  expect(w.record('planner-1')?.name).toBe('Tools planner')
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /Tools planner \(central-planner\): running/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('#455: a changed title at a later prompt changes the card; a prompt with no title keeps it; a session with no role gets no record', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await prompt($, 'Tools planner')
+  await prompt($, 'Tools planner, lane two')
+  expect(w.record('planner-1')?.name).toBe('Tools planner, lane two')
+  await prompt($)
+  expect(w.record('planner-1')?.name).toBe('Tools planner, lane two')
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /Tools planner, lane two \(central-planner\)/ })).toBeDefined()
+  expect(await ui.find({ text: /^Tools planner \(central-planner\)/ })).toBe(undefined)
+  await ui.unmount()
+
+  // A session that holds no role: a title at its prompt makes no record.
+  w.ids.now = 'plain-1'
+  await enroll($, 'plain-1', null)
+  await prompt($, 'Some chat')
+  expect(w.record('plain-1')).toBe(undefined)
+})
+
+test('#455: with no title the card shows the project and the state branch, never the bare kind', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('manager-1', {
+    kind: 'manager',
+    role: 'tools-central-builder-manager',
+    name: 'manager',
+    project: TOOLS,
+    branch: 'state/tools-central-builder-manager',
+  })
+  w.other('planner-9', { kind: 'planner', role: 'central-planner', name: 'planner', project: TOOLS })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  expect(
+    await ui.find({
+      text: 'tools, state/tools-central-builder-manager (tools-central-builder-manager): running, idle',
+    }),
+  ).toBeDefined()
+  // No state branch: the project and the role's own name.
+  expect(await ui.find({ text: 'tools, central-planner (central-planner): running, idle' })).toBeDefined()
+  expect(await ui.findAll({ type: 'Text', text: /^(manager|planner) \(/ })).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('#455: a card says the context in tokens and each time under its own label', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await w.time.advance(30 * MINUTE)
+  const now = w.time.now()
+  w.other('manager-1', {
+    name: 'Tools manager',
+    kind: 'manager',
+    project: QUEUE_PATH,
+    branch: 'state/tools-central-builder-manager',
+    tokens: 123456,
+    turnStart: now - 22 * MINUTE,
+    turnEnd: now - 20 * MINUTE,
+    beat: now - 20000,
+  })
+  // The start line was written before the last turn began: stale, at its own time.
+  w.files.set(w.lineOf('manager-1'), { text: 'Act as the manager. State branch: state/m.', mtime: now - 25 * MINUTE })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  expect(await ui.find({ text: 'Context: 123,456 tokens' })).toBeDefined()
+  expect(await ui.find({ text: `Last turn ended: ${minute(now - 20 * MINUTE)}` })).toBeDefined()
+  expect(await ui.find({ text: `Last check-in: ${minute(now - 20000)}` })).toBeDefined()
+  expect(await ui.find({ text: `Start line file written ${minute(now - 25 * MINUTE)}: stale` })).toBeDefined()
+  expect(await ui.find({ key: 'start-line:manager-1' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('#455: a value the record does not have is said to be unknown, never drawn as zero', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('new-1', { name: 'Fresh start', project: QUEUE_PATH, tokens: 0, turnEnd: 0 })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  expect(await ui.find({ text: 'Context: unknown' })).toBeDefined()
+  expect(await ui.find({ text: 'Last turn ended: unknown' })).toBeDefined()
+  expect(await ui.find({ text: /Context: 0/ })).toBe(undefined)
+  expect(await ui.find({ text: /Last turn ended: 1970/ })).toBe(undefined)
+  expect(await ui.find({ text: /Last check-in: unknown/ })).toBe(undefined)
+  await ui.unmount()
+})
+
+test('#455: the cards are grouped by project, each group under its own heading', TWO, async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('tools-1', { name: 'Tools manager', kind: 'manager', project: TOOLS })
+  w.other('legacy-1', { name: 'Legacy session' })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  const texts = (await ui.findAll({ type: 'Text' })).map(one => one.text)
+  const at = (check: (text: string) => boolean) => texts.findIndex(check)
+  const own = at(text => text === 'this project')
+  const tools = at(text => text === 'tools')
+  const none = at(text => text === 'Project not recorded')
+  const ownCard = at(text => text.includes('(central-planner): running'))
+  const toolsCard = at(text => text.startsWith('Tools manager ('))
+  const legacyCard = at(text => text.startsWith('Legacy session ('))
+  expect(own).toBeGreaterThanOrEqual(0)
+  expect(own).toBeLessThan(ownCard)
+  expect(ownCard).toBeLessThan(tools)
+  expect(tools).toBeLessThan(toolsCard)
+  expect(toolsCard).toBeLessThan(none)
+  expect(none).toBeLessThan(legacyCard)
+  await ui.unmount()
+})
+
+test('#229: the project filter narrows the Start lines page, starts on All, and keeps its choice', TWO, async ($, on) => {
+  const w = world(on)
+  w.files.set(TOOLS, { text: QUEUE, mtime: START })
+  await enroll($)
+  w.other('tools-1', { name: 'Tools manager', kind: 'manager', project: TOOLS })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  const pick = await ui.find({ key: 'project' })
+  expect(pick?.props.value).toBe('all')
+  expect(await ui.find({ text: /Tools manager \(/ })).toBeDefined()
+  expect(await ui.find({ text: /\(central-planner\): running/ })).toBeDefined()
+
+  await ui.select({ key: 'project', value: TOOLS })
+  expect(await ui.find({ text: /Tools manager \(/ })).toBeDefined()
+  expect(await ui.find({ text: /\(central-planner\): running/ })).toBe(undefined)
+
+  // Kept for the session: a new drawing of the pane starts where it was left.
+  await ui.unmount()
+  const again = await mount($)
+  await again.press({ key: 'page:lines' })
+  expect((await again.find({ key: 'project' }))?.props.value).toBe(TOOLS)
+  await again.select({ key: 'project', value: QUEUE_PATH })
+  expect(await again.find({ text: /Tools manager \(/ })).toBe(undefined)
+  expect(await again.find({ text: /\(central-planner\): running/ })).toBeDefined()
+  await again.select({ key: 'project', value: 'all' })
+  expect(await again.find({ text: /Tools manager \(/ })).toBeDefined()
+  expect(await again.find({ text: /\(central-planner\): running/ })).toBeDefined()
+  await again.unmount()
+})
+
+test('#455: a running card is marked when it is due to prepare: 300,000 tokens or idle 45 minutes, with no fresh start line; the mark sends nothing', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  const now = w.time.now()
+  const idle = (id: string, fields: Record<string, unknown>) =>
+    w.other(id, { name: id, project: QUEUE_PATH, state: 'idle', beat: now, turnEnd: now - MINUTE, ...fields })
+  idle('big-1', { tokens: 300000 })
+  idle('edge-1', { tokens: 299999 })
+  idle('idle-1', { tokens: 1000, turnEnd: now - 46 * MINUTE })
+  idle('short-1', { tokens: 1000, turnEnd: now - 44 * MINUTE })
+  idle('busy-1', { tokens: 1000, state: 'busy', turnStart: now - 60 * MINUTE, turnEnd: now - 90 * MINUTE })
+  idle('fresh-1', { tokens: 400000 })
+  w.files.set(w.lineOf('fresh-1'), { text: 'fresh start line', mtime: now })
+  idle('down-1', { tokens: 400000, state: 'closed' })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  expect(await ui.findAll({ type: 'Text', text: /Due to prepare: context/ })).toHaveLength(1)
+  expect(await ui.findAll({ type: 'Text', text: /Due to prepare: idle/ })).toHaveLength(1)
+  expect(await ui.find({ text: /Due to prepare: context 300,000 tokens or more/ })).toBeDefined()
+  expect(await ui.find({ text: /Due to prepare: idle 45 minutes or more/ })).toBeDefined()
+  await ui.unmount()
+  // The mark sends nothing, and writes no request.
+  expect(w.sent).toHaveLength(0)
+  expect([...w.files.keys()].filter(path => path.includes('/requests/'))).toEqual([])
+})
+
+test('#455: the mark comes with the clock: only the heartbeat of the record changes', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  const turnEnd = w.time.now() - 44 * MINUTE
+  const beat = (at: number) =>
+    w.other('idle-1', { name: 'idle-1', project: QUEUE_PATH, state: 'idle', tokens: 1000, turnEnd, beat: at })
+  beat(w.time.now())
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /Due to prepare/ })).toBe(undefined)
+
+  await w.time.advance(2 * MINUTE)
+  beat(w.time.now())
+  await ui.press({ key: 'refresh' })
+  expect(await ui.find({ text: /Due to prepare: idle 45 minutes or more/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('#455: Prepare asks one session, with a reason of its own; a busy session takes it after its turn', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('manager-1', { name: 'Tools manager', project: QUEUE_PATH, state: 'busy', turnStart: w.time.now() })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ key: 'prepare:manager-1' })).toBeDefined()
+  // Beside Copy start line when there is one; a card with none has Prepare too.
+  expect(await ui.find({ key: 'start-line:manager-1' })).toBe(undefined)
+
+  await w.time.advance(1000)
+  await ui.press({ key: 'prepare:manager-1' })
+  const asked = request(w, 'manager-1')
+  expect(asked?.why).toBe('prepare')
+  expect(typeof asked?.at).toBe('number')
+  expect(request(w, 'planner-1')).toBe(undefined)
+  expect(
+    w.toasts.some(
+      one =>
+        one.includes('Tools manager') &&
+        one.includes('prepare for a clear') &&
+        one.includes('a busy session takes it after its turn'),
+    ),
+  ).toBe(true)
+  expect(w.sent).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('#455: Prepare on this idle session is taken at once, and the instruction says the prep is for a clear', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  await w.time.advance(1000)
+  await ui.press({ key: 'prepare:planner-1' })
+
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('prepare now')
+  expect(w.sent[0]).toContain('for a clear')
+  expect(w.sent[0]).not.toContain('End of Day')
+  await ui.unmount()
+})
+
+test('#455: Prepare on this busy session waits for the end of its turn, then sends the instruction once', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await start($, 't1')
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  await w.time.advance(1000)
+  await ui.press({ key: 'prepare:planner-1' })
+  expect(w.sent).toHaveLength(0)
+
+  await end($, 't1')
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('for a clear')
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  await ui.unmount()
+})
+
+test('#455: Prepare writes nothing for a fresh start line or a session that is not running, and the toast says why', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('consult-1', { name: 'Consult', project: QUEUE_PATH, turnStart: w.time.now() - MINUTE })
+  w.files.set(w.lineOf('consult-1'), { text: 'consult start line', mtime: w.time.now() })
+  w.other('dispatch-1', { name: 'Dispatch', project: QUEUE_PATH, state: 'closed' })
+  w.other('stale-1', { name: 'Stale one', project: QUEUE_PATH, beat: w.time.now() - 91000 })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+
+  await ui.press({ key: 'prepare:consult-1' })
+  expect(request(w, 'consult-1')).toBe(undefined)
+  expect(w.toasts.some(one => one.includes('Consult') && one.includes('fresh start line') && one.includes('nothing was sent'))).toBe(true)
+
+  await ui.press({ key: 'prepare:dispatch-1' })
+  await ui.press({ key: 'prepare:stale-1' })
+  expect(request(w, 'dispatch-1')).toBe(undefined)
+  expect(request(w, 'stale-1')).toBe(undefined)
+  expect(w.toasts.some(one => one.includes('Dispatch') && one.includes('not running') && one.includes('nothing was sent'))).toBe(true)
+  expect(w.toasts.some(one => one.includes('Stale one') && one.includes('not running') && one.includes('nothing was sent'))).toBe(true)
+  expect(w.sent).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('#455: End of Day still writes only its time, and a request of that shape is still read as End of Day', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('manager-1', { name: 'Tools manager', project: QUEUE_PATH, state: 'busy', turnStart: w.time.now() })
+  await read($)
+  const ui = await mount($)
+  await w.time.advance(1000)
+  await ui.press({ key: 'end-of-day' })
+  expect(Object.keys(request(w, 'manager-1') ?? {})).toEqual(['at'])
+  // This session took its own request at once, with the End of Day words.
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('End of Day, asked by the owner')
+  expect(w.sent[0]).not.toContain('for a clear')
   await ui.unmount()
 })
