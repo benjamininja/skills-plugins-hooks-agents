@@ -16,7 +16,7 @@ this chat on 2026-12-25,** after his clear at about 06:47, and has not taken it
 back; it carried over this reset. After any other clear he types it again. No
 queue entry names this session.
 
-Sizes of this block: 130 lines and 6628 bytes (budget 300 / 18,000); with
+Sizes of this block: 135 lines and 6967 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `a0f5288`
@@ -43,9 +43,11 @@ one line before a merge or a closeout pull.
 3. **Three builders at work,** no file shared. **#463** (low): at re-proof
    the manager runs `split` over the real store, `--from 2026-12-21 --to
    2026-12-24T17:15`; the last run must give 15% to 23% of the cost. **#464**
-   (medium, #461 rides along): read its plan comment for text that must stay
-   private until the PR is open; its brief is section N of the draft advisory;
-   Ben's word for the merge. **#459** (medium): Ben's word for the merge; its
+   (medium, #461 rides along): its brief is section N of the draft advisory, and no
+   detail of it goes on GitHub before the PR. The builder does not push until
+   the manager sends it tools-planner's ruling on one existing test, asked on
+   2026-12-25 by message (that a question is open: issues/464
+   issuecomment-8069079846). Ben's word for the merge. **#459** (medium): Ben's word for the merge; its
    version line meets PR #462's.
 4. **#192** (medium): its brief is still to come, and it needs Ben's go.
 5. **#241's live check** (issues/241 issuecomment-7997138743): at the next
@@ -57,6 +59,7 @@ one line before a merge or a closeout pull.
 
 - On Ben in the queue: nothing. It is empty (read 2026-12-25).
 - On dff-planner: its read of PR #462 (Next 2), asked on 2026-12-25.
+- On tools-planner: its ruling for #464 (Next 3).
 - On the three builders: their messages (Next 3).
 - On the planner, by its own message for the next working day: what #400's
   builder half still needs and the `skill-catalog-health` check that is
@@ -129,6 +132,8 @@ dff-etl-manager and dff-app-manager too.
   Ben's word by button here.
 - 2026-12-25: the go for #459 and #464, by button here (issues/459
   issuecomment-8069009717).
+- 2026-12-25: one plan comment on #464 deleted, on Ben's word by button here
+  (issues/464 issuecomment-8069079846).
 - 2026-12-25: PR #457 merged on Green at `4a65318` (pull/457
   issuecomment-8068642553).
 - 2026-12-25: the go for #454, by button here (issues/454
