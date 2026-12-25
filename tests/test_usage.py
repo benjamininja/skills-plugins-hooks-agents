@@ -1346,12 +1346,21 @@ def kind_of(tmp_path, name, inp):
     return usage.reply_kind(s.replies[0])
 
 
+def derived_vias(sid, *vias):
+    return {"type": "derived-from", "v": 1, "sessionId": sid, "sessions": [
+        {"type": "claude_code_session", "id": f"parent-{k:04d}", "via": via} for k, via in enumerate(vias)]}
+
+
 def test_f1_a_derived_from_record_at_the_head_with_via_clear_begins_a_life_by_a_clear(tmp_path):
     s = stop_session(tmp_path, [derived("s1"), reply("a", T(21)), reply("b", T(21))])
     assert [x.began for x in usage.stretches(s)] == ["clear"]
-    for via in ("compact", "resume"):
-        s = stop_session(tmp_path, [derived("s1", via), reply("a", T(21))])
-        assert [x.began for x in usage.stretches(s)] == ["new start"]
+    # a clear anywhere in the list, with a launch or a compact after it, is still a clear
+    for vias in (("clear", "launch"), ("clear", "compact"), ("launch", "clear", "launch")):
+        s = stop_session(tmp_path, [derived_vias("s1", *vias), reply("a", T(21))])
+        assert [x.began for x in usage.stretches(s)] == ["clear"], vias
+    for vias in (("compact",), ("launch",), ("launch", "compact"), ()):
+        s = stop_session(tmp_path, [derived_vias("s1", *vias), reply("a", T(21))])
+        assert [x.began for x in usage.stretches(s)] == ["new start"], vias
     # the record is repeated further down the file: only the one before the first reply counts
     s = stop_session(tmp_path, [reply("a", T(21)), derived("s1"), reply("b", T(21))])
     assert [x.began for x in usage.stretches(s)] == ["new start"]
@@ -1484,9 +1493,62 @@ def test_f8_a_session_on_a_model_with_no_weights_is_left_out_of_the_cost_medians
     assert row[1] == "2" and row[5] == "1000"  # two sessions; the start-up cost median is the weighed one
     assert any("left out of the cost medians: 1" in ln for ln in out.splitlines())
     out = run(capsys, "ledger", *w)
-    assert any("left out of the cost medians: 1" in ln for ln in out.splitlines())
-    top = out.split("== top")[1].split("==")[1]
-    assert "f8aa0001" in top and "f8bb0002" not in top
+    assert any("model with no known weights" in ln and "left out of the builders median" in ln
+               for ln in out.splitlines())
+    top = out.split("== top")[1].split("\n== ")[0]
+    assert "f8aa0001" in top and "f8bb0002" in top  # both stay in the list; the haiku one is partial
+
+
+@pytest.mark.parametrize("cmd,kind", [
+    # F14: the opener's own line (a redirect, a pipe) and what follows the end are read
+    ("cat <<'EOF' > notes.md\nbody\nEOF", "act"),
+    ("cat <<'EOF' | gh issue comment 5 --body-file -\nbody\nEOF", "act"),
+    ("cat <<'EOF'\nbody\nEOF\nrm out.txt", "act"),
+    ("cat <<-EOF\n\tbody with 'it's' and rm x\n\tEOF\ngit push origin state/the-role", "save"),
+    # F15a, b: quoted text that runs
+    ('url="$(gh pr create --title x)"', "act"),
+    ('echo "n: $(git push origin state/the-role)"', "save"),
+    ('python "C:/x/tools/closeout.py" 457', "act"),
+    ("python 'C:/a b/tools/dispatch.ps1' 457", "act"),
+    # and text that only names them is still no act
+    ('gh issue view 5 --jq "select(.n > 4)" --comments', None),
+    ('echo "run closeout.py later"', None),
+    # F17: an apostrophe in a comment does not pair with another one
+    ("# don't wait\ngit push origin state/the-role\n# it's done", "save"),
+    ("ls # it's here\nmkdir out # don't", "act"),
+])
+def test_f14_f15_f17_a_command_is_read_through_here_documents_substitutions_and_comments(tmp_path, cmd, kind):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == kind
+
+
+def test_f17_a_backslash_before_a_quote_is_no_escape_in_powershell(tmp_path):
+    cmd = 'Write-Output "C:\\x\\"; git push origin state/the-role; Write-Output "end"'
+    assert kind_of(tmp_path, "PowerShell", {"command": cmd}) == "save"
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) is None  # in bash the backslash does escape
+    ticks = 'Write-Output "a`" b"; git push origin state/the-role'
+    assert kind_of(tmp_path, "PowerShell", {"command": ticks}) == "save"
+
+
+def test_f18_ledger_keeps_a_mixed_session_in_the_day_totals_and_says_what_it_leaves_out(tmp_path, capsys):
+    s = tmp_path / "store"
+    write(s / SLUG_W / "f18aa001-0000.jsonl", [
+        user(PROMPT, T(21)), reply("o1", T(21, "10:00:00"), model="claude-opus-5-6", i=1_000_000),
+        reply("h1", T(21, "10:00:01"), model="claude-haiku-4-5", i=1_000_000)])
+    write(s / SLUG_W.replace("t901", "t902") / "f18bb002-0000.jsonl", [
+        user(PROMPT, T(21)), reply("o2", T(21, "10:00:00"), model="claude-opus-5-6", i=3_000_000)])
+    out = run(capsys, "ledger", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    lines = out.splitlines()
+    # the by-day total is the sum of the by-model rows: 1.0 + 3.0 million
+    day = next(ln for ln in lines if ln.startswith("2026-11-21"))
+    assert day.split()[1] == "4.0"
+    opus = next(ln for ln in lines if ln.startswith("opus-5-6 "))
+    assert "inEq=     4.0" in opus
+    top = out.split("== top")[1].split("\n== ")[0]
+    assert "f18aa001" in top and "f18bb002" in top and "partial" in top
+    note = next(ln for ln in lines if "model with no known weights" in ln and "builders median" in ln)
+    assert "left out of the builders median" in note and "1" in note
+    builders = next(ln for ln in lines if ln.startswith("n=") and "median=" in ln)
+    assert builders.startswith("n=1 ")
 
 
 def test_f9_a_life_belongs_to_the_window_by_its_own_first_reply(tmp_path, capsys):

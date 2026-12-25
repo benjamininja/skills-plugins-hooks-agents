@@ -39,8 +39,9 @@ The rules of the count, the same in every subcommand:
   (`ephemeral_1h_input_tokens`, `ephemeral_5m_input_tokens`); a cache write with no
   such mark is weighed as a five-minute one and printed as unmarked. A reply of any
   other model is counted apart, named in the output and left out of every cost, never
-  weighed in silence; a session with such a reply is also left out of the cost medians
-  (ledger, startup). `reads` weighs each read by the model and cache write kind of the
+  weighed in silence; a session with such a reply is also left out of the builders median
+  of `ledger` and the medians of `startup` (it stays in ledger's top list, marked partial,
+  and in its day totals), and a line says how many. `reads` weighs each read by the model and cache write kind of the
   reply after it. --weights old gives the weights of before (input 1, cache write
   1.25, cache read 0.1, output 5, every model) so that an older total can be compared.
   Model prices are not applied.
@@ -98,8 +99,9 @@ The split (`split`, #454): a session is cut into stretches, at each compact and 
   a Bash or PowerShell command that changes something (git add, commit, push, pull,
   merge, checkout and the like; gh create, comment, edit, merge, close and the like; rm,
   mv, cp, mkdir, touch, tee; Set-Content, Remove-Item and the like; a redirect to a file;
-  the dispatch and closeout scripts). A command is read with its quoted strings and
-  here-document bodies set aside. Queue, state and scratch writes are acts. Reads (git
+  the dispatch and closeout scripts). A command is read with its comments, quoted strings
+  and here-document bodies set aside; a `$(...)` inside double quotes and a script named by
+  its path in quotes still count; in PowerShell a backtick, not a backslash, escapes. Queue, state and scratch writes are acts. Reads (git
   merge-base, stash list, tag --list, worktree list; gh list, view, checks), Agent starts
   and MCP calls are not. A stretch with no act is all start-up and is counted as such.
   A message to another session and a local git add or commit are acts of the closing
@@ -121,8 +123,8 @@ The split (`split`, #454): a session is cut into stretches, at each compact and 
   per role in bands with edges at 100000, 215000, 300000 and 360000; an edge belongs to
   the band above it).
 - A life (`lives`): a stretch. It began by a clear (the file's `derived-from` record, before
-  its first reply, names a last session that came `via` clear, which is how the desktop app
-  writes a clear; or its first record is a /clear command), by a compact by the app (trigger
+  its first reply, names a session that came `via` clear, anywhere in its list, which is how
+  the desktop app writes a clear; or its first record is a /clear command), by a compact by the app (trigger
   auto), by a compact typed by the owner (trigger manual), or as a new start; it ended by a
   compact (the two kinds), by a /clear command inside the file, or at the end of its file. A
   clear that ends one file shows only as the start of the next file, so it is counted there.
@@ -569,18 +571,20 @@ def read_session(path: str, sidechain: bool = False) -> Session:
 
 def note_derived(s: Session, o: dict) -> None:
     """The desktop app leaves no /clear command in the file a clear opens. It writes a
-    `derived-from` record at the file's head instead: the sessions the file comes from, the
-    last one with the way it came (`via`: clear, compact). One before the first reply, whose last
-    session came by a clear, is the file's beginning by a clear. The same record is repeated
-    further down the file and is ignored there; a copy keeps its parent's session id, which is
-    the key that makes a clear count once."""
+    `derived-from` record at the file's head instead: the sessions the file comes from, each
+    with the way it came (`via`: clear, compact, launch). One before the first reply with any
+    session that came by a clear, wherever it stands in the list (a launch can follow it), is the
+    file's beginning by a clear. The same record is repeated further down the file and is ignored
+    there; a copy keeps its parent's session id, which with the clear's own session id is the key
+    that makes a clear count once."""
     if s.replies:
         return
     sessions = o.get("sessions")
-    last = sessions[-1] if isinstance(sessions, list) and sessions else None
-    if isinstance(last, dict) and last.get("via") == "clear":
+    clears = [x for x in sessions if isinstance(x, dict) and x.get("via") == "clear"] \
+        if isinstance(sessions, list) else []
+    if clears:
         s.began_clear = True
-        s.clear_key = f"derived|{o.get('sessionId')}|{last.get('id')}"
+        s.clear_key = f"derived|{o.get('sessionId')}|{clears[-1].get('id')}"
 
 
 def read_reply(s: Session, by_id: dict, o: dict, msg: dict, ts: str) -> None:
@@ -886,12 +890,14 @@ def cmd_ledger(a) -> None:
     for idx, s, role in rows:
         sub = [r for x in s.subagents for r in x.counted()]
         c = s.counted()
-        if all(r.weighed() for r in c):
-            total = sum(r.eq for r in c)
-            per.append((total, idx, s, role, sum(r.eq for r in sub), max((r.ctx for r in c), default=0)))
-            by_day[c[-1].ts[:10]] += total
-        else:
-            left_out += 1
+        # a reply of an unweighed model costs 0 here, as in the by-model rows: the session stays
+        # in the top list (marked) and the day totals, which add up to those rows, and leaves
+        # only the builders' median, which a cost of 0 would pull down
+        partial = not all(r.weighed() for r in c)
+        left_out += partial
+        total = sum(r.eq for r in c)
+        per.append((total, idx, s, role, sum(r.eq for r in sub), max((r.ctx for r in c), default=0), partial))
+        by_day[c[-1].ts[:10]] += total
         for r in c:
             for d in (by_model[short_model(r.model)], by_rm[(role, short_model(r.model))]):
                 d["n"] += 1
@@ -909,8 +915,9 @@ def cmd_ledger(a) -> None:
             sess_rm[(role, "subagents")].add(idx)
     M = 1e6
     if left_out:
-        print(f"sessions left out of the cost medians: {left_out} (a reply of a model with no known "
-              "weights); they are in the by-model and by-role rows below")
+        print(f"sessions with a reply of a model with no known weights: {left_out}; left out of the "
+              "builders median only. They stay in the top list (marked partial), the day totals and the "
+              "rows below, where those replies cost 0")
     print("\n== by model (millions; main sessions only) ==")
     for m, d in sorted(by_model.items(), key=lambda x: -x[1]["eq"]):
         print(f"{m:24} replies={d['n']:6} in={d['in'] / M:7.2f} cacheWrite={d['cw'] / M:8.2f} "
@@ -924,12 +931,12 @@ def cmd_ledger(a) -> None:
         print(f"{role:12} {m:20} sessions={len(sess_rm[(role, m)]):3} replies={d['n']:6} "
               f"inEq={e / M:8.1f}{parts} perReply={e / max(d['n'], 1) / 1000:6.1f}k")
     print(f"\n== top {a.top} sessions by inEq ==")
-    for total, idx, s, role, sub, maxctx in sorted(per, key=lambda x: -x[0])[: a.top]:
+    for total, idx, s, role, sub, maxctx, partial in sorted(per, key=lambda x: -x[0])[: a.top]:
         c = s.counted()
         print(f"{label(idx, s)} {role:12} {short_model(s.main_model())[:18]:18} replies={len(c):5} "
               f"inEq={total / M:7.1f} subagentEq={sub / M:5.1f} maxCtx={maxctx / 1000:5.0f}k "
-              f"{c[0].ts[5:16]} -> {c[-1].ts[5:16]}")
-    b = sorted(x[0] / M for x in per if x[3] == "builder")
+              f"{c[0].ts[5:16]} -> {c[-1].ts[5:16]}" + (" partial" if partial else ""))
+    b = sorted(x[0] / M for x in per if x[3] == "builder" and not x[6])
     if b:
         print("\n== builders: inEq per session (millions) ==")
         print(f"n={len(b)} min={b[0]:.1f} median={med(b):.1f} p90={b[int(len(b) * 0.9)]:.1f} "
@@ -1050,10 +1057,65 @@ BAND_LABELS = ((f"<{BAND_EDGES[0] // 1000}k",)
                + (f">={BAND_EDGES[-1] // 1000}k",))
 FILE_TOOLS = frozenset({"Write", "Edit", "MultiEdit", "NotebookEdit"})
 SHELL_TOOLS = frozenset({"Bash", "PowerShell"})
-# A shell command is read after its quoted strings and here-document bodies are set aside, so
-# a `>` or a verb inside them (a jq filter, a commit message, a pasted script) is not an act.
-QUOTED_RE = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
-HEREDOC_RE = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n[ \t]*\2[ \t]*(?:\n|$)", re.S)
+# A shell command is read after its comments, quoted strings and here-document bodies are set
+# aside, so a `>` or a verb inside them (a jq filter, a commit message, a pasted script, an
+# apostrophe in a comment) is not an act. Two things in quotes still run and are kept: a command
+# substitution `$(...)` inside double quotes, and a script by its path in quotes.
+# A here-document: its opening line and what follows its end stay; only the body and the end
+# marker go.
+HEREDOC_RE = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*\n)(?:.*?\n)?[ \t]*\3[ \t]*(?=\n|$)", re.S)
+KEPT_QUOTED_RE = re.compile(r"[\w./\\:~-]+|.*[\\/](?:dispatch\.ps1|resume_plain\.ps1|closeout\.py)")
+
+
+def _quoted(cmd: str, i: int, quote: str, ps: bool, out: list) -> int:
+    """cmd[i] is the first character inside a quoted string. Appends what runs or is kept, and
+    returns the index after the closing quote. In double quotes a backslash escapes (a backtick
+    in PowerShell); `$(...)` is a command that runs."""
+    n = len(cmd)
+    start = i
+    esc = "`" if ps else "\\"
+    kept: list[str] = []
+    while i < n and cmd[i] != quote:
+        if quote == '"' and cmd[i] == esc:
+            i += 2
+        elif quote == '"' and cmd.startswith("$(", i):
+            sub: list[str] = []
+            i = _walk(cmd, i + 2, ps, sub, True)
+            kept.append(" ; " + "".join(sub) + " ; ")
+        else:
+            i += 1
+    text = cmd[start:i]
+    if KEPT_QUOTED_RE.fullmatch(text):
+        out.append(f" {text} ")
+    else:
+        out.append('""' + "".join(kept))
+    return i + 1
+
+
+def _walk(cmd: str, i: int, ps: bool, out: list, nested: bool) -> int:
+    n = len(cmd)
+    depth = 0
+    while i < n:
+        c = cmd[i]
+        if c == "#" and (i == 0 or cmd[i - 1] in " \t\n;&|("):
+            j = cmd.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c in "'\"":
+            i = _quoted(cmd, i + 1, c, ps, out)
+            continue
+        if nested and c == ")" and depth == 0:
+            return i + 1
+        depth += (c == "(") - (c == ")" and depth > 0)
+        out.append(c)
+        i += 1
+    return i
+
+
+def mask_command(cmd: str, ps: bool = False) -> str:
+    out: list[str] = []
+    _walk(HEREDOC_RE.sub(r"\1", cmd), 0, ps, out, False)
+    return "".join(out)
 GIT = r"\bgit(?:\s+(?:-[cC]\s+\S+|--[\w-]+(?:=\S+)?))*\s+"
 # A command that changes something. Reads (git status, log, diff, show, fetch, merge-base,
 # stash list, tag --list, worktree list; gh view, list, checks) are not acts; a redirect to
@@ -1078,8 +1140,8 @@ SAVE_CMD_RE = re.compile(r"(?<![\w-])state/[\w.-]+|(?:PLANNER|MANAGER|CONSULTANT
 SAVE_TREE_RE = re.compile(r"\s-C\s+[\"']?[^\s\"']*(?:planner|manager|consultant|assistant)-state")
 
 
-def shell_kind(cmd: str) -> str | None:
-    masked = QUOTED_RE.sub('""', HEREDOC_RE.sub(" ", cmd))
+def shell_kind(cmd: str, ps: bool = False) -> str | None:
+    masked = mask_command(cmd, ps)
     rest = LOCAL_GIT_RE.sub(" ", masked)
     if ACT_CMD_RE.search(rest):
         kind = "act"
@@ -1100,7 +1162,7 @@ def call_kind(c: Call) -> str | None:
     if c.name == "AskUserQuestion":
         return "act"
     if c.name in SHELL_TOOLS:
-        return shell_kind(c.detail)
+        return shell_kind(c.detail, c.name == "PowerShell")
     return None
 
 
