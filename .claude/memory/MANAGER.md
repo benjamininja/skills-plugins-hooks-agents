@@ -46,14 +46,14 @@ one line before a merge or a closeout pull.
 4. **PR #466 is merged** at `d09a87b` (pull/466 issuecomment-8070155589). Left
    of its closeout: the detached worktree exam-new, which the closeout script
    refuses; its removal is asked of Ben.
-5. **#468** (low, by t468-alarm-grep) was dispatched on 2026-12-25 under the
-   trial of #300: the alarm hook of a builder. Its review is full, low; Ben's
-   word for the merge. After it is live, note on #400 the next builder past
-   300K that got its text, which closes #400. Until then this manager reads
+5. **PR #469** (#468, low, by t468-alarm-grep, under the trial of #300): the
+   alarm hook of a builder. It takes `main` in at version 0.9.18; PR #467 takes
+   0.9.19 and #192 takes 0.9.20. Then: the review (full, low), the re-proof with
+   the hook tests, Ben's word. Once it is live, note on #400 the next builder
+   past 300K that got its text, which closes #400. Until then this manager reads
    the builders' sizes itself and tells one past 300K to save and end.
-6. **#192** (medium): its brief is issues/192 issuecomment-8069437387. It goes
-   once #468's PR is open: Ben's go is given (issuecomment-8069685814). The merge
-   keeps his word.
+6. **#192** (medium, by t192-settings-lint), on Ben's go (issues/192
+   issuecomment-8069685814): its review, the re-proof, Ben's word.
 7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
@@ -64,7 +64,7 @@ one line before a merge or a closeout pull.
 - On Ben in the queue: "Start the threat-model reminder twice by hand (#203)",
   Session 1acb8949-e6ee-4311-b9a5-b8d06e027475. When it is ticked: read both
   runs, post them on #203 and close it.
-- On the three builders: their messages (Next 2, 3, 5).
+- On the four builders: their messages (Next 2, 3, 5, 6).
 - On the planner's text PRs, each read as not merged on 2026-12-24:
   - ADR-0020 line 206 still says that the closeout script never deletes a
     remote ref (F5 of PR #424's review);
@@ -75,6 +75,8 @@ one line before a merge or a closeout pull.
 
 ### In flight
 
+- **t192-settings-lint,** #192, medium, session
+  7f2c02d4-df5b-456e-b34e-caf38b415076.
 - **t468-alarm-grep,** #468, low, session
   862c4be1-2896-4c89-86fb-a031f7849c70.
 - **t464-hook-input,** #464, medium, session
@@ -83,7 +85,7 @@ one line before a merge or a closeout pull.
   bfa36028-b4ea-4b24-a7f4-4e3c8809121f. Each on `worktree-<its name>`.
 - No reviewer, no test run and no background command of this manager is running.
 
-Open PRs: #467. Worktrees of this manager: its state
+Open PRs: #467 and #469; the lane's #470. Worktrees of this manager: its state
 branch and the two builders'. The last sweep was after PR #465: one branch on
 GitHub deleted, none loose.
 
