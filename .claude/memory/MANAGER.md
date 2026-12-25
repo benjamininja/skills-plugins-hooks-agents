@@ -8,19 +8,22 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-25, in the first turn after a reset by the planner, by session
+2026-12-25, about 09:03 local time, by session
 5df3c3ca-33e4-4ac3-80e4-010a17fc5f05, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not
-prepared. Compacts since the last clear: 0. **Ben typed `session-dispatch` in
-this chat on 2026-12-25,** after his clear at about 06:47, and has not taken it
-back; it carried over this reset. After any other clear he types it again. One
-queue entry names this session (Waiting).
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
+for a clear,** at about 305K tokens. Compacts since the last clear: 0. **Ben typed
+`session-dispatch` in this chat on 2026-12-25,** after his clear at about
+06:47, and has not taken it back; it carried over the planner's reset of that
+morning, and carries over another. After any other clear he types it again. One
+queue entry names this session (Waiting): the next start re-keys it.
 
-Sizes of this block: 128 lines and 6532 bytes (budget 300 / 18,000); with
+Sizes of this block: 135 lines and 6980 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `4288cb0`
-(PR #462). The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main`, the main checkout and the live clone are level at `7dea5d6`
+(PR #465); CI on `main` there was still running at the save, so it is read
+before the next merge. The hand-over is recorded (issues/228
+issuecomment-7017901725).
 
 ### Next
 
@@ -33,19 +36,23 @@ one line before a merge or a closeout pull.
 1. **At the start,** push this file with the new queue id at once:
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
-   tools-owner-queue-manager get it by message. Done after this reset.
-2. **PR #465** (#463, low, by t463-last-run), head `490e08e`: four blocking
-   findings answered, a re-check by a fresh reviewer is running (pull/465
-   issuecomment-8069214486). The store run gives 18.2% of the cost, so the
-   Done line is met. Left: the re-check, CI, the re-proof. It merges on Green.
-3. **#464** (medium, #461 rides along, by t464-hook-input): ruled by the
-   planner, the ruling is with the builder; no detail goes on GitHub before
-   the PR. **#459** (medium, by t459-save-state). Each keeps Ben's merge word.
-   **PR #466** (#404, the planner's text): its document review is posted, seven
-   advisories (pull/466 issuecomment-8069189345); the planner mends, then an
-   exam, then Ben's word.
-4. **#192** (medium): its brief is still to come, and it needs Ben's go.
-5. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+   tools-owner-queue-manager get it by message. Read CI on `main`.
+2. **PR #467** (#459, medium, by t459-save-state): open since 2026-12-25, its
+   builder has not reported it green yet. Then: the review (full, high; two
+   passes if it is 600 lines or more), the re-proof, Ben's word by button. The
+   version in `plugin.json` is 0.9.16 on `main` since PR #462, so it takes
+   `main` in and goes one higher.
+3. **#464** (medium, #461 rides along, by t464-hook-input): it builds the
+   planner's ruling (section N of the draft advisory); no detail goes on
+   GitHub before the PR, and at the PR only what the code does now. At
+   re-proof the manager runs the hook tests itself. Ben's word for the merge.
+4. **PR #466** (#404, the planner's text): its document review at `4aaeaa5` is
+   posted (pull/466 issuecomment-8069189345), and its advisories are mended at
+   `89a1e6f`. The planner runs the exam now (issues/404
+   issuecomment-8069358770). After its scores: read the changes since
+   `4aaeaa5`, the re-proof, then Ben's word by button.
+5. **#192** (medium): its brief is still to come, and it needs Ben's go.
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
    transcripts of 2026-12-23 and 2026-12-24 hold no such edit.
@@ -55,7 +62,7 @@ one line before a merge or a closeout pull.
 - On Ben in the queue: "Start the threat-model reminder twice by hand (#203)",
   Session 5df3c3ca-33e4-4ac3-80e4-010a17fc5f05. When it is ticked: read both
   runs, post them on #203 and close it.
-- On the three builders: their messages (Next 2, 3).
+- On the two builders: their messages (Next 2, 3).
 - On the planner, by its own message for the next working day: what #400's
   builder half still needs and the `skill-catalog-health` check that is
   cancelled when a builder starts (issues/400 issuecomment-8044052298), and
@@ -70,20 +77,18 @@ one line before a merge or a closeout pull.
 
 ### In flight
 
-- **t463-last-run,** #463, low, session d451b976-4279-494b-86c6-6b4afbe34c96.
 - **t464-hook-input,** #464, medium, session
   60589657-de2e-4ac1-86e1-0b090c87dba8.
 - **t459-save-state,** #459, medium, session
   bfa36028-b4ea-4b24-a7f4-4e3c8809121f. Each on `worktree-<its name>`.
-- Running: the re-check of PR #465 and a wait for its CI and `main`'s.
+- No reviewer, no test run and no background command of this manager is running.
 
-Open PRs: #465. Worktrees of this manager: its state branch
-and the three builders'. The last sweep was after PR #462: one branch on GitHub
-deleted, none loose.
+Open PRs: #467, and the planner's #466. Worktrees of this manager: its state
+branch and the two builders'. The last sweep was after PR #465: one branch on
+GitHub deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
-#353, #420, #368, #434, #425, #436 and #449, and #203, all merged; #463,
-its PR open. **Two count as gone wrong,** by the rule's letter, each for a
+#353, #420, #368, #434, #425, #436, #449, #203 and #463, all merged. **Two count as gone wrong,** by the rule's letter, each for a
 blocking finding upheld: #436 (issues/436 issuecomment-8044048832) and #463
 (pull/465 issuecomment-8069214486). The other nine had none. The first trial's count: issues/300 issuecomment-7914307505.
 
@@ -125,6 +130,8 @@ dff-etl-manager and dff-app-manager too.
   issuecomment-8069009717).
 - 2026-12-25: one plan comment on #464 deleted, on Ben's word by button here
   (issues/464 issuecomment-8069079846).
+- 2026-12-25: PR #465 merged on Green at `490e08e` (pull/465
+  issuecomment-8069356789).
 - 2026-12-25: PR #462 merged at `a3a7359`, on Ben's word by button here
   (pull/462 issuecomment-8069260669).
 - 2026-12-25: PR #457 merged on Green at `4a65318` (pull/457
