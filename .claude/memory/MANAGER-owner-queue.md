@@ -34,12 +34,12 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 15:13 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
+2026-12-25, 15:21 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
 **tools-owner-queue-manager**, reset by its planner that day. **Not prepared**: at
 work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the reset.
 **Role in the mod:** not claimed since the reset (mod 0.16.0 misses a sent start line, #443).
-Sizes: this block 113 lines, 6002 bytes (budget 300 / 18,000).
+Sizes: this block 114 lines, 6022 bytes (budget 300 / 18,000).
 
 `main` and both checkouts stood at `cb69a32` (PR #458, mod 0.17.0), its CI green.
 
@@ -54,14 +54,12 @@ issuecomment-8066855403, issuecomment-8067181641).
    Ben's button; the brief as sent is issues/455 issuecomment-8069604505. Next action,
    when it reports: the review (two passes at 600 lines or more), CI, the hygiene hook,
    `tools/reproof.py`, Ben's merge word. If it parks at its plan, read issues/455.
-3. **F18 of PR #458:** `references/parking.md` still heads the final question with the
-   place alone. Asked of the planner for its PR #466 (pull/458 issuecomment-8069215039).
+3. **F18 of PR #458** is mended in the planner's PR #466, by its report; it is live when
+   that PR merges.
 4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
-   a fresh builder, after item 2's merge. The live run is done: a sent line gave no role,
-   twice (issues/443 issuecomment-8068617083). F11 is decided: a sent line gives a role
-   only when the role is free (issuecomment-8067226317). Next action then: write its
-   brief from those and issuecomment-8046806262, with the version one higher than
-   `main`'s. One builder at a time writes `register.tsx`.
+   a fresh builder, after item 2's merge. The planner's brief is issues/443
+   issuecomment-8069752827. Next action then: read its line facts and its version again
+   on `main`, dispatch. One builder at a time writes `register.tsx`.
 5. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
    Two leftovers of PR #415 are on it (issuecomment-8002569138).
 6. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
@@ -85,7 +83,10 @@ issuecomment-8066855403, issuecomment-8067181641).
 
 - `t455-pane`, tickets #455 and #229, session 441fcda0-3f2b-4b42-b4ba-3f77791adcc7, on
   branch `worktree-t455-pane`, base `cb69a32`, no PR yet. It messages this manager by
-  name; if no message is there, read #455's comments and the PR list.
+  name; if no message is there, read #455's comments and the PR list. Its plan is on
+  #455. It gets no size alarm (#468): 221K tokens at 15:18 UTC. A background command of
+  this session watches its transcript and ends at 300K or a compact; then it is told to
+  save, and a fresh builder goes on. No message to it before that.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
