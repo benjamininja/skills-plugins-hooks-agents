@@ -19,8 +19,8 @@ types it again. One queue entry names this session (Waiting), re-keyed.
 Sizes of this block: 135 lines and 6980 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `7dea5d6`
-(PR #465); CI on `main` there was still running at the save, so it is read
+`origin/main`, the main checkout and the live clone are level at `cb69a32`
+(PR #458); CI on `main` there was still running at the save, so it is read
 before the next merge. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
@@ -51,6 +51,11 @@ one line before a merge or a closeout pull.
    issuecomment-8069358770). After its scores: read the changes since
    `4aaeaa5`, the re-proof, then Ben's word by button.
 5. **#192** (medium): its brief is still to come, and it needs Ben's go.
+   **#468** (low, by t468-alarm-grep) was dispatched on 2026-12-25 under the
+   trial of #300: the alarm hook of a builder. Its review is full, low; Ben's
+   word for the merge. After it is live, note on #400 the next builder past
+   300K that got its text, which closes #400. Until then this manager reads
+   the builders' sizes itself and tells one past 300K to save and end.
 6. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
@@ -76,6 +81,8 @@ one line before a merge or a closeout pull.
 
 ### In flight
 
+- **t468-alarm-grep,** #468, low, session
+  862c4be1-2896-4c89-86fb-a031f7849c70.
 - **t464-hook-input,** #464, medium, session
   60589657-de2e-4ac1-86e1-0b090c87dba8.
 - **t459-save-state,** #459, medium, session
@@ -87,7 +94,7 @@ branch and the two builders'. The last sweep was after PR #465: one branch on
 GitHub deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
-#353, #420, #368, #434, #425, #436, #449, #203 and #463, all merged. **Two count as gone wrong,** by the rule's letter, each for a
+#353, #420, #368, #434, #425, #436, #449, #203 and #463, all merged; #468 is running. **Two count as gone wrong,** by the rule's letter, each for a
 blocking finding upheld: #436 (issues/436 issuecomment-8044048832) and #463
 (pull/465 issuecomment-8069214486). The other nine had none. The first trial's count: issues/300 issuecomment-7914307505.
 
