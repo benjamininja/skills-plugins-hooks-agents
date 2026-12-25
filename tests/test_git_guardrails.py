@@ -1360,7 +1360,8 @@ def test_the_hook_starts_few_programs(tmp_path, on_feature):
     for command in MOST_STARTS:
         log.write_bytes(b"")
         body = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}}
-        result = _REAL_RUN([bash, str(HOOK)], input=json.dumps(body).encode(), capture_output=True,
+        # raw UTF-8: a dash sent as `\u2014` would have no byte above 127
+        result = _REAL_RUN([bash, str(HOOK)], input=json.dumps(body, ensure_ascii=False).encode("utf-8"), capture_output=True,
                            env=env, cwd=str(on_feature), timeout=60)
         assert result.returncode == 0, result.stderr.decode()
         counts[command] = log.read_text().split()
@@ -1495,17 +1496,215 @@ def test_a_long_command_is_still_blocked(command, tool, on_feature):
 
 @pytest.mark.parametrize("tool", TOOLS)
 @pytest.mark.parametrize("command", [
-    # valid UTF-8 only: a byte that is not depends on the locale, for the old
-    # hook as for this one, and the baseline extras compare those
+    b"\xffgit reset --hard",
     "git reset --hard # caf\u00e9".encode(),
     "echo \u2014 git clean -f".encode(),
-], ids=["accent-after", "dash-before"])
+], ids=["invalid-utf8-before-git", "accent-after", "dash-before"])
 def test_a_reading_with_a_byte_above_127_is_still_blocked(command, tool, on_feature):
     payload = b'{"tool_name": "' + tool.encode() + b'", "tool_input": {"command": "' + command + b'"}}'
     env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(on_feature)}
     result = subprocess.run([BASH, str(HOOK)], input=payload, capture_output=True, env=env,
                             cwd=str(on_feature), timeout=60)
     assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+# --- #464: the hook reads its input as bytes, in any locale -------------------
+# Each case runs with a UTF-8 locale set and with no locale set. A hook that
+# read the input as characters could take a command for empty, and an empty
+# command must never end the hook with exit 0 while the input is not empty.
+LOCALES = ["C.UTF-8", None]
+LOCALE_IDS = ["utf8", "no-locale"]
+LOCALE_VARIABLES = ("LC_ALL", "LC_CTYPE", "LC_COLLATE", "LC_MESSAGES", "LANG", "LANGUAGE")
+
+
+@pytest.fixture(scope="session")
+def utf8_locale():
+    # If this machine has no C.UTF-8, bash falls back to bytes and every case
+    # below would pass for no reason: fail here instead.
+    def length(locale):
+        env = {k: v for k, v in os.environ.items() if k not in LOCALE_VARIABLES}
+        env["LC_ALL"] = locale
+        out = _REAL_RUN([BASH, "-c", "x=$'\\xc3\\xa9'; echo ${#x}"], capture_output=True, env=env, timeout=30)
+        return out.stdout.decode().strip()
+    assert length("C") == "2", "bash does not count bytes under LC_ALL=C"
+    assert length("C.UTF-8") == "1", "this machine offers no C.UTF-8 locale: the #464 cases would pass for no reason"
+
+
+def run_bytes(payload, project_dir, locale):
+    """The hook, run as it is (not compared with a baseline), in the given locale."""
+    env = {k: v for k, v in os.environ.items() if k not in LOCALE_VARIABLES}
+    env = {**env, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(project_dir)}
+    if locale:
+        env["LC_ALL"] = locale
+    return _REAL_RUN([BASH, str(HOOK)], input=payload, capture_output=True, env=env,
+                     cwd=str(project_dir), timeout=60)
+
+
+def shell_payload(command, tool="Bash"):
+    return b'{"tool_name": "' + tool.encode() + b'", "tool_input": {"command": "' + command + b'"}}'
+
+
+EMOJI = "\U0001F600".encode()
+PAD = words(2100).encode()
+HIGH_BYTE_COMMANDS = {
+    "invalid-byte-short": b"echo \xff ; git reset --hard",
+    "invalid-byte-long": b"echo '" + PAD + b" \xff' ; git reset --hard",
+    "emoji-short": b"echo " + EMOJI + b" ; git reset --hard",
+    "emoji-long": b"echo '" + PAD + b" " + EMOJI + b"' ; git reset --hard",
+}
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", HIGH_BYTE_COMMANDS.values(), ids=HIGH_BYTE_COMMANDS.keys())
+def test_a_blocked_command_is_blocked_whatever_bytes_and_locale(command, tool, locale, utf8_locale, on_feature):
+    result = run_bytes(shell_payload(command, tool), on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert b"git reset --hard" in result.stderr
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("payload", [
+    b'{"tool_name": "Bash", "tool_input": {}}',
+    b'{"tool_name": "Bash", "tool_input": {"command": ""}}',
+    b'{"tool_name": "Bash", "tool_input": {"command": 5}}',
+    b'{"tool_name": "Bash", "tool_input": {"cmd": "git reset --hard"}}',
+    b'{"tool_name": "PowerShell", "tool_input": {}}',
+    b'{"tool_name": "PowerShell", "tool_input": {"command": ""}}',
+    b'{"tool_name":\n  "Bash",\n  "tool_input": {}}',
+    b'{"tool_input": {}}',
+    b'{"tool_input": {"cmd": "git reset --hard"}}',
+    b'{"tool_name": 5, "tool_input": {}}',
+    b'{"tool_name": "Read", "tool_input": {"file_path": "x"}, "extra": {"tool_name": "Bash"}}',
+    b'{"tool_name": "Read", "tool_input": {"tool_name": "PowerShell"}}',
+    b'{"tool_name": "bash", "tool_input": {}}',
+    b"not json at all",
+    b"{",
+    b" ",
+], ids=["no-command", "empty-command", "number", "other-key", "powershell-no-command",
+        "powershell-empty-command", "tool-name-on-its-own-line", "no-tool-name",
+        "no-tool-name-other-key", "tool-name-not-a-string", "bash-named-twice-with-read",
+        "powershell-named-twice-with-read", "bash-in-lower-case", "not-json", "open-brace", "space"])
+def test_an_input_with_no_command_in_it_blocks(payload, locale, utf8_locale, on_feature):
+    result = run_bytes(payload, on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("payload", [
+    b'{"tool_name": "Read", "tool_input": {"file_path": "x"}}',
+    b'{"tool_name":\n  "Read",\n  "tool_input": {"file_path": "x"}}',
+    b'{"tool_name": "mcp__x__bash", "tool_input": {}}',
+    b'{"tool_name": "Write", "tool_input": {"file_path": "a", "content": "{\\"tool_name\\": \\"Bash\\"}"}}',
+    b'{"tool_name": "Read", "tool_input": {"file_path": "x\\"tool_name\\": \\"PowerShell\\""}}',
+    "{\"tool_name\": \"Write\", \"tool_input\": {\"content\": \"caf\u00e9 \U0001F600\"}}".encode(),
+    b'{"tool_name": "Write", "tool_input": {"content": "\xff"}}',
+], ids=["read", "read-on-lines", "mcp-tool", "escaped-bash-in-content", "escaped-powershell-in-path",
+        "emoji-in-content", "invalid-byte-in-content"])
+def test_a_tool_that_is_not_a_shell_tool_passes_with_no_command(payload, locale, utf8_locale, on_feature):
+    result = run_bytes(payload, on_feature, locale)
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+    assert result.stderr == b""
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("payload", [b"", b"\n", b"\n\n"], ids=["nothing", "newline", "two-newlines"])
+def test_an_empty_input_still_ends_with_exit_0(payload, locale, utf8_locale, on_feature):
+    result = run_bytes(payload, on_feature, locale)
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+    assert result.stderr == b""
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_lone_backslash_before_a_newline_blocks(tool, locale, utf8_locale, on_feature):
+    # Its joined text is empty: the hook cannot read a command out of it.
+    result = run_bytes(shell_payload(b"\\\\\\n", tool), on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert b"BLOCKED" in result.stderr
+
+
+ALLOWED_HIGH_BYTES = {
+    "emoji": "echo \U0001F600 hello".encode(),
+    "accent": "git status # caf\u00e9".encode(),
+    "accent-commit": "git commit -m 'na\u00efve \U0001F600'".encode(),
+    "push-accent-branch": "git push origin caf\u00e9-feature".encode(),
+    "emoji-long": b"echo '" + PAD + b" " + EMOJI + b"' ; git status",
+    "accent-long": b"echo '" + PAD + " caf\u00e9".encode() + b"' ; git push origin my-feature",
+}
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ALLOWED_HIGH_BYTES.values(), ids=ALLOWED_HIGH_BYTES.keys())
+def test_an_allowed_command_with_an_emoji_or_an_accent_passes(command, tool, locale, utf8_locale, on_feature):
+    result = run_bytes(shell_payload(command, tool), on_feature, locale)
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+def test_a_branch_name_with_an_accent_is_judged_as_before(locale, utf8_locale, tmp_path, gh):
+    repo = make_repo(tmp_path / "accent", "f\u00e9-branch")
+    git(repo, "branch", "d\u00e9j\u00e0")
+    assert run_bytes(shell_payload(b"git push"), repo, locale).returncode == 0
+    assert run_bytes(shell_payload("git push origin f\u00e9-branch".encode()), repo, locale).returncode == 0
+    assert run_bytes(shell_payload("git push origin HEAD:main".encode()), repo, locale).returncode == 2
+    delete = shell_payload("git branch -D d\u00e9j\u00e0".encode())
+    blocked = run_bytes(delete, repo, locale)
+    assert blocked.returncode == 2
+    assert "no merged PR for 'd\u00e9j\u00e0'".encode() in blocked.stderr
+    set_pr(gh, "d\u00e9j\u00e0", tip(repo, "d\u00e9j\u00e0"))
+    assert run_bytes(delete, repo, locale).returncode == 0
+    main_repo = make_repo(tmp_path / "accent-main", "main")
+    assert run_bytes(shell_payload(b"git push"), main_repo, locale).returncode == 2
+
+
+# --- #461: F14, the mapping of `grep -n`'s line numbers back to readings ------
+# Readings with a byte above 127 are asked of one `grep -n`; the number of each
+# line it prints is mapped back to the reading's place among all readings.
+def run_with_function_file(payload, project_dir, tmp_path, body):
+    """The hook with a bash function file (BASH_ENV) that stands in for a program."""
+    shim = tmp_path / "functions.sh"
+    shim.write_bytes(body.encode("utf-8"))
+    env = {**os.environ, **GIT_ENV, "CLAUDE_PROJECT_DIR": str(project_dir), "BASH_ENV": str(shim)}
+    return _REAL_RUN([BASH, str(HOOK)], input=payload, capture_output=True, env=env,
+                     cwd=str(project_dir), timeout=60)
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "echo ok ; git reset --hard \u00e9",
+    "echo ok ; echo plain ; git reset --hard \u00e9",
+    "echo \u00e9 ; echo ok ; git reset --hard \u00e9",
+    "git status ; echo \u00e9 ; echo ok ; git clean -f \u00e9",
+    "echo a ; echo b ; echo c ; echo \u2014 ; echo d ; git checkout . \u00e9",
+], ids=["one-high-after-one-ascii", "high-after-two-ascii", "high-between", "git-ascii-first", "high-after-many-ascii"])
+def test_the_line_numbers_of_grep_map_back_to_the_readings(command, tool, on_feature):
+    # sent as raw UTF-8: `\u00e9` as ASCII text would have no byte above 127
+    result = run_bytes(shell_payload(command.encode(), tool), on_feature, None)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+GREP_BATCH_OUTPUTS = {
+    "binary-file": 'echo "Binary file (standard input) matches"',
+    "error": 'echo "grep: something went wrong" >&2',
+    "line-without-a-number": 'echo "git reset --hard"',
+    "number-out-of-range": 'echo "9:git reset"',
+    "number-zero": 'echo "0:git reset"',
+    "not-a-number": 'echo "x1:git reset"',
+}
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("output", GREP_BATCH_OUTPUTS.values(), ids=GREP_BATCH_OUTPUTS.keys())
+def test_grep_output_that_is_no_line_number_falls_back_to_one_reading_at_a_time(output, tool, on_feature, tmp_path):
+    # Only the one `grep -nE` that is asked of every reading at once is replaced.
+    body = f'grep() {{ if [[ "$1" == -nE ]]; then {output}; return 0; fi; command grep "$@"; }}\n'
+    command = "echo ok ; echo \u00e9 ; git reset --hard \u00e9".encode()
+    result = run_with_function_file(shell_payload(command, tool), on_feature, tmp_path, body)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert b"git reset --hard" in result.stderr
 
 
 # --- #289: the timing (--guard-timing <commit>) -------------------------------
@@ -1573,7 +1772,8 @@ def test_timing_against_the_old_hook(name, timing_hook, on_feature, capsys):
     commit, old_hook = timing_hook
     body = {"hook_event_name": "PreToolUse", "tool_name": "Bash",
             "tool_input": {"command": TIMED[name], "description": "timing"}}
-    payload = json.dumps(body).encode("utf-8")
+    # raw UTF-8: a dash sent as `\u2014` would have no byte above 127
+    payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
     new, old = [], []
     # the runs alternate, so a change in the machine's load falls on both
     for n in range(TIMING_RUNS):

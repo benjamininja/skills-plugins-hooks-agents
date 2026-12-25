@@ -52,6 +52,9 @@
 # The GitHub ruleset on `main` is the layer that cannot be bypassed locally.
 
 set -uo pipefail
+# The input is read as bytes in every locale: sed, grep, tr and bash itself
+# read the environment, and a plain assignment would not reach them.
+export LC_ALL=C
 
 # --- patterns (#289) ---------------------------------------------------------
 # Every pattern the hook matches with, and the parts they are built from, set
@@ -62,6 +65,10 @@ set -uo pipefail
 # tool_input.command, as a JSON string body: any run of escaped chars (\x)
 # or non-quote/non-backslash chars, up to the closing unescaped quote.
 RAW_RE='.*"command"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*'
+
+# The tool a hook input names: `"tool_name": "<name>"`, with plain quotes. In a
+# command's own text the quotes arrive escaped, so it never matches there.
+TOOL_NAME_RE='"tool_name"[[:space:]]*:[[:space:]]*"[^"\\]*"'
 
 # Rule B's plain push (see USE_HOOK_CWD below).
 PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9._-]*)?[[:space:]]*$'
@@ -93,6 +100,16 @@ RE_TO_MAIN="git (checkout|switch)${ARGS}${RE_NAMED}${END}"
 RE_PUSH="git push${END}"
 RE_PUSH_MAIN="(^|[[:space:]:+]|refs/heads/)(main|master)${END}"
 # --- end of patterns ---------------------------------------------------------
+
+# What the block message shows until a command has been read, and the note a
+# reading adds to it (set per reading further down).
+COMMAND="(no command could be read from the hook input)"
+VIEW_NOTE=""
+
+block() {
+  echo "BLOCKED: '$COMMAND' — $1${VIEW_NOTE}. The user has prevented you from doing this." >&2
+  exit 2
+}
 
 # For a hook input of up to LONG characters (below), builtins only up to the
 # one awk run below (#289): each program started costs a fork and an exec,
@@ -147,7 +164,24 @@ if is_long "$INPUT"; then
 else
   [[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
 fi
-[[ -z "$RAW" ]] && exit 0
+# True when the input names a tool and none it names is Bash or PowerShell.
+names_only_other_tools() {
+  local line name found=""
+  while IFS= read -r line; do
+    [[ -n "$line" ]] || continue
+    found=1
+    name=${line#*:}; name=${name#*\"}; name=${name%\"}
+    case "${name,,}" in bash|powershell) return 1 ;; esac
+  done < <(printf '%s\n' "${INPUT//$'\n'/ }" | grep -oE -- "$TOOL_NAME_RE")
+  [[ -n "$found" ]]
+}
+# No command in a non-empty input ends with exit 0 only for a tool that is not
+# a shell tool. An empty input ends with exit 0 too. Anything else is blocked.
+if [[ -z "$RAW" ]]; then
+  [[ -z "$INPUT" ]] && exit 0
+  names_only_other_tools && exit 0
+  block "no command could be read from the input of a shell tool, or the input names no tool"
+fi
 
 # JSON-unescape what matters for matching, into UNESCAPED. \x01 stands in
 # for a literal backslash while the other escapes are handled. A backslash
@@ -192,6 +226,7 @@ unescape_long() {
 }
 if is_long "$INPUT"; then unescape_long "$RAW" ' '; else unescape "$RAW" ' '; fi
 COMMAND=$UNESCAPED
+[[ -z "$COMMAND" ]] && { COMMAND=$RAW; block "the command is empty once its escapes are read"; }
 
 # The top-level `cwd` of the hook input: the folder the tool call starts in.
 # In a worktree session it is the worktree, while CLAUDE_PROJECT_DIR stays the
@@ -216,13 +251,9 @@ HOOK_CWD=""
 USE_HOOK_CWD=""
 [[ "$COMMAND" =~ $PLAIN_PUSH ]] && USE_HOOK_CWD=1
 
-# Set while a reading that tries an unreadable word as `git` is judged.
+# Set while a reading that tries an unreadable word as `git` is judged
+# (VIEW_NOTE, used by block above).
 VIEW_NOTE=""
-
-block() {
-  echo "BLOCKED: '$COMMAND' — $1${VIEW_NOTE}. The user has prevented you from doing this." >&2
-  exit 2
-}
 
 # Set when an earlier segment of the same command switches to main/master.
 SWITCHED_TO_MAIN=""
@@ -742,6 +773,7 @@ redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; RED
 # reads it as a space; the joined text is read as well.
 if is_long "$INPUT"; then unescape_long "$RAW" ''; else unescape "$RAW" ''; fi
 COMMAND_JOINED=$UNESCAPED
+[[ -z "$COMMAND_JOINED" ]] && block "the command is empty once its line continuations are joined"
 AWK_IN=${INPUT//[$'\n\t\r']/ }
 redirects "$COMMAND"
 AWK_IN+=$'\n'"$REDIRECTED"
