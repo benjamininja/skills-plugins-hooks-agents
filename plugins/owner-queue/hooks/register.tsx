@@ -1491,13 +1491,9 @@ async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
   // records are found by the entry, whatever the spelling of its path (F21 of
   // #372). The new request has a mark of its own, so an answer to the replaced
   // one names a request that is gone.
-  const earlier: { key: string; was: OwnerBrings; spelled: string[] }[] = []
-  for (const key of await bringKeys($)) {
-    const was = await kept<OwnerBrings>($, key, {})
-    const spelled = spelledAs(was, place)
-    if (spelled.length === 0) continue
-    earlier.push({ key, was, spelled })
-  }
+  const earlier: string[] = []
+  for (const key of await bringKeys($))
+    if (spelledAs(await kept<OwnerBrings>($, key, {}), place).length > 0) earlier.push(key)
   const { day, time } = await clock($)
   const one: OwnerBring = {
     kind: item.kind,
@@ -1511,10 +1507,15 @@ async function bringToChat($: EngineInterface, item: OwnerItem): Promise<void> {
   const there = { ...(await kept<OwnerBrings>($, into, {})) }
   for (const old of spelledAs(there, place)) delete there[old]
   await $.store.set(into, { ...there, [place]: one })
-  for (const { key, was, spelled } of earlier) {
+  // Each old record is read again just before its entry is removed, with
+  // nothing awaited between that read and its write: a request another session
+  // added meanwhile is kept (F14 of the review of PR #458).
+  for (const key of earlier) {
     if (key === into) continue
+    const was = await kept<OwnerBrings>($, key, {})
     const left = { ...was }
-    for (const old of spelled) delete left[old]
+    for (const old of spelledAs(was, place)) delete left[old]
+    if (Object.keys(left).length === Object.keys(was).length) continue
     await (Object.keys(left).length === 0
       ? $.store.delete(key)
       : $.store.set(key, left))
@@ -1665,11 +1666,18 @@ async function pickup(
     const mine = await me($)
     if (mine === undefined) return
     const key = `${BRING}${mine}`
-    const held = await kept<OwnerBrings>($, key, {})
+    const first = await kept<OwnerBrings>($, key, {})
+    // The marks of the store, read when a request with none needs one. Every
+    // await is done first, then the record is read again: from that read to its
+    // write nothing is awaited, so a press made meanwhile is not written over.
+    const taken = Object.values(first).some(
+      one => one.isSent !== true && one.mark === undefined,
+    )
+      ? await marksOf($)
+      : undefined
+    const held = taken === undefined ? first : await kept<OwnerBrings>($, key, {})
     const now = { ...held }
     const due: { item: OwnerItem; place: string; one: OwnerBring }[] = []
-    // The marks of the store, read when a request with none needs one.
-    let taken: Set<string> | undefined
     for (const [place, one] of Object.entries(held)) {
       const item = itemOf(items, place)
       const seen = `${key}|${place}`
@@ -1702,8 +1710,10 @@ async function pickup(
       const spot = placeOf(items, item)
       // The options as the prompt quoted them, for settle's check (F12 of #372).
       const sent = options(item).map(({ key, text }) => ({ key, text }))
-      // A request stored before marks gets its mark as it is sent.
-      const mark = one.mark ?? madeMark(taken ?? (taken = await marksOf($)))
+      // A request stored before marks gets its mark as it is sent. One that
+      // came after the marks were read waits for the next read.
+      const mark = one.mark ?? (taken === undefined ? undefined : madeMark(taken))
+      if (mark === undefined) continue
       now[place] = { ...one, mark, place: spot, isSent: true, options: sent }
       due.push({ item, place, one })
     }
@@ -1805,14 +1815,25 @@ async function settle(
     // The mark left out while a sent request holds that place: nothing is
     // matched by the place alone, not even when only one request is open.
     for (const header of headers) {
-      const bare = Object.values(held).find(
+      const bares = Object.values(held).filter(
         one => one.isSent === true && one.place === header,
       )
-      if (bare === undefined) continue
+      if (bares.length === 0) continue
+      // Every request that holds the place is named with its own header, so no
+      // header is offered without the entry it belongs to (F13 of PR #458).
+      const marked = bares.filter(one => one.mark !== undefined)
+      const old = bares.length - marked.length
+      const named = marked
+        .map(one => `${one.title}: "${header} ${one.mark}"`)
+        .join('; ')
       $.ui.toast(
-        bare.mark === undefined
-          ? `Bring to chat, ${header}: nothing was staged. The question's header had no mark, and this request was made before requests had marks, so it cannot be matched. Press Bring to chat again.`
-          : `Bring to chat, ${header}: nothing was staged. The question's header had no mark: the request's header is "${header} ${bare.mark}". The request stays open; the question can be asked again with that header.`,
+        `Bring to chat, ${header}: nothing was staged. The question's header had no mark.` +
+          (named === ''
+            ? ''
+            : ` The header of each request that holds this place: ${named}. The requests stay open; the question can be asked again with the header of the one it is for.`) +
+          (old === 0
+            ? ''
+            : ` ${old === 1 ? 'A request was' : `${old} requests were`} made before requests had marks, so cannot be matched; press Bring to chat again.`),
       )
 
       return

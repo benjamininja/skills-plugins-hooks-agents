@@ -254,12 +254,15 @@ the mod stages its answer for `Submit`.
   toast and stage nothing, and spend nothing: a header of that form that
   names no open request (the request was replaced by a second press, answered,
   moved to another session, or its entry closed), and the place alone while a
-  sent request holds it (the mark was left out; the toast names the header to
-  use). With no request open for a place, a question headed with it is no
-  concern of the mod. A request stored by 0.16.0 has no mark: a sent one is
-  matched by nothing, and one not sent yet gets its mark as it is sent. The
-  session is trusted to copy the header as told; a header it cuts or changes
-  is read as above. A request moved at a claim or a planner's registration gets
+  sent request holds it (the mark was left out; the toast names each request
+  that holds the place, by its title and with its own header). With no request
+  open for a place, a question headed with it is no concern of the mod. A
+  request stored by 0.16.0 has no mark: a sent one is matched by nothing, and
+  one not sent yet gets its mark as it is sent. The session is trusted to
+  copy the header as told. A header that only nearly matches (`d1k3f`,
+  `d1-k3f`, `d1 k3`) is not of the form of a mark or the place alone, so it
+  stages nothing and gets no toast; the request stays open for the right
+  header. A request moved at a claim or a planner's registration gets
   a new mark when it is sent again.
 - **The final answer.** The receiving copy reads the answer to the question
   with that header. Typed text (or an answer that is no label) is

@@ -154,9 +154,12 @@ points are what is now current, and nothing else in this ADR changes.
   and the toast says why: a header of the form `d1 k3f` that matches no open
   request (replaced by a second press, answered, moved to another session, or
   its entry closed), and the place alone while a sent request holds it (the
-  mark was left out; the toast names the header to use, and the request stays
-  open). With no request open for a place, a question headed with it is no
-  concern of the mod. The mod keeps no note of the prompts that reached the
+  mark was left out; the toast names each request that holds the place, by
+  title, with its own header, and the requests stay open). With no request
+  open for a place, a question headed with it is no concern of the mod. A
+  header that only nearly matches (`d1k3f`, `d1 k3`) is neither of those
+  forms: it stages nothing and gets no toast, and the request stays open for
+  the right header. The mod keeps no note of the prompts that reached the
   session, and nothing here depends on when the engine raises the
   prompt-submit event. It rests on one thing: the session copies the header as
   told. A header the session cuts or changes is read by these rules, not
