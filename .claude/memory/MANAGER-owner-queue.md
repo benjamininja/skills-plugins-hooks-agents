@@ -34,47 +34,38 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-24, 21:31 UTC, by session 029328e6-8abd-49f0-b7da-62f7ad7de29a, named
-**tools-owner-queue-manager**. **Prepared** for its clear, at about 350K tokens.
-Compacts since the last clear: 0. It went past its save to finish PR #450, on Ben's
-word to finish the work in hand tonight, as the planner reported it.
-**The evening pass** (issues/427 issuecomment-8044727734) was made twice: every line
-at 20:08 UTC, and what had changed since then at this save, after PR #450's closeout.
-Not checked: the Reference part, line by line.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-24.
+2026-12-25, 12:58 UTC, by session b94b0d2b-328a-40c9-8147-dd8d383e3671, named
+**tools-owner-queue-manager**. A save in the middle of work: **not prepared** for a
+clear. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
 typed. The mod's start line file holds that line whole.
-Sizes: this block 118 lines, 6230 bytes (budget 300 / 18,000); the
-read list 30706 bytes with it.
+Sizes: this block 111 lines, 5639 bytes (budget 300 / 18,000); the
+read list 30115 bytes with it.
 
 At this save `main`, the main checkout and the live clone stand at `28391c8`, and
-CI on it passed. `closeout.py --list`: open PR 2, locked 1, refused for another
-reason 3, every other count 0; loose branches, every count 0. Its sweep of GitHub,
-dry run: left alone (state/ or held by a worktree) 5, every other count 0.
+CI on it passed. `closeout.py --list`: no commit of its own 1, open PR 3, locked 1,
+refused for another reason 3, every other count 0; loose branches, every count 0.
 
 ### Next
 
-The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933).
+The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
+issuecomment-8066855403).
 
-1. **#443's live run.** Part one is merged and pulled (PR #450, mod 0.16.0). The
-   planner's next reset of this chat is the case. Next action, in the first turn after
-   it: read `events/<this session's id>.json` in the mod's folder of the live clone,
-   check the claim, and post both on #443. The steps are in issues/443
-   issuecomment-8046806262.
-   - It shows something only if this chat's process started after the pull (21:23 UTC
-     on 2026-12-24): a clear keeps the mod the process loaded (Reference). If it is
-     older, the run waits for the next app start and the mod makes no claim at the
-     reset.
-2. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
-   a fresh builder. It waits for the live run and for Ben's answer on F11, which the
-   planner asks by button. Next action then: write its brief from issues/443
-   issuecomment-8046806262, and dispatch it.
-3. **#411** (medium, no profile, `venv: light`) comes after the live run. Ben's go is
-   given (issues/411 issuecomment-8038474851). Next action: check its brief (issues/411
-   issuecomment-8038831376) against `register.tsx` at `main`, since PRs #440 and #450
-   changed that file, and add two things: the three places of the mod's version
-   (Reference), and the new tests first, seen to fail before the change is written.
-   One builder at a time writes that file, so it and part two never run together.
+1. **#411** (medium): its builder runs since 2026-12-25, on Ben's button of that day
+   (issues/411 issuecomment-8066855506). Next action, when it reports its PR green: the
+   planner's read, one review pass, the re-proof with `tools/reproof.py`, then Ben's
+   merge word.
+2. **#443's live run.** The planner's next reset of a tools manager is the case; both
+   processes run mod 0.16.0 since 2026-12-25 (issues/443 issuecomment-8066855598). Next
+   action, in the first turn after it: read `events/<this session's id>.json` in the
+   mod's folder of the live clone, check the claim, and post both on #443. The steps
+   are in issues/443 issuecomment-8046806262.
+3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
+   a fresh builder. It waits for the live run, for #411's merge and for Ben's answer on
+   F11, which the planner asks by button. Next action then: write its brief from
+   issues/443 issuecomment-8046806262, at version 0.18.0, and dispatch it. One builder
+   at a time writes `register.tsx`.
 4. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
    Two leftovers of PR #415 are on it (issuecomment-8002569138).
 5. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
@@ -98,8 +89,8 @@ The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933
 
 ### In flight
 
-Nothing: no builder and no open PR in this lane. Its one worktree is the state
-branch's.
+- `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
+  `worktree-t411-bring` from `28391c8`. No PR yet.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
@@ -141,6 +132,8 @@ were read in the app on 2026-12-24 at 20:04 UTC:
 The list was trimmed on 2026-12-24. The older lines are on their tickets, and the last
 full list is at `7b3933f` of this branch. Decided since:
 
+- 2026-12-25, Ben by button here: #411 is built before #443's live run (issues/407
+  issuecomment-8066855403).
 - 2026-12-24, Ben by button here: PR #450 merged at `0fdfa10` (`28391c8`; pull/450
   issuecomment-8046563944).
 - 2026-12-24, Ben in the pane: no new rule on `git restore`; a brief asks for the new
