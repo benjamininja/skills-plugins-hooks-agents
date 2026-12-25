@@ -16,12 +16,11 @@ this chat on 2026-12-25,** after his clear at about 06:47, and has not taken it
 back; it carried over this reset. After any other clear he types it again. No
 queue entry names this session.
 
-Sizes of this block: 123 lines and 6391 bytes (budget 300 / 18,000); with
+Sizes of this block: 118 lines and 5982 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `cea6811`
-(PR #442), and CI on `main` passed there. The hand-over is recorded (issues/228
-issuecomment-7017901725).
+`origin/main`, the main checkout and the live clone are level at `a0f5288`
+(PR #457). The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -34,21 +33,16 @@ one line before a merge or a closeout pull.
 1. **At the start,** push this file with the new queue id at once:
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
-   tools-owner-queue-manager get it by message.
-2. **PR #457** (#454, medium, by t454-usage): the builder pushed
-   `4a65318` on 2026-12-25 for F1, F14, F15 (a, b), F17 and F18, and a table in the PR body
-   (pull/457 issuecomment-8068404032). When its answers are there: run each
-   trigger of that comment through the code, run `split` and `lives` over the
-   real store again (`--from 2026-12-21 --to 2026-12-24T17:15`), read Green,
-   post the re-proof. A new review only if more changed than those findings.
-   Two paths under `tools/` and `tests/`, so it merges on Green alone.
+   tools-owner-queue-manager get it by message. Done after this reset.
+2. **PR #462** (#203, low, by t203-threat-review), head `a3a7359`: reviewed,
+   no blocking finding (pull/462 issuecomment-8068643014). It is Green; its
+   re-proof is on the PR. Left: the reads of tools-planner and dff-planner (it adds a
+   workflow), then Ben's word by button. After the merge: the notice before
+   the pull, the closeout, and one Action for Ben with two runs by his hand
+   (issues/203 issuecomment-8068330317). #203 stays open until they are posted.
 3. **#461** (`Tier: unset`), two test gaps left by PR #442: the planner sets the
-   tier and its place behind #295. Tell it at the next message.
-4. **#203** (low): dispatched on 2026-12-25 under the trial of #300, on the
-   planner's brief (issues/203 issuecomment-8068330317). When it is green: a
-   review, the planner's read, dff-planner's read of the workflow file, then
-   Ben's word. After the merge, one Action for Ben: two runs by his hand.
-   Then **#192** (medium): its brief is still to come, and it needs Ben's go.
+   tier and its place behind #295. It was told on 2026-12-25.
+4. **#192** (medium): its brief is still to come, and it needs Ben's go.
 5. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
@@ -57,7 +51,7 @@ one line before a merge or a closeout pull.
 ### Waiting
 
 - On Ben in the queue: nothing. It is empty (read 2026-12-25).
-- On the builders t454-usage and t203-threat-review: their messages (Next 2, 4).
+- On tools-planner and dff-planner: their reads of PR #462 (Next 2).
 - On Ben, through the planner: his go for #459.
 - On the planner, by its own message for the next working day: what #400's
   builder half still needs and the `skill-catalog-health` check that is
@@ -75,17 +69,16 @@ one line before a merge or a closeout pull.
 ### In flight
 
 - **t203-threat-review,** #203, low, branch `worktree-t203-threat-review`,
-  session a43ca12f-7e1f-41d8-9792-4d402daa8bb8.
-- **t454-usage,** #454, medium, branch `worktree-t454-usage`, session
-  4013ca89-3e46-4250-9992-fa8e6cf83cc3: at work on the review of PR #457.
+  session a43ca12f-7e1f-41d8-9792-4d402daa8bb8: done, idle; PR #462 waits for
+  the reads and Ben's word.
 - No reviewer, no test run and no background command of this manager is running.
 
-Open PRs: #457. Worktrees of this manager: its state branch, `t454-usage`
-and `t203-threat-review`.
-The last sweep was after PR #442: one branch on GitHub deleted, none loose.
+Open PRs: #462. Worktrees of this manager: its state branch and
+`t203-threat-review`. The last sweep was after PR #457: one branch on GitHub
+deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
-#353, #420, #368, #434, #425, #436 and #449, all merged; #203, running. **One counts as gone
+#353, #420, #368, #434, #425, #436 and #449, all merged; #203, its PR open. **One counts as gone
 wrong,** by the rule's letter: #436, a blocking finding upheld (the cause is
 in issues/436 issuecomment-8044048832). The other eight had no blocking
 finding. The first trial's count: issues/300 issuecomment-7914307505.
@@ -124,6 +117,8 @@ dff-etl-manager and dff-app-manager too.
 
 - 2026-12-25: PR #453 merged at `ebdacbe` and PR #442 at `17e4031`, each on
   Ben's word by button here.
+- 2026-12-25: PR #457 merged on Green at `4a65318` (pull/457
+  issuecomment-8068642553).
 - 2026-12-25: the go for #454, by button here (issues/454
   issuecomment-8067147026).
 
