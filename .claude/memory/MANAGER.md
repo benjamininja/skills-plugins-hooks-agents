@@ -20,8 +20,7 @@ Sizes of this block: 135 lines and 6980 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `cb69a32`
-(PR #458); CI on `main` there was still running at the save, so it is read
-before the next merge. The hand-over is recorded (issues/228
+(PR #458); CI on `main` there is green. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -47,16 +46,19 @@ one line before a merge or a closeout pull.
    re-proof the manager runs the hook tests itself. Ben's word for the merge.
 4. **PR #466** (#404, the planner's text): its document review at `4aaeaa5` is
    posted (pull/466 issuecomment-8069189345), and its advisories are mended at
-   `89a1e6f`. The planner runs the exam now (issues/404
-   issuecomment-8069358770). After its scores: read the changes since
-   `4aaeaa5`, the re-proof, then Ben's word by button.
-5. **#192** (medium): its brief is still to come, and it needs Ben's go.
-   **#468** (low, by t468-alarm-grep) was dispatched on 2026-12-25 under the
+   `89a1e6f`. Its head is `0f6c5f0` since: `main` is in, one line of parking.md
+   (F18 of PR #458) and 0.9.17, the number PR #467 takes too, so whoever merges
+   second goes one higher. The exam's scores come from the planner's next
+   session (issues/404 issuecomment-8069358770). Then: read the changes since
+   `4aaeaa5`, the re-proof, Ben's word by button.
+5. **#468** (low, by t468-alarm-grep) was dispatched on 2026-12-25 under the
    trial of #300: the alarm hook of a builder. Its review is full, low; Ben's
    word for the merge. After it is live, note on #400 the next builder past
    300K that got its text, which closes #400. Until then this manager reads
    the builders' sizes itself and tells one past 300K to save and end.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next
+6. **#192** (medium): its brief is issues/192 issuecomment-8069437387. It goes
+   after #468, on Ben's go by button here; the merge keeps his word.
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
    transcripts of 2026-12-23 and 2026-12-24 hold no such edit.
@@ -66,11 +68,7 @@ one line before a merge or a closeout pull.
 - On Ben in the queue: "Start the threat-model reminder twice by hand (#203)",
   Session 1acb8949-e6ee-4311-b9a5-b8d06e027475. When it is ticked: read both
   runs, post them on #203 and close it.
-- On the two builders: their messages (Next 2, 3).
-- On the planner, by its own message for the next working day: what #400's
-  builder half still needs and the `skill-catalog-health` check that is
-  cancelled when a builder starts (issues/400 issuecomment-8044052298), and
-  whether #436 counts as gone wrong in the trial of #300.
+- On the three builders: their messages (Next 2, 3, 5).
 - On the planner's text PRs, each read as not merged on 2026-12-24:
   - ADR-0020 line 206 still says that the closeout script never deletes a
     remote ref (F5 of PR #424's review);
@@ -94,7 +92,8 @@ branch and the two builders'. The last sweep was after PR #465: one branch on
 GitHub deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
-#353, #420, #368, #434, #425, #436, #449, #203 and #463, all merged; #468 is running. **Two count as gone wrong,** by the rule's letter, each for a
+#353, #420, #368, #434, #425, #436, #449, #203 and #463, all merged; #468 is running.
+**Two count as gone wrong,** by the rule's letter, each for a
 blocking finding upheld: #436 (issues/436 issuecomment-8044048832) and #463
 (pull/465 issuecomment-8069214486). The other nine had none. The first trial's count: issues/300 issuecomment-7914307505.
 
