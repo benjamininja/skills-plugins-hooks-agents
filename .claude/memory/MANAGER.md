@@ -8,17 +8,17 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-25, about 06:55 local time, by session
+2026-12-25, about 08:13 local time, by session
 870fe17e-fc73-42cb-8487-dc52105460cd, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,
-not prepared.** Compacts since the last clear: 0. **Ben typed
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
+for a clear,** at about 302K tokens. Compacts since the last clear: 0. **Ben typed
 `session-dispatch` in this chat on 2026-12-25,** after his clear at about
 06:47, and has not taken it back. It carries over a reset by the planner under
 Peers; after any other clear he types it again. No queue entry names this
 session.
 
-Sizes of this block: 118 lines and 6024 bytes (budget 300 / 18,000); with
-the preferences and `PROJECT-RULES.md`, the read list: 30500 bytes.
+Sizes of this block: 118 lines and 6045 bytes (budget 300 / 18,000); with
+the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `cea6811`
 (PR #442), and CI on `main` passed there. The hand-over is recorded (issues/228
