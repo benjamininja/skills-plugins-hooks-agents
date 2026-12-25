@@ -18,14 +18,18 @@ Last state-back: 2026-12-25, 14:48 UTC, the prep for a clear.
 
 2026-12-25, 14:48 UTC, by session d4bc82cb-3dc5-45f3-b7b9-cd202fee35d9 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about 305,000
-tokens. Compacts since the last clear: 0. No manager was due for a reset. Read again today: items 1 to 4 and 11,
-Waiting, and what was decided today; the rest on 2026-12-24. The block is 144 lines and 10548 bytes (budget
+tokens. Compacts since the last clear: 0. tools-owner-queue-manager was reset by this planner at about
+14:50 UTC. Read again today: items 1 to 4 and 11,
+Waiting, and what was decided today; the rest on 2026-12-24. The block is 148 lines and 10912 bytes (budget
 300 / 18,000).
 
 ### Next
 
 **The primary task is item 1** (Ben asked for it on 2026-12-25; #405 issuecomment-8066920098).
 
+0. **First, a ruling that a builder waits for:** #464, one existing test against step 2 of its brief. The question
+   is private: the draft advisory, section N, where tools-builder-manager was asked to put it; if it is not there,
+   ask that manager. Answer there or by message, never in public. The builder holds its push.
 1. **#404's text PR, "Competence first", is PR #466** (`4aaeaa5`), the focal point of the tools side (Ben, #405).
    What is in it and what to look at: #404, the comment "the draft is mended"; the PR's body. **Next, in this order:**
    (a) answer the document review's blocking findings, once each (tools-builder-manager starts it and rules);
