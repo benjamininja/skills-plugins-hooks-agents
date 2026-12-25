@@ -34,31 +34,33 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 13:59 UTC, by session 75e6c9cd-79af-4eee-8c24-b4882e25fde4, named
+2026-12-25, 14:19 UTC, by session 75e6c9cd-79af-4eee-8c24-b4882e25fde4, named
 **tools-owner-queue-manager**. Kept current in mid-work, **not prepared**. Compacts
 since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
 typed.
-Sizes: this block 120 lines, 6474 bytes (budget 300 / 18,000).
+Sizes: this block 123 lines, 6650 bytes (budget 300 / 18,000).
 
-`main`, the main checkout and the live clone all stood at `d036006` when read today.
+`main`, the main checkout and the live clone all stood at `cea6811` when read today.
 
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
 issuecomment-8066855403, issuecomment-8067181641).
 
-1. **#411, PR #458** (medium, mod 0.17.0). At `feffb8e`: CI, the re-proof (249) and the
-   hygiene hook are green. The review found two blocking cases, F1 and F2, both upheld
-   on the code (pull/458 issuecomment-8068075311), and the builder has its one round.
-   Next action, when it reports: a fresh reviewer re-checks F1 and F2, then CI, the
-   hygiene hook and `tools/reproof.py` at the new head.
-2. **The planner's read of PR #458** is open, with two points to rule (pull/458
-   issuecomment-8068045840). The planner was prepared for its clear: send it that link,
-   with the new head, once its chat has been started again. **No merge word is asked of
-   Ben before that read.** After the merge: closeout, both pulls, and the live look at
-   two presses on one entry (pull/458 issuecomment-8068033918).
+1. **#411, PR #458** (medium, mod 0.17.0), head `fa00023`. F1, F2 and F4 of the review are
+   closed. A cold second pass (the PR is past 600 lines) found F6 and F7, both blocking,
+   both upheld, both new against `main`: an answer can be staged on the wrong entry. So
+   the PR goes back (pull/458 issuecomment-8068476438). CI, the hygiene hook and the
+   re-proof (253) were green at this head.
+2. **The planner's ruling on the design** is waited for: a header of its own for each
+   request (`d1 k3f`), or another way. It comes first at the planner's next start. Next
+   action then: send it to `t411-bring`, which waits and changes nothing. After its
+   push: a fresh reviewer, CI, the hygiene hook, `tools/reproof.py`, then Ben's merge
+   word. After the merge: closeout, both pulls, and a live look at two presses on one
+   entry. The planner's read at `feffb8e` was no breach (pull/458
+   issuecomment-8068213554); a new way of matching goes back to it.
 3. **#229 and #455, one brief, one PR, medium,** right after #411's merge, on Ben's
    button (issues/407 issuecomment-8067181641). The brief is the draft in issues/455
    issuecomment-8067425299 with the planner's three additions (issuecomment-8067690809)
@@ -87,7 +89,8 @@ issuecomment-8066855403, issuecomment-8067181641).
 
 - On Ben: nothing. This session has no entry in the queue.
 - Coming for Ben, asked by the planner: the choice of #343.
-- On the planner: its read of PR #458 and the two points (item 2 of Next).
+- On the planner: the ruling on PR #458's header (item 2 of Next). Its chat waits for
+  Ben's clear and start.
 - On the planner: the rule text for "CI for good", Ben's answer of 2026-12-23
   (issues/368 issuecomment-7997624638), which goes in #404's text PR (issues/404
   issuecomment-8006595680). `PROJECT-RULES.md` still holds the old lines.
@@ -95,7 +98,7 @@ issuecomment-8066855403, issuecomment-8067181641).
 ### In flight
 
 - `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
-  `worktree-t411-bring`: PR #458, first head `feffb8e`, in the review's one round.
+  `worktree-t411-bring`: PR #458 at `fa00023`, idle, waiting for the ruling.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
