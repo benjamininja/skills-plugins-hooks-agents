@@ -34,13 +34,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 14:48 UTC, by session 75e6c9cd-79af-4eee-8c24-b4882e25fde4, named
-**tools-owner-queue-manager**. **Prepared**, at 290K tokens. Compacts
-since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
-**Role in the mod:** manager, with this state branch, claimed by the start line Ben
-typed.
-Sizes: this block 124 lines, 6641 bytes (budget 300 / 18,000).
+2026-12-25, 14:54 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
+**tools-owner-queue-manager**, reset by its planner that day. **Not prepared**: at
+work. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the reset.
+**Role in the mod:** manager, with this state branch, not checked since the
+reset.
+Sizes: this block 122 lines, 6562 bytes (budget 300 / 18,000).
 
 `main` stood at `a0f5288` (PR #457) when last read; the general manager pulled both
 checkouts after it.
@@ -50,17 +50,16 @@ checkouts after it.
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
 issuecomment-8066855403, issuecomment-8067181641).
 
-1. **#411, PR #458** (medium, mod 0.17.0), head `fa00023`. F1, F2 and F4 of the review are
-   closed. A cold second pass (the PR is past 600 lines) found F6 and F7, both blocking,
-   both upheld, both new against `main`: an answer can be staged on the wrong entry. So
-   the PR goes back (pull/458 issuecomment-8068476438). CI, the hygiene hook and the
-   re-proof (253) were green at this head.
-2. **The design is ruled:** each request gets a header of its own, `d1 k3f`, with three
-   conditions and the tests (pull/458 issuecomment-8068813618). `t411-bring` builds it.
-   Next action, when it reports: a fresh cold review of the whole PR at its new head
-   (two passes at 600 lines or more), CI, the hygiene hook, `tools/reproof.py`, then
-   Ben's merge word. No second read by the planner if the build is the ruling. After
-   the merge: closeout, both pulls, and a live look at two presses on one entry.
+1. **#411, PR #458** (medium, mod 0.17.0), read at `62038a5`. F6 and F7 are closed by the
+   planner's ruled header, `d1 k3f` (pull/458 issuecomment-8068813618). Two cold passes
+   over the whole PR found F12 and F13, both blocking, both upheld, both new against
+   `main`; the PR went back with F14 and a README line for the same round (pull/458
+   issuecomment-8069215039). CI, the hygiene hook and the re-proof (260) were green.
+2. **Next action,** when `t411-bring` reports: a fresh reviewer re-checks F12, F13 and
+   the lines changed for them, no third read of the whole PR; then CI, the hygiene hook,
+   `tools/reproof.py` and Ben's merge word. After the merge: closeout, both pulls, and a
+   live look at two presses on one entry. F18, a line of `parking.md`, is with the
+   planner for its PR #466, best merged before this PR.
 3. **#229 and #455, one brief, one PR, medium,** right after #411's merge, on Ben's
    button (issues/407 issuecomment-8067181641). First item: #443's role fix, a start line
    in the tag alone, by Ben's button in the planner's chat (issues/443
@@ -97,9 +96,8 @@ issuecomment-8066855403, issuecomment-8067181641).
 ### In flight
 
 - `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
-  `worktree-t411-bring`: PR #458, last commit read `62038a5`
-  (the ruled header; not reviewed, no report yet). It messages this manager by name
-  when its CI is green; if no message is there, read the PR and its comments.
+  `worktree-t411-bring`: PR #458, at work on F12 and F13. It messages this manager by
+  name when its CI is green; if no message is there, read the PR and its comments.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
