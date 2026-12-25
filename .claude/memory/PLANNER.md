@@ -20,7 +20,7 @@ Last state-back: 2026-12-25, 13:50 UTC, the prep for a clear.
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about
 285,000 tokens. Compacts since the last clear: 0. Ben reset this planner and the tools managers himself this
 morning. Read again today: items 1, 2 and 11, Waiting, and what was decided today. The rest was last checked
-in the accuracy pass of 2026-12-24. The block is 147 lines and 10791 bytes (budget 300 / 18,000).
+in the accuracy pass of 2026-12-24. The block is 146 lines and 10726 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -99,11 +99,10 @@ in the accuracy pass of 2026-12-24. The block is 147 lines and 10791 bytes (budg
 
 - **On Ben:** his answer on #456, whether to plan the inbox with no manager. He asked who cleans it and what a clear
   right after reading does; both are answered there (issuecomment-8067599897, issuecomment-8067795236). Ask again
-  by button, once. The merge words on PR #453 and PR #442 come from the tools manager,
-  the second when its re-check and re-proof are done.
+  by button, once. The merge words come from the managers.
 - **On the tools manager:** PR #442 (#289): its review is closed, the full comparison run was still going, then it asks
-  Ben for the merge word. And #454 (`tools/usage.py`), with its builder.
-- **On the queue manager:** #411, then #229 with #455 on one brief (issues/455 issuecomment-8067690809; the card
+  Ben for the merge word. And #454 (`tools/usage.py`): PR #457 is open.
+- **On the queue manager:** #411 (PR #458 is open), then #229 with #455 on one brief (issues/455 issuecomment-8067690809; the card
   names first, issuecomment-8067884588).
 - No subagent of this planner is running.
 
