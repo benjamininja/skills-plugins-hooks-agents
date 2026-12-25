@@ -133,11 +133,21 @@ points are what is now current, and nothing else in this ADR changes.
 
 - **A second press replaces the first request, and an answer to the replaced
   one is never silent.** Each request is numbered, one above the request it
-  replaced. A final answer whose pop-up opened before the newest request's
-  prompt had reached the session belongs to a replaced request: it stages
-  nothing, a toast says so, and the newer request stays open for its own
-  pop-up. This replaces the line under Consequences that reads a question
-  headed with the same place as the final one, for that case only.
+  replaced. The session notes, for each header (`d1`, a place that entries
+  take in turn), the entry and the press number of the newest prompt it has
+  read, and a final pop-up copies that note when it opens. The answer is
+  staged only when the note names the open request's entry and press. When it
+  names another press (the request was replaced), another entry (the entry
+  closed and a later one took the header), or no request is open under that
+  key for the header (it went to another session, is not picked up yet, or
+  was answered already), nothing is staged, a toast says so, and the request
+  now open stays open for its own pop-up. A pop-up with no note, because its
+  prompt never reached this session, is taken for the open request, as
+  before: it is the one answer with no toast. This replaces the line under
+  Consequences that reads a question headed with the same place as the final
+  one, for these cases. It rests on the engine raising the prompt-submit
+  event when the session takes a prompt in, not when one is queued; the type
+  file points to that and does not state it.
 - **A request that was sent is dropped like one that was not.** The rule of
   "A request is dropped only on reads that show its entry closed" applies to
   a sent request too: its own queue file read in that refresh, and the entry

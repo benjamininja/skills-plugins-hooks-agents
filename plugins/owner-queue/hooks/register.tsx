@@ -1411,6 +1411,11 @@ function spelledAs(record: Record<string, unknown>, place: string): string[] {
   )
 }
 
+/** Whether two request places name one entry, whatever the spelling of the path. */
+function samePlace(a: string, b: string): boolean {
+  return a === b || spelledAs({ [a]: 0 }, b).length > 0
+}
+
 /** A record's value for the entry `place` names, under any spelling of its path. */
 function viaPlace<T>(record: Record<string, T>, place: string): T | undefined {
   return record[place] ?? record[spelledAs(record, place)[0]]
@@ -1539,14 +1544,16 @@ const outgoing = new Map<string, Briefed[]>()
  * entry in one minute give one text, so a text holds a queue of briefings,
  * taken in the order the prompts were submitted (F14 of #372).
  */
-type Briefed = { briefing: string; place: string; n: number }
+type Briefed = { briefing: string; place: string; spot: string; n: number }
 
 /**
- * By request place, the press number of the newest prompt that reached this
- * session. A pop-up that opened before its request's prompt reached the
- * session belongs to an earlier press (F13 of #372).
+ * By header (`d1`, a place that entries take in turn), the entry and the press
+ * number of the newest prompt that reached this session. A pop-up is matched
+ * by the entry and the press its prompt was for, not by the header alone
+ * (F13 of #372, F1, F2 and F4 of the review of PR #458). It is kept after a
+ * request is spent or dropped, so a late answer has a note to be toasted from.
  */
-const reached = new Map<string, number>()
+const reached = new Map<string, { place: string; n: number }>()
 
 /**
  * Requests this copy sent and then dropped because their entry closed, by
@@ -1666,7 +1673,6 @@ async function pickup(
         }
         absent.delete(seen)
         delete now[place]
-        reached.delete(place)
         // A pop-up for a sent request may still be open: its answer is toasted.
         if (one.isSent && one.place !== undefined) dropped.add(`${key}|${one.place}`)
         else $.ui.toast(`Bring to chat: ${one.title} is no longer open; nothing was sent`)
@@ -1695,6 +1701,7 @@ async function pickup(
       const brief: Briefed = {
         briefing: briefing(item, spot, viaPlace(wrote, place) ?? []),
         place,
+        spot,
         n: one.n ?? 0,
       }
       outgoing.set(text, [...(outgoing.get(text) ?? []), brief])
@@ -1744,7 +1751,7 @@ async function settle(
   $: EngineInterface,
   questions: Asked[],
   ran: unknown,
-  opened: Map<string, number>,
+  opened: Map<string, { place: string; n: number }>,
 ): Promise<void> {
   const mine = await me($)
   if (mine === undefined) return
@@ -1760,17 +1767,26 @@ async function settle(
       one.place !== undefined &&
       questions.some(asked => norm(asked.header) === one.place),
   )
+  const headers = questions.map(asked => norm(asked.header))
   if (hits.length === 0) {
     // A request dropped because its entry closed still gets its word (F20).
-    const header = questions
-      .map(asked => norm(asked.header))
-      .find(one => dropped.has(`${key}|${one}`))
+    const header = headers.find(one => dropped.has(`${key}|${one}`))
     if (header !== undefined) {
       dropped.delete(`${key}|${header}`)
       $.ui.toast(
         `Bring to chat, ${header}: nothing was staged, the entry is no longer open. Press Bring to chat again if wanted.`,
       )
+
+      return
     }
+    // A pop-up opened under a prompt this session had read, whose request is
+    // gone from this key, not sent yet or spent, is never silent (F2 and F4
+    // of the review of PR #458).
+    const seen = headers.find(one => opened.has(one))
+    if (seen !== undefined)
+      $.ui.toast(
+        `Bring to chat, ${seen}: nothing was staged. No request is open for that question: it was replaced, moved to another session, or answered already. Press Bring to chat again if wanted.`,
+      )
 
     return
   }
@@ -1778,14 +1794,20 @@ async function settle(
   const spot = one.place ?? ''
   const none = (why: string) =>
     $.ui.toast(`Bring to chat, ${spot}: nothing was staged, ${why}. Press Bring to chat again if wanted.`)
-  // F13 of #372: a pop-up that opened before this request's prompt reached the
-  // session was asked for an earlier press, which this one replaced. It stages
-  // nothing and spends nothing; the newer request's own pop-up is still to come.
-  // A pop-up with no prompt noted for the place is read as the current one.
-  const early = opened.get(place)
-  if (hits.length === 1 && early !== undefined && early < (one.n ?? 0)) {
+  // The pop-up is matched by the entry and the press its prompt was for, not by
+  // the header alone: `spot` is a place that entries take in turn. One whose
+  // prompt was for another press (F13 of #372) or another entry (F1 of the
+  // review of PR #458) stages nothing and spends nothing; the request now open
+  // keeps its own pop-up. A pop-up with no prompt noted for its header is read
+  // as the current one.
+  const seen = opened.get(spot)
+  if (
+    hits.length === 1 &&
+    seen !== undefined &&
+    (!samePlace(seen.place, place) || seen.n !== (one.n ?? 0))
+  ) {
     $.ui.toast(
-      `Bring to chat, ${spot}: nothing was staged. That answer was to a request the owner replaced by pressing Bring to chat again; the newer request stays open.`,
+      `Bring to chat, ${spot}: nothing was staged. That answer was to a request that is no longer the open one (the owner replaced it by pressing Bring to chat again, or its entry closed and another took its place); the request now open stays open.`,
     )
 
     return
@@ -1840,10 +1862,7 @@ async function settle(
     typed === ''
   if (!isFree) {
     const left = { ...held }
-    for (const [at] of hits) {
-      delete left[at]
-      reached.delete(at)
-    }
+    for (const [at] of hits) delete left[at]
     await (Object.keys(left).length === 0 ? $.store.delete(key) : $.store.set(key, left))
   }
   if (why !== undefined || item === undefined || final === undefined) {
@@ -3323,7 +3342,7 @@ export const register: Register = (on, settings) => {
     if (beside !== undefined) {
       if (later.length === 0) outgoing.delete(e.prompt)
       else outgoing.set(e.prompt, later)
-      reached.set(beside.place, beside.n)
+      reached.set(beside.spot, { place: beside.place, n: beside.n })
     }
     // A fault in the lines must not cost the briefing.
     const lines = await dueLines($).catch(() => [])

@@ -199,10 +199,16 @@ the mod stages its answer for `Submit`.
   decision with no options drawn). An answered entry has none. A press
   writes nothing to the queue file and does not wait for `Submit`: it puts
   a request in the mod's store and toasts where it went. A second press
-  sends the entry again and replaces the first request. The answer to the
-  first request's pop-up, if it is still open, stages nothing and gets a
-  toast that says its request was replaced; the newer request stays open and
-  its own pop-up is answered as usual (0.17.0).
+  sends the entry again and replaces the first request. A final pop-up is
+  matched to its request by the entry and the press its prompt was for, not by
+  its header alone (the header, such as `d1`, is a place that entries take in
+  turn). When the prompt reached the session before the pop-up opened, the
+  answer is staged only if that prompt was for the request now open. Any other
+  answer stages nothing and gets a toast: the request was replaced, its entry
+  closed and another took its place, it went to another session, or it was
+  answered already. The request now open stays open for its own pop-up
+  (0.17.0). The one answer with no toast is a pop-up whose prompt this session
+  never read: it is taken for the open request, as before.
 - **The hold.** With no planner registered, a request for the planner is
   held and the toast says to type `/owner role planner` in the planner's
   chat. With the receiving session drawn as stopped or closed, it waits
