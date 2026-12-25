@@ -34,14 +34,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 12:58 UTC, by session b94b0d2b-328a-40c9-8147-dd8d383e3671, named
+2026-12-25, 13:14 UTC, by session b94b0d2b-328a-40c9-8147-dd8d383e3671, named
 **tools-owner-queue-manager**. A save in the middle of work: **not prepared** for a
 clear. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
 typed. The mod's start line file holds that line whole.
-Sizes: this block 111 lines, 5639 bytes (budget 300 / 18,000); the
-read list 30115 bytes with it.
+Sizes: this block 118 lines, 6144 bytes (budget 300 / 18,000); the
+read list 30620 bytes with it.
 
 At this save `main`, the main checkout and the live clone stand at `28391c8`, and
 CI on it passed. `closeout.py --list`: no commit of its own 1, open PR 3, locked 1,
@@ -50,31 +50,35 @@ refused for another reason 3, every other count 0; loose branches, every count 0
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
-issuecomment-8066855403).
+issuecomment-8066855403, issuecomment-8067181641).
 
 1. **#411** (medium): its builder runs since 2026-12-25, on Ben's button of that day
    (issues/411 issuecomment-8066855506). Next action, when it reports its PR green: the
    planner's read, one review pass, the re-proof with `tools/reproof.py`, then Ben's
    merge word.
-2. **#443's live run.** The planner's next reset of a tools manager is the case; both
+2. **#229 and #455,** the pane's project filter and the Start lines page, right after
+   #411 by Ben's button of 2026-12-25 (issues/407 issuecomment-8067181641). #455 has no
+   tier yet, and both need a brief. Next action: the planner's tier and brief, then
+   dispatch once #411 has merged.
+3. **#443's live run.** The planner's next reset of a tools manager is the case; both
    processes run mod 0.16.0 since 2026-12-25 (issues/443 issuecomment-8066855598). Next
    action, in the first turn after it: read `events/<this session's id>.json` in the
    mod's folder of the live clone, check the claim, and post both on #443. The steps
    are in issues/443 issuecomment-8046806262.
-3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
-   a fresh builder. It waits for the live run, for #411's merge and for Ben's answer on
+4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
+   a fresh builder. It waits for the live run, for item 2's merges and for Ben's answer on
    F11, which the planner asks by button. Next action then: write its brief from
    issues/443 issuecomment-8046806262, at version 0.18.0, and dispatch it. One builder
    at a time writes `register.tsx`.
-4. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
+5. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
    Two leftovers of PR #415 are on it (issuecomment-8002569138).
-5. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
+6. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
    issues/438 issuecomment-8037457489. #334's `Held:` line still names an older order.
-6. **#350, #185, #344, #347** (all held but #185). Before #185's brief: its three
+7. **#350, #185, #344, #347** (all held but #185). Before #185's brief: its three
    questions of 2026-11-14. **#262**'s half in the mod stood before these four.
    Nothing of it is built until #405's record stands, and then it may close
    (issues/262 issuecomment-8041200108).
-7. Not ordered: #147, #202, #226, #229, #234. A finding for #234's step 1 is on it
+8. Not ordered: #147, #202, #226, #234. A finding for #234's step 1 is on it
    (issuecomment-8038812665).
 
 ### Waiting
@@ -83,6 +87,7 @@ issuecomment-8066855403).
 - Coming for Ben, asked by the planner: who may give a role to a chat by a sent start
   line (F11, pull/450 issuecomment-8046054630), before part two's brief; and the
   choice of #343.
+- On the planner: #455's tier, and the briefs of #229 and #455 (item 2 of Next).
 - On the planner: the rule text for "CI for good", Ben's answer of 2026-12-23
   (issues/368 issuecomment-7997624638), which goes in #404's text PR (issues/404
   issuecomment-8006595680). `PROJECT-RULES.md` still holds the old lines.
@@ -105,7 +110,7 @@ were read in the app on 2026-12-24 at 20:04 UTC:
   planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
   manager; it alone writes the queue file; its queue id since then is
-  ba9ff40c-b011-4a0a-a3c0-e97d11d50e7b, and a clear renews it)
+  870fe17e-fc73-42cb-8487-dc52105460cd, and a clear renews it)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
 - dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
@@ -132,6 +137,8 @@ were read in the app on 2026-12-24 at 20:04 UTC:
 The list was trimmed on 2026-12-24. The older lines are on their tickets, and the last
 full list is at `7b3933f` of this branch. Decided since:
 
+- 2026-12-25, Ben by button here: #229 and #455 come right after #411 (issues/407
+  issuecomment-8067181641).
 - 2026-12-25, Ben by button here: #411 is built before #443's live run (issues/407
   issuecomment-8066855403).
 - 2026-12-24, Ben by button here: PR #450 merged at `0fdfa10` (`28391c8`; pull/450
