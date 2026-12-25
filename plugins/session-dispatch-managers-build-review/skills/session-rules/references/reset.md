@@ -17,7 +17,8 @@ the manager reads no further here and ends its turn with one line
 - **In the morning.** In its first turn after the owner has reset it, a
   planner resets each of its managers that is prepared and has work.
 - **During the day.** A planner resets a manager that sends it the line
-  of step 5 of the prep: prepared, with its pushed head. A planner that
+  of step 5 of the prep (`references/save.md`): prepared, with its pushed
+  head. A planner that
   is itself prepared still does this. It opens no other work.
 - **After the owner has ended the day** nothing is reset. The prepared
   sessions wait for the morning.
@@ -41,6 +42,16 @@ A manager's start line stands in its role file, or in its state file
 when it has no role file of its own. The clear tool is for the owner's
 ask: a planner's own start line asks for the resets, and the owner types
 that line each time a planner starts.
+
+Two things stop a reset, and both are looked for first:
+
+- **The chat is open on the owner's screen,** is pinned, or has a question
+  open. The app then refuses the clear. The planner tells the owner which
+  chat to leave, or the owner types the lines there.
+- **A background run of the manager must finish.** The clear by tool stops
+  it; a `/clear` that the owner types does not. A manager that says so in
+  Saved and in its line is reset after its second line, that the run has
+  ended.
 
 ## The owner's `session-dispatch` word
 
