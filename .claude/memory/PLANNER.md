@@ -20,7 +20,7 @@ Last state-back: 2026-12-25, in the morning, at the first work of the day.
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Ben
 reset this planner and both tools managers himself this morning; no reset was made by the planner.
 Compacts since the last clear: 0. The last accuracy pass over the whole block was made on 2026-12-24.
-Since then only the items that moved were read again. The block is 135 lines and 9662 bytes (budget 300 / 18,000).
+Since then only the items that moved were read again. The block is 144 lines and 10476 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -32,6 +32,13 @@ Since then only the items that moved were read again. The block is 135 lines and
    drafts the text on the branch `docs/competence-first-404`, uncommitted. **Next:** read its report and its
    table of moved text, rule its open decisions, commit and push. Then the exam of old start against new,
    one document review, and Ben's merge word.
+   The exam is written (24 questions, by an agent that did not see the draft); it stays off GitHub because of
+   its answer key, and the private note names its place. Its four contradictions in today's text are checked
+   in the draft: who works the owner-queue tickets, a read of `main` or a wait, the message before a re-proof,
+   and that a prepared planner still resets a manager.
+   **Before it: the briefs of #229, then #455** (medium), two briefs, wanted while #411 is being built
+   (issues/455 issuecomment-8067466028; Ben's order: issues/407 issuecomment-8067181641; his changes to #229:
+   issues/229 issuecomment-8067159409). They come before #343 and #443's part two.
 2. **#443, part two.** Part one is merged (PR #450, `28391c8`). **The live run did not take place on
    2026-12-25:** Ben typed the start lines (#407 issuecomment-8066704370). It is now this planner's next
    reset of either tools manager: the mod keeps the events of that chat's first turn (events/<session id>.json
@@ -63,13 +70,16 @@ Since then only the items that moved were read again. The block is 135 lines and
 9. **#390:** the assistant's five findings, a ticket or "rejected" each (issuecomment-7998097579), with
    the second item of the private memory note `parked-messages-2026-12-23` (read it at the start).
 10. **#433:** Dugout's eight facts, a place for each (issuecomment-8038208887).
-11. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
+11. **#456, the inbox for messages between sessions** (owner-led): the count and the planner's reading are in its
+    body. After item 1.
+12. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
     who types a clear in his preferences file; a deny rule for that flag in the managers' settings
     (F6, pull/445); and the line on a compact at a seam in his root `CLAUDE.md` (#410).
 
 **Later, each with its trigger**
 
-- **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): PR #442 (#289), then #295
+- **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): PR #442 (#289), then one small change that the
+  private note names (item 5), then #295
   (high, to be planned again; design: issuecomment-7257949311), #200 (held), #213, #215.
 - **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): #443
   (item 2), #411, #343 (ask Ben its one choice first, by button), #438 with #334 and #448 in one brief,
@@ -92,8 +102,7 @@ Since then only the items that moved were read again. The block is 135 lines and
   the second when its re-check and re-proof are done.
 - **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`; and #454 (medium, `tools/usage.py`),
   with Ben's go of 2026-12-25 (issues/454 issuecomment-8066918298), to be dispatched. **On the queue manager:** #411.
-- **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`, and the one that writes the
-  exam for it without seeing the draft.
+- **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`.
 
 ### Peers
 
