@@ -1328,3 +1328,179 @@ def test_every_new_subcommand_prints_no_transcript_text(store, compact_store, ca
     for cmd in ("split", "bands", "lives"):
         run(capsys, cmd, "--store", str(store), *w)
         run(capsys, cmd, "--store", str(compact_store), *w)
+
+
+# ---- #454, the findings of the first review (F1 to F9, F12) --------------------------------
+
+
+def derived(sid, last_via="clear"):
+    """The record the desktop app writes at the head of a file after a clear: the sessions it
+    derives from, the last one with the way it came (clear, compact)."""
+    return {"type": "derived-from", "v": 1, "sessionId": sid, "sessions": [
+        {"type": "claude_code_session", "id": "parent-0000", "via": "clear"},
+        {"type": "claude_code_session", "id": "parent-0001", "via": last_via}]}
+
+
+def kind_of(tmp_path, name, inp):
+    s = stop_session(tmp_path, [reply("k", T(21), stop="tool_use", calls=[("u1", name, inp)])])
+    return usage.reply_kind(s.replies[0])
+
+
+def test_f1_a_derived_from_record_at_the_head_with_via_clear_begins_a_life_by_a_clear(tmp_path):
+    s = stop_session(tmp_path, [derived("s1"), reply("a", T(21)), reply("b", T(21))])
+    assert [x.began for x in usage.stretches(s)] == ["clear"]
+    for via in ("compact", "resume"):
+        s = stop_session(tmp_path, [derived("s1", via), reply("a", T(21))])
+        assert [x.began for x in usage.stretches(s)] == ["new start"]
+    # the record is repeated further down the file: only the one before the first reply counts
+    s = stop_session(tmp_path, [reply("a", T(21)), derived("s1"), reply("b", T(21))])
+    assert [x.began for x in usage.stretches(s)] == ["new start"]
+
+
+def test_f1_the_lives_subcommand_counts_such_a_file_as_a_clear(tmp_path, capsys):
+    s = tmp_path / "store"
+    write(s / "C--x" / "f1aa0001-0000.jsonl", [title("the planner"), derived("f1aa0001-0000"),
+                                               user(PROMPT, T(21)), reply("a", T(21))])
+    out = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    assert "began: clear=1 compact-by-app=0 compact-typed=0 compact-other=0 new-start=0" in out
+
+
+@pytest.mark.parametrize("name", ["Bash", "PowerShell"])
+def test_f2_a_changing_command_through_either_shell_tool_is_an_act_or_a_save(tmp_path, name):
+    assert kind_of(tmp_path, name, {"command": "gh pr create --title x"}) == "act"
+    assert kind_of(tmp_path, name, {"command": "git push origin state/the-role"}) == "save"
+    assert kind_of(tmp_path, name, {"command": "git status"}) is None
+    assert kind_of(tmp_path, "PowerShell", {"command": "Set-Content -Path x.txt -Value y"}) == "act"
+    assert kind_of(tmp_path, "PowerShell", {"command": "Get-Content x.txt"}) is None
+
+
+@pytest.mark.parametrize("cmd", [
+    "gh pr list --json number --jq '.[] | select(.number > 400)'",
+    'git log --format="%an <%ae> %s"',
+    "git merge-base origin/main HEAD",
+    "git stash list",
+    "git tag --list",
+    "git worktree list",
+    "ls 2>&1 > /dev/null",
+    "cat <<'EOF'\nrm everything\nEOF",
+])
+def test_f3_a_read_is_not_an_act(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) is None
+
+
+@pytest.mark.parametrize("cmd", [
+    'git -C "C:/a b" commit -m x',
+    "git -c user.name=x commit -m y",
+    "ls\nmkdir out",
+    "echo a\nrm old.txt",
+    "ls && cp a b",
+    "if true; then mv a b; fi",
+    "git commit -m 'a > b'",
+])
+def test_f4_a_changing_command_is_an_act_wherever_it_stands(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) in ("act", "closing")
+
+
+def test_f5_the_last_run_of_saves_runs_through_the_hand_over_message_and_a_local_commit(tmp_path):
+    def call(mid, minute, name, inp):
+        return reply(mid, T(21, f"10:{minute:02d}:00"), stop="tool_use", calls=[("u" + mid, name, inp)])
+    s = stop_session(tmp_path, [
+        call("r1", 0, "Read", {"file_path": PATH}),
+        call("r2", 1, "Write", {"file_path": "C:/x/builder-state/note.md"}),
+        call("r3", 2, "Bash", {"command": "gh pr create --title x"}),
+        call("r4", 3, "Edit", {"file_path": PLANNER_MD}),
+        call("r5", 4, "Bash", {"command": "git commit -m x"}),
+        call("r6", 5, "Bash", {"command": "git push origin state/the-role"}),
+        call("r7", 6, "SendMessage", {"to": "planner"}),
+        reply("r8", T(21, "10:07:00")),
+    ])
+    assert usage.split_labels(s.counted(), 10**9)[1] == ["start-up", "start-up", "work"] + ["wind-down"] * 5
+    # a message or a commit before the first save is no part of the run
+    assert kind_of(tmp_path, "SendMessage", {"to": "x"}) == "closing"
+    assert kind_of(tmp_path, "Bash", {"command": "git commit -m x"}) == "closing"
+
+
+def test_f12_a_comment_that_names_a_state_file_is_no_save_and_a_commit_in_a_state_worktree_is_none(tmp_path):
+    assert kind_of(tmp_path, "Bash", {"command": 'gh issue comment 5 --body "see PLANNER.md"'}) == "act"
+    assert kind_of(tmp_path, "Bash", {"command": 'git -C "C:/w/planner-state" commit -m x'}) == "save"
+
+
+def test_f6_a_clear_is_counted_once_across_a_copied_history(tmp_path, capsys):
+    s = tmp_path / "store"
+    write(s / "C--x" / "f6aa0001-0000.jsonl", [title("the planner"), derived("s6"), reply("a1", T(21)),
+                                               reply("a2", T(21, "10:00:01"))])
+    write(s / "C--x" / "f6bb0002-0000.jsonl", [title("the planner"), derived("s6"), reply("a1", T(21)),
+                                               reply("a2", T(21, "10:00:01")), reply("b3", T(21, "10:00:02"))])
+    cmd = {**clear_cmd(T(21, "11:00:00")), "uuid": "clear-uuid-1"}
+    write(s / "C--y" / "f6cc0003-0000.jsonl", [title("the manager"), cmd, reply("c1", T(21, "11:00:01"))])
+    write(s / "C--y" / "f6dd0004-0000.jsonl", [title("the manager"), cmd, reply("c1", T(21, "11:00:01")),
+                                               reply("d2", T(21, "11:00:02"))])
+    out = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    lines = out.splitlines()
+    for role in ("planner", "manager"):
+        k = next(k for k, ln in enumerate(lines) if ln.startswith(f"== {role}"))
+        assert "lives=2" in lines[k]
+        assert "clear=1" in lines[k + 1] and "new-start=1" in lines[k + 1]
+
+
+def reads_file(tmp_path, model, kind):
+    return write(tmp_path / "s.jsonl", [
+        user(PROMPT, T(20)),
+        reply("a", T(20), model=model, i=0, cr=10_000, stop="tool_use",
+              calls=[("u1", "Read", {"file_path": PATH})]),
+        result("u1", "x" * 4000, T(20)),
+        reply("b", T(20), model=model, i=0, cr=10_000, stop="end_turn", **{kind: 2000}),
+    ])
+
+
+def test_f7_reads_weighs_by_the_replies_model_and_cache_write_kind(tmp_path, capsys):
+    row = lambda out: next(ln.split() for ln in out.splitlines() if ln.strip().startswith("1 "))  # noqa: E731
+    one_hour = run(capsys, "reads", str(reads_file(tmp_path, "claude-opus-5-6", "cw1h")))
+    five_min = run(capsys, "reads", str(reads_file(tmp_path, "claude-opus-5-6", "cw5m")))
+    # 2000 tokens x (write 2 or 1.25 + read 0.05 x 1 later reply)
+    assert row(one_hour)[-1] == "4.1k" and row(five_min)[-1] == "2.6k"
+    old = run(capsys, "reads", str(reads_file(tmp_path, "claude-opus-5-6", "cw1h")), "--weights", "old")
+    assert row(old)[-1] == "2.7k"  # 2000 x (1.25 + 0.1)
+    unknown = run(capsys, "reads", str(reads_file(tmp_path, "claude-haiku-4-5", "cw1h")))
+    assert row(unknown)[-1] == "0.0k"
+    assert any("weights unknown" in ln and "haiku-4-5" in ln for ln in unknown.splitlines())
+
+
+def unweighed_store(tmp_path):
+    s = tmp_path / "store"
+    write(s / "C--x" / "f8aa0001-0000.jsonl", [title("a planner"), user(PROMPT, T(21)),
+                                               reply("o1", T(21), model="claude-opus-5-6", i=1_000_000)])
+    write(s / "C--x" / "f8bb0002-0000.jsonl", [title("a planner"), user(PROMPT, T(21, "11:00:00")),
+                                               reply("h1", T(21, "11:00:00"), model="claude-haiku-4-5",
+                                                     i=1_000_000)])
+    return s
+
+
+def test_f8_a_session_on_a_model_with_no_weights_is_left_out_of_the_cost_medians(tmp_path, capsys):
+    s = unweighed_store(tmp_path)
+    w = ("--store", str(s), "--from", "2026-11-21", "--to", "2026-11-21")
+    out = run(capsys, "startup", *w)
+    row = next(ln.split() for ln in out.splitlines() if ln.startswith("planner "))
+    assert row[1] == "2" and row[5] == "1000"  # two sessions; the start-up cost median is the weighed one
+    assert any("left out of the cost medians: 1" in ln for ln in out.splitlines())
+    out = run(capsys, "ledger", *w)
+    assert any("left out of the cost medians: 1" in ln for ln in out.splitlines())
+    top = out.split("== top")[1].split("==")[1]
+    assert "f8aa0001" in top and "f8bb0002" not in top
+
+
+def test_f9_a_life_belongs_to_the_window_by_its_own_first_reply(tmp_path, capsys):
+    s = tmp_path / "store"
+    write(s / "C--x" / "f9aa0001-0000.jsonl", [
+        title("the planner"), user(PROMPT, T(21, "08:00:00")), reply("l1", T(21, "08:00:05")),
+        compact(T(21, "10:00:00"), trigger="manual"), reply("l2", T(21, "10:00:05")),
+        compact(T(21, "11:00:00"), trigger="auto"), reply("l3", T(21, "11:00:05"))])
+    out = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21T09:00", "--to", "2026-11-21T12:00")
+    k = next(k for k, ln in enumerate(out.splitlines()) if ln.startswith("== planner"))
+    lines = out.splitlines()
+    assert "lives=2" in lines[k]
+    assert lines[k + 1].strip() == "began: clear=0 compact-by-app=1 compact-typed=1 compact-other=0 new-start=0"
+    early = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21T08:00", "--to", "2026-11-21T08:30")
+    assert "lives=1" in early and "new-start=1" in early
+    gap = run(capsys, "lives", "--store", str(s), "--from", "2026-11-21T09:00", "--to", "2026-11-21T09:59")
+    assert "== planner" not in gap

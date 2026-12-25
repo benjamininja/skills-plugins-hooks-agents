@@ -39,7 +39,9 @@ The rules of the count, the same in every subcommand:
   (`ephemeral_1h_input_tokens`, `ephemeral_5m_input_tokens`); a cache write with no
   such mark is weighed as a five-minute one and printed as unmarked. A reply of any
   other model is counted apart, named in the output and left out of every cost, never
-  weighed in silence. --weights old gives the weights of before (input 1, cache write
+  weighed in silence; a session with such a reply is also left out of the cost medians
+  (ledger, startup). `reads` weighs each read by the model and cache write kind of the
+  reply after it. --weights old gives the weights of before (input 1, cache write
   1.25, cache read 0.1, output 5, every model) so that an older total can be compared.
   Model prices are not applied.
 - A reply is counted once, by its message id, across the whole store: a resumed
@@ -93,18 +95,23 @@ The split (`split`, #454): a session is cut into stretches, at each compact and 
 
 - Start-up: from the stretch's first reply up to and including the first act. An act is
   a reply that holds a Write, Edit, NotebookEdit, AskUserQuestion or SendMessage call, or
-  a Bash command that changes something (git add, commit, push, pull, merge, checkout
-  and the like; gh create, comment, edit, merge, close and the like; rm, mv, cp, mkdir,
-  touch, tee; a redirect to a file; the dispatch and closeout scripts). Queue, state and
-  scratch writes are acts. Reads, Agent starts and MCP calls are not. A stretch with no
-  act is all start-up and is counted as such.
+  a Bash or PowerShell command that changes something (git add, commit, push, pull,
+  merge, checkout and the like; gh create, comment, edit, merge, close and the like; rm,
+  mv, cp, mkdir, touch, tee; Set-Content, Remove-Item and the like; a redirect to a file;
+  the dispatch and closeout scripts). A command is read with its quoted strings and
+  here-document bodies set aside. Queue, state and scratch writes are acts. Reads (git
+  merge-base, stash list, tag --list, worktree list; gh list, view, checks), Agent starts
+  and MCP calls are not. A stretch with no act is all start-up and is counted as such.
+  A message to another session and a local git add or commit are acts of the closing
+  kind: they count for start-up, but do not end a run of state saves.
 - Wind-down, in two definitions, both printed. One is from the alarm on: from the first
   reply whose context (input + cache write + cache read) reaches --alarm tokens (default
   215000); where that falls inside start-up, start-up wins. The other is the last run of
-  state saves only: from the first state save that comes after the stretch's last other
-  act, to its end. A state save is a Write or Edit of a state file (PLANNER.md, MANAGER.md,
-  CONSULTANT.md, ASSISTANT.md) or a changing Bash command that names a state/ branch or
-  one of those files. No save after the last other act means no wind-down.
+  state saves only: from the first state save that comes after the stretch's last act
+  that is not of the closing kind, to its end. A state save is a Write or Edit of a state file (PLANNER.md, MANAGER.md,
+  CONSULTANT.md, ASSISTANT.md) or a changing command that names a state/ branch or one
+  of those files outside quotes, or runs with -C in a state worktree. No save after the
+  last other act means no wind-down.
 - Work: the rest.
 - Per part: cost (in the unit above), requests (counted replies), active minutes and
   output tokens. Active minutes: the gaps of five minutes or less between a reply and the
@@ -113,11 +120,14 @@ The split (`split`, #454): a session is cut into stretches, at each compact and 
 - The context of a request is input + cache write + cache read (`bands` counts requests
   per role in bands with edges at 100000, 215000, 300000 and 360000; an edge belongs to
   the band above it).
-- A life (`lives`): a stretch. It began by a clear (the file's first record is a /clear
-  command), by a compact by the app (trigger auto), by a compact typed by the owner
-  (trigger manual), or as a new start; it ended by a compact (the two kinds), by a /clear
-  inside the file, or at the end of its file. A clear that ends one file shows only as
-  the start of the next file, so it is counted there.
+- A life (`lives`): a stretch. It began by a clear (the file's `derived-from` record, before
+  its first reply, names a last session that came `via` clear, which is how the desktop app
+  writes a clear; or its first record is a /clear command), by a compact by the app (trigger
+  auto), by a compact typed by the owner (trigger manual), or as a new start; it ended by a
+  compact (the two kinds), by a /clear command inside the file, or at the end of its file. A
+  clear that ends one file shows only as the start of the next file, so it is counted there.
+  A clear is counted once across the store, like a reply: a copy of a file does not count it
+  again. A life belongs to the window by its own first reply, not by its session's.
 
 Nothing printed is transcript text: no title, no path, no project folder name,
 no prompt or result. A session is shown by an index and an 8-character id
@@ -311,20 +321,33 @@ class Reply:
     def ctx(self) -> int:
         return self.inp + self.cw + self.cr
 
-    def parts(self) -> tuple[float, float, float, float]:
-        """The reply's cost in the unit, as (input, cache write, cache read, output). A model
-        with no known weights is all zero and is noted; a cache write with no mark is weighed
-        as a five-minute one and noted."""
-        w = ACTIVE
+    def weighed(self) -> bool:
+        """Whether the active weights hold for this reply's model (no note is made)."""
         m = MODEL_RE.fullmatch(self.model) if isinstance(self.model, str) else None
-        if w.opus_sonnet_only and not (m and m.group(1) in WEIGHED_FAMILIES):
+        return not ACTIVE.opus_sonnet_only or bool(m and m.group(1) in WEIGHED_FAMILIES)
+
+    def rates(self) -> tuple[float, float] | None:
+        """(the average weight of this reply's cache write, the weight of a cache read), or None,
+        with a note, for a model with no known weights. A cache write with no mark is weighed as
+        a five-minute one and noted; with no cache write at all the one-hour weight stands."""
+        if not self.weighed():
             NOTES.unweighed.setdefault(short_model(self.model), set()).add(self.mid)
-            return 0.0, 0.0, 0.0, 0.0
+            return None
+        w = ACTIVE
         unmarked = max(self.cw - self.cw1h - self.cw5m, 0)
         if unmarked:
             NOTES.unmarked[self.mid] = unmarked
-        return (self.inp * w.inp, self.cw1h * w.cw1h + (self.cw5m + unmarked) * w.cw5m,
-                self.cr * w.cr, self.out * w.out)
+        write = ((self.cw1h * w.cw1h + (self.cw5m + unmarked) * w.cw5m) / self.cw) if self.cw else w.cw1h
+        return write, w.cr
+
+    def parts(self) -> tuple[float, float, float, float]:
+        """The reply's cost in the unit, as (input, cache write, cache read, output). A model
+        with no known weights is all zero and is noted."""
+        rates = self.rates()
+        if rates is None:
+            return 0.0, 0.0, 0.0, 0.0
+        w = ACTIVE
+        return self.inp * w.inp, self.cw * rates[0], self.cr * rates[1], self.out * w.out
 
     @property
     def eq(self) -> float:
@@ -363,8 +386,9 @@ class Session:
     subagents: list["Session"] = field(default_factory=list)
     queued_peers: int = 0  # peer messages queued since the last reply, waiting for the next
     queued_bodies: list[str] = field(default_factory=list)  # their text from the tag on, to match only
-    began_clear: bool = False  # a /clear command came before the first reply
-    clears: list[int] = field(default_factory=list)  # replies before each /clear command after one
+    began_clear: bool = False  # the file begins with a clear (see note_derived, read_user)
+    clear_key: str = ""  # names that clear, so a copy of the file counts it once
+    clears: list[tuple[int, str]] = field(default_factory=list)  # (replies before, key) of each /clear inside
 
     def counted(self) -> list[Reply]:
         return [r for r in self.replies if r.counted]
@@ -527,6 +551,8 @@ def read_session(path: str, sidechain: bool = False) -> Session:
                 s.compacts.append(Compact(ts, md.get("trigger"), pre, md.get("postTokens"),
                                           md.get("durationMs"), len(s.replies), sorted(md), str(key)))
                 s.events.append(("record", "compact_boundary", ts))
+            elif t == "derived-from":
+                note_derived(s, o)
             elif t == "attachment":
                 if isinstance(o.get("attachment"), dict):
                     note_attachment(s, o["attachment"])
@@ -539,6 +565,22 @@ def read_session(path: str, sidechain: bool = False) -> Session:
             elif t not in QUIET_RECORDS:
                 s.events.append(("record", str(t), ts))
     return s
+
+
+def note_derived(s: Session, o: dict) -> None:
+    """The desktop app leaves no /clear command in the file a clear opens. It writes a
+    `derived-from` record at the file's head instead: the sessions the file comes from, the
+    last one with the way it came (`via`: clear, compact). One before the first reply, whose last
+    session came by a clear, is the file's beginning by a clear. The same record is repeated
+    further down the file and is ignored there; a copy keeps its parent's session id, which is
+    the key that makes a clear count once."""
+    if s.replies:
+        return
+    sessions = o.get("sessions")
+    last = sessions[-1] if isinstance(sessions, list) and sessions else None
+    if isinstance(last, dict) and last.get("via") == "clear":
+        s.began_clear = True
+        s.clear_key = f"derived|{o.get('sessionId')}|{last.get('id')}"
 
 
 def read_reply(s: Session, by_id: dict, o: dict, msg: dict, ts: str) -> None:
@@ -597,10 +639,12 @@ def read_user(s: Session, o: dict, msg: dict, ts: str) -> None:
     if text is None:
         return
     if CLEAR_RE.match(text):
+        key = f"command|{o.get('uuid') or ts}"
         if s.replies:
-            s.clears.append(len(s.replies))
+            s.clears.append((len(s.replies), key))
         else:
             s.began_clear = True
+            s.clear_key = s.clear_key or key
     # the record's own source field first (step 3 of #263); its text only when it has none
     kind = source_kind(o) or opener_kind(text)
     s.events.append(("user", kind, meta, len(text), ts))
@@ -618,6 +662,7 @@ def scan(store: str) -> list[Session]:
     them, and one of compact records: a copied history copies its compacts too."""
     seen: set[str] = set()
     seen_compacts: set[str] = set()
+    seen_clears: set[str] = set()
     out = []
     for slug in sorted(os.listdir(store)):
         folder = os.path.join(store, slug)
@@ -633,6 +678,16 @@ def scan(store: str) -> list[Session]:
             for cp in s.compacts:
                 cp.counted = cp.key not in seen_compacts
                 seen_compacts.add(cp.key)
+            # a clear is counted once too: a forked or resumed copy carries its parent's
+            if s.began_clear:
+                s.began_clear = s.clear_key not in seen_clears
+                seen_clears.add(s.clear_key)
+            fresh = []
+            for at, k in s.clears:
+                if k not in seen_clears:
+                    fresh.append((at, k))
+                seen_clears.add(k)
+            s.clears = fresh
             sub_dir = os.path.join(folder, s.sid)
             for p in sorted(glob.glob(os.path.join(glob.escape(sub_dir), "**", "*.jsonl"), recursive=True)):
                 sub = read_session(p, sidechain=True)
@@ -826,13 +881,17 @@ def cmd_ledger(a) -> None:
     by_rm: dict = collections.defaultdict(collections.Counter)
     sess_rm: dict = collections.defaultdict(set)
     per = []
+    left_out = 0
     by_day: collections.Counter = collections.Counter()
     for idx, s, role in rows:
         sub = [r for x in s.subagents for r in x.counted()]
         c = s.counted()
-        total = sum(r.eq for r in c)
-        per.append((total, idx, s, role, sum(r.eq for r in sub), max((r.ctx for r in c), default=0)))
-        by_day[c[-1].ts[:10]] += total
+        if all(r.weighed() for r in c):
+            total = sum(r.eq for r in c)
+            per.append((total, idx, s, role, sum(r.eq for r in sub), max((r.ctx for r in c), default=0)))
+            by_day[c[-1].ts[:10]] += total
+        else:
+            left_out += 1
         for r in c:
             for d in (by_model[short_model(r.model)], by_rm[(role, short_model(r.model))]):
                 d["n"] += 1
@@ -849,6 +908,9 @@ def cmd_ledger(a) -> None:
             by_rm[(role, "subagents")]["eq"] += r.eq
             sess_rm[(role, "subagents")].add(idx)
     M = 1e6
+    if left_out:
+        print(f"sessions left out of the cost medians: {left_out} (a reply of a model with no known "
+              "weights); they are in the by-model and by-role rows below")
     print("\n== by model (millions; main sessions only) ==")
     for m, d in sorted(by_model.items(), key=lambda x: -x[1]["eq"]):
         print(f"{m:24} replies={d['n']:6} in={d['in'] / M:7.2f} cacheWrite={d['cw'] / M:8.2f} "
@@ -887,8 +949,12 @@ def cmd_startup(a) -> None:
             "idx": idx, "s": s, "first": c[0].ctx, "end": start[-1].ctx + start[-1].out,
             "n": len(start), "eq": sum(r.eq for r in start), "tot": sum(r.eq for r in c),
             "openers": len(s.openers), "ended": ended, "day": c[0].ts[:10],
+            "ok": all(r.weighed() for r in c),
         })
     print(f"window: sessions whose first reply is {a.lo}..{a.hi}")
+    left_out = sum(not y["ok"] for x in found.values() for y in x)
+    if left_out:
+        print(f"sessions left out of the cost medians: {left_out} (a reply of a model with no known weights)")
     print("start-up turn: first reply up to and including the first reply whose stop reason "
           "ends the turn (not tool_use)")
     print("role         sessions ctxAtFirstReply ctxAfterStartUp startUpReplies startUp(k inEq) "
@@ -897,8 +963,8 @@ def cmd_startup(a) -> None:
         x = found[role]
         print(f"{role:12} {len(x):8} {med([y['first'] for y in x]) / 1000:14.0f}k "
               f"{med([y['end'] for y in x]) / 1000:14.0f}k {med([y['n'] for y in x]):14.0f} "
-              f"{med([y['eq'] for y in x]) / 1000:15.0f} "
-              f"{med([y['eq'] / y['tot'] for y in x if y['tot']]):14.0%} "
+              f"{med([y['eq'] for y in x if y['ok']]) / 1000:15.0f} "
+              f"{med([y['eq'] / y['tot'] for y in x if y['ok'] and y['tot']]):14.0%} "
               f"{med([y['openers'] for y in x]):15.0f} {sum(not y['ended'] for y in x):13}")
     if a.sessions:
         for role in sorted(found):
@@ -906,8 +972,10 @@ def cmd_startup(a) -> None:
             for y in sorted(found[role], key=lambda y: (y["day"], y["idx"])):
                 print(f"{y['day']} {label(y['idx'], y['s'])} {short_model(y['s'].main_model())[:12]:12} "
                       f"first={y['first'] / 1000:4.0f}k afterStartUp={y['end'] / 1000:4.0f}k "
-                      f"startUpReplies={y['n']:3} startUp={y['eq'] / 1000:5.0f}k "
-                      f"session={y['tot'] / 1e6:5.1f}M replies={len(y['s'].counted()):4} "
+                      f"startUpReplies={y['n']:3} "
+                      + (f"startUp={y['eq'] / 1000:5.0f}k session={y['tot'] / 1e6:5.1f}M" if y["ok"]
+                         else "startUp=  n/a session=  n/a")
+                      + f" replies={len(y['s'].counted()):4} "
                       f"ended={'yes' if y['ended'] else 'no'}")
 
 
@@ -981,36 +1049,69 @@ BAND_LABELS = ((f"<{BAND_EDGES[0] // 1000}k",)
                + tuple(f"{lo // 1000}-{hi // 1000}k" for lo, hi in zip(BAND_EDGES, BAND_EDGES[1:]))
                + (f">={BAND_EDGES[-1] // 1000}k",))
 FILE_TOOLS = frozenset({"Write", "Edit", "MultiEdit", "NotebookEdit"})
-ACT_TOOLS = frozenset({"AskUserQuestion", "SendMessage"})
-# A Bash command that changes something. Reads (git status, log, diff, show, fetch; gh view, list,
-# checks) are not acts; a redirect to /dev/null is not a write.
+SHELL_TOOLS = frozenset({"Bash", "PowerShell"})
+# A shell command is read after its quoted strings and here-document bodies are set aside, so
+# a `>` or a verb inside them (a jq filter, a commit message, a pasted script) is not an act.
+QUOTED_RE = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
+HEREDOC_RE = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n[ \t]*\2[ \t]*(?:\n|$)", re.S)
+GIT = r"\bgit(?:\s+(?:-[cC]\s+\S+|--[\w-]+(?:=\S+)?))*\s+"
+# A command that changes something. Reads (git status, log, diff, show, fetch, merge-base,
+# stash list, tag --list, worktree list; gh view, list, checks) are not acts; a redirect to
+# /dev/null is not a write.
 ACT_CMD_RE = re.compile(
-    r"\bgit\s+(?:-C\s+\S+\s+)?(?:add|commit|push|pull|merge|rm|mv|restore|reset|rebase|checkout|switch"
-    r"|stash|worktree\s+(?:add|remove)|cherry-pick|revert|apply|tag)\b"
+    GIT + r"(?:add|commit|push|pull|merge(?![\w-])|rm|mv|restore|reset|rebase|checkout|switch"
+    r"|stash(?!\s+(?:list|show)\b)|worktree\s+(?:add|remove)|cherry-pick|revert|apply"
+    r"|tag\s+(?!-l\b|--list\b)\S)"
     r"|\bgh\s+\S+\s+(?:create|comment|edit|merge|close|reopen|review|ready|delete|lock|unlock|rerun|run)\b"
-    r"|(?:^|[;&|(]\s*)(?:rm|mv|cp|mkdir|touch|tee)\s"
-    r"|(?<![0-9&>])>{1,2}\s*(?!/dev/null)[^\s&|>]"
+    r"|(?:^|[;&|(\n]|\bthen\b|\bdo\b|\belse\b)\s*(?:rm|mv|cp|mkdir|touch|tee)\s"
+    r"|(?<![0-9&>=-])>{1,2}\s*(?!/dev/null|\$null|nul\b)[^\s&|>]"
+    r"|(?i:\b(?:Set-Content|Add-Content|Out-File|Clear-Content|Remove-Item|Copy-Item|Move-Item|New-Item"
+    r"|Rename-Item)\b)"
     r"|\b(?:dispatch\.ps1|resume_plain\.ps1|closeout\.py|claude\s+rm)\b")
-# A state save: a state file written, or a changing command that names a state branch or file.
+# git add and git commit stay in the working tree: alone they are an act, but not one that ends
+# a run of state saves, like the message that hands the session over.
+LOCAL_GIT_RE = re.compile(GIT + r"(?:add|commit)\b")
+# A state save: a state file written, or a changing command that names a state branch or file,
+# or that runs in a state worktree.
 SAVE_PATH_RE = re.compile(r"(?:^|[\\/])(?:PLANNER|MANAGER|CONSULTANT|ASSISTANT)\.md$")
 SAVE_CMD_RE = re.compile(r"(?<![\w-])state/[\w.-]+|(?:PLANNER|MANAGER|CONSULTANT|ASSISTANT)\.md|planner-state")
+SAVE_TREE_RE = re.compile(r"\s-C\s+[\"']?[^\s\"']*(?:planner|manager|consultant|assistant)-state")
+
+
+def shell_kind(cmd: str) -> str | None:
+    masked = QUOTED_RE.sub('""', HEREDOC_RE.sub(" ", cmd))
+    rest = LOCAL_GIT_RE.sub(" ", masked)
+    if ACT_CMD_RE.search(rest):
+        kind = "act"
+    elif LOCAL_GIT_RE.search(masked):
+        kind = "closing"
+    else:
+        return None
+    return "save" if SAVE_CMD_RE.search(masked) or SAVE_TREE_RE.search(cmd) else kind
 
 
 def call_kind(c: Call) -> str | None:
-    """"save", "act" or None for one tool call."""
+    """"save", "act", "closing" or None for one tool call. A closing act is a message to
+    another session or a local git add or commit."""
     if c.name in FILE_TOOLS:
         return "save" if SAVE_PATH_RE.search(c.path) else "act"
-    if c.name in ACT_TOOLS:
+    if c.name == "SendMessage":
+        return "closing"
+    if c.name == "AskUserQuestion":
         return "act"
-    if c.name == "Bash" and ACT_CMD_RE.search(c.detail):
-        return "save" if SAVE_CMD_RE.search(c.detail) else "act"
+    if c.name in SHELL_TOOLS:
+        return shell_kind(c.detail)
     return None
 
 
 def reply_kind(r: Reply) -> str | None:
-    """"act" when any call is an act other than a state save, else "save" when one is, else None."""
+    """"act" when any call is an act that is neither a state save nor a closing one, else
+    "save" when one is a state save, else "closing", else None."""
     kinds = {call_kind(c) for c in r.calls}
-    return "act" if "act" in kinds else "save" if "save" in kinds else None
+    for k in ("act", "save", "closing"):
+        if k in kinds:
+            return k
+    return None
 
 
 def split_labels(reps: list[Reply], alarm: int) -> tuple[list[str], list[str]]:
@@ -1082,7 +1183,7 @@ def stretches(s: Session) -> list[Stretch]:
         pre.append(pre[-1] + (1 if r.counted else 0))
     cnt = s.counted()
     bounds = [(pre[min(cp.at, len(s.replies))], 0, compact_kind(cp.trigger)) for cp in s.compacts if cp.counted]
-    bounds += [(pre[min(at, len(s.replies))], 1, "clear") for at in s.clears]
+    bounds += [(pre[min(at, len(s.replies))], 1, "clear") for at, _ in s.clears]
     out: list[Stretch] = []
     start = 0
     began = "clear" if s.began_clear else "new start"
@@ -1177,11 +1278,13 @@ def cmd_bands(a) -> None:
 
 def cmd_lives(a) -> None:
     acc: dict = collections.defaultdict(lambda: {"began": collections.Counter(), "ended": collections.Counter()})
-    for _, s, role in in_window(a.store, a.lo, a.hi, a.roles):
+    for s in scan(a.store):
+        role = role_of(s, a.roles)
         for st in stretches(s):
-            acc[role]["began"][st.began] += 1
-            acc[role]["ended"][st.ended] += 1
-    print(f"window: sessions whose first reply is {a.lo}..{a.hi}")
+            if within(st.replies[0].ts, a.lo, a.hi):
+                acc[role]["began"][st.began] += 1
+                acc[role]["ended"][st.ended] += 1
+    print(f"window: lives whose first reply is {a.lo}..{a.hi}")
     print("a life is a stretch of a session: it began by a /clear, a compact by the app (auto), a compact "
           "typed by the owner (manual) or as a new start, and ended by a compact, a /clear inside its "
           "file or the end of its file; a clear that ends a file shows as the next file's start")
@@ -1344,12 +1447,13 @@ def cmd_reads(a) -> None:
         print(f"no bound is claimed: {'; '.join(why)}")
     print(f"start-up turn: replies={len(start)} ended={'yes' if ended else 'no'} ctx {start[0].ctx} -> "
           f"{start[-1].ctx} growth={growth} resultChars={chars} chars/token~{cpt:.2f}")
-    w = ACTIVE
     print("reply  tool                        ext      ~tokens(est at mean)  "
-          f"~cost(k inEq: {w.cw1h:g} write + {w.cr:g} x later replies)")
+          "~cost(k inEq: write weight + read weight x later replies, at the model and cache write "
+          "kind of the reply after the read)")
     for k, name, ext, sz in rows:
         tok = sz / cpt if cpt else 0
-        cost = tok * (w.cw1h + w.cr * max(len(start) - k, 0))
+        rates = start[min(k, len(start) - 1)].rates()
+        cost = 0.0 if rates is None else tok * (rates[0] + rates[1] * max(len(start) - k, 0))
         print(f"{k:5}  {name[:26]:26}  {ext:8} {tok:20.0f}  {cost / 1000:8.1f}k")
 
 
