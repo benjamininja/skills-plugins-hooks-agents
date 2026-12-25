@@ -34,12 +34,12 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 15:21 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
+2026-12-25, 15:31 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
 **tools-owner-queue-manager**, reset by its planner that day. **Not prepared**: at
 work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the reset.
 **Role in the mod:** not claimed since the reset (mod 0.16.0 misses a sent start line, #443).
-Sizes: this block 114 lines, 6022 bytes (budget 300 / 18,000).
+Sizes: this block 115 lines, 6058 bytes (budget 300 / 18,000).
 
 `main` and both checkouts stood at `cb69a32` (PR #458, mod 0.17.0), its CI green.
 
@@ -81,12 +81,13 @@ issuecomment-8066855403, issuecomment-8067181641).
 
 ### In flight
 
-- `t455-pane`, tickets #455 and #229, session 441fcda0-3f2b-4b42-b4ba-3f77791adcc7, on
-  branch `worktree-t455-pane`, base `cb69a32`, no PR yet. It messages this manager by
-  name; if no message is there, read #455's comments and the PR list. Its plan is on
-  #455. It gets no size alarm (#468): 221K tokens at 15:18 UTC. A background command of
-  this session watches its transcript and ends at 300K or a compact; then it is told to
-  save, and a fresh builder goes on. No message to it before that.
+- `t455-pane`, tickets #455 and #229, session 1e75bbce-5ef5-4415-b13f-ed105655768c, on
+  branch `worktree-t455-pane`, pushed at `e81406a`, no PR yet. The second builder on it:
+  the first saved at 305K tokens (issues/455 issuecomment-8069927662). Left: one failing
+  test, the texts, the PR. It messages this manager by name; if no message is there,
+  read #455's comments and the PR list. No size alarm (#468): a background command of
+  this session watches its transcript and ends at 300K or a compact. No message to it
+  before that.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
