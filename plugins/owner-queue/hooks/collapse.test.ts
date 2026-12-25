@@ -33,6 +33,7 @@ const T2 = 'action:Second task'
 
 async function setup($: any, on: any) {
   const writes: string[] = []
+  const sent: string[] = []
   mock.store(on)
   mock.clock(on, { now: Date.UTC(2026, 9, 12, 12, 0, 0) })
   on('fs.read', ($$: any, e: any) => {
@@ -50,11 +51,16 @@ async function setup($: any, on: any) {
     value: { exitCode: 128, stdout: '', stderr: 'not a repository' },
   }))
   on('session.id', () => ({ value: 'session-1' }))
-  on('prompt.submit', ($$: any, e: any) => ({ text: e.text }))
+  on('prompt.submit', ($$: any, e: any) => {
+    sent.push(e.text)
+
+    return { text: e.text }
+  })
   // The owner's answer to the final question, for the Bring to chat case.
   on('tool.call', () => ({
     result: { answers: { 'Which one?': '(b) Two-key merge' } },
   }))
+  on('classic.UserPromptSubmit', () => ({}))
   on('ui.status', () => ({ value: undefined }))
   on('ui.toast', () => ({ value: undefined }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
@@ -63,7 +69,7 @@ async function setup($: any, on: any) {
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   await ui.press({ key: 'expand-all' })
 
-  return { ui, writes }
+  return { ui, writes, sent }
 }
 
 test('a press on an option closes the entry; pressing it again leaves it as it was', async ($, on) => {
@@ -107,18 +113,22 @@ test('a press on Mark done closes the entry; Not done after all leaves it as it 
 })
 
 test('an entry that starts closed stays closed when the planner\'s question stages its answer', async ($, on) => {
-  const { ui, writes } = await setup($, on)
+  const { ui, writes, sent } = await setup($, on)
   await $.command.run({ command: 'owner', args: 'role planner' })
   await ui.press({ key: `bring:${A}` })
   await ui.press({ key: `row:${A}` })
   expect(await ui.find({ key: `pick:${A}:b` })).toBe(undefined)
+
+  // The final question's header is the one the briefing gave the session.
+  const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({ prompt: sent[0] })
+  const header = /with the header "([^"]+)"/.exec(context.join('\n'))?.[1] ?? 'd1'
 
   await $.tool.call({
     tool: 'AskUserQuestion',
     questions: [
       {
         question: 'Which one?',
-        header: 'd1',
+        header,
         options: [{ label: '(a) The builder' }, { label: '(b) Two-key merge' }],
         multiSelect: false,
       },

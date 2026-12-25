@@ -78,10 +78,13 @@ export type OwnerBring = {
   /** When the owner pressed, as `YYYY-MM-DD HH:MM`. */
   time: string
   /**
-   * Which press this is for its entry: one above the request it replaced.
-   * Settle tells a prompt's answer from a replaced one's by it (F13 of #372).
+   * The request's own mark: three characters of `a-z` and `0-9`, made at the
+   * press and different from the mark of every request in the store. The final
+   * question's header is the place, a space and this mark (`d1 k3f`): a
+   * place is one that entries take in turn, a mark names one request. A
+   * request stored before marks (0.16.0) has none.
    */
-  n?: number
+  mark?: string
   /** Sent to the session the entry's `Session:` line names, not to the planner. */
   isNamed?: boolean
   /** The entry's place (`d2`) the prompt named, once it was sent. */
