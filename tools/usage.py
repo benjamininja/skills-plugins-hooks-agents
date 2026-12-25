@@ -104,8 +104,12 @@ The split (`split`, #454): a session is cut into stretches, at each compact and 
   its path in quotes still count; in PowerShell a backtick, not a backslash, escapes. Queue, state and scratch writes are acts. Reads (git
   merge-base, stash list, tag --list, worktree list; gh list, view, checks), Agent starts
   and MCP calls are not. A stretch with no act is all start-up and is counted as such.
-  A message to another session and a local git add or commit are acts of the closing
-  kind: they count for start-up, but do not end a run of state saves.
+  The acts of the closing kind are the whole prep of a save (#463, changed 2026-12-25;
+  totals from before that day are not comparable): a message to another session, a local git
+  add or commit, a gh issue or pr comment, edit or create, a Write or Edit of a file under a
+  scratchpad, memory or start-lines folder or of NEEDS-OWNER.md, and a command whose only act
+  is a write into a scratchpad. They count for start-up, but do not end a run of state saves.
+  A command that holds another act (gh pr merge, a push) stays an act; a state save stays a save.
 - Wind-down, in two definitions, both printed. One is from the alarm on: from the first
   reply whose context (input + cache write + cache read) reaches --alarm tokens (default
   215000); where that falls inside start-up, start-up wins. The other is the last run of
@@ -1140,12 +1144,36 @@ SAVE_CMD_RE = re.compile(r"(?<![\w-])state/[\w.-]+|(?:PLANNER|MANAGER|CONSULTANT
 SAVE_TREE_RE = re.compile(r"\s-C\s+[\"']?[^\s\"']*(?:planner|manager|consultant|assistant)-state")
 
 
+# The rest of the prep (#463) is of the closing kind too: a comment, edit or create on an issue or
+# a PR, and a write into a session's scratchpad, a memory folder, a start-lines folder or the queue.
+GH_CLOSING_RE = re.compile(r"\bgh\s+(?:issue|pr)\s+(?:comment|edit|create)\b")
+SCRATCH_RE = re.compile(r"[\\/]scratchpad(?:[\\/]|$)")
+PREP_PATH_RE = re.compile(r"[\\/](?:scratchpad|memory|start-lines)[\\/]|(?:^|[\\/])NEEDS-OWNER\.md$")
+SHELL_SEP_RE = re.compile(r"[;&|\n]")
+GIT_WORD_RE = re.compile(r"\bgit\b")
+CMDLET_RE = re.compile(r"(?i:Set-Content|Add-Content|Out-File|Clear-Content|New-Item)")
+
+
+def closing_act(masked: str, m: re.Match) -> bool:
+    """Whether one changing-command match is of the closing kind: a gh comment, edit or create,
+    or a write whose target, the last word of its command, is in the scratchpad (a cmdlet's target
+    may stand anywhere in it)."""
+    if GH_CLOSING_RE.match(masked, m.start()):
+        return True
+    seg = SHELL_SEP_RE.split(masked[m.start():].lstrip(";&|(\n \t"), 1)[0]
+    if not SCRATCH_RE.search(seg) or GIT_WORD_RE.search(seg):
+        return False
+    words = seg.split()
+    return bool(CMDLET_RE.match(m.group())) or bool(words and SCRATCH_RE.search(words[-1]))
+
+
 def shell_kind(cmd: str, ps: bool = False) -> str | None:
     masked = mask_command(cmd, ps)
     rest = LOCAL_GIT_RE.sub(" ", masked)
-    if ACT_CMD_RE.search(rest):
+    hits = list(ACT_CMD_RE.finditer(rest))
+    if any(not closing_act(rest, m) for m in hits):
         kind = "act"
-    elif LOCAL_GIT_RE.search(masked):
+    elif hits or LOCAL_GIT_RE.search(masked):
         kind = "closing"
     else:
         return None
@@ -1154,9 +1182,11 @@ def shell_kind(cmd: str, ps: bool = False) -> str | None:
 
 def call_kind(c: Call) -> str | None:
     """"save", "act", "closing" or None for one tool call. A closing act is a message to
-    another session or a local git add or commit."""
+    another session, a local git add or commit, or any other act of the prep (#463)."""
     if c.name in FILE_TOOLS:
-        return "save" if SAVE_PATH_RE.search(c.path) else "act"
+        if SAVE_PATH_RE.search(c.path):
+            return "save"
+        return "closing" if PREP_PATH_RE.search(c.path) else "act"
     if c.name == "SendMessage":
         return "closing"
     if c.name == "AskUserQuestion":
