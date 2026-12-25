@@ -35,11 +35,10 @@ one line before a merge or a closeout pull.
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
    tools-owner-queue-manager get it by message. Read CI on `main`.
-2. **PR #467** (#459, medium, by t459-save-state): open since 2026-12-25, its
-   builder has not reported it green yet. Then: the review (full, high; two
-   passes if it is 600 lines or more), the re-proof, Ben's word by button. The
-   version in `plugin.json` is 0.9.16 on `main` since PR #462, so it takes
-   `main` in and goes one higher.
+2. **PR #467** (#459, medium, by t459-save-state): the two-pass review at
+   `1e9527d` is posted with F1 and F2 blocking (pull/467
+   issuecomment-8069755881), and the builder answers it. Then: a fresh reviewer
+   re-checks F1 and F2, the re-proof, Ben's word by button.
 3. **#464** (medium, #461 rides along, by t464-hook-input): it builds the
    planner's ruling (section N of the draft advisory); no detail goes on
    GitHub before the PR, and at the PR only what the code does now. At
