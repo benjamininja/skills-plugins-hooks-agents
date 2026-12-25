@@ -34,44 +34,44 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 13:27 UTC, by session b94b0d2b-328a-40c9-8147-dd8d383e3671, named
-**tools-owner-queue-manager**. **Prepared** for its clear, on Ben's ask. Compacts
+2026-12-25, 13:59 UTC, by session 75e6c9cd-79af-4eee-8c24-b4882e25fde4, named
+**tools-owner-queue-manager**. Kept current in mid-work, **not prepared**. Compacts
 since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25.
 **Role in the mod:** manager, with this state branch, claimed by the start line Ben
-typed. The mod's start line file holds that line whole.
-Sizes: this block 119 lines, 6164 bytes (budget 300 / 18,000); the
-read list 30640 bytes with it.
+typed.
+Sizes: this block 120 lines, 6474 bytes (budget 300 / 18,000).
 
-At this save `main` stands at `d036006` (PR #453, a state file). The main checkout and
-the live clone were at `28391c8` when last read: before the next dispatch, read both and
-make the closeout pull if it is still owed.
+`main`, the main checkout and the live clone all stood at `d036006` when read today.
 
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8039877933,
 issuecomment-8066855403, issuecomment-8067181641).
 
-1. **#443's live run, in the first turn after this clear.** If the start line stood in a
-   `cross-session-message` tag, that turn is the case: read
-   `events/<this session's id>.json` in the mod's folder of the live clone, check the
-   claim, and post both on #443 (steps: issues/443 issuecomment-8046806262). If Ben
-   typed the line, it is not, and the run waits for the planner's next reset of a tools
-   manager (issues/443 issuecomment-8066855598).
-2. **#411** (medium): its builder runs since 2026-12-25 (issues/411
-   issuecomment-8066855506); its plan is issuecomment-8066954023. Next action, when it
-   reports its PR green: the planner's read, one review pass, the re-proof with
-   `tools/reproof.py`, then Ben's merge word.
-3. **#229 and #455,** the pane's project filter and the Start lines page, right after
-   #411 by Ben's button (issues/407 issuecomment-8067181641). A draft brief for both is
-   on #455 (issuecomment-8067425299). Next action: the planner's tier and approval, then
-   dispatch once #411 has merged.
+1. **#411, PR #458** (medium, mod 0.17.0). At `feffb8e`: CI, the re-proof (249) and the
+   hygiene hook are green. The review found two blocking cases, F1 and F2, both upheld
+   on the code (pull/458 issuecomment-8068075311), and the builder has its one round.
+   Next action, when it reports: a fresh reviewer re-checks F1 and F2, then CI, the
+   hygiene hook and `tools/reproof.py` at the new head.
+2. **The planner's read of PR #458** is open, with two points to rule (pull/458
+   issuecomment-8068045840). The planner was prepared for its clear: send it that link,
+   with the new head, once its chat has been started again. **No merge word is asked of
+   Ben before that read.** After the merge: closeout, both pulls, and the live look at
+   two presses on one entry (pull/458 issuecomment-8068033918).
+3. **#229 and #455, one brief, one PR, medium,** right after #411's merge, on Ben's
+   button (issues/407 issuecomment-8067181641). The brief is the draft in issues/455
+   issuecomment-8067425299 with the planner's three additions (issuecomment-8067690809)
+   and the card names as its first item (issuecomment-8067884588; the cause and the
+   tests: issuecomment-8067630642). Next action: read the line facts again on `main`
+   after the merge, write the brief out, dispatch.
 4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632), by
    a fresh builder, after the live run and item 3's merges. F11 is decided: a sent line
    gives a role only when the role is free (issues/443 issuecomment-8067226317). Next
    action then: write its brief from that comment and issuecomment-8046806262, with the
    version one higher than `main`'s, and dispatch it. One builder at a time writes
-   `register.tsx`.
+   `register.tsx`. The live run needs a planner's reset of a manager whose chat Ben
+   leaves alone; the order of the events is known in part (issues/443, last comment).
 5. **#343** (held): Ben's one choice comes first, and the planner asks it by button.
    Two leftovers of PR #415 are on it (issuecomment-8002569138).
 6. **#438 with #334 and #448,** one brief (all held). The rulings on #438 are in
@@ -87,7 +87,7 @@ issuecomment-8066855403, issuecomment-8067181641).
 
 - On Ben: nothing. This session has no entry in the queue.
 - Coming for Ben, asked by the planner: the choice of #343.
-- On the planner: #455's tier, and its word on the draft brief (item 3 of Next).
+- On the planner: its read of PR #458 and the two points (item 2 of Next).
 - On the planner: the rule text for "CI for good", Ben's answer of 2026-12-23
   (issues/368 issuecomment-7997624638), which goes in #404's text PR (issues/404
   issuecomment-8006595680). `PROJECT-RULES.md` still holds the old lines.
@@ -95,8 +95,7 @@ issuecomment-8066855403, issuecomment-8067181641).
 ### In flight
 
 - `t411-bring`, ticket #411, session d7bb4857-d708-4ece-944e-736cdc348c26, on branch
-  `worktree-t411-bring` from `28391c8`. No PR yet; at this save it was busy
-  with its tests.
+  `worktree-t411-bring`: PR #458, first head `feffb8e`, in the review's one round.
 
 **Second trial of #300** (its ticket is closed, the trial runs to 2027-01-04): this
 manager dispatched one ticket without Ben's word, #374, merged as PR #413. Nothing
@@ -138,6 +137,8 @@ were read in the app on 2026-12-24 at 20:04 UTC:
 The list was trimmed on 2026-12-24. The older lines are on their tickets, and the last
 full list is at `7b3933f` of this branch. Decided since:
 
+- 2026-12-25, the planner: #229, #455 and the card names are one brief (issues/455
+  issuecomment-8067690809, issuecomment-8067884588).
 - 2026-12-25, Ben by button here: #229 and #455 come right after #411 (issues/407
   issuecomment-8067181641).
 - 2026-12-25, Ben by button here: #411 is built before #443's live run (issues/407
