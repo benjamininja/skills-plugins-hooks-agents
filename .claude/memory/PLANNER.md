@@ -10,24 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 14:20 UTC, the prep for a clear.
+Last state-back: 2026-12-25, 14:24 UTC, the prep for a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 14:20 UTC, by session fa66c308-2e7c-4549-9c59-595b630cd391 (app id
+2026-12-25, 14:24 UTC, by session fa66c308-2e7c-4549-9c59-595b630cd391 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about
-305,000 tokens. Compacts since the last clear: 0. Neither tools manager was prepared today, so none was reset;
-tools-builder-manager was past 300,000 at 14:15 UTC and may be prepared at the next start. Read again today:
-items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The block is 149 lines and
-10995 bytes (budget 300 / 18,000).
+315,000 tokens. Compacts since the last clear: 0. tools-builder-manager was reset by this planner at about
+14:23 UTC; tools-owner-queue-manager is at work, at about 250,000 tokens at 14:16 UTC. Read again today:
+items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The block is 154 lines and
+11499 bytes (budget 300 / 18,000).
 
 ### Next
 
 **The primary task is item 1** (Ben asked for it on 2026-12-25; #405 issuecomment-8066920098).
 
-0. **Two buttons for Ben, first thing** (he raised both today). (a) The label `waits:planner`, for sessions that
+0. **First, a ruling that a builder waits for:** PR #458, a header of its own for each request, for example
+   "d1 k3f", or another way (the queue manager's question, findings and advice: pull/458
+   issuecomment-8068476438). It changes the words of the final question, which ADR-0014 fixes (`d2`, `a1`):
+   weigh whether that is Ben's to decide. Then **#461** (unset): its tier and place; it can ride with the
+   private note's item 7. Then look whether tools-builder-manager's sent start line gave it its role (#443).
+   **Then two buttons for Ben** (he raised both today). (a) The label `waits:planner`, for sessions that
    wait for a planner: into #404's text PR (the planner's advice), or not; facts and proposal: issues/456
    issuecomment-8068487237. (b) The mod fix below (item 2) right after PR #458, ahead of #229 with #455, whose
    place he set by button: the planner's advice is yes, as a low ticket of its own.
