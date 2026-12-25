@@ -89,7 +89,13 @@ function world(
   // `during` runs while the pop-up is open, before its answer comes back.
   const reply: { next: Reply; during?: () => Promise<void> } = { next: { result: {} } }
   // A store key whose write fails.
-  const fail: { set?: string; submit?: number } = {}
+  // `keys` runs inside the `nth` read of the store's key list from now on, as
+  // another session's press would land between two reads of the mod.
+  const fail: {
+    set?: string
+    submit?: number
+    keys?: { nth: number; run: () => Promise<void> }
+  } = {}
   mock.clock(on, { now: Date.UTC(2026, 10, 29, 12, 0, 0) })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => ({ value: store.get(e.key) }))
@@ -104,7 +110,15 @@ function world(
 
     return { value: undefined }
   })
-  on('store.keys', () => ({ value: [...store.keys()] }))
+  on('store.keys', async () => {
+    if (fail.keys !== undefined && --fail.keys.nth === 0) {
+      const { run } = fail.keys
+      fail.keys = undefined
+      await run()
+    }
+
+    return { value: [...store.keys()] }
+  })
   // The engine may give the session's own relative path as an absolute one;
   // the test's absolute queue paths are never the session's own.
   const named = [OLD, NEW].map(one => one.toLowerCase())
@@ -1416,6 +1430,104 @@ test('a header is read trimmed and in lower case', async ($, on) => {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await ui.unmount()
+})
+
+/** Three open decisions with the same options; the first is `d1`. */
+const TRIPLE_FILE = `${PAIR_FILE}
+### [ ] Third question
+- Ticket: #168
+- Options: (a) The builder; (b) Two-key merge
+- Session: raiser
+`
+const THIRD = 'decision:Third question'
+
+test('F13 of #458: the toast for a question headed with the bare place names each request that holds it, with its own header', async ($, on) => {
+  const { reply, ui, toasts, store, held, files } = await brought($, on, SECOND, TRIPLE_FILE)
+  // The second entry is `d2` and is brought. The first is answered in the file,
+  // so the third becomes `d2` and is brought too; the first request keeps `d2`.
+  files.set(OWN, answered(TRIPLE_FILE, 'Who merges'))
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: `bring:${THIRD}` })
+  const heads = Object.values(
+    store.get(held) as Record<string, { title: string; place?: string; mark?: string; isSent?: boolean }>,
+  ).map(one => ({ title: one.title, header: one.mark === undefined ? '' : `${one.place} ${one.mark}` }))
+  expect(heads).toHaveLength(2)
+  expect(heads.every(one => /^d2 [a-z0-9]{3}$/.test(one.header))).toBe(true)
+
+  await answer($, reply, [final('d2', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  for (const one of heads) {
+    expect(toasts.at(-1)).toContain(one.title)
+    expect(toasts.at(-1)).toContain(`"${one.header}"`)
+  }
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(Object.keys(store.get(held) as object)).toHaveLength(2)
+  await ui.unmount()
+})
+
+test('F12 of #458: a press made while pickup reads the marks is not written over', async ($, on) => {
+  const files = new Map([[OWN, PAIR_FILE]])
+  const { store, fail } = world(on, files, { now: 'raiser' })
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  // A request with no mark (one that `follow` moved, or one of 0.16.0) is waiting
+  // to be sent. While pickup reads the store's marks, the owner brings another entry.
+  fail.keys = { nth: 2, run: () => ui.press({ key: `bring:${SECOND}` }) }
+  store.set('bring:raiser', { [`${OWN}|${D}`]: OLD_REQUEST })
+  await ui.press({ key: 'refresh' })
+
+  expect(Object.keys(store.get('bring:raiser') as object).sort()).toEqual(
+    [`${OWN}|${D}`, `${OWN}|${SECOND}`].sort(),
+  )
+  await ui.unmount()
+})
+
+test('F14 of #458: a request another session adds while a press replaces an earlier one is kept', async ($, on) => {
+  const files = new Map([[OWN, PAIR_FILE]])
+  const request = { kind: 'decision', title: 'Who merges', time: '2026-11-29 11:00' }
+  const other = { kind: 'decision', title: 'Second question', time: '2026-11-29 11:00' }
+  const { store, fail } = world(on, files, { now: 'other' }, {
+    'bring:held': { [`${OWN}|${D}`]: request },
+  })
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  // Between the press's reads of the store and its removal of the old request,
+  // another session adds a request to the same key.
+  fail.keys = {
+    nth: 2,
+    run: async () => {
+      store.set('bring:held', {
+        ...(store.get('bring:held') as object),
+        [`${OWN}|${SECOND}`]: other,
+      })
+    },
+  }
+  await ui.press({ key: `bring:${D}` })
+
+  expect(Object.keys((store.get('bring:held') ?? {}) as object)).toEqual([`${OWN}|${SECOND}`])
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+  await ui.unmount()
+})
+
+test('a header that only nearly matches stages nothing and says nothing, and the request stays open', async ($, on) => {
+  const { reply, ui, toasts, store, held } = await brought($, on, D)
+  const header = head('d1')
+  const before = toasts.length
+  for (const near of [header.replace(' ', ''), header.replace(' ', '-'), header.slice(0, -1)]) {
+    await answer($, reply, [final(near, D_LABELS)], {
+      result: { answers: { 'Which one?': '(a) The builder' } },
+    })
+  }
+  expect(toasts).toHaveLength(before)
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(store.has(held)).toBe(true)
   await ui.unmount()
 })
 
