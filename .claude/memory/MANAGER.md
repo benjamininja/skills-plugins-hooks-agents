@@ -19,8 +19,8 @@ types it again. One queue entry names this session (Waiting), re-keyed.
 Sizes of this block: 135 lines and 6980 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `cb69a32`
-(PR #458); CI on `main` there is green. The hand-over is recorded (issues/228
+`origin/main`, the main checkout and the live clone are level at `d09a87b`
+(PR #466). A merge waits for CI on `main`'s newest commit (#407). The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -43,13 +43,9 @@ one line before a merge or a closeout pull.
    planner's ruling (section N of the draft advisory); no detail goes on
    GitHub before the PR, and at the PR only what the code does now. At
    re-proof the manager runs the hook tests itself. Ben's word for the merge.
-4. **PR #466** (#404, the planner's text): its document review at `4aaeaa5` is
-   posted (pull/466 issuecomment-8069189345), and its advisories are mended at
-   `89a1e6f`. Its head is `0f6c5f0` since: `main` is in, one line of parking.md
-   (F18 of PR #458) and 0.9.17, the number PR #467 takes too, so whoever merges
-   second goes one higher. The exam's scores come from the planner's next
-   session (issues/404 issuecomment-8069358770). Then: read the changes since
-   `4aaeaa5`, the re-proof, Ben's word by button.
+4. **PR #466 is merged** at `d09a87b` (pull/466 issuecomment-8070155589). Left
+   of its closeout: the detached worktree exam-new, which the closeout script
+   refuses; its removal is asked of Ben.
 5. **#468** (low, by t468-alarm-grep) was dispatched on 2026-12-25 under the
    trial of #300: the alarm hook of a builder. Its review is full, low; Ben's
    word for the merge. After it is live, note on #400 the next builder past
@@ -87,7 +83,7 @@ one line before a merge or a closeout pull.
   bfa36028-b4ea-4b24-a7f4-4e3c8809121f. Each on `worktree-<its name>`.
 - No reviewer, no test run and no background command of this manager is running.
 
-Open PRs: #467, and the planner's #466. Worktrees of this manager: its state
+Open PRs: #467. Worktrees of this manager: its state
 branch and the two builders'. The last sweep was after PR #465: one branch on
 GitHub deleted, none loose.
 
@@ -129,6 +125,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-25: PR #466 merged at `d09a87b`, on Ben's word by button here
+  (pull/466 issuecomment-8070155589).
 - 2026-12-25: the go for #192, after #468, by button here (issues/192
   issuecomment-8069685814).
 - 2026-12-25: PR #453 merged at `ebdacbe` and PR #442 at `17e4031`, each on
