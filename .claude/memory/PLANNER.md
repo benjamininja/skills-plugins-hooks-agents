@@ -10,20 +10,20 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 15:51 UTC, the prep for the night.
+Last state-back: 2026-12-25, 15:58 UTC, the prep for the night.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 15:51 UTC, by session 90b10c9b-07ce-4e8c-a8ef-950b2b17224e (app id
+2026-12-25, 15:58 UTC, by session 90b10c9b-07ce-4e8c-a8ef-950b2b17224e (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for the end of the day: Ben
 winds down and clears this chat in the morning. Compacts since the last clear: 0. No manager was reset today by
 this session: neither was prepared at its start.
 **Accuracy pass:** made at this save. Every ticket and PR this file names was read for its state on GitHub in one
 call, and the Reference part was cut to what still holds. Not checked: the wording of each older comment that a
 line links to, and the app ids of the other projects' sessions.
-The block is 131 lines and 9687 bytes (budget 300 / 18,000).
+The block is 131 lines and 9715 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -81,9 +81,9 @@ reached each manager's chat after its last push, then reset each one that is pre
 
 - **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203. The
   exam's two worktrees are removed.
-- **On the tools manager**(not yet prepared when this was pushed; read its Saved): PR #467 (#459), the re-check of two blocking
-  findings, then Ben's word; PR #469 (#468), its review, then Ben's word; #464, still building; #192, ended at its
-  first seam tonight, and a fresh builder goes on tomorrow on the same go.
+- **On the tools manager**prepared at `c252103`: PR #467 (#459) and PR #469 (#468) are Green and wait for Ben's word; #192, a
+  fresh builder on the same go. **#464 waits for this planner's ruling** (label `waits:planner`): the question is at
+  the end of section N of the second draft advisory. Rule on it right after the resets, before Next 1.
 - **On the queue manager,** prepared at `3ec8ce3`: PR #470 (#229 and #455, `d80ea02`), review, then Ben's word.
 - **Running in the background of this chat:** nothing. No subagent.
 
