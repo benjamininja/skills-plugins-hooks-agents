@@ -17,7 +17,8 @@ the manager reads no further here and ends its turn with one line
 - **In the morning.** In its first turn after the owner has reset it, a
   planner resets each of its managers that is prepared and has work.
 - **During the day.** A planner resets a manager that sends it the line
-  of step 5 of the prep: prepared, with its pushed head. A planner that
+  of step 5 of the prep (`references/save.md`): prepared, with its pushed
+  head. A planner that
   is itself prepared still does this. It opens no other work.
 - **After the owner has ended the day** nothing is reset. The prepared
   sessions wait for the morning.

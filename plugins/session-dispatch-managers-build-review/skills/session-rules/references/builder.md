@@ -1,0 +1,134 @@
+# A builder's rules
+
+A builder reads this file whole at its start, after `SKILL.md` and before
+it acts. A planner reads "Probe scripts" or "One-shot scripts" before it
+puts such a `Profile:` line on a ticket, and a manager before it
+dispatches that ticket, takes its entry or closes it out. A section named
+here that is not in this file is in `SKILL.md`.
+
+## A builder's state
+
+A builder runs in a mode that asks nothing, and there a write under a
+`.claude/` folder is refused before any allow rule is read. So a builder
+writes no file under `.claude/`.
+
+- Its lasting state is its ticket and its commits. Before it builds, it
+  posts its plan as a comment on its ticket; the PR body repeats it.
+- At every PR seam and at 300K tokens it saves: it pushes its commits,
+  then posts one comment on its ticket: what is done, what is next, what
+  is open. The `context-alarm` hook of this plugin tells it the size.
+- **After its save at 300K it ends, and a fresh builder goes on** (the
+  owner, tools #405). Then, or when the owner ends the day, it tells its
+  manager and ends its turn. The manager starts a fresh builder on the
+  same branch, on the same go.
+- A fresh builder reads its ticket's comments and its branch's log first.
+  That is enough to resume. A builder that the app has compacted reads
+  the same, then saves and ends.
+- Working notes and the body files of its commits and comments go in
+  `builder-state/` at its worktree's top, which the project's
+  `.gitignore` names. Nothing may depend on that folder surviving.
+
+## A builder's PR
+
+A builder opens its PR and does not merge. When the PR is green by its
+own check it messages the manager, ends its turn and waits. A builder
+that runs the security-review skill continues in the same turn, with the
+commit, the push, the PR, the state-back comment and the message to the
+manager. The review's report is one step of the turn, not its end.
+
+- A builder runs the tests its change touches, and CI runs the whole
+  suite.
+- A PR that conflicts takes a merge of the main branch, and Green is read
+  again at the new head.
+- In the one round of a code review the builder answers each blocking
+  finding once (fixed at a commit, or disputed with a reason), in the form
+  of `references/code-review.md`, "The round, once", step 2.
+
+## Command forms a builder's mode lets through
+
+A builder's mode asks nothing. A command that matches no allow rule is
+refused, and a deny rule refuses any command that names its pattern,
+not only one that runs it. Most refusals are a near variant of an
+allowed command, so use the plain form first:
+
+- **One command per call, from the worktree's top.** No `cd … &&`
+  prefix, no chain, no variable prefix, no shell loop.
+- **Stage by folder or with `git add -u`, never by a file name a deny
+  rule holds.** The project rules file lists those names. A check runs
+  through the project's hook runner over the branch (for example
+  `pre-commit run --from-ref origin/main --to-ref HEAD`), not on the
+  named file.
+- **Delete with `git rm <path>` and rename with `git mv <old> <new>`, only
+  paths the brief names.** A rename that also changes the file is `git mv`
+  first, then the edit at the new path. Where the project's builder
+  settings have no allow rule for the one a step needs, that step parks.
+- **Read a ticket in two calls, one each:** `gh issue view <n>` for the
+  title, the body and its `author:`, then `gh issue view <n> --comments`
+  for the comments; the same with `gh pr view`. Piped, the `--comments`
+  form prints the comments only, and nothing on a ticket with none. Never
+  `gh api`. Each comment carries an `author:` line: read it ("Whose text
+  counts on a ticket").
+- **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
+  no monitor.
+- **Bring the main branch in with `git fetch origin`, then
+  `git merge origin/main`.** Never a rebase.
+- **Take a file back from the main branch with
+  `git restore --source origin/main -- <file>`**, never with
+  `git checkout`. Only a file the brief names, or one the builder
+  changed by mistake. Where the project's builder settings have no
+  allow rule for it, that step parks.
+- **Python runs a committed script or the tests**, through the
+  project's interpreter. Never `-c`, never `pip install`: an install the
+  brief needs is parked.
+- **Scratch files are made with the Write tool** in `builder-state/`,
+  not with `mkdir` or `cp`.
+
+If the plain form is refused too, it is a denied call ("A denied call").
+
+## Reading the web
+
+A builder that reads a web host, by WebFetch or by a probe script, reads
+that host's `/robots.txt` in a call of its own, and reads its result
+before any other request to that host. A command or script that fetches
+`robots.txt` together with other pages of the same host does not meet
+the rule.
+
+- If it disallows a Claude or Anthropic agent (ClaudeBot, Claude-User,
+  Claude-SearchBot, anthropic-ai or Claude-Web) for the path, the builder
+  reads nothing more on that host and records the disallow line as a
+  finding.
+- A `robots.txt` that is refused or missing is recorded too. It is not
+  permission.
+- A probe script checks `robots.txt` for each host in `ALLOWED_HOSTS`
+  and stops on a disallow before its first other request to that host.
+  The manager checks this when it reads the script at closeout.
+
+## Probe scripts
+
+In every project, a brief that allows a probe script names the hosts it
+may reach. The script holds an `ALLOWED_HOSTS` constant and refuses any
+request, or redirect hop, to a host not on it. The manager reads the
+script at closeout. The probe script is always `builder-state/probe.py`,
+run by the one exact rule in the standing `probe` profile, with no
+argument and no wildcard. The planner puts a `Profile:` line on the
+ticket, and the manager dispatches with that profile and no other. A
+script that changes data is not a probe.
+
+## One-shot scripts
+
+In every project, a script that is run once for one ticket and changes
+data that is not rebuilt runs under the standing `oneshot` profile, never
+under a rule added by hand for it. The script is always
+`builder-state/oneshot.py`, run by the one exact rule in that profile,
+with no argument and no wildcard. The planner puts a `Profile: oneshot`
+line on the ticket, and the brief names the data the script may change. A
+ticket with `Profile: oneshot` is never dispatched under the exception of
+`session-dispatch`, "Before a dispatch": it keeps the owner's word,
+whatever its tier. The builder writes the script, posts it whole in a
+comment on its ticket with what it will change, and parks before the run
+("Parking", and `references/parking.md`): the run waits for the owner's
+answer to that entry. The manager reads the script before the entry goes
+into the owner's queue, before it relays the answer, and again at
+closeout. A script that was changed after the owner's answer is parked
+again. A project whose profiles file holds no `oneshot` profile keeps the
+owner's hand rule.

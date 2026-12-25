@@ -45,13 +45,29 @@ them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then
 `git show origin/state/central-builder-manager:.claude/memory/MANAGER.md`;
-the owner's queue file. Then run the open issue list, the open PR list and
-`claude agents --json`. Act on the state file's Next list. The state
+the owner's queue file. Then run the list of issues that changed since your
+state file's Saved time (`gh issue list --search "updated:>=<time>"`), the
+open PR list and `claude agents --json`. Act on the state file's Next list. The state
 file's Reference part is read when a step needs it.
 
 After a compact the session reads its state file's Current block first,
 before it acts, then the short list in `session-rules`, "After a
 compact, not a clear".
+
+## Before a step
+
+The skill's text for one step is in a file under its `references/`. Read
+it right before the step, if you have not read it since your last clear or
+compact:
+
+- in your first turn after a reset: `reset.md`;
+- before a dispatch: `ticket.md`;
+- before you start a reviewer, or answer or rule on findings:
+  `code-review.md`;
+- before a re-proof, a merge or a merge question: `merge.md`;
+- before you write or remove a queue entry, relay an answer, or take an
+  answer or a comment from the pane: `parking.md`;
+- at the size alarm, and before every other save: `save.md`.
 
 ## What you answer for
 

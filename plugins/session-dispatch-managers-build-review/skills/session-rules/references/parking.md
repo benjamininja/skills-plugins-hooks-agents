@@ -135,8 +135,8 @@ queue itself.
 
 **Bring to chat.** The pane's `Bring to chat` button sends an entry to
 the chat of the session its `Session:` line names, and to the planner
-registered for the queue (`/owner role planner`, typed in the planner's
-chat; it is typed again after a `/clear`) when the entry names no
+registered for the queue (the session that claimed the planner role by
+its start line) when the entry names no
 session or the pane draws that session as stopped or closed. A named
 session the pane does not draw counts as running: the request waits for
 it, and the pane says so until that session has picked it up. Only the
