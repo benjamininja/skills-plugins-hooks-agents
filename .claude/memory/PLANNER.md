@@ -10,33 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 14:48 UTC, the prep for a clear.
+Last state-back: 2026-12-25, about 15:20 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 14:48 UTC, by session d4bc82cb-3dc5-45f3-b7b9-cd202fee35d9 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for its clear, at about 305,000
-tokens. Compacts since the last clear: 0. tools-owner-queue-manager was reset by this planner at about
-14:50 UTC. Read again today: items 1 to 4 and 11,
-Waiting, and what was decided today; the rest on 2026-12-24. The block is 148 lines and 10912 bytes (budget
-300 / 18,000).
+2026-12-25, about 15:20 UTC, by session 77df2dcf-4967-4417-be7e-f32765fe01f8 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts
+since the last clear: 0. Both managers were reset before this start and are at work; none was reset in it.
+Read again today: items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The
+block was 148 lines and 10912 bytes at the last trim (budget 300 / 18,000).
 
 ### Next
 
 **The primary task is item 1** (Ben asked for it on 2026-12-25; #405 issuecomment-8066920098).
 
-0. **First, a ruling that a builder waits for:** #464, one existing test against step 2 of its brief. The question
-   is private: the draft advisory, section N, where tools-builder-manager was asked to put it; if it is not there,
-   ask that manager. Answer there or by message, never in public. The builder holds its push.
 1. **#404's text PR, "Competence first", is PR #466** (`4aaeaa5`), the focal point of the tools side (Ben, #405).
-   What is in it and what to look at: #404, the comment "the draft is mended"; the PR's body. **Next, in this order:**
-   (a) answer the document review's blocking findings, once each (tools-builder-manager starts it and rules);
-   (b) work out what the exam costs (30 fresh sessions and the scoring; the private note, item 6, names its place;
-   pin the new side to the head after the review) and tell Ben before it starts; (c) the exam; (d) Ben's merge
-   word, in the manager's chat. `plugin.json` also goes to 0.9.16 in PR #462: whoever merges second goes one
-   higher. After the merge: #460 off hold, one line to the other two planners (their role files send a builder to
+   What is in it and what to look at: #404, the comment "the draft is mended"; the PR's body. **Next, in this order:** (a) done: the document
+   review had no blocking finding, and its six advisories are mended at `89a1e6f` (pull/466
+   issuecomment-8069266654); (b) the exam's cost, from one pilot session, goes to Ben by button; (c) the exam,
+   by the script that the private note, item 6, describes, in the detached worktrees `exam-old` (`a0f5288`) and
+   `exam-new` (`89a1e6f`), both removed after it; (d) Ben's merge word, in the manager's chat. PR #462 merges
+   first, then this one takes `main` in and `plugin.json` goes one higher. After the merge: #460 off hold, one line to the other two planners (their role files send a builder to
    `references/builder.md`). Work in the worktree `competence-404` by path, never by `cd`.
 2. **#443, part two's brief** (the role fix itself rides first in the brief of #229 with #455, by Ben's button:
    issues/443 issuecomment-8068908711): F11 as decided (issuecomment-8067226317), what is left of F3 to F5 (pull/450
@@ -94,13 +90,12 @@ Waiting, and what was decided today; the rest on 2026-12-24. The block is 148 li
 ### Waiting
 
 - **On Ben:** nothing from this planner. The merge words come from the managers.
-- **On the tools manager:** #459 (the save script) and #464 (the hook's small change; its brief is section N of the
-  draft advisory, and #461 rides along), both medium on Ben's go of today, and #463 (low, `usage.py`, due before
-  2027-01-04). PR #462 (#203) waits for the dynasty planner's read and Ben's word.
+- **On the tools manager:** #459 (the save script) and #464 (the hook's small change, with #461; its question on
+  one test is ruled, in the draft advisory, section N), both medium on Ben's go of today; #463, now PR #465
+  (low, due before 2027-01-04); and PR #462 (#203), read by both planners with no breach, for Ben's word.
 - **On the queue manager:** #411 (PR #458, ruled: a header of its own for each request, pull/458
   issuecomment-8068813618; no second read if it is built so), then #229 with #455 on one brief, the role fix of
   #443 first in it (issues/455 issuecomment-8067690809, issuecomment-8067884588).
-- **On the tools manager, for this planner:** the document review of PR #466.
 - No subagent of this planner is running.
 
 ### Peers
