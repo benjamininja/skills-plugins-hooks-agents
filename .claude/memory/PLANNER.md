@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, about 15:20 UTC, at work.
+Last state-back: 2026-12-25, about 15:25 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-25, about 15:20 UTC, by session 77df2dcf-4967-4417-be7e-f32765fe01f8 (app id
+2026-12-25, about 15:25 UTC, by session 77df2dcf-4967-4417-be7e-f32765fe01f8 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts
 since the last clear: 0. Both managers were reset before this start and are at work; none was reset in it.
 Read again today: items 1 to 4 and 11, Waiting, and what was decided today; the rest on 2026-12-24. The
@@ -29,22 +29,23 @@ block was 148 lines and 10912 bytes at the last trim (budget 300 / 18,000).
 1. **#404's text PR, "Competence first", is PR #466** (`4aaeaa5`), the focal point of the tools side (Ben, #405).
    What is in it and what to look at: #404, the comment "the draft is mended"; the PR's body. **Next, in this order:** (a) done: the document
    review had no blocking finding, and its six advisories are mended at `89a1e6f` (pull/466
-   issuecomment-8069266654); (b) the exam's cost, from one pilot session, goes to Ben by button; (c) the exam,
-   by the script that the private note, item 6, describes, in the detached worktrees `exam-old` (`a0f5288`) and
-   `exam-new` (`89a1e6f`), both removed after it; (d) Ben's merge word, in the manager's chat. PR #462 merges
+   issuecomment-8069266654); (b) done: Ben's go for all three roles
+   (issues/404 issuecomment-8069358770); (c) **the exam runs** in the background of this session since about
+   15:01 UTC: 30 sessions, then the blind scoring (two scorers), then the hold rules of the private note, item 6.
+   The script and its answers are in this session's scratchpad. The detached worktrees `exam-old` (`a0f5288`) and
+   `exam-new` (`89a1e6f`) go after it. Scores go on #404 and to tools-builder-manager, which waits for them; (d) Ben's merge word, in the manager's chat. PR #462 merges
    first, then this one takes `main` in and `plugin.json` goes one higher. After the merge: #460 off hold, one line to the other two planners (their role files send a builder to
    `references/builder.md`). Work in the worktree `competence-404` by path, never by `cd`.
 2. **#443, part two's brief** (the role fix itself rides first in the brief of #229 with #455, by Ben's button:
    issues/443 issuecomment-8068908711): F11 as decided (issuecomment-8067226317), what is left of F3 to F5 (pull/450
    issuecomment-8045444727), and lines 130 to 132 of ADR-0021.
-3. **The brief of #192.** #203's PR #462 is read, no breach. Ben's order is #203, #192, #191 (#433
-   issuecomment-8035614730). #192's first step needs `code.claude.com`, which the builders' settings do not
-   allow: the planner reads those pages and puts the matching rules in the brief. #192 and #191 cite ADR-0018
-   and take #190's leftovers (issues/190 issuecomment-7244329463).
+3. **#192's brief is posted** (issues/192 issuecomment-8069437387) and waits for Ben's go in the manager's chat.
+   Next here: #191 (high), after #192 (Ben's order, #433 issuecomment-8035614730). It cites ADR-0018 and takes
+   #190's leftovers (issues/190 issuecomment-7244329463).
 4. **#460** (low, held): the alarm's lines name the save file. Take the hold off when item 1's PR has merged.
-5. **#400, two rulings:** what the builder half still needs, with a hook cancelled at a builder's start
-   (issuecomment-8044052298), and why 7 of 122 sessions past the limit got no alarm (#405
-   issuecomment-8042657727).
+5. **#468** (low, not held): a builder with a message from its manager gets no size alarm. The brief is in its body;
+   the tools manager has it and puts it ahead of #192. #400's points are ruled (issues/400
+   issuecomment-8069527715); #400 closes when a builder past 300,000 tokens got its text after that merge.
 6. **#427, the daily routine:** the end-of-day pass (issuecomment-8044727734, and in dynasty's words
    issuecomment-8044758824), Ben's daily review of what
    each role reads at its start (issuecomment-8037100247), the planner's "Good morning" sequence with the
@@ -90,13 +91,13 @@ block was 148 lines and 10912 bytes at the last trim (budget 300 / 18,000).
 ### Waiting
 
 - **On Ben:** nothing from this planner. The merge words come from the managers.
-- **On the tools manager:** #459 (the save script) and #464 (the hook's small change, with #461; its question on
-  one test is ruled, in the draft advisory, section N), both medium on Ben's go of today; #463, now PR #465
-  (low, due before 2027-01-04); and PR #462 (#203), read by both planners with no breach, for Ben's word.
+- **On the tools manager:** #459 (the save script; PR #467, two review passes) and #464 (the hook's small change,
+  with #461; its question on one test is ruled, in the draft advisory, section N); #463, now PR #465 (low, due
+  before 2027-01-04); PR #462 (#203), read by both planners with no breach, for Ben's word; #468, then #192.
 - **On the queue manager:** #411 (PR #458, ruled: a header of its own for each request, pull/458
   issuecomment-8068813618; no second read if it is built so), then #229 with #455 on one brief, the role fix of
   #443 first in it (issues/455 issuecomment-8067690809, issuecomment-8067884588).
-- No subagent of this planner is running.
+- **Running here:** the exam of #404, until its 30 answer files are written. No subagent.
 
 ### Peers
 
@@ -152,6 +153,7 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   with four gaps, and both planners told (#427 issuecomment-8068486761).
 - 2026-12-25, Ben by button: the label `waits:planner`; the role fix of #443 in the pane PR; go for #459; go for the
   hook's small change, #464 (issues/456, #443 and #459, their last comments; #464's body).
+- 2026-12-25, Ben by button: the exam for #404 with all three roles (issues/404 issuecomment-8069358770).
 - 2026-12-25, the planner: a header of its own for each Bring to chat request (pull/458 issuecomment-8068813618);
   the last run of state saves counts the whole prep (#463).
 
