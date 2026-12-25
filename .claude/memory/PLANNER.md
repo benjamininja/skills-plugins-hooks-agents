@@ -20,9 +20,11 @@ Last state-back: 2026-12-25, in the morning, at the first work of the day.
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Ben
 reset this planner and both tools managers himself this morning; no reset was made by the planner.
 Compacts since the last clear: 0. The last accuracy pass over the whole block was made on 2026-12-24.
-Since then only the items that moved were read again. The block is 128 lines and 9196 bytes (budget 300 / 18,000).
+Since then only the items that moved were read again. The block is 132 lines and 9438 bytes (budget 300 / 18,000).
 
 ### Next
+
+**The primary task is item 1** (Ben asked for it on 2026-12-25; #405 issuecomment-8066920098).
 
 1. **#404's text PR, "Competence first".** #405 is the tools side's focal point (Ben) and is decided
    (#405 issuecomment-8044464758). The plan gate has passed (#404 issuecomment-8044465270). All that
@@ -88,7 +90,8 @@ Since then only the items that moved were read again. The block is 128 lines and
 
 - **On Ben:** nothing of this planner. The merge words on PR #453 and PR #442 come from the tools manager,
   the second when its re-check and re-proof are done.
-- **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`. **On the queue manager:** #411.
+- **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`; and #454 (medium, `tools/usage.py`),
+  with Ben's go of 2026-12-25 (issues/454 issuecomment-8066918298), to be dispatched. **On the queue manager:** #411.
 - **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`.
 
 ### Peers
@@ -108,8 +111,8 @@ across a clear; the other managers are in the app's session list.
 - **From 2026-12-26:** the count that the private note names.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
-- **Before 2027-01-04:** a ticket for `tools/usage.py`: the right weights, and a split into start-up, work
-  and wind-down (#405 issuecomment-8042783398). Without it the counts below can't be compared.
+- **Before 2027-01-04:** #454 merged (`tools/usage.py`: the weights and the split). Without it the counts below
+  can't be compared.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
   count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405
   issuecomment-8036603942); the trial of #300 with Ben's button (its list: issues/436
@@ -138,6 +141,7 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-24, the planner: #258 and #264 are closed, #447 is low, #448 is medium and held.
 - 2026-12-25, Ben, typed: the managers' reset belongs to the planner's "Good morning" sequence (#427
   issuecomment-8066694692).
+- 2026-12-25, Ben by button: a builder for #454 today (issues/454 issuecomment-8066918298).
 - 2026-12-25, the planner: #411 goes ahead of the rest of #443 (#407 issuecomment-8066704370).
 
 ## Reference
