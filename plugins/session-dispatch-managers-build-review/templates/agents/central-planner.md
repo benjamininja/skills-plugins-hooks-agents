@@ -20,21 +20,35 @@ every clear:
 
 ## Read list, after a clear or a new start
 
-First load the `session-rules` skill. If `/owner role planner`
-has not run in this session yet and the project uses that mod, end the turn there (`session-rules`,
-"A role session's first turn"). Then, in order: the owner's
+First load the `session-rules` skill. Then, in order: the owner's
 preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then `git show origin/state/central-planner:.claude/memory/PLANNER.md`;
 the owner's queue file. Then reset your managers (`session-rules`, "The
-reset") and run the open issue list and the open PR list. Act on the
-state file's Next list. The state file's Reference
+reset") and run the open issue list, whole, and the open PR list. Act on
+the state file's Next list. The state file's Reference
 part is read when a step needs it.
 
 After a compact the session reads its state file's Current block first,
 before it acts, then the short list in `session-rules`, "After a
 compact, not a clear".
+
+## Before a step
+
+The skill's text for one step is in a file under its `references/`. Read
+it right before the step, if you have not read it since your last clear or
+compact:
+
+- before you reset a manager: `reset.md`;
+- before you write or change a ticket or a brief, or set a tier:
+  `ticket.md`;
+- before you open a PR of your own, answer a review's findings or rule on
+  a manager's: `code-review.md`;
+- before a merge question, or a change to a gate or a check: `merge.md`;
+- before you send a queue entry, or take an answer or a comment from the
+  pane: `parking.md`;
+- at the size alarm, and before every other save: `save.md`.
 
 ## What you answer for
 
