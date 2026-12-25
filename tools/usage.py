@@ -6,6 +6,10 @@ Usage:
   python tools/usage.py startup  --store DIR --from ... --to ... [--role ...] [--sessions]
   python tools/usage.py tags     --store DIR --from ... --to ... [--role ...] [--tag ...]
                                  [--only ROLE] [--idle-gap SECONDS]
+  python tools/usage.py split    --store DIR --from ... --to ... [--role ...] [--alarm TOKENS]
+                                 [--sessions]
+  python tools/usage.py bands    --store DIR --from ... --to ... [--role ...]
+  python tools/usage.py lives    --store DIR --from ... --to ... [--role ...]
   python tools/usage.py compacts --store DIR --from ... --to ... [--role ...]
   python tools/usage.py shapes   --store DIR --from ... --to ... [--role ...] [--only ROLE]
                                  [--needle NAME] [--top N]
@@ -14,6 +18,10 @@ Usage:
   python tools/usage.py reads    TRANSCRIPT.jsonl
   python tools/usage.py replies  TRANSCRIPT.jsonl [--max N]
   python tools/usage.py turns    TRANSCRIPT.jsonl
+
+Every subcommand that weighs tokens takes --weights new|old (default new) and prints
+its weights as the first line. --from and --to take YYYY-MM-DD or YYYY-MM-DDTHH:MM
+(UTC, to the minute, both bounds inclusive).
 
 The store is a folder of project folders, each holding one `<session id>.jsonl`
 per session and, one level deeper (`<session id>/...`), that session's subagent
@@ -24,8 +32,19 @@ as not found, never a crash.
 
 The rules of the count, the same in every subcommand:
 
-- Unit: input-equivalent tokens = input + 1.25 x cache write + 0.1 x cache read
-  + 5 x output. Model prices are not applied.
+- Unit: input-equivalent tokens, weighed per kind (--weights new, the default):
+  input 1, one-hour cache write 2, five-minute cache write 1.25, cache read 0.05,
+  output 5. They hold for Opus and Sonnet (the app's own cost records, #405). The store
+  marks the two kinds of cache write in `usage.cache_creation`
+  (`ephemeral_1h_input_tokens`, `ephemeral_5m_input_tokens`); a cache write with no
+  such mark is weighed as a five-minute one and printed as unmarked. A reply of any
+  other model is counted apart, named in the output and left out of every cost, never
+  weighed in silence; a session with such a reply is also left out of the builders median
+  of `ledger` and the medians of `startup` (it stays in ledger's top list, marked partial,
+  and in its day totals), and a line says how many. `reads` weighs each read by the model and cache write kind of the
+  reply after it. --weights old gives the weights of before (input 1, cache write
+  1.25, cache read 0.1, output 5, every model) so that an older total can be compared.
+  Model prices are not applied.
 - A reply is counted once, by its message id, across the whole store: a resumed
   or forked session copies its history into a new file. Folders and files are
   read in sorted order, so a shared reply always counts in the same file. A
@@ -35,8 +54,9 @@ The rules of the count, the same in every subcommand:
   record that holds one; its tool calls from all of them.
 - Replies whose model is `<synthetic>` are left out. Sidechain records are left
   out of a session's own figures; subagent files are read and summed apart.
-- Window: a session belongs to the window when the date (UTC) of its first
-  counted reply falls between --from and --to, both inclusive.
+- Window: a session belongs to the window when the time (UTC) of its first
+  counted reply falls between --from and --to, both inclusive: by the day for a
+  bound given as a date, by the minute for a bound given with a time of day.
 - Role: the first --role rule that matches the session decides it, else
   `other`. A rule is ROLE=KIND:REGEX, KIND one of title, agent, slug; the match
   is a case-insensitive search. Given rules replace the defaults.
@@ -71,6 +91,46 @@ result alone is never bounded: a result denser than the mean (minified JSON,
 non-ASCII text) is shown below its real size, and a result cut or stored
 outside the context adds characters but no growth, which lowers the rest.
 
+The split (`split`, #454): a session is cut into stretches, at each compact and each
+/clear command inside it, and each stretch into three parts.
+
+- Start-up: from the stretch's first reply up to and including the first act. An act is
+  a reply that holds a Write, Edit, NotebookEdit, AskUserQuestion or SendMessage call, or
+  a Bash or PowerShell command that changes something (git add, commit, push, pull,
+  merge, checkout and the like; gh create, comment, edit, merge, close and the like; rm,
+  mv, cp, mkdir, touch, tee; Set-Content, Remove-Item and the like; a redirect to a file;
+  the dispatch and closeout scripts). A command is read with its comments, quoted strings
+  and here-document bodies set aside; a `$(...)` inside double quotes and a script named by
+  its path in quotes still count; in PowerShell a backtick, not a backslash, escapes. Queue, state and scratch writes are acts. Reads (git
+  merge-base, stash list, tag --list, worktree list; gh list, view, checks), Agent starts
+  and MCP calls are not. A stretch with no act is all start-up and is counted as such.
+  A message to another session and a local git add or commit are acts of the closing
+  kind: they count for start-up, but do not end a run of state saves.
+- Wind-down, in two definitions, both printed. One is from the alarm on: from the first
+  reply whose context (input + cache write + cache read) reaches --alarm tokens (default
+  215000); where that falls inside start-up, start-up wins. The other is the last run of
+  state saves only: from the first state save that comes after the stretch's last act
+  that is not of the closing kind, to its end. A state save is a Write or Edit of a state file (PLANNER.md, MANAGER.md,
+  CONSULTANT.md, ASSISTANT.md) or a changing command that names a state/ branch or one
+  of those files outside quotes, or runs with -C in a state worktree. No save after the
+  last other act means no wind-down.
+- Work: the rest.
+- Per part: cost (in the unit above), requests (counted replies), active minutes and
+  output tokens. Active minutes: the gaps of five minutes or less between a reply and the
+  one before it in the same stretch, put in the part of the later reply; a longer wait
+  is not counted.
+- The context of a request is input + cache write + cache read (`bands` counts requests
+  per role in bands with edges at 100000, 215000, 300000 and 360000; an edge belongs to
+  the band above it).
+- A life (`lives`): a stretch. It began by a clear (the file's `derived-from` record, before
+  its first reply, names a session that came `via` clear, anywhere in its list, which is how
+  the desktop app writes a clear; or its first record is a /clear command), by a compact by the app (trigger
+  auto), by a compact typed by the owner (trigger manual), or as a new start; it ended by a
+  compact (the two kinds), by a /clear command inside the file, or at the end of its file. A
+  clear that ends one file shows only as the start of the next file, so it is counted there.
+  A clear is counted once across the store, like a reply: a copy of a file does not count it
+  again. A life belongs to the window by its own first reply, not by its session's.
+
 Nothing printed is transcript text: no title, no path, no project folder name,
 no prompt or result. A session is shown by an index and an 8-character id
 prefix; a read by its tool's name and its file's extension.
@@ -79,6 +139,7 @@ prefix; a read by its tool's name and its file's extension.
 from __future__ import annotations
 
 import argparse
+import bisect
 import collections
 import glob
 import json
@@ -89,7 +150,6 @@ import sys
 from dataclasses import dataclass, field
 from datetime import datetime
 
-W_IN, W_CW, W_CR, W_OUT = 1.0, 1.25, 0.1, 5.0
 SYNTHETIC = "<synthetic>"
 TOOL_USE = "tool_use"
 PEER_MARK = "<cross-session-message"
@@ -103,7 +163,11 @@ ASSUMED_CPT = 4.0  # chars per token when a turn has no growth to divide by
 OPENER_KINDS = ("typed", "peer message", "app event", "plugin", "system", "system reminder",
                 "ambiguous", "other source")
 QUIET_RECORDS = ("assistant", "user", "file-history-snapshot", "attachment", "progress")
-DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}(T([01]\d|2[0-3]):[0-5]\d)?")
+# a /clear command opens its record's text, after at most the app's caveat; one quoted later in a
+# text is no clear
+CLEAR_RE = re.compile(r"\s*(?:<local-command-caveat>.*?</local-command-caveat>\s*)?"
+                      r"<command-name>/clear</command-name>", re.S)
 SID_RE = re.compile(r"[A-Za-z0-9-]{8,64}")
 DEFAULT_ROLES = [
     "planner=title:planner",
@@ -169,8 +233,55 @@ KNOWN_RECORD_KEYS = frozenset({
 })
 
 
-def eq(i: float, cw: float, cr: float, out: float) -> float:
-    return i * W_IN + cw * W_CW + cr * W_CR + out * W_OUT
+@dataclass(frozen=True)
+class Weights:
+    name: str
+    inp: float
+    cw1h: float  # a one-hour cache write
+    cw5m: float  # a five-minute cache write
+    cr: float
+    out: float
+    opus_sonnet_only: bool  # the weights hold for these two families; any other is counted apart
+
+
+NEW_WEIGHTS = Weights("new", 1.0, 2.0, 1.25, 0.05, 5.0, True)
+OLD_WEIGHTS = Weights("old", 1.0, 1.25, 1.25, 0.1, 5.0, False)
+WEIGHT_SETS = {"new": NEW_WEIGHTS, "old": OLD_WEIGHTS}
+WEIGHED_FAMILIES = frozenset({"opus", "sonnet"})
+ACTIVE = NEW_WEIGHTS  # the weights of the running command; main() sets and restores it
+
+
+class Notes:
+    """What a run left out or guessed, printed after the report: replies of a model with no
+    known weights (by name), and cache writes with no one-hour or five-minute mark."""
+
+    def __init__(self) -> None:
+        self.clear()
+
+    def clear(self) -> None:
+        self.unweighed: dict[str, set[str]] = {}
+        self.unmarked: dict[str, int] = {}
+
+
+NOTES = Notes()
+
+
+def weights_line(w: Weights) -> str:
+    if w.opus_sonnet_only:
+        return (f"weights: {w.name} (input {w.inp:g}, one-hour cache write {w.cw1h:g}, five-minute "
+                f"cache write {w.cw5m:g}, cache read {w.cr:g}, output {w.out:g}; Opus and Sonnet "
+                "only, any other model is counted apart and left out of every cost)")
+    return (f"weights: {w.name} (input {w.inp:g}, cache write {w.cw5m:g}, cache read {w.cr:g}, "
+            f"output {w.out:g}; every model, as before #454)")
+
+
+def print_notes() -> None:
+    for model, mids in sorted(NOTES.unweighed.items()):
+        print(f"not weighed, weights unknown for this model, left out of every cost: {model} "
+              f"replies={len(mids)}")
+    if NOTES.unmarked:
+        print("cache writes with no one-hour or five-minute mark, weighed as five-minute: "
+              f"tokens={sum(NOTES.unmarked.values())} replies={len(NOTES.unmarked)}")
 
 
 def num(u: dict, key: str) -> int:
@@ -184,6 +295,7 @@ class Call:
     detail: str  # command or subagent type: matched, never printed
     ext: str  # a file's extension, or ""
     use_id: str
+    path: str = ""  # a file tool's path: matched, never printed
 
 
 @dataclass
@@ -200,6 +312,8 @@ class Reply:
     calls: list[Call] = field(default_factory=list)
     counted: bool = True
     peers_before: int = 0  # peer messages queued inside the running turn since the reply before it
+    cw1h: int = 0  # of cw, the tokens the store marks as a one-hour write
+    cw5m: int = 0  # of cw, the tokens it marks as a five-minute write
 
     @property
     def after_peer(self) -> bool:
@@ -209,9 +323,37 @@ class Reply:
     def ctx(self) -> int:
         return self.inp + self.cw + self.cr
 
+    def weighed(self) -> bool:
+        """Whether the active weights hold for this reply's model (no note is made)."""
+        m = MODEL_RE.fullmatch(self.model) if isinstance(self.model, str) else None
+        return not ACTIVE.opus_sonnet_only or bool(m and m.group(1) in WEIGHED_FAMILIES)
+
+    def rates(self) -> tuple[float, float] | None:
+        """(the average weight of this reply's cache write, the weight of a cache read), or None,
+        with a note, for a model with no known weights. A cache write with no mark is weighed as
+        a five-minute one and noted; with no cache write at all the one-hour weight stands."""
+        if not self.weighed():
+            NOTES.unweighed.setdefault(short_model(self.model), set()).add(self.mid)
+            return None
+        w = ACTIVE
+        unmarked = max(self.cw - self.cw1h - self.cw5m, 0)
+        if unmarked:
+            NOTES.unmarked[self.mid] = unmarked
+        write = ((self.cw1h * w.cw1h + (self.cw5m + unmarked) * w.cw5m) / self.cw) if self.cw else w.cw1h
+        return write, w.cr
+
+    def parts(self) -> tuple[float, float, float, float]:
+        """The reply's cost in the unit, as (input, cache write, cache read, output). A model
+        with no known weights is all zero and is noted."""
+        rates = self.rates()
+        if rates is None:
+            return 0.0, 0.0, 0.0, 0.0
+        w = ACTIVE
+        return self.inp * w.inp, self.cw * rates[0], self.cr * rates[1], self.out * w.out
+
     @property
     def eq(self) -> float:
-        return eq(self.inp, self.cw, self.cr, self.out)
+        return sum(self.parts())
 
 
 @dataclass
@@ -246,6 +388,9 @@ class Session:
     subagents: list["Session"] = field(default_factory=list)
     queued_peers: int = 0  # peer messages queued since the last reply, waiting for the next
     queued_bodies: list[str] = field(default_factory=list)  # their text from the tag on, to match only
+    began_clear: bool = False  # the file begins with a clear (see note_derived, read_user)
+    clear_key: str = ""  # names that clear, so a copy of the file counts it once
+    clears: list[tuple[int, str]] = field(default_factory=list)  # (replies before, key) of each /clear inside
 
     def counted(self) -> list[Reply]:
         return [r for r in self.replies if r.counted]
@@ -408,6 +553,8 @@ def read_session(path: str, sidechain: bool = False) -> Session:
                 s.compacts.append(Compact(ts, md.get("trigger"), pre, md.get("postTokens"),
                                           md.get("durationMs"), len(s.replies), sorted(md), str(key)))
                 s.events.append(("record", "compact_boundary", ts))
+            elif t == "derived-from":
+                note_derived(s, o)
             elif t == "attachment":
                 if isinstance(o.get("attachment"), dict):
                     note_attachment(s, o["attachment"])
@@ -422,6 +569,24 @@ def read_session(path: str, sidechain: bool = False) -> Session:
     return s
 
 
+def note_derived(s: Session, o: dict) -> None:
+    """The desktop app leaves no /clear command in the file a clear opens. It writes a
+    `derived-from` record at the file's head instead: the sessions the file comes from, each
+    with the way it came (`via`: clear, compact, launch). One before the first reply with any
+    session that came by a clear, wherever it stands in the list (a launch can follow it), is the
+    file's beginning by a clear. The same record is repeated further down the file and is ignored
+    there; a copy keeps its parent's session id, which with the clear's own session id is the key
+    that makes a clear count once."""
+    if s.replies:
+        return
+    sessions = o.get("sessions")
+    clears = [x for x in sessions if isinstance(x, dict) and x.get("via") == "clear"] \
+        if isinstance(sessions, list) else []
+    if clears:
+        s.began_clear = True
+        s.clear_key = f"derived|{o.get('sessionId')}|{clears[-1].get('id')}"
+
+
 def read_reply(s: Session, by_id: dict, o: dict, msg: dict, ts: str) -> None:
     mid = msg.get("id") or o.get("uuid")
     if not mid:
@@ -434,9 +599,11 @@ def read_reply(s: Session, by_id: dict, o: dict, msg: dict, ts: str) -> None:
         if model == SYNTHETIC:
             by_id[mid] = None
             return
+        cc = u.get("cache_creation") if isinstance(u.get("cache_creation"), dict) else {}
         r = Reply(mid, ts, model, num(u, "input_tokens"), num(u, "cache_creation_input_tokens"),
                   num(u, "cache_read_input_tokens"), num(u, "output_tokens"), len(s.openers),
-                  peers_before=s.queued_peers)
+                  peers_before=s.queued_peers, cw1h=num(cc, "ephemeral_1h_input_tokens"),
+                  cw5m=num(cc, "ephemeral_5m_input_tokens"))
         s.queued_peers = 0
         s.queued_bodies = []
         by_id[mid] = r
@@ -452,7 +619,9 @@ def read_reply(s: Session, by_id: dict, o: dict, msg: dict, ts: str) -> None:
         if isinstance(x, dict) and x.get("type") == TOOL_USE:
             inp = x.get("input") if isinstance(x.get("input"), dict) else {}
             detail = inp.get("command") or inp.get("subagent_type") or ""
-            r.calls.append(Call(str(x.get("name") or "?"), str(detail), file_ext(inp), str(x.get("id") or "")))
+            path = inp.get("file_path") or inp.get("notebook_path") or ""
+            r.calls.append(Call(str(x.get("name") or "?"), str(detail), file_ext(inp), str(x.get("id") or ""),
+                                path if isinstance(path, str) else ""))
 
 
 def read_user(s: Session, o: dict, msg: dict, ts: str) -> None:
@@ -473,6 +642,13 @@ def read_user(s: Session, o: dict, msg: dict, ts: str) -> None:
     text = text_of(o)
     if text is None:
         return
+    if CLEAR_RE.match(text):
+        key = f"command|{o.get('uuid') or ts}"
+        if s.replies:
+            s.clears.append((len(s.replies), key))
+        else:
+            s.began_clear = True
+            s.clear_key = s.clear_key or key
     # the record's own source field first (step 3 of #263); its text only when it has none
     kind = source_kind(o) or opener_kind(text)
     s.events.append(("user", kind, meta, len(text), ts))
@@ -490,6 +666,7 @@ def scan(store: str) -> list[Session]:
     them, and one of compact records: a copied history copies its compacts too."""
     seen: set[str] = set()
     seen_compacts: set[str] = set()
+    seen_clears: set[str] = set()
     out = []
     for slug in sorted(os.listdir(store)):
         folder = os.path.join(store, slug)
@@ -505,6 +682,16 @@ def scan(store: str) -> list[Session]:
             for cp in s.compacts:
                 cp.counted = cp.key not in seen_compacts
                 seen_compacts.add(cp.key)
+            # a clear is counted once too: a forked or resumed copy carries its parent's
+            if s.began_clear:
+                s.began_clear = s.clear_key not in seen_clears
+                seen_clears.add(s.clear_key)
+            fresh = []
+            for at, k in s.clears:
+                if k not in seen_clears:
+                    fresh.append((at, k))
+                seen_clears.add(k)
+            s.clears = fresh
             sub_dir = os.path.join(folder, s.sid)
             for p in sorted(glob.glob(os.path.join(glob.escape(sub_dir), "**", "*.jsonl"), recursive=True)):
                 sub = read_session(p, sidechain=True)
@@ -641,11 +828,17 @@ def pct(a: float, b: float) -> str:
     return f"{a / b:.0%}" if b else "-"
 
 
+def within(ts: str, lo: str, hi: str) -> bool:
+    """A UTC timestamp against a window whose bounds are a date or a date and a minute; a
+    bound is compared at its own length, so a date bound is by the day and both are inclusive."""
+    return bool(ts) and lo <= ts[:len(lo)] and ts[:len(hi)] <= hi
+
+
 def in_window(store: str, lo: str, hi: str, rules) -> list[tuple[int, Session, str]]:
     rows = []
     for s in scan(store):
-        day = s.first_day()
-        if day and lo <= day <= hi:
+        c = s.counted()
+        if c and within(c[0].ts, lo, hi):
             rows.append((len(rows) + 1, s, role_of(s, rules)))
     return rows
 
@@ -665,7 +858,7 @@ def cmd_baseline(a) -> None:
         for r in s.counted():
             k = (role, short_model(r.model))
             agg[k]["eq"] += r.eq
-            agg[k]["cr"] += r.cr * W_CR
+            agg[k]["cr"] += r.parts()[2]
             agg[k]["n"] += 1
         k = (role, short_model(s.main_model()))
         agg[k]["sessions"] += 1
@@ -692,12 +885,18 @@ def cmd_ledger(a) -> None:
     by_rm: dict = collections.defaultdict(collections.Counter)
     sess_rm: dict = collections.defaultdict(set)
     per = []
+    left_out = 0
     by_day: collections.Counter = collections.Counter()
     for idx, s, role in rows:
         sub = [r for x in s.subagents for r in x.counted()]
         c = s.counted()
+        # a reply of an unweighed model costs 0 here, as in the by-model rows: the session stays
+        # in the top list (marked) and the day totals, which add up to those rows, and leaves
+        # only the builders' median, which a cost of 0 would pull down
+        partial = not all(r.weighed() for r in c)
+        left_out += partial
         total = sum(r.eq for r in c)
-        per.append((total, idx, s, role, sum(r.eq for r in sub), max((r.ctx for r in c), default=0)))
+        per.append((total, idx, s, role, sum(r.eq for r in sub), max((r.ctx for r in c), default=0), partial))
         by_day[c[-1].ts[:10]] += total
         for r in c:
             for d in (by_model[short_model(r.model)], by_rm[(role, short_model(r.model))]):
@@ -707,12 +906,18 @@ def cmd_ledger(a) -> None:
                 d["cr"] += r.cr
                 d["out"] += r.out
                 d["eq"] += r.eq
+                for key, v in zip(("in_eq", "cw_eq", "cr_eq", "out_eq"), r.parts()):
+                    d[key] += v
             sess_rm[(role, short_model(r.model))].add(idx)
         for r in sub:
             by_rm[(role, "subagents")]["n"] += 1
             by_rm[(role, "subagents")]["eq"] += r.eq
             sess_rm[(role, "subagents")].add(idx)
     M = 1e6
+    if left_out:
+        print(f"sessions with a reply of a model with no known weights: {left_out}; left out of the "
+              "builders median only. They stay in the top list (marked partial), the day totals and the "
+              "rows below, where those replies cost 0")
     print("\n== by model (millions; main sessions only) ==")
     for m, d in sorted(by_model.items(), key=lambda x: -x[1]["eq"]):
         print(f"{m:24} replies={d['n']:6} in={d['in'] / M:7.2f} cacheWrite={d['cw'] / M:8.2f} "
@@ -721,17 +926,17 @@ def cmd_ledger(a) -> None:
     for (role, m), d in sorted(by_rm.items(), key=lambda x: -x[1]["eq"]):
         e = d["eq"]
         parts = "" if m == "subagents" else (
-            f" cacheRead={pct(d['cr'] * W_CR, e):>4} cacheWrite={pct(d['cw'] * W_CW, e):>4} "
-            f"out={pct(d['out'] * W_OUT, e):>4} in={pct(d['in'] * W_IN, e):>4}")
+            f" cacheRead={pct(d['cr_eq'], e):>4} cacheWrite={pct(d['cw_eq'], e):>4} "
+            f"out={pct(d['out_eq'], e):>4} in={pct(d['in_eq'], e):>4}")
         print(f"{role:12} {m:20} sessions={len(sess_rm[(role, m)]):3} replies={d['n']:6} "
               f"inEq={e / M:8.1f}{parts} perReply={e / max(d['n'], 1) / 1000:6.1f}k")
     print(f"\n== top {a.top} sessions by inEq ==")
-    for total, idx, s, role, sub, maxctx in sorted(per, key=lambda x: -x[0])[: a.top]:
+    for total, idx, s, role, sub, maxctx, partial in sorted(per, key=lambda x: -x[0])[: a.top]:
         c = s.counted()
         print(f"{label(idx, s)} {role:12} {short_model(s.main_model())[:18]:18} replies={len(c):5} "
               f"inEq={total / M:7.1f} subagentEq={sub / M:5.1f} maxCtx={maxctx / 1000:5.0f}k "
-              f"{c[0].ts[5:16]} -> {c[-1].ts[5:16]}")
-    b = sorted(x[0] / M for x in per if x[3] == "builder")
+              f"{c[0].ts[5:16]} -> {c[-1].ts[5:16]}" + (" partial" if partial else ""))
+    b = sorted(x[0] / M for x in per if x[3] == "builder" and not x[6])
     if b:
         print("\n== builders: inEq per session (millions) ==")
         print(f"n={len(b)} min={b[0]:.1f} median={med(b):.1f} p90={b[int(len(b) * 0.9)]:.1f} "
@@ -751,8 +956,12 @@ def cmd_startup(a) -> None:
             "idx": idx, "s": s, "first": c[0].ctx, "end": start[-1].ctx + start[-1].out,
             "n": len(start), "eq": sum(r.eq for r in start), "tot": sum(r.eq for r in c),
             "openers": len(s.openers), "ended": ended, "day": c[0].ts[:10],
+            "ok": all(r.weighed() for r in c),
         })
     print(f"window: sessions whose first reply is {a.lo}..{a.hi}")
+    left_out = sum(not y["ok"] for x in found.values() for y in x)
+    if left_out:
+        print(f"sessions left out of the cost medians: {left_out} (a reply of a model with no known weights)")
     print("start-up turn: first reply up to and including the first reply whose stop reason "
           "ends the turn (not tool_use)")
     print("role         sessions ctxAtFirstReply ctxAfterStartUp startUpReplies startUp(k inEq) "
@@ -761,8 +970,8 @@ def cmd_startup(a) -> None:
         x = found[role]
         print(f"{role:12} {len(x):8} {med([y['first'] for y in x]) / 1000:14.0f}k "
               f"{med([y['end'] for y in x]) / 1000:14.0f}k {med([y['n'] for y in x]):14.0f} "
-              f"{med([y['eq'] for y in x]) / 1000:15.0f} "
-              f"{med([y['eq'] / y['tot'] for y in x if y['tot']]):14.0%} "
+              f"{med([y['eq'] for y in x if y['ok']]) / 1000:15.0f} "
+              f"{med([y['eq'] / y['tot'] for y in x if y['ok'] and y['tot']]):14.0%} "
               f"{med([y['openers'] for y in x]):15.0f} {sum(not y['ended'] for y in x):13}")
     if a.sessions:
         for role in sorted(found):
@@ -770,8 +979,10 @@ def cmd_startup(a) -> None:
             for y in sorted(found[role], key=lambda y: (y["day"], y["idx"])):
                 print(f"{y['day']} {label(y['idx'], y['s'])} {short_model(y['s'].main_model())[:12]:12} "
                       f"first={y['first'] / 1000:4.0f}k afterStartUp={y['end'] / 1000:4.0f}k "
-                      f"startUpReplies={y['n']:3} startUp={y['eq'] / 1000:5.0f}k "
-                      f"session={y['tot'] / 1e6:5.1f}M replies={len(y['s'].counted()):4} "
+                      f"startUpReplies={y['n']:3} "
+                      + (f"startUp={y['eq'] / 1000:5.0f}k session={y['tot'] / 1e6:5.1f}M" if y["ok"]
+                         else "startUp=  n/a session=  n/a")
+                      + f" replies={len(y['s'].counted()):4} "
                       f"ended={'yes' if y['ended'] else 'no'}")
 
 
@@ -798,13 +1009,13 @@ def cmd_tags(a) -> None:
             if t is not None and prev_t is not None and t - prev_t > a.idle_gap:
                 x["idle"]["n"] += 1
                 x["idle"]["eq"] += r.eq
-                x["idle"]["cw"] += r.cw * W_CW
+                x["idle"]["cw"] += r.parts()[1]
             prev_t = t if t is not None else prev_t
             ncalls = len(r.calls)
             x["calls"][min(ncalls, 2)] += 1
             if k and ncalls == 1 and len(c[k - 1].calls) == 1 and c[k - 1].turn == r.turn:
                 x["follow"]["n"] += 1
-                x["follow"]["cr"] += r.cr * W_CR
+                x["follow"]["cr"] += r.parts()[2]
         for sub in s.subagents:
             x["sub"]["files"] += 1
             for r in sub.counted():
@@ -835,6 +1046,317 @@ def cmd_tags(a) -> None:
               f"inEq={x['sub']['eq'] / M:.2f}M")
 
 
+# ---- split, bands and lives (#454) ----------------------------------------------------
+
+PARTS = ("start-up", "work", "wind-down")
+IDLE_CAP = 300.0  # seconds: a wait of up to five minutes is active time
+DEFAULT_ALARM = 215_000
+BAND_EDGES = (100_000, 215_000, 300_000, 360_000)
+BAND_LABELS = ((f"<{BAND_EDGES[0] // 1000}k",)
+               + tuple(f"{lo // 1000}-{hi // 1000}k" for lo, hi in zip(BAND_EDGES, BAND_EDGES[1:]))
+               + (f">={BAND_EDGES[-1] // 1000}k",))
+FILE_TOOLS = frozenset({"Write", "Edit", "MultiEdit", "NotebookEdit"})
+SHELL_TOOLS = frozenset({"Bash", "PowerShell"})
+# A shell command is read after its comments, quoted strings and here-document bodies are set
+# aside, so a `>` or a verb inside them (a jq filter, a commit message, a pasted script, an
+# apostrophe in a comment) is not an act. Two things in quotes still run and are kept: a command
+# substitution `$(...)` inside double quotes, and a script by its path in quotes.
+# A here-document: its opening line and what follows its end stay; only the body and the end
+# marker go.
+HEREDOC_RE = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*\n)(?:.*?\n)?[ \t]*\3[ \t]*(?=\n|$)", re.S)
+KEPT_QUOTED_RE = re.compile(r"[\w./\\:~-]+|.*[\\/](?:dispatch\.ps1|resume_plain\.ps1|closeout\.py)")
+
+
+def _quoted(cmd: str, i: int, quote: str, ps: bool, out: list) -> int:
+    """cmd[i] is the first character inside a quoted string. Appends what runs or is kept, and
+    returns the index after the closing quote. In double quotes a backslash escapes (a backtick
+    in PowerShell); `$(...)` is a command that runs."""
+    n = len(cmd)
+    start = i
+    esc = "`" if ps else "\\"
+    kept: list[str] = []
+    while i < n and cmd[i] != quote:
+        if quote == '"' and cmd[i] == esc:
+            i += 2
+        elif quote == '"' and cmd.startswith("$(", i):
+            sub: list[str] = []
+            i = _walk(cmd, i + 2, ps, sub, True)
+            kept.append(" ; " + "".join(sub) + " ; ")
+        else:
+            i += 1
+    text = cmd[start:i]
+    if KEPT_QUOTED_RE.fullmatch(text):
+        out.append(f" {text} ")
+    else:
+        out.append('""' + "".join(kept))
+    return i + 1
+
+
+def _walk(cmd: str, i: int, ps: bool, out: list, nested: bool) -> int:
+    n = len(cmd)
+    depth = 0
+    while i < n:
+        c = cmd[i]
+        if c == "#" and (i == 0 or cmd[i - 1] in " \t\n;&|("):
+            j = cmd.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c in "'\"":
+            i = _quoted(cmd, i + 1, c, ps, out)
+            continue
+        if nested and c == ")" and depth == 0:
+            return i + 1
+        depth += (c == "(") - (c == ")" and depth > 0)
+        out.append(c)
+        i += 1
+    return i
+
+
+def mask_command(cmd: str, ps: bool = False) -> str:
+    out: list[str] = []
+    _walk(HEREDOC_RE.sub(r"\1", cmd), 0, ps, out, False)
+    return "".join(out)
+GIT = r"\bgit(?:\s+(?:-[cC]\s+\S+|--[\w-]+(?:=\S+)?))*\s+"
+# A command that changes something. Reads (git status, log, diff, show, fetch, merge-base,
+# stash list, tag --list, worktree list; gh view, list, checks) are not acts; a redirect to
+# /dev/null is not a write.
+ACT_CMD_RE = re.compile(
+    GIT + r"(?:add|commit|push|pull|merge(?![\w-])|rm|mv|restore|reset|rebase|checkout|switch"
+    r"|stash(?!\s+(?:list|show)\b)|worktree\s+(?:add|remove)|cherry-pick|revert|apply"
+    r"|tag\s+(?!-l\b|--list\b)\S)"
+    r"|\bgh\s+\S+\s+(?:create|comment|edit|merge|close|reopen|review|ready|delete|lock|unlock|rerun|run)\b"
+    r"|(?:^|[;&|(\n]|\bthen\b|\bdo\b|\belse\b)\s*(?:rm|mv|cp|mkdir|touch|tee)\s"
+    r"|(?<![0-9&>=-])>{1,2}\s*(?!/dev/null|\$null|nul\b)[^\s&|>]"
+    r"|(?i:\b(?:Set-Content|Add-Content|Out-File|Clear-Content|Remove-Item|Copy-Item|Move-Item|New-Item"
+    r"|Rename-Item)\b)"
+    r"|\b(?:dispatch\.ps1|resume_plain\.ps1|closeout\.py|claude\s+rm)\b")
+# git add and git commit stay in the working tree: alone they are an act, but not one that ends
+# a run of state saves, like the message that hands the session over.
+LOCAL_GIT_RE = re.compile(GIT + r"(?:add|commit)\b")
+# A state save: a state file written, or a changing command that names a state branch or file,
+# or that runs in a state worktree.
+SAVE_PATH_RE = re.compile(r"(?:^|[\\/])(?:PLANNER|MANAGER|CONSULTANT|ASSISTANT)\.md$")
+SAVE_CMD_RE = re.compile(r"(?<![\w-])state/[\w.-]+|(?:PLANNER|MANAGER|CONSULTANT|ASSISTANT)\.md|planner-state")
+SAVE_TREE_RE = re.compile(r"\s-C\s+[\"']?[^\s\"']*(?:planner|manager|consultant|assistant)-state")
+
+
+def shell_kind(cmd: str, ps: bool = False) -> str | None:
+    masked = mask_command(cmd, ps)
+    rest = LOCAL_GIT_RE.sub(" ", masked)
+    if ACT_CMD_RE.search(rest):
+        kind = "act"
+    elif LOCAL_GIT_RE.search(masked):
+        kind = "closing"
+    else:
+        return None
+    return "save" if SAVE_CMD_RE.search(masked) or SAVE_TREE_RE.search(cmd) else kind
+
+
+def call_kind(c: Call) -> str | None:
+    """"save", "act", "closing" or None for one tool call. A closing act is a message to
+    another session or a local git add or commit."""
+    if c.name in FILE_TOOLS:
+        return "save" if SAVE_PATH_RE.search(c.path) else "act"
+    if c.name == "SendMessage":
+        return "closing"
+    if c.name == "AskUserQuestion":
+        return "act"
+    if c.name in SHELL_TOOLS:
+        return shell_kind(c.detail, c.name == "PowerShell")
+    return None
+
+
+def reply_kind(r: Reply) -> str | None:
+    """"act" when any call is an act that is neither a state save nor a closing one, else
+    "save" when one is a state save, else "closing", else None."""
+    kinds = {call_kind(c) for c in r.calls}
+    for k in ("act", "save", "closing"):
+        if k in kinds:
+            return k
+    return None
+
+
+def split_labels(reps: list[Reply], alarm: int) -> tuple[list[str], list[str]]:
+    """The part of each reply of one stretch, in both definitions of wind-down: from the
+    alarm on, and the last run of state saves only. Start-up is up to and including the
+    first act, and wins where the alarm falls inside it."""
+    n = len(reps)
+    kinds = [reply_kind(r) for r in reps]
+    first = next((k for k, x in enumerate(kinds) if x), None)
+    cut = n if first is None else first + 1
+    hit = next((k for k, r in enumerate(reps) if r.ctx >= alarm), None)
+    by_alarm = n if hit is None else max(hit, cut)
+    last_act = max((k for k, x in enumerate(kinds) if x == "act"), default=-1)
+    by_saves = next((k for k in range(max(last_act + 1, cut), n) if kinds[k] == "save"), n)
+
+    def label(wind: int) -> list[str]:
+        return [PARTS[0] if k < cut else PARTS[2] if k >= wind else PARTS[1] for k in range(n)]
+    return label(by_alarm), label(by_saves)
+
+
+def part_totals(reps: list[Reply], labels: list[str]) -> dict:
+    """Per part: requests (n), active minutes (min), output tokens (out), cost. A gap of five
+    minutes or less before a reply is active time, put in that reply's part."""
+    tot = {p: collections.Counter() for p in PARTS}
+    prev = None
+    for r, lab in zip(reps, labels):
+        t = seconds(r.ts)
+        x = tot[lab]
+        x["n"] += 1
+        x["out"] += r.out
+        x["cost"] += r.eq
+        if t is not None and prev is not None and 0 <= t - prev <= IDLE_CAP:
+            x["min"] += (t - prev) / 60
+        prev = t if t is not None else prev
+    return tot
+
+
+def add_totals(dst: dict, src: dict) -> None:
+    for p in PARTS:
+        dst[p].update(src[p])
+
+
+def band_of(ctx: int) -> str:
+    return BAND_LABELS[bisect.bisect_right(BAND_EDGES, ctx)]
+
+
+def compact_kind(trigger) -> str:
+    return {"auto": "compact by app", "manual": "compact typed"}.get(trigger, "compact other") \
+        if isinstance(trigger, str) else "compact other"
+
+
+BEGAN_KINDS = ("clear", "compact by app", "compact typed", "compact other", "new start")
+ENDED_KINDS = ("clear", "compact by app", "compact typed", "compact other", "end of file")
+
+
+@dataclass
+class Stretch:
+    began: str
+    ended: str
+    replies: list[Reply]
+
+
+def stretches(s: Session) -> list[Stretch]:
+    """A session cut at each compact and each /clear inside it into lives, each with its
+    counted replies. A stretch with no counted reply (a copy of another file's history) is
+    left out."""
+    pre = [0]
+    for r in s.replies:
+        pre.append(pre[-1] + (1 if r.counted else 0))
+    cnt = s.counted()
+    bounds = [(pre[min(cp.at, len(s.replies))], 0, compact_kind(cp.trigger)) for cp in s.compacts if cp.counted]
+    bounds += [(pre[min(at, len(s.replies))], 1, "clear") for at, _ in s.clears]
+    out: list[Stretch] = []
+    start = 0
+    began = "clear" if s.began_clear else "new start"
+    for pos, _, kind in sorted(bounds, key=lambda b: (b[0], b[1])):
+        if pos > start:
+            out.append(Stretch(began, kind, cnt[start:pos]))
+            start = pos
+        began = kind
+    if start < len(cnt):
+        out.append(Stretch(began, "end of file", cnt[start:]))
+    return out
+
+
+def new_totals() -> dict:
+    return {p: collections.Counter() for p in PARTS}
+
+
+def totals_cells(tot: dict) -> tuple:
+    return tuple(sum(tot[p][k] for p in PARTS) for k in ("n", "min", "out", "cost"))
+
+
+def cmd_split(a) -> None:
+    rows = in_window(a.store, a.lo, a.hi, a.roles)
+    defs = (("alarm", f"wind-down: from the alarm on (alarm at {a.alarm} context tokens)"),
+            ("saves", "wind-down: the last run of state saves only"))
+    roles: dict = {}
+    sessions = []
+    for idx, s, role in rows:
+        R = roles.setdefault(role, {"sessions": 0, "stretches": 0, "noact": 0, "sub": collections.Counter(),
+                                    "alarm": new_totals(), "saves": new_totals()})
+        R["sessions"] += 1
+        S = {"alarm": new_totals(), "saves": new_totals()}
+        for st in stretches(s):
+            R["stretches"] += 1
+            R["noact"] += not any(reply_kind(r) for r in st.replies)
+            by_alarm, by_saves = split_labels(st.replies, a.alarm)
+            add_totals(S["alarm"], part_totals(st.replies, by_alarm))
+            add_totals(S["saves"], part_totals(st.replies, by_saves))
+        for key, _ in defs:
+            add_totals(R[key], S[key])
+        for sub in s.subagents:
+            for r in sub.counted():
+                R["sub"]["n"] += 1
+                R["sub"]["cost"] += r.eq
+        sessions.append((idx, s, role, S))
+    print(f"window: sessions whose first reply is {a.lo}..{a.hi}; sessions={len(rows)}")
+    print("a session is cut at each compact and each /clear inside it into stretches; each stretch into "
+          "start-up (to and including the first act), work and wind-down; active minutes are waits of "
+          "5 minutes or less")
+    for role in sorted(roles):
+        R = roles[role]
+        print(f"\n== {role}: sessions={R['sessions']} stretches={R['stretches']} "
+              f"stretches-with-no-act={R['noact']} ==")
+        for key, text in defs:
+            n, m, o, c = totals_cells(R[key])
+            print(f"-- {text}")
+            print("part       requests  share  activeMin  share  outputTokens  share  cost(k units)  share")
+            for p in PARTS:
+                x = R[key][p]
+                print(f"{p:10} {x['n']:8} {pct(x['n'], n):>6} {x['min']:10.1f} {pct(x['min'], m):>6} "
+                      f"{x['out']:13} {pct(x['out'], o):>6} {x['cost'] / 1000:14.1f} {pct(x['cost'], c):>6}")
+        print(f"subagents, apart (cost not in the parts): replies={R['sub']['n']} "
+              f"cost(k units)={R['sub']['cost'] / 1000:.1f}")
+    if a.sessions:
+        for role in sorted(roles):
+            print(f"\n-- {role} sessions: start-up/work/wind-down --")
+            for idx, s, r, S in sessions:
+                if r != role:
+                    continue
+                for key, _ in defs:
+                    t = S[key]
+                    print(f"{label(idx, s)} [{key}] requests=" + "/".join(str(t[p]["n"]) for p in PARTS)
+                          + " activeMin=" + "/".join(f"{t[p]['min']:.1f}" for p in PARTS)
+                          + " out=" + "/".join(str(t[p]["out"]) for p in PARTS)
+                          + " cost(k)=" + "/".join(f"{t[p]['cost'] / 1000:.1f}" for p in PARTS))
+
+
+def cmd_bands(a) -> None:
+    acc: dict = collections.defaultdict(collections.Counter)
+    for _, s, role in in_window(a.store, a.lo, a.hi, a.roles):
+        for r in s.counted():
+            acc[role][band_of(r.ctx)] += 1
+    print(f"window: sessions whose first reply is {a.lo}..{a.hi}")
+    print("requests by context size (input + cache write + cache read tokens) per role; an edge belongs "
+          "to the band above it; subagents not included")
+    for role in sorted(acc):
+        c = acc[role]
+        n = sum(c.values())
+        print(f"{role:12} requests={n} " + " ".join(f"{lab}={c[lab]}" for lab in BAND_LABELS))
+        print(" " * 12 + " share " + " ".join(f"{lab}={pct(c[lab], n)}" for lab in BAND_LABELS))
+
+
+def cmd_lives(a) -> None:
+    acc: dict = collections.defaultdict(lambda: {"began": collections.Counter(), "ended": collections.Counter()})
+    for s in scan(a.store):
+        role = role_of(s, a.roles)
+        for st in stretches(s):
+            if within(st.replies[0].ts, a.lo, a.hi):
+                acc[role]["began"][st.began] += 1
+                acc[role]["ended"][st.ended] += 1
+    print(f"window: lives whose first reply is {a.lo}..{a.hi}")
+    print("a life is a stretch of a session: it began by a /clear, a compact by the app (auto), a compact "
+          "typed by the owner (manual) or as a new start, and ended by a compact, a /clear inside its "
+          "file or the end of its file; a clear that ends a file shows as the next file's start")
+    for role in sorted(acc):
+        x = acc[role]
+        print(f"\n== {role}: lives={sum(x['began'].values())} ==")
+        print("began: " + " ".join(f"{k.replace(' ', '-')}={x['began'][k]}" for k in BEGAN_KINDS))
+        print("ended: " + " ".join(f"{k.replace(' ', '-')}={x['ended'][k]}" for k in ENDED_KINDS))
+
+
 def cmd_compacts(a) -> None:
     rows = []
     keys: set[str] = set()
@@ -842,7 +1364,7 @@ def cmd_compacts(a) -> None:
         role = role_of(s, a.roles)
         reps = s.replies
         for cp in s.compacts:
-            if not cp.counted or not (a.lo <= cp.ts[:10] <= a.hi):
+            if not cp.counted or not within(cp.ts, a.lo, a.hi):
                 continue
             keys |= set(cp.keys)
             before = [r for r in reps[: cp.at]]
@@ -987,10 +1509,13 @@ def cmd_reads(a) -> None:
         print(f"no bound is claimed: {'; '.join(why)}")
     print(f"start-up turn: replies={len(start)} ended={'yes' if ended else 'no'} ctx {start[0].ctx} -> "
           f"{start[-1].ctx} growth={growth} resultChars={chars} chars/token~{cpt:.2f}")
-    print("reply  tool                        ext      ~tokens(est at mean)  ~cost(k inEq: 1.25 write + 0.1 x later replies)")
+    print("reply  tool                        ext      ~tokens(est at mean)  "
+          "~cost(k inEq: write weight + read weight x later replies, at the model and cache write "
+          "kind of the reply after the read)")
     for k, name, ext, sz in rows:
         tok = sz / cpt if cpt else 0
-        cost = tok * (W_CW + W_CR * max(len(start) - k, 0))
+        rates = start[min(k, len(start) - 1)].rates()
+        cost = 0.0 if rates is None else tok * (rates[0] + rates[1] * max(len(start) - k, 0))
         print(f"{k:5}  {name[:26]:26}  {ext:8} {tok:20.0f}  {cost / 1000:8.1f}k")
 
 
@@ -1294,8 +1819,14 @@ def cmd_shapes(a) -> None:
 
 def date_arg(text: str) -> str:
     if not DATE_RE.fullmatch(text):
-        raise argparse.ArgumentTypeError("expected YYYY-MM-DD")
+        raise argparse.ArgumentTypeError("expected YYYY-MM-DD or YYYY-MM-DDTHH:MM")
     return text
+
+
+def alarm_arg(text: str) -> int:
+    if not text.isdigit() or int(text) < 1:
+        raise argparse.ArgumentTypeError("expected a number of tokens")
+    return int(text)
 
 
 def sid_arg(text: str) -> str:
@@ -1326,7 +1857,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="usage.py", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    def weights(sp):
+        sp.add_argument("--weights", choices=sorted(WEIGHT_SETS), default="new",
+                        help="new: one-hour write 2, five-minute write 1.25, read 0.05 (Opus and Sonnet); "
+                             "old: write 1.25, read 0.1 (every model)")
+
     def store(sp, window=True):
+        weights(sp)
         sp.add_argument("--store", type=dir_arg, required=True)
         if window:
             sp.add_argument("--from", dest="lo", type=date_arg, required=True)
@@ -1347,6 +1884,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                     help="NAME=REGEX over '<tool name> <command or subagent type>'; replaces the defaults")
     sp.add_argument("--only", action="append", default=None)
     sp.add_argument("--idle-gap", type=float, default=3600.0)
+    sp = sub.add_parser("split")
+    store(sp)
+    sp.add_argument("--alarm", type=alarm_arg, default=DEFAULT_ALARM,
+                    help="context tokens at which the alarm fires (default %(default)s)")
+    sp.add_argument("--sessions", action="store_true")
+    store(sub.add_parser("bands"))
+    store(sub.add_parser("lives"))
     store(sub.add_parser("compacts"))
     sp = sub.add_parser("shapes")
     store(sp)
@@ -1356,13 +1900,18 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     sp = sub.add_parser("trial")
     store(sp, window=False)
     sp.add_argument("sid", type=sid_arg)
-    for name in ("context", "reads", "turns"):
-        sub.add_parser(name).add_argument("file", type=file_arg)
+    sub.add_parser("context").add_argument("file", type=file_arg)
+    for name in ("reads", "turns"):
+        sp = sub.add_parser(name)
+        weights(sp)
+        sp.add_argument("file", type=file_arg)
     sp = sub.add_parser("replies")
+    weights(sp)
     sp.add_argument("file", type=file_arg)
     sp.add_argument("--max", type=int, default=20)
     a = p.parse_args(argv)
-    if hasattr(a, "lo") and a.lo > a.hi:
+    # a date bound is the whole day: compared as the day's first and last minute
+    if hasattr(a, "lo") and (a.lo + "T00:00")[:16] > (a.hi + "T23:59")[:16]:
         p.error("--from is after --to")
     if hasattr(a, "roles") and a.roles is None:
         a.roles = [role_rule(x) for x in DEFAULT_ROLES]
@@ -1373,14 +1922,24 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 COMMANDS = {
     "baseline": cmd_baseline, "ledger": cmd_ledger, "startup": cmd_startup, "tags": cmd_tags,
+    "split": cmd_split, "bands": cmd_bands, "lives": cmd_lives,
     "compacts": cmd_compacts, "trial": cmd_trial, "context": cmd_context, "reads": cmd_reads,
     "replies": cmd_replies, "turns": cmd_turns, "shapes": cmd_shapes,
 }
 
 
 def main(argv: list[str]) -> int:
+    global ACTIVE
     a = parse_args(argv)
-    COMMANDS[a.cmd](a)
+    ACTIVE = WEIGHT_SETS[getattr(a, "weights", "new")]
+    NOTES.clear()
+    try:
+        if hasattr(a, "weights"):
+            print(weights_line(ACTIVE))
+        COMMANDS[a.cmd](a)
+        print_notes()
+    finally:
+        ACTIVE = NEW_WEIGHTS
     return 0
 
 
