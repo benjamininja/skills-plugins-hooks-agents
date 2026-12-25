@@ -65,11 +65,15 @@ function world(
   const sent: { text: string }[] = []
   const toasts: string[] = []
   const store = new Map(Object.entries(start))
-  const reply: { next: Reply } = { next: { result: {} } }
+  // `during` runs while the pop-up is open, before its answer comes back.
+  const reply: { next: Reply; during?: () => Promise<void> } = { next: { result: {} } }
+  // A store key whose write fails.
+  const fail: { set?: string; submit?: number } = {}
   mock.clock(on, { now: Date.UTC(2026, 10, 29, 12, 0, 0) })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => ({ value: store.get(e.key) }))
   on('store.set', ($$, e) => {
+    if (e.key === fail.set) throw new Error('the store refused the write')
     store.set(e.key, JSON.parse(JSON.stringify(e.value)))
 
     return { value: undefined }
@@ -135,11 +139,20 @@ function world(
   on('session.id', () => ({ value: ids.now }))
   on('session.end', ($$, e) => ({ sessionId: e.sessionId }))
   on('prompt.submit', ($$, e) => {
+    // The next `fail.submit` submits are refused.
+    if (fail.submit !== undefined && fail.submit > 0) {
+      fail.submit -= 1
+      throw new Error('the prompt was refused')
+    }
     sent.push({ text: e.text })
 
     return { text: e.text }
   })
-  on('tool.call', () => reply.next as never)
+  on('tool.call', async () => {
+    await reply.during?.()
+
+    return reply.next as never
+  })
   on('classic.UserPromptSubmit', () => ({}))
   on('ui.status', () => ({ value: undefined }))
   on('ui.toast', ($$, e) => {
@@ -149,7 +162,7 @@ function world(
   })
   on('ui.open', () => ({ value: { isPlaced: true } }))
 
-  return { sent, toasts, store, reply }
+  return { sent, toasts, store, reply, fail }
 }
 
 /** The final question as the prompt asks for it, with two option labels. */
@@ -891,3 +904,256 @@ test(
     expect(store.get('planners')).toEqual({ [`${NEW}|planner`]: { id: 'planner-1', at: 1 } })
   },
 )
+
+// #411: a request, or the answer to one, is never lost without a word.
+
+/** A second press on the entry, in the pane that pressed the first. */
+async function again($: any, ui: any, entry: string) {
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${entry}` })
+}
+
+const NO_LONGER = 'no longer open'
+
+/** The first entry answered in its file, as another pane's Submit leaves it. */
+function answered(text: string, title: string, line = '(a) The builder') {
+  return text.replace(
+    `### [ ] ${title}\n`,
+    `### [ ] ${title}\n- Answer: ${line} | pane, 2026-11-29 06:30:00, session other\n`,
+  )
+}
+
+test('F13 of #372: an answer to a request the owner replaced is toasted and stages nothing; the newer one is answered as before', async ($, on) => {
+  const { sent, reply, ui, toasts, store, held } = await brought($, on, D)
+  await again($, ui, D)
+  expect(sent).toHaveLength(2)
+
+  // Prompt 1 reached the session and its pop-up is open when prompt 2 arrives.
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+  reply.during = async () => {
+    reply.during = undefined
+    await $.classic.UserPromptSubmit({ prompt: sent[1].text })
+  }
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('replaced')
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(store.has(held)).toBe(true)
+
+  // The second pop-up opened after prompt 2 had arrived: its answer counts.
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(b) Two-key' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
+  expect(store.has(held)).toBe(false)
+  await ui.unmount()
+})
+
+test('F13 of #372: with one press, an answer is staged as before, hook or no hook', async ($, on) => {
+  const { sent, reply, ui, store, held } = await brought($, on, D)
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  expect(store.has(held)).toBe(false)
+  await ui.unmount()
+})
+
+test('F14 of #372: two presses on one entry in one minute each reach the session with their own briefing', async ($, on) => {
+  const { sent, ui } = await brought($, on, D)
+  await again($, ui, D)
+  expect(sent).toHaveLength(2)
+  expect(sent[1].text).toBe(sent[0].text)
+
+  const first = await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+  const second = await $.classic.UserPromptSubmit({ prompt: sent[1].text })
+  const third = await $.classic.UserPromptSubmit({ prompt: sent[1].text })
+  expect((first.additionalContext ?? []).join('\n')).toContain('pressed Bring to chat on entry d1')
+  expect((second.additionalContext ?? []).join('\n')).toContain('pressed Bring to chat on entry d1')
+  expect((third.additionalContext ?? []).join('\n')).not.toContain('pressed Bring to chat')
+  await ui.unmount()
+})
+
+test('F14 of #372: a prompt that fails to submit takes back its own briefing, not a later one', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'raiser' }
+  const one = world(on, files, ids)
+  one.fail.submit = 1
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  // The refused prompt puts its request back; the next read sends it again.
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(one.sent).toHaveLength(1)
+  const first = await $.classic.UserPromptSubmit({ prompt: one.sent[0].text })
+  expect((first.additionalContext ?? []).join('\n')).toContain('pressed Bring to chat on entry d1')
+  const second = await $.classic.UserPromptSubmit({ prompt: one.sent[0].text })
+  expect((second.additionalContext ?? []).join('\n')).not.toContain('pressed Bring to chat')
+  await ui.unmount()
+})
+
+test('F17 of #372: a store write that fails on a second press loses no request', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'planner-1' }
+  const records = new Map([['raiser.json', record('raiser', 'idle', Date.UTC(2026, 10, 29, 12, 0, 0))]])
+  const { store, fail } = world(on, files, ids, {}, records)
+  await $.command.run({ command: 'owner', args: 'role planner' })
+
+  ids.now = 'other'
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+
+  // The session stops, so the second press goes to the planner, and its write fails.
+  records.set('raiser.json', record('raiser', 'closed'))
+  await ui.press({ key: 'refresh' })
+  fail.set = 'bring:planner-1'
+  await ui.press({ key: `bring:${D}` }).catch(() => undefined)
+  expect(store.has('bring:planner-1')).toBe(false)
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+
+  // The write works again: the request moves, one record only.
+  fail.set = undefined
+  await ui.press({ key: `bring:${D}` })
+  expect(Object.keys(store.get('bring:planner-1') as object)).toEqual([`${OWN}|${D}`])
+  expect(store.has('bring:raiser')).toBe(false)
+  await ui.unmount()
+})
+
+/** Two open decisions, the free one first. */
+const BOTH_FILE = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Free words
+- Ticket: #392
+- Options: (a) Accept A. (b) Accept B.
+- Session: raiser
+
+### [ ] Who merges
+- Ticket: #166
+- Options: (a) The builder; (b) Two-key merge
+- Session: raiser
+`
+/** The same, once the first is answered in a pane: the second is `d1`. */
+const NEXT_FILE = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Free words
+- Ticket: #392
+- Options: (a) Accept A. (b) Accept B.
+- Session: raiser
+- Answer: (a) Accept A | pane, 2026-11-29 06:30:00, session other
+
+### [ ] Who merges
+- Ticket: #166
+- Options: (a) The builder; (b) Two-key merge
+- Session: raiser
+`
+const NEXT = D
+
+test('F20 and F3 of #423: a sent request goes when its entry is answered, so a later entry in the same place is staged as usual', async ($, on) => {
+  const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, BOTH_FILE)
+  await answer($, reply, [final('d1', FREE_LABELS)], {
+    result: { answers: { 'Which one?': 'Accept A' } },
+  })
+  expect(toasts.at(-1)).toBe(LEFT_OPEN)
+  expect(store.has(held)).toBe(true)
+
+  // The owner answers that decision in a pane: the next one takes its place `d1`.
+  files.set(OWN, NEXT_FILE)
+  await ui.press({ key: 'refresh' })
+  expect(store.has(held)).toBe(false)
+  expect(toasts.some(one => one.includes('nothing was sent'))).toBe(false)
+
+  await ui.press({ key: `bring:${NEXT}` })
+  expect(Object.keys(store.get(held) as object)).toEqual([`${OWN}|${NEXT}`])
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(b) Two-key' } },
+  })
+  expect(toasts.some(one => one.includes('share that header'))).toBe(false)
+  expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('F20 of #372: a sent request goes when its entry has left the file, on the second read, and not while the file cannot be read', async ($, on) => {
+  const { ui, toasts, store, held, files, ids } = await brought($, on, D)
+  expect((store.get(held) as Record<string, { isSent?: boolean }>)[`${OWN}|${D}`].isSent).toBe(true)
+
+  // A file that cannot be read keeps it.
+  files.delete(OWN)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(store.has(held)).toBe(true)
+
+  // The entry is gone from a file that reads: kept on the first read, dropped on the second.
+  const start = FILE.indexOf('### [ ] Who merges')
+  files.set(OWN, FILE.slice(0, start) + FILE.slice(FILE.indexOf('### [ ] Already decided')))
+  ids.now = 'raiser'
+  await ui.press({ key: 'refresh' })
+  expect(store.has(held)).toBe(true)
+  await ui.press({ key: 'refresh' })
+  expect(store.has(held)).toBe(false)
+  expect(toasts.some(one => one.includes('nothing was sent'))).toBe(false)
+  await ui.unmount()
+})
+
+test('F20 of #372: an answer to a request dropped that way still gets the toast that its entry is no longer open', async ($, on) => {
+  const { reply, ui, toasts, store, held, files } = await brought($, on, D)
+  files.set(OWN, answered(FILE, 'Who merges'))
+  await ui.press({ key: 'refresh' })
+  expect(store.has(held)).toBe(false)
+
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(toasts.at(-1)).toContain(NO_LONGER)
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+
+  // Said once: a later question with that header is not this request's.
+  const before = toasts.length
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts).toHaveLength(before)
+  await ui.unmount()
+})
+
+test('F21 of #372: a request kept under another spelling of the same path is replaced by a press, not doubled', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const request = { kind: 'decision', title: 'Who merges', time: '2026-11-29 11:00' }
+  const { store } = world(on, files, { now: 'other' }, {
+    'bring:held': { [`.CLAUDE\\memory\\needs-owner.md|${D}`]: request },
+  })
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  expect(store.has('bring:held')).toBe(false)
+  expect(Object.keys(store.get('bring:raiser') as object)).toEqual([`${OWN}|${D}`])
+  await ui.unmount()
+})
+
+test('F21 of #372: the Notes the pane wrote are found under another spelling of the same path', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const { sent } = world(on, files, { now: 'raiser' }, {
+    notes: { [`.CLAUDE\\memory\\needs-owner.md|${D}`]: [NOTE] },
+  })
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  expect(sent).toHaveLength(1)
+  const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+  expect(context.join('\n')).toContain("only Note 1 is the owner's comment")
+  await ui.unmount()
+})
