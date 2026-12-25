@@ -8,16 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-25, about 08:13 local time, by session
-870fe17e-fc73-42cb-8487-dc52105460cd, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
-for a clear,** at about 302K tokens. Compacts since the last clear: 0. **Ben typed
-`session-dispatch` in this chat on 2026-12-25,** after his clear at about
-06:47, and has not taken it back. It carries over a reset by the planner under
-Peers; after any other clear he types it again. No queue entry names this
-session.
+2026-12-25, in the first turn after a reset by the planner, by session
+5df3c3ca-33e4-4ac3-80e4-010a17fc5f05, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not
+prepared. Compacts since the last clear: 0. **Ben typed `session-dispatch` in
+this chat on 2026-12-25,** after his clear at about 06:47, and has not taken it
+back; it carried over this reset. After any other clear he types it again. No
+queue entry names this session.
 
-Sizes of this block: 118 lines and 6045 bytes (budget 300 / 18,000); with
+Sizes of this block: 123 lines and 6391 bytes (budget 300 / 18,000); with
 the preferences and `PROJECT-RULES.md`, the read list: 30521 bytes.
 
 `origin/main`, the main checkout and the live clone are level at `cea6811`
@@ -35,9 +34,9 @@ one line before a merge or a closeout pull.
 1. **At the start,** push this file with the new queue id at once:
    dff-builder-manager reads it from Saved (dynasty issues/884
    issuecomment-8044481099). dff-planner, tools-planner and
-   tools-owner-queue-manager get it by message. Done on 2026-12-25.
-2. **PR #457** (#454, medium, by t454-usage): **back with its builder** since
-   2026-12-25 for F1, F14, F15 (a, b), F17 and F18, and a table in the PR body
+   tools-owner-queue-manager get it by message.
+2. **PR #457** (#454, medium, by t454-usage): the builder pushed
+   `4a65318` on 2026-12-25 for F1, F14, F15 (a, b), F17 and F18, and a table in the PR body
    (pull/457 issuecomment-8068404032). When its answers are there: run each
    trigger of that comment through the code, run `split` and `lives` over the
    real store again (`--from 2026-12-21 --to 2026-12-24T17:15`), read Green,
@@ -45,9 +44,11 @@ one line before a merge or a closeout pull.
    Two paths under `tools/` and `tests/`, so it merges on Green alone.
 3. **#461** (`Tier: unset`), two test gaps left by PR #442: the planner sets the
    tier and its place behind #295. Tell it at the next message.
-4. **#203** (low), then **#192** (medium): the planner's briefs are still to
-   come (issues/433 issuecomment-8035614730; neither ticket has changed since
-   2026-11-29). #203 may go under the trial of #300; #192 needs Ben's go.
+4. **#203** (low): dispatched on 2026-12-25 under the trial of #300, on the
+   planner's brief (issues/203 issuecomment-8068330317). When it is green: a
+   review, the planner's read, dff-planner's read of the workflow file, then
+   Ben's word. After the merge, one Action for Ben: two runs by his hand.
+   Then **#192** (medium): its brief is still to come, and it needs Ben's go.
 5. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
@@ -56,7 +57,8 @@ one line before a merge or a closeout pull.
 ### Waiting
 
 - On Ben in the queue: nothing. It is empty (read 2026-12-25).
-- On the builder t454-usage: its message (Next 2).
+- On the builders t454-usage and t203-threat-review: their messages (Next 2, 4).
+- On Ben, through the planner: his go for #459.
 - On the planner, by its own message for the next working day: what #400's
   builder half still needs and the `skill-catalog-health` check that is
   cancelled when a builder starts (issues/400 issuecomment-8044052298), and
@@ -72,15 +74,18 @@ one line before a merge or a closeout pull.
 
 ### In flight
 
+- **t203-threat-review,** #203, low, branch `worktree-t203-threat-review`,
+  session a43ca12f-7e1f-41d8-9792-4d402daa8bb8.
 - **t454-usage,** #454, medium, branch `worktree-t454-usage`, session
   4013ca89-3e46-4250-9992-fa8e6cf83cc3: at work on the review of PR #457.
 - No reviewer, no test run and no background command of this manager is running.
 
-Open PRs: #457. Worktrees of this manager: its state branch and `t454-usage`.
+Open PRs: #457. Worktrees of this manager: its state branch, `t454-usage`
+and `t203-threat-review`.
 The last sweep was after PR #442: one branch on GitHub deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241,
-#353, #420, #368, #434, #425, #436 and #449, all merged. **One counts as gone
+#353, #420, #368, #434, #425, #436 and #449, all merged; #203, running. **One counts as gone
 wrong,** by the rule's letter: #436, a blocking finding upheld (the cause is
 in issues/436 issuecomment-8044048832). The other eight had no blocking
 finding. The first trial's count: issues/300 issuecomment-7914307505.
