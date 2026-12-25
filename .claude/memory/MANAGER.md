@@ -57,7 +57,8 @@ one line before a merge or a closeout pull.
    300K that got its text, which closes #400. Until then this manager reads
    the builders' sizes itself and tells one past 300K to save and end.
 6. **#192** (medium): its brief is issues/192 issuecomment-8069437387. It goes
-   after #468, on Ben's go by button here; the merge keeps his word.
+   once #468's PR is open: Ben's go is given (issuecomment-8069685814). The merge
+   keeps his word.
 7. **#241's live check** (issues/241 issuecomment-7997138743): at the next
    edit of a root memory file by the Edit or Write tool in the live folder,
    read whether the hook's reminder printed, and note it on #241. The
@@ -129,6 +130,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-25: the go for #192, after #468, by button here (issues/192
+  issuecomment-8069685814).
 - 2026-12-25: PR #453 merged at `ebdacbe` and PR #442 at `17e4031`, each on
   Ben's word by button here.
 - 2026-12-25: the go for #459 and #464, by button here (issues/459
