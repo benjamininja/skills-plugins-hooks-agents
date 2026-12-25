@@ -20,7 +20,7 @@ Last state-back: 2026-12-25, in the morning, at the first work of the day.
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Ben
 reset this planner and both tools managers himself this morning; no reset was made by the planner.
 Compacts since the last clear: 0. The last accuracy pass over the whole block was made on 2026-12-24.
-Since then only the items that moved were read again. The block is 144 lines and 10476 bytes (budget 300 / 18,000).
+Since then only the items that moved were read again. The block is 145 lines and 10609 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -36,16 +36,14 @@ Since then only the items that moved were read again. The block is 144 lines and
    its answer key, and the private note names its place. Its four contradictions in today's text are checked
    in the draft: who works the owner-queue tickets, a read of `main` or a wait, the message before a re-proof,
    and that a prepared planner still resets a manager.
-   **Before it: the briefs of #229, then #455** (medium), two briefs, wanted while #411 is being built
-   (issues/455 issuecomment-8067466028; Ben's order: issues/407 issuecomment-8067181641; his changes to #229:
-   issues/229 issuecomment-8067159409). They come before #343 and #443's part two.
 2. **#443, part two.** Part one is merged (PR #450, `28391c8`). **The live run did not take place on
    2026-12-25:** Ben typed the start lines (#407 issuecomment-8066704370). It is now this planner's next
    reset of either tools manager: the mod keeps the events of that chat's first turn (events/<session id>.json
    in its data folder), and the manager reads them. Mod 0.16.0 is loaded since the app start of 2026-12-25,
    12:43 UTC. #411 goes first (Ben, issues/407 issuecomment-8066855403). F11 is decided: a sent start line
-   gives a role only when the role is free (issues/443 issuecomment-8067226317). **Next:** after #411's merge and the live
-   run, the brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
+   gives a role only when the role is free (issues/443 issuecomment-8067226317). The order of a peer message's
+   events is seen, the claim is not (issuecomment-8067740743); the run needs a chat that Ben leaves to the planner.
+   **Next:** after #411's merge, the build of #229 with #455 and the live run, the brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
    ADR-0021.
 3. **The briefs of #203 and #192.** The tools manager has no other new work without them. Ben's order is
    #203, #192, #191 (#433 issuecomment-8035614730). #192's first step needs `code.claude.com`, which the
@@ -66,7 +64,8 @@ Since then only the items that moved were read again. The block is 144 lines and
    `lanes.md` then goes to the other two planners, with the six trial reports for Dugout's
    (Dugout-Standard-App issues/30 issuecomment-7997928527). It closes #232. #430 follows it.
 8. **The rule-text PR 6a,** after item 7, with its own plan gate: all it holds is in #212
-   issuecomment-8044863088. It closes #212, #356, #358 and #359.
+   issuecomment-8044863088, with two points from Dugout (issuecomment-8067691950). It closes #212, #356,
+   #358 and #359.
 9. **#390:** the assistant's five findings, a ticket or "rejected" each (issuecomment-7998097579), with
    the second item of the private memory note `parked-messages-2026-12-23` (read it at the start).
 10. **#433:** Dugout's eight facts, a place for each (issuecomment-8038208887).
@@ -98,10 +97,12 @@ Since then only the items that moved were read again. The block is 144 lines and
 
 ### Waiting
 
-- **On Ben:** nothing of this planner. The merge words on PR #453 and PR #442 come from the tools manager,
+- **On Ben:** his answer on #456, whether to plan an inbox that empties itself (asked in this chat on 2026-12-25,
+  issues/456 issuecomment-8067599897). The merge words on PR #453 and PR #442 come from the tools manager,
   the second when its re-check and re-proof are done.
 - **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`; and #454 (medium, `tools/usage.py`),
-  with Ben's go of 2026-12-25 (issues/454 issuecomment-8066918298), to be dispatched. **On the queue manager:** #411.
+  with Ben's go of 2026-12-25 (issues/454 issuecomment-8066918298), to be dispatched. **On the queue manager:** #411, then #229 with
+  #455 on the approved brief (issues/455 issuecomment-8067690809).
 - **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`.
 
 ### Peers
