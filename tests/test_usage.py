@@ -1376,7 +1376,8 @@ def test_f1_the_lives_subcommand_counts_such_a_file_as_a_clear(tmp_path, capsys)
 
 @pytest.mark.parametrize("name", ["Bash", "PowerShell"])
 def test_f2_a_changing_command_through_either_shell_tool_is_an_act_or_a_save(tmp_path, name):
-    assert kind_of(tmp_path, name, {"command": "gh pr create --title x"}) == "act"
+    assert kind_of(tmp_path, name, {"command": "gh pr create --title x"}) == "closing"  # #463
+    assert kind_of(tmp_path, name, {"command": "gh pr merge 7"}) == "act"
     assert kind_of(tmp_path, name, {"command": "git push origin state/the-role"}) == "save"
     assert kind_of(tmp_path, name, {"command": "git status"}) is None
     assert kind_of(tmp_path, "PowerShell", {"command": "Set-Content -Path x.txt -Value y"}) == "act"
@@ -1430,7 +1431,7 @@ def test_f5_the_last_run_of_saves_runs_through_the_hand_over_message_and_a_local
 
 
 def test_f12_a_comment_that_names_a_state_file_is_no_save_and_a_commit_in_a_state_worktree_is_none(tmp_path):
-    assert kind_of(tmp_path, "Bash", {"command": 'gh issue comment 5 --body "see PLANNER.md"'}) == "act"
+    assert kind_of(tmp_path, "Bash", {"command": 'gh issue comment 5 --body "see PLANNER.md"'}) == "closing"  # no save; closing since #463
     assert kind_of(tmp_path, "Bash", {"command": 'git -C "C:/w/planner-state" commit -m x'}) == "save"
 
 
@@ -1502,11 +1503,13 @@ def test_f8_a_session_on_a_model_with_no_weights_is_left_out_of_the_cost_medians
 @pytest.mark.parametrize("cmd,kind", [
     # F14: the opener's own line (a redirect, a pipe) and what follows the end are read
     ("cat <<'EOF' > notes.md\nbody\nEOF", "act"),
-    ("cat <<'EOF' | gh issue comment 5 --body-file -\nbody\nEOF", "act"),
+    ("cat <<'EOF' | gh issue comment 5 --body-file -\nbody\nEOF", "closing"),  # #463: a comment is closing
+    ("cat <<'EOF' | gh pr merge 5\nbody\nEOF", "act"),
     ("cat <<'EOF'\nbody\nEOF\nrm out.txt", "act"),
     ("cat <<-EOF\n\tbody with 'it's' and rm x\n\tEOF\ngit push origin state/the-role", "save"),
     # F15a, b: quoted text that runs
-    ('url="$(gh pr create --title x)"', "act"),
+    ('url="$(gh pr create --title x)"', "closing"),  # #463: a create is closing, and it still runs
+    ('url="$(gh pr merge 5)"', "act"),
     ('echo "n: $(git push origin state/the-role)"', "save"),
     ('python "C:/x/tools/closeout.py" 457', "act"),
     ("python 'C:/a b/tools/dispatch.ps1' 457", "act"),
@@ -1527,6 +1530,141 @@ def test_f17_a_backslash_before_a_quote_is_no_escape_in_powershell(tmp_path):
     assert kind_of(tmp_path, "Bash", {"command": cmd}) is None  # in bash the backslash does escape
     ticks = 'Write-Output "a`" b"; git push origin state/the-role'
     assert kind_of(tmp_path, "PowerShell", {"command": ticks}) == "save"
+
+
+# ---- #463, the whole prep is of the closing kind --------------------------------------------
+
+SCRATCH = "C:/Users/x/AppData/Local/Temp/claude/s1/scratchpad"
+
+
+@pytest.mark.parametrize("cmd", [
+    "gh issue comment 5 --body-file notes.md",
+    "gh pr comment 7 --body x",
+    "gh issue edit 5 --add-label held",
+    "gh pr edit 7 --title x",
+    "gh issue create --title x --body y",
+    "gh pr create --title x --body-file b.md",
+    "cat <<'EOF' | gh issue comment 5 --body-file -\nbody\nEOF",
+])
+def test_463_1_a_gh_comment_edit_or_create_is_of_the_closing_kind(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "closing"
+    assert kind_of(tmp_path, "PowerShell", {"command": cmd}) == "closing"
+
+
+@pytest.mark.parametrize("path", [
+    SCRATCH + "/msg.md",
+    "C:/Users/x/.claude/projects/p/memory/note.md",
+    "C:/repo/.claude/memory/MEMORY.md",
+    "C:/Users/x/.claude/start-lines/planner.txt",
+    "C:/repo/.claude/memory/NEEDS-OWNER.md",
+])
+@pytest.mark.parametrize("name", ["Write", "Edit"])
+def test_463_2_a_file_of_the_prep_is_of_the_closing_kind(tmp_path, name, path):
+    assert kind_of(tmp_path, name, {"file_path": path}) == "closing"
+
+
+def test_463_2_a_state_file_stays_a_save_and_other_files_stay_acts(tmp_path):
+    for p in ("C:/repo/.claude/memory/PLANNER.md", "C:/Users/x/.claude/memory/MANAGER.md"):
+        assert kind_of(tmp_path, "Write", {"file_path": p}) == "save"
+    for p in ("C:/repo/tools/usage.py", "C:/x/builder-state/note.md", "C:/repo/memories/a.md"):
+        assert kind_of(tmp_path, "Edit", {"file_path": p}) == "act"
+
+
+@pytest.mark.parametrize("cmd", [
+    f"echo hello > {SCRATCH}/a.txt",
+    f"cat a.txt >> {SCRATCH}/a.txt",
+    f"cp notes.md {SCRATCH}/",
+    f"mkdir {SCRATCH}/sub",
+    f"echo x | tee {SCRATCH}/a.txt",
+])
+def test_463_3_a_command_whose_only_act_is_a_scratchpad_write_is_closing(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "closing"
+
+
+def test_463_3_a_powershell_write_into_the_scratchpad_is_closing(tmp_path):
+    cmd = f"Set-Content -Path {SCRATCH}/a.txt -Value y"
+    assert kind_of(tmp_path, "PowerShell", {"command": cmd}) == "closing"
+
+
+@pytest.mark.parametrize("cmd", [
+    "gh pr merge 7 --squash",
+    "gh pr comment 7 --body x && gh pr merge 7",
+    "gh issue comment 5 --body x; git push origin work",
+    f"cp {SCRATCH}/a.txt repo/a.txt",
+    f"echo x > {SCRATCH}/a.txt; rm old.txt",
+    f"echo x > {SCRATCH}/a.txt && echo y > out.txt",
+])
+def test_463_4_another_act_in_the_same_command_stays_an_act(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "act"
+
+
+@pytest.mark.parametrize("cmd", [  # F1: the target is the word after the redirect, not the last word
+    f"cat > {SCRATCH}/msg.md <<'EOF'\nbody\nEOF",
+    f"python x.py > {SCRATCH}/out.txt 2>&1",
+    f"echo x >> {SCRATCH}/a.txt 2>/dev/null",
+])
+def test_463_f1_the_target_of_a_redirect_is_the_word_after_it(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "closing"
+
+
+@pytest.mark.parametrize("cmd", [  # F2: only a write can be a scratchpad write
+    f"gh pr merge 7 --squash --body-file {SCRATCH}/b.md",
+    f"gh pr merge 7 > {SCRATCH}/out.txt",
+    f"python tools/closeout.py 457 > {SCRATCH}/log.txt",
+    f"git push origin work {SCRATCH}/x",
+    f"rm {SCRATCH}/a.txt",
+])
+def test_463_f2_a_command_that_is_not_a_write_never_counts_as_one(tmp_path, cmd):
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "act"
+
+
+@pytest.mark.parametrize("cmd,kind", [  # F3 and F4: the cmdlet's target, not a path anywhere
+    (f"Set-Content -Path C:/repo/x.md -Value (Get-Content {SCRATCH}/a.md -Raw)", "act"),
+    (f"Set-Content -Path {SCRATCH}/a.md -Value (Get-Content C:/repo/x.md -Raw)", "closing"),
+    (f"Out-File {SCRATCH}/a.md", "closing"),
+    (f"Copy-Item a.md -Destination {SCRATCH} -Force", "closing"),
+    (f"Copy-Item {SCRATCH}/a.md -Destination C:/repo/a.md", "act"),
+    (f"Remove-Item {SCRATCH}/a.md", "act"),
+])
+def test_463_f3_f4_a_cmdlet_is_read_by_its_target(tmp_path, cmd, kind):
+    assert kind_of(tmp_path, "PowerShell", {"command": cmd}) == kind
+
+
+@pytest.mark.parametrize("name,cmd,kind", [  # F6: a scratchpad path held in a variable
+    ("Bash", f'S={SCRATCH}; cat > "$S/m.md"', "closing"),
+    ("Bash", f'S="{SCRATCH}"\ncp "$S/a" "$S/b"', "closing"),
+    ("Bash", f'S="{SCRATCH}"; cp "$S/a" C:/repo/x.md', "act"),
+    ("Bash", f'S="{SCRATCH}"; cat > C:/repo/x.md', "act"),
+    ("PowerShell", f"$s='{SCRATCH}'; Set-Content -Path \"$s\\a.md\" -Value y", "closing"),
+    ("PowerShell", f"$s='{SCRATCH}'; Set-Content -Path C:/repo/a.md -Value y", "act"),
+])
+def test_463_f6_a_variable_that_holds_the_scratchpad_is_followed(tmp_path, name, cmd, kind):
+    assert kind_of(tmp_path, name, {"command": cmd}) == kind
+
+
+def test_463_4_a_save_that_holds_a_comment_is_still_a_save(tmp_path):
+    cmd = "gh issue comment 5 --body-file b.md; git push origin state/the-role"
+    assert kind_of(tmp_path, "Bash", {"command": cmd}) == "save"
+
+
+def test_463_5_the_run_of_saves_counts_the_whole_prep_and_an_act_before_the_save_does_not_start_it(tmp_path):
+    def call(mid, minute, name, inp):
+        return reply(mid, T(21, f"10:{minute:02d}:00"), stop="tool_use", calls=[("u" + mid, name, inp)])
+    s = stop_session(tmp_path, [
+        call("r1", 0, "Read", {"file_path": PATH}),
+        call("r2", 1, "Write", {"file_path": "C:/x/builder-state/note.md"}),
+        call("r3", 2, "Bash", {"command": "gh pr merge 7 --squash"}),
+        call("r4", 3, "Bash", {"command": "gh issue comment 5 --body-file b.md"}),
+        call("r5", 4, "Edit", {"file_path": PLANNER_MD}),
+        call("r6", 5, "Bash", {"command": "gh issue comment 5 --body-file c.md"}),
+        call("r7", 6, "Write", {"file_path": SCRATCH + "/m.md"}),
+        call("r8", 7, "Bash", {"command": "git push origin state/the-role"}),
+        call("r9", 8, "SendMessage", {"to": "planner"}),
+        reply("r10", T(21, "10:09:00")),
+    ])
+    # the merge is the last real act. The comment before the first save is work, and the run of
+    # saves starts at that save and runs through the comment, the scratch write and the message
+    assert usage.split_labels(s.counted(), 10**9)[1] == ["start-up", "start-up", "work", "work"] + ["wind-down"] * 6
 
 
 def test_f18_ledger_keeps_a_mixed_session_in_the_day_totals_and_says_what_it_leaves_out(tmp_path, capsys):

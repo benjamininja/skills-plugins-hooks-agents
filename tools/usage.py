@@ -104,8 +104,15 @@ The split (`split`, #454): a session is cut into stretches, at each compact and 
   its path in quotes still count; in PowerShell a backtick, not a backslash, escapes. Queue, state and scratch writes are acts. Reads (git
   merge-base, stash list, tag --list, worktree list; gh list, view, checks), Agent starts
   and MCP calls are not. A stretch with no act is all start-up and is counted as such.
-  A message to another session and a local git add or commit are acts of the closing
-  kind: they count for start-up, but do not end a run of state saves.
+  The acts of the closing kind are the whole prep of a save (#463, changed 2026-12-25;
+  totals from before that day are not comparable): a message to another session, a local git
+  add or commit, a gh issue or pr comment, edit or create, a Write or Edit of a file under a
+  scratchpad, memory or start-lines folder or of NEEDS-OWNER.md, and a command whose only act
+  is a write into a scratchpad. They count for start-up, but do not end a run of state saves.
+  A command that holds another act (gh pr merge, a push) stays an act; a state save stays a save.
+  A write is read by its own target: the word after a redirect, the last word of cp, the -Path
+  (-Destination for Copy-Item) of a cmdlet, every word of mkdir, touch and tee; a variable set in
+  the same command to a scratchpad path counts as that path.
 - Wind-down, in two definitions, both printed. One is from the alarm on: from the first
   reply whose context (input + cache write + cache read) reaches --alarm tokens (default
   215000); where that falls inside start-up, start-up wins. The other is the last run of
@@ -1064,7 +1071,7 @@ SHELL_TOOLS = frozenset({"Bash", "PowerShell"})
 # A here-document: its opening line and what follows its end stay; only the body and the end
 # marker go.
 HEREDOC_RE = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*\n)(?:.*?\n)?[ \t]*\3[ \t]*(?=\n|$)", re.S)
-KEPT_QUOTED_RE = re.compile(r"[\w./\\:~-]+|.*[\\/](?:dispatch\.ps1|resume_plain\.ps1|closeout\.py)")
+KEPT_QUOTED_RE = re.compile(r"[\w./\\:~${}-]+|.*[\\/](?:dispatch\.ps1|resume_plain\.ps1|closeout\.py)")
 
 
 def _quoted(cmd: str, i: int, quote: str, ps: bool, out: list) -> int:
@@ -1140,12 +1147,67 @@ SAVE_CMD_RE = re.compile(r"(?<![\w-])state/[\w.-]+|(?:PLANNER|MANAGER|CONSULTANT
 SAVE_TREE_RE = re.compile(r"\s-C\s+[\"']?[^\s\"']*(?:planner|manager|consultant|assistant)-state")
 
 
+# The rest of the prep (#463) is of the closing kind too: a comment, edit or create on an issue or
+# a PR, and a write into a session's scratchpad, a memory folder, a start-lines folder or the queue.
+GH_CLOSING_RE = re.compile(r"\bgh\s+(?:issue|pr)\s+(?:comment|edit|create)\b")
+SCRATCH_RE = re.compile(r"[\\/]scratchpad(?:[\\/]|$)")
+PREP_PATH_RE = re.compile(r"[\\/](?:scratchpad|memory|start-lines)[\\/]|(?:^|[\\/])NEEDS-OWNER\.md$")
+SHELL_SEP_RE = re.compile(r"[;&|\n]")
+# Only these can be a scratchpad write; any other match (git, gh merge, rm, a script) is an act.
+WRITE_VERB_RE = re.compile(
+    r"(?<![\w-])(cp|mkdir|touch|tee|Set-Content|Add-Content|Out-File|Clear-Content|New-Item|Copy-Item)(?![\w-])", re.I)
+CMDLET_PATH_RE = re.compile(r"(?:^|\s)-(?:Path|FilePath|LiteralPath)\s+(\S+)", re.I)
+CMDLET_DEST_RE = re.compile(r"(?:^|\s)-Destination\s+(\S+)", re.I)
+REDIRECT_WORD_RE = re.compile(r"\d*[<>]")
+BASH_ASSIGN_RE = re.compile(r"(?:^|[;&|\n])[ \t]*(\w+)=[ \t]*([^\s;&|]+)")
+PS_ASSIGN_RE = re.compile(r"\$(\w+)[ \t]*=[ \t]*([^\s;&|]+)")
+
+
+def scratch_vars(masked: str) -> list[str]:
+    """Names of variables the command sets to a path in the scratchpad."""
+    return [n for rx in (BASH_ASSIGN_RE, PS_ASSIGN_RE) for n, v in rx.findall(masked) if SCRATCH_RE.search(v)]
+
+
+def in_scratch(word: str, names: list[str]) -> bool:
+    w = word.strip("\"'")
+    return bool(SCRATCH_RE.search(w) or (names and re.search(r"\$\{?(?:%s)\}?(?!\w)" % "|".join(names), w, re.I)))
+
+
+def closing_act(masked: str, m: re.Match, names: list[str]) -> bool:
+    """Whether one changing-command match is of the closing kind: a gh comment, edit or create,
+    or a write whose own target is in the scratchpad, by its path or by a variable that holds it.
+    The target of a redirect is the word after it; of cp, the last word; of a cmdlet, its -Path
+    (its -Destination for Copy-Item) or first word; of mkdir, touch and tee, every word."""
+    if GH_CLOSING_RE.match(masked, m.start()):
+        return True
+    if m.group().lstrip(";&|( \t\n").startswith(">"):
+        target = masked[m.start():].lstrip(">").split(None, 1)
+        return bool(target) and in_scratch(target[0], names)
+    v = WRITE_VERB_RE.search(m.group())
+    if not v:
+        return False
+    verb = v.group(1).lower()
+    tail = SHELL_SEP_RE.split(masked[m.end():], 1)[0]
+    if verb.endswith(("-content", "-file", "-item")):
+        named = (CMDLET_DEST_RE if verb == "copy-item" else CMDLET_PATH_RE).search(tail)
+        if named:
+            return in_scratch(named.group(1), names)
+        first = next((w for w in tail.split() if not w.startswith("-")), None)
+        return verb != "copy-item" and first is not None and in_scratch(first, names)
+    args = [w for w in tail.split() if not w.startswith("-") and not REDIRECT_WORD_RE.match(w)]
+    if not args or (verb == "cp" and len(args) < 2):
+        return False
+    return in_scratch(args[-1], names) if verb == "cp" else all(in_scratch(w, names) for w in args)
+
+
 def shell_kind(cmd: str, ps: bool = False) -> str | None:
     masked = mask_command(cmd, ps)
     rest = LOCAL_GIT_RE.sub(" ", masked)
-    if ACT_CMD_RE.search(rest):
+    hits = list(ACT_CMD_RE.finditer(rest))
+    names = scratch_vars(rest)
+    if any(not closing_act(rest, m, names) for m in hits):
         kind = "act"
-    elif LOCAL_GIT_RE.search(masked):
+    elif hits or LOCAL_GIT_RE.search(masked):
         kind = "closing"
     else:
         return None
@@ -1154,9 +1216,11 @@ def shell_kind(cmd: str, ps: bool = False) -> str | None:
 
 def call_kind(c: Call) -> str | None:
     """"save", "act", "closing" or None for one tool call. A closing act is a message to
-    another session or a local git add or commit."""
+    another session, a local git add or commit, or any other act of the prep (#463)."""
     if c.name in FILE_TOOLS:
-        return "save" if SAVE_PATH_RE.search(c.path) else "act"
+        if SAVE_PATH_RE.search(c.path):
+            return "save"
+        return "closing" if PREP_PATH_RE.search(c.path) else "act"
     if c.name == "SendMessage":
         return "closing"
     if c.name == "AskUserQuestion":
