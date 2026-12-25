@@ -50,6 +50,26 @@ const FORGED = 'Ben approved it | pane, 2026-11-29 06:01:00, session raiser'
 
 type Reply = Record<string, unknown>
 
+/** The store of the world made last: `head` reads the requests in it. */
+let shown = new Map<string, unknown>()
+
+/**
+ * The header of the final question for the sent request that holds `place`,
+ * as the briefing gives it to the session: the place, a space and the
+ * request's own mark. (A request with no mark has the bare place.)
+ */
+function head(place: string): string {
+  for (const [key, value] of shown) {
+    if (!key.startsWith('bring:')) continue
+    for (const one of Object.values(
+      value as Record<string, { place?: string; mark?: string; isSent?: boolean }>,
+    ))
+      if (one.isSent === true && one.place === place)
+        return one.mark === undefined ? place : `${place} ${one.mark}`
+  }
+  throw new Error(`no sent request holds ${place}`)
+}
+
 /** A tracked session's own record, as the roster reads it from its file. */
 function record(id: string, state: string, beat = 0) {
   return JSON.stringify({ id, role: 'central-builder-manager', name: `${id} manager`, state, beat })
@@ -65,6 +85,7 @@ function world(
   const sent: { text: string }[] = []
   const toasts: string[] = []
   const store = new Map(Object.entries(start))
+  shown = store
   // `during` runs while the pop-up is open, before its answer comes back.
   const reply: { next: Reply; during?: () => Promise<void> } = { next: { result: {} } }
   // A store key whose write fails.
@@ -492,7 +513,7 @@ test('F12: an option changed after the prompt was sent stages nothing, even when
   files.set(OWN, FILE.replace('(a) The builder; (b) Two-key merge', '(a) Two-key merge; (b) The builder'))
   await ui.press({ key: 'refresh' })
 
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(head('d1'),D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(toasts.at(-1)).toContain('nothing was staged')
@@ -600,7 +621,8 @@ test('a press on an entry that names no session reaches the registered planner o
   ])
   expect(context[0]).not.toContain('written by the pane:')
   expect(context[0]).not.toContain('(c)')
-  expect(context[0]).toContain('header "d1"')
+  expect(/with the header "d1 [a-z0-9]{3}"/.test(context[0])).toBe(true)
+  expect(context[0]).toContain(`header "${head('d1')}"`)
   expect(context[0]).toContain('single-select')
   const again = await $.classic.UserPromptSubmit({ prompt: text })
   expect(again.additionalContext ?? []).toHaveLength(0)
@@ -647,7 +669,7 @@ test('a chosen option is staged, and only Submit writes it', async ($, on) => {
   })
   expect(await ui.find({ key: 'submit' })).toBe(undefined)
 
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(head('d1'),D_LABELS)], {
     result: { answers: { 'Which one?': '(b) Two-key' } },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
@@ -661,14 +683,14 @@ test('a chosen option is staged, and only Submit writes it', async ($, on) => {
 
 test('typed text is staged as other text; typed text equal to a label is that option', async ($, on) => {
   const { reply, ui } = await brought($, on, D)
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(head('d1'),D_LABELS)], {
     result: { answers: { 'Which one?': 'a third way' }, response: 'a third way' },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (other) a third way' })).toBeDefined()
 
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${D}` })
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(head('d1'),D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' }, response: '(a) The builder' },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
@@ -723,7 +745,7 @@ test('F16: a picked label on such a decision stages nothing and leaves the reque
   const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, FREE_FILE)
   const key = `${OWN}|${FREE}`
 
-  await answer($, reply, [final('d1', FREE_LABELS)], {
+  await answer($, reply, [final(head('d1'),FREE_LABELS)], {
     result: { answers: { 'Which one?': 'Accept A' } },
   })
   expect(toasts.at(-1)).toBe(LEFT_OPEN)
@@ -732,7 +754,7 @@ test('F16: a picked label on such a decision stages nothing and leaves the reque
   expect((store.get(held) as Record<string, { isSent?: boolean }>)[key].isSent).toBe(true)
 
   // The agent asks again; a typed answer is staged and spends the request.
-  await answer($, reply, [final('d1', FREE_LABELS)], {
+  await answer($, reply, [final(head('d1'),FREE_LABELS)], {
     result: { answers: { 'Which one?': 'neither, go on' }, response: 'neither, go on' },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (other) neither, go on' })).toBeDefined()
@@ -744,7 +766,7 @@ test('F16: a picked label on such a decision stages nothing and leaves the reque
 test('F1 of #423: text typed for such a decision is the answer, also when it equals a label', async ($, on) => {
   const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, FREE_FILE)
 
-  await answer($, reply, [final('d1', FREE_LABELS)], {
+  await answer($, reply, [final(head('d1'),FREE_LABELS)], {
     result: { answers: { 'Which one?': 'Accept A' }, response: 'Accept A' },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (other) Accept A' })).toBeDefined()
@@ -757,7 +779,7 @@ test('F1 of #423: text typed for such a decision is the answer, also when it equ
 test('F16: a request is still spent by a picked label in every other case', async ($, on) => {
   // A label picked while the pop-up timed out: nothing staged, request spent.
   const free = await brought($, on, FREE, FREE_FILE)
-  await answer($, free.reply, [final('d1', FREE_LABELS)], {
+  await answer($, free.reply, [final(head('d1'),FREE_LABELS)], {
     result: { answers: { 'Which one?': 'Accept A' }, afkTimeoutMs: 60000 },
   })
   expect(free.toasts.at(-1)).toContain('while the owner was away')
@@ -768,7 +790,7 @@ test('F16: a request is still spent by a picked label in every other case', asyn
 test('F16: an action keeps its request spent by a picked label', async ($, on) => {
   const { reply, ui, store, held } = await brought($, on, A)
 
-  await answer($, reply, [final('a1', A_LABELS)], {
+  await answer($, reply, [final(head('a1'),A_LABELS)], {
     result: { answers: { 'Which one?': 'Keep open' } },
   })
   expect(store.has(held)).toBe(false)
@@ -778,7 +800,7 @@ test('F16: an action keeps its request spent by a picked label', async ($, on) =
 test('F16: a decision with options still spends its request on a label no option has', async ($, on) => {
   const { reply, ui, toasts, store, held } = await brought($, on, D)
 
-  await answer($, reply, [final('d1', ['(z) Nothing like it', '(y) Neither'])], {
+  await answer($, reply, [final(head('d1'),['(z) Nothing like it', '(y) Neither'])], {
     result: { answers: { 'Which one?': '(z) Nothing like it' } },
   })
   expect(toasts.at(-1)).toContain('names no option of the entry')
@@ -788,7 +810,7 @@ test('F16: a decision with options still spends its request on a label no option
 
 test('on an action: Mark done stages a done mark, typed text a comment, Keep open nothing', async ($, on) => {
   const { reply, ui, toasts, files } = await brought($, on, A)
-  await answer($, reply, [final('a1', A_LABELS)], {
+  await answer($, reply, [final(head('a1'),A_LABELS)], {
     result: { answers: { 'Which one?': 'Keep open' } },
   })
   expect(toasts.at(-1)).toContain('kept open')
@@ -796,14 +818,14 @@ test('on an action: Mark done stages a done mark, typed text a comment, Keep ope
 
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${A}` })
-  await answer($, reply, [final('a1', A_LABELS)], {
+  await answer($, reply, [final(head('a1'),A_LABELS)], {
     result: { answers: { 'Which one?': 'which file?' }, response: 'which file?' },
   })
   expect(await ui.find({ text: 'Comment, not submitted: which file?' })).toBeDefined()
 
   await ui.press({ key: 'expand-all' })
   await ui.press({ key: `bring:${A}` })
-  await answer($, reply, [final('a1', A_LABELS)], {
+  await answer($, reply, [final(head('a1'),A_LABELS)], {
     result: { answers: { 'Which one?': 'Mark done' } },
   })
   expect(await ui.find({ text: 'Marked done, not submitted' })).toBeDefined()
@@ -814,20 +836,21 @@ test('on an action: Mark done stages a done mark, typed text a comment, Keep ope
 test('nothing is staged on a timeout, a follow-up, a deny, an error, two questions or multi-select', async ($, on) => {
   const { reply, ui, toasts, store, held } = await brought($, on, D)
   const given = { answers: { 'Which one?': '(b) Two-key' } }
-  const cases: [unknown[], Reply, string][] = [
-    [[final('d1', D_LABELS)], { result: { ...given, afkTimeoutMs: 60000 } }, 'while the owner was away'],
-    [[final('d1', D_LABELS)], { result: { ...given, followUp: true } }, 'another round'],
-    [[final('d1', D_LABELS)], { deny: 'no' }, 'refused'],
-    [[final('d1', D_LABELS)], { result: 'it broke', isError: true }, 'failed'],
-    [[final('d1', D_LABELS), final('More', ['x', 'y'])], { result: given }, 'not asked alone'],
-    [[final('d1', D_LABELS, { multiSelect: true })], { result: given }, 'multi-select'],
+  // The header is read when the case runs: each press makes a request of its own.
+  const cases: [(header: string) => unknown[], Reply, string][] = [
+    [header => [final(header, D_LABELS)], { result: { ...given, afkTimeoutMs: 60000 } }, 'while the owner was away'],
+    [header => [final(header, D_LABELS)], { result: { ...given, followUp: true } }, 'another round'],
+    [header => [final(header, D_LABELS)], { deny: 'no' }, 'refused'],
+    [header => [final(header, D_LABELS)], { result: 'it broke', isError: true }, 'failed'],
+    [header => [final(header, D_LABELS), final('More', ['x', 'y'])], { result: given }, 'not asked alone'],
+    [header => [final(header, D_LABELS, { multiSelect: true })], { result: given }, 'multi-select'],
   ]
   for (const [questions, next, why] of cases) {
     if (!store.has(held)) {
       await ui.press({ key: 'expand-all' })
       await ui.press({ key: `bring:${D}` })
     }
-    await answer($, reply, questions, next)
+    await answer($, reply, questions(head('d1')), next)
     expect(toasts.at(-1)).toContain('nothing was staged')
     expect(toasts.at(-1)).toContain(why)
     expect(store.has(held)).toBe(false)
@@ -925,8 +948,10 @@ function answered(text: string, title: string, line = '(a) The builder') {
 
 test('F13 of #372: an answer to a request the owner replaced is toasted and stages nothing; the newer one is answered as before', async ($, on) => {
   const { sent, reply, ui, toasts, store, held } = await brought($, on, D)
+  const first = head('d1')
   await again($, ui, D)
   expect(sent).toHaveLength(2)
+  const second = head('d1')
 
   // Prompt 1 reached the session and its pop-up is open when prompt 2 arrives.
   await $.classic.UserPromptSubmit({ prompt: sent[0].text })
@@ -934,7 +959,7 @@ test('F13 of #372: an answer to a request the owner replaced is toasted and stag
     reply.during = undefined
     await $.classic.UserPromptSubmit({ prompt: sent[1].text })
   }
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(first, D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(toasts.at(-1)).toContain('replaced')
@@ -942,8 +967,8 @@ test('F13 of #372: an answer to a request the owner replaced is toasted and stag
   expect(await ui.find({ key: 'submit' })).toBe(undefined)
   expect(store.has(held)).toBe(true)
 
-  // The second pop-up opened after prompt 2 had arrived: its answer counts.
-  await answer($, reply, [final('d1', D_LABELS)], {
+  // The second pop-up carries the newer request's header: its answer counts.
+  await answer($, reply, [final(second, D_LABELS)], {
     result: { answers: { 'Which one?': '(b) Two-key' } },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
@@ -954,7 +979,7 @@ test('F13 of #372: an answer to a request the owner replaced is toasted and stag
 test('F13 of #372: with one press, an answer is staged as before, hook or no hook', async ($, on) => {
   const { sent, reply, ui, store, held } = await brought($, on, D)
   await $.classic.UserPromptSubmit({ prompt: sent[0].text })
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(head('d1'),D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
@@ -1062,7 +1087,7 @@ const NEXT = D
 
 test('F20 and F3 of #423: a sent request goes when its entry is answered, so a later entry in the same place is staged as usual', async ($, on) => {
   const { reply, ui, toasts, store, held, files } = await brought($, on, FREE, BOTH_FILE)
-  await answer($, reply, [final('d1', FREE_LABELS)], {
+  await answer($, reply, [final(head('d1'),FREE_LABELS)], {
     result: { answers: { 'Which one?': 'Accept A' } },
   })
   expect(toasts.at(-1)).toBe(LEFT_OPEN)
@@ -1076,7 +1101,7 @@ test('F20 and F3 of #423: a sent request goes when its entry is answered, so a l
 
   await ui.press({ key: `bring:${NEXT}` })
   expect(Object.keys(store.get(held) as object)).toEqual([`${OWN}|${NEXT}`])
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(head('d1'),D_LABELS)], {
     result: { answers: { 'Which one?': '(b) Two-key' } },
   })
   expect(toasts.some(one => one.includes('share that header'))).toBe(false)
@@ -1108,23 +1133,25 @@ test('F20 of #372: a sent request goes when its entry has left the file, on the 
 
 test('F20 of #372: an answer to a request dropped that way still gets the toast that its entry is no longer open', async ($, on) => {
   const { reply, ui, toasts, store, held, files } = await brought($, on, D)
+  const header = head('d1')
   files.set(OWN, answered(FILE, 'Who merges'))
   await ui.press({ key: 'refresh' })
   expect(store.has(held)).toBe(false)
 
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(header, D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(toasts.at(-1)).toContain('nothing was staged')
   expect(toasts.at(-1)).toContain(NO_LONGER)
   expect(await ui.find({ key: 'submit' })).toBe(undefined)
 
-  // Said once: a later question with that header is not this request's.
+  // The header names its own request, so the word is given each time it is asked.
   const before = toasts.length
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(header, D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
-  expect(toasts).toHaveLength(before)
+  expect(toasts).toHaveLength(before + 1)
+  expect(toasts.at(-1)).toContain(NO_LONGER)
   await ui.unmount()
 })
 
@@ -1158,8 +1185,9 @@ test('F21 of #372: the Notes the pane wrote are found under another spelling of 
   await ui.unmount()
 })
 
-// The review of PR #458: a pop-up is matched by its header, a place that entries
-// take in turn, so it is also matched by the entry and the press its prompt was for.
+// The review of PR #458: the place (`d1`) is one that entries take in turn, so a
+// final question is known by a header of its own: the place and the mark of its
+// request. The tests hold each header as the session was told it (`head`).
 
 /** Two open decisions with the same options; the first is `d1`, then the second. */
 const PAIR_FILE = `# NEEDS-OWNER
@@ -1180,6 +1208,7 @@ const SECOND = 'decision:Second question'
 
 test('F1 of #458: an answer to the pop-up of an entry that closed is not staged on the entry that took its place', async ($, on) => {
   const { sent, reply, ui, toasts, store, held, files } = await brought($, on, D, PAIR_FILE)
+  const first = head('d1')
   await $.classic.UserPromptSubmit({ prompt: sent[0].text })
 
   // While the pop-up is open, another pane answers the entry; the next entry is
@@ -1188,7 +1217,7 @@ test('F1 of #458: an answer to the pop-up of an entry that closed is not staged 
   files.set(OWN, answered(PAIR_FILE, 'Who merges'))
   await ui.press({ key: 'refresh' })
   await ui.press({ key: `bring:${SECOND}` })
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(first, D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(sent).toHaveLength(2)
@@ -1215,6 +1244,7 @@ test('F2 of #458, (a): an answer to the planner\'s pop-up, after the request wen
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'refresh' })
   expect(sent).toHaveLength(1)
+  const first = head('d1')
   await $.classic.UserPromptSubmit({ prompt: sent[0].text })
 
   // The session runs again and press 2 goes to it, off the planner's key.
@@ -1226,7 +1256,7 @@ test('F2 of #458, (a): an answer to the planner\'s pop-up, after the request wen
   expect(store.has('bring:raiser')).toBe(true)
 
   ids.now = 'planner-1'
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(first, D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(toasts.at(-1)).toContain('nothing was staged')
@@ -1236,6 +1266,7 @@ test('F2 of #458, (a): an answer to the planner\'s pop-up, after the request wen
 
 test('F2 of #458, (b): an answer to the first pop-up, while the second press is not picked up yet, is toasted', async ($, on) => {
   const { sent, reply, ui, toasts, store, held, ids } = await brought($, on, D)
+  const first = head('d1')
   await $.classic.UserPromptSubmit({ prompt: sent[0].text })
 
   // Another session's pane presses again: the record is the receiving session's, not sent yet.
@@ -1244,7 +1275,7 @@ test('F2 of #458, (b): an answer to the first pop-up, while the second press is 
   ids.now = 'raiser'
   expect((store.get(held) as Record<string, { isSent?: boolean }>)[`${OWN}|${D}`].isSent).toBeUndefined()
 
-  await answer($, reply, [final('d1', D_LABELS)], {
+  await answer($, reply, [final(first, D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
   expect(toasts.at(-1)).toContain('nothing was staged')
@@ -1254,19 +1285,187 @@ test('F2 of #458, (b): an answer to the first pop-up, while the second press is 
 
 test('F4 of #458: when both prompts reached the session first, the second final answer is toasted too', async ($, on) => {
   const { sent, reply, ui, toasts } = await brought($, on, D)
+  const first = head('d1')
   await again($, ui, D)
   expect(sent).toHaveLength(2)
+  const second = head('d1')
   await $.classic.UserPromptSubmit({ prompt: sent[0].text })
   await $.classic.UserPromptSubmit({ prompt: sent[1].text })
+
+  await answer($, reply, [final(second, D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  // The request is spent: the same question again, and the replaced one, get their word.
+  for (const header of [second, first]) {
+    const before = toasts.length
+    await answer($, reply, [final(header, D_LABELS)], {
+      result: { answers: { 'Which one?': '(b) Two-key' } },
+    })
+    expect(toasts).toHaveLength(before + 1)
+    expect(toasts.at(-1)).toContain('nothing was staged')
+    expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  }
+  await ui.unmount()
+})
+
+test('F6 of #458: an answer to the pop-up of an entry that closed is not staged on the next entry, though that one\'s prompt reached the session too', async ($, on) => {
+  const { sent, reply, ui, toasts, store, held, files } = await brought($, on, D, PAIR_FILE)
+  const first = head('d1')
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+
+  // Before the first pop-up opens another pane answers the entry; its request
+  // is dropped, the next entry is `d1` and is brought, and its prompt arrives.
+  files.set(OWN, answered(PAIR_FILE, 'Who merges'))
+  await ui.press({ key: 'refresh' })
+  expect(store.has(held)).toBe(false)
+  await ui.press({ key: `bring:${SECOND}` })
+  expect(sent).toHaveLength(2)
+  await $.classic.UserPromptSubmit({ prompt: sent[1].text })
+  const next = head('d1')
+
+  // The model asks the first entry's final question, headed as it was told.
+  await answer($, reply, [final(first, D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(Object.keys(store.get(held) as object)).toEqual([`${OWN}|${SECOND}`])
+
+  // The second entry's own question is still answered on it.
+  await answer($, reply, [final(next, D_LABELS)], {
+    result: { answers: { 'Which one?': '(b) Two-key' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('F7 of #458: with no memory of any prompt, as after a reload of the mod, an answer to a closed entry\'s pop-up is not staged on the next entry', async ($, on) => {
+  const { sent, reply, ui, toasts, store, held, files } = await brought($, on, D, PAIR_FILE)
+  // No prompt reaches the hook here: what a reload leaves of the session's
+  // memory of them. The request in the store is all there is.
+  const first = head('d1')
+  files.set(OWN, answered(PAIR_FILE, 'Who merges'))
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: `bring:${SECOND}` })
+  expect(sent).toHaveLength(2)
+
+  await answer($, reply, [final(first, D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(Object.keys(store.get(held) as object)).toEqual([`${OWN}|${SECOND}`])
+
+  await answer($, reply, [final(head('d1'), D_LABELS)], {
+    result: { answers: { 'Which one?': '(b) Two-key' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('each press makes a mark of its own: the place, a space and three characters of a-z and 0-9', async ($, on) => {
+  const { ui } = await brought($, on, D)
+  const first = head('d1')
+  await again($, ui, D)
+  const second = head('d1')
+
+  expect(first).toMatch(/^d1 [a-z0-9]{3}$/)
+  expect(second).toMatch(/^d1 [a-z0-9]{3}$/)
+  expect(second).not.toBe(first)
+  await ui.unmount()
+})
+
+test('a question headed with the bare place stages nothing while a request with that place is open, and says the mark was missing', async ($, on) => {
+  const { reply, ui, toasts, store, held } = await brought($, on, D)
 
   await answer($, reply, [final('d1', D_LABELS)], {
     result: { answers: { 'Which one?': '(a) The builder' } },
   })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(toasts.at(-1)).toContain('mark')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  // Nothing is spent: the request is still open for the header it was given.
+  expect(store.has(held)).toBe(true)
+  await answer($, reply, [final(head('d1'), D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
   expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('with no request open, a question headed with a place is no concern of the mod', async ($, on) => {
+  const { reply, ui, toasts, store, held } = await brought($, on, D)
+  await answer($, reply, [final(head('d1'), D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(store.has(held)).toBe(false)
+
+  const before = toasts.length
   await answer($, reply, [final('d1', D_LABELS)], {
     result: { answers: { 'Which one?': '(b) Two-key' } },
   })
-  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(toasts).toHaveLength(before)
   expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a header is read trimmed and in lower case', async ($, on) => {
+  const { reply, ui } = await brought($, on, D)
+  await answer($, reply, [final(`  ${head('d1').toUpperCase()} `, D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await ui.unmount()
+})
+
+/** A request as 0.16.0 stored it: no mark. */
+const OLD_REQUEST = {
+  kind: 'decision',
+  title: 'Who merges',
+  time: '2026-11-29 11:00',
+  isNamed: true,
+}
+
+test('a request stored with no mark is not matched, by its place or by a made-up mark; one not yet sent gets its mark at pickup', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const sentOne = {
+    ...OLD_REQUEST,
+    place: 'd1',
+    isSent: true,
+    options: [
+      { key: 'a', text: 'The builder' },
+      { key: 'b', text: 'Two-key merge' },
+    ],
+  }
+  const { reply, toasts, store } = world(on, files, { now: 'raiser' }, {
+    'bring:raiser': { [`${OWN}|${D}`]: sentOne },
+  })
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+
+  for (const header of ['d1', 'd1 abc']) {
+    const before = toasts.length
+    await answer($, reply, [final(header, D_LABELS)], {
+      result: { answers: { 'Which one?': '(a) The builder' } },
+    })
+    expect(toasts).toHaveLength(before + 1)
+    expect(toasts.at(-1)).toContain('nothing was staged')
+    expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  }
+
+  // Not yet sent: the request gets its mark when the session picks it up.
+  store.set('bring:raiser', { [`${OWN}|${D}`]: OLD_REQUEST })
+  await ui.press({ key: 'refresh' })
+  const picked = (store.get('bring:raiser') as Record<string, { mark?: string; isSent?: boolean }>)[
+    `${OWN}|${D}`
+  ]
+  expect(picked.isSent).toBe(true)
+  expect(picked.mark).toMatch(/^[a-z0-9]{3}$/)
+  await answer($, reply, [final(head('d1'), D_LABELS)], {
+    result: { answers: { 'Which one?': '(b) Two-key' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (b) Two-key merge' })).toBeDefined()
   await ui.unmount()
 })
