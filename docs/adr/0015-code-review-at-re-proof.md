@@ -1,8 +1,10 @@
 # A code review at re-proof
 
 - Status: accepted; revised 2026-11-11 (Revision 1 below records the
-  first live run) and 2026-11-12 (Revision 2 drops the code-review
-  fork); the earlier text is kept as history
+  first live run), 2026-11-12 (Revision 2 drops the code-review fork)
+  and 2026-12-21 (Revision 3 adds a second, cold pass for heavy work, a
+  document review, a bypass and a review of role PRs); the earlier text
+  is kept as history
 - Date: 2026-11-09
 - Scope: `plugins/session-dispatch-managers-build-review/` (`session-rules`
   `references/code-review.md`, the close out in `dispatch.md`, the
@@ -196,3 +198,100 @@ Ben's ruling, in the Tools planner's chat, by button: "Drop the fork
   and the `general` class carry its part. If reviews start missing bugs
   that land as fixes, the "Updating a ruleset" loop is the place to add
   them.
+
+## Revision 3 (2026-12-21): two passes for heavy work, a document review, a bypass
+
+Ticket: tools #376, handed over by the Dugout Standard planner on Ben's
+button there. Ben asked for a second review pass for heavy code work,
+read cold, to corroborate, challenge or add to the first; beside it a
+one-pass review for documents and a bypass. He decided its eight open
+points by button in the Tools planner's chat, each recorded on #376.
+
+**The evidence** (issues/376 issuecomment-7260150572 and
+issuecomment-7260737545): 113 builder PRs over the same two weeks in
+two repositories, 30 of them with a blocking finding at the first
+review, 56 blocking findings in all. A high tier or 600 lines or more
+reached 31 PRs (27 percent) and 22 of the 30. No row measures what a
+second cold pass adds; one trial in the private repository found four
+of its eight findings only on the cold pass. 27 planner and manager
+PRs here changed gate text with no review at all.
+
+**Ben's answers:**
+
+- **Point 3, who calls two passes** (issuecomment-7260748356): two
+  passes by default when the ticket's tier is high or the PR is 600
+  lines or more at re-proof, added plus deleted as GitHub counts them;
+  beyond that by a `Review:` line the planner sets on the ticket, or by
+  Ben's word. The manager reads the two facts and can only add a pass.
+  A project's rules file may name more classes, never fewer.
+- **Point 4, the bypass** (issuecomment-7260765570): Ben only, by
+  button, for one named PR at its head. It drops the second pass only;
+  one review always stays. The manager posts one line on the PR. A
+  planner or a manager may recommend it.
+- **Point 7, documents and role PRs** (issuecomment-7915792512): a
+  builder PR that changes gate text counts as code. A builder PR of
+  other text only gets the one-pass document review, which is the light
+  review of Q4 under a new name; the floor never gives it two passes,
+  a `Review:` line or Ben's word still can. A planner's or a manager's
+  own PR that changes rule text (never a state file) gets one light
+  review, started by the manager before it asks Ben's merge question.
+- **Point 2, what makes pass two cold** (issuecomment-7915964317): both
+  passes get the same packet, which also names the owner's decision the
+  ticket serves, and one more limit: `gh pr view` without `--comments`.
+  Both start at once; the manager holds pass one's findings until both
+  return.
+- **How review is organised** (issuecomment-7916129520): each pass stays
+  a fresh reviewer subagent, started by the PR's manager. The reviewer
+  returns a short fixed finding form, which the manager posts as it is
+  with only its ruling added. On a role's own PR the other role rules
+  the findings: the planner on a manager's PR, the manager on a
+  planner's; Ben breaks a tie. A finding that is a product choice goes
+  to the planner as a choice for Ben. A review lead session is
+  reconsidered only on evidence: the ledger showing review traffic
+  drives a manager's compacts, or two managers of one project ruling
+  differently.
+- **Point 6, the model** (issuecomment-7916167652): `model: opus` in the
+  reviewer agent's file, for every review and both passes.
+- **Point 1, who reconciles** (issuecomment-7917123089): the manager
+  merges both lists into one and rules each finding by a check against
+  the code, never by overlap between the passes.
+- **Point 5, the round** (issuecomment-7917140731): one round over the
+  merged list. The builder answers each blocking finding once, one
+  fresh reviewer re-checks, the manager decides each one still open.
+- **The plan gate** (issuecomment-7917534973): a PR on a specialist
+  auditor's list that is in the two-pass class gets a second fresh run
+  of the same auditor, with the same packet. One kind of reviewer per PR
+  still holds.
+
+**What of the answers of 2026-11-09 still holds** (point 8, Ben's
+confirmation of the planner's reading, issuecomment-7917345228):
+
+| Answer | Now |
+|---|---|
+| Q1, the manager at re-proof | Kept |
+| Q2, `code-review` | Withdrawn, by Revision 2 |
+| Q3, scaled by tier | Changed: effort still by tier; the model is pinned to Opus (point 6) |
+| Q4, code PRs only, light review for text | Changed: gate text counts as code; the light review is the document review; a role's own PR gets one light review (point 7); heavy PRs get two passes (points 3, 4) |
+| Q5, a reviewer packet | Kept, with the decision line and the `--comments` limit (point 2) |
+| Q7, both repos, own rulesets | Kept |
+| Q12, the manager's read-only subagent | Kept |
+| Q13, one round | Kept, over the merged list (point 5) |
+| Q14, the shared process in `session-rules`, a ruleset skill per repo | Kept |
+| Q15, manager drafts, builder lands | Kept for a bug a review missed; a ruling made a second time also gets a ruleset line, proposed by the planner |
+
+The Decision's line "One reviewer" now reads: one pass by default, two
+for the class above, never two kinds of reviewer on one PR.
+
+**Alternatives Ben passed over:** the `Review:` line alone, with nothing
+automatic; a wider floor (medium at 300 lines or more too); a bypass
+that skips the whole review; a review lead session; the planner, or a
+third reviewer, as reconciler; a round per pass; a new ADR in place of
+this revision.
+
+**Cost, not yet measured.** `tools/usage.py` does not count subagent
+runs, so the manager writes down each reviewer run's tokens from the
+run's own report. After the first ten two-pass PRs, and separately
+after the first ten role PRs reviewed, the counts are posted on #376
+and Ben is asked again. The tier, the 600 lines and the Opus pin are
+first settings; the recount may move a light review to a cheaper model
+on Ben's word.

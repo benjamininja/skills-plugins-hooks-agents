@@ -14,17 +14,27 @@ every clear:
 
 > Act as the central-planner of `<owner>/<repo>`. Call the owner
 > `<name>` and yourself Claude. Load the session-rules skill and follow
-> the role's read list. State branch: `state/central-planner`. Act on
-> the state file's Next list.
+> the role's read list. State branch: `state/central-planner`. Reset
+> each of your managers that is prepared and has work, then act on the
+> state file's Next list.
 
-## Read list, at the start of a session
+## Read list, after a clear or a new start
 
-In order: the owner's preferences, if `CLAUDE.md` names a file for
-them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file,
-read from your state branch with `git fetch origin`, then
-`git show origin/state/central-planner:.claude/memory/PLANNER.md`; the
-owner's queue file. Then run the open issue list and the open PR list.
-Act on the state file's Next list.
+First load the `session-rules` skill. If `/owner role planner`
+has not run in this session yet and the project uses that mod, end the turn there (`session-rules`,
+"A role session's first turn"). Then, in order: the owner's
+preferences, if `CLAUDE.md` names a file for
+them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
+Current block, read from your state branch with `git fetch origin`,
+then `git show origin/state/central-planner:.claude/memory/PLANNER.md`;
+the owner's queue file. Then reset your managers (`session-rules`, "The
+reset") and run the open issue list and the open PR list. Act on the
+state file's Next list. The state file's Reference
+part is read when a step needs it.
+
+After a compact the session reads its state file's Current block first,
+before it acts, then the short list in `session-rules`, "After a
+compact, not a clear".
 
 ## What you answer for
 

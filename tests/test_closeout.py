@@ -478,7 +478,7 @@ def test_never_acts_on_a_worktree_outside_the_folder(proj, capsys):
     assert code == 1 and "no worktree of that name" in out and elsewhere.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
     assert "elsewhere: outside" in out and "never acted on" in out
-    assert "outside the folder 1" in out.rstrip().splitlines()[-1]
+    assert "outside the folder 1" in out.rstrip().splitlines()[-2]
     assert elsewhere.exists()
 
 
@@ -697,6 +697,40 @@ def test_extra_branches(proj, capsys):
     assert not has_branch(proj, "feat-merged") and has_branch(proj, "feat-open")
 
 
+def merged_state_worktree(proj, name="st", number=9):
+    wt = add_worktree(proj.main, name, "state/planner")
+    commit_file(wt, "PLANNER.md", "x\n", "state")
+    tip = git(wt, "rev-parse", "HEAD").stdout.strip()
+    squash(proj, "state/planner")
+    proj.set_prs([{"number": number, "headRefName": "state/planner", "headRefOid": tip}])
+    return wt
+
+
+def test_state_worktree_refused_by_name(proj, capsys):
+    wt = merged_state_worktree(proj)
+    for extra in ((), ("--apply",)):
+        code, out = run_closeout(capsys, proj.main, "st", *extra)
+        assert code == 1, out
+        assert "st: refused: state branch state/planner" in out
+        assert wt.exists() and has_branch(proj, "state/planner")
+
+
+def test_state_worktree_refused_in_list(proj, capsys):
+    wt = merged_state_worktree(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert "st: refused: state branch state/planner" in out
+    assert "would remove" not in out and wt.exists()
+
+
+def test_state_branch_named_with_branch_is_kept(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    git(wt, "branch", "state/planner")
+    for extra in ((), ("--apply",)):
+        code, out = run_closeout(capsys, proj.main, "b1", *extra, "--branch", "state/planner")
+        assert "kept: branch state/planner" in out and "state branch" in out
+    assert has_branch(proj, "state/planner") and not has_branch(proj, "worktree-b1")
+
+
 def test_list_mode(proj, capsys):
     merged_builder(proj, "m1", number=1)
     w2 = add_worktree(proj.main, "e1")  # no commit of its own
@@ -722,10 +756,11 @@ def test_list_mode(proj, capsys):
     assert "ghost: unknown to git: listed, never removed; folder link" in out
     assert f"e1{closeout.INUSE_SUFFIX}: an interrupted in-use check of e1" in out
     assert "g1: refused: git record only: the folder is gone" in out
-    assert out.rstrip().splitlines()[-1] == (
+    assert out.rstrip().splitlines()[-2] == (
         "count of worktrees: merged and still there 2; no commit of its own 1; unknown 1; "
         "open PR 0; locked 0; no readable HEAD 0; refused for another reason 1; "
         "outside the folder 0")
+    assert out.rstrip().splitlines()[-1] == NO_LOOSE
     assert snapshot(proj) == before and w2.exists()
 
 
@@ -831,7 +866,7 @@ def test_no_readable_head_is_its_own_verdict(proj, capsys):
     assert "detached at" not in out
     assert wt.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
-    assert "no readable HEAD 1" in out.rstrip().splitlines()[-1]
+    assert "no readable HEAD 1" in out.rstrip().splitlines()[-2]
 
 
 def test_lock_reason_printed_and_counted_as_locked(proj, capsys):
@@ -839,7 +874,7 @@ def test_lock_reason_printed_and_counted_as_locked(proj, capsys):
     git(proj.main, "worktree", "lock", "--reason", "claude session 1234 pid 99", str(wt))
     code, out = run_closeout(capsys, proj.main, "--list")
     assert "locked: claude session 1234 pid 99" in out
-    last = out.rstrip().splitlines()[-1]
+    last = out.rstrip().splitlines()[-2]
     assert "locked 1" in last and "no commit of its own 0" in last
     assert "locked" in git(proj.main, "worktree", "list", "--porcelain").stdout  # never unlocked
 
@@ -850,7 +885,7 @@ def test_open_pr_is_its_own_verdict(proj, capsys):
     code, out = run_closeout(capsys, proj.main, "b1", "--apply")
     assert code == 1 and "b1: refused: open PR: PR #21 is open" in out and wt.exists()
     code, out = run_closeout(capsys, proj.main, "--list")
-    assert "open PR 1" in out.rstrip().splitlines()[-1]
+    assert "open PR 1" in out.rstrip().splitlines()[-2]
 
 
 # Code review round 1 (F1, F2, F5, F6) ----------------------------------------
@@ -915,3 +950,808 @@ def test_refuses_without_origin_head(proj, capsys):
     git(proj.main, "remote", "set-head", "origin", "--delete")
     code, out = run_closeout(capsys, proj.main, "b1", "--apply")
     assert code == 2 and "cannot tell the main branch" in out
+
+
+# A stale session lock (#360) ------------------------------------------------
+
+def dead_pid():
+    """The id of a process that has finished, read as gone by the script's own check."""
+    for _ in range(5):
+        child = subprocess.Popen([sys.executable, "-c", "pass"])
+        child.wait()
+        if closeout.process_state(child.pid)[0] == closeout.GONE:
+            return child.pid
+    pytest.fail("no finished process id reads as gone")
+
+
+@pytest.fixture
+def live_child():
+    """A running process that is not a Claude session: a reused process id."""
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
+    yield child.pid
+    child.kill()
+    child.wait()
+
+
+def lock(p, wt, reason=None):
+    extra = ["--reason", reason] if reason is not None else []
+    git(p.main, "worktree", "lock", *extra, str(wt))
+
+
+def lock_line(p, name):
+    """The worktree's `locked` line in the porcelain list, or None."""
+    for block in git(p.main, "worktree", "list", "--porcelain").stdout.split("\n\n"):
+        lines = block.strip().splitlines()
+        if lines and lines[0].endswith("/" + name):
+            return next((x for x in lines if x == "locked" or x.startswith("locked ")), None)
+    raise AssertionError(f"{name} is not listed")
+
+
+def test_process_state_answers():
+    assert closeout.process_state(os.getpid()) == (closeout.RUNNING, "")
+    assert closeout.process_state(dead_pid()) == (closeout.GONE, "")
+    for pid in (0, -1, closeout.PID_MAX + 1):
+        state, why = closeout.process_state(pid)
+        assert state is None and "not a process id" in why
+
+
+@pytest.mark.skipif(WIN, reason="the POSIX check")
+def test_posix_check_never_reads_gone_when_unsure(monkeypatch):
+    def denied(pid, sig):
+        raise PermissionError(1, "Operation not permitted")
+    monkeypatch.setattr(closeout.os, "kill", denied)
+    assert closeout.process_state(1234)[0] == closeout.RUNNING
+
+    def broken(pid, sig):
+        raise OSError(22, "Invalid argument")
+    monkeypatch.setattr(closeout.os, "kill", broken)
+    state, why = closeout.process_state(1234)
+    assert state is None and "os.kill failed" in why
+
+    def too_big(pid, sig):
+        raise OverflowError("signed integer is greater than maximum")
+    monkeypatch.setattr(closeout.os, "kill", too_big)
+    state, why = closeout.process_state(1234)
+    assert state is None and "os.kill failed" in why
+
+
+@pytest.mark.parametrize("platform", ["cygwin", "msys", "freebsd13"])
+def test_other_platform_cannot_tell(monkeypatch, platform):
+    """F1 of the review: a Cygwin or MSYS2 os.kill reads its own pid table, not the system's."""
+    def no_such(pid, sig):
+        raise ProcessLookupError(3, "No such process")
+    monkeypatch.setattr(closeout, "WIN", False)
+    monkeypatch.setattr(closeout.sys, "platform", platform)
+    monkeypatch.setattr(closeout.os, "kill", no_such)
+    state, why = closeout.process_state(1234)
+    assert state is None and f"no process check on {platform}" in why
+
+
+def test_porcelain_splits_on_newline_only():
+    """F2 of the review: a U+2028 in a lock reason does not end the line."""
+    text = "worktree /x/b1\nHEAD " + "a" * 40 + "\nlocked claude session b1 (pid 5) more\n"
+    wt = closeout.parse_worktrees(text)[0]
+    assert wt["locked"] == "claude session b1 (pid 5) more"
+    assert closeout.session_lock_pid(wt["locked"], "b1") is None
+
+
+@pytest.mark.skipif(not WIN, reason="the Windows check")
+def test_windows_check_never_reads_gone_when_unsure(monkeypatch):
+    def no_dll():
+        raise OSError("no kernel32")
+    monkeypatch.setattr(closeout, "_kernel32", no_dll)
+    state, why = closeout.process_state(1234)
+    assert state is None and "kernel32 cannot be loaded" in why
+
+    class K32:
+        handle = 0
+        wait = closeout.WAIT_OBJECT_0
+
+        def OpenProcess(self, access, inherit, pid):
+            return self.handle
+
+        def WaitForSingleObject(self, handle, ms):
+            return self.wait
+
+        def CloseHandle(self, handle):
+            return 1
+    k32 = K32()
+    monkeypatch.setattr(closeout, "_kernel32", lambda: k32)
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: 6)  # ERROR_INVALID_HANDLE
+    state, why = closeout.process_state(1234)
+    assert state is None and "Windows error 6" in why
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: closeout.ERROR_ACCESS_DENIED)
+    assert closeout.process_state(1234)[0] == closeout.RUNNING
+    monkeypatch.setattr(closeout.ctypes, "get_last_error", lambda: closeout.ERROR_INVALID_PARAMETER)
+    assert closeout.process_state(1234) == (closeout.GONE, "")
+    k32.handle, k32.wait = 99, 0xFFFFFFFF  # WAIT_FAILED
+    state, why = closeout.process_state(1234)
+    assert state is None and "WaitForSingleObject returned" in why
+    k32.wait = closeout.WAIT_TIMEOUT
+    assert closeout.process_state(1234)[0] == closeout.RUNNING
+
+
+def test_stale_session_lock_is_released_and_removed(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 0, out
+    assert f"b1: released a stale session lock (pid {pid})" in out
+    assert "b1: removed (merged, PR #7)" in out and "branch worktree-b1 deleted" in out
+    assert not wt.exists() and not has_branch(proj, "worktree-b1")
+
+
+def test_stale_session_lock_dry_run_changes_nothing(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "b1")
+    assert code == 0, out
+    assert f"b1: would release a stale session lock (pid {pid}), then remove (merged, PR #7)" in out
+    assert snapshot(proj) == before
+    assert lock_line(proj, "b1") == f"locked claude session b1 (pid {pid})"
+
+
+def test_session_process_alive_refuses(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {os.getpid()})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"locked: claude session b1 (pid {os.getpid()}): the session's process is still running" in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_reused_process_id_refuses(proj, capsys, live_child):
+    """A live process that is not a Claude session holds the id: it reads as alive."""
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {live_child})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and "the session's process is still running" in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_session_lock_of_another_builder_refuses(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b2 (pid {pid})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and f"b1: refused: locked: claude session b2 (pid {pid})" in out
+    assert "stale" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+@pytest.mark.parametrize("form", [
+    "claude session b1 (pid {pid}) and more",
+    "claude session b1 (pid {pid}).",
+    "x claude session b1 (pid {pid})",
+    "claude session b1 (pid {pid}x)",
+    "claude session b1 (pid )",
+    "claude session b1",
+    None,
+])
+def test_other_lock_reasons_refuse(proj, capsys, form):
+    wt, _ = merged_builder(proj, "b1")
+    reason = form.format(pid=dead_pid()) if form else None
+    lock(proj, wt, reason)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"b1: refused: locked: {reason or 'no reason given'}" in out
+    assert "stale" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_process_check_that_cannot_tell_refuses(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, "claude session b1 (pid 4242)")
+    monkeypatch.setattr(closeout, "process_state", lambda pid: (None, "the check timed out"))
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert ("locked: claude session b1 (pid 4242): the session's process could not be "
+            "checked: the check timed out") in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_stale_session_lock_on_unmerged_worktree_stays(proj, capsys):
+    wt, _ = builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and "b1: refused: commits and no merged or open PR" in out
+    assert f"locked: a stale session lock (pid {pid}), kept while anything else refuses" in out
+    assert "released" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_session_process_back_at_the_second_check_refuses(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, "claude session b1 (pid 4242)")
+    answers = iter([(closeout.GONE, ""), (closeout.RUNNING, "")])
+    monkeypatch.setattr(closeout, "process_state", lambda pid: next(answers))
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert "the session's process is still running; nothing removed" in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+def test_unlock_fails_removes_nothing(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            return 128, "", "fatal: unlock refused by the test\n"
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert "git worktree unlock failed: fatal: unlock refused by the test; nothing removed" in out
+    assert "released" not in out and "b1: removed" not in out
+    assert wt.exists() and has_branch(proj, "worktree-b1") and lock_line(proj, "b1") is not None
+
+
+def test_unlock_that_leaves_the_lock_removes_nothing(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            return 0, "", ""  # says it passed, changes nothing
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1 and "git worktree unlock passed but it is still locked" in out
+    assert "now unlocked" not in out
+    assert wt.exists() and lock_line(proj, "b1") is not None
+
+
+@pytest.mark.parametrize("answer, said", [
+    ((128, "", "fatal: broken"), "git worktree list failed after the unlock, so the lock cannot be read"),
+    ((0, "", ""), "git no longer lists it after the unlock"),
+])
+def test_unclear_read_after_unlock_removes_nothing(proj, capsys, monkeypatch, answer, said):
+    """F4 of the review: the re-read after the unlock must show the worktree, unlocked."""
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+    unlocked = []
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "unlock"):
+            unlocked.append(True)
+        elif args[:2] == ("worktree", "list") and unlocked:
+            return answer
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 1
+    assert f"{said}; nothing removed; the worktree is now unlocked" in out
+    assert wt.exists() and has_branch(proj, "worktree-b1") and lock_line(proj, "b1") is None
+
+
+def test_removal_after_unlock_that_does_not_finish_says_unlocked(proj, capsys, monkeypatch):
+    wt, _ = merged_builder(proj, "b1")
+    lock(proj, wt, f"claude session b1 (pid {dead_pid()})")
+    real = closeout.git
+
+    def fake(cwd, *args):
+        if args[:2] == ("worktree", "remove"):
+            return 0, "", ""
+        return real(cwd, *args)
+    monkeypatch.setattr(closeout, "git", fake)
+    code, out = run_closeout(capsys, proj.main, "b1", "--apply")
+    assert code == 3 and "removal did not finish" in out
+    assert "the worktree is now unlocked" in out
+    assert wt.exists() and lock_line(proj, "b1") is None
+
+
+def test_list_counts_a_stale_session_lock_as_locked(proj, capsys):
+    wt, _ = merged_builder(proj, "b1")
+    pid = dead_pid()
+    lock(proj, wt, f"claude session b1 (pid {pid})")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert code == 0, out
+    assert f"b1: would release a stale session lock (pid {pid}), then remove" in out
+    assert out.rstrip().splitlines()[-2] == (
+        "count of worktrees: merged and still there 0; no commit of its own 0; unknown 0; "
+        "open PR 0; locked 1; no readable HEAD 0; refused for another reason 0; "
+        "outside the folder 0")
+    assert snapshot(proj) == before and lock_line(proj, "b1") is not None
+
+
+# Loose branches (#378) ---------------------------------------------------------
+
+NO_LOOSE = ("count of loose branches: merged 0; open PR 0; tip differs from its merged PR's head 0; "
+            "PR closed without a merge 0; no PR 0; could not be checked 0")
+
+
+def local_count(out):
+    """The local count line: the remote one follows it."""
+    return [x for x in out.splitlines() if x.startswith("count of loose branches")][-1]
+
+
+def loose(p, name, commits=1):
+    """A local branch with commits of its own that no worktree holds."""
+    path = p.tmp / ("tmp-" + name)
+    git(p.main, "worktree", "add", "-q", "-b", name, str(path))
+    for i in range(commits):
+        commit_file(path, f"{name}-{i}.txt", f"{i}\n", f"{name} {i}")
+    tip = git(path, "rev-parse", "HEAD").stdout.strip()
+    git(p.main, "worktree", "remove", str(path))
+    return tip
+
+
+def merged_loose(p, name, number):
+    tip = loose(p, name)
+    squash(p, name)
+    p.set_prs(p.prs + [{"number": number, "headRefName": name, "headRefOid": tip}])
+    return tip
+
+
+def test_branches_merged_pr_head_dry_run_then_apply(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete branch feat-a (merged, PR #21)" in out
+    assert local_count(out) == NO_LOOSE.replace("merged 0", "merged 1")
+    assert snapshot(proj) == before and has_branch(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "branch feat-a deleted (merged, PR #21)" in out
+    assert not has_branch(proj, "feat-a") and has_branch(proj, "main")
+
+
+def test_branches_tip_on_remote_main_is_deleted(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "branch feat-e deleted (no commit of its own, tip is on origin/main)" in out
+    assert not has_branch(proj, "feat-e")
+
+
+def _differs(p):
+    tip = loose(p, "feat-x", commits=2)
+    squash(p, "feat-x")
+    head = git(p.main, "rev-parse", "feat-x~1").stdout.strip()
+    p.set_prs([{"number": 31, "headRefName": "feat-x", "headRefOid": head}])
+    return "tip differs from its merged PR's head: commits after merged PR #31"
+
+
+def _other_base(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 32, "headRefName": "feat-x", "headRefOid": tip, "baseRefName": "release"}])
+    return "no PR: PR #32 was merged into release, not main"
+
+
+def _open(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 33, "headRefName": "feat-x", "headRefOid": tip, "state": "OPEN"}])
+    return "open PR: PR #33 is open"
+
+
+def _closed(p):
+    tip = loose(p, "feat-x")
+    p.set_prs([{"number": 34, "headRefName": "feat-x", "headRefOid": tip, "state": "CLOSED"}])
+    return "PR closed without a merge: PR #34 was closed without a merge"
+
+
+def _no_pr(p):
+    loose(p, "feat-x")
+    return "no PR: commits of its own and no PR"
+
+
+@pytest.mark.parametrize("case", [_differs, _other_base, _open, _closed, _no_pr],
+                         ids=["differs", "other-base", "open", "closed", "no-pr"])
+def test_branches_kept_with_reason(proj, capsys, case):
+    said = case(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert f"kept: branch feat-x: {said}" in out
+    assert "deleted" not in out and has_branch(proj, "feat-x")
+    verdict = said.split(":")[0]
+    assert local_count(out) == NO_LOOSE.replace(f"{verdict} 0", f"{verdict} 1")
+
+
+def test_branches_never_lists_held_or_main(proj, capsys):
+    add_worktree(proj.main, "w1")  # no commit of its own: merged if it were loose
+    git(proj.main, "checkout", "-q", "-b", "side")  # the main checkout holds side; main is free
+    for args in (("--branches",), ("--branches", "--apply")):
+        code, out = run_closeout(capsys, proj.main, *args)
+        assert code == 0, out
+        assert "worktree-w1" not in out and "side" not in out and "branch main" not in out
+        assert local_count(out) == NO_LOOSE
+    assert has_branch(proj, "worktree-w1") and has_branch(proj, "side") and has_branch(proj, "main")
+
+
+def test_branches_gh_fails_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "branch", "feat-e", "main")
+    monkeypatch.setenv("FAKE_GH_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "no branch could be checked and none is deleted" in out
+    assert "kept: branch feat-a: could not be checked: gh failed" in out
+    assert "kept: branch feat-e: could not be checked: gh failed" in out
+    assert "deleted (" not in out
+    assert has_branch(proj, "feat-a") and has_branch(proj, "feat-e")
+
+
+def test_branches_list_that_may_be_cut_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "branch", "feat-e", "main")
+    monkeypatch.setattr(closeout, "PR_LIMIT", 1)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: branch feat-a: could not be checked: the PR list stopped at 1 and may be cut" in out
+    assert "kept: branch feat-e: could not be checked" in out
+    assert "deleted (" not in out
+    assert has_branch(proj, "feat-a") and has_branch(proj, "feat-e")
+
+
+def test_branches_gh_prints_no_list_deletes_nothing(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    Path(os.environ["FAKE_GH_JSON"]).write_text("{}", encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1 and "could not be checked: gh printed no JSON list" in out, out
+    assert has_branch(proj, "feat-e")
+
+
+def test_branches_pr_entry_without_head_deletes_nothing(proj, capsys):
+    git(proj.main, "branch", "feat-e", "main")
+    Path(os.environ["FAKE_GH_JSON"]).write_text(
+        json.dumps([{"number": 5, "headRefName": "feat-e", "headRefOid": "", "state": "OPEN",
+                     "baseRefName": "main"}]), encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1 and "kept: branch feat-e: could not be checked: 1 entry(ies)" in out, out
+    assert has_branch(proj, "feat-e")
+
+
+def test_branches_one_failed_delete_goes_on(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    common = Path(git(proj.main, "rev-parse", "--git-common-dir").stdout.strip())
+    if not common.is_absolute():
+        common = proj.main / common
+    (common / "refs" / "heads" / "feat-a.lock").write_text("", encoding="utf-8")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "branch feat-a: git branch -D failed:" in out
+    assert "branch feat-b deleted (merged, PR #22)" in out
+    assert has_branch(proj, "feat-a") and not has_branch(proj, "feat-b")
+
+
+def test_branches_takes_no_builder(proj, capsys):
+    assert run_closeout(capsys, proj.main, "b1", "--branches")[0] == 2
+    assert run_closeout(capsys, proj.main, "--branches", "--list")[0] == 2
+    assert run_closeout(capsys, proj.main, "--branches", "--branch", "x")[0] == 2
+
+
+def test_list_counts_loose_branches_after_worktrees(proj, capsys):
+    merged_builder(proj, "b1", number=1)
+    merged_loose(proj, "feat-a", 21)
+    _ = loose(proj, "feat-n")
+    before = snapshot(proj)
+    code, out = run_closeout(capsys, proj.main, "--list")
+    assert code == 0, out
+    lines = out.rstrip().splitlines()
+    assert lines[-2] == (
+        "count of worktrees: merged and still there 1; no commit of its own 0; unknown 0; "
+        "open PR 0; locked 0; no readable HEAD 0; refused for another reason 0; "
+        "outside the folder 0")
+    assert lines[-1] == NO_LOOSE.replace("merged 0", "merged 1").replace("no PR 0", "no PR 1")
+    assert "feat-a" not in out and snapshot(proj) == before
+
+
+# Branches on origin (#389) -----------------------------------------------------
+
+NO_REMOTE = ("count of remote branches: merged 0; open PR 0; tip differs from its merged PR's head 0; "
+             "PR closed without a merge 0; no PR 0; could not be checked 0; "
+             "left alone (state/ or held by a worktree) 0")
+LABELS = {"merged": "merged", "open": "open PR", "differs": "tip differs from its merged PR's head",
+          "closed": "PR closed without a merge", "nopr": "no PR", "unchecked": "could not be checked",
+          "alone": "left alone (state/ or held by a worktree)"}
+
+
+def remote_count(out):
+    return [x for x in out.splitlines() if x.startswith("count of remote branches")][-1]
+
+
+def counted(**kw):
+    line = NO_REMOTE
+    for key, n in kw.items():
+        line = line.replace(f"{LABELS[key]} 0", f"{LABELS[key]} {n}")
+    return line
+
+
+def push(p, branch):
+    git(p.main, "push", "-q", "origin", branch)
+
+
+def on_origin(p, branch):
+    r = git(p.tmp / "origin.git", "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}", check=False)
+    return r.returncode == 0
+
+
+def test_remote_merged_pr_head_dry_run_then_apply(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete remote branch feat-a (merged, PR #21)" in out
+    assert remote_count(out) == counted(merged=1)
+    assert on_origin(proj, "feat-a")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #21)" in out
+    assert remote_count(out) == counted(merged=1)
+    assert not on_origin(proj, "feat-a") and on_origin(proj, "main")
+
+
+def test_remote_ancestor_of_a_merged_pr_head_is_deleted(proj, capsys):
+    tip = loose(proj, "feat-a", commits=2)
+    squash(proj, "feat-a")
+    older = git(proj.main, "rev-parse", "feat-a~1").stdout.strip()
+    git(proj.main, "push", "-q", "origin", f"{older}:refs/heads/feat-a")
+    proj.set_prs([{"number": 23, "headRefName": "feat-a", "headRefOid": tip}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #23)" in out
+    assert not on_origin(proj, "feat-a")
+
+
+def test_remote_state_branch_is_never_deleted(proj, capsys):
+    merged_loose(proj, "state/planner", 41)
+    push(proj, "state/planner")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch state/planner: a state branch" in out
+    assert remote_count(out) == counted(alone=1)
+    assert on_origin(proj, "state/planner") and "remote branch state/planner deleted" not in out
+
+
+def test_local_state_branch_is_never_swept(proj, capsys):
+    merged_loose(proj, "state/planner", 41)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert has_branch(proj, "state/planner"), out
+    assert "state/planner" not in out.split("count of remote branches")[0]
+
+
+def test_remote_branch_with_an_open_pr_is_kept(proj, capsys):
+    tip = loose(proj, "feat-x")
+    push(proj, "feat-x")
+    proj.set_prs([{"number": 33, "headRefName": "feat-x", "headRefOid": tip, "state": "OPEN"}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-x: open PR: PR #33 is open" in out
+    assert remote_count(out) == counted(open=1)
+    assert on_origin(proj, "feat-x")
+
+
+def test_remote_tip_that_differs_from_its_merged_pr_head_is_kept(proj, capsys):
+    _differs(proj)
+    push(proj, "feat-x")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert ("kept: remote branch feat-x: tip differs from its merged PR's head: "
+            "commits after merged PR #31") in out
+    assert remote_count(out) == counted(differs=1)
+    assert on_origin(proj, "feat-x")
+
+
+def test_remote_branch_of_a_pr_merged_into_another_base_is_kept(proj, capsys):
+    _other_base(proj)
+    push(proj, "feat-x")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-x: no PR: PR #32 was merged into release, not main" in out
+    assert remote_count(out) == counted(nopr=1)
+    assert on_origin(proj, "feat-x")
+
+
+def test_remote_closed_and_no_pr_branches_are_kept(proj, capsys):
+    _closed(proj)
+    push(proj, "feat-x")
+    loose(proj, "feat-y")
+    push(proj, "feat-y")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert remote_count(out) == counted(closed=1, nopr=1)
+    assert on_origin(proj, "feat-x") and on_origin(proj, "feat-y")
+
+
+def test_remote_branch_held_by_a_worktree_is_kept(proj, capsys):
+    merged_builder(proj, "b1", number=7)
+    push(proj, "worktree-b1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch worktree-b1: a worktree holds a branch of its name" in out
+    assert remote_count(out) == counted(alone=1)
+    assert on_origin(proj, "worktree-b1")
+
+
+def test_remote_main_branch_is_never_listed_or_deleted(proj, capsys):
+    git(proj.main, "checkout", "-q", "-b", "side")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch main" not in out and remote_count(out) == NO_REMOTE
+    assert on_origin(proj, "main")
+
+
+def test_remote_no_commit_of_its_own_is_kept(proj, capsys):
+    push(proj, "main:refs/heads/feat-e")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-e: no PR: tip is on origin/main and no merged PR's head holds it" in out
+    assert on_origin(proj, "feat-e")
+
+
+def test_remote_gh_fails_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    monkeypatch.setenv("FAKE_GH_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: could not be checked: gh failed" in out
+    assert remote_count(out) == counted(unchecked=1)
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_list_that_may_be_cut_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    monkeypatch.setattr(closeout, "PR_LIMIT", 1)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: could not be checked" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_unreadable_origin_deletes_nothing(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    git(proj.main, "remote", "set-url", "origin", str(proj.tmp / "no-such-origin.git"))
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "count of remote branches: not read: git ls-remote failed" in out
+    assert "deleted remote" not in out and "remote branch feat-a deleted" not in out
+
+
+def test_remote_tip_not_local_is_checked_by_equality_only(proj, capsys):
+    other = proj.tmp / "other"
+    git(proj.tmp, "clone", "-q", str(proj.tmp / "origin.git"), str(other))
+    git(other, "checkout", "-q", "-b", "feat-m")
+    commit_file(other, "m.txt", "m\n", "m")
+    tip = git(other, "rev-parse", "HEAD").stdout.strip()
+    git(other, "push", "-q", "origin", "feat-m")
+    git(other, "checkout", "-q", "-b", "feat-z")
+    commit_file(other, "z.txt", "z\n", "z")
+    git(other, "push", "-q", "origin", "feat-z")
+    proj.set_prs([{"number": 51, "headRefName": "feat-m", "headRefOid": tip}])
+    assert git(proj.main, "cat-file", "-e", tip, check=False).returncode != 0
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-m deleted (merged, PR #51)" in out
+    assert "kept: remote branch feat-z: could not be checked" in out
+    assert not on_origin(proj, "feat-m") and on_origin(proj, "feat-z")
+
+
+def test_remote_one_failed_delete_goes_on(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    push(proj, "feat-a")
+    push(proj, "feat-b")
+    hook = proj.tmp / "origin.git" / "hooks" / "pre-receive"
+    hook.write_text('#!/bin/sh\nwhile read old new ref; do\n'
+                    '  [ "$ref" = refs/heads/feat-a ] && exit 1\ndone\nexit 0\n', encoding="utf-8", newline="\n")
+    hook.chmod(0o755)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-a: git push --delete failed:" in out
+    assert "remote branch feat-b deleted (merged, PR #22)" in out
+    assert on_origin(proj, "feat-a") and not on_origin(proj, "feat-b")
+
+
+def test_remote_branch_taken_by_a_worktree_before_the_delete_is_kept(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.worktree_branches
+    calls = []
+
+    def later(project):
+        calls.append(1)
+        found = real(project)
+        return found | {"feat-a"} if len(calls) > 1 else found
+    monkeypatch.setattr(closeout, "worktree_branches", later)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: a worktree holds a branch of its name now" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_tip_moved_before_the_delete_is_kept(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.remote_branches
+    calls = []
+
+    def moved(project):
+        names, err = real(project)
+        calls.append(1)
+        if len(calls) > 1 and names:
+            names = {**names, "feat-a": "1" * 40}
+        return names, err
+    monkeypatch.setattr(closeout, "remote_branches", moved)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "kept: remote branch feat-a: could not be checked: its tip moved during the run" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_first_worktree_read_fails_second_succeeds_deletes_nothing(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.worktree_branches
+    calls = []
+
+    def flaky(project):
+        calls.append(1)
+        return None if len(calls) == 1 else real(project)
+    monkeypatch.setattr(closeout, "worktree_branches", flaky)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "no remote branch is deleted" in out
+    assert "kept: remote branch feat-a: could not be checked: git worktree list failed" in out
+    assert remote_count(out) == counted(unchecked=1)
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_branch_that_is_the_base_of_an_open_pr_is_kept(proj, capsys):
+    tip = loose(proj, "feat-a")
+    squash(proj, "feat-a")
+    push(proj, "feat-a")
+    proj.set_prs([
+        {"number": 61, "headRefName": "feat-a", "headRefOid": tip},
+        {"number": 62, "headRefName": "feat-b", "headRefOid": "2" * 40, "state": "OPEN",
+         "baseRefName": "feat-a"}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "kept: remote branch feat-a: open PR: PR #62 is open with it as its base" in out
+    assert remote_count(out) == counted(open=1)
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_tip_on_main_that_a_merged_pr_of_its_name_holds_is_deleted(proj, capsys):
+    tip = loose(proj, "feat-a", commits=2)
+    squash(proj, "feat-a")
+    first = git(proj.main, "rev-parse", "main~1").stdout.strip()  # on origin/main, and under the PR head
+    git(proj.main, "push", "-q", "origin", f"{first}:refs/heads/feat-a")
+    proj.set_prs([{"number": 63, "headRefName": "feat-a", "headRefOid": tip}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #63)" in out
+    assert not on_origin(proj, "feat-a")
+
+
+def test_remote_commit_pushed_after_the_last_read_is_not_deleted(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    real = closeout.remote_branches
+    calls = []
+
+    def racing(project):
+        names, err = real(project)
+        calls.append(1)
+        if len(calls) == 2:  # the read right before the deletes: a commit lands after it
+            tip = names["feat-a"]
+            new = git(project.main, "commit-tree", tip + "^{tree}", "-p", tip, "-m", "late").stdout.strip()
+            git(project.main, "push", "-q", "origin", f"{new}:refs/heads/feat-a")
+        return names, err
+    monkeypatch.setattr(closeout, "remote_branches", racing)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-a: git push --delete failed:" in out
+    assert on_origin(proj, "feat-a")

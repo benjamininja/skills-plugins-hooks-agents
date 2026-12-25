@@ -12,10 +12,13 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 
 | Part | What it is |
 |---|---|
-| `scripts/dispatch.ps1` | Starts one builder. A dry run unless `-Apply` is given. |
+| `scripts/dispatch.ps1` | Starts one builder. A dry run unless `-Apply` is given. Holds a dispatch the machine has no memory for. |
+| `scripts/read-rows.ps1` | Prints `claude agents --json` for `dispatch.ps1`'s first read of the session rows, and only when given the config's `claude` command (a listed project). Found beside the script; nothing points it elsewhere. |
+| `scripts/read-memory.ps1` | Prints the machine's available memory, paging rate and commit share as one JSON line, for `dispatch.ps1`. Found beside the script; nothing points it elsewhere. |
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
-| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees. A dry run unless `--apply` is given. See [Closeout](#closeout). |
+| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
+| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 300,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact, and gives a compact's keep text (what the compact must keep) to each. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
 | `skills/session-dispatch` | The manager's procedures that change things: dispatch, merging a builder's PR, closeout. Manual only (`disable-model-invocation: true`): the owner invokes it in a manager's session. |
 | `templates/` | Blank files for a new project: three role files and the code reviewer agent, the config, the queue file, the project rules file, two state files, three example settings files, an example profiles file, a brief and a gap ticket. |
@@ -58,7 +61,10 @@ the example settings files deny it.
 4. Write the builders' and the managers' settings files, starting from
    the two `*.settings.example.json` files. Add the project's proof
    commands to the builders' allow list. The managers' file needs an
-   allow rule for the script; the example has one.
+   allow rule for the script; the example has one. The builders'
+   example's `Stop` entry needs the `builder-stop-check` hook linked
+   first, as `hooks/builder-stop-check/README.md` says; a project
+   without the hook leaves the entry out.
 5. Add the line `builder-state/` to the project's `.gitignore`. A
    builder keeps its working notes there; its lasting state is its
    ticket and its commits.
@@ -71,6 +77,10 @@ the example settings files deny it.
    file under `buildersProfiles`. See [Profiles](#profiles).
 8. On GitHub, add the two branch rulesets. See
    [Server-side rulesets](#server-side-rulesets).
+9. Optional: narrow the owner's own GitHub login to the project's
+   repositories with a fine-grained token, after a test. The central
+   repository's `tools/token_check.py` runs that test; it writes only
+   throwaway branches and PRs and cleans them up (tools #204).
 
 ## The config, `.claude/dispatch.json`
 
@@ -82,6 +92,7 @@ the example settings files deny it.
 | `claude` | The Claude CLI: a name on `PATH` or a full path. |
 | `setup` | PowerShell lines run in the new worktree before the session starts, by default. Meant to be the light list. They run as written, which is why only the owner writes this file. See [Setup](#setup). |
 | `setupFull` | Optional. The full list, run in place of `setup` only with `-FullSetup`. Empty or missing: `-FullSetup` is refused. |
+| `memoryFloors` | Optional. A list of numbers of MB, the floors of the memory hold, by the count of this project's live builders. Empty or missing: the one value `7168`, the same floor at every count; a longer list of the project's own still rises with each live builder. See [The memory hold](#the-memory-hold). The script reads it and never writes it. |
 | `readLine` | The first lines of every builder's prompt. No double quote. |
 | `tiers` | Optional overrides of the tier table: `model`, `effort`, `turnCap` per tier. |
 
@@ -143,8 +154,12 @@ is named in `<user profile>/.claude/dispatch-projects.json`:
 ```
 
 The script takes the profile folder from the system, not from an
-environment variable. A dry run works in any project, since it runs
-nothing, and says whether `-Apply` would be refused there.
+environment variable. A dry run works in any project and says whether
+`-Apply` would be refused there. In a project that is not on the list it
+runs nothing from that project's config: the first read of the session
+rows runs the config's `claude` command only for a listed project, and
+the dry run elsewhere says the rows were not read. In a listed project
+the dry run runs `claude agents --json` once, a read.
 
 ## Server-side rulesets
 
@@ -208,12 +223,15 @@ the config's `tiers`.
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
-             [-FullSetup] [-NoSetup] [-Project <folder>] [-Apply]
+             [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-Project <folder>] [-Apply]
 ```
 
 Without `-Apply` the script reads the config, the brief, the deny list
-and the profile, prints every command it would run, the setup list
-included by its name, and changes nothing.
+and the profile, reads the session rows and the machine's memory and
+says whether an apply run would hold (see
+[The memory hold](#the-memory-hold)), prints every command it would
+run, the setup list included by its name, and changes nothing.
 Read that output, then run the same line with `-Apply`.
 
 The script refuses, with exit code 2 and one line that begins
@@ -237,7 +255,12 @@ The script refuses, with exit code 2 and one line that begins
 - `-FullSetup` is given without `-NoSetup`, and the config's `setupFull`
   is empty or missing;
 - `-Base` is not `origin/<branch>`, or starts with a hyphen;
+- `-OverrideReason` is given empty (dry run or not);
 - `-Apply` is given and the project is not on the owner's list;
+- `-Apply` is given and the first read of the session rows fails;
+- `-Apply` is given and the memory hold or the heavy hold stands, with no
+  override (see [The memory hold](#the-memory-hold));
+- the config's `memoryFloors` is not a list of numbers above zero;
 - `-Apply` is given, the worktree is not there yet, and `git fetch origin`
   fails in the main checkout, or the base (`refs/remotes/<base>`, so a
   local branch or tag of the same name cannot stand in for it) does not
@@ -255,6 +278,97 @@ worktree. If the check fails it stops the session and says so. A worktree
 already there is left as it is, at whatever base it has, and no fetch is
 made for it.
 
+## The memory hold
+
+Right after the first read of the session rows, and before the fetch and
+the worktree, the script reads the machine's available physical memory
+in MB (`scripts/read-memory.ps1`) and counts this project's live
+builders: the rows of that same read whose working folder is under this
+main checkout's `.claude\worktrees`. The floor for the new builder is
+the value of the floor list at that count: the first with no live
+builder, the second with one, and so on. Past the end of the list each
+further builder adds the list's last step. The script's own list is
+the one value `7168` (7 GB), so the floor is the same at every count. The
+config's `memoryFloors` replaces it, so tuning is not a code change, and
+a longer list of the project's own still rises with each live builder
+as above. The script reads the key and never writes it.
+
+| Live builders | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Floor, default list (MB) | 7168 | 7168 | 7168 | 7168 | 7168 |
+
+- **With `-Apply`**, available memory below the floor refuses the run:
+  the line names the figure read, the floor and the count, and says that
+  nothing was made. A memory read that fails refuses too, and says so.
+- **The paging rate** (pages read in a second) and **the share of the
+  commit limit in use** are read in a second call, after the available
+  figure has been read in a call of its own, and printed on the same
+  `memory:` line. They decide nothing. If the second call fails, only
+  those two figures are `not read` and the run goes on with the available
+  figure; they fail together, since one call reads both.
+- **A dry run** prints the same line and a `hold:` line that says
+  whether an apply run would hold. It refuses nothing on memory and
+  changes nothing. In a listed project it reads the session rows with
+  the `claude` command of the config, as `-Apply` does; in any other
+  folder, or if they cannot be read, it says so and exits 0.
+- **The count over-counts** one kind of row: a role session rooted in a
+  worktree of the project (a state worktree, for example) is a row
+  under `.claude\worktrees` and counts as a builder. The first floors
+  are guesses, tuned from the readings the manager posts.
+
+**`-Heavy`** marks the builder as heavy (the brief's `Heavy: yes`).
+With `-Heavy` and `-Apply` the script refuses when a live builder of
+any project on the owner's list (or this project) is marked heavy, and
+names it. A dispatch without `-Heavy` is never held by a heavy builder,
+only by the floor.
+
+- **Where the mark is kept.** A file `dispatch-mark` in the worktree's
+  own admin folder, `<main checkout>\.git\worktrees\<id>\`, of four
+  lines: `heavy=yes` or `no`, the name, and the process id and start
+  time of the `dispatch.ps1` that wrote it. The script writes it for
+  every `-Apply` dispatch, after the worktree exists and before the
+  setup list runs, and only the script does. It is not under any
+  `.claude` folder, and git deletes it with the worktree (`git worktree
+  remove`, or `git worktree prune` after the folder is gone).
+- **When a worktree counts as live.** When a session row is in it, or
+  when the process that wrote its mark still runs (the pid and the start
+  time both match). The second case covers the setup list, before the
+  session has a row: a second `-Heavy` dispatch is held by a heavy one
+  that is still setting up, and the builder count behind the floor
+  includes a dispatch in setup. A mark whose writer has ended and that
+  has no row holds nothing. Run from an open window, the writer's
+  process is the window's and outlives the run, so each run closes its
+  own mark when it ends (on a refusal, on an uncaught error and when
+  its session has a row): the process lines go, `heavy=` and `name=`
+  stay. A run killed hard, such as Ctrl-C, cannot close its mark; it
+  counts until its window closes.
+- **How it is found for another project.** A linked worktree's top
+  holds a `.git` file whose one line is `gitdir: <admin folder>`. From a
+  live row's working folder, or from each folder under a listed
+  project's `.claude\worktrees`, the script reads that line, so it needs
+  no other project's main checkout. A row whose `.git` file cannot be
+  read counts as not heavy, and the printed line says how many.
+- A dispatch without `-Heavy` into a worktree where a heavy builder is
+  live (a row, or a dispatch still running) leaves the heavy mark as it
+  is. Otherwise a dispatch writes its own mark over the old one.
+- **Known limit.** Two heavy dispatches whose reads of the rows come
+  before either has written its mark can both pass: the window is the
+  few seconds from one script's read to its mark, not its setup list.
+  Heavy dispatches are rare and the harm is a slow machine for a while,
+  so no lock is built for it.
+
+**`-OverrideReason <text>`** lets both holds pass. With a non-empty
+reason the script prints the figures it read, the word `override` and
+the reason, and goes on. An empty reason is refused. It changes nothing
+else: every other refusal stands, and it is passed only on the owner's
+word (`skills/session-dispatch`, "Before a dispatch").
+
+**Why no test route.** The memory figures come from `read-memory.ps1`
+and the first read of the session rows from `read-rows.ps1`, both found
+beside `dispatch.ps1`, with no parameter, config key or environment
+variable that names another. A test runs a copy of the script next to
+two stub readers. A real run has no such route.
+
 `-Base` is for a stacked brief: the brief's `Base:` line names
 `origin/<branch>` of an open PR in the same repository, and the manager
 passes it on. The default is `origin/main`.
@@ -267,6 +381,7 @@ Follow-up is not in the script. Its commands are in
 ```
 python closeout.py <main checkout> <builder name> [--branch <name>]... [--apply]
 python closeout.py <main checkout> --list
+python closeout.py <main checkout> --branches [--apply]
 ```
 
 Python 3.8 or later, standard library only, so any project's
@@ -281,7 +396,11 @@ prints nothing, whatever the git config says (lines that hold no content, a
 line-ending flag with an empty diff or a deleted tracked file, are
 restored first), the worktree is not locked, its HEAD can be read, no
 folder link in it points out, and, on Windows, nothing in it is open.
-There is no force option.
+One lock it releases itself, as the last step before the removal: a
+stale session lock, whose reason is exactly `claude session <name>
+(pid <n>)` for that worktree and whose process is no longer running.
+Every other lock, a running process with that id, or a process check
+that cannot tell, is refused. There is no force option.
 Everything it refuses is printed as one list for the owner's queue and
 left where it is.
 
@@ -289,12 +408,39 @@ left where it is.
 verdict, and ends with one `count of worktrees:` line, one bucket per
 worktree: merged and still there, no commit of its own, unknown, open
 PR, locked, no readable HEAD, refused for another reason, outside the
-folder. The manager runs it at every state-back.
+folder. A second line follows it, `count of loose branches:`, read as
+`--branches` reads them. The manager runs it at every state-back.
+
+`--branches` lists each loose branch, a local branch that no worktree
+holds (the main checkout included) and that is not the main branch,
+with its verdict and a count line. With `--apply` it deletes each one
+whose verdict is merged, by the same test as a builder's branch, with no
+open PR, and only when every read gave a clear answer: if `gh` fails or
+its PR list may be cut short at its limit, nothing is deleted and each
+branch is reported as could not be checked. A kept branch is printed
+with its reason (open PR, tip differs from its merged PR's head, PR
+closed without a merge, no PR, could not be checked) and is never
+deleted another way. The manager runs it after each builder's closeout,
+the dry run then the apply run; the first apply run in a project is on
+the owner's word.
+
+`--branches` then does the same for the branches on origin, read with
+`git ls-remote --heads origin`, and ends with `count of remote
+branches:`. With `--apply` it deletes one, by `git push origin --delete
+<name>`, only when its tip is the head of a PR merged into the main
+branch or an ancestor of one, it has no open PR and is not the base of one, it is not the main
+branch and does not start with `state/`, and no worktree holds a branch
+of its name. If a read fails, none is deleted. Every PR is merged with
+`gh pr merge <url> --squash`, never with the delete flag: `gh` would
+remove the worktree before the script's checks. The script removes the
+worktree, and the sweep of origin deletes the branch. The script also
+refuses a worktree on a `state/` branch, and keeps a `state/` branch
+named with `--branch`.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it
-is one reviewed file under one exact allow rule in the managers'
-settings file. The full rules are in
+is one reviewed file under one allow rule that names the script, with a
+wildcard only for its arguments, in the managers' settings file. The full rules are in
 `skills/session-dispatch/references/dispatch.md`, "The closeout
 script", and the decision in ADR-0020 of the tools repository.
 
@@ -371,6 +517,114 @@ allow list under `dontAsk`; a settings-file deny beats an exact
 `--allowedTools` allow; a relative `Edit(builder-state/**)` passed by
 flag anchors at the working directory.
 
+## The context alarm
+
+`hooks/hooks.json` registers one script, `hooks/context-alarm.sh`, on five
+events. It loads with the plugin, by either route (the owner's plugin
+folders, or `dispatch.ps1 --plugin-dir`), and needs no settings edit. It is
+bash, which Claude Code on Windows already needs (Git Bash).
+
+| Event | When | A role session is told | A builder is told |
+|---|---|---|---|
+| `UserPromptSubmit` | context at or past 300,000 tokens | the size, and whether it has compacted since its last clear. Finish the current step, take no new work, prepare for a clear as `session-rules` says ("A role session's clear boundary") | the size, and whether it has compacted. Finish this step, commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch |
+| `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
+| `Stop` | the same, and `stop_hook_active` is false | the same, as the reason of a block, on the same marks and step as the other events | the same |
+| `PreCompact`, no matcher | before every compact, typed or automatic | what to keep: the role and its start line, the session id, the state file and last pushed commit, the owner's decisions in his own words, open questions, waits, background tasks, the step in hand. Printed as plain output, which the hooks page says becomes the compact's instructions. Nothing when the typed compact carries instructions of its own | what to keep: the ticket, branch, done condition and proof command, what is pushed, decisions and refused calls, the step in hand. Same rule for typed instructions |
+| `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; a compact the owner did not ask for is a fault: save, note it, and hand over for the clear | read your ticket's last state-back comment and your branch's log first; then save, tell your manager and end the turn |
+
+At 335,000 tokens each gets a firmer text, once: "stop now, save and hand
+over". From 360,000 (`LATE`) a role session is told that its clear should have
+come before. The hand-over is the one `session-rules` names: a manager to its
+planner, which resets it, and every role session, a manager too, to the
+owner, with the lines to type. The firm text
+has a mark of its own, so the 20,000 step
+alone, which would give 320,000 and 340,000, does not decide when it comes.
+`Stop` follows the same marks and the same 20,000 step as the other events. The
+text past 360,000 comes at the first event after the firm text at which the
+size is 360,000 or more and has grown 20,000 past the last mark, so it can come
+up to 20,000 later. A session whose first reading past 335,000 is already
+360,000 or more gets the text past 360,000 at once, and the firm text does not
+come.
+
+**Has it compacted?** Yes when its transcript holds a raw
+`"subtype":"compact_boundary"` record anywhere (a clear starts a new
+transcript). One `grep -F` over the file, run only when a warning is about to
+be given, so a silent run costs what it did before. The same words quoted in a
+tool result are escaped there and do not count.
+
+- **Two kinds of session get output, each with its own text.** A role session
+  is one whose transcript holds a user message that starts with `Act as the`,
+  typed, or sent by another session (such a message is stored under a first
+  line `Another Claude session sent a message:`, a `<cross-session-message>`
+  tag, then the text, with an origin of kind peer; a peer message that only
+  quotes the words further down does not count), given as the argument of a
+  typed command, or delivered inside a running turn (recorded as a queued
+  message, not a user message). A tool result that quotes the words does not
+  count. A builder is a session
+  whose transcript's agent record (`agent-setting`) names `stage-builder`,
+  the `agent` the config template names; the name is a constant at the top of
+  the script, and a project that names another builder agent gets no builder
+  text until it is changed. The role test comes first. Any other session gets
+  no output, and neither does an event that carries an `agent_id` (a
+  subagent's own tool batch): it reads and writes no mark. The worktree folder is not used: the planner's
+  and the manager's state sessions and a subagent with worktree isolation sit
+  in worktrees too.
+- **A builder that stops at the limit** may have no PR yet, and
+  `builder-stop-check` (a separate hook, in the builders' settings file) then
+  refuses its first stop once. The alarm's `Stop` is silent once
+  `stop_hook_active` is true, so the two never loop: one extra turn at most.
+  How the host combines two `Stop` hooks that both refuse at once is not
+  tested.
+- **The size** is the last main-chain assistant message's `input_tokens` +
+  `cache_creation_input_tokens` + `cache_read_input_tokens`, read from the end
+  of the session's transcript. A reading from before the last compact does
+  not count.
+- **No nagging.** After a warning the next comes only when the size has grown
+  by 20,000 more. The size at the last warning, and the size at the firm
+  text, are kept in one small file each per session id (`<id>` and
+  `<id>.firm`), under `claude-context-alarm` in the system's temp folder:
+  never in a repository, and nothing a session has to clean up. A session's
+  first warning removes marks older than 30 days.
+- **A compact clears the marks.** A compact keeps the session id, so the hook
+  removes that session's two marks when it sees one: at the `SessionStart`
+  event, at a compact marker in the transcript, and at any reading under the
+  limit. The next warning and the firm text then come as new, and a small
+  drop in size with no compact does not warn again. A `PostToolBatch` never
+  clears a mark.
+- **A batch's input can be large** (it holds the tools' output). The script
+  reads its first 8 KB, and its last 8 KB with one program only when a field
+  is missing or a warning is about to be given. A field in neither place is
+  no field and the script is silent, so it does not depend on the order of the
+  fields. On the way out it reads the rest of the input to its end, so the
+  host's write never meets a closed pipe.
+- **It never blocks work by failing.** A missing or unreadable transcript, bad
+  JSON, a changed format or any error exits 0 with no output. A mark that
+  cannot be written means no warning.
+- **It only reads,** apart from its own mark: no network call, no git call,
+  and none of the transcript's text in its output.
+- The limit (`LIMIT`), the firm limit (`FIRM`), `LATE`, the step (`STEP`) and the
+  builder agent's name (`BUILDER_AGENT`) are named constants at the top of the
+  script.
+
+**What it rests on, and what it does not prove.** The transcript's format is
+not documented: the hook reads the line fields `isSidechain`, `type`,
+`usage`, the compact marker, the agent record, the origin of a message from
+another session and the wrapper text of such a message as the desktop app
+writes them today. A format change silences it, and it fails silent, not
+loud. **The automatic compact is the backstop**, at the `autoCompactWindow`
+the owner sets. It has to stand well above `LATE` for every model a session
+runs on, or the compact comes before the alarm. The
+hook also does not replace the `owner-queue` mod's idle trigger, End of Day or
+a stored start line, and it
+cannot type `/clear`. Its tests run on made-up transcripts under Git Bash;
+whether each of the three events reaches a desktop role session is checked by
+hand after the merge.
+
+**Speed.** Under Git Bash every external program costs about 0.15 s, so the
+script starts one (`tail -c`, which seeks to the end of the file) and does the
+rest with bash itself. On a made-up transcript of 15 MB the three events took
+0.25 to 0.5 s here; `tests/test_context_alarm.py` prints the times.
+
 ## The owner's queue
 
 Every session leaves what waits on the owner in a project's
@@ -387,16 +641,35 @@ queue is then read and answered in the file.
 script's dry run against a temporary project (Windows only; skipped
 elsewhere). It covers each refusal, the start command for each tier, that a
 dry run creates nothing, that `-Apply` is refused in a project
-the owner has not listed, and a profile's rules, base file and header.
+the owner has not listed, a profile's rules, base file and header, and
+the memory hold, the floor's rise, the heavy hold and the override, each
+through the dry run's `hold:` line, with a stub memory reader and stub
+session rows (see [The memory hold](#the-memory-hold)).
 
 `tests/test_closeout.py` builds throwaway repositories and runs
 `closeout.py` against them on every platform: each refusal, a removal,
 the dry run and list-only mode changing nothing, and what git itself
 does with ignored files, an open file and a link out of a worktree.
 
+`tests/test_context_alarm.py` runs the context alarm under Git Bash (or bash)
+on made-up transcripts: each row of its table, each rule, and the time per
+event on a transcript of 15 MB.
+
 ## Not proven
 
 A real start with `-Apply` has not been run from this plugin's tests.
+Nor has the `-Apply` refusal of a hold: `-Apply` reads the owner's real
+list of projects, so a test reaches the same verdict through the dry
+run, and a text test checks that `-Apply` refuses on it after the first
+read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
+without `-Heavy`, also run only under `-Apply`: text tests pin their
+order and the missing `Remove-Item`, and the reading of a mark, live by
+a row or by its writer's process, is run by the tests through the dry
+run. The heavy mark of another listed
+project is read by the code the tests run for this project's own
+builders, but a test cannot list a second project, so the first apply run
+with another listed project's builder live is its check: read the
+`heavy:` line.
 One point to watch at the first one: whether `--disallowedTools` takes
 path-scoped rules such as `Edit(.claude/settings.json)`. If it does not,
 those rules are still enforced by the builders' settings file.

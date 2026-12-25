@@ -2,6 +2,7 @@
 
     closeout.py <main checkout> <builder name> [--branch <name>]... [--apply]
     closeout.py <main checkout> --list
+    closeout.py <main checkout> --branches [--apply]
 
 Python 3.8 or later, standard library only, so any project's interpreter runs it.
 
@@ -9,11 +10,56 @@ Without --apply it is a dry run: it prints what it would do and changes nothing.
 --list takes no builder name, changes nothing, prints every worktree git
 knows with its verdict (those outside <main checkout>/.claude/worktrees are
 never acted on) and every folder there git does not know, and ends with one
-count line of worktrees by verdict.
+count line of worktrees by verdict, then one count line of loose branches by
+verdict (below).
+
+--branches takes no builder name. It prints each loose branch, a local branch
+no worktree holds, with its verdict, and a count line by verdict. Then it does
+the same for the branches on origin (the last section below). Without
+--apply it changes nothing. With --apply it deletes, with `git branch -D`,
+each branch whose verdict is merged, one line per branch deleted, and leaves
+every other branch alone. A branch is deleted only when all of these hold:
+
+1. no worktree holds it, the main checkout included, by
+   `git worktree list --porcelain` read in the same run (and read again
+   right before the deletes);
+2. it is not the main branch (read from refs/remotes/origin/HEAD) and does not
+   start with `state/`;
+3. it is merged, by the same test as a builder's branch below: its tip is the
+   head of a PR merged into the main branch or an ancestor of one, or its tip
+   is an ancestor of the remote main branch and so holds no commit of its
+   own. A PR merged into any other base does not count;
+4. it has no open PR;
+5. every read the verdict rests on gave a clear answer. If gh fails, times
+   out, prints no JSON list, prints an entry with no head commit, or prints a
+   list as long as its limit (so it may be cut short), no branch is deleted and each is reported as could not be
+   checked. Nothing is read as merged because it was not found.
+
+A kept branch is printed with its verdict and reason: open PR, tip differs
+from its merged PR's head, PR closed without a merge, no PR (a PR merged into
+another base is reported here, by number and base), could not be checked.
+
+Branches on origin, read live with `git ls-remote --heads origin`, get the same
+verdicts and their own count line, "count of remote branches". With --apply one is
+deleted, by `git push origin --delete <name>`, one line each, only when all hold:
+its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
+that only sits on the remote main branch is kept); it has no open PR and is not the
+base of one; it is not the
+main branch and does not start with `state/`; no worktree holds a branch of the
+same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
+local is checked only by equality with a merged PR's head, else it could not be
+checked). The worktrees and the tips on origin are read again right before the
+deletes. If a read fails, none is deleted and the run exits 1.
+If a delete fails, git's line is printed, the others go on, and the run exits
+1; it also exits 1 when a branch could not be checked. Otherwise it exits 0,
+whether or not anything was deleted.
 
 It acts only on a worktree that `git worktree list --porcelain` names and that
 sits directly under <main checkout>/.claude/worktrees. A worktree is removed
 only when all of these hold:
+
+- its branch does not start with `state/`: a role's state worktree is refused,
+  in --list and by name, and a `state/` branch named with --branch is kept;
 
 - its branch is merged: the tip is the head of a PR merged into the main
   branch (read from refs/remotes/origin/HEAD; a PR merged into any other base
@@ -27,24 +73,40 @@ only when all of these hold:
   empty, or a tracked path deleted from the working tree only. In an apply
   run, after every other check, those paths are restored with
   `git restore --worktree` and the status must then be empty;
-- it is not locked, its HEAD can be read and its branch has no open PR;
+- it is not locked, or its lock is a stale session lock (below); its HEAD
+  can be read and its branch has no open PR;
 - its `.git` file points to the main checkout's record of it, and back;
 - it holds no folder link (junction or folder symlink) that points out of it,
   no link that cannot be resolved, and its own top folder is not a link;
 - on Windows, at apply time, no file in it is open and no process runs in it
   (the folder is renamed to a sibling and back).
 
+A stale session lock is the lock Claude Code leaves on a builder's worktree
+after the session's process has been killed. It counts as one only when all
+hold: the lock's reason is exactly `claude session <name> (pid <n>)`, where
+<name> is the worktree's own folder name and <n> is digits; no process with
+that id is running (any running process with that id refuses, whatever
+program it is); and the process check gave a clear answer. Any other lock,
+or a check that cannot tell, refuses with the reason printed. In an apply
+run, as the last step before the removal, it checks the process again, runs
+`git worktree unlock` on that one worktree, and removes only if
+`git worktree list --porcelain` then shows the lock gone.
+
 There is no force option of any kind. The only deletes are
 `git worktree remove` without --force and, after it, `git branch -D` of the
-builder's local branch on the same merged test; the only other write is the
-restore above. It never fetches, pushes, unlocks, deletes a remote ref or
-prunes, and deletes no file itself.
+builder's local branch on the same merged test, and in --branches --apply
+`git branch -D` of a loose branch on the five conditions above; the only other writes are the
+restore above and the unlock of a stale session lock; and in --branches --apply
+`git push origin --delete` of a branch on origin on the conditions above. It never
+fetches, pushes anything else, unlocks any other lock, deletes any other remote
+ref or prunes, and deletes no file itself.
 
 Exit codes: 0 all done (or would be); 1 something refused or unknown;
 2 the run itself is refused (bad arguments, not a main checkout);
 3 a removal or the in-use check did not finish: the output says what is left.
 """
 import argparse
+import ctypes
 import json
 import os
 import re
@@ -64,6 +126,12 @@ FILE_ATTRIBUTE_DIRECTORY = 0x10
 MERGED, EMPTY, UNKNOWN, REFUSED = "merged", "no commit of its own", "unknown", "refused"
 OPEN, NOHEAD = "open PR", "no readable HEAD"
 ZEROS = re.compile(r"^0+$")
+
+RUNNING, GONE = "running", "gone"  # process_state's answers; None is cannot tell
+PID_MAX = 0xFFFFFFFF if WIN else 0x7FFFFFFF  # a DWORD on Windows, a pid_t elsewhere
+PROCESS_QUERY_LIMITED_INFORMATION, SYNCHRONIZE = 0x1000, 0x00100000
+ERROR_ACCESS_DENIED, ERROR_INVALID_PARAMETER = 5, 87
+WAIT_OBJECT_0, WAIT_TIMEOUT = 0x0, 0x102
 
 
 # ---- plumbing -----------------------------------------------------------------
@@ -141,7 +209,7 @@ def scan_links(top):
 def parse_worktrees(text):
     out = []
     for block in text.split("\n\n"):
-        lines = [x for x in block.splitlines() if x]
+        lines = [x for x in block.split("\n") if x]  # not splitlines: git prints U+2028 and kin raw
         if not lines or not lines[0].startswith("worktree "):
             continue
         wt = {"path": lines[0][len("worktree "):], "branch": None, "detached": False,
@@ -160,6 +228,85 @@ def parse_worktrees(text):
                 wt["bare"] = True
         out.append(wt)
     return out
+
+
+# ---- a stale session lock -----------------------------------------------------
+
+def session_lock_pid(reason, name):
+    """The process id of a lock whose reason is exactly `claude session <name> (pid <n>)`, else None."""
+    m = re.fullmatch(r"claude session " + re.escape(name) + r" \(pid ([0-9]+)\)", reason or "")
+    return int(m.group(1)) if m else None
+
+
+def process_state(pid):
+    """(RUNNING or GONE, "") when the check is clear; (None, why) when it cannot tell.
+
+    GONE comes only from the system's own "no such process" (or, on Windows,
+    a process object that has exited). Every other answer refuses.
+    """
+    if not 1 <= pid <= PID_MAX:
+        return None, f"{pid} is not a process id this system uses"
+    if WIN:
+        return _windows_state(pid)
+    # only where os.kill sees the system's own pid space: a Cygwin or MSYS2
+    # Python on Windows looks up its own table and would miss a native process
+    if sys.platform.startswith(("linux", "darwin")):
+        return _posix_state(pid)
+    return None, f"no process check on {sys.platform}"
+
+
+def _posix_state(pid):
+    try:
+        os.kill(pid, 0)  # signal 0 sends nothing: the kernel only checks the id
+    except ProcessLookupError:
+        return GONE, ""
+    except PermissionError:  # it exists, as another user's
+        return RUNNING, ""
+    except (OSError, OverflowError, ValueError) as e:
+        return None, f"os.kill failed: {e}"
+    return RUNNING, ""
+
+
+def _kernel32():
+    """kernel32 as its own instance, so setting argtypes touches no other caller."""
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    k32.WaitForSingleObject.restype = wintypes.DWORD
+    k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    k32.CloseHandle.restype = wintypes.BOOL
+    return k32
+
+
+def _windows_state(pid):
+    # never os.kill here: on Windows signal 0 is a Ctrl+C event, any other number kills
+    try:
+        k32 = _kernel32()
+    except Exception as e:  # any failure to load is cannot tell
+        return None, f"kernel32 cannot be loaded: {e}"
+    try:
+        handle = k32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, False, pid)
+        if not handle:
+            err = ctypes.get_last_error()
+            if err == ERROR_ACCESS_DENIED:  # it exists and is not ours to open
+                return RUNNING, ""
+            if err == ERROR_INVALID_PARAMETER:  # no process has that id
+                return GONE, ""
+            return None, f"OpenProcess failed with Windows error {err}"
+        try:
+            wait = k32.WaitForSingleObject(handle, 0)
+            err = ctypes.get_last_error()
+        finally:
+            k32.CloseHandle(handle)
+    except Exception as e:  # a failed call is cannot tell, never gone
+        return None, f"the process check failed: {e}"
+    if wait == WAIT_TIMEOUT:
+        return RUNNING, ""
+    if wait == WAIT_OBJECT_0:  # exited; only its object is still held open
+        return GONE, ""
+    return None, f"WaitForSingleObject returned {wait:#x} (Windows error {err})"
 
 
 # ---- the project --------------------------------------------------------------
@@ -199,6 +346,8 @@ class Project:
         self.worktrees = parse_worktrees(out)
         self.prs = None  # merged PRs, once gh has answered
         self.open_prs = []
+        self.closed_prs = []
+        self.other_base = []
         self.pr_note = ""
 
     def under_root(self, wt):
@@ -218,6 +367,9 @@ class Project:
             return
         try:
             prs = json.loads(out)
+            if not isinstance(prs, list):
+                raise TypeError
+            listed = len(prs)
             prs = [p for p in prs if isinstance(p, dict) and p.get("headRefOid")]
         except (ValueError, TypeError):
             self.pr_note = "gh printed no JSON list"
@@ -226,8 +378,13 @@ class Project:
         self.prs = [p for p in prs if p.get("state") == "MERGED"
                     and p.get("baseRefName") == self.main_branch]
         self.open_prs = [p for p in prs if p.get("state") == "OPEN"]
-        if len(prs) >= PR_LIMIT:
+        self.closed_prs = [p for p in prs if p.get("state") == "CLOSED"]
+        self.other_base = [p for p in prs if p.get("state") == "MERGED"
+                           and p.get("baseRefName") != self.main_branch]
+        if listed >= PR_LIMIT:
             self.pr_note = f"the PR list stopped at {PR_LIMIT} and may be cut"
+        elif listed != len(prs):
+            self.pr_note = f"{listed - len(prs)} entry(ies) of the PR list had no head commit"
 
     def oid(self, rev):
         code, out, _ = git(self.main, "rev-parse", "--verify", "--quiet", rev + "^{commit}")
@@ -291,6 +448,8 @@ class Verdict:
         self.state, self.detail, self.reasons = None, "", []
         self.removed = False
         self.locked = False
+        self.stale_pid = None  # set when the lock is a stale session lock
+        self.unlocked = False  # set once this run has released that lock
         self.record = None
         self.restore = []  # paths whose status line holds no content
 
@@ -405,7 +564,18 @@ def judge(project, wt):
         return v
     if wt["locked"]:
         v.locked = True
-        v.reasons.append(f"locked: {wt['locked']}")
+        lock = f"locked: {wt['locked']}"
+        pid = session_lock_pid(wt["locked"], name)
+        if pid is None:
+            v.reasons.append(lock)
+        else:
+            state, why = process_state(pid)
+            if state == GONE:
+                v.stale_pid = pid  # not a reason by itself: every other check still runs
+            elif state == RUNNING:
+                v.reasons.append(lock + ": the session's process is still running")
+            else:
+                v.reasons.append(lock + ": the session's process could not be checked: " + why)
     if wt["head"] and ZEROS.match(wt["head"]):
         # git cannot read its HEAD, so nothing about it can be checked
         v.state = NOHEAD
@@ -427,6 +597,8 @@ def judge(project, wt):
     if wt["bare"]:
         v.reasons.append("a bare entry")
         return v
+    if (wt["branch"] or "").startswith("state/"):
+        v.reasons.append(f"state branch {wt['branch']}: a role's state worktree is never removed")
     tip = project.oid("refs/heads/" + wt["branch"]) if wt["branch"] else project.oid(wt["head"] or "")
     v.state, v.detail = project.merge_state(tip, wt["branch"])
     return v
@@ -436,6 +608,7 @@ def describe(v, apply):
     head = f"{v.name}:"
     if v.removed:
         return f"{head} removed ({v.state}, {v.detail})"
+    stale = f"a stale session lock (pid {v.stale_pid})" if v.stale_pid is not None else ""
     if v.state is None or v.reasons or v.state in (UNKNOWN, REFUSED, OPEN, NOHEAD):
         reasons = list(v.reasons)
         if v.state in (UNKNOWN, OPEN, NOHEAD):
@@ -444,13 +617,16 @@ def describe(v, apply):
             reasons.insert(0, v.detail)
         elif v.state in (MERGED, EMPTY):
             reasons.append(f"({v.state}, {v.detail})")
+        if stale:
+            reasons.append(f"locked: {stale}, kept while anything else refuses")
         return f"{head} refused: " + "; ".join(reasons)
     extra = ""
     if v.restore:
         extra += "; after restoring, as lines with no content: " + ", ".join(v.restore)
     if WIN and not apply:
         extra += "; the in-use check runs at apply time"
-    return f"{head} would remove ({v.state}, {v.detail}){extra}"
+    release = f"release {stale}, then " if stale else ""
+    return f"{head} would {release}remove ({v.state}, {v.detail}){extra}"
 
 
 # ---- acting -------------------------------------------------------------------
@@ -495,6 +671,8 @@ def still_listed(project, path):
 
 def delete_branch(project, branch, worktrees):
     """Delete a local branch on the merged test. Returns (deleted, reason)."""
+    if branch.startswith("state/"):
+        return False, f"branch {branch} is a state branch: never deleted"
     if any(w["branch"] == branch for w in worktrees):
         return False, f"branch {branch} is checked out in a worktree"
     tip = project.oid("refs/heads/" + branch)
@@ -530,6 +708,10 @@ def remove(project, v):
             print(describe(v, True))
             return 1
         print(f"{v.name}: restored {names} (no content)")
+    if v.stale_pid is not None:
+        code = release_stale_lock(project, v)
+        if code:
+            return code
     code, _, err = git(project.main, "worktree", "remove", v.path)
     gone = not os.path.lexists(v.path)
     listed = still_listed(project, v.path)
@@ -540,8 +722,45 @@ def remove(project, v):
     parts = [f"{v.name}: removal did not finish (git exit {code}{': ' + err.strip() if err.strip() else ''})"]
     parts.append(f"left: {leftover(v.path)}" if not gone else "the folder is gone")
     parts.append("git still lists it" if listed else "git no longer lists it")
+    if v.unlocked:
+        parts.append("the worktree is now unlocked")
     print("; ".join(parts))
     return 3
+
+
+def release_stale_lock(project, v):
+    """Unlock a stale session lock, the last step before the removal. Returns 0, or 1 when refused."""
+    pid, v.stale_pid = v.stale_pid, None
+    lock = f"locked: claude session {v.name} (pid {pid})"
+    state, why = process_state(pid)  # once more, right before the unlock
+    if state != GONE:
+        v.reasons.append(lock + (": the session's process is still running" if state == RUNNING
+                                 else ": the session's process could not be checked: " + why)
+                         + "; nothing removed")
+        print(describe(v, True))
+        return 1
+    code, out, err = git(project.main, "worktree", "unlock", v.path)
+    if code != 0:
+        line = ((err.strip() or out.strip()).splitlines() or [f"exit {code}"])[-1]
+        v.reasons.append(f"{lock}: git worktree unlock failed: {line}; nothing removed")
+        print(describe(v, True))
+        return 1
+    v.unlocked = True
+    print(f"{v.name}: released a stale session lock (pid {pid})")
+    code, out, _ = git(project.main, "worktree", "list", "--porcelain")
+    entry = [w for w in parse_worktrees(out) if literal(w["path"]) == literal(v.path)] if code == 0 else []
+    if code != 0:
+        why = "git worktree list failed after the unlock, so the lock cannot be read"
+    elif not entry:
+        why = "git no longer lists it after the unlock"
+    elif entry[0]["locked"]:
+        why = f"git worktree unlock passed but it is still locked: {entry[0]['locked']}"
+        v.unlocked = False
+    else:
+        return 0
+    v.reasons.append(why + "; nothing removed" + ("; the worktree is now unlocked" if v.unlocked else ""))
+    print(describe(v, True))
+    return 1
 
 
 # ---- modes --------------------------------------------------------------------
@@ -595,7 +814,234 @@ def list_mode(project):
     if project.prs is None or project.pr_note:
         print(f"note: {project.pr_note}")
     print("count of worktrees: " + "; ".join(f"{label} {counts[k]}" for k, label in COUNT_ORDER))
+    names, err = loose_branches(project)
+    if names is None:
+        print(f"count of loose branches: not read: {err}")
+    else:
+        bcounts = {k: 0 for k in BRANCH_ORDER}
+        for b in names:
+            bcounts[branch_verdict(project, b)[0]] += 1
+        print(branch_count_line(bcounts))
     return 1 if project.prs is None else 0
+
+
+# ---- loose branches -----------------------------------------------------------
+
+SWEEP, KEEP_OPEN, KEEP_DIFFERS = "merged", "open PR", "tip differs from its merged PR's head"
+KEEP_CLOSED, KEEP_NOPR, KEEP_UNCHECKED = "PR closed without a merge", "no PR", "could not be checked"
+BRANCH_ORDER = [SWEEP, KEEP_OPEN, KEEP_DIFFERS, KEEP_CLOSED, KEEP_NOPR, KEEP_UNCHECKED]
+
+
+def branch_count_line(counts):
+    return "count of loose branches: " + "; ".join(f"{k} {counts[k]}" for k in BRANCH_ORDER)
+
+
+def loose_branches(project):
+    """(names, error): local branches no worktree holds, the main branch and state/ left out."""
+    code, out, err = git(project.main, "for-each-ref", "--format=%(refname)", "refs/heads/")
+    if code != 0:
+        return None, "git for-each-ref failed: " + (err.strip() or "exit %d" % code)
+    held = {w["branch"] for w in project.worktrees if w["branch"]}
+    names = [line[len("refs/heads/"):] for line in out.split("\n") if line.startswith("refs/heads/")]
+    return [b for b in names if b and b not in held and b != project.main_branch
+            and not b.startswith("state/")], None
+
+
+def branch_verdict(project, branch, tip=None):
+    """(verdict, reason, tip) for a loose branch. Only SWEEP is ever deleted.
+
+    SWEEP needs a positive find on a clear read: nothing not found reads as merged.
+    With a tip given the branch is one on origin: its commit may not be local, and
+    "no commit of its own" is never SWEEP there (an origin branch goes only on a
+    merged PR's head or an ancestor of one).
+    """
+    remote = tip is not None
+    if project.prs is None or project.pr_note:
+        return KEEP_UNCHECKED, project.pr_note or "the PR list was not read", None
+    if not remote:
+        tip = project.oid("refs/heads/" + branch)
+        if tip is None:
+            return KEEP_UNCHECKED, "its commit cannot be read", None
+    if remote:
+        based = [p for p in project.open_prs if p.get("baseRefName") == branch]
+        if based:
+            return KEEP_OPEN, f"PR #{based[0]['number']} is open with it as its base", tip
+    try:
+        state, detail = project._merge_state(tip, branch)
+        if state == EMPTY and remote:
+            # on the main branch already: it goes only if a merged PR of its name holds it
+            for p in project.prs:
+                if (p.get("headRefName") == branch and project.oid(p["headRefOid"]) is not None
+                        and project.ancestor(tip, p["headRefOid"])):
+                    return SWEEP, f"{MERGED}, PR #{p['number']}", tip
+            return KEEP_NOPR, f"{detail} and no merged PR's head holds it", tip
+    except Refusal as e:
+        return KEEP_UNCHECKED, str(e), tip
+    if state in (MERGED, EMPTY):
+        return SWEEP, f"{state}, {detail}", tip
+    if state == OPEN:
+        return KEEP_OPEN, detail, tip
+    if state != REFUSED:
+        return KEEP_UNCHECKED, detail, tip
+    # refused: the tip holds a commit of its own
+    if any(p.get("headRefName") == branch for p in project.prs):
+        return KEEP_DIFFERS, detail, tip
+    def ours(p):
+        return p.get("headRefOid") == tip or p.get("headRefName") == branch
+    closed = [p for p in project.closed_prs if ours(p)]
+    if closed:
+        return KEEP_CLOSED, f"PR #{closed[0]['number']} was closed without a merge", tip
+    other = [p for p in project.other_base if ours(p)]
+    if other:
+        return KEEP_NOPR, (f"PR #{other[0]['number']} was merged into {other[0].get('baseRefName')}, "
+                           f"not {project.main_branch}"), tip
+    return KEEP_NOPR, "commits of its own and no PR", tip
+
+
+def branches_mode(project, apply):
+    project.load_prs()
+    names, err = loose_branches(project)
+    if names is None:
+        print(f"closeout refused: {err}")
+        return 1
+    if project.prs is None or project.pr_note:
+        print(f"note: {project.pr_note}: no branch could be checked and none is deleted")
+    counts = {k: 0 for k in BRANCH_ORDER}
+    todo, code = [], 0
+    for b in names:
+        verdict, reason, tip = branch_verdict(project, b)
+        counts[verdict] += 1
+        if verdict == SWEEP:
+            todo.append((b, reason, tip))
+            if not apply:
+                print(f"would delete branch {b} ({reason})")
+        else:
+            print(f"kept: branch {b}: {verdict}: {reason}")
+            if verdict == KEEP_UNCHECKED:
+                code = 1
+    if apply and todo:
+        # the worktrees once more, right before the deletes
+        rc, out, err = git(project.main, "worktree", "list", "--porcelain")
+        held = {w["branch"] for w in parse_worktrees(out) if w["branch"]} if rc == 0 else None
+        for b, reason, tip in todo:
+            now = project.oid("refs/heads/" + b)
+            if held is None:
+                print(f"kept: branch {b}: {KEEP_UNCHECKED}: git worktree list failed before the delete")
+                code = 1
+            elif b in held:
+                print(f"kept: branch {b}: a worktree holds it now")
+                code = 1
+            elif now != tip:
+                why = "it is gone" if now is None else "its tip moved during the run"
+                print(f"kept: branch {b}: {KEEP_UNCHECKED}: {why}")
+                code = 1
+            else:
+                rc, _, gerr = git(project.main, "branch", "-D", "--", b)
+                if rc == 0:
+                    print(f"branch {b} deleted ({reason})")
+                else:
+                    line = (gerr.strip().splitlines() or [f"exit {rc}"])[-1]
+                    print(f"branch {b}: git branch -D failed: {line}")
+                    code = 1
+    print(branch_count_line(counts))
+    return max(code, remote_mode(project, apply))
+
+
+# ---- branches on origin -------------------------------------------------------
+
+LEFT_ALONE = "left alone (state/ or held by a worktree)"
+
+
+def remote_count_line(counts):
+    return ("count of remote branches: "
+            + "; ".join(f"{k} {counts[k]}" for k in BRANCH_ORDER + [LEFT_ALONE]))
+
+
+def remote_branches(project):
+    """({name: tip}, error): the branches on origin, read live, never from a stale ref."""
+    code, out, err = git(project.main, "ls-remote", "--heads", "origin")
+    if code != 0:
+        return None, "git ls-remote failed: " + ((err.strip().splitlines() or ["exit %d" % code])[-1])
+    found = {}
+    for line in out.split("\n"):
+        tip, _, ref = line.partition("\t")
+        if ref.startswith("refs/heads/") and tip:
+            found[ref[len("refs/heads/"):]] = tip
+    return found, None
+
+
+def worktree_branches(project):
+    code, out, _ = git(project.main, "worktree", "list", "--porcelain")
+    return {w["branch"] for w in parse_worktrees(out) if w["branch"]} if code == 0 else None
+
+
+def remote_mode(project, apply):
+    """The origin half of --branches. A branch on origin goes only when all hold: its
+    tip is the head of a PR merged into the main branch, or an ancestor of one; it has
+    no open PR; it is not the main branch and does not start with state/; no worktree
+    holds a branch of its name; every read gave a clear answer. One push --delete each.
+    """
+    names, err = remote_branches(project)
+    if names is None:
+        print(f"count of remote branches: not read: {err}: none is deleted")
+        return 1
+    held = worktree_branches(project)
+    counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
+    todo, code = [], 0
+    unread = held is None
+    if unread:
+        print("note: git worktree list failed: no remote branch is deleted")
+        code = 1
+        held = set()
+    for b in sorted(names):
+        if b == project.main_branch:
+            continue
+        if b.startswith("state/") or b in held:
+            counts[LEFT_ALONE] += 1
+            print(f"kept: remote branch {b}: " +
+                  ("a state branch" if b.startswith("state/") else "a worktree holds a branch of its name"))
+            continue
+        verdict, reason, tip = branch_verdict(project, b, names[b])
+        if verdict == SWEEP and b.startswith("-"):
+            verdict, reason = KEEP_UNCHECKED, "its name starts with a hyphen"
+        if verdict == SWEEP and unread:
+            verdict, reason = KEEP_UNCHECKED, "git worktree list failed"
+        counts[verdict] += 1
+        if verdict == SWEEP:
+            todo.append((b, reason, tip))
+            if not apply:
+                print(f"would delete remote branch {b} ({reason})")
+        else:
+            print(f"kept: remote branch {b}: {verdict}: {reason}")
+            if verdict == KEEP_UNCHECKED:
+                code = 1
+    if apply and todo:
+        # the worktrees and the tips on origin once more, right before the deletes
+        held_now = worktree_branches(project)
+        tips_now, _ = remote_branches(project)
+        for b, reason, tip in todo:
+            if held_now is None or tips_now is None:
+                print(f"kept: remote branch {b}: {KEEP_UNCHECKED}: a read failed before the delete")
+                code = 1
+            elif b in held_now:
+                print(f"kept: remote branch {b}: a worktree holds a branch of its name now")
+                code = 1
+            elif tips_now.get(b) != tip:
+                why = "it is gone" if b not in tips_now else "its tip moved during the run"
+                print(f"kept: remote branch {b}: {KEEP_UNCHECKED}: {why}")
+                code = 1
+            else:
+                # the lease: a commit pushed since the read above makes git refuse
+                rc, _, gerr = git(project.main, "push", f"--force-with-lease=refs/heads/{b}:{tip}",
+                                  "origin", "--delete", b)
+                if rc == 0:
+                    print(f"remote branch {b} deleted ({reason})")
+                else:
+                    line = (gerr.strip().splitlines() or [f"exit {rc}"])[-1]
+                    print(f"remote branch {b}: git push --delete failed: {line}")
+                    code = 1
+    print(remote_count_line(counts))
+    return code
 
 
 def print_refused(lines):
@@ -665,6 +1111,8 @@ def builder_mode(project, name, branches, apply):
 
 def check_branch(project, branch, own):
     """Dry-run view of an extra branch."""
+    if branch.startswith("state/"):
+        return False, f"kept: branch {branch} is a state branch: never deleted"
     tip = project.oid("refs/heads/" + branch)
     if tip is None:
         return False, f"kept: branch {branch} not found"
@@ -684,6 +1132,9 @@ def main(argv=None):
                     help="another local branch of this builder, deleted on the same test")
     ap.add_argument("--apply", action="store_true", help="act; without it, a dry run")
     ap.add_argument("--list", action="store_true", help="list every worktree; changes nothing")
+    ap.add_argument("--branches", action="store_true",
+                    help="list local branches no worktree holds, then the branches on origin; "
+                         "with --apply, delete the merged ones")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:  # argparse has printed the usage
@@ -691,12 +1142,17 @@ def main(argv=None):
 
     _, version, _ = git(None, "--version")
     mode = "list" if args.list else ("apply" if args.apply else "dry run")
+    if args.branches:
+        mode = "branches, " + mode
     print(f"closeout: {version.strip() or 'git version unknown'}; {mode}")
 
-    if args.list and (args.builder or args.apply or args.branch):
-        print("closeout refused: --list takes no builder name, --branch or --apply")
+    if args.list and (args.builder or args.apply or args.branch or args.branches):
+        print("closeout refused: --list takes no builder name, --branch, --branches or --apply")
         return 2
-    if not args.list:
+    if args.branches and (args.builder or args.branch):
+        print("closeout refused: --branches takes no builder name or --branch")
+        return 2
+    if not args.list and not args.branches:
         if not args.builder or not NAME.match(args.builder):
             print("closeout refused: a builder name is lower-case letters, digits and hyphens")
             return 2
@@ -711,6 +1167,8 @@ def main(argv=None):
         return 2
     if args.list:
         return list_mode(project)
+    if args.branches:
+        return branches_mode(project, args.apply)
     return builder_mode(project, args.builder, args.branch, args.apply)
 
 

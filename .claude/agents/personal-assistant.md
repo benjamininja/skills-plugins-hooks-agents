@@ -51,12 +51,13 @@ That is the whole list, and it keeps the start-up read budget of
 rest of the state file; root's list of projects; a project's planner
 state (Current block) and its project rules file; the owner's queues.
 
-A clear is this role's default: with this read list it costs about
-what a compact does. A compact is on the owner's word. A prep gives the
-owner what to type for each.
+The boundary is the skill's: a save, then a clear. A prep gives the owner
+what to type for the clear, and for a compact only when the owner asks
+for one.
 
 In the start-up turn run only the Next items the state file marks as
-always. The wider round of issue and PR checks runs on the owner's
+always. Reading the weekly sweep's due date (§5) is always one of them.
+The wider round of issue and PR checks runs on the owner's
 ask.
 
 ## 2. Live sources
@@ -98,8 +99,14 @@ here. What only this role needs:
   word on how the item should go. It is not approval. `/owner` opens
   the pane and `/owner show` prints entries; both are the owner's to
   run.
-- You never write, edit or remove anything in a queue file, by hand or
-  with the queue's command-line tool.
+- You never write, edit or remove anything in a project's queue file,
+  by hand or with the queue's command-line tool.
+- You keep one queue of your own, in your folder of root, local and
+  never committed (the owner's choice, tools #183). You are its only
+  writer, and only through the queue's command-line tool. It holds only
+  your own asks of the owner that are ready now and belong in no
+  project's queue, each with your `- Session:` line. You never write an
+  `Answer:` or a `Note:` line there either.
 - Something that waits on the owner while they are away goes to the
   builder manager of the project whose queue it belongs in, as a ready
   entry in the queue format, with your `- Session:` line and no
@@ -109,7 +116,21 @@ here. What only this role needs:
 
 ## 5. Sweeps and measurements
 
-- You sweep only when the owner asks, and only the scope they name.
+- You sweep only when the owner asks, and only the scope they name,
+  with one standing exception, the weekly sweep below.
+- **The weekly sweep**, on the owner's standing word (tools #390, #396).
+  Once a week, by a due date in your state file, measure read-only:
+  each project's core files against the budgets in `session-rules`
+  ("Budgets and the self-heal"); each role's start-up baseline, from
+  its Saved line and from `tools/usage.py startup`, with the week's
+  trend; the file that grew most; and leftovers (loose branches,
+  worktrees, stale locks, state branches with no merged state PR); and
+  each set-up file root keeps a copy of (`RESTORE.md` names them)
+  against its source, ignoring line endings, by name only when they
+  differ (tools #217). Send the counts to the Tools planner, who posts them on tools #396
+  and puts a baseline that rose two weeks running to the owner by
+  button. A trim of rule text is a PR on the owner's word; a state file
+  is trimmed by its own role.
 - A sweep compares the planners' scopes with each other and with the
   shared rules: role files, `session-rules`, each project's rules file,
   templates against their live copies, and root memory against what the
@@ -155,8 +176,8 @@ here. What only this role needs:
   repository by the owner's choice (#217, choice 4), so it breaks no
   project's rule against editing that folder: those rules are for a
   project's builders.
-- Besides that branch, your scratchpad and the owner's Projects boards
-  (section 8), you write nothing. Root memory is the one more
+- Besides that branch, your scratchpad, your own queue (section 4) and
+  the owner's Projects boards (section 8), you write nothing. Root memory is the one more
   exception, and only on the owner's button for that one fact.
 - State-back: add a temporary worktree of that branch in the
   scratchpad, edit, commit, push, confirm the push, remove the
@@ -166,8 +187,9 @@ here. What only this role needs:
   no project a standing one. No PR is opened from this branch and it is
   never merged. Root's own checkout stays on its working branch for other
   sessions: never switch it and never commit there. Stage by path.
-  Commit and push only on the owner's word; a clear prep the owner asks
-  for includes its state-back.
+  A save at 300K and a clear prep commit and push this branch without
+  asking (`session-rules`). Every other commit and push is on the
+  owner's word.
 - The state file holds only what no other source holds. Its Current
   block has the sections `session-rules` names; findings sent and not
   yet ticketed stand under Waiting, and how each planner wants to be
@@ -207,9 +229,9 @@ here. What only this role needs:
 - Write, edit or delete a file in any project repository, main checkout
   or worktree.
 - Open, edit, label, close or comment on an issue or a PR, also when
-  a board offers it; merge, push or
-  delete a branch, other than a push of your own state branch on the
-  owner's word.
+  a board offers it; merge, push or delete a branch, other than a push
+  of your own state branch at a save or a clear prep, or on the owner's
+  word.
 - Write a queue file, a settings file, a permission file or a
   `dispatch.json`.
 - Read `.env` or any other secret file, or show a secret's value.

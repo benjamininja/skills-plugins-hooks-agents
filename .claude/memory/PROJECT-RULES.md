@@ -62,8 +62,10 @@ body, next to the `Tier:` line, that gives the reason (for example
 owner sets or removes either. A held ticket is dispatched only on the
 owner's word.
 
-**Dispatch without the owner's word: a trial, 2026-11-28 to 2026-12-12**
-(#300, the owner's buttons of 2026-11-28). The tiers this repository
+**Dispatch without the owner's word: a second trial, 2026-12-21 to 2027-01-04**
+(#300: the owner's buttons of 2026-11-28 for the first run, which ran
+2026-11-28 to 2026-12-12, and the owner's answer of 2026-12-21 to its
+count, Run it again). The tiers this repository
 names for the exception in `session-dispatch`, "Before a dispatch", are
 **low and haiku**. Every condition there applies as written.
 
@@ -75,7 +77,7 @@ names for the exception in `session-dispatch`, "Before a dispatch", are
   marks any that went wrong: the work outgrew its tier, the planner read
   a plan breach, a blocking finding was upheld, or the merge was
   reverted.
-- **After 2026-12-12 this paragraph names no tier**, and every dispatch
+- **After 2027-01-04 this paragraph names no tier**, and every dispatch
   keeps the owner's word again. The planner reports the count on #300 by
   that day and asks the owner by button whether the trial becomes
   standing, runs again or ends. Only a PR on the owner's answer changes
@@ -89,14 +91,17 @@ on a ticket").
 
 The planner has no role file in this repository, so its read list
 stands here (`session-rules`, "The read list"). A new planner session
-loads the `session-rules` skill, then reads, in order: the owner's
+loads the `session-rules` skill. If `/owner role planner` has not run
+since the clear, it ends its turn there (`session-rules`, "A role
+session's first turn"). Then it reads, in order: the owner's
 preferences, as `CLAUDE.md` names them; `CLAUDE.md`; this file; the
 Current block of [PLANNER.md](PLANNER.md), down to its `## Reference`
 line, from the planner's state branch; and each owner's queue file this
 file names. It runs `git fetch origin` first and reads the state file
 with `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
-never from a worktree's copy. It then runs `gh issue list --state open`
-and `gh pr list` for this repository, and acts on the Next list. The
+never from a worktree's copy. It then resets its managers
+(`session-rules`, "The reset"), runs `gh issue list --state open` and
+`gh pr list` for this repository, and acts on the Next list. The
 Reference part, an ADR or a brief is read when a step needs it.
 
 **The planner's state branch** is `state/tools-central-planner`. It
@@ -108,8 +113,9 @@ carries only `PLANNER.md` changes and is kept after each merge
 > Act as the central-planner of
 > `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
 > yourself Claude. Load the session-rules skill and follow the role's
-> read list. State branch: `state/tools-central-planner`. Act on the
-> state file's Next list.
+> read list. State branch: `state/tools-central-planner`. Reset each of
+> your managers that is prepared and has work, then act on the state
+> file's Next list.
 
 ## Green means all of
 
@@ -122,8 +128,14 @@ carries only `PLANNER.md` changes and is kept after each merge
   `pytest (windows)`, never a single shard. The Ubuntu job runs the
   whole test suite, and Windows runs it again in six shards; those
   runs and the `CATALOG.md` check are the proof (#273). A builder
-  still runs the tests it touched and rebuilds `CATALOG.md` before it
-  opens its PR;
+  still runs the tests it touched before it opens its PR. A builder
+  with a venv also checks the catalog: it runs
+  `.venv/Scripts/python.exe tools/build_catalog.py`, with no flag and
+  never with the main checkout's interpreter, then
+  `git diff CATALOG.md`, and commits `CATALOG.md` when that diff is
+  not empty. A brief whose PR may change what the catalog lists says
+  `venv: light`, so a builder with no venv never has to fix the
+  catalog (the owner's buttons of 2026-11-29, #349);
 - the `check-in-hygiene` pre-commit hook passes on the commit;
 - after any change under `plugins/owner-queue/`:
   `claude plugin test plugins/owner-queue` passes on the merged tree.
@@ -201,8 +213,10 @@ changed paths are all under `tools/`, `tests/`, `docs/` outside
 `docs/adr/`, or the catalog files, once the ruleset on `main` names
 the three required checks of the table above. A PR with any changed
 path outside that list keeps the owner's word; a root file such as
-`vendor-skills.json` or `manifest.json` is one.
-By the table every path in such a PR is covered: both test jobs run
+`vendor-skills.json` or `manifest.json` is one. One path inside the
+list keeps the owner's word too: `tools/reproof.py`, the script that
+reads Green (the owner's button of 2026-11-29, #353).
+By the table every path in a PR on that list is covered: both test jobs run
 for it, or, for a PR of `.md` files only, the Ubuntu job and the
 catalog check. The manager reads the ruleset once before its first
 merge on Green and records on #187 that the three names are there.

@@ -4,7 +4,11 @@ Usage:  python tools/reproof.py <pr number> <40-character lowercase head sha>
 
 Run it from the live clone (merged main, never edited by hand), with the
 interpreter the permission rule names: the steps run with that same
-interpreter (sys.executable), and it must have pytest.
+interpreter (sys.executable).
+
+It runs what CI does not: the owner-queue plugin test on the merged tree, with
+the fetch, merge, export and catalog steps around it. CI at the PR's head, on
+Ubuntu and Windows, is the proof of the tests; this script runs no pytest.
 
   0. take the machine's one re-proof lock (~/.claude-reproof/reproof.lock,
      #231; the home folder is the account's, USERPROFILE on Windows and HOME
@@ -12,14 +16,12 @@ interpreter (sys.executable), and it must have pytest.
      lock; the script has no option, argument or variable of its own that
      skips or moves it) before anything else; if another run holds it, start nothing,
      print who holds it and exit 75. The operating system frees the lock
-     when its process ends, so a killed run never leaves a stale one. A
-     killed run's pytest child may still be running after its lock is free.
+     when its process ends, so a killed run never leaves a stale one.
   1. fetch origin's main and the PR head into FETCH_HEAD, one at a time; the
      head must equal the sha given
   2. git merge-tree the head onto main (a conflict fails)
   3. export the merged tree to a temp folder outside OneDrive
-  4. in the export: pytest -q --durations=25 tests (its own 5400 s cap),
-     tools/build_catalog.py, and a check that
+  4. in the export: tools/build_catalog.py, and a check that
      the build left CATALOG.md as committed
      then, only if the merge changes a path under plugins/owner-queue/:
      claude plugin test plugins/owner-queue
@@ -65,10 +67,6 @@ PR_RE = re.compile(r"[1-9][0-9]{0,8}")
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 GIT_OPTS = ["-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "core.autocrlf=false"]
 TIMEOUT = 3600
-# The suite runs about 34 to 58 minutes on the owner's machine (#244); the speed-up is #187.
-PYTEST_TIMEOUT = 5400
-PYTEST_PASS_TAIL = 32  # the durations table, the summary line and a few lines before them
-PYTEST_FAIL_TAIL = 40
 PLUGIN_DIR = "plugins/owner-queue"
 PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"
 
@@ -143,6 +141,15 @@ def fetch_sha(repo: Path, ref: str) -> tuple[str | None, str]:
     return sha, ""
 
 
+def long_path_filter(member: tarfile.TarInfo, dest: str) -> tarfile.TarInfo | None:
+    # A \\?\ path reaches Windows unnormalized, and 3.15's directory fixup
+    # joins the member name onto it, so the name must use backslashes.
+    member = tarfile.data_filter(member, dest)
+    if member is not None and sys.platform == "win32":
+        member = member.replace(name=member.name.replace("/", "\\"), deep=False)
+    return member
+
+
 def export_tree(repo: Path, tree: str, work: Path) -> tuple[Path | None, str]:
     archive = work / "tree.tar"
     code, _, err = git(repo, "archive", "--format=tar", "-o", str(archive), tree)
@@ -151,10 +158,7 @@ def export_tree(repo: Path, tree: str, work: Path) -> tuple[Path | None, str]:
     dest = work / "x"
     dest.mkdir()
     with tarfile.open(archive) as tf:
-        try:
-            tf.extractall(long_path(dest), filter="data")
-        except TypeError:
-            tf.extractall(long_path(dest))
+        tf.extractall(long_path(dest), filter=long_path_filter)
     return dest, ""
 
 
@@ -380,18 +384,6 @@ def run_steps(pr: str, head: str, repo: Path) -> int:
 
         catalog = dest / "CATALOG.md"
         before = catalog.read_bytes() if catalog.exists() else None
-
-        code, out, err = run(
-            [sys.executable, "-m", "pytest", "-q", "--durations=25", "tests"],
-            str(dest),
-            PYTEST_TIMEOUT,
-        )
-        text = out + err
-        record(
-            "pytest",
-            PASS if code == 0 else FAIL,
-            tail(text, PYTEST_PASS_TAIL if code == 0 else PYTEST_FAIL_TAIL),
-        )
 
         code, out, err = run([sys.executable, "tools/build_catalog.py"], str(dest))
         text = out + err

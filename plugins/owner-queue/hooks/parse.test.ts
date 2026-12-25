@@ -9,6 +9,7 @@ import {
   comment,
   commit,
   detail,
+  fault,
   here,
   hint,
   isMalformed,
@@ -176,6 +177,21 @@ test('a key twice at option boundaries draws no options', () => {
   // A key inside an option's text is not a boundary, so it is not a twice.
   expect(isMalformed(withOptions('(a) one; (b) as in (a)'))).toBe(false)
   expect(isMalformed(parse(FILE)[1])).toBe(false)
+})
+
+test('#293 and #392: a second key with no semicolon before it, or a full stop, is no second option', () => {
+  for (const line of [
+    '(a) one (b) two',
+    '(a) one. (b) two. (c) three',
+    '(a) one, (b) two',
+    'Accept A. Accept B.',
+  ]) {
+    const item = withOptions(line)
+
+    expect(options(item)).toEqual([])
+    expect(isMalformed(item)).toBe(true)
+    expect(fault(item)).toBe('few')
+  }
 })
 
 test('finds the recommended option by key or by its text', () => {
@@ -474,6 +490,48 @@ test('words a comment and a typed answer for the chat', () => {
   expect(carried(first, '(a) x | pane, now')).toContain('given by a button')
 })
 
+test('a pane message holds no field an agent wrote but the Ticket', () => {
+  const file = KEYED.replace('- Ticket: #166', '- Ticket: #166\n- Raised: 2026-11-29, s1')
+  const [first] = parse(file)
+  const when = '2026-11-29 10:00:00'
+  const sent = [
+    message(first, { key: 'b', text: 'Two-key merge' }, when),
+    carried(first, `(b) Two-key merge | pane, ${when}, session s2`),
+    comment(first, 'why?', false, when),
+  ]
+
+  for (const one of sent) {
+    expect(one).toContain('Decision: Who merges')
+    expect(one).toContain('Ticket: #166')
+    // A carried answer's time is read from its pane mark, to the minute.
+    expect(one).toContain('Time: 2026-11-29 10:00')
+    expect(one).not.toContain('Raised')
+    expect(one).not.toContain('Options')
+    expect(one).not.toContain('The builder, it is green')
+  }
+  expect(sent[0]).toContain('Answer: (b) Two-key merge')
+  expect(sent[1]).toContain('Answer: (b) Two-key merge\n')
+  expect(sent[2]).toContain('Comment: why?')
+})
+
+test('a Submit of two entries has one header', () => {
+  const made = commit(
+    KEYED,
+    {
+      'decision:Who merges': { key: 'b', text: 'Two-key merge' },
+      'decision:Second one': { key: 'a', text: 'Yes' },
+    },
+    chosen => `(${chosen.key}) ${chosen.text} | pane`,
+  )
+  const sent = report(made, '2026-11-29 10:00:00')
+
+  expect(sent.match(/Owner's/g)).toHaveLength(1)
+  expect(sent.match(/NEEDS-OWNER\.md/g)).toHaveLength(1)
+  expect(sent).toContain('Answer: (b) Two-key merge')
+  expect(sent).toContain('Answer: (a) Yes')
+  expect(sent).not.toContain('Options')
+})
+
 test('a queue is labelled by its repo folder, and a log line holds no field value', () => {
   expect(labelOf('C:/work/dynasty/.claude/memory/NEEDS-OWNER.md')).toBe('dynasty')
   expect(labelOf('C:\\work\\tools\\.claude\\memory\\NEEDS-OWNER.md')).toBe('tools')
@@ -488,4 +546,67 @@ test('a queue is labelled by its repo folder, and a log line holds no field valu
   expect(line).toBe('2026-11-08 10:00:00 | C:/w/.claude/q.md | Same / key | bad')
   expect(line).not.toContain('secret')
   expect(line).not.toContain('\n')
+})
+
+const FENCED = [
+  '## Decisions',
+  '### [ ] Paste',
+  '- Options: (a) one; (b) two',
+  '- Steps: add:',
+  '```',
+  '### [ ] Later',
+  '## Actions',
+  '```',
+  'then save.',
+  '',
+  '### [ ] Later',
+  '- Options: (a) yes; (b) no',
+  '',
+].join('\n')
+
+test('a fenced heading-like line survives an answer, a note and a tick', () => {
+  const [paste, later] = parse(FENCED)
+  expect([paste.title, later.title]).toEqual(['Paste', 'Later'])
+
+  const answered = parse(answer(FENCED, paste, '(a) one | pane'))
+  expect(answered.map(item => item.title)).toEqual(['Paste', 'Later'])
+  expect(answerOf(answered[0])).toBe('(a) one | pane')
+  expect(answered[0].blocks).toEqual(['### [ ] Later\n## Actions'])
+  expect(answerOf(answered[1])).toBe(undefined)
+
+  const noted = parse(note(FENCED, paste, 'why?'))
+  expect(notesOf(noted[0])).toEqual(['why?'])
+  expect(noted[0].blocks).toEqual(['### [ ] Later\n## Actions'])
+  expect(notesOf(noted[1])).toEqual([])
+
+  const ticked = tick(FENCED, later)
+  expect(ticked.match(/### \[ \] Later/g)?.length).toBe(1)
+  expect(ticked.indexOf('### [ ] Later')).toBeLessThan(ticked.indexOf('### [x] Later'))
+  expect(parse(ticked).map(item => item.title)).toEqual(['Paste'])
+})
+
+test('a carried answer whose text holds the pane mark is whole', () => {
+  const [first] = parse(KEYED)
+  const given = '(other) keep a | pane for it | pane, 2026-11-29 10:00:00, session s1'
+
+  expect(carried(first, given)).toContain('Answer: (other) keep a | pane for it\n')
+  expect(carried(first, '(a) x')).toContain('Answer: (a) x\n')
+})
+
+test('an Answer with a space before the colon is removed by Change answer', () => {
+  const [first] = parse(KEYED)
+  const written = answer(KEYED, first, '(a) x').replace('- Answer:', '- Answer :')
+  expect(answerOf(parse(written)[0])).toBe('(a) x')
+
+  expect(answerOf(parse(unanswer(written, first))[0])).toBe(undefined)
+  const changed = answer(written, first, '(b) y')
+  expect(answerOf(parse(changed)[0])).toBe('(b) y')
+  expect(changed.match(/- Answer/g)?.length).toBe(1)
+})
+
+test('an answered Action leaves the count of open decisions', () => {
+  const [, action] = parse(FILE)
+  const items = parse(answer(FILE, action, '(a) done | pane'))
+
+  expect(summary(items)).toBe('Owner: 1 decision, 1 action')
 })

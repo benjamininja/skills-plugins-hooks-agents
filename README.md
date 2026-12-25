@@ -27,6 +27,11 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── fantasy-football-python/                # dynasty fantasy football ETL
 │   │   └── references/data-model.md
 │   ├── frontend-design/                        # production-grade frontend UI (+ LICENSE.txt)
+│   ├── journey/                                # design a user-facing flow end to end (ghaida/intent)
+│   ├── fortify/                                # the states outside the happy path (ghaida/intent)
+│   ├── evaluate/                               # severity-ranked UX evaluation (ghaida/intent)
+│   ├── articulate/                             # the words in a product (ghaida/intent)
+│   ├── investigate/                            # plan and synthesize user research (ghaida/intent)
 │   ├── azure-resource-manager-playwright-dotnet/   # Azure Playwright Testing ARM SDK (.NET)
 │   ├── everything-claude-code/                 # Claude Code conventions reference
 │   ├── grill-me/                               # stress-test a plan via interview (no codebase)
@@ -64,7 +69,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/
 │   └── fabric-collection/                      # manifest-only: fabric-authoring/operations/skills (see plugins/README.md)
-└── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active (see hooks/README.md)
+└── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active; builder-stop-check, registered by hand in builders' settings (see hooks/README.md)
 ```
 
 `manifest.json` tracks *membership* (what's in this repo, by category). `vendor-skills.json` tracks *provenance* (upstream repo/commit for vendored skills, plus a `forks[]` list for skills that diverged from a faithful vendor copy) — the two are separate and both authoritative for their own concern.
@@ -209,7 +214,18 @@ the personal `~/.claude/skills/`.
 | **azure-resource-manager-playwright-dotnet** | Azure Resource Manager SDK for Microsoft Playwright Testing in .NET — management-plane ops (workspaces, quotas, name availability). | [microsoft/skills](https://github.com/microsoft/skills) |
 | **everything-claude-code** | Development conventions and patterns reference generated from the everything-claude-code project. | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 
+**App design** (from the `intent` plugin, [ghaida/intent](https://github.com/ghaida/intent) v1.7.6, license CC0 1.0 — five of its 18 skills, for app work in Dugout Standard and dynasty first; each copy carries a local note, see `known_local_edits` in `vendor-skills.json`):
+
+| Skill | Description | Source |
+|-------|-------------|--------|
+| **journey** | Design a user-facing flow end to end: screens, branches, states, recovery. The source of a story. | [ghaida/intent](https://github.com/ghaida/intent) |
+| **fortify** | List every state outside the happy path (errors, empty, loading, first use, offline, timeouts), as rows that become acceptance criteria. | [ghaida/intent](https://github.com/ghaida/intent) |
+| **evaluate** | Walk a built screen or flow as one role and rank the issues by severity, each with its fix. | [ghaida/intent](https://github.com/ghaida/intent) |
+| **articulate** | The words in a product: labels, errors, empty states, voice and tone, plus plain-writing rules. | [ghaida/intent](https://github.com/ghaida/intent) |
+| **investigate** | Plan and synthesize user research: interview guides, test plans, surveys, findings. | [ghaida/intent](https://github.com/ghaida/intent) |
+
 **Deliberately not vendored:**
+- The other 13 skills of `intent` (`intent`, `blueprint`, `include`, `localize`, `measure`, `organize`, `philosopher`, `present`, `specify`, `storytelling`, `strategize`, `transpose`, `wireframe`), its six agents and its scripts — most overlap `wayfinder`, `grilling`, `prototype` and `frontend-design`, or serve stakeholder decks and markets this repo does not work in. The reading of all 18 is [on #388](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/388#issuecomment-7997192433); the blind trial of `investigate`, `organize` and `blueprint` is [here](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/388#issuecomment-7998016615).
 - Pocock's `research` skill (thin background-agent-reads-primary-sources tool) — the existing `deep-research` skill already covers this with more rigor (multi-source fan-out, adversarial claim verification).
 - `skills-for-fabric`'s `check-updates` skill — redundant with this repo's own `vendor-skills.json` / `tools/update_vendor_skills.py` mechanism.
 - `skills-for-fabric`'s `fabric-authoring`, `fabric-operations`, and `fabric-skills` bundles beyond their manifests — ~30 skills for Fabric workloads (Spark, Warehouse, KQL/Eventhouse, Eventstreams, Activator, migrations) unused by any project in this repo. See `plugins/README.md`.
@@ -282,6 +298,11 @@ Plan→Design→Author→Manage pipeline, not the general one above:
 |-------|--------|
 | **fantasy-football-python** | `Python-PowerBI-DynastyFantasyFootball` ETL/data-model work |
 | **frontend-design** | Any frontend/UI build |
+| **journey** | Planning an app flow: screen by screen, with branches and recovery, before stories or tickets |
+| **fortify** | A flow or screen needs its error, empty, loading and first-use states listed |
+| **evaluate** | A built screen needs a severity-ranked review as one role |
+| **articulate** | Labels, errors, empty states or any user-facing words need writing or review |
+| **investigate** | User research needs planning, or findings need synthesis (a persona page is not a participant) |
 
 **Cross-cutting / always-on** — not stage-bound:
 
@@ -333,6 +354,11 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | ponytail-debt | `DietrichGebert/ponytail` | `14a0d79` | `.openclaw/skills/ponytail-debt/` |
 | read-the-damn-docs | `BuilderIO/skills` | `ee24fb4` | `skills/read-the-damn-docs/` |
 | stay-within-limits | `BuilderIO/skills` | `bc3816f` | `skills/stay-within-limits/` |
+| journey | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/journey/` |
+| fortify | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/fortify/` |
+| evaluate | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/evaluate/` |
+| articulate | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/articulate/` |
+| investigate | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/investigate/` |
 
 Manifest-only entries (`fabric-authoring`, `fabric-operations`, `fabric-skills`) live under a separate `plugin_manifests_only[]` array in `vendor-skills.json` — see `plugins/README.md`.
 

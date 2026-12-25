@@ -64,6 +64,7 @@ const SMALL = `## Decisions
 
 const BLOCK = `### [ ] New
 - Context: y
+- Session: s1
 `
 
 const paneLines = (text: string) =>
@@ -85,13 +86,13 @@ test('add puts one open entry at the top of its section, as the old script did',
   const done = add(SMALL, 'decision', BLOCK)
 
   expect(done.text).toBe(
-    '## Decisions\n\n### [ ] New\n- Context: y\n\n### [ ] Old\n- Context: x\n\n' +
+    '## Decisions\n\n### [ ] New\n- Context: y\n- Session: s1\n\n### [ ] Old\n- Context: x\n\n' +
       '## Actions\n\n### [ ] A\n- Steps: s\n',
   )
   expect(done.line).toBe(3)
   expect(titles(done.text)).toEqual(['New', 'Old', 'A'])
   expect(parse(done.text)[0].kind).toBe('decision')
-  expect(titles(add(SMALL, 'action', '### [ ] B\n- Steps: b').text)).toEqual([
+  expect(titles(add(SMALL, 'action', '### [ ] B\n- Steps: b\n- Session: s1').text)).toEqual([
     'Old',
     'B',
     'A',
@@ -116,14 +117,14 @@ test('add never changes an Answer or Note line, and keeps CRLF', () => {
 test('add reaches a heading with no blank line after it, or none at all', () => {
   const tight = add('## Actions\n### [ ] A\n- Steps: s\n', 'action', BLOCK)
   expect(tight.text).toBe(
-    '## Actions\n### [ ] New\n- Context: y\n\n### [ ] A\n- Steps: s\n',
+    '## Actions\n### [ ] New\n- Context: y\n- Session: s1\n\n### [ ] A\n- Steps: s\n',
   )
   expect(tight.line).toBe(2)
   expect(add('## Actions', 'action', BLOCK).text).toBe(
-    '## Actions\n\n### [ ] New\n- Context: y',
+    '## Actions\n\n### [ ] New\n- Context: y\n- Session: s1',
   )
   expect(add('## Actions\n', 'action', BLOCK).text).toBe(
-    '## Actions\n\n### [ ] New\n- Context: y\n',
+    '## Actions\n\n### [ ] New\n- Context: y\n- Session: s1\n',
   )
 })
 
@@ -148,11 +149,100 @@ test('add refuses a block that is not one plain open entry', () => {
 })
 
 test('add allows a fenced block that holds heading-like lines', () => {
-  const block = `### [ ] New\n- Steps: run\n${F}\n## Actions\n### [ ] x\n${F}`
+  const block = `### [ ] New\n- Steps: run\n- Session: s1\n${F}\n## Actions\n### [ ] x\n${F}`
   const done = add(SMALL, 'action', block)
 
   expect(titles(done.text)).toEqual(['Old', 'New', 'A'])
   expect(remove(done.text, 'New').text).toBe(SMALL)
+})
+
+test('#349: add refuses a block with no Session line, or an empty one, and writes nothing', () => {
+  for (const block of [
+    '### [ ] New\n- Context: y',
+    '### [ ] New\n- Context: y\n- Session:',
+    '### [ ] New\n- Context: y\n- Session:   ',
+  ]) {
+    expect(failure(() => add(SMALL, 'decision', block))).toContain('- Session: <id>')
+    const m = memory({ 'q.md': SMALL, 'b.md': block })
+    expect(run(['q.md', 'add', 'action', '--block-file', 'b.md'], m.io)).toBe(1)
+    expect(m.out[0]).toContain('- Session: <id>')
+    expect(m.writes).toEqual([])
+    expect(m.files['q.md']).toBe(SMALL)
+  }
+  const done = add(SMALL, 'decision', '### [ ] New\n- Context: y\n- Session: abc-123')
+  expect(titles(done.text)).toEqual(['New', 'Old', 'A'])
+  expect(done.text).toContain('- Session: abc-123\n')
+})
+
+test('#374: add refuses a Session value that starts with the template placeholder', () => {
+  const block = '### [ ] New\n- Context: y\n- Session: <id>'
+  expect(failure(() => add(SMALL, 'decision', block))).toContain('placeholder "<id>"')
+})
+
+test('#374: a refused placeholder Session writes nothing', () => {
+  const block = '### [ ] New\n- Context: y\n- Session: <id>'
+  const m = memory({ 'q.md': SMALL, 'b.md': block })
+  expect(run(['q.md', 'add', 'action', '--block-file', 'b.md'], m.io)).toBe(1)
+  expect(m.out[0]).toContain('placeholder')
+  expect(m.writes).toEqual([])
+  expect(m.files['q.md']).toBe(SMALL)
+})
+
+const withOptions = (...lines: string[]) =>
+  ['### [ ] New', '- Context: y', ...lines, '- Session: s1'].join('\n')
+
+test('#392: add refuses an Options line the pane cannot read, and names the semicolon form', () => {
+  const few = [
+    // The full-stop form of the ticket, and the form of #293 (no semicolon).
+    withOptions('- Options: (a) one. (b) two. (c) three.'),
+    withOptions('- Options: (a) one (b) two'),
+    withOptions('- Options: Accept A. Accept B.'),
+    withOptions('- Options: (a) only one'),
+    // Sub-bullets, with a key or a name, and an Options line with nothing in it.
+    withOptions('- Options:', '  - (a) one', '  - (b) two'),
+    withOptions('- Options:', '  - Option A: one', '  - Option B: two'),
+    withOptions('- Options:'),
+  ]
+  for (const block of few) {
+    const said = failure(() => add(SMALL, 'decision', block))
+    expect(said).toContain('fewer than two options')
+    expect(said).toContain('semicolons')
+    expect(said).toContain('"(a) one; (b) two"')
+    expect(said).toContain('a full stop or a sub-bullet does not separate options')
+    expect(said.startsWith('refused')).toBe(false)
+  }
+  const twice = failure(() =>
+    add(SMALL, 'decision', withOptions('- Options: (a) one; (a) two')),
+  )
+  expect(twice).toContain('uses a key twice')
+  expect(twice).toContain('"(a) one; (b) two"')
+})
+
+test('#392: add still takes a readable Options line, no Options line, and any Action', () => {
+  for (const block of [
+    withOptions('- Options: (a) one; (b) two'),
+    withOptions('- Options: One; Two'),
+    withOptions('- Options: (a) one, as in (b); (b) two'),
+    withOptions(),
+  ])
+    expect(titles(add(SMALL, 'decision', block).text)).toEqual(['New', 'Old', 'A'])
+  // An Action has no options to read: its Options line is not checked.
+  expect(
+    titles(add(SMALL, 'action', withOptions('- Options: one. two.')).text),
+  ).toEqual(['Old', 'New', 'A'])
+})
+
+test('#392: the command line prints the refusal once, and writes nothing', () => {
+  const m = memory({
+    'q.md': SMALL,
+    'b.md': withOptions('- Options: (a) one. (b) two.'),
+  })
+  expect(run(['q.md', 'add', 'decision', '--block-file', 'b.md'], m.io)).toBe(1)
+  expect(m.out).toHaveLength(1)
+  expect(m.out[0].startsWith('refused: the "- Options:" line reads to fewer')).toBe(true)
+  expect(m.out[0]).not.toContain('refused: refused')
+  expect(m.writes).toEqual([])
+  expect(m.files['q.md']).toBe(SMALL)
 })
 
 test('remove takes one entry and nothing around it', () => {
@@ -336,9 +426,13 @@ test('F3: add to a CRLF file that ends on its heading keeps every line end', () 
   const mid = add('## Decisions\r\n\r\n## Actions\r\n', 'action', BLOCK).text
   const open = add('## Decisions\r\n\r\n## Actions', 'action', BLOCK).text
 
-  expect(ended).toBe('## Actions\r\n\r\n### [ ] New\r\n- Context: y\r\n')
-  expect(mid).toBe('## Decisions\r\n\r\n## Actions\r\n\r\n### [ ] New\r\n- Context: y\r\n')
-  expect(open).toBe('## Decisions\r\n\r\n## Actions\r\n\r\n### [ ] New\r\n- Context: y')
+  expect(ended).toBe('## Actions\r\n\r\n### [ ] New\r\n- Context: y\r\n- Session: s1\r\n')
+  expect(mid).toBe(
+    '## Decisions\r\n\r\n## Actions\r\n\r\n### [ ] New\r\n- Context: y\r\n- Session: s1\r\n',
+  )
+  expect(open).toBe(
+    '## Decisions\r\n\r\n## Actions\r\n\r\n### [ ] New\r\n- Context: y\r\n- Session: s1',
+  )
   for (const text of [ended, mid, open]) expect(lone(text)).toEqual({ cr: 0, lf: 0 })
   const pruned = prune('## Actions\r\n\r\n### [x] A\r\n- Steps: a\r\n').text
   expect(pruned).toBe('## Actions\r\n')
@@ -415,7 +509,7 @@ test('the command line adds, removes and prunes, and prints what it did', () => 
   expect(titles(m.files['q.md'])).toEqual(['New', 'Old', 'A'])
   expect(run(['q.md', 'remove', '--title', 'New'], m.io)).toBe(0)
   expect(m.files['q.md']).toBe(SMALL)
-  expect(m.out[1]).toBe('removed 3 lines at 3')
+  expect(m.out[1]).toBe('removed 4 lines at 3')
 
   const n = memory({ 'q.md': FILE })
   expect(run(['q.md', 'prune', '--keep', 'Keep me', '--keep', 'x'], n.io)).toBe(0)
