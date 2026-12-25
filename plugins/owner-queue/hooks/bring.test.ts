@@ -1157,3 +1157,116 @@ test('F21 of #372: the Notes the pane wrote are found under another spelling of 
   expect(context.join('\n')).toContain("only Note 1 is the owner's comment")
   await ui.unmount()
 })
+
+// The review of PR #458: a pop-up is matched by its header, a place that entries
+// take in turn, so it is also matched by the entry and the press its prompt was for.
+
+/** Two open decisions with the same options; the first is `d1`, then the second. */
+const PAIR_FILE = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Who merges
+- Ticket: #166
+- Options: (a) The builder; (b) Two-key merge
+- Session: raiser
+
+### [ ] Second question
+- Ticket: #167
+- Options: (a) The builder; (b) Two-key merge
+- Session: raiser
+`
+const SECOND = 'decision:Second question'
+
+test('F1 of #458: an answer to the pop-up of an entry that closed is not staged on the entry that took its place', async ($, on) => {
+  const { sent, reply, ui, toasts, store, held, files } = await brought($, on, D, PAIR_FILE)
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+
+  // While the pop-up is open, another pane answers the entry; the next entry is
+  // now `d1` and the owner brings it to the same session. Its prompt waits
+  // behind the running turn, so the session has not seen it.
+  files.set(OWN, answered(PAIR_FILE, 'Who merges'))
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: `bring:${SECOND}` })
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(sent).toHaveLength(2)
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  expect(Object.keys(store.get(held) as object)).toEqual([`${OWN}|${SECOND}`])
+  await ui.unmount()
+})
+
+test('F2 of #458, (a): an answer to the planner\'s pop-up, after the request went to the session, is toasted', async ($, on) => {
+  const files = new Map([[OWN, FILE]])
+  const ids = { now: 'planner-1' }
+  const records = new Map([['raiser.json', record('raiser', 'closed')]])
+  const { sent, reply, toasts, store } = world(on, files, ids, {}, records)
+  await $.command.run({ command: 'owner', args: 'role planner' })
+
+  // Press 1: the entry's session is stopped, so it goes to the planner, whose pop-up opens.
+  ids.now = 'other'
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `bring:${D}` })
+  ids.now = 'planner-1'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(sent).toHaveLength(1)
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+
+  // The session runs again and press 2 goes to it, off the planner's key.
+  records.set('raiser.json', record('raiser', 'idle', Date.UTC(2026, 10, 29, 12, 0, 0)))
+  ids.now = 'other'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: `bring:${D}` })
+  expect(store.has('bring:planner-1')).toBe(false)
+  expect(store.has('bring:raiser')).toBe(true)
+
+  ids.now = 'planner-1'
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  await ui.unmount()
+})
+
+test('F2 of #458, (b): an answer to the first pop-up, while the second press is not picked up yet, is toasted', async ($, on) => {
+  const { sent, reply, ui, toasts, store, held, ids } = await brought($, on, D)
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+
+  // Another session's pane presses again: the record is the receiving session's, not sent yet.
+  ids.now = 'other'
+  await ui.press({ key: `bring:${D}` })
+  ids.now = 'raiser'
+  expect((store.get(held) as Record<string, { isSent?: boolean }>)[`${OWN}|${D}`].isSent).toBeUndefined()
+
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+  await ui.unmount()
+})
+
+test('F4 of #458: when both prompts reached the session first, the second final answer is toasted too', async ($, on) => {
+  const { sent, reply, ui, toasts } = await brought($, on, D)
+  await again($, ui, D)
+  expect(sent).toHaveLength(2)
+  await $.classic.UserPromptSubmit({ prompt: sent[0].text })
+  await $.classic.UserPromptSubmit({ prompt: sent[1].text })
+
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(a) The builder' } },
+  })
+  expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await answer($, reply, [final('d1', D_LABELS)], {
+    result: { answers: { 'Which one?': '(b) Two-key' } },
+  })
+  expect(toasts.at(-1)).toContain('nothing was staged')
+  expect(await ui.find({ text: 'Chosen, not submitted: (a) The builder' })).toBeDefined()
+  await ui.unmount()
+})
