@@ -10,31 +10,31 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-24, at the end of the day, written new after the accuracy pass.
+Last state-back: 2026-12-25, in the morning, at the first work of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-24, 21:18 UTC, by session 768a4c92-cd87-4e5d-8d54-ef1c5287cdc3 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared, with the end-of-day
-pass done** (#427 issuecomment-8044727734): the block was written new, and the state of every ticket
-and PR in it was read on GitHub at 20:00 UTC and again at this save. Not checked again: the content of the older comments
-that it links. Ben ends the day without a clear; the next start reads this. Compacts since the last
-clear: 0. The block is 126 lines and 8934 bytes (budget 300 / 18,000).
+2026-12-25, about 13:00 UTC, by session 2d513766-3724-499d-889b-9b1c75f29791 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Ben
+reset this planner and both tools managers himself this morning; no reset was made by the planner.
+Compacts since the last clear: 0. The last accuracy pass over the whole block was made on 2026-12-24.
+Since then only the items that moved were read again. The block is 128 lines and 9196 bytes (budget 300 / 18,000).
 
 ### Next
 
 1. **#404's text PR, "Competence first".** #405 is the tools side's focal point (Ben) and is decided
    (#405 issuecomment-8044464758). The plan gate has passed (#404 issuecomment-8044465270). All that
-   the PR holds is in one list: #404 issuecomment-8044863419. **Next:** a brief for a subagent that
-   drafts the text on a branch from `main`; nothing blocks it any more (PR #452 and #451 are merged).
-   Then the exam of old start against new, one document review, and Ben's merge word.
-2. **#443, part two.** Part one is merged (PR #450, `28391c8`). **The live run is this planner's next
-   reset of tools-owner-queue-manager:** the mod then keeps the events of that chat's first turn
-   (events/<session id>.json in its data folder), and the manager reads them. Mod 0.16.0 loads at an
-   app start, not at a clear, so ask Ben first whether he has restarted the app since 21:20 UTC on
-   2026-12-24; without that the run shows nothing. After it: F11 to Ben by button (may any session give a role to a chat by a
+   the PR holds is in one list: #404 issuecomment-8044863419. **In work since 2026-12-25:** a subagent
+   drafts the text on the branch `docs/competence-first-404`, uncommitted. **Next:** read its report and its
+   table of moved text, rule its open decisions, commit and push. Then the exam of old start against new,
+   one document review, and Ben's merge word.
+2. **#443, part two.** Part one is merged (PR #450, `28391c8`). **The live run did not take place on
+   2026-12-25:** Ben typed the start lines (#407 issuecomment-8066704370). It is now this planner's next
+   reset of either tools manager: the mod keeps the events of that chat's first turn (events/<session id>.json
+   in its data folder), and the manager reads them. Mod 0.16.0 is loaded since the app start of 2026-12-25,
+   12:43 UTC. #411 goes first. After the run: F11 to Ben by button (may any session give a role to a chat by a
    sent start line, or only the role's planner? facts: pull/450 issuecomment-8046054630), then the
    brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
    ADR-0021.
@@ -48,7 +48,8 @@ clear: 0. The block is 126 lines and 8934 bytes (budget 300 / 18,000).
    issuecomment-8042657727).
 6. **#427, the daily routine:** the end-of-day pass (issuecomment-8044727734, and in dynasty's words
    issuecomment-8044758824), Ben's daily review of what
-   each role reads at its start (issuecomment-8037100247), and the look-back, with Dugout's draft
+   each role reads at its start (issuecomment-8037100247), the planner's "Good morning" sequence with the
+   managers' reset in it, by that name (Ben, issuecomment-8066694692), and the look-back, with Dugout's draft
    (Dugout-Standard-App issues/30 issuecomment-8007003442). Draft it, then his plan gate by button.
 7. **#401's PR one,** after item 1: branch `docs/lanes-401` (`317ae65`), no PR yet. Work notes:
    issuecomment-7998815336; changes 2 to 8 of the plan: issuecomment-7995919245; evidence for the merge
@@ -85,10 +86,10 @@ clear: 0. The block is 126 lines and 8934 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** nothing of this planner. The merge word on PR #442 comes from the tools manager, when its
-  re-check and re-proof are done.
-- **On the tools manager:** PR #442 (#289). **On the queue manager:** #411, after #443's live run.
-- No subagent of this planner is running.
+- **On Ben:** nothing of this planner. The merge words on PR #453 and PR #442 come from the tools manager,
+  the second when its re-check and re-proof are done.
+- **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`. **On the queue manager:** #411.
+- **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`.
 
 ### Peers
 
@@ -104,8 +105,6 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
-- **At the next start in each project folder:** the first reply's size, on #405. Before the deny lists the
-  tools side stood at 83,700 to 85,300; about 66,000 is expected.
 - **From 2026-12-26:** the count that the private note names.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
@@ -137,6 +136,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-24, Ben, typed: #405 is the focal point of the tools side (#405, "Ben's words").
 - 2026-12-24, Ben by button: the chat `tools-planner` stays the planner's (#417 issuecomment-8042783185).
 - 2026-12-24, the planner: #258 and #264 are closed, #447 is low, #448 is medium and held.
+- 2026-12-25, Ben, typed: the managers' reset belongs to the planner's "Good morning" sequence (#427
+  issuecomment-8066694692).
+- 2026-12-25, the planner: #411 goes ahead of the rest of #443 (#407 issuecomment-8066704370).
 
 ## Reference
 
