@@ -20,7 +20,7 @@ Last state-back: 2026-12-25, in the morning, at the first work of the day.
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Ben
 reset this planner and both tools managers himself this morning; no reset was made by the planner.
 Compacts since the last clear: 0. The last accuracy pass over the whole block was made on 2026-12-24.
-Since then only the items that moved were read again. The block is 132 lines and 9438 bytes (budget 300 / 18,000).
+Since then only the items that moved were read again. The block is 135 lines and 9662 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -36,9 +36,9 @@ Since then only the items that moved were read again. The block is 132 lines and
    2026-12-25:** Ben typed the start lines (#407 issuecomment-8066704370). It is now this planner's next
    reset of either tools manager: the mod keeps the events of that chat's first turn (events/<session id>.json
    in its data folder), and the manager reads them. Mod 0.16.0 is loaded since the app start of 2026-12-25,
-   12:43 UTC. #411 goes first. After the run: F11 to Ben by button (may any session give a role to a chat by a
-   sent start line, or only the role's planner? facts: pull/450 issuecomment-8046054630), then the
-   brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
+   12:43 UTC. #411 goes first (Ben, issues/407 issuecomment-8066855403). F11 is decided: a sent start line
+   gives a role only when the role is free (issues/443 issuecomment-8067226317). **Next:** after #411's merge and the live
+   run, the brief, with what is left of F3 to F5 (pull/450 issuecomment-8045444727) and lines 130 to 132 of
    ADR-0021.
 3. **The briefs of #203 and #192.** The tools manager has no other new work without them. Ben's order is
    #203, #192, #191 (#433 issuecomment-8035614730). #192's first step needs `code.claude.com`, which the
@@ -92,7 +92,8 @@ Since then only the items that moved were read again. The block is 132 lines and
   the second when its re-check and re-proof are done.
 - **On the tools manager:** PR #442 (#289), back from its builder at `17e4031`; and #454 (medium, `tools/usage.py`),
   with Ben's go of 2026-12-25 (issues/454 issuecomment-8066918298), to be dispatched. **On the queue manager:** #411.
-- **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`.
+- **Running:** the subagent that drafts #404's text, on `docs/competence-first-404`, and the one that writes the
+  exam for it without seeing the draft.
 
 ### Peers
 
@@ -142,6 +143,8 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-25, Ben, typed: the managers' reset belongs to the planner's "Good morning" sequence (#427
   issuecomment-8066694692).
 - 2026-12-25, Ben by button: a builder for #454 today (issues/454 issuecomment-8066918298).
+- 2026-12-25, Ben by button: a sent start line gives a role only when the role is free (issues/443
+  issuecomment-8067226317).
 - 2026-12-25, the planner: #411 goes ahead of the rest of #443 (#407 issuecomment-8066704370).
 
 ## Reference
