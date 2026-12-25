@@ -437,6 +437,37 @@ test('a start line a peer sends in its frame claims; a message that quotes one d
   expect(w.record('peer-2')?.kind).toBe('manager')
 })
 
+test('#443: a start line in the cross-session tag alone, with no heading, claims; the tag only mentioned further on claims nothing', async ($, on) => {
+  const w = world(on)
+  const tag = (text: string) => `<cross-session-message from="x">\n${text}\n</cross-session-message>`
+  w.ids.now = 'peer-3'
+  await say($, tag(MANAGER))
+  expect(w.record('peer-3')?.kind).toBe('manager')
+  expect(w.record('peer-3')?.branch).toBe(BRANCH)
+
+  // The same line at the settings event, where a sent message may arrive first.
+  w.ids.now = 'peer-4'
+  await $.classic.UserPromptSubmit({ prompt: tag(MANAGER) } as never)
+  expect(w.record('peer-4')?.kind).toBe('manager')
+
+  w.ids.now = 'peer-5'
+  await say($, `Use this one: ${tag(MANAGER)}`)
+  expect(w.record('peer-5')).toBe(undefined)
+  w.ids.now = 'peer-6'
+  await say($, `Here it is.\n${tag(MANAGER)}`)
+  expect(w.record('peer-6')).toBe(undefined)
+})
+
+test('#455: a claim made at the settings event takes the title that prompt carries', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-7'
+  // The start gave no title: the app sets it a few milliseconds later.
+  await $.classic.SessionStart({ source: 'startup', session_id: 'peer-7' })
+  await $.classic.UserPromptSubmit({ prompt: MANAGER, session_title: 'Tools manager' } as never)
+  expect(w.record('peer-7')?.kind).toBe('manager')
+  expect(w.record('peer-7')?.name).toBe('Tools manager')
+})
+
 test('two clears with no read between leave nothing under any earlier id', async ($, on) => {
   const w = world(on, new Map([[OWN, queue('old-1')]]), { 'delivered:old-1': { x: 'given' } })
   await say($, MANAGER)
