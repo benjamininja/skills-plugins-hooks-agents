@@ -34,34 +34,28 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-25, 15:43 UTC, by session 1f5e3412-bec9-40b3-83c1-74a726de1986, named
-**tools-owner-queue-manager**. **Prepared** for the end of the day, at about 310K tokens.
-Compacts since the last clear: 0. No background command runs.
+2026-12-26, 12:08 UTC, by session 8eacdfb6-c35f-4160-8a2d-435e6d64bfcc, named
+**tools-owner-queue-manager**, after its planner's reset of that morning. At work, not
+prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
-planner's reset of that day.
-**Role in the mod:** none seen since that reset; a sent start line gives none before mod
-0.18.0 (issues/443 issuecomment-8068617083).
-**Accuracy pass:** made at this save. Every ticket, PR and comment named in this block was
-read on GitHub, and the peers' ids in the app's list. Not checked: this session's own app
-id, which the list leaves out. Of the Reference part, the lines with a comment's number
-were read there and the ways of working were used today; the notes on `--basetemp`, on
-`sessions` listings and on #443's first builder rest on earlier saves.
-Sizes: this block 117 lines, 6375 bytes (budget 300 / 18,000). The read list, by its files:
-37,545 bytes.
+planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
+**Accuracy pass:** the last full one was at `3ec8ce3`; this save changed Saved, item 1,
+In flight and Peers only.
 
 `main` and both checkouts stood at `d09a87b` (PR #466, session-dispatch 0.9.17);
-its CI on that commit was still running when read.
+its CI on that commit is green.
 
 ### Next
 
 The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8066855403,
 issuecomment-8067181641).
 
-1. **PR #470** (#229 and #455, with #443's role fix; medium, mod 0.18.0), head `d80ea02`:
-   green by the builder's check, not reviewed. Next action: the steps and the packet in
-   pull/470 issuecomment-8070188885: two cold passes, CI, the hygiene hook,
-   `tools/reproof.py`, Ben's merge word. The merge waits for the checks on `main`'s
-   newest commit (#407). Then closeout and both pulls.
+1. **PR #470** (#229 and #455, with #443's role fix; medium, mod 0.18.0): reviewed at
+   `d80ea02`, one blocking finding, F1 (pull/470 issuecomment-8092545696). A fresh builder
+   answers it. Next action, once it reports: a fresh reviewer re-checks F1 only, then CI,
+   the hygiene hook and `tools/reproof.py` at the new head, then Ben's merge word. The
+   merge waits for the checks on `main`'s newest commit (#407); the general manager has
+   PRs #467 and #469 in line. Then closeout and both pulls.
 2. **The live looks after that merge,** under Reads and checks due. One of them, a reset by
    the planner that gives this session its role, opens item 3.
 3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
@@ -89,9 +83,9 @@ issuecomment-8067181641).
 
 ### In flight
 
-- PR #470 on `worktree-t455-pane`, at item 1's gate. Its builder ended at the PR seam and
-  its session is stopped (1e75bbce-5ef5-4415-b13f-ed105655768c). The worktree stays until
-  the closeout. A blocking finding goes to a fresh builder on the same branch and go.
+- `t455-pane` (#455, medium, Sonnet, `-NoSetup`): session
+  9d10d32b-9aa5-434e-88dc-865650612541, started 2026-12-26 on Ben's go for #455, on PR
+  #470's branch. It answers F1 and mends the README points F3, F4, F6 and F7.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched one ticket without Ben's
 word, #374, merged as PR #413. Nothing went wrong.
@@ -99,7 +93,7 @@ word, #374, merged as PR #413. Nothing went wrong.
 ### Peers
 
 The app's session ids, which a clear does not change; `SendMessage` takes them. Read in
-the app on 2026-12-25 at 15:42 UTC:
+the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 - tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general manager;
