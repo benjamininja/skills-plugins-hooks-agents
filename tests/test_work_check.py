@@ -40,14 +40,19 @@ def ms(title, open_count):
 class Fake:
     """Answers each labelled query from fixtures, one page of `page` nodes at a time."""
 
-    def __init__(self, open_=(), closed=(), milestones=(), page=100, fail=None):
+    def __init__(self, open_=(), closed=(), milestones=(), page=100, fail=None, refs=None):
         self.open, self.closed, self.milestones = list(open_), list(closed), list(milestones)
-        self.page, self.fail, self.calls = page, fail, []
+        self.page, self.fail, self.calls, self.refs = page, fail, [], refs or {}
 
     def __call__(self, label, argv):
         self.calls.append((label, argv))
         if label == self.fail:
             return 1, "", "boom"
+        if label == "ref":
+            number = int(next(a[7:] for a in argv if a.startswith("number=")))
+            state = self.refs.get(number)
+            issue = {"state": state} if state else None
+            return 0, json.dumps({"data": {"repository": {"issue": issue}}}), ""
         pool = {"open": self.open, "closed": self.closed, "milestones": self.milestones}[label]
         after = next((a[6:] for a in argv if a.startswith("after=")), None)
         start = int(after) if after else 0
@@ -60,7 +65,7 @@ class Fake:
         return 0, json.dumps(body), ""
 
 
-def run(open_=(), milestones=(), closed=(), argv=(), board=None, tmp=None, **kw):
+def run(open_=(), milestones=(), closed=(), argv=(), board=None, tmp=None, errs=None, **kw):
     fake = Fake(open_, closed, milestones, **kw)
     args = [REPO, "--today", TODAY, *argv]
     if board is not None:
@@ -68,7 +73,7 @@ def run(open_=(), milestones=(), closed=(), argv=(), board=None, tmp=None, **kw)
         path.write_text(json.dumps(board), encoding="utf-8")
         args += ["--board", str(path)]
     out = []
-    code = wc.main(args, runner=fake, out=out.append)
+    code = wc.main(args, runner=fake, out=out.append, err=(errs.append if errs is not None else None))
     return code, out, fake
 
 
@@ -253,6 +258,73 @@ def test_closed_read_is_capped_at_200():
     _, out, fake = run([], [], closed=closed)
     assert len(finds(out, "held-closed")) == 200
     assert sum(1 for label, _ in fake.calls if label == "closed") == 2
+
+
+# ---- the review's answer round (F1 to F4, F6, F10) ----
+
+def test_f1_board_cut_off_is_exit_two(tmp_path):
+    b = board(*[board_item(n, "Backlog") for n in range(1, 101)])
+    b["totalCount"] = 150
+    errs = []
+    code, out, _ = run([ticket(1)], [ms("M1", 1)], board=b, tmp=tmp_path, errs=errs)
+    assert code == 2
+    assert "--limit" in errs[0]
+    assert out == []
+
+
+def test_f2_repository_letter_case(tmp_path):
+    t = [ticket(1, blocked=1)]
+    b = board(board_item(1, "Ready", repo="Someone/Some-Repo"))
+    _, out, _ = run(t, [ms("M1", 1)], board=b, tmp=tmp_path)
+    assert [l.split("\t")[1] for l in finds(out, "not-free")] == ["#1"]
+
+
+def test_f3_held_ticket_not_among_closed_is_read_by_number():
+    t = [ticket(1, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #50\n"),
+         ticket(2, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #51\n"),
+         ticket(3, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #11 and #50\n")]
+    closed = [ticket(11, state="CLOSED")]
+    _, out, fake = run(t, [ms("M1", 3)], closed=closed, refs={50: "CLOSED", 51: "OPEN"})
+    assert [l.split("\t")[1] for l in finds(out, "held-closed")] == ["#1", "#3"]
+    asked = sorted(next(a for a in argv if a.startswith("number=")) for label, argv in fake.calls
+                   if label == "ref")
+    assert asked == ["number=50", "number=51"]
+
+
+def test_f3_failed_ref_read_is_exit_two():
+    t = [ticket(1, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #50\n")]
+    errs = []
+    code, _, _ = run(t, [ms("M1", 1)], errs=errs, fail="ref")
+    assert code == 2 and "ref" in errs[0]
+
+
+def test_f4_reference_to_another_repository_is_no_local_ticket():
+    t = [ticket(1, labels=("tier:low", "held"), body="Tier: low\nHeld: behind someone/other-repo#11\n"),
+         ticket(2, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #11 and someone/other-repo#12\n"),
+         ticket(3, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #11\n")]
+    closed = [ticket(11, state="CLOSED"), ticket(12, state="CLOSED")]
+    _, out, fake = run(t, [ms("M1", 3)], closed=closed)
+    assert [l.split("\t")[1] for l in finds(out, "held-closed")] == ["#3"]
+    assert not any(label == "ref" for label, _ in fake.calls)
+
+
+def test_f6_only_open_unarchived_tickets_count_for_ready_many(tmp_path):
+    t = [ticket(n) for n in range(1, 8)]
+    items = [board_item(n, "Ready") for n in range(1, 8)] + [board_item(90, "Ready"), board_item(91, "Ready")]
+    _, out, _ = run(t, [ms("M1", 7)], board=board(*items), tmp=tmp_path)
+    assert finds(out, "ready-many") == []
+    items = [board_item(n, "Ready") for n in range(1, 8)]
+    for extra in (8, 9):
+        item = board_item(extra, "Ready")
+        item["isArchived"] = True
+        items.append(item)
+    _, out, _ = run(t + [ticket(8), ticket(9)], [ms("M1", 9)], board=board(*items), tmp=tmp_path)
+    assert finds(out, "ready-many") == []
+
+
+def test_f10_help_exits_zero(capsys):
+    assert wc.main(["--help"]) == 0
+    assert wc.main(["--nonsense"]) == 2
 
 
 def test_runner_is_read_only_graphql():

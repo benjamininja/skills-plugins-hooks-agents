@@ -66,7 +66,12 @@ CHECKS = ["no-milestone", "no-tier", "no-lane", "unset", "held-text", "held-clos
 
 TIER_RE = re.compile(r"^\W*Tier:\W*(\w+)", re.MULTILINE | re.IGNORECASE)
 HELD_RE = re.compile(r"^\W*Held:(.*)$", re.MULTILINE | re.IGNORECASE)
-REF_RE = re.compile(r"#(\d+)")
+# A reference, with the repository it names when it names one: `#7` or `owner/repo#7`.
+REF_RE = re.compile(r"(?<![\w/.#-])(?:([\w.-]+/[\w.-]+))?#(\d+)")
+REF_QUERY = (
+    "query($owner: String!, $name: String!, $number: Int!) { repository(owner: $owner, name: $name) "
+    "{ issue(number: $number) { state } } }"
+)
 
 
 class ReadError(Exception):
@@ -128,23 +133,64 @@ def normalize(node: dict) -> dict:
     }
 
 
+def held_refs(body: str, repo: str) -> tuple[set[int], bool]:
+    """The local ticket numbers a Held: line names, and whether it names another repository's."""
+    line = HELD_RE.search(body)
+    local, foreign = set(), False
+    for named, num in REF_RE.findall(line.group(1) if line else ""):
+        if named and named.lower() != repo.lower():
+            foreign = True
+        else:
+            local.add(int(num))
+    return local, foreign
+
+
+def ref_state(repo: str, number: int, runner) -> str | None:
+    owner, name = repo.split("/")
+    argv = ["gh", "api", "graphql", "-f", f"query={REF_QUERY}", "-f", f"owner={owner}",
+            "-f", f"name={name}", "-F", f"number={number}"]
+    code, out, err = runner("ref", argv)
+    if code != 0:
+        raise ReadError(f"the ref query failed: {escape(err.strip()[:200])}")
+    try:
+        issue = json.loads(out)["data"]["repository"]["issue"]
+        return None if issue is None else str(issue["state"])
+    except (ValueError, KeyError, TypeError):
+        raise ReadError("the ref query gave an answer that could not be read")
+
+
 def fetch(repo: str, runner) -> dict:
     open_ = [normalize(n) for n in pages("open", OPEN_QUERY, "issues", repo, runner)]
     closed = [normalize(n) for n in pages("closed", CLOSED_QUERY, "issues", repo, runner, CLOSED_LIMIT)]
     miles = [{"title": m["title"], "open": int((m.get("issues") or {}).get("totalCount") or 0)}
              for m in pages("milestones", MILESTONE_QUERY, "milestones", repo, runner)]
-    return {"open": open_, "closed": closed, "milestones": miles}
+    known = {t["number"] for t in open_} | {t["number"] for t in closed}
+    wanted: set[int] = set()
+    for t in open_:
+        local, foreign = held_refs(t["body"], repo)
+        if not foreign:
+            wanted |= local - known
+    # a ticket a Held: line names that neither read covers is read by its number
+    ref_closed = {n for n in sorted(wanted) if ref_state(repo, n, runner) == "CLOSED"}
+    return {"repo": repo, "open": open_, "closed": closed, "milestones": miles, "ref_closed": ref_closed}
 
 
 def read_board(path: str, repo: str) -> list[tuple[int, str]]:
     """(ticket number, status) for each item of this repository's tickets."""
     try:
         with open(path, encoding="utf-8") as fh:
-            items = json.load(fh)["items"]
+            saved = json.load(fh)
+        items = saved["items"]
+        if int(saved["totalCount"]) > len(items):
+            raise ReadError(f"the board file holds {len(items)} of {saved['totalCount']} items: "
+                            f"save it again with board.py items --limit {saved['totalCount']}")
         found = []
         for item in items:
             content = item.get("content") or {}
-            if (content.get("repository") or {}).get("nameWithOwner") != repo or "number" not in content:
+            if item.get("isArchived") or content.get("__typename") != "Issue":
+                continue
+            if str((content.get("repository") or {}).get("nameWithOwner", "")).lower() != repo.lower() \
+                    or "number" not in content:
                 continue
             status = next((v.get("name") for v in (item.get("fieldValues") or {}).get("nodes", [])
                            if (v.get("field") or {}).get("name") == "Status"), None)
@@ -163,7 +209,7 @@ def analyze(data: dict, today: datetime.date, lanes: bool, board: list[tuple[int
     found: list[tuple[str, str, str]] = []
     open_ = data["open"]
     closed_nums = {t["number"] for t in data["closed"]}
-    closed_nums |= {t["number"] for t in open_ if t["state"] == "CLOSED"}
+    closed_nums |= data.get("ref_closed", set())
     for t in open_:
         ref, labels = f"#{t['number']}", t["labels"]
         tiers = [x for x in labels if x.startswith("tier:")]
@@ -192,8 +238,8 @@ def analyze(data: dict, today: datetime.date, lanes: bool, board: list[tuple[int
         if held_line and "held" not in labels:
             found.append(("held-text", ref, "Held: line without the held label"))
         if held_line:
-            refs = {int(n) for n in REF_RE.findall(held_line.group(1))}
-            if refs and refs <= closed_nums:
+            refs, foreign = held_refs(t["body"], data["repo"])
+            if refs and not foreign and refs <= closed_nums:
                 found.append(("held-closed", ref, "the Held: line names only closed tickets"))
         if t["sub_total"] > PARENT_MAX:
             found.append(("large", ref, f"{t['sub_total']} sub-issues"))
@@ -217,9 +263,11 @@ def analyze(data: dict, today: datetime.date, lanes: bool, board: list[tuple[int
         ready = 0
         for num, status in board:
             s = status.lower()
+            if num not in by_num:
+                continue  # a closed or unknown ticket does not count
             if s == "ready":
                 ready += 1
-            if s in ("ready", "in progress") and num in by_num:
+            if s in ("ready", "in progress"):
                 t = by_num[num]
                 why = []
                 if t["blocked"] > 0:
@@ -253,8 +301,8 @@ def main(argv: list[str] | None = None, runner=gh_runner, out=print, err=None) -
     err = err or (lambda s: print(s, file=sys.stderr))
     try:
         args = parse_args(sys.argv[1:] if argv is None else argv)
-    except SystemExit:
-        return 2
+    except SystemExit as exc:
+        return exc.code if isinstance(exc.code, int) else 2
     if not REPO_RE.fullmatch(args.repo):
         err("work_check: the repository must be OWNER/REPO")
         return 2
@@ -280,4 +328,7 @@ def main(argv: list[str] | None = None, runner=gh_runner, out=print, err=None) -
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     sys.exit(main())
