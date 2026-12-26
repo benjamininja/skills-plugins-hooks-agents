@@ -62,7 +62,7 @@ allowed command, so use the plain form first:
 - **One command per call, from the worktree's top.** No `cd … &&`
   prefix, no chain, no variable prefix, no shell loop.
 - **Push with `git push -u origin <your branch>`, every time,** not only
-  the first. The form without `-u` is refused.
+  the first. The form that names the branch without `-u` is refused.
 - **Stage by folder or with `git add -u`, never by a file name a deny
   rule holds.** The project rules file lists those names. A check runs
   through the project's hook runner over the branch (for example
