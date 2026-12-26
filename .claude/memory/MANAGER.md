@@ -17,7 +17,7 @@ a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25.
 
-`origin/main` and both checkouts are at `9bc0745` (PR #519, owner-queue 0.22.0), and its test run is green.
+`origin/main` and both checkouts are at `038eb24` (PR #523); its test run was going on at 18:16 UTC.
 
 ### Next
 
@@ -31,33 +31,29 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #523** (#517, builder t517-no-kind): Green at `9ae266d`, reviewed with no finding, re-proof posted
-   (pull/523 issuecomment-8099724934). It merges on Green alone. **Not merged:** the session's own mode refused
-   the merge call at 18:05 UTC on 2026-12-26, so it needs Ben's allow in this chat. Tell both lane managers
-   again right before it, and wait until `main`'s newest run is green. Then: `main`'s run, the pull, the closeout.
-2. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
+1. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
    never go on GitHub.** Its plan is read and fits. One refused call, the run of
-   its copy script, is parked for Ben (issues/295 issuecomment-8099809514): when it has run, tell the builder. At its green report the planner's count at the head comes
+   its copy script, is parked for Ben (issues/295 issuecomment-8099809514): when it has run, tell the builder.
+   At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
-3. **One merge question by button for three PRs,** once each is Green; none is asked yet. The changes are read and
-   hold, the reviews are over, hygiene and sizes are fine. Left for each: CI at the head, then the re-proof comment.
+2. **One merge question by button for three PRs,** once each is Green; none is asked yet. The changes are read and
+   hold, the reviews are over, hygiene and sizes are fine. The re-proof is posted on #520; left for the other two: CI at the head, then that comment.
+   Before each merge `main`'s newest run is green. Auto mode blocked the merge call of #523 until Ben allowed that one command
+   in this chat, so expect it here too.
    - **PR #520** (#447, builder t447-reproof-failure) at `c412ce1`: keeps the word as the script that reads Green.
    - **PR #524** (#518, builder t518-catalog-plugins) at `3fc6363`: `plugins/README.md`. The rest of its review: #525.
    - **PR #521** (the planner's own, session-dispatch plugin 0.9.34) at `a3cc916` (pull/521 issuecomment-8099876342):
      rule text. Before its pull the notices, after it a line with both heads and the closeout of `kind-push-advisory`.
-5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+4. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
 ### Waiting
 
-- On Ben: the Decision "Merge PR #523 (the weekly check names a ticket with no kind label)", since the session's
-  auto mode blocked the merge call four times; no further try without his yes. One Action in the queue,
-  "#295: run one copy script for the builder", on this session's id. Both earlier Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
-  issues/487 issuecomment-8099641011).
+- On Ben: one Action in the queue, "#295: run one copy script for the builder", on this session's id.
 - On the planner: the tier of #525.
 - On the owner-queue manager and the docs manager: nothing. PR #519 is merged, #522 is the docs manager's to merge; each
   sends a line before and after, and the pull after it is this manager's.
@@ -70,14 +66,13 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   `f5ad685` under the trial (issues/518 issuecomment-8099717273). PR #524.
 - **t447-reproof-failure,** #447, session 46e4f530-d99a-4532-b7a8-dc9160c0a06a: low, dispatched 2026-12-26 from
   `f5ad685` under the trial (issues/447 issuecomment-8099348043). PR #520.
-- **t517-no-kind,** #517, session e7879c57-c04d-4963-ab85-55f6e320e03e: low, idle, its work done. PR #523.
 
-Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #516: none
-loose.
+Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #523: two
+branches on GitHub deleted, none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
-#420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488, #495, #498 and #496, merged; #447, #517 and #518 open. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
+#471, #488, #495, #498, #496 and #517, merged; #447 and #518 open. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -117,6 +112,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #523 merged at `038eb24`, on Ben's permission here for that one command (pull/523
+  issuecomment-8099944486), t517 closed out; #517 is closed.
 - 2026-12-26: the go for #295, by button here (issues/295 issuecomment-8099397026).
 - 2026-12-26: PR #516 merged at `f5ad685`, on Ben's word by button here (pull/516
   issuecomment-8099288362), t511 closed out; #511 is closed.
