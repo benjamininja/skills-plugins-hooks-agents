@@ -8,10 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 13:35 UTC, by session
-84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
-for a clear,** at the 300K alarm. Compacts since the last clear: 0.
+2026-12-26, about 13:36 UTC, by session
+26c0a57a-a832-4ffd-8f1f-d2d46e9b0b75, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, reset
+by the planner today; not prepared. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
 reset by the planner; after any other clear he types it again.
 
@@ -20,10 +20,8 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 146 lines and about 7,700 bytes (budget 300 / 18,000).
 
-`origin/main` is at `129c7e4` (PR #483, merged by tools-owner-queue-manager, who
-pulls both checkouts and sends the new head: no merge or pull before that). CI on
-`main` was running there. The hand-over is recorded (issues/228
-issuecomment-7017901725).
+`origin/main` is at `129c7e4` (PR #483), its CI is green, and both checkouts are
+there. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -38,25 +36,26 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
-1. **PR #480** (the planner's rule text, #401) at `e1f5a07`, label `waits:planner`: the
-   document review has one blocking finding, F1, and `lanes.md` is over its budget
-   (pull/480 issuecomment-8094037609). On the planner's answer: a fresh re-check of F1,
-   the re-proof at the new head and Ben's word. Closeout: worktree `lanes-401`.
+1. **PR #480** (the planner's rule text, #401), label `waits:planner`: F1 is closed at
+   `bc55b72` and hygiene passed (pull/480 issuecomment-8094296688). The planner takes
+   `main` in, since #483 changed `docs/adr/README.md` too. Then: Green and hygiene at
+   the new head, and Ben's word. Closeout: worktree `lanes-401`.
 2. **PR #484** (#464 and #461, medium) at `a59eddb`: the planner ruled on F1 (pull/484
    issuecomment-8094087276), and the builder has the ruling and is in its answer round.
-   The detail stands only in the draft advisory that #464 names. First, one run the
-   ruling asks of the manager: the lead in its last lines, with the result written
-   there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
+   The detail stands only in the draft advisory that #464 names. The
+   manager's one run for the ruling is done and written there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
    the new head (how: issuecomment-8094114388), and Ben's word; the question tells him
    in general words that the hook now refuses more.
-3. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+3. **PR of #488** (low, in flight): one full review at effort low, the re-proof, and Ben's
+   word (it changes `plugins/`). It shares the plugin's README and version with #480.
+4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-4. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
+5. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
-5. **#400** closes when a builder past 300K has got its text: the fix is live since
+6. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -74,13 +73,15 @@ rule text comes with #401).
 
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running,
   the answer round of PR #484.
+- **t488-sweep-author,** #488, session a6d13178-828c-47f9-b67d-fba90816dda9: running,
+  dispatched 2026-12-26 from `129c7e4` without Ben's word (#300).
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #476: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, all merged. **Three count as gone wrong,** each for a blocking finding upheld: #436
+#471, all merged, and #488, running. **Three count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486) and
 #471 (pull/478 issuecomment-8093194864).
 The first trial's count: issues/300 issuecomment-7914307505.
