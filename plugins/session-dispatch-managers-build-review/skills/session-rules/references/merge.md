@@ -21,9 +21,9 @@ The same in every project.
 3. **The main branch is read, not waited for,** as line 3 of "CI as a
    gate" says. A project's rules file may add a read after each merge.
    **One exception:** where the project's lane table names more than one
-   manager, a merge waits until the tests on the main branch's newest
-   commit have finished green (`references/lanes.md`, "Merging while two
-   or more managers run").
+   manager and tests run on each push to the main branch, a merge waits
+   until the tests on that branch's newest commit have finished green
+   (`references/lanes.md`, "Merging while two or more managers run").
 4. **One word may name several PRs.** Where the owner's word is needed
    (below), one line may name a list of PRs, each at its head. The
    manager merges them in the order named, reads each one's Green again

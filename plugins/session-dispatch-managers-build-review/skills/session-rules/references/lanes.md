@@ -131,8 +131,9 @@ of migrations. After a merge that needs a pull, a lane's manager sends
 that one a line. Each manager closes out only the builders it dispatched.
 
 **The owner's queue** has the one writer that `references/parking.md`
-names, the general manager here. A manager of another lane sends it a
-ready entry, with its own session id on the `Session:` line.
+names, the general manager here, unless the project's rules file names
+more writers. A manager of another lane sends it a ready entry, with its
+own session id on the `Session:` line.
 
 **The code review.** Each manager starts its own reviewer for its lane's
 PRs, by `references/code-review.md`. A new lane brings no new reviewer.
@@ -144,14 +145,14 @@ starts with its lane, for example "App manager:".
 
 That is as long as the lane table has a row beside the general one.
 
-**Where tests run on the main branch:** no manager merges until the
-tests on its newest commit have finished green. Only the fix or the
+**Where tests run on each push to the main branch:** no manager merges
+until the tests on its newest commit have finished green. Only the fix or the
 revert of a red main branch goes before that. This is the one case in
 which the read of the main branch is a wait (`references/merge.md`,
 merge point 3).
 
-**Where no test runs on the main branch,** there is nothing to wait for.
-Before a merge the manager reads what reached the main branch since the
+**Where no test runs on a push to the main branch** (a run at night does
+not count), there is nothing to wait for. Before a merge the manager reads what reached the main branch since the
 commit its re-proof ran against:
 
 - if any of it is a file the PR changes, or one the PR's tests read, the
@@ -161,8 +162,8 @@ commit its re-proof ran against:
 - if none is, the Green holds.
 
 This leaves the merged tree untested when no file meets, so such a
-project keeps an open ticket for CI. The read ends when CI runs on its
-main branch. Each project owns its own checks: nothing is shared between
+project keeps an open ticket for CI. The read ends when CI runs on each
+push to its main branch. Each project owns its own checks: nothing is shared between
 projects until two of them need the identical check.
 
 ## Folding a lane back
@@ -172,7 +173,11 @@ and nothing is running or parked, it tells the planner. The planner asks
 the owner by button at the next check-in: end the lane, or keep it. A
 build lane is asked about when its parent ticket closes.
 
-On the owner's yes, so that no **orphaned resource** (a label, branch,
+**A lane may outlive its manager.** Where the lane table says that a
+lane's manager runs per wave, only the session ends: the row, the label
+and the state branch stay, and the next wave needs no new opening.
+
+On the owner's yes to end the lane, so that no **orphaned resource** (a label, branch,
 worktree or session that nobody holds) is left:
 
 1. The manager pushes its state a last time. It has no builder alive or
