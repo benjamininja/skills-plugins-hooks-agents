@@ -34,15 +34,15 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:12 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 18:19 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and both checkouts stand at `9bc0745` (PR #519, owner-queue 0.22.0); its tests are
-green.
+`main` and both checkouts stand at `038eb24` (PR #523, the general manager's); its tests still
+ran. No merge here before they are green.
 Worktrees by the closeout script: 1 with an open PR, 5 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
@@ -51,26 +51,29 @@ The order is the planner's of 2026-12-26 (#407's body).
 
 1. **#350 is done** and closed out (PR #519, owner-queue 0.22.0).
 2. **#234 and #512 are done** and closed out (PR #510).
-3. **#185** (medium) is next. It waits for the planner's brief and its card in Ready
-   (`waits:planner`, issues/185 issuecomment-8099756807); then Ben's go by button here. After
-   it **#344** and **#347,** whose bodies the planner updates at their turn. What of each still
-   holds in the code is in issues/350 issuecomment-8099122835.
+3. **#185** (low since its new body of 2026-12-26: names only, no entry ids) is dispatched ("In
+   flight"). At its green report: the re-proof, the code review, then Ben's merge word by
+   button. After the merge and the pull: an Action for Ben with the whole new `queues`
+   setting, sent to the general manager. Then **#344** and **#347,** whose bodies the planner
+   updates at their turn (issues/350 issuecomment-8099122835 has what still holds).
 4. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the planner: #185's brief and its card in Ready.
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- No builder runs.
+- **`t185-queue-names`**, #185, tier low, no profile, base `038eb24`: session
+  3c67a1cc-1235-47ab-a2be-9de2bb5fbba9 (short id 3c67a1cc), branch
+  `worktree-t185-queue-names`.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched three tickets without Ben's
-word, #374 (PR #413), #473 (PR #479) and #350. Nothing went wrong with any of them.
+**Second trial of #300** (to 2027-01-04): this manager dispatched four tickets without Ben's
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519) and #185. Nothing went wrong with the
+first three; #185 is in flight.
 
 ### Peers
 
