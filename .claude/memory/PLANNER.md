@@ -10,43 +10,42 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, about 13:20 UTC, during work.
+Last state-back: 2026-12-26, about 13:35 UTC, during work.
 
 ## Current
 
 ### Saved
 
-2026-12-26, about 13:20 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
+2026-12-26, about 13:35 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the
-last clear: 0. **Both managers** were reset at about 12:52 UTC and are at work.
+last clear: 0. **The general and the queue manager** were reset at about 12:52 UTC and are at work; the docs manager is new.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
-1. **#212 and #486, two rule changes under a second critical review** (Ben, 2026-12-26; #212
-   issuecomment-8093921763). #212 is cut to seven lines by his bar "truly novel and useful"; #486 is one yes for a
-   change's start, merge and publish, all three projects, with a second yes for data and for the safeguards. **Neither
-   wording is approved.** Both other planners are asked to comment on the tickets, and a fresh subagent argues against
-   both. Then: post the critical review with the case against on each ticket, and Ben's button. After his yes #212's
-   brief goes to a medium builder, when #476 and #480 have merged; A18 (the sweep and another login's branch) is a
-   script ticket to file; then PR B's wording, with #366, #390, #241's sentence and #295's line.
-2. **#357, the board:** decided and specified (issuecomment-8093679997); the tools manager writes it. Check its
-   read-back. #183, #389 and #433 may be finished: check each before closing. **Ben, by button: "Safety first" leads
-   the Ready column,** so after the open PRs come #192's rest, #191 and #295.
+1. **#212 and #486 to Ben by button, when the dynasty planner has commented** (asked by message, 2026-12-26). The
+   critical review with the case against is posted on both: #212 issuecomment-8094103272 (eight lines and four
+   corrections, now the planner's own PR, since S4 changes a file under `.claude/`; A2 stays out for Ben to confirm);
+   #486 issuecomment-8094103688 (the planner now advises the smaller version: the go, then one word for merge and
+   publish together). Neither is approved. The PR comes after #476 and #480 have merged, with #488 (the sweep and
+   another login's branch, low) before it or beside it. Then PR B's wording, with #366, #390, #241 and #295's line.
+2. **#487, milestones and labels, is the docs manager's** (new lane, opened on Ben's word of 2026-12-26). The planner
+   comments on its draft standard. Its row goes into the lane table of PR #480 with the answer to the document
+   review. Board 4 is written and read back (#357 issuecomment-8093728887). To do there: name a Status for #482; #183,
+   #389 and #433 may be finished, check each before closing. **"Safety first" leads the Ready column** (Ben, by
+   button), so after the open PRs come #192's rest, #191 and #295.
 3. **#472, a map** (label `wayfinder:map`, its tickets are sub-issues). #473 is merged (`ee86f8a`, mod 0.19.0, the
    queue read every 15 seconds). **Due now:** measure an idle session again, by issuecomment-8092579474, post it on
    #472; then plan #474 (the heavy read, medium, held) with Ben; then the three open points in the map's Not yet
    specified.
-4. **#427, the daily routine:** its text PR #476 (`docs/daily-routine-427`) is at `a4a984e`: the document review found
-   nothing blocking and its four advisories are taken (pull/476 issuecomment-8093073113). It waits for PR #478 (#471),
-   whose script it names, and for the tools manager's word that it has merged. Then: take `main` in, set the version (0.9.23 if #478 has 0.9.22; PR #481 takes a number too), tell the tools
-   manager the head; then Ben's word, and its worktree goes. Tonight is the first trial of
-   the evening: note on #427 how long the wind-down took, who was asked twice, what was lost.
-5. **#401's PR one is open: PR #480** (`docs/lanes-401`, `2afe615`; Ben chose it first by button, 2026-12-26,
-   issuecomment-8093122356). ADR-0023, and this repository's lane table. The dynasty and the Dugout planner were asked
-   to read `lanes.md` and answer on the PR. Then: take their points in, tell the tools manager to start the document
-   review, and after PR #476 has merged take `main` in and set the version line; then Ben's word. It closes #232; #430
-   follows it. **#401's second PR** (each session writes its own queue entries) is free to plan: #142 is closed.
+4. **#427, the daily routine:** PR #476 holds `main` and version 0.9.24 at `e4545f2`. The tools manager reads the
+   change and asks Ben for his word; then its worktree goes. Tonight is the first trial of the evening: note on #427
+   how long the wind-down took, who was asked twice, what was lost.
+5. **#401's PR one is PR #480,** at `e1f5a07`, version 0.9.25, the Dugout planner's three points taken in; the document
+   review runs. Then: answer it, cut `lanes.md` under 10,000 bytes (250 over), add the docs lane's row (tools-docs-manager,
+   `docs/` without `docs/adr/` and the READMEs, `state/tools-docs-manager`, `MANAGER-docs.md`, `lane:docs`), and take
+   `main` in after PR #476 has merged. It closes #232; #430 follows it. **#401's second PR** (each session writes its
+   own queue entries) is free to plan.
 6. **#192, the rest:** its first PR #475 is merged (`9531dee`). To plan: checks 4, 5, 6 and 8, the path-form finding,
    and F7 of the re-check (pull/475 issuecomment-8093169832; how the host matches a compound allow is not checked).
    With it the builders' settings template (below, "Later"), which #475 has freed.
@@ -66,7 +65,6 @@ last clear: 0. **Both managers** were reset at about 12:52 UTC and are at work.
   PR #479 have merged (`ee86f8a`). Next is #443's part two (brief: issuecomment-8069752827), #343 (ask Ben its one choice first, by button), #438
   with #334 and #448 in one brief, #262's half in the mod, #350, #185 (check its three questions of 2026-11-14
   first), #344, #347.
-- **#460** (low) is PR #481, **#471** (low) is PR #478.
 - **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge.
 - **#431 and #432** (held): when it is settled who builds in `project-memory-template`, and from which
   checkout. Until then the `check-in-hygiene` run at re-proof reads nothing (#410 issuecomment-8005265081).
@@ -84,14 +82,11 @@ last clear: 0. **Both managers** were reset at about 12:52 UTC and are at work.
 ### Waiting
 
 - **On Ben:** nothing in chat until the review of #212 and #486 is in. In the queue, from the tools manager: the two hand runs of #203.
-- **On the tools manager:** PR #467 and PR #469 are merged. #471, then PR #476 (reviewed) and Ben's word; #464 is
-  ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is merged. PR #478 (#471)
-  has two blocking findings with its builder. **PR #476 takes `main` in only when the manager writes that #478 has
-  merged.**
+- **On the tools manager:** PR #476 (CI, then Ben's word); PR #480's document review; PR #484 (#464, #461): F1 is
+  ruled at the end of section N of the second draft advisory, with one lead there that the manager runs.
 - **On the queue manager:** the answer of #443's live check, then #443's part two.
-- **The tools manager's order** is agreed: PR #478, #476, #480 (document review), #481, #464's PR, then the board.
-- **On the dynasty and the Dugout Standard planner:** their comments on #212 and #486.
-- **Running in the background of this chat:** one read-only subagent, the case against #212's short text and #486.
+- **On the dynasty planner:** its comments on #212, #486 and PR #480. The Dugout Standard planner has given its own.
+- **Running in the background of this chat:** nothing.
 
 ### Peers
 
@@ -101,6 +96,7 @@ across a clear; the other managers are in the app's session list.
 
 - tools-builder-manager: `local_16fb63ef-dbeb-445a-8e53-894900befbd4`
 - tools-owner-queue-manager: `local_cebbdac0-e37f-4974-91ef-046c7178ad30`
+- tools-docs-manager: `local_44738773-607b-4ac2-8ec2-96d91af60650`
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dugout-standard-planner: `local_c7832ab2-0100-4f84-8ce1-b1984368d05a`
 - personal-assistant: `local_28031f8d-7a44-45fd-be03-942abadaed2a`
