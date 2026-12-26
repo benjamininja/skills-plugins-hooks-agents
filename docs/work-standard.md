@@ -85,8 +85,8 @@ Example, from this repository:
 | The ticket waits for | It gets |
 |---|---|
 | another ticket, without which it can't be done or can't be right | a "blocked by" link to that ticket |
-| its turn on a file that another ticket changes first | no mark: its place in the order of the board's cards |
-| a decision that is made elsewhere, a date, or a later day (parked) | `held`, and the `Held:` line |
+| its turn on a file that another ticket changes first | no mark: its place in the order of the board's cards. With no board, or one that no script can read: `held` |
+| a decision that is made elsewhere (the owner's yes to a task's plan too), a date, or a later day (parked) | `held`, and the `Held:` line |
 | a person who leads it: the ticket itself is a talk, a decision, or a step by hand (a setting, an account, a machine) | `human-led` |
 | an answer from the planner, or from a person outside the project | `waits:<who>` |
 
@@ -128,13 +128,15 @@ Every project's board has the same five columns, in this order:
   on the ticket stands in for Ready, and the check before a start reads the
   ticket. The manager's start comment alone shows that work has begun.
   GitHub still fills Backlog, In Review and Done. The owner may move
-  cards by hand; nothing waits for it.
+  cards by hand; nothing waits for it. So By result can show a result as
+  still while a builder is at work on it, and the weekly check reads the
+  tickets there, not the columns.
 
 ## Labels
 
 | Family | Labels | Color |
 |---|---|---|
-| Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work that a person leads, a map, a record, or work a planner writes itself; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
+| Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work that a person leads, a map, a record, work a planner writes itself, or a wait for somebody outside the project; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
 | Lane | one `lane:` label for each manager the project has, `lane:general` for a general one | `1D76DB`, blue |
 | Waiting | `held`, `human-led`, `waits:<who>` | `D93F0B`, orange |
 | Kind | `wayfinder:task`, `wayfinder:research`, `wayfinder:grilling`, `wayfinder:prototype`, `wayfinder:map` | `0E8A16`, green |
@@ -211,9 +213,10 @@ rest when it is needed:
 5. **Change the rules that name a label** before the label goes. A
    `backlog` label goes ticket by ticket: `held` and its `Held:` line first,
    then the old label off. A `held` that means only another ticket or an
-   answer comes off once the link or the `waits:` label is on. One that means
-   a turn on a file comes off once the board's cards show that order; with no
-   board it stays.
+   answer comes off, with its `Held:` line, once the link or the `waits:`
+   label is on. One that means a turn on a file comes off the same way once
+   the board's cards show that order; with no board, or one that no script
+   can read, it stays.
 6. **Bring the board** to the five columns and By result.
 7. **Clean the history,** since later sessions read closed tickets too. Each
    closed ticket gets its kind. Where a rule or a figure in it was replaced
