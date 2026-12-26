@@ -1,0 +1,204 @@
+# How work is grouped and labelled
+
+One standard for every project of the owner: what a milestone is, what
+each label means, and what the board shows. A session or a person who
+files, sorts or looks for work starts here.
+
+The owner settled its choices on 2026-12-26, after a study of three
+projects. Each answer is recorded on
+[#487](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/487).
+The tools docs manager keeps this page. A change to it is a pull request
+here, and the planners of the projects that use it are asked first.
+
+What a session does at each step is in the `session-rules` skill and in
+its project's rules file. Where a rule or a skill does not match this page
+yet, the rule holds until its text has changed.
+
+## One home for each fact
+
+| Question | Where it stands | Set by |
+|---|---|---|
+| Which result does it serve? | Milestone, exactly one per open ticket | Planner, at filing |
+| Which larger ticket was it split from? | Parent issue | Planner, at filing |
+| How big is it? | `tier:` label | Planner, at filing |
+| Which manager works it? | `lane:` label, once a project has two managers | Planner, at filing |
+| What must be finished before it can be done? | "Blocked by" link | Planner. A blocker that closes stops blocking. |
+| Must it wait for a decision, a date, or a later day? | `held` label, with a `Held:` line that says what ends the wait | Planner |
+| Does it need the owner's own hands? | `owner-led` label | Planner |
+| Does a session, or a person outside, owe it an answer? | `waits:<who>` label, such as `waits:planner` | Whoever waits |
+| Is it next, in work or done? | The board's Status | See "The board" |
+| Which person is on it? | Assignee, always a person | That person. Sessions assign nobody. |
+| How is a map's ticket worked? | `wayfinder:` label | Whoever makes the map |
+
+A fact that has a home here is not written in a second place.
+
+**Filed by someone other than the planner,** a ticket gets `tier:unset` and
+nothing else from this table. The planner gives it its milestone, size and
+lane.
+
+## Milestones
+
+**A milestone is a result that can finish.** Its description has two
+sentences:
+
+- *Covers:* what belongs in it. It is read when a ticket is filed.
+- *Done when:* something a person can check. It is read when the
+  milestone is closed.
+
+**Upkeep** is the one standing milestone of each project. It takes what
+fits no result, and it never closes.
+
+- **Filing.** Match the ticket to *Covers*. If two fit, the thing being
+  changed decides. If none fits, it goes to Upkeep.
+- **Name.** The result in plain words, with no stage number.
+- **A new one** needs at least five open tickets that no *Covers*
+  sentence holds, and the owner's yes.
+- **Size.** Past about 20 open tickets it is split in two, also with the
+  owner's yes.
+- **A due date** only where there is a real last day.
+- **Closing.** The planner closes it when *Done when* is true, moves what
+  is left, and tells the owner.
+
+Example, from this repository:
+
+> **Skills catalog current and safe.** Covers: the skills this repository
+> carries: updates, renames, removals, and which may start by themselves.
+> Done when: no upstream update has waited longer than a month, and every
+> skill that may start by itself is audited.
+
+## Parents and maps
+
+- A ticket has a parent only when it was split from a larger one. Never
+  "the project": GitHub allows 100 children, and a parent of everything
+  sorts nothing.
+- A **map** is the parent of a large question whose way is not clear yet.
+  It says how the work was decided and split. A milestone says what the
+  work delivers. So one map may feed several milestones, and a ticket does
+  not take its parent's milestone unread.
+- A map or a record has one milestone of its own, by its own subject, or
+  Upkeep.
+- A map with nothing left to decide is ready to close. Closing it is the
+  owner's word.
+
+## What waits, and why
+
+| The ticket waits for | It gets |
+|---|---|
+| another ticket, without which it can't be done or can't be right | a "blocked by" link to that ticket |
+| its turn on a file that another ticket changes first | no mark: its place in the order of the board's cards |
+| the owner's decision, a date, or a later day (parked) | `held`, and the `Held:` line |
+| the owner's own hands: a setting, an account, a machine | `owner-led` |
+| an answer from the planner, or from a person outside the project | `waits:<who>` |
+
+**`held` stays on until the rules can read the rest.** A manager may start
+some small tickets without asking, and only `held` stops that. So **every
+ticket that waits for anything in this table also carries `held`** and its
+`Held:` line, new or old, until the project's dispatch rules do all three:
+read open blockers, read `waits:`, and start work only from Ready.
+
+A question or a step for the owner also goes into the project's queue file,
+as `session-rules` says. The label shows it on the ticket; the queue brings
+it to the owner.
+
+- **The blocker is the ticket that closes with the change waited for.** If
+  only a part of a large ticket is waited for, that part gets a ticket of
+  its own.
+- **Free is not yet ready.** When the last blocker closes, the planner
+  reads the ticket again before it moves to Ready.
+
+## The board
+
+Every project's board has the same four columns:
+
+| Column | Means | Moved there by |
+|---|---|---|
+| **Backlog** | open, and not next | GitHub, when the ticket is added |
+| **Ready** | next: it has its brief, the owner's go where one is needed, no open blocker, no `held` and no `waits:`. Work with the owner needs no brief. At most eight. | Planner |
+| **In progress** | somebody works on it now | Whoever starts the work |
+| **Done** | closed | GitHub |
+
+- Work starts from Ready. Of the tickets that take turns on one file, only
+  the first in line stands there.
+- A map or a record never stands in Ready or In progress.
+- A session shows its work by In progress and the manager's start comment on
+  the ticket. So whoever wants to start looks at both, and at the assignee.
+- **By result** is the owner's view on every board: the open tickets
+  grouped by milestone, with their Status. A result with nothing in Ready
+  or In progress stands still.
+
+## Labels
+
+| Family | Labels | Color |
+|---|---|---|
+| Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work with the owner, a map or a record; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
+| Lane | `lane:general`, and one for each other manager | `1D76DB`, blue |
+| Waiting | `held`, `owner-led`, `waits:<who>` | `D93F0B`, orange |
+| Map | `wayfinder:map`; `wayfinder:task`, `wayfinder:research`, `wayfinder:grilling`, `wayfinder:prototype` | `0E8A16`, green |
+
+- **`tier:none` and `owner-led` say two things.** `tier:none`: no builder
+  works it. `owner-led`: the owner has to do a step by hand, so it comes with
+  `tier:none`. A talk that settles a question with the owner is `tier:none`
+  alone.
+- **There is no `backlog` label.** Backlog is only the board's column. A
+  parked ticket is `held`, and its `Held:` line says what wakes it up.
+- **The `wayfinder:` labels stand only on maps and the tickets under
+  them,** beside their tier and lane. The names are fixed in the
+  `wayfinder` skill. Other tickets carry no label for their kind.
+- **A label exists because something reads it:** a rule, a script or a
+  view. A project may add its own on that condition.
+- **GitHub's default labels** stay where they are and are not used. The
+  `triage` skill needs three of them.
+- **A label in use is renamed,** never deleted and made again, so its
+  tickets keep it. The same holds for a milestone.
+
+## Starting a new project
+
+Begin with one result milestone, the `tier:` labels, `held`, `owner-led`,
+`waits:planner`, and a board with the four columns and By result. Add the
+rest when it is needed:
+
+| When | Add |
+|---|---|
+| a ticket fits no result | Upkeep |
+| five open tickets share a result that nothing covers | a milestone, with the owner's yes |
+| a second manager starts | a `lane:` label on every ticket |
+| an answer comes from a person outside the project | a `waits:` label for them |
+| the way to a result is unclear | a map |
+
+## Bringing an existing project over
+
+1. **Save the way back:** every ticket's milestone and labels, in a
+   comment on the project's ticket for this work.
+2. **Draft the milestones** with their two sentences, and sort every open
+   ticket by them. The owner says yes once, to the whole list.
+3. **Rename** the milestones that carry on. Then make the new ones, move
+   the tickets, and close the ones left empty.
+4. **Read it back:** every open ticket has one milestone, and it is the
+   one it was sorted to.
+5. **Change the rules that name a label** before the label goes. A
+   `backlog` label goes ticket by ticket: `held` and its `Held:` line first,
+   then the old label off. A `held` that means only another ticket, a
+   turn on a file or an answer comes off last, once the dispatch rules do
+   all three things named under "What waits, and why".
+6. **Bring the board** to the four columns and By result.
+
+Steps 1 to 4 took one sitting for 77 open tickets here.
+
+## What keeps it true
+
+- **At filing,** the planner sets milestone, tier and lane in one step.
+- **Once a week** a check lists what has drifted, and changes nothing. Until
+  that script is built, the planner looks for the same at its sweep:
+  - a ticket with no milestone, tier or lane, or `tier:unset` for more
+    than a few days;
+  - a ticket in Ready or In progress with an open blocker, `held` or
+    `waits:`;
+  - a milestone or map with nothing open, or a parent above 80 children;
+  - an Upkeep above a quarter of the open tickets.
+
+  Each planner corrects its own project. The findings of a private project
+  stay in that project.
+- **On 2027-02-20** the docs manager checks whether a milestone of this
+  repository has closed or is close to it. If neither is true of any, this
+  repository goes over to lasting areas, by the owner's decision of
+  2026-12-26.
