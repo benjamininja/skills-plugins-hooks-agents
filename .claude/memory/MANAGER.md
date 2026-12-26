@@ -20,8 +20,8 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 148 lines and about 7,800 bytes (budget 300 / 18,000).
 
-`origin/main`, the main checkout and the live clone are at `c867cc5` (PR #481).
-CI on `main` is green there. The hand-over is recorded (issues/228
+`origin/main`, the main checkout and the live clone are at `33146f1` (PR #478).
+CI on `main` was running there: read it before the next merge. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -33,30 +33,24 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
-1. **PR #478** (#471, low) at `5777f5b`, plugin 0.9.23: the builder's answer is in
-   (pull/478 issuecomment-8093566966), and the failing inputs, one real run on this
-   file and hygiene pass. A fresh reviewer re-checks F1 and F9. Then the ruling table,
-   the re-proof when Windows CI is green, and Ben's word. Then the pull and the
-   closeout of `t471-state-refs`.
-2. **PR #476** (the planner's rule text, #427) after PR #478: the document review is
-   over (pull/476 issuecomment-8093039827) and its four points are taken at `a4a984e`
-   (issuecomment-8093073113): read that change. Tell the planner that #478 has
-   merged; it takes `main` in, and Ben's word is asked at that head.
-3. **PR #480** (the planner's rule text, #401) at `2afe615`, label `waits:planner`:
+1. **PR #476** (the planner's rule text, #427), label `waits:planner`: what it needs
+   is in pull/476 issuecomment-8093765685. At the new head read what changed since
+   `77b2ade`, then the re-proof and Ben's word. The document review is over.
+2. **PR #480** (the planner's rule text, #401) at `2afe615`, label `waits:planner`:
    what it needs first is in pull/480 issuecomment-8093647374. The one document review
    starts at the head the planner sends. Then Ben's word.
-4. **PR of #464** (medium, #461 rides along) when its builder reports: review (full,
+3. **PR of #464** (medium, #461 rides along) when its builder reports: review (full,
    high; two passes at 600 lines or more), the hook tests run by the manager, and
    Ben's word. No detail of the gap goes on GitHub: only what the code does now.
-5. **The Tools board (#357)** is written and read back (issues/357
+4. **The Tools board (#357)** is written and read back (issues/357
    issuecomment-8093728887). Left: a look at whether the Focus view has its columns by
    Status, and the planner's Status for #482.
-6. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
+5. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
-7. **#400** closes when a builder past 300K has got its text: the fix is live since
+6. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-8. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -77,15 +71,13 @@ rule text comes with #401).
 
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running;
   its last commit on GitHub is `a59eddb`.
-- **t471-state-refs,** #471, PR #478, session 977ae633-9c52-4c9e-bf3d-894224ca20e1:
-  running, on F1 and F9.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #481: none loose.
+manager is running. The last sweep was after PR #478: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
-#420, #368, #434, #425, #436, #449, #203, #463, #468 and #460, all
-merged, and #471, which runs. **Three count as gone wrong,** each for a blocking finding upheld: #436
+#420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
+#471, all merged. **Three count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486) and
 #471 (pull/478 issuecomment-8093194864).
 The first trial's count: issues/300 issuecomment-7914307505.
@@ -122,6 +114,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #478 merged at `33146f1`, on Ben's word by button here
+  (pull/478 issuecomment-8093765678).
 - 2026-12-26: PR #481 merged at `c867cc5`, on Ben's word by button here
   (pull/481 issuecomment-8093604482).
 - 2026-12-26: PR #475 merged at `9531dee`, on Ben's word by button here
