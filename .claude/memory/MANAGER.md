@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 18:46 UTC, by session
+2026-12-26, 19:23 UTC, by session
 bb6ed4a0-6bac-4277-9a22-03315957a556, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for the morning's reset,** at the
 end of the day (issues/427 issuecomment-8100272320) and past the 300K alarm. Compacts since the last clear: 0.
@@ -19,7 +19,7 @@ The accuracy pass (#427) was made at this save: every ticket and PR under Next, 
 and the queue file is empty. Not checked: the Reference block, line by line.
 
 `origin/main` and both checkouts are at `e534323` (PR #522), and its test run is green. No background run is going on.
-Sizes: this block 109 lines and 6,792 bytes (budget 300 / 18,000); the read list 33,648 bytes.
+Sizes: this block 108 lines and 6,701 bytes (budget 300 / 18,000); the read list 33,557 bytes.
 
 ### Next
 
@@ -36,11 +36,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 1. **Two ready queue entries go into the queue first,** each whole in a comment, each with its raiser's own Session id: the
    Decision on #185 (issues/185 issuecomment-8100382677) and the Decision on closing #487 (issues/487
    issuecomment-8100487744). Check each raiser's id under Peers at that time.
-2. **#295** (high): builder t295-odd-syntax was told to go on to its green report, then to save. **Its inputs never go on
-   GitHub** (section P of the second draft advisory; a copy is in its `builder-state` folder). First look for its report
-   and its PR. At a green report the planner's count at the head comes first, then two review passes with no input in any
-   comment, the hook tests by the manager, and Ben's word. The reviewers look at the look-back change and the escaped-space
-   case, which the builder tells by message. No report: it is replaced as `session-dispatch` "Follow up" says.
+2. **PR #529** (#295, high): green by the builder's own check at `9963834`, not re-proved. **No input goes on GitHub.** In order: the
+   planner's count at the head (label `waits:planner`), then two review passes with no input in any comment, the hook tests by the
+   manager, the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
+   folder, which the builder was asked to write; if it is not there, ask the builder. Section P lies beside it.
 3. **#526** (medium, step 3 of #191, `Review: two`): its brief is in the body, the card stands in Backlog. It needs Ben's go,
    by button here, and the card in Ready.
 4. **#477 and #53** (both low, cards in Ready): under the trial of #300, in the planner's order. **#54** (low) stands in Backlog.
@@ -48,14 +47,14 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 ### Waiting
 
 - On Ben: nothing in the queue yet (Next 1). His go for #526 is not asked yet.
-- On the planner: nothing now; its count for #295 after the green report.
+- On the planner: its count for PR #529 at `9963834` (label `waits:planner`).
 - On the docs manager and the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
 
 - **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
-  `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). Branch `worktree-t295-odd-syntax`, local commit `bc090d3` with
-  changes on top, not pushed at this save. No PR yet.
+  `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). Saved, idle (issues/295 issuecomment-8101269598). PR #529,
+  branch `worktree-t295-odd-syntax`, pushed head `9963834`.
 
 No reviewer is running. The last sweep was after PR #521: none loose.
 
@@ -210,6 +209,8 @@ dff-etl-manager and dff-app-manager too.
   file with the Write tool: a here-document in the command is read too.
 - A finding about deny rules goes to the planner; the rules live in
   Ben's settings files, which no session writes.
+- A guard refuses the Write tool in another session's worktree, a builder's too. A private file for a builder is
+  written by the builder itself, or goes to it by message; the copy of section P of 2026-12-26 went in by a shell copy.
 - Never `cd` (Bash) or `Set-Location` (PowerShell) into a builder
   worktree: the harness moves the session's working directory there.
   Use `git -C`, or run a script by its full path.
