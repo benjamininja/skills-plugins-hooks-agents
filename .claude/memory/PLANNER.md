@@ -10,27 +10,27 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 16:50 UTC, the prep at 300K.
+Last state-back: 2026-12-26, about 17:05 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 16:50 UTC, by session efa9b5e2-0703-420b-ada6-d6da72935f6d (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear during the
-day. Compacts since the last clear: 0. **Managers:** Ben restarted all three himself today (the general one is now
-f7461f6e, the queue one a63a7fcd, the docs one 5776fafa). None needs a reset now; look at their state files for a later prep.
-Sizes: this block 170 lines / 13520 bytes (budget 300 / 18,000).
+2026-12-26, about 17:05 UTC, by session cd3c3ad4-f7a9-4892-b5ca-8e1763bf177d (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
+clear: 0. **Managers:** all three are fresh since today and at work; none was reset at this start. Look at their state files
+for a later prep.
+Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
-1. **PR #506, the text PR for the work standard** (#366, with #487): all findings answered, head `b030fcb`, version 0.9.31
-   (pull/506 issuecomment-8098021268). The general manager reads the change and CI, then asks Ben's word. If PR #509 merges first,
-   this one goes one version up. **After its merge:** one line to the docs manager (fresh since 16:40 UTC) for the clean-up, by the
-   checked list issues/487 issuecomment-8095960844, with #508 (its brief is in the body); one line to the Dugout planner (its
-   ticket 76) and the dynasty planner (#357); then #366 closes. **The Ready column comes first in that clean-up** (issues/487, the
-   planner's last comment of 2026-12-26). From then on the planner keeps it.
+1. **PR #513, `human-led` in place of `owner-led`** (#366, version 0.9.33, after PR #509): the general manager starts its one
+   document review, the dynasty planner reads its workflow line, then Ben's word there. It closes #366. Findings are answered
+   here. PR #506 is merged (`e3e33fa`), and both planners have their line on it.
+   **The docs manager is on the clean-up of #487:** the lane labels are on all 68 open tickets; next the six cards in Ready,
+   `held` by the checked list, the colors, `human-led`, and #508 with the change to `docs/work-standard.md`
+   (issues/487 issuecomment-8098300810). From then on the planner keeps Ready.
 2. **#295** (high, "Safety first" leads Ready): planned again, half done. The findings, the counts and what is left stand in the
    second draft advisory (Reference, "Draft advisories"), section O. Next: finish the check that section names, then one button to
    Ben, since the smaller way narrows the design he approved. Then the brief. Read the private note on PR 384 first.
@@ -42,18 +42,17 @@ Sizes: this block 170 lines / 13520 bytes (budget 300 / 18,000).
    idle holder), and whether a builder is passed over.
 5. **#427, the daily routine:** tonight is the first trial of the evening (`references/day.md`): note on #427 how long
    the wind-down took, who was asked twice, what was lost.
-6. **#430** (owner-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
+6. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
-7. **#191** (high): the plan stands in its body, six steps. Step 1 is #507, PR #509, in review; the builder's open note is answered
-   (issues/507 issuecomment-8097726508). **After its merge the planner writes Ben's steps for step 2** (the App, its key, the
-   throwaway repository) and runs the trial. Then the briefs of step 3.
-8. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
-9. **Ben's three lines by hand,** given to him in this chat on 2026-12-26: his user settings (private: section K of the same
-    advisory), `readLine` in his `.claude/dispatch.json` (R19 of #404 issuecomment-8068487652), and the allow rule
-    `Bash(claude plugin test plugins/owner-queue *)` in the builders' settings (issues/192 issuecomment-8095149461). **At the start
-    look whether they stand in the files;** his user settings file then gets its dotclaude PR, as PR #21 there did.
-    **benjamininja/dotclaude PR #25** (his yes by button to the PR, not to the merge): ask his word, merge, `git pull` in the live
-    folder, then run the `root-memory-propagation-auditor`.
+7. **#191** (high): the plan stands in its body, six steps. Step 1 is #507, PR #509, before its merge word. The review's two
+   points are settled and in the body (issuecomment-8098170864). **After the merge the planner writes Ben's steps for step 2**
+   (the App, its key, the throwaway repository; the check that `hosts.yml` keeps its user is one) and runs the trial. Then the
+   briefs of step 3.
+8. **#456, the inbox** (human-led): nothing before the count of 2027-01-04.
+9. **Four old lines in Ben's own memory folder** (dotclaude) still name the planned compact and the delete flag: `MEMORY.md`,
+    `preferences-detail.md`, `token-gating-loop.md`, `feedback_claude_merges_after_approval.md`. Asked in this chat on
+    2026-12-26; on his yes one dotclaude PR, then his merge word. The dynasty copies are with its planner
+    (issues/405 issuecomment-8098340818).
 10. **#511** (low): the hook's settings example. The general manager may take it under the trial of #300; it changes no hook code.
 
 **Later, each with its trigger**
@@ -78,9 +77,9 @@ Sizes: this block 170 lines / 13520 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** the three lines of Next, 9, and his word on dotclaude PR #25. In the managers' chats, soon: the merge words for
-  PR #506, #509 and #510.
-- **On the general manager:** PR #506 (above); PR #509 (#507), its re-check is done.
+- **On Ben:** the four lines of Next, 9. In the managers' chats, soon: the merge words for PR #509, #513 and #510.
+- **On the general manager:** PR #509 (#507) and PR #513.
+- **On the dynasty planner:** its word on the workflow line of PR #513.
 - **On the queue manager:** PR #510 (#234); the wording question is answered (issues/234 issuecomment-8098022245). #443 stays open
   for one line, a `Session:` line re-keyed at a reset.
 - **Running in the background of this chat:** nothing. No subagent.
@@ -181,6 +180,11 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   the check after PR #484 is closed with no ticket (the draft advisory, end of N).
 - 2026-12-26, Ben by button, in this chat: the private question of section K is answered there; one dotclaude PR for the outdated
   lines (its PR #25).
+- 2026-12-26, Ben by button, in this chat: `human-led` with the Assignee for who, on every ticket a person has to lead, in all
+  three projects (issues/487 issuecomment-8098300810). dotclaude PR #25 and PR #26 (his settings line) are merged on his word.
+  His other two lines by hand stand in the files too: `readLine` and the allow rule.
+- 2026-12-26, the planner: the dispatch template gets a note for `builderToken` and no live key, and the drift check stops
+  counting optional keys, both in step 3 of #191 (issuecomment-8098170864).
 
 ## Reference
 
