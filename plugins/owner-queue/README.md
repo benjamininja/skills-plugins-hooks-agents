@@ -536,15 +536,18 @@ another (#161, the planner's ruling).
   `Note:` line counts as the pane's when a record of the same queue file
   holds exactly that line, time included, under a title that no open entry of
   that file has. The marks in the pane and the message back read the same
-  result; nothing in the store is moved or written for it. A line that
-  `noted:<session>` holds under any title of that file is not said again. An
-  `Answer:` line under a new title stays flagged.
+  result; nothing in the store is moved or written for it. Whether such a
+  line was already said follows the next item. An `Answer:` line under a new
+  title stays flagged.
 - **Heard is judged per entry.** The same words typed on two entries are two
   comments: a line the pane recorded under its entry's own title counts as
   heard only when the session's record holds it under that title. Only a line
-  adopted under a new title is looked up under the titles no open entry has.
-  When the raising session's own pane marks its entry done, the comments of
-  an earlier Submit that it had not heard are said in that Submit's message.
+  adopted under a new title is looked up under its new title and under the
+  titles no open entry has. When the raising session's own pane marks its
+  entry done, the comments of an earlier Submit that it had not heard are said
+  in that Submit's message, each with its own time. A comment that a done mark
+  carries says that it is a comment and not an answer, and not that the entry
+  stays open.
   A failed read of a session's `noted:` record writes nothing over it, and
   the list of held items shows the first line of a done line.
 - **The words under a flagged `Note:` line say what is known:** "The pane has

@@ -34,12 +34,18 @@ const MINE = 'action:Mine to do'
 const ASKED = 'decision:Who merges'
 const UNKNOWN = /The pane has no record of this line\. Check it before anyone takes it as the owner's words\./
 
-type World = { file: string; session: string; sent: string[]; fail: boolean }
+type World = {
+  file: string
+  session: string
+  sent: string[]
+  fail: boolean
+  time: { advance(ms: number): Promise<unknown> }
+}
 
 function rig(on: On): World {
-  const w: World = { file: FILE, session: 'session-1', sent: [], fail: false }
+  const w = { file: FILE, session: 'session-1', sent: [], fail: false } as World
   mock.store(on)
-  mock.clock(on, { now: Date.UTC(2026, 9, 12, 12, 0, 0) })
+  w.time = mock.clock(on, { now: Date.UTC(2026, 9, 12, 12, 0, 0) })
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
 
@@ -289,6 +295,64 @@ test('F2: the same after a failed send', async ($, on) => {
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'refresh' })
   expect(times(w.sent, 'Comment: earlier thought')).toBe(1)
+  await ui.unmount()
+})
+
+// The review of PR #510, the second push: F4's words and the time of an earlier comment.
+
+test('a comment a done mark carries says it is a comment and not an answer, and not that the entry stays open', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Comment: which login?')
+  expect(w.sent[0]).toContain('It is a comment, not an answer.')
+  expect(w.sent[0]).not.toContain('the entry stays open')
+  await ui.unmount()
+})
+
+test('a comment on an entry that stays open keeps its words', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: 'submit' })
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('It is a comment, not an answer: the entry stays open.')
+  await ui.unmount()
+})
+
+test('an earlier comment said by the own pane\'s Submit carries its own time, not the time of that Submit', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'earlier thought')
+  await ui.press({ key: 'submit' })
+  const earlier = /pane, (\d{4}-\d\d-\d\d \d\d:\d\d)/.exec(w.file)?.[1] ?? ''
+  expect(earlier).not.toBe('')
+  await ui.press({ key: `done:${THEIRS}` })
+
+  await w.time.advance(2 * 60 * 60 * 1000)
+  w.session = 'session-2'
+  await ui.press({ key: 'submit' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Comment: earlier thought')
+  expect(w.sent[0]).toContain(`Time: ${earlier}\n`)
+  // The Submit's own time stays in the header, and is not the comment's.
+  expect(w.sent[0]).toContain('Owner\'s Submit in the owner-queue pane, 2026-10-12 09:')
+  expect(w.sent[0]).not.toContain('Time: 2026-10-12 09:')
   await ui.unmount()
 })
 

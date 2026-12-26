@@ -2546,7 +2546,7 @@ async function write1(
             isToldChanged = true
           }
           if (!thisSubmit.includes(line))
-            said.noted.push({ item, text: saidOf(line).text, line })
+            said.noted.push({ item, line, ...saidOf(line) })
         }
         own.done.push(doneLine(item, stamp, carry))
       }
