@@ -16,7 +16,7 @@ is closed to a role that needs more.
 | "For every role", "Never, in this project", "Always parks, in this project", "Notes" | at its start | at its start | at its start |
 | "The planner", "The planner's read list" | at its start | no | no |
 | "The manager" | no | at its start | no |
-| "Before a dispatch" | before it orders the work, or sets or lifts a hold | before a dispatch | no |
+| "Before a dispatch" | before it orders the work | before a dispatch | no |
 | "Green means all of" | before a brief, a merge question or a ruling on a check | before a re-proof | at its start |
 | "The table of checks" | the same, and at its sweep | before a re-proof | before it opens its PR |
 | "Re-proof and merge, in this project" | before a merge question | before a re-proof or a merge | no |
@@ -117,8 +117,8 @@ has not read it since its last clear or compact:
 
 - before a reset: `references/reset.md`; each morning and evening: `references/day.md`;
 - before it writes or changes a ticket or a brief, or sets a tier:
-  `references/ticket.md`, and here "Before a dispatch" for a hold, and "Green
-  means all of" and "The table of checks" for the proof and the `venv:` line;
+  `references/ticket.md`, and here "Green means all of" and "The table of
+  checks" for the proof and the `venv:` line;
 - before it opens a PR of its own (its size too), answers a review's findings or rules on a
   manager's: `references/code-review.md`;
 - before a merge question, or a change to a gate or a check:

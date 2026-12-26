@@ -178,7 +178,7 @@ holds for the planner, the manager, a builder and a consultant alike.
 - **What is recorded:** every decision, finding and parked item, as a
   comment on the fitting ticket: the issue the work cites, or its map's
   ticket. If none fits, open a one-off issue whose body starts
-  `Tier: unset`, with no tier label and no milestone, and send its
+  `Tier: unset`, with the `tier:unset` label alone, and send its
   number to the planner, who sets the tier. A role file may name a
   title prefix, such as `[consultant]`.
 - **A read-only role's record.** A role whose file bars it from
