@@ -34,30 +34,34 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 15:35 UTC, by session 35a66cf5-5c53-48e2-82cd-00d6481f3854, named
-**tools-owner-queue-manager**. At work, not prepared; no background command runs. Compacts
-since the last clear: 0. The session stands in its state worktree, not in the main checkout.
+2026-12-26, 16:10 UTC, by session 35a66cf5-5c53-48e2-82cd-00d6481f3854, named
+**tools-owner-queue-manager**. **Prepared** for a clear, at about 305K tokens; no background
+command runs. Compacts since the last clear: 0. The session stands in its state worktree, not
+in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and both checkouts stand at `5c8d6b5` (PR #500, session-dispatch 0.9.28), by the general
-manager; its tests were still running at this save. PR #502, then PR #501, merge next, both by
-other managers.
-Sizes: 126 lines, about 6900 bytes (budget 300 / 18,000).
+`main` stands at `55ecabd` (PR #505, the general manager's), six seconds after `d90557b` (PR
+#504, this lane's); the tests of both were still running at this save.
+Both checkouts stood at `61f8c2b` (PR #484); the pull of #504 is owed by the general manager.
+Sizes: 134 lines, about 7600 bytes (budget 300 / 18,000).
 
 ### Next
 
-The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487). #474 is done.
+The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#438** (medium) is in flight; its builder reports on the ticket or by message. It takes
-   what was left of #334 and #448, both closed (issues/438 issuecomment-8096581687). At its
-   PR: the code review at high effort, hygiene, `tools/reproof.py`; then Ben's merge word by
-   button.
-2. **#443:** the live check of the role passed and is posted. Open for one line: a
+1. **#438 is merged** (PR #504, `d90557b`). Left: read `main`'s tests on that commit and on `55ecabd` (red is a
+   revert PR and an Action for Ben), and, once the general manager reports the pull,
+   the closeout of `t438-claim-says` ("In flight"). The branch sweep is the general manager's.
+2. **#234** (medium): one brief in its body, with point 1 of #494, which is closed into it. After
+   #504's pull: ask Ben's go by button, with the For Ben line and the counts of issues/234
+   issuecomment-8096796708; then dispatch, `-NoSetup`, the version one patch up from 0.21.2.
+   Three points of PR #504's review may go along: the planner is asked on the ticket
+   (`waits:planner`); no answer by Ben's go means the body as it stands.
+3. **#443:** the live check of the role passed and is posted. Open for one line: a
    `Session:` line re-keyed at a reset with an open queue entry. The clear of 2026-12-26,
-   about 15:00 UTC, had no open entry. Look at the next one, then close.
-3. **#234 with #494** (both medium, #494 held), planned together by the planner; no joint brief yet.
-   Ask for it when #438's PR opens.
+   about 15:00 UTC, had no open entry, and neither has the next one. Look at a later one,
+   then close.
 4. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
@@ -66,14 +70,15 @@ The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487). #
 
 ### Waiting
 
-- On the planner: nothing.
+- On the planner: the three review points on #234, which hold nothing.
 - On Ben: nothing. No entry of this session is in the queue.
+- On the general manager: the pull of both checkouts after PR #504.
 
 ### In flight
 
-- **`t438-claim-says`**, #438, medium, session 5ff4f38e-b4f4-4c40-9900-37855080c4df, branch
-  `worktree-t438-claim-says` from `5c8d6b5`, `venv: no`, not heavy, no profile. Dispatched at
-  about 15:31 UTC (issues/438 issuecomment-8096655187). It alone writes `register.tsx`.
+- **`t438-claim-says`**, #438, done and idle, its PR merged; to be closed out after the pull:
+  session 5ff4f38e-b4f4-4c40-9900-37855080c4df (short id 5ff4f38e), branch
+  `worktree-t438-claim-says`. `claude stop`, the closeout script, then `claude rm`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -114,6 +119,9 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, the planner: #494 closed into #234, one brief (issues/234 issuecomment-8096796708).
+- 2026-12-26, Ben by button here: PR #504 merged at `3f010d7` as `d90557b` (pull/504
+  issuecomment-8097342748).
 - 2026-12-26, Ben by button here: the go for #438 (issues/438 issuecomment-8096655187).
 - 2026-12-26, the planner: #438, #334 and #448 cut to one brief of three changes (issues/438
   issuecomment-8096581687).
@@ -179,6 +187,10 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
   README's change note, and the patterns in `answer.test.ts` and `queues.test.ts`. A brief
   names all five:
   #443's first builder missed the third, and that test fails with no line given.
+- A Windows shard of `main`'s run far past its usual 3 to 4 minutes shows nothing in the open
+  run: slow and stuck look the same. Its log can be read once the job has ended (pull/501
+  issuecomment-8097268134). A cancel and a re-run are Ben's, with the run's link in the chat
+  text and not only above a pop-up, where he can't see it.
 - `pre-commit` is not on the shell's path: run
   `<main checkout>/.venv/Scripts/python.exe -m pre_commit run --from-ref
   origin/main --to-ref HEAD` in a subshell in the builder's worktree, or, from the state
@@ -193,6 +205,8 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
 - A message to a busy session is read only at its next step. PRs #446 and #440
   merged six seconds apart that way (pull/440 issuecomment-8043366299): when the
   general manager has a Green PR of its own in line, settle the order first.
+  It happened again with PRs #504 and #505 (pull/504 issuecomment-8097423712): wait for the
+  other manager's line, also when the heads can be read without it.
 - At the start, the general manager's state file and the app's session list are
   not needed: the peers' ids stand above. Of the issues, `gh issue list --label
   lane:owner-queue` lists this lane's.
