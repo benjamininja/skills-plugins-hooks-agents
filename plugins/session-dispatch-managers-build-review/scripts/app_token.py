@@ -59,6 +59,7 @@ JWT_BACK = 60
 JWT_LIFE = 8 * 60  # exp is 8 minutes ahead, 9 minutes after iat
 FALLBACK_LIFE = 30 * 60
 LOCK_STALE = 300
+LOCK_REMOVE_TRIES = 100  # 50 ms apart
 HOSTS_TRIES = 20
 HOSTS_PAUSE = 0.25
 EXIT_OK, EXIT_FAIL, EXIT_REFUSED, EXIT_LOCK = 0, 1, 2, 75
@@ -82,16 +83,20 @@ PERMISSIONS = {
 SHA256_PREFIX = bytes.fromhex("3031300d060960864801650304020105000420")
 RSA_OID = bytes.fromhex("2a864886f70d010101")
 
-TOKEN_RE = re.compile(r"(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{8,}")
+# Installation tokens are `ghs_<app id>_<JWT>` since 2026-04: long, and with dots (F1).
+TOKEN_RE = re.compile(r"(?:gh[pousr]_|github_pat_)[A-Za-z0-9_.\-]{8,}")
 JWT_RE = re.compile(r"eyJ[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]*")
 PEM_RE = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)", re.S)
 OPAQUE_RE = re.compile(
     r"(?=[A-Za-z0-9+/=_-]*[A-Z])(?=[A-Za-z0-9+/=_-]*[a-z])(?=[A-Za-z0-9+/=_-]*[0-9])[A-Za-z0-9+/=_-]{40,}")
 CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]+")
-TOKEN_OK_RE = re.compile(r"[A-Za-z0-9_.\-]{20,500}")
+TOKEN_OK_RE = re.compile(r"[A-Za-z0-9_.\-]{20,8192}")  # GitHub's advice: assume no length
 REPO_RE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 APP_ID_RE = re.compile(r"[1-9][0-9]{0,18}")
-TOKEN_LINE_RE = re.compile(r"^[ \t]*oauth_token:[ \t]*(\S+)[ \t]*$", re.M)
+# a token line holds a token or the word expired; `oauth_token: ""` is none
+TOKEN_LINE_RE = re.compile(r"^[ \t]*oauth_token:[ \t]*([A-Za-z0-9_.\-]+)[ \t]*$", re.M)
+USER_LINE_RE = re.compile(r"^[ \t]*user:[ \t]*(\S*)[ \t]*$", re.M)
+TMP_NAMES = (HOSTS_NAME + ".*.tmp", STATE_NAME + ".*.tmp")
 
 
 # ---- errors ------------------------------------------------------------------
@@ -102,7 +107,11 @@ class Failure(Exception):
 
 
 class StoreError(Failure):
-    pass
+    """The credential store could not be read."""
+
+
+class StoreMissing(StoreError):
+    """The store was read and holds no such entry."""
 
 
 class KeyFormatError(Failure):
@@ -260,8 +269,10 @@ class WinStore:
         c = self._c
         found = c.POINTER(self._cred)()
         if not self._adv.CredReadW(name, 1, 0, c.byref(found)):
-            raise StoreError(f"no entry named {name} in the Windows Credential Manager "
-                             f"(Windows error {c.get_last_error()})")
+            code = c.get_last_error()
+            if code == 1168:  # ERROR_NOT_FOUND
+                raise StoreMissing(f"no entry named {name} in the Windows Credential Manager")
+            raise StoreError(f"the Windows Credential Manager could not read {name} (Windows error {code})")
         try:
             cred = found.contents
             return c.string_at(cred.CredentialBlob, cred.CredentialBlobSize)
@@ -343,9 +354,10 @@ def profile_dir() -> Path:
 
 
 def real_gh_dirs() -> list:
+    # GH_CONFIG_DIR is left out on purpose: #191 sets it to the project's own token
+    # folder, so naming it here would refuse the right folder. A folder holding a
+    # hosts.yml this script did not write is refused by check_folder instead.
     dirs = []
-    if os.environ.get("GH_CONFIG_DIR"):
-        dirs.append(Path(os.environ["GH_CONFIG_DIR"]))
     if os.environ.get("XDG_CONFIG_HOME"):
         dirs.append(Path(os.environ["XDG_CONFIG_HOME"]) / "gh")
     if os.environ.get("APPDATA"):
@@ -407,14 +419,17 @@ class Project:
 
 
 def get_token(project: Project, deps: Deps, known: list) -> tuple[str, float]:
+    def read(entry: str, what: str) -> bytes:
+        try:
+            return deps.store.read(entry)
+        except StoreMissing:
+            raise StoreError(f"the App {what} is not in the credential store") from None
+        except StoreError:
+            raise StoreError(f"the credential store could not be read for the App {what}") from None
+
+    key = read(ENTRY_KEY, "key")
     try:
-        key = deps.store.read(ENTRY_KEY)
-    except StoreError:
-        raise StoreError("the App key is not in the credential store") from None
-    try:
-        app_id = deps.store.read(ENTRY_ID).decode("ascii").strip()
-    except StoreError:
-        raise StoreError("the App id is not in the credential store") from None
+        app_id = read(ENTRY_ID, "id").decode("ascii").strip()
     except UnicodeDecodeError:
         raise StoreError("the stored App id is not a number") from None
     if not APP_ID_RE.fullmatch(app_id):
@@ -446,7 +461,11 @@ def get_token(project: Project, deps: Deps, known: list) -> tuple[str, float]:
 
 
 def norm(path) -> str:
-    return os.path.normcase(os.path.realpath(str(path)))
+    """One spelling of a path: realpath can add the \\\\?\\ prefix once the folder exists."""
+    text = os.path.realpath(str(path))
+    if text.startswith("\\\\?\\") and not text.startswith("\\\\?\\UNC\\"):
+        text = text[4:]
+    return os.path.normcase(text)
 
 
 def check_folder(text, deps: Deps) -> Path:
@@ -463,6 +482,15 @@ def check_folder(text, deps: Deps) -> Path:
         if probe.parent == probe:
             break
         probe = probe.parent
+    existing = folder / HOSTS_NAME
+    if existing.is_file():
+        try:
+            users = USER_LINE_RE.findall(existing.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            users = []
+        own = bool(users) and all(user == "x-access-token" for user in users)
+        if not own:
+            raise Refusal("the folder holds a hosts.yml this script did not write (its user is not x-access-token)")
     return folder
 
 
@@ -512,7 +540,7 @@ def ensure_token_line(folder: Path, deps: Deps) -> None:
 
 
 def read_state(folder: Path) -> dict:
-    state = {"in_use_until": 0, "expires_at": None, "last_error": ""}
+    state = {"in_use_until": 0, "expires_at": None, "last_error": "", "repository": ""}
     try:
         raw = json.loads((folder / STATE_NAME).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -528,14 +556,24 @@ def read_state(folder: Path) -> dict:
         state["expires_at"] = None
     if not isinstance(state["last_error"], str):
         state["last_error"] = ""
+    if not isinstance(state["repository"], str):
+        state["repository"] = ""
     return state
 
 
-def write_state(folder: Path, state: dict) -> None:
+def write_state(folder: Path, state: dict, deps: Deps) -> None:
     try:
-        _atomic(folder, STATE_NAME, json.dumps(state, indent=2) + "\n", os.replace, None)
+        _atomic(folder, STATE_NAME, json.dumps(state, indent=2) + "\n", os.replace, deps.sleep)
     except OSError:
         raise Failure("the state file could not be written") from None
+
+
+def remove_leftovers(folder: Path) -> None:
+    """Temp files of a run that was killed: one can hold a live token."""
+    for pattern in TMP_NAMES:
+        for path in folder.glob(pattern):
+            with contextlib.suppress(OSError):
+                path.unlink()
 
 
 class Lock:
@@ -545,11 +583,19 @@ class Lock:
         self.path, self.wait = folder / LOCK_NAME, wait
         self.mine = secrets.token_hex(8)
 
-    def _read(self):
+    def _stamp(self):
+        """The lock file's time, by a stat alone: a waiting run never opens the file,
+        so it can never be what keeps the holder from removing it (F3)."""
         try:
-            return self.path.read_text(encoding="utf-8", errors="replace"), os.path.getmtime(self.path)
+            return os.path.getmtime(self.path)
         except OSError:
-            return None, None
+            return None
+
+    def _held(self):
+        try:
+            return self.path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return None
 
     def __enter__(self):
         deadline = time.monotonic() + self.wait
@@ -562,20 +608,28 @@ class Lock:
             except (FileExistsError, PermissionError):
                 if time.monotonic() >= deadline:
                     raise LockBusy(str(self.path.parent)) from None
-                held, stamp = self._read()
+                stamp = self._stamp()
                 if stamp is not None and time.time() - stamp > LOCK_STALE:
                     # a crashed run's lock: taken down only if it is still the one judged stale
-                    if self._read() == (held, stamp):
+                    held = self._held()
+                    if self._stamp() == stamp and self._held() == held:
                         with contextlib.suppress(OSError):
                             os.remove(self.path)
                     continue
                 time.sleep(0.05)
 
     def __exit__(self, *exc):
-        held, _ = self._read()
-        if held == self.mine:
-            with contextlib.suppress(OSError):
+        # Windows refuses a remove while another run has the file open: try again for a while
+        for _ in range(LOCK_REMOVE_TRIES):
+            if self._held() != self.mine:
+                break
+            try:
                 os.remove(self.path)
+                break
+            except FileNotFoundError:
+                break
+            except OSError:
+                time.sleep(0.05)
         return False
 
 
@@ -622,16 +676,22 @@ def make_project(main: str, config, deps: Deps) -> Project:
 
 
 def one_project(main: str, deps: Deps) -> Project:
-    if norm(main) not in {norm(p) for p in listed_projects(deps)}:
+    wanted = norm(main)
+    if wanted not in {norm(p) for p in listed_projects(deps)}:
         raise Refusal(f"{main} is not on the owner's list of projects")
-    config = builder_token_config(main)
-    if config is None:
-        raise Refusal(f"{main} has no builderToken in its .claude/dispatch.json")
-    return make_project(main, config, deps)
+    found, _, refused = all_projects(deps)
+    for project in found:
+        if norm(project.main) == wanted:
+            return project
+    for other, why in refused:
+        if norm(other) == wanted:
+            raise Refusal(why)
+    raise Refusal(f"{main} has no builderToken in its .claude/dispatch.json")
 
 
 def all_projects(deps: Deps):
-    """(projects, left out, [(main, refusal)]) over the owner's list."""
+    """(projects, left out, [(main, refusal)]) over the owner's list. Two projects
+    that name one folder are both refused: one's token would overwrite the other's."""
     found, left_out, refused = [], 0, []
     for main in listed_projects(deps):
         try:
@@ -642,7 +702,16 @@ def all_projects(deps: Deps):
             found.append(make_project(main, config, deps))
         except Refusal as exc:
             refused.append((main, str(exc)))
-    return found, left_out, refused
+        except OSError as exc:
+            refused.append((main, f"the folder could not be checked ({type(exc).__name__})"))
+    keys = [norm(project.folder) for project in found]  # each spelled once
+    clean = []
+    for project, key in zip(found, keys):
+        if keys.count(key) > 1:
+            refused.append((project.main, "shares its folder with another listed project"))
+        else:
+            clean.append(project)
+    return clean, left_out, refused
 
 
 # ---- one renewal -------------------------------------------------------------
@@ -660,6 +729,7 @@ def process(project: Project, deps: Deps, mode: str) -> tuple[str, str]:
         return "idle", "never started"
     folder.mkdir(parents=True, exist_ok=True)
     with Lock(folder, deps.lock_wait):
+        remove_leftovers(folder)
         state = read_state(folder)
         before = dict(state)
         now = deps.now()
@@ -667,18 +737,22 @@ def process(project: Project, deps: Deps, mode: str) -> tuple[str, str]:
             state["in_use_until"] = now + USE_SECONDS
         try:
             if state["in_use_until"] <= now:
-                held = hosts_token(folder)
-                if held is not None and held != EXPIRED or (held is None and (folder / HOSTS_NAME).exists()):
+                # not in use: a token line must still stand, and it must say expired
+                if hosts_token(folder) == EXPIRED:
+                    return "idle", "not in use"
+                try:
                     put_hosts(folder, EXPIRED, deps)
-                    kind, words = "expired", "no longer in use, expired written"
-                else:
-                    kind, words = "idle", "not in use"
+                except Failure as exc:
+                    state["last_error"] = scrub(str(exc), limit=400)
+                    return "failed", state["last_error"]
                 state["expires_at"] = None
                 state["last_error"] = ""
-                return kind, words
+                return "expired", "no longer in use, expired written"
             left = None if state["expires_at"] is None else state["expires_at"] - now
             held = hosts_token(folder)
-            if mode == "due" and left is not None and left >= DUE_SECONDS and held not in (None, EXPIRED):
+            same_repository = state["repository"] == project.repository
+            if (mode == "due" and left is not None and left >= DUE_SECONDS and same_repository
+                    and held not in (None, EXPIRED)):
                 return "fresh", f"{_minutes(left)} min left"
             known: list = []
             try:
@@ -692,6 +766,7 @@ def process(project: Project, deps: Deps, mode: str) -> tuple[str, str]:
                     state["last_error"] = scrub(f"{state['last_error']}; {again}", *known, limit=400)
                 return "failed", state["last_error"]
             state["expires_at"] = expires
+            state["repository"] = project.repository
             state["last_error"] = ""
             return "renewed", f"token good for {_minutes(expires - now)} min"
         except (Failure, LockBusy):
@@ -703,7 +778,7 @@ def process(project: Project, deps: Deps, mode: str) -> tuple[str, str]:
             return "failed", state["last_error"]
         finally:
             if state != before:
-                write_state(folder, state)
+                write_state(folder, state, deps)
 
 
 # ---- the actions -------------------------------------------------------------
@@ -738,6 +813,10 @@ def do_store(args, deps: Deps) -> int:
 def do_one(args, deps: Deps, mode: str) -> int:
     project = one_project(args.project, deps)
     kind, words = process(project, deps, mode)
+    if mode == "force" and kind in ("idle", "expired"):
+        # it made no token: the project is not in use, and `start` is what marks it
+        print(f"{project.main}: {kind}, {words}; no token was made, run start to use the project again")
+        return EXIT_FAIL
     print(f"{project.main}: {kind}, {words}")
     return EXIT_FAIL if kind == "failed" else EXIT_OK
 
@@ -758,6 +837,8 @@ def do_due(deps: Deps) -> int:
             continue
         except Failure as exc:
             kind, words = "failed", scrub(str(exc))
+        except OSError as exc:
+            kind, words = "failed", f"the file system refused ({type(exc).__name__})"
         counts[kind] += 1
         if kind in ("renewed", "expired", "failed"):
             print(f"{project.main}: {kind}, {words}")
@@ -765,9 +846,9 @@ def do_due(deps: Deps) -> int:
     print(f"renew --due: {summary or 'nothing to do'}")
     if left_out:
         print(f"{left_out} project{'s' if left_out != 1 else ''} left out (no builderToken)")
-    if busy:
-        return EXIT_LOCK
-    return EXIT_FAIL if counts["failed"] else EXIT_OK
+    if counts["failed"]:
+        return EXIT_FAIL  # a failure is never hidden by another project's busy lock
+    return EXIT_LOCK if busy else EXIT_OK
 
 
 def do_status(deps: Deps) -> int:
@@ -838,7 +919,13 @@ def main(argv=None, deps: Deps | None = None) -> int:
     except Failure as exc:
         print(f"failed: {scrub(str(exc))}", file=sys.stderr)
         return EXIT_FAIL
+    except OSError as exc:
+        print(f"failed: the file system refused ({type(exc).__name__})", file=sys.stderr)
+        return EXIT_FAIL
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        with contextlib.suppress(AttributeError, ValueError):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

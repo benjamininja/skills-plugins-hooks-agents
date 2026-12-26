@@ -577,8 +577,11 @@ project's `.claude/dispatch.json`, which the owner writes:
 The project's main checkout must also be on the owner's list of projects
 (see [The owner's list of projects](#the-owners-list-of-projects)); a listed
 project without `builderToken` is left out and counted. The script refuses a
-`folder` that is not a full path, that lies inside a git repository, or that
-is `gh`'s own config folder.
+`folder` that is not a full path, that lies inside a git repository, that is
+`gh`'s own default config folder, that holds a `hosts.yml` whose user is not
+`x-access-token` (a login of the owner's, not this script's), or that another
+listed project names too. It does not read `GH_CONFIG_DIR`: the builders'
+settings point that variable at this very folder.
 
 **What it writes.** In `folder`: `hosts.yml` (what `gh` reads, with the user
 `x-access-token`), `app-token-state.json` (the in-use time, the token's
@@ -588,7 +591,11 @@ is written beside it and put in place in one step (tried again for about 5
 seconds when Windows refuses because `gh` has the old file open), and when a
 token can't be had the old file stays, or `expired` is written. One run at a
 time per folder: a second waits a few seconds, then ends with exit code 75;
-a lock older than 5 minutes is taken as a crashed run's.
+a lock older than 5 minutes is taken as a crashed run's. A project not in use
+always has `expired` in its `hosts.yml`, also when the file was missing.
+`renew <project>` on a project not in use makes no token and ends with 1: run
+`start`. A token may be about 520 characters (the form `ghs_<app id>_<JWT>`);
+the script assumes no length.
 
 **What the token may do.** It is made for the one repository and for contents,
 pull requests and issues write; checks, commit statuses and actions read;

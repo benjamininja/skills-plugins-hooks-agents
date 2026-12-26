@@ -164,7 +164,7 @@ class FakeStore:
 
     def read(self, name):
         if name not in self.data:
-            raise app_token.StoreError(f"no entry named {name}")
+            raise app_token.StoreMissing(f"no entry named {name}")
         return self.data[name]
 
     def write(self, name, blob):
@@ -176,6 +176,8 @@ class FakeGitHub:
 
     def __init__(self, key, clock):
         self.key, self.clock = key, clock
+        self.repo = REPO
+        self.long_tokens = False
         self.fail = None
         self.delay = 0.0
         self.calls = []
@@ -184,6 +186,17 @@ class FakeGitHub:
         self.mutex = threading.Lock()
         self.active = 0
         self.overlap = False
+
+    def make_token(self):
+        """A token: the old short form, or the new `ghs_<app id>_<JWT>` form of about 520 characters."""
+        if self.long_tokens:
+            part = lambda: secrets.token_urlsafe(130)[:170].replace("-", "a").replace("_", "b")  # noqa: E731
+            token = f"ghs_{APP_ID}_{part()}.{part()}.{part()}"
+        else:
+            token = "ghs_" + secrets.token_hex(18)
+        with self.mutex:
+            self.tokens.append(token)
+        return token
 
     def __call__(self, method, url, headers, body, timeout):
         assert url.startswith("https://api.github.com/")
@@ -206,7 +219,7 @@ class FakeGitHub:
             if self.fail == "timeout":
                 raise TimeoutError("timed out")
             if method == "GET":
-                assert path == f"/repos/{REPO}/installation"
+                assert path == f"/repos/{self.repo}/installation"
                 if self.fail == "no_install":
                     return 404, json.dumps({"message": f"Not Found {echo}"}).encode()
                 if self.fail == "not_json":
@@ -215,13 +228,13 @@ class FakeGitHub:
             assert path == f"/app/installations/{INSTALL_ID}/access_tokens"
             if self.fail == "refused":
                 return 403, json.dumps({"message": echo}).encode()
+            if self.fail == "refused_long":
+                return 403, json.dumps({"message": f"Bad credentials {self.make_token()} and more"}).encode()
             if self.fail == "not_json_token":
                 return 201, b"not json at all"
             if self.fail == "bad_token":
                 return 201, json.dumps({"token": "ghs_ok\nevil: yes", "expires_at": self.clock.iso(3600)}).encode()
-            token = "ghs_" + secrets.token_hex(18)
-            with self.mutex:
-                self.tokens.append(token)
+            token = self.make_token()
             return 201, json.dumps({"token": token, "expires_at": self.clock.iso(3600)}).encode()
         finally:
             with self.mutex:
@@ -378,9 +391,9 @@ def break_it(env, mode):
         env.gh.fail = mode
 
 
-MODES = ["no_key", "no_id", "bad_key", "no_install", "refused", "timeout", "not_json",
+MODES = ["no_key", "no_id", "bad_key", "no_install", "refused", "refused_long", "timeout", "not_json",
          "not_json_token", "bad_token"]
-WORDS = {"no_install": "404", "refused": "403"}
+WORDS = {"no_install": "404", "refused": "403", "refused_long": "403"}
 
 
 @pytest.mark.parametrize("old", [True, False])
@@ -412,7 +425,8 @@ def test_after_each_failure_hosts_yml_still_has_a_token_line(env, capsys, mode, 
 
 def test_a_file_without_a_token_line_gets_expired_after_a_failure(env, capsys):
     env.token_dir.mkdir(parents=True)
-    (env.token_dir / "hosts.yml").write_text("github.com:\n    git_protocol: https\n", encoding="utf-8")
+    (env.token_dir / "hosts.yml").write_text(
+        "github.com:\n    user: x-access-token\n    git_protocol: https\n", encoding="utf-8")
     env.gh.fail = "refused"
     code, out = run(env, capsys, "start", str(env.main))
     assert code == 1
@@ -518,9 +532,10 @@ def test_renew_one_project_not_in_use_writes_expired(env, capsys):
     env.clock.advance(13 * 3600)
     before = len(env.gh.calls)
     code, out = run(env, capsys, "renew", str(env.main))
-    assert code == 0
+    assert code == 1  # it got no token, so it does not say done
     assert len(env.gh.calls) == before
     assert EXPIRED_RE.search(hosts(env))
+    assert "start" in out
 
 
 def test_status_says_in_use_minutes_left_and_last_error(env, capsys):
@@ -692,6 +707,235 @@ def test_the_lock_is_released_after_a_failure(env, capsys):
     env.gh.fail = "refused"
     run(env, capsys, "start", str(env.main))
     assert not (env.token_dir / "app-token.lock").exists()
+
+
+# ---- the review's findings (PR 509, first round) -----------------------------
+
+
+def add_project(env, name, folder, repository=REPO):
+    main = env.tmp / name
+    (main / ".claude").mkdir(parents=True)
+    (main / ".claude" / "dispatch.json").write_text(
+        json.dumps({"builderToken": {"repository": repository, "folder": str(folder)}}), encoding="utf-8")
+    listed = json.loads(env.projects.read_text(encoding="utf-8"))["projects"]
+    env.projects.write_text(json.dumps({"projects": listed + [str(main)]}), encoding="utf-8")
+    return main
+
+
+def test_f1_a_token_of_the_new_long_form_is_taken(env, capsys):
+    env.gh.long_tokens = True
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 0
+    token = env.gh.tokens[-1]
+    assert len(token) > 500 and token.count(".") == 2
+    assert token_of(env) == token
+    assert_no_leak(env, out)
+
+
+def test_f1_the_scrub_takes_out_a_long_token_of_the_new_form():
+    part = "A1b2" * 40
+    token = f"ghs_{APP_ID}_{part}.{part}.{part}"
+    clean = app_token.scrub(f"Bad credentials {token} and more", limit=2000)
+    assert "ghs_" not in clean and part[:20] not in clean
+    assert "Bad credentials" in clean and "and more" in clean
+
+
+def test_f2_gh_config_dir_in_the_environment_does_not_make_the_script_refuse(env, capsys, monkeypatch):
+    monkeypatch.setenv("GH_CONFIG_DIR", str(env.token_dir))
+    assert app_token.norm(env.token_dir) not in [app_token.norm(d) for d in app_token.real_gh_dirs()]
+    env.deps.gh_dirs = app_token.real_gh_dirs
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 0
+    assert token_of(env) == env.gh.tokens[-1]
+
+
+def test_f2_a_folder_holding_a_hosts_yml_the_script_did_not_write_is_refused(env, capsys):
+    env.token_dir.mkdir(parents=True)
+    foreign = "github.com:\n    user: someone\n    oauth_token: gho_theowners0loginvalue\n    git_protocol: https\n"
+    (env.token_dir / "hosts.yml").write_text(foreign, encoding="utf-8")
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 2
+    assert "hosts.yml" in out
+    assert hosts(env) == foreign
+    assert env.gh.calls == []
+    code, out = run(env, capsys, "status")
+    assert "refused" in out
+
+
+def test_f2_a_hosts_yml_with_one_foreign_user_among_ours_is_refused(env, capsys):
+    env.token_dir.mkdir(parents=True)
+    mixed = ("github.com:\n    user: x-access-token\n    oauth_token: ghs_x1x1x1x1x1x1x1x1x1x1\n"
+             "other.example:\n    user: someone\n    oauth_token: gho_x\n")
+    (env.token_dir / "hosts.yml").write_text(mixed, encoding="utf-8")
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 2 and hosts(env) == mixed and env.gh.calls == []
+
+
+def test_f3_a_lock_whose_removal_is_refused_a_few_times_is_still_removed(env, capsys, monkeypatch):
+    real_remove = os.remove
+    refused = []
+
+    def flaky(path, *a, **k):
+        if str(path).endswith("app-token.lock") and len(refused) < 3:
+            refused.append(1)
+            raise PermissionError(32, "in use by a waiting run")
+        return real_remove(path, *a, **k)
+
+    monkeypatch.setattr(app_token.os, "remove", flaky)
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 0
+    assert len(refused) == 3
+    assert not (env.token_dir / "app-token.lock").exists()
+
+
+def test_f4_a_folder_that_is_a_file_ends_with_1_and_no_traceback(env, capsys):
+    afile = env.tmp / "afile"
+    afile.write_text("x", encoding="utf-8")
+    set_folder(env, afile)
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 1
+    assert "failed" in out and "Traceback" not in out
+
+
+def test_f4_one_projects_fault_does_not_end_the_loop(env, capsys, monkeypatch):
+    first = add_project(env, "first", env.tmp / "tokens" / "first")
+    second = add_project(env, "second", env.tmp / "tokens" / "second")
+    env.projects.write_text(json.dumps({"projects": [str(first), str(second), str(env.main)]}), encoding="utf-8")
+    for main in (first, second, env.main):
+        run(env, capsys, "start", str(main))
+    env.clock.advance(25 * 60)
+    real_process = app_token.process
+
+    def process(project, deps, mode):
+        if project.main == str(first):
+            raise OSError(5, "a fault of the file system")
+        return real_process(project, deps, mode)
+
+    monkeypatch.setattr(app_token, "process", process)
+    before = len(env.gh.tokens)
+    code, out = run(env, capsys, "renew", "--due")
+    assert code == 1
+    assert len(env.gh.tokens) == before + 2  # the two others were renewed
+    assert "OSError" in out
+
+
+def test_f5_a_folder_without_hosts_yml_gets_expired_when_the_project_is_not_in_use(env, capsys):
+    run(env, capsys, "start", str(env.main))
+    (env.token_dir / "hosts.yml").unlink()
+    env.clock.advance(13 * 3600)
+    code, out = run(env, capsys, "renew", "--due")
+    assert code == 0
+    assert EXPIRED_RE.search(hosts(env))
+
+
+def test_f5_an_empty_quoted_token_is_no_token_line(env, capsys):
+    env.token_dir.mkdir(parents=True)
+    (env.token_dir / "hosts.yml").write_text(
+        'github.com:\n    user: x-access-token\n    oauth_token: ""\n    git_protocol: https\n', encoding="utf-8")
+    env.gh.fail = "refused"
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 1
+    assert EXPIRED_RE.search(hosts(env))
+
+
+def test_f6_two_projects_sharing_one_folder_are_both_refused(env, capsys):
+    add_project(env, "twin", env.token_dir)
+    code, out = run(env, capsys, "renew", "--due")
+    assert code == 1
+    assert out.count("shares its folder") == 2
+    assert env.gh.calls == [] and not env.token_dir.exists()
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 2 and env.gh.calls == []
+
+
+def test_f6_a_changed_repository_is_renewed_at_the_next_due_run(env, capsys):
+    run(env, capsys, "start", str(env.main))
+    (env.main / ".claude" / "dispatch.json").write_text(
+        json.dumps({"builderToken": {"repository": "octo/other", "folder": str(env.token_dir)}}), encoding="utf-8")
+    env.gh.repo = "octo/other"
+    before = len(env.gh.tokens)
+    code, out = run(env, capsys, "renew", "--due")
+    assert code == 0
+    assert len(env.gh.tokens) == before + 1
+    assert env.gh.calls[-1][2]["repositories"] == ["other"]
+
+
+def test_f7_a_store_that_cannot_be_read_is_told_apart_from_a_missing_entry(env, capsys):
+    class Broken(FakeStore):
+        def read(self, name):
+            raise app_token.StoreError("Windows error 5")
+
+    env.deps.store = Broken()
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 1
+    assert "could not be read" in state(env)["last_error"]
+    assert "not in the credential store" not in state(env)["last_error"]
+    del env.store.data[app_token.ENTRY_KEY]
+    env.deps.store = env.store
+    run(env, capsys, "start", str(env.main))
+    assert "not in the credential store" in state(env)["last_error"]
+
+
+def test_f8_a_failure_is_not_hidden_by_a_busy_lock(env, capsys):
+    bad_dir = env.tmp / "tokens" / "bad"
+    bad_dir.mkdir(parents=True)
+    (bad_dir / "hosts.yml").write_text("github.com:\n    user: someone\n    oauth_token: gho_x1\n", encoding="utf-8")
+    bad = add_project(env, "bad", bad_dir)
+    busy_dir = env.tmp / "tokens" / "busy"
+    busy = add_project(env, "busy", busy_dir)
+    busy_dir.mkdir(parents=True)
+    (busy_dir / "app-token.lock").write_text("held", encoding="utf-8")
+    run(env, capsys, "start", str(env.main))
+    env.projects.write_text(json.dumps({"projects": [str(busy), str(bad), str(env.main)]}), encoding="utf-8")
+    # make the busy project "in use" so the run reaches its lock
+    (busy_dir / "app-token-state.json").write_text(
+        json.dumps({"in_use_until": T0 + 3600, "expires_at": None, "last_error": ""}), encoding="utf-8")
+    env.deps.lock_wait = 0.2
+    code, out = run(env, capsys, "renew", "--due")
+    assert code == 1
+    assert "another run holds the lock" in out
+
+
+def test_f9_a_failed_write_of_expired_is_in_the_last_error(env, capsys):
+    run(env, capsys, "start", str(env.main))
+    env.clock.advance(13 * 3600)
+
+    def refuse(src, dst):
+        raise PermissionError(13, "in use")
+
+    env.deps.replace = refuse
+    code, out = run(env, capsys, "renew", "--due")
+    assert code == 1
+    assert "in use" in state(env)["last_error"]
+    assert token_of(env) != "expired"
+    code, status = run(env, capsys, "status")
+    assert "in use" in status.split("last error:")[1]
+
+
+def test_f10_the_state_file_is_put_in_place_again_when_windows_refuses(env, capsys, monkeypatch):
+    real_replace = os.replace
+    refused = []
+
+    def flaky(src, dst):
+        if str(dst).endswith("app-token-state.json") and len(refused) < 2:
+            refused.append(1)
+            raise PermissionError(13, "in use")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(app_token.os, "replace", flaky)
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 0 and len(refused) == 2
+    assert state(env)["in_use_until"] == T0 + 12 * 3600
+
+
+def test_f11_a_temp_file_left_by_a_killed_run_is_removed_at_the_next_run(env, capsys):
+    env.token_dir.mkdir(parents=True)
+    left = [env.token_dir / "hosts.yml.abc123.tmp", env.token_dir / "app-token-state.json.def456.tmp"]
+    for f in left:
+        f.write_text("ghs_leftbehindtokenvalue123456", encoding="utf-8")
+    code, out = run(env, capsys, "start", str(env.main))
+    assert code == 0
+    assert not any(f.exists() for f in left)
 
 
 # ---- store -------------------------------------------------------------------
