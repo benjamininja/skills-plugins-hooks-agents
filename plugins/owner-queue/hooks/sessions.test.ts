@@ -965,3 +965,127 @@ test('#455: End of Day still writes only its time, and a request of that shape i
   expect(w.sent[0]).not.toContain('for a clear')
   await ui.unmount()
 })
+
+// ---- F1 of the review of PR #470: a moved start line is used, and so not fresh ----
+
+const MOVED = 'Act as the central-planner. State branch: state/central-planner.'
+
+/**
+ * An earlier session with a start line, then a session with no record that types
+ * `/owner role planner` and takes it over. The moved line is used, and its file
+ * time is still at or after the new record's `turnStart` of 0: before that
+ * session's next turn, `isFresh` and `isUsed` are both true.
+ */
+const takeOver = async ($: Engine, w: ReturnType<typeof world>) => {
+  await enroll($)
+  w.files.set(w.lineOf('planner-1'), { text: MOVED, mtime: w.time.now() })
+  await read($)
+  await w.time.advance(1000)
+  w.ids.now = 'hand-2'
+  await $.command.run({ command: 'owner', args: 'role planner' })
+  expect(w.files.get(w.lineOf('hand-2'))?.text).toBe(MOVED)
+  expect(w.record('hand-2')?.movedAt).toBeDefined()
+}
+
+test('F1: Prepare after a claim that took over a start line writes the request, and the toast says asked', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /Start line .*: used/ })).toBeDefined()
+
+  await w.time.advance(1000)
+  await ui.press({ key: 'prepare:hand-2' })
+  expect(request(w, 'hand-2')?.why).toBe('prepare')
+  expect(w.toasts.some(one => one.includes('Prepare: asked') && one.includes('prepare for a clear'))).toBe(true)
+  expect(w.toasts.some(one => one.includes('fresh start line'))).toBe(false)
+  await ui.unmount()
+})
+
+test('F1: tend takes the request after such a claim and sends the prep, never marks it answered with none', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  await w.time.advance(1000)
+  // The request as Prepare writes it, so this test stands on tend alone.
+  const at = w.time.now()
+  w.files.set(`${w.root()}/requests/hand-2.json`, {
+    text: JSON.stringify({ at, why: 'prepare' }),
+    mtime: at,
+  })
+  await read($)
+
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('prepare now')
+  expect(w.sent[0]).toContain('for a clear')
+  expect(w.record('hand-2')?.ran).toBe(at)
+  await read($)
+  expect(w.sent).toHaveLength(1)
+})
+
+test('F1: End of Day counts such a session as asked, not as having a fresh start line, and the prep goes', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  await read($)
+  const ui = await mount($)
+  await w.time.advance(1000)
+  await ui.press({ key: 'end-of-day' })
+
+  expect(w.toasts.some(one => one.startsWith('End of Day: asked 1; 0 had a fresh start line'))).toBe(true)
+  expect(Object.keys(request(w, 'hand-2') ?? {})).toEqual(['at'])
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('End of Day, asked by the owner')
+  await ui.unmount()
+})
+
+test('F1: the due mark shows for such a session once its own condition holds, and not before', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  await measure($, 299999)
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /Start line .*: used/ })).toBeDefined()
+  expect(await ui.find({ text: /Due to prepare/ })).toBe(undefined)
+
+  await measure($, 300000)
+  await ui.press({ key: 'refresh' })
+  expect(await ui.find({ text: /Due to prepare: context 300,000 tokens or more/ })).toBeDefined()
+  await ui.unmount()
+  expect(w.sent).toHaveLength(0)
+})
+
+test('F1: a start line the session writes itself after the claim is fresh again: no mark, Prepare sends nothing', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  await measure($, 400000)
+  await w.time.advance(1000)
+  w.files.set(w.lineOf('hand-2'), { text: `${MOVED} Written again.`, mtime: w.time.now() })
+  await read($)
+  const ui = await mount($)
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /Start line .*: fresh/ })).toBeDefined()
+  expect(await ui.find({ text: /Due to prepare/ })).toBe(undefined)
+
+  await ui.press({ key: 'prepare:hand-2' })
+  expect(request(w, 'hand-2')).toBe(undefined)
+  expect(w.toasts.some(one => one.includes('fresh start line') && one.includes('nothing was sent'))).toBe(true)
+  expect(w.sent).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('F1, guard: the idle trigger sends nothing new in that state; it works as it did', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  // A turn at the very time of the claim keeps the moved line at or after
+  // `turnStart`: used and fresh, with a turn end 45 minutes old.
+  await start($, 't1')
+  await end($, 't1')
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+  await w.time.advance(50 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+  expect([...w.files.keys()].filter(path => path.includes('/requests/'))).toEqual([])
+})
