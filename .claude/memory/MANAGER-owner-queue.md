@@ -34,56 +34,57 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:32 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+2026-12-26, 14:45 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
 **tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
 **Role in the mod:** held, given by the planner's sent start line (issues/443
 issuecomment-8095256268).
 
-`main` stands at `7309444` (PR #492, by the docs manager); both checkouts stood at `d899988`
-at 14:23 UTC.
+`main` stands at `c1f8316` (PR #491, mod 0.21.0); its tests were still running at this save.
+Both checkouts stand at `7309444`: a pull is owed, by the general manager.
 
 ### Next
 
-The order is the one in #407's body, as the planner wrote it on 2026-12-26.
+The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
-1. **#343, PR #491:** the review at `7593c04` found one blocking point, F1 (pull/491
-   issuecomment-8095308213). The builder has it and answers once. Next action: a fresh
-   reviewer re-checks F1 only, at the new head; hygiene and `tools/reproof.py` again; then
-   Ben's merge word by button. The merge does not wait for the rename probe. After the
-   merge, one ticket (`Tier: unset`) for the advisories worth later work: F2 and F3.
-2. **#443:** the live check of the role passed and is posted. Open for one line: a
+1. **Read `main`'s tests at `c1f8316`.** Red is a revert PR and an Action for Ben.
+2. **After the general manager's pull:** close out `t343-answer-guards` (`closeout.py`, dry
+   run, then `--apply`). The rename probe has run and is posted, so nothing in that folder
+   is needed.
+3. **#474** (low, not held, brief in the body, Ben's go in issues/474
+   issuecomment-8095444943): dispatch it once the main checkout stands at `c1f8316` or
+   later. Before its merge question the planner measures the PR's head.
+4. **#443:** the live check of the role passed and is posted. Open for one line: a
    `Session:` line re-keyed at a reset with an open queue entry. Look at the next reset,
    then close.
-3. **After #491's merge:** one line to the general manager, which alone pulls and sweeps
-   (`references/lanes.md`); then this manager closes out its own builder, but
-   only once the probe under Waiting has run: its script lies in that builder's folder.
-4. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
-   issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
-5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+5. **#438 with #334 and #448,** one brief (all held). F3 of #334 moved to #474. The rulings
+   on #438 are in issues/438 issuecomment-8037457489.
+6. **#234** (medium).
+7. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-6. **#262's half in the mod** (held) stood before item 5. Nothing of it is built until the
-   record on #405 stands; then it closes or gets a new scope (issues/262
-   issuecomment-8041200108).
-7. Not ordered by the planner: #147, #202, #226, #234. #474 (the heavy read, held) is
-   planned with Ben first; its plan may take #344 and part of #334 along.
+8. **#202 and #147:** in a quiet moment, look whether each still happens (a second
+   project's group drawn; a typed comment written before Submit). What does not happen any
+   more closes with that finding.
+9. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
+   on #405 stands (issues/262 issuecomment-8041200108).
 
 ### Waiting
 
-- On Ben: the Action "Run the rename probe for the queue command (#343)", `Session:`
-  8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, in the queue, looked at 14:32 UTC. When it is ticked: read `rename-probe.txt` beside
-  the script, post it on #343, and ask the planner whether a retry is needed (issues/343
-  issuecomment-8095175952).
-- On the planner: the order of item 7; a tier for #485 (the general manager's files).
+- On the general manager: the pull of both checkouts (the line is on PR #491). It was
+  prepared for its clear at 14:32 UTC, so its reset by the planner comes first; the planner
+  was told at 14:44 UTC.
+- On the planner: whether the queue command gets a short retry at a refused rename (issues/343
+  issuecomment-8095464561); a tier and a place for #494 (what PR #491's review left).
+- On Ben: nothing. No entry of this session is open but the ticked probe entry, which the
+  general manager removes.
 
 ### In flight
 
-- **`t343-answer-guards`**, #343, medium, session
-  d712c664-4c69-433b-afcf-3588547d7047, branch `worktree-t343-answer-guards`, base
-  `d899988`, `venv: no`, not heavy, no profile. PR #491. It has the review
-  and answers F1. It alone writes `register.tsx`.
+- **`t343-answer-guards`**, #343, session d712c664-4c69-433b-afcf-3588547d7047, branch
+  `worktree-t343-answer-guards`: PR #491 is merged, it has no work left and waits for its
+  closeout. No other builder runs.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -121,6 +122,10 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: PR #491 merged at `1f537f9` as `c1f8316` (pull/491
+  issuecomment-8095556959).
+- 2026-12-26, Ben by button in the planner's chat: #474 is built (issues/474
+  issuecomment-8095444943).
 - 2026-12-26, Ben by button in the planner's chat: #343 covers submitted answers only
   (issues/343 issuecomment-8094623597).
 - 2026-12-26, Ben by button here: PR #483 merged at `0579224` as `129c7e4` (pull/483
@@ -156,6 +161,8 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
   `EnterWorktree` with that worktree's path. A worktree made by
   `git worktree add` alone is refused. While inside it, git in the main
   checkout or another worktree is refused: `ExitWorktree` with keep first.
+- `ExitWorktree` goes back to the folder the session was in before, a builder's too. Be
+  in the main checkout before `EnterWorktree`.
 - A command that must run inside a builder's worktree goes in a subshell,
   `( cd <worktree> && ... )`. A plain `cd` moves the whole session there.
 - The lane's files: `plugins/owner-queue/` and its tests. Every other
