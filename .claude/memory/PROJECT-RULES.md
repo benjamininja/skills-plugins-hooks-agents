@@ -57,6 +57,11 @@ Every ticket carries a `Tier:` line at the top of its body and the matching
 `tier:` label (`tier:haiku`, `tier:low`, `tier:medium`, `tier:high`,
 `tier:none`, or `tier:unset` until the planner sets one).
 
+A ticket whose detail stands in a draft advisory says so. The ticket, the
+commits and the PR body describe a class without an input. The manager gives
+the builder the section by message. The tests may hold the inputs, and the
+branch is pushed only when they pass.
+
 **The work standard** ([docs/work-standard.md](../../docs/work-standard.md))
 holds here. The board is number 4 of `benjamininja`, written as `ticket.md`
 of `session-rules` says.
