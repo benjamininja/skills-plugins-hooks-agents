@@ -10,17 +10,19 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, about 13:50 UTC, the prep at 300K.
+Last state-back: 2026-12-26, about 14:00 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, about 13:50 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
+2026-12-26, about 14:00 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear
 during the day. Compacts since the last clear: 0. The general and the queue manager were reset at about 12:52 UTC, the
-docs manager started at about 13:25 UTC; all three are at work, so the next start resets one only if it says it is
-prepared.
+docs manager started at about 13:25 UTC. **To reset at the next start, first: tools-builder-manager,** prepared at
+`aa5a153` with work. It was not reset by this session: it had a question open to Ben. What reached it after its push
+is on the tickets: PR #480's answer (pull/480 issuecomment-8094150895), the docs lane (#487 issuecomment-8094169172),
+dynasty's lock (#212 issuecomment-8094172215). The other two are at work.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
