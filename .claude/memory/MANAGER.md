@@ -20,8 +20,8 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 146 lines and about 7,700 bytes (budget 300 / 18,000).
 
-`origin/main` is at `129c7e4` (PR #483), its CI is green, and both checkouts are
-there. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `d899988` (PR #480); CI on `main` was running
+there at this save. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -33,29 +33,25 @@ the queue file, the pulls and every other ticket.
 `lane:owner-queue` belongs to **tools-owner-queue-manager**, and this manager
 never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
-or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
-rule text comes with #401).
+or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #480** (the planner's rule text, #401), label `waits:planner`: F1 is closed at
-   `bc55b72` and hygiene passed (pull/480 issuecomment-8094296688). The planner takes
-   `main` in, since #483 changed `docs/adr/README.md` too. Then: Green and hygiene at
-   the new head, and Ben's word. Closeout: worktree `lanes-401`.
-2. **PR #484** (#464 and #461, medium) at `a59eddb`: the planner ruled on F1 (pull/484
+1. **PR #484** (#464 and #461, medium) at `a59eddb`: the planner ruled on F1 (pull/484
    issuecomment-8094087276), and the builder has the ruling and is in its answer round.
    The detail stands only in the draft advisory that #464 names. The
    manager's one run for the ruling is done and written there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
    the new head (how: issuecomment-8094114388), and Ben's word; the question tells him
    in general words that the hook now refuses more.
-3. **PR of #488** (low, in flight): one full review at effort low, the re-proof, and Ben's
-   word (it changes `plugins/`). It shares the plugin's README and version with #480.
-4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+2. **PR of #488** (low, in flight): one full review at effort low, the re-proof, and Ben's
+   word (it changes `plugins/`). PR #480 took 0.9.25, so it takes
+   `main` in at 0.9.26.
+3. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-5. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
+4. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
-6. **#400** closes when a builder past 300K has got its text: the fix is live since
+5. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -77,7 +73,7 @@ rule text comes with #401).
   dispatched 2026-12-26 from `129c7e4` without Ben's word (#300).
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #476: none loose.
+manager is running. The last sweep was after PR #480: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
@@ -120,6 +116,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #480 merged at `d899988`, on Ben's word by button here
+  (pull/480 issuecomment-8094471846).
 - 2026-12-26: #203 closed, both runs proven (issues/203 issuecomment-8094200797).
 - 2026-12-26: PR #476 merged at `dead05c`, on Ben's word by button here
   (pull/476 issuecomment-8094079595).
