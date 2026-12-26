@@ -1371,3 +1371,61 @@ def test_a_role_line_in_the_head_wins_over_long_matching_lines_past_it(env):
     assert env.transcript.stat().st_size > 1_048_576
     text, _ = context_of(env.run())
     assert "prepare for a clear" in text
+
+
+# A role session opened by its planner: the first message holds Task: and the start line (#496)
+
+APP_FIRST = "Notes of the app.\n\nBackground text of the planner.\n\nTask:\n" + ROLE_START + "\nMore text."
+
+
+def test_a_first_message_with_task_and_the_start_line_counts(env):
+    write_transcript(env.transcript, user_line(APP_FIRST), at(300_000))
+    text, _ = context_of(env.run())
+    assert "has not compacted since its last clear" in text
+    assert "300000 tokens" in text
+
+
+def test_the_task_pair_in_a_first_text_block_counts(env):
+    first = j({"isSidechain": False, "type": "user", "message": {
+        "role": "user", "content": [{"type": "text", "text": APP_FIRST}]}})
+    write_transcript(env.transcript, first, at(300_000))
+    assert "300000 tokens" in context_of(env.run())[0]
+
+
+def test_the_task_pair_in_a_second_user_message_does_not_count(env):
+    write_transcript(env.transcript, user_line(BUILDER_START), user_line(APP_FIRST), at(385_000))
+    assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_the_task_pair_in_a_tool_result_does_not_count(env):
+    write_transcript(env.transcript, user_line(BUILDER_START), tool_result_line(APP_FIRST), at(385_000))
+    assert_silent(env.run())
+
+
+def test_the_task_pair_in_a_session_with_the_builder_record_stays_a_builder(env):
+    write_transcript(env.transcript, AGENT_RECORD, user_line(APP_FIRST), at(315_000))
+    text, _ = context_of(env.run())
+    assert "builder" in text and "prepare for a clear" not in text
+
+
+def test_a_long_first_message_in_a_long_transcript_is_found_in_time(env):
+    long_first = "Background text of the planner. " * 3750 + "\n\nTask:\n" + ROLE_START
+    assert len(long_first) > 118_000
+    for first in (long_first, long_first.replace("Task:\n", "Task: ")):
+        write_transcript(env.transcript, user_line(first), *([PAD_LINE] * 1300), at(LIMIT))
+        assert env.transcript.stat().st_size > 1_048_576
+        start = time.monotonic()
+        result = env.run()
+        assert time.monotonic() - start < 3
+        if first is long_first:
+            assert "prepare for a clear" in context_of(result)[0]
+        else:
+            assert_silent(result)
+
+
+def test_a_task_line_not_followed_at_once_by_the_start_line_does_not_count(env):
+    for first in ("Task:\n\n" + ROLE_START, "Task: " + ROLE_START, "Do the Task:\nplease " + ROLE_START):
+        write_transcript(env.transcript, user_line(first), at(385_000))
+        assert_silent(env.run())
+    assert env.marks() == []

@@ -41,7 +41,16 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   // A store key, or every key a pattern matches, that cannot be read; a path
   // part whose read, or whose write, is refused (a lock on Windows).
   // `once` is a path part whose first read alone fails (a record read while its own session rewrites it).
-  const faults: { key?: string; keys?: RegExp; read?: string; once?: string; write?: string; list?: boolean } = {}
+  // `cut` is a path part whose first read alone comes back cut, and not as an error.
+  const faults: {
+    key?: string
+    keys?: RegExp
+    read?: string
+    once?: string
+    cut?: string
+    write?: string
+    list?: boolean
+  } = {}
   const time = mock.clock(on, { now: NOW })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => {
@@ -93,6 +102,11 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
     if (faults.once !== undefined && slash(e.path).includes(faults.once)) {
       faults.once = undefined
       throw new Error('EBUSY')
+    }
+    if (faults.cut !== undefined && slash(e.path).includes(faults.cut)) {
+      faults.cut = undefined
+
+      return { value: '{"id": "old-1", "ro' }
     }
     const record = named(e.path, 'sessions')
     const line = named(e.path, 'start-lines')
@@ -1398,5 +1412,210 @@ test('#443: an id that changed at a clear inside one process claims once, and a 
   await received($, FRAME(MANAGER))
   await settled($, FRAME(MANAGER))
   expect(w.saved('new-1')).toBe(once)
+})
+
+// #438: a claim that could not read every session record says so.
+
+test('#438: a claim whose listing of the records fails says that the take-over stopped, and names the session records', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', {})
+  w.faults.list = true
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('stopped part way')
+  expect(text).toContain('not moved: the session records')
+  expect(w.record('new-1')?.kind).toBe('manager')
+})
+
+test('#438: a claim that meets a cut record names its id, and still takes over the others', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', {})
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('stopped part way')
+  expect(text).toContain('not moved: the record of c-1.')
+  expect(text).not.toContain('the session records')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('new-1'))
+})
+
+test('#438: each cut record is named, and a sent start line is refused as before', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  w.records.set('c-2.json', '')
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  expect(await settled($, FRAME(MANAGER))).toContain('could not be read')
+
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('not moved: the record of c-1; the record of c-2.')
+})
+
+test('#438: a record that is cut once and whole at the next read is taken over, and nothing is said, for a typed start line too', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
+  w.faults.cut = 'sessions/old-1.json'
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(w.record('new-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('new-1'))
+  expect(text).not.toContain('stopped part way')
+  expect(text).not.toContain('not moved')
+  expect(w.toasts.filter(one => one.includes('stopped part way'))).toHaveLength(0)
+})
+
+test('#438: a cut record beside one with no state branch: the line about the record left alone is sent', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('left alone the manager record of old-1')
+  expect(text).toContain("until the queue's manager re-keys them")
+  expect(text).toContain('not moved: the record of c-1')
+})
+
+// #438: the cases of `rekeyed` that went with rekey.test.ts (deleted in 6491d6b), each through a claim.
+
+const GIVEN = '(b) no | pane, 2026-11-08 11:00:00, session session-9'
+const NOTE = 'keep - Session: old-1 as it is | pane, 2026-11-08 11:05:00'
+const FENCE = '```'
+
+/** A claim by new-1 of the manager role, from old-1, over this queue text. */
+async function rekeyClaim(
+  on: On,
+  $: Engine,
+  text: string,
+  fault?: (w: ReturnType<typeof world>) => void,
+) {
+  const w = world(on, new Map([[OWN, text]]))
+  w.other('old-1', {})
+  fault?.(w)
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+
+  return w
+}
+
+test('#438 rekeyed: an Answer line and a Note line stay as they were', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Who merges
+- Options: (a) yes; (b) no
+- Session: old-1 (planner)
+- Answer: ${GIVEN}
+- Note: ${NOTE}
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(text.replace('- Session: old-1 (planner)', '- Session: new-1 (planner)'))
+  expect(w.files.get(OWN)).toContain(`- Answer: ${GIVEN}\n`)
+  expect(w.files.get(OWN)).toContain(`- Note: ${NOTE}\n`)
+})
+
+test('#438 rekeyed: an entry that names a third id is left alone', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Who merges
+- Session: old-1
+
+### [ ] Third party
+- Options: (a) yes; (b) no
+- Session: session-3
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(text.replace('- Session: old-1', '- Session: new-1'))
+  expect(w.files.get(OWN)).toContain('### [ ] Third party\n- Options: (a) yes; (b) no\n- Session: session-3\n')
+})
+
+test('#438 rekeyed: an entry is judged by its first Session line, and counted once', async ($, on) => {
+  const w = await rekeyClaim(
+    on,
+    $,
+    `## Decisions
+
+### [ ] Two lines
+- Session: old-1
+- Session: old-1 (again)
+
+### [ ] Third id first
+- Session: session-3
+- Session: old-1
+`,
+  )
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Two lines
+- Session: new-1
+- Session: new-1 (again)
+
+### [ ] Third id first
+- Session: session-3
+- Session: old-1
+`)
+  expect(w.toasts).toContain("Re-keyed 1 entry to this session's id")
+})
+
+test('#438 rekeyed: a Session field is read as the parser reads it: a space before the colon, the id on the next line, marks', async ($, on) => {
+  const w = await rekeyClaim(
+    on,
+    $,
+    `## Decisions
+
+### [ ] Space before the colon
+- Session : old-1
+
+### [ ] Id on the next line
+- Session:
+  old-1 (planner)
+
+### [ ] Marked
+* **Session:** old-1
+`,
+  )
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Space before the colon
+- Session : new-1
+
+### [ ] Id on the next line
+- Session:
+  new-1 (planner)
+
+### [ ] Marked
+* **Session:** new-1
+`)
+  expect(w.toasts).toContain("Re-keyed 3 entries to this session's id")
+})
+
+test('#438 rekeyed: a block straight after a bare Session line names no id, as the parser reads it (F7 of #121)', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Block after the field
+- Session:
+${FENCE}
+example
+${FENCE}
+old-1
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(text)
+  expect(w.toasts.filter(one => one.startsWith('Re-keyed'))).toHaveLength(0)
+})
+
+test('#438 rekeyed: a failed write of a queue file says that the take-over stopped, once', async ($, on) => {
+  const text = queue('old-1')
+  const w = await rekeyClaim(on, $, text, one => void (one.faults.write = 'NEEDS-OWNER.md'))
+  expect(w.files.get(OWN)).toBe(text)
+  expect(w.toasts.filter(one => one.includes('stopped part way'))).toHaveLength(1)
+  expect(w.toasts.filter(one => one.startsWith('Re-keyed'))).toHaveLength(0)
+  expect(w.record('old-1')?.state).toBe('idle')
+  const first = await settled($, 'go on', 'user')
+  expect(first.split('stopped part way')).toHaveLength(2)
+  expect(await settled($, 'go on', 'user')).toBe('')
 })
 

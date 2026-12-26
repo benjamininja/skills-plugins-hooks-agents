@@ -538,12 +538,10 @@ def test_f1_check2_a_plain_command_is_still_reported(tmp_path):
     assert kinds(found, 2) == [("FAULT", "allow", "Bash(cd build)", "allow: Bash(cd *)")]
 
 
-def test_f1_check2_a_deny_still_covers_a_compound_allow(tmp_path):
-    _, found = lint(tmp_path, allow=["Bash(cd build && make)", "Bash(find . -delete)"],
-                    deny=["Bash(cd *)", "Bash(find *)"])
+def test_f1_check2_a_deny_still_covers_a_find_allow(tmp_path):
+    _, found = lint(tmp_path, allow=["Bash(find . -delete)"], deny=["Bash(find *)"])
 
-    assert kinds(found, 2) == [("FAULT", "allow", "Bash(cd build && make)", "deny: Bash(cd *)"),
-                               ("FAULT", "allow", "Bash(find . -delete)", "deny: Bash(find *)")]
+    assert kinds(found, 2) == [("FAULT", "allow", "Bash(find . -delete)", "deny: Bash(find *)")]
 
 
 def test_f2_a_profiles_ask_list_is_not_read(tmp_path):
@@ -578,7 +576,8 @@ def test_a_rule_with_many_stars_cannot_make_the_matcher_run_long(tmp_path):
     done = subprocess.run([sys.executable, "-I", str(SCRIPT), str(path)],
                           capture_output=True, text=True, encoding="utf-8", timeout=30)
 
-    assert done.returncode == 0 and done.stdout == ""
+    assert done.returncode == 0  # the star-first rule is a check 4 NOTE; no shadow is reported
+    assert [line.split("\t")[3] for line in done.stdout.splitlines()] == ["check 4"]
 
 
 def test_a_nul_in_a_rule_is_never_judged(tmp_path):
@@ -640,8 +639,12 @@ def test_the_templates_give_only_the_notes_the_planner_expected():
     found = findings(run_templates())
 
     assert found, "the templates are expected to carry NOTEs"
-    for sev, _, lst, check, rule, _ in found:
-        assert sev == "NOTE" and lst == "deny"
+    for sev, file, lst, check, rule, _ in found:
+        assert sev == "NOTE"
+        if check == "check 4":  # the five PowerShell rules of the managers' template (#192)
+            assert (file, lst) == ("managers.settings.example.json", "allow") and rule.startswith("PowerShell(*")
+            continue
+        assert lst == "deny"
         assert (check == "check 3" and rule.startswith("Write(")) or (
             check == "check 2" and rule in ("Bash(gh pr merge*--admin*)", "Bash(gh pr merge*--auto*)"))
 
@@ -656,3 +659,627 @@ def test_the_research_profile_as_it_was_gave_three_check_7_faults(tmp_path):
     assert done.returncode == 1
     assert [(f[0], f[3], f[4]) for f in findings(done) if f[3] == "check 7"] == [
         ("FAULT", "check 7", "Read"), ("FAULT", "check 7", "Grep"), ("FAULT", "check 7", "Glob")]
+
+
+# --- F7 of PR 475: an allow that holds a shell operator is judged against nothing ----
+
+def test_f7_check2_a_compound_allow_is_not_covered_by_a_deny_matched_on_the_whole_text(tmp_path):
+    done, found = lint(tmp_path, allow=["Bash(git push origin main && npm run build --force)"],
+                       deny=["Bash(git push *--force*)"])
+
+    assert kinds(found, 2) == []
+    assert done.returncode == 0
+
+
+@pytest.mark.parametrize("operator", ["&&", "||", ";", "|", "&", ">", "<"])
+def test_f7_check2_near_miss_no_operator_form_is_covered_by_a_deny_or_an_ask(tmp_path, operator):
+    allow = f"Bash(cd build {operator} make)"
+    _, found = lint(tmp_path, allow=[allow], deny=["Bash(cd *)"], ask=["Bash(cd build*)"])
+
+    assert kinds(found, 2) == []
+
+
+def test_f7_check2_a_plain_allow_is_still_covered_by_a_deny(tmp_path):
+    _, found = lint(tmp_path, allow=["Bash(git push --force)"], deny=["Bash(git push *--force*)"])
+
+    assert kinds(found, 2) == [("FAULT", "allow", "Bash(git push --force)", "deny: Bash(git push *--force*)")]
+
+
+# --- Check 4: an allow whose text starts with a star ------------------------------
+
+def test_check4_a_bash_or_powershell_allow_that_starts_with_a_star_is_a_note(tmp_path):
+    done, found = lint(tmp_path, allow=["Bash(*foo)", "PowerShell(*claude.exe agents *)"])
+
+    assert kinds(found, 4) == [("NOTE", "allow", "Bash(*foo)", "-"),
+                               ("NOTE", "allow", "PowerShell(*claude.exe agents *)", "-")]
+    assert done.returncode == 0
+
+
+@pytest.mark.parametrize("rule", ["Bash(*)", "Bash", "Bash(git *)", "Bash(a*)", "Read(*)", "Edit(*.md)"])
+def test_check4_near_miss_a_star_that_is_not_the_start_of_a_shell_rule(tmp_path, rule):
+    _, found = lint(tmp_path, allow=[rule])
+
+    assert kinds(found, 4) == []
+
+
+def test_check4_near_miss_a_deny_that_starts_with_a_star_is_not_this_note(tmp_path):
+    _, found = lint(tmp_path, deny=["Bash(*foo)"])
+
+    assert kinds(found, 4) == []
+
+
+def test_check4_a_profiles_allow_is_read_too(tmp_path):
+    base = settings(tmp_path, name="base.json")
+    prof = profiles_file(tmp_path, {"p": {"allow": ["Bash(*foo)"]}})
+    done = run("--profiles", prof, "--base", base)
+
+    assert done.returncode == 0
+    assert [(f[0], f[2], f[3], f[4]) for f in findings(done)] == [("NOTE", "p.allow", "check 4", "Bash(*foo)")]
+
+
+# --- Check 5: a rule left over from one job ---------------------------------------
+
+@pytest.mark.parametrize("rule", [
+    "Bash(gh issue comment #192 *)",
+    "Bash(git -C .claude/worktrees/t192-lint status)",
+    "Edit(builder-state/oneshot.py)",
+    "Bash(python builder-state/probe.py)",
+])
+def test_check5_a_rule_that_names_a_ticket_a_ticket_worktree_or_builder_state_is_a_note(tmp_path, rule):
+    done, found = lint(tmp_path, allow=[rule])
+
+    assert kinds(found, 5) == [("NOTE", "allow", rule, "-")]
+    assert done.returncode == 0
+
+
+def test_check5_a_deny_is_read_too(tmp_path):
+    _, found = lint(tmp_path, deny=["Bash(git push origin t12-x)"])
+
+    assert kinds(found, 5) == [("NOTE", "deny", "Bash(git push origin t12-x)", "-")]
+
+
+@pytest.mark.parametrize("rule", [
+    "Bash(gh issue view *)",
+    "Bash(git status #)",
+    "Bash(echo #abc)",
+    "Bash(cat t-12)",
+    "Bash(cat t12)",
+    "Bash(cat dist192-x)",
+    "Edit(builder_state/x)",
+    "Edit(my-builder-state-x)",
+])
+def test_check5_near_miss_text_that_only_looks_like_a_job(tmp_path, rule):
+    _, found = lint(tmp_path, allow=[rule])
+
+    assert kinds(found, 5) == []
+
+
+def test_check5_near_miss_a_profile_may_name_builder_state(tmp_path):
+    base = settings(tmp_path, name="base.json")
+    prof = profiles_file(tmp_path, {"p": {"allow": ["Edit(builder-state/**)",
+                                                    "Bash(python builder-state/oneshot.py)"]}})
+    done = run("--profiles", prof, "--base", base)
+
+    assert (done.returncode, done.stdout) == (0, "")
+
+
+def test_checks_4_and_5_on_the_templates_find_only_the_five_managers_rules():
+    for name in ("builders", "research"):
+        done = run(TEMPLATES / f"{name}.settings.example.json")
+        assert [f for f in findings(done) if f[3] in ("check 4", "check 5")] == []
+    done = run_templates()
+    notes = [f for f in findings(done) if f[3] in ("check 4", "check 5")]
+
+    assert done.returncode == 0
+    assert [(f[0], f[1], f[2], f[3]) for f in notes] == [
+        ("NOTE", "managers.settings.example.json", "allow", "check 4")] * 5
+    assert all(f[4].startswith("PowerShell(*") for f in notes)
+
+
+# --- --commands: what the rules do with each command ------------------------------
+
+def commands_file(tmp_path, lines, name="commands.txt"):
+    path = tmp_path / name
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def ask_rules(tmp_path, commands, allow=(), deny=(), ask=()):
+    """(done, rows): a row is (answer, command, part, rule), one for each command."""
+    done = run(settings(tmp_path, allow, deny, ask), "--commands", commands_file(tmp_path, commands))
+    assert done.returncode in (0, 1), done.stderr
+    rows = [tuple(line.split("\t")) for line in done.stdout.splitlines()]
+    assert all(len(r) == 4 for r in rows)
+    return done, rows
+
+
+def answers(rows):
+    return [r[0] for r in rows]
+
+
+# REFUSED
+
+def test_commands_a_deny_that_matches_is_refused_and_named(tmp_path):
+    done, rows = ask_rules(tmp_path, ["gh pr merge 12"], allow=["Bash(gh pr *)"], deny=["Bash(gh pr merge*)"])
+
+    assert rows == [("REFUSED", "gh pr merge 12", "gh pr merge 12", "deny: Bash(gh pr merge*)")]
+    assert done.returncode == 1
+
+
+def test_commands_an_ask_that_matches_is_refused_and_named(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git push"], allow=["Bash(git push)"], ask=["Bash(git push*)"])
+
+    assert rows == [("REFUSED", "git push", "git push", "ask: Bash(git push*)")]
+
+
+def test_commands_near_miss_a_deny_for_another_command_does_not_refuse(tmp_path):
+    done, rows = ask_rules(tmp_path, ["gh pr view 12"], allow=["Bash(gh pr view *)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["RULE"]
+    assert done.returncode == 0
+
+
+def test_commands_a_deny_that_matches_one_part_only_refuses_the_chain_and_names_the_part(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status && gh pr merge 12 && git push"],
+                        allow=["Bash(git status*)", "Bash(git push)"], deny=["Bash(gh pr merge*)"])
+
+    assert rows == [("REFUSED", "git status && gh pr merge 12 && git push", "gh pr merge 12",
+                     "deny: Bash(gh pr merge*)")]
+
+
+def test_commands_near_miss_a_chain_no_deny_matches_is_not_refused(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status && gh pr view 12"],
+                        allow=["Bash(git status*)", "Bash(gh pr view *)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["RULE"]
+
+
+def test_commands_a_deny_that_matches_the_whole_line_refuses_it(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status && gh pr view 12"],
+                        allow=["Bash(git status*)", "Bash(gh pr view *)"], deny=["Bash(git status*view*)"])
+
+    assert rows == [("REFUSED", "git status && gh pr view 12", "git status && gh pr view 12",
+                     "deny: Bash(git status*view*)")]
+
+
+def test_commands_a_deny_beats_an_unsure_part(tmp_path):
+    _, rows = ask_rules(tmp_path, ["gh pr merge 12 > out.txt"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["REFUSED"]
+
+
+def test_commands_the_lists_of_several_files_are_added_together(tmp_path):
+    one = settings(tmp_path, allow=["Bash(git status*)"], name="one.json")
+    two = settings(tmp_path, allow=["Bash(git log*)"], deny=["Bash(git status -s)"], name="two.json")
+    done = run(one, two, "--commands", commands_file(tmp_path, ["git log", "git status", "git status -s"]))
+    rows = [tuple(line.split("\t")) for line in done.stdout.splitlines()]
+
+    assert answers(rows) == ["RULE", "RULE", "REFUSED"]
+    assert done.returncode == 1
+
+
+# UNSURE
+
+@pytest.mark.parametrize("command", [
+    "git status > out.txt",
+    "git status >> out.txt",
+    "git status 2>&1",
+    "git status &> out.txt",
+    "git status < in.txt",
+    "echo $(pwd)",
+    "echo `pwd`",
+    'echo "$(pwd)"',
+    "FOO=1 git status",
+    "watch git status",
+    "nohup git status",
+    "timeout 5 git status",
+    "find . -exec rm {} ;",
+    "find . -delete",
+])
+def test_commands_a_form_the_script_cannot_judge_is_unsure(tmp_path, command):
+    done, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)", "Bash(echo *)", "Bash(watch *)"])
+
+    assert answers(rows) == ["UNSURE"]
+    assert done.returncode == 1
+
+
+@pytest.mark.parametrize("command", [
+    'echo "a > b"',
+    "echo '$(pwd)'",
+    "git status FOO=1",
+    "find . -name x",
+    "envx git status",
+    "timer 5",
+])
+def test_commands_near_miss_a_form_that_looks_unsure_but_is_judged(tmp_path, command):
+    _, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"])
+
+    assert answers(rows) != ["UNSURE"]
+
+
+# NO RULE
+
+def test_commands_a_command_with_no_allow_rule_has_no_rule(tmp_path):
+    done, rows = ask_rules(tmp_path, ["git push origin x"], allow=["Bash(git status*)"])
+
+    assert rows == [("NO RULE", "git push origin x", "git push origin x", "-")]
+    assert done.returncode == 1
+
+
+def test_commands_a_chain_whose_second_part_has_no_rule_has_no_rule(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status && git push", "git status && git status -s"],
+                        allow=["Bash(git status*)"])
+
+    assert rows == [("NO RULE", "git status && git push", "git push", "-"),
+                    ("RULE", "git status && git status -s", "git status", "allow: Bash(git status*)")]
+
+
+def test_commands_git_forms_that_only_read_still_need_a_rule(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status", "git diff", "git log"])
+
+    assert answers(rows) == ["NO RULE"] * 3
+
+
+def test_commands_an_allow_rule_that_holds_an_operator_matches_no_part(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status && git push"], allow=["Bash(git status && git push)"])
+
+    assert rows == [("NO RULE", "git status && git push", "git status", "-")]
+
+
+# RULE
+
+def test_commands_an_allow_rule_that_matches_is_named(tmp_path):
+    done, rows = ask_rules(tmp_path, ["git status -s", "git commit -F builder-state/m.md"],
+                           allow=["Bash(git commit -F *)", "Bash(git status*)"])
+
+    assert rows == [("RULE", "git status -s", "git status -s", "allow: Bash(git status*)"),
+                    ("RULE", "git commit -F builder-state/m.md", "git commit -F builder-state/m.md",
+                     "allow: Bash(git commit -F *)")]
+    assert done.returncode == 0
+
+
+def test_commands_a_rule_with_a_colon_star_and_a_bare_bash_both_match(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status:*)"])
+    assert rows[0][3] == "allow: Bash(git status:*)"
+
+    _, rows = ask_rules(tmp_path, ["git push"], allow=["Bash"])
+    assert rows == [("RULE", "git push", "git push", "allow: Bash")]
+
+
+def test_commands_ls_beside_lsof(tmp_path):
+    _, rows = ask_rules(tmp_path, ["ls", "lsof", "ls -la"], allow=["Bash(ls *)"])
+    assert rows == [("RULE", "ls", "ls", "allow: Bash(ls *)"),
+                    ("NO RULE", "lsof", "lsof", "-"),
+                    ("RULE", "ls -la", "ls -la", "allow: Bash(ls *)")]
+
+    _, rows = ask_rules(tmp_path, ["ls", "lsof"])
+    assert rows == [("READ-ONLY", "ls", "ls", "-"), ("NO RULE", "lsof", "lsof", "-")]
+
+
+def test_commands_a_rule_for_another_tool_is_no_rule_for_bash(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git push"], allow=["Read", "PowerShell(git push)", "Edit(git push)"])
+
+    assert answers(rows) == ["NO RULE"]
+
+
+# READ-ONLY
+
+@pytest.mark.parametrize("word", ["ls", "cat", "echo", "pwd", "head", "tail", "grep", "find", "wc",
+                                  "which", "diff", "stat", "du", "cd"])
+def test_commands_a_read_only_command_needs_no_rule(tmp_path, word):
+    done, rows = ask_rules(tmp_path, [f"{word} a b"])
+
+    assert rows == [("READ-ONLY", f"{word} a b", f"{word} a b", "-")]
+    assert done.returncode == 0
+
+
+@pytest.mark.parametrize("command", ["sed -i x y", "rm a", "curl a", "python a.py", "gitx status", "lsx", "cdx a"])
+def test_commands_near_miss_a_word_that_only_starts_like_a_read_only_one(tmp_path, command):
+    _, rows = ask_rules(tmp_path, [command])
+
+    assert answers(rows) == ["NO RULE"]
+
+
+# The worst part decides
+
+def test_commands_the_worst_part_decides_in_the_order_of_the_table(tmp_path):
+    _, rows = ask_rules(tmp_path, [
+        "ls && git status",
+        "git status && git push",
+        "git push && git status > out.txt",
+        "git status > out.txt && gh pr merge 1",
+        "ls && ls -la",
+    ], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["RULE", "NO RULE", "UNSURE", "REFUSED", "READ-ONLY"]
+    assert rows[1][2] == "git push"
+    assert rows[2][2] == "git status > out.txt"
+
+
+# Splitting
+
+@pytest.mark.parametrize("operator", ["&&", "||", ";", "|", "|&", "&"])
+def test_commands_each_operator_splits_a_chain(tmp_path, operator):
+    _, rows = ask_rules(tmp_path, [f"git status {operator} git push", f"git status{operator}git push"],
+                        allow=["Bash(git status*)"])
+
+    assert [(r[0], r[2]) for r in rows] == [("NO RULE", "git push")] * 2
+
+
+@pytest.mark.parametrize("command", [
+    'echo "a && git push"',
+    "echo 'a || git push'",
+    'echo "a; b | c & d"',
+    "echo 'x |& y'",
+    'echo "it\'s && done"',
+])
+def test_commands_an_operator_inside_quotes_does_not_split(tmp_path, command):
+    _, rows = ask_rules(tmp_path, [command])
+
+    assert rows == [("READ-ONLY", command, command, "-")]
+
+
+def test_commands_a_quoted_operator_in_an_allowed_command_stays_one_part(tmp_path):
+    command = 'git commit -m "a && b" -F builder-state/m.md'
+    _, rows = ask_rules(tmp_path, [command], allow=["Bash(git commit *)"])
+
+    assert rows == [("RULE", command, command, "allow: Bash(git commit *)")]
+
+
+def test_commands_a_backslash_escaped_operator_does_not_split(tmp_path):
+    command = r"echo a \&\& git push"
+    _, rows = ask_rules(tmp_path, [command])
+
+    assert answers(rows) == ["READ-ONLY"]
+
+
+# The file and the exit codes
+
+def test_commands_empty_lines_and_comments_are_skipped(tmp_path):
+    _, rows = ask_rules(tmp_path, ["# a note", "", "   ", "  ls  ", "  # another", "git push"])
+
+    assert rows == [("READ-ONLY", "ls", "ls", "-"), ("NO RULE", "git push", "git push", "-")]
+
+
+def test_commands_a_file_of_notes_only_gives_no_line_and_exit_0(tmp_path):
+    done, rows = ask_rules(tmp_path, ["# a note", ""])
+
+    assert (rows, done.returncode) == ([], 0)
+
+
+def test_commands_exit_0_for_rule_and_read_only_and_1_for_anything_else(tmp_path):
+    allow = ["Bash(git status*)"]
+    assert ask_rules(tmp_path, ["git status", "ls"], allow=allow)[0].returncode == 0
+    for bad in ("git push", "git status > x", "gh pr merge 1"):
+        done, _ = ask_rules(tmp_path, ["git status", bad], allow=allow, deny=["Bash(gh pr merge*)"])
+        assert done.returncode == 1
+
+
+def test_commands_a_missing_commands_file_exits_2(tmp_path):
+    done = run(settings(tmp_path), "--commands", tmp_path / "none.txt")
+
+    assert done.returncode == 2 and done.stdout == ""
+    assert "none.txt" in done.stderr
+
+
+def test_commands_a_settings_file_it_cannot_read_exits_2(tmp_path):
+    done = run(tmp_path / "none.json", "--commands", commands_file(tmp_path, ["ls"]))
+
+    assert done.returncode == 2 and done.stdout == ""
+
+
+def test_commands_a_commands_file_that_is_not_text_exits_2(tmp_path):
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"\xff\xfe\x00")
+    done = run(settings(tmp_path), "--commands", bad)
+
+    assert done.returncode == 2 and done.stdout == ""
+
+
+def test_commands_without_a_settings_file_is_a_usage_error(tmp_path):
+    done = run("--commands", commands_file(tmp_path, ["ls"]))
+
+    assert done.returncode == 2 and done.stdout == ""
+
+
+def test_commands_with_profiles_is_a_usage_error(tmp_path):
+    base = settings(tmp_path, name="base.json")
+    prof = profiles_file(tmp_path, {"p": {"allow": []}})
+    done = run(base, "--commands", commands_file(tmp_path, ["ls"]), "--profiles", prof, "--base", base)
+
+    assert done.returncode == 2 and done.stdout == ""
+
+
+def test_commands_the_checks_do_not_run(tmp_path):
+    path = settings(tmp_path, allow=["Bash(*foo)", "Bash(ls *)", "Bash(ls *)", "Write(a)"])
+    done = run(path, "--commands", commands_file(tmp_path, ["ls"]))
+
+    assert done.returncode == 0
+    assert [line.split("\t")[0] for line in done.stdout.splitlines()] == ["RULE"]
+
+
+def test_commands_the_limit_is_said_once_on_stderr(tmp_path):
+    done, _ = ask_rules(tmp_path, ["ls"])
+
+    assert done.stderr.count("REFUSED is certain") == 1
+    assert "RULE and READ-ONLY" in done.stderr
+
+
+def test_commands_a_control_character_in_a_command_cannot_forge_a_line(tmp_path):
+    done, rows = ask_rules(tmp_path, ["echo a\tb\x1b[31m\rc"])
+
+    assert len(rows) == 1 and len(rows[0]) == 4
+    assert "\r" not in done.stdout and "\x1b" not in done.stdout
+    assert done.stdout.count("\n") == 1
+
+
+def test_commands_it_writes_no_file(tmp_path):
+    path = settings(tmp_path, allow=["Bash(ls *)"])
+    cmds = commands_file(tmp_path, ["ls", "git push"])
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    run(path, "--commands", cmds)
+
+    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def test_commands_a_deny_with_an_escaped_star_is_a_literal_star_and_never_a_sure_refusal(tmp_path):
+    # F3 of the review of PR 503: the host's reading of `\*` is not documented, so a match is UNSURE
+    deny = ["Bash(git push\\*)"]
+    _, rows = ask_rules(tmp_path, ["git push", "git pushed", "git push*"], allow=["Bash(git push*)"], deny=deny)
+
+    assert rows[0][0] == "RULE" and rows[1][0] == "RULE"
+    assert rows[2] == ("UNSURE", "git push*", "git push*", "deny: Bash(git push\\\\*)")  # a backslash is doubled in the output
+
+
+# F1 of the review of PR 503: a quote left open must not swallow the rest of the chain
+
+@pytest.mark.parametrize("command", [
+    "echo it's done && gh pr merge 12",
+    'echo "a && gh pr merge 12',
+    "echo 'a && gh pr merge 12",
+    "echo $'it\\'s && gh pr merge 12",
+])
+def test_commands_f1_a_quote_that_is_never_closed_makes_the_command_unsure(tmp_path, command):
+    done, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["UNSURE"]
+    assert done.returncode == 1
+
+
+def test_commands_f1_near_miss_an_ansi_c_quote_with_an_escaped_quote_is_read_whole(tmp_path):
+    _, rows = ask_rules(tmp_path, ["echo $'it\\'s' && gh pr merge 12", "echo $'it\\'s' && git status",
+                                   "echo \"it's\" && gh pr merge 12"],
+                        allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert [(r[0], r[2]) for r in rows] == [("REFUSED", "gh pr merge 12"), ("RULE", "git status"),
+                                            ("REFUSED", "gh pr merge 12")]
+
+
+def test_commands_f1_a_refused_part_still_beats_the_unclosed_quote(tmp_path):
+    _, rows = ask_rules(tmp_path, ["gh pr merge 12 && echo it's"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["REFUSED"]
+
+
+# N1 and N2 of the re-check of PR 503
+
+def test_commands_n1_a_double_dollar_is_one_token_and_not_the_start_of_an_ansi_c_quote(tmp_path):
+    # Bash runs the middle command: $$ is the process id and 'a\' is a plain single-quoted word
+    _, rows = ask_rules(tmp_path, ["echo $$'a\\' && gh pr merge 12 && echo 'b\\'",
+                                   "echo $$ && git status", 'echo "$$" && gh pr merge 12'],
+                        allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert [(r[0], r[2]) for r in rows] == [("REFUSED", "gh pr merge 12"), ("RULE", "git status"),
+                                            ("REFUSED", "gh pr merge 12")]
+
+
+def test_commands_n2_a_brace_expansion_inside_double_quotes_makes_the_command_unsure(tmp_path):
+    # a double quote inside "${...}" ends the string for the script and not for Bash
+    command = "echo \"${x:-\"'\"}\" && gh pr merge 12 && echo \"${x:-\"'\"}\""
+    done, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["UNSURE"]
+    assert done.returncode == 1
+
+
+@pytest.mark.parametrize("command", [
+    'echo "$HOME" && git status',
+    "echo '${x}' && git status",
+    "echo ${x} && git status",
+    'echo "a{b}" && git status',
+])
+def test_commands_n2_near_miss_other_expansions_and_quotes_are_judged_as_before(tmp_path, command):
+    _, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert (rows[0][0], rows[0][2]) == ("RULE", "git status")
+
+
+# F2 of the review of PR 503: a deny or an ask with a glob in the tool's name is read
+
+@pytest.mark.parametrize("rule", ["*", "Ba*", "Bash*", "*ash(git status*)", "Ba*(git status*)", "Ba*(git status:*)"])
+def test_commands_f2_a_deny_with_a_glob_in_the_tool_name_refuses(tmp_path, rule):
+    done, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status*)"], deny=[rule])
+
+    assert rows == [("REFUSED", "git status", "git status", f"deny: {rule}")]
+    assert done.returncode == 1
+
+
+def test_commands_f2_an_ask_with_a_glob_in_the_tool_name_refuses(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status*)"], ask=["Ba*(git *)"])
+
+    assert answers(rows) == ["REFUSED"]
+
+
+@pytest.mark.parametrize("rule", ["Re*", "mcp__x__*", "Ba*(git push*)", "Edit*", "Ba*(npm *)"])
+def test_commands_f2_near_miss_a_glob_that_names_another_tool_or_command_refuses_nothing(tmp_path, rule):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status*)"], deny=[rule])
+
+    assert answers(rows) == ["RULE"]
+
+
+def test_commands_f2_near_miss_an_allow_with_a_glob_in_the_tool_name_is_skipped(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Ba*(git status*)", "*"])
+
+    assert answers(rows) == ["NO RULE"]
+
+
+# F6 of the review of PR 503: an empty --commands is still --commands
+
+def test_commands_f6_an_empty_path_is_a_file_it_cannot_read(tmp_path):
+    done = run(settings(tmp_path, allow=["Bash(*foo)"]), "--commands", "")
+
+    assert done.returncode == 2 and done.stdout == ""
+
+
+# F9 of the review of PR 503: check 5 reads a backslash path too
+
+def test_check5_f9_a_builder_state_path_with_a_backslash_is_a_note(tmp_path):
+    _, found = lint(tmp_path, allow=["Edit(builder-state\\\\x.md)"])
+
+    assert [f[0] for f in kinds(found, 5)] == ["NOTE"]
+
+
+# The commands that the rule texts prescribe to every builder (#192)
+
+FIXTURES = ROOT / "tests" / "fixtures"
+BUILDERS = TEMPLATES / "builders.settings.example.json"
+
+
+def prescribed(name):
+    return [ln.strip() for ln in (FIXTURES / name).read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.lstrip().startswith("#")]
+
+
+def test_the_prescribed_commands_have_only_rule_and_read_only_against_the_builders_template():
+    done = run(BUILDERS, "--commands", FIXTURES / "builder_prescribed_commands.txt")
+    rows = [tuple(line.split("\t")) for line in done.stdout.splitlines()]
+
+    assert [r[1] for r in rows] == prescribed("builder_prescribed_commands.txt")
+    assert [(r[0], r[1]) for r in rows if r[0] not in ("RULE", "READ-ONLY")] == []
+    assert done.returncode == 0
+
+
+def test_the_commands_left_to_a_project_have_no_rule_in_the_builders_template():
+    done = run(BUILDERS, "--commands", FIXTURES / "builder_project_commands.txt")
+    rows = [tuple(line.split("\t")) for line in done.stdout.splitlines()]
+
+    assert [r[1] for r in rows] == prescribed("builder_project_commands.txt")
+    assert {r[0] for r in rows} == {"NO RULE"}
+    assert done.returncode == 1
+
+
+def test_the_builders_template_holds_the_two_exact_rules_for_bringing_main_in():
+    allow = json.loads(BUILDERS.read_text(encoding="utf-8"))["permissions"]["allow"]
+
+    assert allow.count("Bash(git fetch origin)") == 1
+    assert allow.count("Bash(git merge origin/main)") == 1
+
+
+def test_the_prescribed_list_would_catch_a_missing_rule(tmp_path):
+    allow = [r for r in json.loads(BUILDERS.read_text(encoding="utf-8"))["permissions"]["allow"]
+             if r != "Bash(git merge origin/main)"]
+    done = run(settings(tmp_path, allow=allow), "--commands", FIXTURES / "builder_prescribed_commands.txt")
+    rows = [tuple(line.split("\t")) for line in done.stdout.splitlines()]
+
+    assert [(r[0], r[1]) for r in rows if r[0] == "NO RULE"] == [("NO RULE", "git merge origin/main")]
+    assert done.returncode == 1

@@ -85,10 +85,13 @@ the example settings files deny it.
    repository's `tools/token_check.py` runs that test; it writes only
    throwaway branches and PRs and cleans them up (tools #204).
 10. Optional: lint the real settings files for rules that repeat, shadow
-    each other or never match (tools #192, checks 1, 2, 3 and 7). The
+    each other or never match (tools #192, checks 1 to 5 and 7). The
     central repository's `tools/settings_lint.py` reads the files and
     writes nothing. It prints one line a finding, `FAULT` or `NOTE`, and
-    exits 1 on a `FAULT`, 2 on a file it can't read:
+    exits 1 on a `FAULT`, 2 on a file it can't read. Check 4 (an allow
+    that starts with `*`) and check 5 (a rule of a settings file, not of a
+    profile, left over from one ticket, worktree or `builder-state/` path)
+    are always a `NOTE`:
 
     ```
     python <central checkout>/tools/settings_lint.py <builders settings> <managers settings> --profiles <profiles file> --base <builders settings>
@@ -101,6 +104,33 @@ the example settings files deny it.
     file, to lint it. CI runs the linter on this
     plugin's templates only; a real file is linted by this run, and its
     output goes to the owner as text. The owner adds any allow rule for it.
+
+    The same script answers a question before a dispatch: what the rules
+    do with each command of a brief. Put the brief's Bash commands in a
+    file, one a line (an empty line or one that starts with `#` is
+    skipped), and run:
+
+    ```
+    python <central checkout>/tools/settings_lint.py <builders settings> --commands <file of commands>
+    ```
+
+    Several settings files are added together, as the host does. A command
+    is split at `&&`, `||`, `;`, `|`, `|&` and `&` outside quotes, and its
+    answer is that of its worst part, one line a command (answer, command,
+    the part, the rule): `REFUSED` (a deny or an ask rule matches), `UNSURE`
+    (a redirection, a substitution, a variable set in front, a wrapper such
+    as `timeout`, or `find` with an action), `NO RULE`, `RULE` (an allow
+    rule matches, named) or `READ-ONLY` (`ls`, `cat`, `echo`, `pwd`,
+    `head`, `tail`, `grep`, `find`, `wc`, `which`, `diff`, `stat`, `du`,
+    `cd`; git's own read-only forms are not in the list, so they need a
+    rule). Exit 0 when every command is `RULE` or `READ-ONLY`, 1 when one
+    is not, 2 for a file it can't read. `REFUSED` is certain; `RULE` and
+    `READ-ONLY` are not a promise, because the host has forms it does not
+    document. PowerShell commands are not judged, and no profile is read:
+    for a brief with a `Profile:` line the answer leaves out the profile's
+    own rules. The checks do not run
+    with `--commands`. A test runs the commands that the rule texts
+    prescribe to every builder against the builders' template.
 
 ## The config, `.claude/dispatch.json`
 
@@ -592,12 +622,16 @@ tool result are escaped there and do not count.
   tag, then the text, with an origin of kind peer; a peer message that only
   quotes the words further down does not count), given as the argument of a
   typed command, or delivered inside a running turn (recorded as a queued
-  message, not a user message). A tool result that quotes the words does not
+  message, not a user message), or whose first user message holds a line
+  `Task:` and, at once after it, a line that begins `Act as the` (a session its
+  planner opened with the app's own start; the builder record decides before
+  this form, and a later message or a tool result with the pair does not
+  count). A tool result that quotes the words does not
   count. A builder is a session
   whose transcript's agent record (`agent-setting`) names `stage-builder`,
   the `agent` the config template names; the name is a constant at the top of
   the script, and a project that names another builder agent gets no builder
-  text until it is changed. The role test comes first. Any other session gets
+  text until it is changed. The role test comes first, except for the first-message form. Any other session gets
   no output, and neither does an event that carries an `agent_id` (a
   subagent's own tool batch): it reads and writes no mark. The worktree folder is not used: the planner's
   and the manager's state sessions and a subagent with worktree isolation sit

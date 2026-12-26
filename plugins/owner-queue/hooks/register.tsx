@@ -80,7 +80,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.21.1'
+const VERSION = '0.21.2'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -592,6 +592,13 @@ let claimed: { kind: Kind; branch?: string; isDone: boolean } | undefined
 /** True when the last `records` call read the listing and every record in it. */
 let recordsRead = false
 
+/**
+ * What the last `records` call could not read, for the claim to name (#438):
+ * the listing of a folder that is there, or the ids of the files skipped
+ * because they were empty or cut.
+ */
+let unread: { isListing: boolean; ids: string[] } = { isListing: false, ids: [] }
+
 /** A store record the claim must read: a failed read throws, and is never taken for an empty one. */
 async function held<T>($: EngineInterface, key: string, none: T): Promise<T> {
   return ((await $.store.get(key)) as T | undefined) ?? none
@@ -756,14 +763,16 @@ function branchWords(branch: string | undefined): string {
  */
 async function records($: EngineInterface): Promise<SessionRecord[]> {
   recordsRead = false
+  unread = { isListing: false, ids: [] }
   const folder = `${dataDir($)}/${SESSIONS}`
   let entries: { name: string; kind: string }[] = []
   try {
     entries = [...(await $.fs.list(folder))]
   } catch {
     // No folder is read, and no record. A folder that is there and cannot be
-    // listed is not read (#439): the claim goes on as before with no records.
+    // listed is not read (#439): the claim goes on with no records, and says so (#438).
     recordsRead = !(await isThere($, folder))
+    unread.isListing = !recordsRead
 
     return []
   }
@@ -774,8 +783,12 @@ async function records($: EngineInterface): Promise<SessionRecord[]> {
     const one = recordOf(await $.fs.read(`${folder}/${entry.name}`))
     if (one !== undefined) out.push(one)
     // A record read while its own session rewrites it can come back empty or
-    // cut: it is skipped as before, but the read is not whole (F11 of #440).
-    else isWhole = false
+    // cut: it is skipped as before, but the read is not whole (F11 of #440),
+    // and its id is kept so the claim can name it (#438).
+    else {
+      isWhole = false
+      unread.ids.push(entry.name.slice(0, -'.json'.length))
+    }
   }
   recordsRead = isWhole
 
@@ -942,10 +955,10 @@ async function claim(
     const missed: string[] = []
     let all: SessionRecord[] = []
     let isFailed = false
-    // A sent start line takes a role only when it is known to be free, so a
-    // read that was cut, or failed, is tried again a few times over a short
-    // wait: a record read while its own session rewrites it passes (F1 of PR #483).
-    for (let tries = 0; tries < (isSent ? SENT_READS : 1); tries++) {
+    // A read that was cut, or failed, is tried again a few times over a short
+    // wait, for every claim (#438): a record read while its own session
+    // rewrites it passes (F1 of PR #483). A whole read is never read twice.
+    for (let tries = 0; tries < SENT_READS; tries++) {
       if (tries > 0) await new Promise(done => setTimeout(done, SENT_WAIT_MS))
       isFailed = false
       try {
@@ -956,7 +969,9 @@ async function claim(
       }
       if (recordsRead) break
     }
-    if (isFailed) missed.push('the session records')
+    // What is still not read is named, so the claim says it stopped (#438).
+    if (isFailed || unread.isListing) missed.push('the session records')
+    else for (const one of unread.ids) missed.push(`the record of ${one}`)
     // Whether the other sessions' records were read: when not, `all` is empty
     // and says nothing about them (#439).
     const isRead = recordsRead
@@ -1015,7 +1030,10 @@ async function claim(
         ? []
         : all.filter(one => isSame(one) && one.branch === undefined).map(one => one.id)
     // A read that failed knows no record: the earlier value stays (#439).
-    if (isRead) unbranched = alone.length > 0 ? { kind, ids: alone } : undefined
+    // A record seen with no branch is always reported; only a whole read
+    // ends the line (F14 of #448).
+    if (alone.length > 0) unbranched = { kind, ids: alone }
+    else if (isRead) unbranched = undefined
     const was = self?.id === id ? self : await readRecord($, id)
     self = {
       id,
