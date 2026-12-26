@@ -53,9 +53,11 @@ rule text comes with #401).
    Ben's word (a settings template). Post the review's tokens on #376.
 5. **#471** (low, under the trial of #300) runs since 2026-12-26, version 0.9.22:
    then the review (full, low), the re-proof with one real run of the script by the
-   manager, and Ben's word. **#460** (low, not held) waits for the planner's answer
-   on the ticket (label `waits:planner`): do the two advisories of PR #469 ride
-   along (pull/469 issuecomment-8070387633)?
+   manager, and Ben's word. **PR #476** (the planner's rule text, #427) merges after
+   it: one document review at `77b2ade` was started on 2026-12-26, then Ben's word;
+   its version line meets PR #475's. **#460** (low, under the trial) may start, both
+   advisories of PR #469 in its body; it waits only for room on the machine (100%
+   CPU, 44 threads waiting, on 2026-12-26), since its tests measure time.
 6. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. A builder started before that pull has the old hook, so this manager
    still reads the sizes of t464 and t192 and tells one past 300K to save and end.
@@ -85,8 +87,7 @@ rule text comes with #401).
   refused call has Ben's answer (issues/192 issuecomment-8092668706).
 - **t471-state-refs,** #471, session 977ae633-9c52-4c9e-bf3d-894224ca20e1: running.
 
-Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #469: none loose.
+Each is on `worktree-<its name>`. One reviewer runs, on PR #476. The last sweep was after PR #469: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463 and #468, all merged, and #471, which runs. **Two count as gone wrong,** each for a blocking finding upheld: #436
