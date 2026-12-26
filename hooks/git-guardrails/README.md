@@ -137,10 +137,17 @@ this is a behavior adaptation.
   `tool_input.command`; `jq` is not reliably on `PATH` in this machine's Git
   Bash, so extraction uses a regular expression in bash itself (`=~`; it
   was `sed` before #289, and still is for a hook input over 2,000
-  characters). It honors escaped quotes, so a command
+  bytes). It honors escaped quotes, so a command
   containing `"` (a quoted path, a commit message) is read in full — the
   original extraction stopped at the first quote and missed everything after
   it.
+- **The input is read as bytes, in every locale** (#464). The hook sets
+  `LC_ALL=C` first, so a byte that is not valid UTF-8 and an emoji read the
+  same with a UTF-8 locale set and with none. An empty input ends with exit
+  0. An input with no command in it is blocked, unless it names a tool that
+  is neither Bash nor PowerShell (those exit 0). So is a command that is
+  empty once its escapes are read, or empty once its line continuations
+  are joined (a lone backslash before a newline).
 
 ## Layered-defense note
 
@@ -206,7 +213,7 @@ it does not see a branch deleted from a script, an alias or a terminal.
    five programs (`sed`, `tr`, `grep`, `tail`, `grep`), and a `git
    checkout` or `git switch` two `sed` runs; the lookups of a push that
    names no branch and of a force branch delete (`git`, `gh`, `grep`,
-   `sed`) come on top. A hook input over 2,000 characters is read out of
+   `sed`) come on top. A hook input over 2,000 bytes is read out of
    its JSON with `tr` and `sed` as before #289, whose time grows in line
    with the input, where bash's own matching of the whole input grows
    faster. A test counts the starts on short commands, and another puts a
