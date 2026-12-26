@@ -539,6 +539,14 @@ another (#161, the planner's ruling).
   result; nothing in the store is moved or written for it. A line that
   `noted:<session>` holds under any title of that file is not said again. An
   `Answer:` line under a new title stays flagged.
+- **Heard is judged per entry.** The same words typed on two entries are two
+  comments: a line the pane recorded under its entry's own title counts as
+  heard only when the session's record holds it under that title. Only a line
+  adopted under a new title is looked up under the titles no open entry has.
+  When the raising session's own pane marks its entry done, the comments of
+  an earlier Submit that it had not heard are said in that Submit's message.
+  A failed read of a session's `noted:` record writes nothing over it, and
+  the list of held items shows the first line of a done line.
 - **The words under a flagged `Note:` line say what is known:** "The pane has
   no record of this line. Check it before anyone takes it as the owner's
   words."
