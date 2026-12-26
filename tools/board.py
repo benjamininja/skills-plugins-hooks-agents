@@ -5,7 +5,8 @@ Usage:
   python tools/board.py fields <owner> <number>
   python tools/board.py views  <owner> <number>
   python tools/board.py facts  <owner> <number>
-  python tools/board.py add    <owner> <number> (<issue or pull request URL> | --content-id <I_ or PR_ id>)
+  python tools/board.py status <owner> <number> <issue or pull request URL> [--to <option name>]
+  python tools/board.py add   <owner> <number> (<issue or pull request URL> | --content-id <I_ or PR_ id>)
   python tools/board.py set    <owner> <number> --item <id> --field <id>
                                (--text T | --number N | --date YYYY-MM-DD | --option <id> | --iteration <id>)
   python tools/board.py clear  <owner> <number> --item <id> --field <id>
@@ -29,6 +30,12 @@ body: GraphQL has no grouping input (#365). field-delete refuses a field that ho
 a value on any item, or one whose values it cannot read, unless --force; field-delete, view-set and view-delete refuse an
 id that is not on the named board. No call turns a workflow on or off, and none
 changes a view's grouping after it is made: facts reads the workflows only.
+status finds one item by its content's URL in the pages of the items query and prints
+one line: the URL and its Status, or no status, or archived (#498). With --to it sets
+the single-select field Status to the option of that name, matched without regard to
+case, through the set mutation; the same Status already writes nothing. It stops with
+exit 2, writing nothing, when the item is not on the board, when the board has no
+single-select field Status, or when no option has that name.
 No gh project command is used, since it asks GitHub for
 more than the project scope. The token is a classic token holding the
 `project` scope alone (#285). It is read from the operating system's credential
@@ -397,6 +404,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     board(sub.add_parser("fields", help="list the board's fields"))
     board(sub.add_parser("views", help="list the board's views"))
     board(sub.add_parser("facts", help="the board's title, visibility and workflows"))
+    status = board(sub.add_parser("status", help="read, or with --to set, one item's Status"))
+    status.add_argument("url", type=pattern(URL_RE, "an issue or pull request URL on github.com"))
+    status.add_argument("--to", type=pattern(NAME_RE, "a Status option name"))
     add = board(sub.add_parser("add", help="add an issue or a pull request"))
     content = add.add_mutually_exclusive_group(required=True)
     content.add_argument("url", nargs="?",
@@ -738,6 +748,79 @@ def view_delete(args: argparse.Namespace, token: str, runner) -> tuple[int, str,
     return runner(graphql(VIEW_DELETE_MUTATION, "-f", f"view={args.view}"), token)
 
 
+STATUS_FIELD_NAME = "Status"
+NO_STATUS = "no status"
+
+
+def find_item(args: argparse.Namespace, token: str, runner) -> dict:
+    """The board's item whose content has the URL, read page by page, or a Refusal
+    that counts the items whose content the token cannot see (#498)."""
+    wanted, after, unseen = args.url.lower(), None, 0
+    while True:
+        argv = items_call(args.number, PAGE, after)
+        page = call_json(runner, token, argv, "data", "viewer", "projectV2", "items")
+        try:
+            nodes, info = list(page["nodes"]), page["pageInfo"]
+            for node in nodes:
+                content = node.get("content")
+                if not content:
+                    unseen += 1
+                elif str(content.get("url", "")).lower() == wanted:
+                    return node
+        except (KeyError, TypeError, AttributeError):
+            raise CallFailed(1, "", "an item page could not be read") from None
+        if not nodes or not info.get("hasNextPage") or not info.get("endCursor"):
+            break
+        after = info["endCursor"]
+    line = f"{args.url} is not on board {args.number}"
+    if unseen:
+        line += f"; the board holds {unseen} item(s) whose content the token cannot see"
+    raise Refusal(line)
+
+
+def status_of(item: dict, field_id: str | None = None) -> tuple[str | None, str | None]:
+    """(name, option id) of the item's single-select Status, or (None, None). The field
+    is told by its id where that is known, else by its name."""
+    for value in (item.get("fieldValues") or {}).get("nodes") or []:
+        if not isinstance(value, dict) or value.get("__typename") != "ProjectV2ItemFieldSingleSelectValue":
+            continue
+        field = value.get("field") or {}
+        if (field.get("id") == field_id) if field_id else (field.get("name") == STATUS_FIELD_NAME):
+            return value.get("name"), value.get("optionId")
+    return None, None
+
+
+def status(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
+    item = find_item(args, token, runner)
+    old, old_option = status_of(item)
+    if args.to is None:
+        archived = " (archived)" if item.get("isArchived") else ""
+        return 0, f"{args.url}: {old or NO_STATUS}{archived}\n", ""
+    fields = board_nodes(FIELDS_QUERY, "fields", args.number, token, runner)
+    field = next((f for f in fields if isinstance(f, dict) and f.get("name") == STATUS_FIELD_NAME
+                  and f.get("dataType") == "SINGLE_SELECT"), None)
+    if field is None:
+        raise Refusal(f"board {args.number} has no single-select field {STATUS_FIELD_NAME}")
+    options = [o for o in field.get("options") or [] if isinstance(o, dict)]
+    option = next((o for o in options if str(o.get("name", "")).casefold() == args.to.casefold()), None)
+    if option is None:
+        raise Refusal(f"no Status option is named {args.to}; the options are: "
+                      + ", ".join(str(o.get("name")) for o in options))
+    old, old_option = status_of(item, field["id"])
+    if old_option == option["id"]:
+        return 0, f"{args.url}: already {option['name']}, nothing written\n", ""
+    code, project_id, err = board_id(args.number, token, runner)
+    if code != 0:
+        return code, "", err
+    write = argparse.Namespace(item=item["id"], field=field["id"], option=option["id"], text=None,
+                               value_number=None, date=None, iteration=None)
+    argv, body = set_call(write, project_id)
+    code, out, err = runner(argv, token) if body is None else runner(argv, token, stdin=body)
+    if code != 0:
+        return code, out, err
+    return 0, f"{args.url}: {old or NO_STATUS} -> {option['name']}\n", ""
+
+
 def act(args: argparse.Namespace, token: str, runner) -> tuple[int, str, str]:
     code, err = check_owner(args.owner, token, runner)
     if code != 0:
@@ -754,6 +837,8 @@ def act_on_board(args: argparse.Namespace, token: str, runner) -> tuple[int, str
         return items(args, token, runner)
     if args.action in reads:
         return runner(graphql(reads[args.action], "-F", f"number={args.number}"), token)
+    if args.action == "status":
+        return status(args, token, runner)
     # these name a field or a view by its id: the id is checked against the board
     if args.action == "field-delete":
         return field_delete(args, token, runner)
