@@ -70,7 +70,6 @@ KEEP_BUILDER="Keep: the ticket number, the branch, the done condition and the pr
 # start of the transcript is read to tell the kind of session.
 TAIL_WINDOWS=(262144 4194304)
 MAX_LINES=60
-FIRST_USER_LINES=200
 HEAD_BYTES=1048576
 MARK_KEEP_DAYS=30
 INPUT_HEAD=8192
@@ -155,7 +154,8 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 [[ -n "$TRANSCRIPT" && -f "$TRANSCRIPT" && -r "$TRANSCRIPT" ]] || exit 0
 
 # Rule 1: the kind of session. Sets KIND to "role", "builder", or '' (and
-# returns 1) for any other session. The role test comes first.
+# returns 1) for any other session. The role test comes first,
+# except the first-message form, which follows the builder test.
 #  - role: a user message that starts with "Act as the", typed, or sent by
 #    another session. A message from another session is stored with its own
 #    first line, "Another Claude session sent a message:", then a
@@ -226,17 +226,14 @@ session_kind() {
   # A role its planner opened with the app's own start (#496): the FIRST user
   # message holds a line "Task:" and, at once after it, a line that begins
   # "Act as the ". Only after the builder test, and only that first message.
-  local rest=$data first n=0
-  while [[ -n $rest ]] && (( n++ < FIRST_USER_LINES )); do
-    first=${rest%%$'\n'*}
-    rest=${rest:${#first}+1}
-    [[ $first == *'"type":"user"'* ]] || continue
-    if [[ $first != *tool_result* && ( $first == *'\nTask:\nAct as the '* || $first == *'"Task:\nAct as the '* ) ]]; then
-      KIND=role
-      return 0
-    fi
-    break
-  done
+  # One grep finds that first line (no copy of the rest of the head, which
+  # made the time grow with the message's length, #496 F1).
+  local first
+  first=$(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 1 -e '"type":"user"')
+  if [[ -n $first && $first != *tool_result* && ( $first == *'\nTask:\nAct as the '* || $first == *'"Task:\nAct as the '* ) ]]; then
+    KIND=role
+    return 0
+  fi
   return 1
 }
 

@@ -1409,6 +1409,21 @@ def test_the_task_pair_in_a_session_with_the_builder_record_stays_a_builder(env)
     assert "builder" in text and "prepare for a clear" not in text
 
 
+def test_a_long_first_message_in_a_long_transcript_is_found_in_time(env):
+    long_first = "Background text of the planner. " * 3750 + "\n\nTask:\n" + ROLE_START
+    assert len(long_first) > 118_000
+    for first in (long_first, long_first.replace("Task:\n", "Task: ")):
+        write_transcript(env.transcript, user_line(first), *([PAD_LINE] * 1300), at(LIMIT))
+        assert env.transcript.stat().st_size > 1_048_576
+        start = time.monotonic()
+        result = env.run()
+        assert time.monotonic() - start < 3
+        if first is long_first:
+            assert "prepare for a clear" in context_of(result)[0]
+        else:
+            assert_silent(result)
+
+
 def test_a_task_line_not_followed_at_once_by_the_start_line_does_not_count(env):
     for first in ("Task:\n\n" + ROLE_START, "Task: " + ROLE_START, "Do the Task:\nplease " + ROLE_START):
         write_transcript(env.transcript, user_line(first), at(385_000))
