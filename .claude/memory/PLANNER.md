@@ -10,32 +10,27 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 13:31 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 13:59 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 13:31 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear
-during the day. Compacts since the last clear: 0. The general and the queue manager were reset at about 12:52 UTC, the
-docs manager started after that; the general manager was reset again at 13:31 UTC, after its save (`35ddc88`). All
-three are at work: the next start resets one only if it says that it is prepared.
+2026-12-26, 13:59 UTC, by session 4cd5213e-272b-41db-8f25-fe655e2d00c9 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). At work, **not prepared**. Compacts since the last
+clear: 0. No manager was prepared at this start, so none was reset; all three were reset or started today.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
-1. **#212 and #486 to Ben by button, when the dynasty planner has commented** (its three asks stand on its own ticket,
-   dynasty #884 issuecomment-8094122154, with `waits:planner`). The critical review with the case against is posted on
-   both: #212 issuecomment-8094103272 (eight lines and four corrections, now the planner's own PR, since S4 changes a
-   file under `.claude/`; A2 stays out for Ben to confirm); #486 issuecomment-8094103688 (the planner now advises the
-   smaller version: the go, then one word for merge and publish together). Neither is approved. The PR comes after
-   PR #480 has merged, with #488 (the sweep and another login's branch, low) before it or beside it. Then PR B's
-   wording, with #366, #390, #241 and #295's line.
+1. **PR #490** (`docs/rules-212-486`, at `2c9dda7`, version 0.9.26): Ben's answers on #212 (all seven) and #486 (two
+   questions at most), with #485. It waits for its document review, then Ben's word in the tools manager's chat. **It
+   merges after or together with #488's PR.** Then on #212: S5 waits for the test on #359 (do a builder's settings bind
+   the `web-fetch` subagent), A20 (the trust step in the README's list) and PR B's wording, with #366, #390, #241 and
+   #295's line. After twenty changes, count whether the second question is a formality (#486).
 2. **#487, milestones and labels, is the docs manager's** (new lane, opened on Ben's word of 2026-12-26). Its check of
    the figures is issuecomment-8094123711. The planner comments on its draft standard. Board 4 is written and read back
-   (#357 issuecomment-8093728887). To do: a Status and a milestone for #482 and #485 (the reset text has no step
-   for a refused start line; PR #483 is merged as `129c7e4`, mod 0.20.0); #183, #389 and #433 may be
+   (#357 issuecomment-8093728887). To do: a Status and a milestone for #482, #485 and #490; #183, #389 and #433 may be
    finished, check each before closing. **"Safety first" leads the Ready column** (Ben, by button), so after the open
    PRs come #192's rest, #191 and #295.
 3. **#472, a map** (label `wayfinder:map`, its tickets are sub-issues). #473 is merged (`ee86f8a`, mod 0.19.0, the
@@ -46,10 +41,8 @@ three are at work: the next start resets one only if it says that it is prepared
 4. **#427, the daily routine:** PR #476 is merged (`dead05c`, 0.9.24). Its worktree `docs/daily-routine-427` goes by
    the tools manager's closeout. Tonight is the first trial of the evening (`references/day.md`): note on #427 how long
    the wind-down took, who was asked twice, what was lost.
-5. **#401's PR one is PR #480,** at `bc55b72`, version 0.9.25: the document review is answered, F1 to F8 and the docs
-   lane's row are in (pull/480 issuecomment-8094150895). It waits for the re-check of F1, then Ben's word in the tools
-   manager's chat. It closes #232; #430 follows it. **#401's second PR** (each session writes its own queue entries) is
-   free to plan.
+5. **#401's PR one is merged** (PR #480, `d899988`, 0.9.25); #232 is closed. To do: lift #430's hold and plan it.
+   **#401's second PR** (each session writes its own queue entries) is free to plan.
 6. **#192, the rest:** its first PR #475 is merged (`9531dee`). To plan: checks 4, 5, 6 and 8, the path-form finding,
    and F7 of the re-check (pull/475 issuecomment-8093169832; how the host matches a compound allow is not checked).
    With it the builders' settings template (below, "Later"), which #475 has freed.
@@ -66,7 +59,8 @@ three are at work: the next start resets one only if it says that it is prepared
 - **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 is on it now, with #461. Then
   #295 (high, to be planned again; design: issuecomment-7257949311), #200 (held, behind #295), #213, #215.
 - **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): PR #470 and
-  PR #479 have merged (`ee86f8a`). Next is #443's part two (brief: issuecomment-8069752827), #343 (ask Ben its one choice first, by button), #438
+  PR #479 have merged (`ee86f8a`). #443's part two too (PR #483, `129c7e4`). Next is #343 (brief in its body, cut on Ben's
+  choice, issuecomment-8094623597), then #438
   with #334 and #448 in one brief, #262's half in the mod, #350, #185 (check its three questions of 2026-11-14
   first), #344, #347.
 - **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge.
@@ -85,13 +79,12 @@ three are at work: the next start resets one only if it says that it is prepared
 
 ### Waiting
 
-- **On Ben:** the merge word for PR #480 and later PR #484, in the tools manager's chat; #487's questions and the
-  `session-dispatch` command, in the docs manager's chat. In the queue, from the tools manager: the two hand runs of #203.
-- **On the tools manager:** PR #480's re-check; PR #484 (#464, #461): F1 is ruled at the end of section N of the second
-  draft advisory, and its builder has the one answer round.
-- **On the queue manager:** the answer of #443's live check, then #443's part two.
-- **On the dynasty planner:** the three asks on dynasty #884: #212, #486, PR #480. The Dugout Standard planner has given
-  its own.
+- **On Ben:** #343's go, in the queue manager's chat; later the merge words for PR #484 and PR #490, in the tools
+  manager's chat; #487's questions, in the docs manager's chat. The two runs of #203 are done, and it is closed.
+- **On the tools manager:** PR #490's document review; PR #484 (#464, #461): F1 is ruled at the end of section N of the
+  second draft advisory, and its builder has the one answer round; #488's PR.
+- **On the queue manager:** #343's dispatch; the live check of #443's part two, at the planner's next reset of a manager
+  whose process started after 13:28 UTC today.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -110,7 +103,7 @@ across a clear; the other managers are in the app's session list.
 ### Reads and checks due
 
 - **The count that the private note names** is made (2026-12-26). Its question goes to Ben when #464 has merged.
-- **#477** (tier unset): the session-start hook that is cut at its limit. Count how often it finishes, then set its tier.
+- **#477** (medium): the session-start hook that is cut at its limit. Its first step is a count.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
@@ -157,6 +150,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-26, Ben, by button and typed: the queue is read every 15 seconds; the heavy read gets a plan first; the CPU
   work is one map (#472, #473, #474); five tickets are Featured on board 4. The planner: way (a) on #464's second question.
 
+- 2026-12-26, Ben by button: #343 is cut to submitted answers, after a count that he asked for (issues/343
+  issuecomment-8094623597); all seven rules of #212 (issuecomment-8094679205); two questions at most (issues/486
+  issuecomment-8094679196).
 - 2026-12-26, Ben by button: the board's plan, "Safety first" and #401 Featured (#357 issuecomment-8093679997); a go
   asked while he is away is a queue Decision (#212 issuecomment-8093921763); one yes for all three projects (#486).
 
@@ -180,7 +176,7 @@ Cut to what still holds on 2026-12-25; the older text is in this file's history.
   `gh api repos/benjamininja/skills-plugins-hooks-agents/security-advisories/GHSA-rmcm-hp7c-7x2x --jq .description`.
 - **Planner PRs** come from a worktree of their own on a fresh branch from `origin/main`; this branch's worktree
   stays on the state branch. `/security-review` runs on the committed diff before the PR.
-- **ADR numbers:** the last one on `main` is 0022; 0023 is in PR #480.
+- **ADR numbers:** the last one on `main` is 0023.
 - **`venv:` lines in briefs:** `light` for a ticket proved by pytest or one that may change the catalog (Ben, #349);
   `no` for one proved by the plugin's own test command alone.
 - **Two PRs that set the same version** do not conflict in git: the second to merge goes one higher (PR #352).
