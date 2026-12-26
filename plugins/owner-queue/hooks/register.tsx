@@ -80,7 +80,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.21.0'
+const VERSION = '0.21.1'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -464,6 +464,7 @@ async function deliver(
 
 /** Puts the pane on screen and records whether a surface drew it. */
 async function show($: EngineInterface): Promise<void> {
+  forgetSettled()
   const { isPlaced } = await $.ui.open({ id: PANE, title: TITLE })
   await $.state.set(shownRef, isPlaced)
 }
@@ -1365,6 +1366,12 @@ const gone = new Map<string, boolean>()
 
 let isMigrating = false
 
+/**
+ * The list of queue files `migrate` last checked and finished on (#474); with
+ * none, the next read checks. A run that failed part way leaves it unset.
+ */
+let checkedFor: string | undefined
+
 /** True when the file is not there; an error counts as there, so nothing moves. */
 async function isGone($: EngineInterface, file: string): Promise<boolean> {
   const name = slashed(file).toLowerCase()
@@ -1392,20 +1399,39 @@ async function isGone($: EngineInterface, file: string): Promise<boolean> {
  * Each session's `delivered:` and `noted:` records move first, then
  * `answers` and `notes`, then `logged`, so a stop part way never says an
  * Answer again, and the next read finishes the move. Nothing is deleted.
+ * It runs at the first read in a process, then only when the list of queue
+ * files differs from the one last checked, or when the last run did not finish
+ * (a store read or write in it failed) (#474).
  */
 async function migrate(
   $: EngineInterface,
   sources: Source[],
   items: OwnerItem[],
 ): Promise<void> {
-  if (isMigrating) return
+  const list = sources
+    .map(one => slashed(one.file).toLowerCase())
+    .sort()
+    .join('\n')
+  if (isMigrating || list === checkedFor) return
   isMigrating = true
+  let isClean = true
+  // A store read in this run: a failure is noted, so the next read checks again.
+  const read = async (name: string): Promise<unknown> => {
+    try {
+      return (await $.store.get(name)) ?? undefined
+    } catch {
+      isClean = false
+
+      return undefined
+    }
+  }
   try {
     let all: string[] | undefined
     try {
       all = await $.store.keys()
     } catch {
       all = undefined
+      isClean = false
     }
     const mine = all === undefined ? await me($) : undefined
     const names = PATHED.flatMap(family =>
@@ -1419,7 +1445,7 @@ async function migrate(
     )
     const olds = new Map<string, { path: string; ids: Set<string> }>()
     for (const name of names) {
-      const value = await kept<unknown>($, name, undefined)
+      const value = await read(name)
       const isMark = Array.isArray(value)
       const keys = isMark
         ? value.filter((one): one is string => typeof one === 'string')
@@ -1458,7 +1484,7 @@ async function migrate(
     }
     if (moves.length === 0) return
     for (const name of names) {
-      const was = await kept<unknown>($, name, undefined)
+      const was = await read(name)
       if (was === undefined) continue
       const now = moves.reduce<unknown>(
         (value, one) => repathed(value, one.from, one.to),
@@ -1468,8 +1494,10 @@ async function migrate(
     }
   } catch {
     // Nothing is lost: what did not move moves at the next read.
+    isClean = false
   } finally {
     isMigrating = false
+    checkedFor = isClean ? list : undefined
   }
 }
 
@@ -2185,6 +2213,7 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
 
 /** The Refresh button: reads now and says what it found. */
 async function reread($: EngineInterface): Promise<void> {
+  forgetSettled()
   const now = await refresh($)
   $.ui.toast(
     now.hasFile
@@ -3179,6 +3208,21 @@ async function moveStartLine($: EngineInterface, from: string, to: string): Prom
   }
 }
 
+/** How long `roll` leaves a record it read as ended or cleared unopened (#474). */
+const SETTLED_MS = 10 * 60000
+
+/** The record files `roll` read as ended or cleared, in memory only. */
+const settled = new Set<string>()
+
+/** When that list was begun, by the mod's clock. */
+let settledAt: number | undefined
+
+/** Forgets the whole list: the pane opened, Refresh pressed, or 10 minutes gone. */
+function forgetSettled(): void {
+  settled.clear()
+  settledAt = undefined
+}
+
 /**
  * Reads every tracked session's record and start line, and what is held
  * for each one that is not running: pane-written answers and Notes it has
@@ -3191,6 +3235,8 @@ async function roll(
   wrote: OwnerNotes,
 ): Promise<void> {
   const now = await stamp($)
+  if (settledAt !== undefined && now - settledAt >= SETTLED_MS) forgetSettled()
+  const self_ = await me($)
   const folder = `${dataDir($)}/${SESSIONS}`
   let entries: { name: string; kind: string }[] = []
   try {
@@ -3209,11 +3255,19 @@ async function roll(
         : labelOf(file)
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
+    if (settled.has(entry.name)) continue
     const text = await slurp($, `${folder}/${entry.name}`)
     const one = text === undefined ? undefined : recordOf(text)
     if (one === undefined) continue
     const seen = seenOf(one, now)
-    if (seen === undefined) continue
+    if (seen === undefined) {
+      // Not this session's own record, and only one that was read and parsed.
+      if (one.id !== self_) {
+        if (settled.size === 0) settledAt = now
+        settled.add(entry.name)
+      }
+      continue
+    }
     const stat = await startLineStat($, one.id)
     const group = groupOf(one.project)
     // Times are kept to the minute and the due mark is worked out here, so the
@@ -3387,6 +3441,8 @@ export const register: Register = (on, settings) => {
   isWarned = false
   unmoved.clear()
   gone.clear()
+  checkedFor = undefined
+  forgetSettled()
   outgoing.clear()
 
   on('session.start', async ($, e, next) => {

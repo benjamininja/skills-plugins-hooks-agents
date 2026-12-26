@@ -507,6 +507,20 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.21.1 (#474, a lighter read)
+
+- **The check for a moved folder runs once for a list of queue files.** A
+  read runs it at the first read in a process, and again only when the list
+  of queue files differs from the one last checked, or when the last run did
+  not finish because a store read or write in it failed. What it does when it
+  runs is unchanged.
+- **The Sessions cards do not open a record again that was read as `ended`
+  or `cleared`.** The file names are kept in memory, not in the store, and
+  forgotten 10 minutes after the list was begun, when the pane is opened and
+  when Refresh is pressed. This session's own record and a record that could
+  not be read or parsed are never on the list. A session resumed under its old
+  id is back on its card after 10 minutes at the latest. No record is deleted.
+
 ### What is new in 0.21.0 (#343, three guards for what the owner submitted)
 
 - **No write replaces an answer the pane has not shown.** On every try of a

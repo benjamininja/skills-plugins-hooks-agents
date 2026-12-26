@@ -39,8 +39,10 @@ function world(on: On) {
 
     return one.endsWith(`/${QUEUE_PATH}`) ? QUEUE_PATH : one
   }
+  const opened: string[] = []
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
+    if (slash(e.path).includes('/sessions/')) opened.push(slash(e.path).split('/').pop() ?? '')
     const one = files.get(slash(e.path))
     if (one === undefined) throw new Error('missing')
 
@@ -137,7 +139,7 @@ function world(on: On) {
     })
   const lineOf = (id: string) => `${root()}/start-lines/${id}.md`
 
-  return { files, sent, toasts, copied, time, ids, faults, find, record, root, other, lineOf }
+  return { files, sent, toasts, copied, time, ids, faults, find, record, root, other, lineOf, opened }
 }
 
 /** The owner's first prompt, no start line: an agent role claims at it. */
@@ -1114,4 +1116,80 @@ test('F1, guard: the idle trigger sends nothing new in that state; it works as i
   await read($)
   expect(w.sent).toHaveLength(0)
   expect([...w.files.keys()].filter(path => path.includes('/requests/'))).toEqual([])
+})
+
+/** A read that is neither the pane opening nor Refresh: `/owner show`. */
+const plain = ($: Engine) => $.command.run({ command: 'owner', args: 'show' })
+const times = (opened: string[], name: string) => opened.filter(one => one === name).length
+
+test('#474: a record read as ended is not opened at the next read, and is opened again after 10 minutes', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('old-1', { state: 'ended' })
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBe(1)
+  await plain($)
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBe(1)
+  await w.time.advance(9 * MINUTE)
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBe(1)
+  await w.time.advance(2 * MINUTE)
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBeGreaterThan(1)
+})
+
+test('#474: a record read as cleared is opened again after the pane is opened, and after Refresh', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('old-1', { state: 'cleared' })
+  await plain($)
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBe(1)
+  await $.command.run({ command: 'owner', args: '' })
+  expect(times(w.opened, 'old-1.json')).toBe(2)
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBe(3)
+  await plain($)
+  expect(times(w.opened, 'old-1.json')).toBe(3)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  await ui.unmount()
+  expect(times(w.opened, 'old-1.json')).toBe(4)
+})
+
+test('#474: a session resumed under an id read as ended is on its card after 10 minutes', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('back-1', { state: 'ended', name: 'back-1' })
+  await plain($)
+  await w.time.advance(5 * MINUTE)
+  w.other('back-1', { state: 'idle', name: 'back-1' })
+  await plain($)
+  await w.time.advance(6 * MINUTE)
+  w.other('back-1', { state: 'idle', name: 'back-1' })
+  await plain($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /back-1 \(central-builder-manager\): running, idle/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('#474: a stopped or closed record is read each time and keeps its card; this session and a bad record are never listed', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('stop-1', { beat: w.time.now() - 91000 })
+  w.other('shut-1', { state: 'closed' })
+  w.files.set(`${w.root()}/sessions/bad-1.json`, { text: '{ not json', mtime: w.time.now() })
+  await plain($)
+  await plain($)
+  expect(times(w.opened, 'stop-1.json')).toBe(2)
+  expect(times(w.opened, 'shut-1.json')).toBe(2)
+  expect(times(w.opened, 'bad-1.json')).toBe(2)
+  expect(times(w.opened, 'planner-1.json')).toBeGreaterThanOrEqual(2)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'page:lines' })
+  expect(await ui.find({ text: /stop-1 \(central-builder-manager\): stopped/ })).toBeDefined()
+  expect(await ui.find({ text: /shut-1 \(central-builder-manager\): closed/ })).toBeDefined()
+  await ui.unmount()
 })
