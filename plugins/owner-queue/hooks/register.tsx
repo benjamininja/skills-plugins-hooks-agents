@@ -71,6 +71,7 @@ import {
   reference,
   report,
   said,
+  said as saidOf,
   sameFile,
   sessionOf,
   shown as printed,
@@ -226,12 +227,27 @@ function at(item: OwnerItem, file = item.queue ?? own ?? FILE): string {
   return `${file}|${idOf(item)}`
 }
 
-/** True when a record of Note lines holds `line` under any title of `file`. */
-function holds(record: OwnerNotes, file: string, line: string): boolean {
+/**
+ * True when `told` holds `line` as heard for the entry at `place`. A line the
+ * pane recorded under the entry's own key (`raw`) is heard only if `told` holds
+ * it under that key, so the same words on two entries are two lines. Any other
+ * line was adopted under a new title: it is heard if `told` holds it under the
+ * entry's key now, or under a title of `file` that no open entry has.
+ */
+function isHeard(
+  told: OwnerNotes,
+  raw: OwnerNotes,
+  file: string,
+  open: Set<string>,
+  place: string,
+  line: string,
+): boolean {
+  if ((told[place] ?? []).includes(line)) return true
+  if ((raw[place] ?? []).includes(line)) return false
   const head = `${file}|`
 
-  return Object.entries(record).some(
-    ([key, lines]) => key.startsWith(head) && lines.includes(line),
+  return Object.entries(told).some(
+    ([key, lines]) => key.startsWith(head) && !open.has(key) && lines.includes(line),
   )
 }
 
@@ -419,6 +435,8 @@ async function deliver(
   items: OwnerItem[],
   answered: OwnerAnswers,
   wrote: OwnerNotes,
+  /** The pane's record as stored, before a renamed entry's lines were added to `wrote`. */
+  raw: OwnerNotes,
 ): Promise<void> {
   if (isDelivering) return
   isDelivering = true
@@ -439,6 +457,7 @@ async function deliver(
     })
     const marked = await kept<string[]>($, `done:${mine}`, [])
     const told = await kept<OwnerNotes>($, `noted:${mine}`, {})
+    const open = new Set(items.map(item => at(item)))
     const fresh = items.flatMap(item => {
       const place = at(item)
       if (sessionOf(item) !== mine) return []
@@ -447,7 +466,7 @@ async function deliver(
         .filter(
           one =>
             (wrote[place] ?? []).includes(one) &&
-            !holds(told, item.queue ?? own ?? FILE, one),
+            !isHeard(told, raw, item.queue ?? own ?? FILE, open, place, one),
         )
         .map(one => ({ item, place, line: one }))
     })
@@ -2179,7 +2198,8 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   await migrate($, sources, items)
   await pull($)
   const answered = await penned($)
-  const wrote = adopted(items, await kept<OwnerNotes>($, NOTES, {}))
+  const raw = await kept<OwnerNotes>($, NOTES, {})
+  const wrote = adopted(items, raw)
   if (canPrep)
     await pickup(
       $,
@@ -2218,8 +2238,8 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   }
   $.ui.status(summary(now.items))
   await log($, items)
-  await deliver($, items, answered, wrote)
-  await roll($, items, answered, wrote)
+  await deliver($, items, answered, wrote, raw)
+  await roll($, items, answered, wrote, raw)
   if (canPrep) await tend($)
   await $.state.set(readAtRef, (await clock($)).time)
   // What was staged for an entry that has left the list is dropped, except
@@ -2497,6 +2517,7 @@ async function write1(
         open.map(one => ({ ...one, queue: file })),
         noted,
       )
+      const openKeys = new Set(open.map(one => at(one, file)))
       const unheard = (item: OwnerItem, have: OwnerNotes) =>
         [
           ...notesOf(item),
@@ -2505,20 +2526,28 @@ async function write1(
             .map(one => one.line),
         ].filter(
           line =>
-            (recorded[at(item, file)] ?? []).includes(line) && !holds(have, file, line),
+            (recorded[at(item, file)] ?? []).includes(line) &&
+            !isHeard(have, noted, file, openKeys, at(item, file), line),
         )
-      // An own done mark is stored nowhere: it is kept for a failed send, with
-      // the comments of the entry this session had not heard.
+      // An own done mark is kept for a failed send, with the comments of the
+      // entry this session had not heard. Those of an earlier Submit are said
+      // in this Submit's message too, since the entry leaves the file.
       for (const item of made.done) {
         if (mine === undefined || sessionOf(item) !== mine) continue
         const place = at(item, file)
         const carry = unheard(item, heard)
-        for (const line of carry)
-          if (!holds(told, file, line)) {
+        const thisSubmit = made.noted
+          .filter(one => idOf(one.item) === idOf(item))
+          .map(one => one.line)
+        for (const line of carry) {
+          if (!(told[place] ?? []).includes(line)) {
             told[place] = [...(told[place] ?? []), line]
             own.noted.push({ place, line })
             isToldChanged = true
           }
+          if (!thisSubmit.includes(line))
+            said.noted.push({ item, text: saidOf(line).text, line })
+        }
         own.done.push(doneLine(item, stamp, carry))
       }
       // This session's own Notes and entries are said by Submit, not carried.
@@ -2546,14 +2575,23 @@ async function write1(
       for (const item of made.done) {
         const to = sessionOf(item)
         if (to === undefined || to === mine) continue
-        const have = heardBy.get(to) ?? { ...(await kept<OwnerNotes>($, `noted:${to}`, {})) }
+        // A read that fails is not an empty record: nothing is written back over it.
+        let have = heardBy.get(to)
+        let isKnown = true
+        if (have === undefined)
+          try {
+            have = { ...(((await $.store.get(`noted:${to}`)) as OwnerNotes | undefined) ?? {}) }
+          } catch {
+            have = {}
+            isKnown = false
+          }
         const carry = unheard(item, have)
         const place = at(item, file)
         await $.store.set(`done:${to}`, [
           ...(await kept<string[]>($, `done:${to}`, [])),
           doneLine(item, stamp, carry),
         ])
-        if (carry.length > 0) {
+        if (carry.length > 0 && isKnown) {
           have[place] = [...(have[place] ?? []), ...carry]
           heardBy.set(to, have)
           await $.store.set(`noted:${to}`, have)
@@ -3335,7 +3373,9 @@ async function roll(
   items: OwnerItem[],
   answered: OwnerAnswers,
   wrote: OwnerNotes,
+  raw: OwnerNotes,
 ): Promise<void> {
+  const open = new Set(items.map(item => at(item)))
   const now = await stamp($)
   if (settledAt !== undefined && now - settledAt >= SETTLED_MS) forgetSettled()
   const self_ = await me($)
@@ -3428,14 +3468,19 @@ async function roll(
       const notes = notesOf(item).filter(
         line =>
           (wrote[place] ?? []).includes(line) &&
-          !holds(noted, item.queue ?? own ?? FILE, line),
+          !isHeard(noted, raw, item.queue ?? own ?? FILE, open, place, line),
       )
       if (notes.length > 0)
         lines.push(
           `${notes.length} ${notes.length === 1 ? 'Note' : 'Notes'}: ${reference(item)}`,
         )
     }
-    lines.push(...(await kept<string[]>($, `done:${one.id}`, [])))
+    // A done line may hold comments on further lines: the list shows its first.
+    lines.push(
+      ...(await kept<string[]>($, `done:${one.id}`, [])).map(
+        text => text.split('\n')[0],
+      ),
+    )
     if (lines.length > 0)
       held.push({ id: one.id, name: one.name, seen: one.seen, lines })
   }

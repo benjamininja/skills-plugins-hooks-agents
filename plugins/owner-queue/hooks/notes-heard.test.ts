@@ -208,6 +208,90 @@ test('a done mark without a comment gives the text it always gave', async ($, on
   await ui.unmount()
 })
 
+// The review of PR #510: F1, the same words on two entries are two comments.
+
+const SECOND = 'action:Fire the second login'
+const TWO = `${FILE}
+### [ ] Fire the second login
+- Session: session-2
+`
+
+test('F1: the same words on two entries of one session are said for each, when one is marked done', async ($, on) => {
+  const w = rig(on)
+  w.file = TWO
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'same words')
+  await type(ui, SECOND, 'same words')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.unmount()
+})
+
+test('F1: the same words on two entries marked done together are said for each', async ($, on) => {
+  const w = rig(on)
+  w.file = TWO
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'same words')
+  await type(ui, SECOND, 'same words')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: `done:${SECOND}` })
+  await ui.press({ key: 'submit' })
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.unmount()
+})
+
+// F2: an earlier comment is said when the raising session's own pane marks its entry done.
+
+test('F2: an earlier unheard comment is said by the own pane\'s Submit that marks its entry done', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'earlier thought')
+  await ui.press({ key: 'submit' })
+  await ui.press({ key: `done:${THEIRS}` })
+
+  w.session = 'session-2'
+  await ui.press({ key: 'submit' })
+  expect(times(w.sent, 'Comment: earlier thought')).toBe(1)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: earlier thought')).toBe(1)
+  await ui.unmount()
+})
+
+test('F2: the same after a failed send', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'earlier thought')
+  await ui.press({ key: 'submit' })
+  await ui.press({ key: `done:${THEIRS}` })
+
+  w.session = 'session-2'
+  w.fail = true
+  await ui.press({ key: 'submit' })
+  expect(w.sent).toHaveLength(0)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: earlier thought')).toBe(1)
+  await ui.unmount()
+})
+
 const RETITLED = (file: string) =>
   file.replace('### [ ] Fire the first login', '### [ ] Fire the login')
 
