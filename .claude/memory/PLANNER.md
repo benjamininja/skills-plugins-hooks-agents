@@ -18,8 +18,8 @@ Last state-back: 2026-12-26, 14:25 UTC, the prep at 300K.
 
 2026-12-26, 14:25 UTC, by session 4d54e883-c40c-4652-b563-0649a257427f (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 305K tokens, for a clear
-during the day. Compacts since the last clear: 0. No manager was prepared at this session's start, so none was reset;
-all three are at work, and the next start resets one only if it says that it is prepared.
+during the day. Compacts since the last clear: 0. Reset today by this session, after its prep: tools-owner-queue-manager, at about
+14:23 UTC (its head `9030516`). The other two are at work; the next start resets one only if it says that it is prepared.
 Sizes: this block 158 lines / 12659 bytes (budget 300 / 18,000); the read list 48469 bytes.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
@@ -90,9 +90,9 @@ Sizes: this block 158 lines / 12659 bytes (budget 300 / 18,000); the read list 4
   manager's chat, for PR #491 in the queue manager's chat, and for PR #492 in the docs manager's.
 - **On the tools manager:** its line that PR #489 has merged; PR #484 (#464, #461), whose builder has answered at
   `7ef6fa0`; the review of PR #492.
-- **On the queue manager:** PR #491 (#343) at `7593c04`; the builder's refused rename probe, which it was asked at 14:06
-  UTC to put in Ben's queue (the queue was empty at 14:19 UTC); the live check of #443's part two, at the planner's next
-  reset of a manager whose process started after 13:28 UTC today.
+- **On the queue manager:** PR #491 (#343) at `7593c04`, its review comes next; the builder's refused rename probe, sent as an Action to
+  the general manager for Ben's queue at 14:21 UTC; the live check of #443's part two, which the reset of 14:23 UTC gives:
+  it posts the result on #443 and closes it.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
