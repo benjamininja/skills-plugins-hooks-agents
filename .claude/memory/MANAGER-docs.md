@@ -32,9 +32,9 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:02 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
-start. **Prepared for its clear,** at about 322,000 tokens. Compacts since the last clear: 0.
-This block: 104 lines, about 6700 bytes.
+2026-12-26, 18:07 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
+start, after the Tools planner's reset. **At work, not prepared.** Compacts since the last clear: 0.
+This block: 106 lines, about 6797 bytes.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
 No subagent and no run of this session is left.
@@ -53,15 +53,19 @@ No subagent and no run of this session is left.
    - closeout after the general manager's pull, then Ben gets the link for SpunkyLlama:
      https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
 2. **Done: the columns of By result on board 4,** by Ben's mark in the pane (issues/487
-   issuecomment-8099641011). The general manager was asked to take the ticked entry out.
+   issuecomment-8099641011). The general manager was asked to take the ticked entry out; at 18:03 UTC
+   it still stood in the queue.
 3. **`docs/work-standard.md`, with its next change:** one line that By result shows Title, Status,
    Labels, Milestone, Parent issue and Linked pull requests (issues/487 issuecomment-8099370618).
-4. **The other two projects:** `benjamininja/Python-PowerBI-DynastyFantasyFootball#884`: the kinds are
-   on, and its 79 `Replaced:` lines wait for Ben's yes there; board 2 has no By result yet (its #918
-   issuecomment-8099440369). `benjamininja/Dugout-Standard-App#230`: steps 9 and 10 were being done.
-   Read their last comments for the end of it.
+4. **The other two projects,** read at 18:05 UTC:
+   - dynasty (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`): the kinds and the 79 `Replaced:`
+     lines are done (its issuecomment-8099354600), and board 2 has By result (its #918
+     issuecomment-8099696108). Left: Ben's hand step for that view's grouping and columns, in
+     dynasty's queue, and the labels of its #1029, which are its planner's;
+   - Dugout Standard (`benjamininja/Dugout-Standard-App#230`): the columns are done. Left: its pull
+     request 272 (270 is merged), then the last label rename with four filters of its board.
 5. **At a start:** `gh issue list --search "no:milestone"`, and a look for an open ticket with no
-   lane or no kind. None on 2026-12-26 without a milestone.
+   lane or no kind. Clean on 2026-12-26 at 18:03 UTC, but for the records named under Facts.
 6. #487 closes on Ben's word when 4 is done.
 
 ### Waiting
