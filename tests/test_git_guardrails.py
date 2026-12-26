@@ -1669,6 +1669,45 @@ def test_a_project_folder_with_an_accent_is_judged_as_before(locale, utf8_locale
     assert run_bytes(shell_payload(b"git push"), feature_repo, locale).returncode == 0
 
 
+# The Unicode spaces PowerShell reads as a word separator (the list in the hook).
+UNICODE_SPACES = [0x85, 0xA0, 0x1680, *range(0x2000, 0x200B), 0x2028, 0x2029, 0x202F, 0x205F, 0x3000]
+UNICODE_SPACE_IDS = [f"U+{c:04X}" for c in UNICODE_SPACES]
+
+
+def with_space(command, char):
+    return command.replace("\u2400", chr(char)).encode()
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "git reset\u2400--hard",
+    "git push origin\u2400main",
+    "git\u2400reset --hard",
+], ids=["before-the-option", "between-remote-and-main", "between-git-and-subcommand"])
+@pytest.mark.parametrize("char", [0xA0, 0x2003, 0x3000], ids=["U+00A0", "U+2003", "U+3000"])
+def test_a_unicode_space_between_words_does_not_hide_a_blocked_command(char, command, tool, locale, utf8_locale, on_feature):
+    result = run_bytes(shell_payload(with_space(command, char), tool), on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("char", UNICODE_SPACES, ids=UNICODE_SPACE_IDS)
+def test_each_unicode_space_of_the_list_separates_words(char, locale, utf8_locale, on_feature):
+    result = run_bytes(shell_payload(with_space("git reset\u2400--hard", char), "PowerShell"), on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("char", [0x2003], ids=["U+2003"])
+def test_a_commit_message_with_a_unicode_space_is_still_allowed(char, tool, locale, utf8_locale, on_feature):
+    command = with_space("git commit -m 'fix\u2400the text'", char)
+    result = run_bytes(shell_payload(command, tool), on_feature, locale)
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+
+
 # --- #461: F14, the mapping of `grep -n`'s line numbers back to readings ------
 # Readings with a byte above 127 are asked of one `grep -n`; the number of each
 # line it prints is mapped back to the reading's place among all readings.

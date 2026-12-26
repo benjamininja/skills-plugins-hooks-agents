@@ -164,6 +164,23 @@ if is_long "$INPUT"; then
 else
   [[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
 fi
+# The Unicode spaces PowerShell reads as a word separator, in UTF-8, become a
+# plain space before anything is matched, for both shell tools: `[[:space:]]`
+# matches ASCII spaces only, so a word split by one of them would otherwise not
+# be seen. The list was made with PowerShell's own parser (Windows PowerShell
+# 5.1.26100 on the machine of the builder): each character from U+0080 to
+# U+FFFF, without surrogates, was put between `git` and `push`, and the
+# character was kept when the parser read two command words. It kept 19:
+# U+0085 U+00A0 U+1680 U+2000 to U+200A U+2028 U+2029 U+202F U+205F U+3000.
+# A reading with no byte above 127 starts no loop.
+UNICODE_SPACES=($'\xc2\x85' $'\xc2\xa0' $'\xe1\x9a\x80'
+  $'\xe2\x80\x80' $'\xe2\x80\x81' $'\xe2\x80\x82' $'\xe2\x80\x83' $'\xe2\x80\x84'
+  $'\xe2\x80\x85' $'\xe2\x80\x86' $'\xe2\x80\x87' $'\xe2\x80\x88' $'\xe2\x80\x89'
+  $'\xe2\x80\x8a' $'\xe2\x80\xa8' $'\xe2\x80\xa9' $'\xe2\x80\xaf' $'\xe2\x81\x9f'
+  $'\xe3\x80\x80')
+if has_high_byte "$RAW"; then
+  for S in "${UNICODE_SPACES[@]}"; do RAW=${RAW//"$S"/ }; done
+fi
 # True when the input names a tool and none it names is Bash or PowerShell.
 names_only_other_tools() {
   local line name found=""
