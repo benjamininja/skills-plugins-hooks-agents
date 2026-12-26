@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 12:08 UTC, by session 8eacdfb6-c35f-4160-8a2d-435e6d64bfcc, named
+2026-12-26, 12:28 UTC, by session 8eacdfb6-c35f-4160-8a2d-435e6d64bfcc, named
 **tools-owner-queue-manager**, after its planner's reset of that morning. At work, not
 prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
@@ -42,57 +42,52 @@ planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
 **Accuracy pass:** the last full one was at `3ec8ce3`; this save changed Saved, item 1,
 In flight and Peers only.
 
-`main` and both checkouts stood at `d09a87b` (PR #466, session-dispatch 0.9.17);
-its CI on that commit is green.
+`main` and both checkouts stand at `76aaf59` (PR #470, mod 0.18.0); its CI on that commit
+was still running when read.
 
 ### Next
 
 The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
-1. **PR #470** (#229 and #455, with #443's role fix; medium, mod 0.18.0): reviewed at
-   `d80ea02`, one blocking finding, F1 (pull/470 issuecomment-8092545696). A fresh builder
-   answers it. Next action, once it reports: a fresh reviewer re-checks F1 only, then CI,
-   the hygiene hook and `tools/reproof.py` at the new head, then Ben's merge word. The
-   merge waits for the checks on `main`'s newest commit (#407); the general manager has
-   PRs #467 and #469 in line. Then closeout and both pulls.
-2. **The live looks after that merge,** under Reads and checks due. One of them, a reset by
-   the planner that gives this session its role, opens item 4.
-3. **#473** (low, not held, `venv: light`): the queue is read every 15 seconds, Ben's decision
-   of 2026-12-26. The brief is the ticket's body. Next action, right after PR #470 has
-   merged and both checkouts are pulled: dispatch it without Ben's word (#300's second
-   trial), and list it below. After its merge the planner measures an idle session (#472).
-4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
-   planner's brief is issues/443 issuecomment-8069752827. Next action, once items 1 to 3
+1. **#473** (low, mod 0.19.0): the queue is read every 15 seconds, Ben's decision of
+   2026-12-26. Its builder runs. Next action, at its PR: one review pass at effort low
+   (two if it is 600 lines or more), CI, the hygiene hook, `tools/reproof.py`, Ben's merge
+   word (it changes `plugins/`), closeout and both pulls. Then the planner measures an idle
+   session (#472).
+2. **The live looks after PR #470,** under Reads and checks due. They need a process started
+   after the pull of 2026-12-26. One of them, a reset by the planner that gives this session
+   its role, opens item 3.
+3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
+   planner's brief is issues/443 issuecomment-8069752827. Next action, once items 1 and 2
    are done: read its line numbers again on `main`, fill in the version, dispatch a fresh
    builder. One builder at a time writes `register.tsx`.
-5. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
+4. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
    PR #415 are on it (issuecomment-8002569138). Next action: its brief, once the planner
    lifts the hold.
-6. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
+5. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
    issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
-7. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+6. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-8. **#262's half in the mod** (held) stood before item 7. Nothing of it is built until the
+7. **#262's half in the mod** (held) stood before item 6. Nothing of it is built until the
    record on #405 stands; then it closes or gets a new scope (issues/262
    issuecomment-8041200108).
-9. Not ordered by the planner: #147, #202, #226, #234. #474 (the heavy read, held) is
+8. Not ordered by the planner: #147, #202, #226, #234. #474 (the heavy read, held) is
    planned with Ben first; its plan may take #344 and part of #334 along.
 
 ### Waiting
 
-- On Ben: no queue entry of this session. The merge word for PR #470 is asked by button
-  after its review.
-- On the planner: Ben's choice for #343, and the order of item 9.
+- On Ben: no queue entry of this session, and no question open.
+- On the planner: Ben's choice for #343, and the order of item 8.
 
 ### In flight
 
-- `t455-pane` (#455, medium, Sonnet, `-NoSetup`): session
-  9d10d32b-9aa5-434e-88dc-865650612541, started 2026-12-26 on Ben's go for #455, on PR
-  #470's branch. It answers F1 and mends the README points F3, F4, F6 and F7.
+- `t473-read15` (#473, low, Sonnet, `venv: light`): session
+  2a5118f3-4ed3-402d-bdc9-d20256d33bdf, started 2026-12-26 from `76aaf59`, without Ben's
+  word, under the second trial of #300.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched one ticket without Ben's
-word, #374, merged as PR #413. Nothing went wrong.
+**Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
+word: #374, merged as PR #413, nothing went wrong; and #473, running.
 
 ### Peers
 
@@ -111,7 +106,7 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 ### Reads and checks due
 
-- After PR #470's merge, live (issues/455 issuecomment-8070160653): a card shows its
+- Of PR #470, live, in a process on mod 0.18.0 (issues/455 issuecomment-8070160653): a card shows its
   session's full name; how the filter and the cards look; a planner's reset gives the
   role.
 - #411, live, in a chat on mod 0.17.0 or later (pull/458 issuecomment-8069465879): one
@@ -130,6 +125,10 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: PR #470 merged at `67a8f4e` as `76aaf59` (pull/470
+  issuecomment-8092923754).
+- 2026-12-26, Ben in the planner's chat: the queue is read every 15 seconds, #473, right
+  after PR #470 (#407's body).
 - 2026-12-25, Ben by button here: PR #458 merged at `c8993a0` as `cb69a32` (pull/458
   issuecomment-8069484404).
 - 2026-12-25, the planner: #229, #455 and the card names are one brief (issues/455
