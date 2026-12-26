@@ -57,6 +57,13 @@ Every ticket carries a `Tier:` line at the top of its body and the matching
 `tier:` label (`tier:haiku`, `tier:low`, `tier:medium`, `tier:high`,
 `tier:none`, or `tier:unset` until the planner sets one).
 
+A ticket whose detail stands in a draft advisory says so. No public text
+names an input, only its class: not the ticket, a commit message, the PR or a
+comment, a review finding and a builder's plan included. An input goes by
+message, as the manager sends the section. The tests may hold the inputs, and
+the branch is pushed only when they pass. A builder at 300K before that saves
+with a commit and no push, and the fresh one goes on in its worktree.
+
 **The work standard** ([docs/work-standard.md](../../docs/work-standard.md))
 holds here. The board is number 4 of `benjamininja`, written as `ticket.md`
 of `session-rules` says.
