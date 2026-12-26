@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 12:55 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
+2026-12-26, 13:12 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
 **tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
@@ -42,16 +42,17 @@ planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
 issuecomment-8093493573).
 Sizes: 108 lines, about 5800 bytes (budget 300 / 18,000).
 
-`main` and both checkouts stand at `ee86f8a` (PR #479, mod 0.19.0; pulled at about 12:44
-UTC); CI on that commit is green.
+`main` and both checkouts stand at `33146f1` (PR #478), by the general manager's report;
+its CI was still running when last read.
 
 ### Next
 
 The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
-1. **#443's part two:** the builder runs (In flight). Next action, when its PR is green by
-   its own check: the code review, `tools/reproof.py`, the hygiene check, then Ben's merge
-   word by button (`plugins/` and `docs/adr/` keep it).
+1. **#443's part two, PR #483:** in its one answer round on F1 (pull/483
+   issuecomment-8093876718). Next action, at the builder's new head: a fresh reviewer
+   re-checks F1 alone, `tools/reproof.py` and hygiene again, the review record, then Ben's
+   merge word by button (`plugins/` and `docs/adr/` keep it).
 2. **After that merge and pull:** the `events/` folder in the live clone's
    `plugins/owner-queue/` is no longer ignored and shows as untracked. It holds only the
    recorder's files (issues/443 issuecomment-8069752827, item 3). Look at it, then ask Ben
@@ -79,7 +80,8 @@ The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
 - **`t443-part-two`**, #443 part two, medium, session
   b73ef94a-b3ba-4e52-810c-4cb8b7f6136b, branch `worktree-t443-part-two`, base `ee86f8a`,
-  `venv: light`, not heavy, no profile. No PR yet. It alone writes `register.tsx`.
+  `venv: light`, not heavy, no profile. PR #483, at `5ee4566` when reviewed; it waits for
+  the builder's answer. It alone writes `register.tsx`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
