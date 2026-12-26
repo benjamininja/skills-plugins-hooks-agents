@@ -360,7 +360,7 @@ class Project:
             self.pr_note = "gh not found"
             return
         code, out, err = run([exe, "pr", "list", "--state", "all", "--limit", str(PR_LIMIT),
-                              "--json", "number,headRefName,headRefOid,state,baseRefName"],
+                              "--json", "number,headRefName,headRefOid,state,baseRefName,author"],
                              self.main)
         if code != 0:
             self.pr_note = "gh failed: " + (err.strip().splitlines() or ["exit %d" % code])[-1]
@@ -975,11 +975,35 @@ def worktree_branches(project):
     return {w["branch"] for w in parse_worktrees(out) if w["branch"]} if code == 0 else None
 
 
+def signed_in_login():
+    """The login gh is signed in as, or None when it cannot be read."""
+    exe = shutil.which("gh")
+    if exe is None:
+        return None
+    code, out, _ = run([exe, "api", "user", "--jq", ".login"], None)
+    return out.strip() or None if code == 0 else None
+
+
+def pr_author(project, reason):
+    """The author login of the merged PR a SWEEP reason names, or None when unreadable."""
+    m = re.search(r"PR #(\d+)", reason)
+    if not m:
+        return None
+    for p in project.prs or []:
+        if str(p.get("number")) == m.group(1):
+            a = p.get("author")
+            login = a.get("login") if isinstance(a, dict) else None
+            return login if isinstance(login, str) and login else None
+    return None
+
+
 def remote_mode(project, apply):
     """The origin half of --branches. A branch on origin goes only when all hold: its
-    tip is the head of a PR merged into the main branch, or an ancestor of one; it has
-    no open PR; it is not the main branch and does not start with state/; no worktree
-    holds a branch of its name; every read gave a clear answer. One push --delete each.
+    tip is the head of a PR merged into the main branch, or an ancestor of one; that
+    PR's author is the login gh is signed in as (an unread login or author leaves it
+    out); it has no open PR; it is not the main branch and does not start with state/;
+    no worktree holds a branch of its name; every read gave a clear answer. One push
+    --delete each.
     """
     names, err = remote_branches(project)
     if names is None:
@@ -988,6 +1012,7 @@ def remote_mode(project, apply):
     held = worktree_branches(project)
     counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
     todo, code = [], 0
+    login, others = False, 0  # False: the login is not read yet
     unread = held is None
     if unread:
         print("note: git worktree list failed: no remote branch is deleted")
@@ -1006,6 +1031,16 @@ def remote_mode(project, apply):
             verdict, reason = KEEP_UNCHECKED, "its name starts with a hyphen"
         if verdict == SWEEP and unread:
             verdict, reason = KEEP_UNCHECKED, "git worktree list failed"
+        if verdict == SWEEP:
+            if login is False:
+                login = signed_in_login()
+            author = pr_author(project, reason)
+            if login is None or author is None or author != login:
+                # not shown to be the signed-in login's: left out, counted, never named
+                others += 1
+                if login is None:
+                    code = 1
+                continue
         counts[verdict] += 1
         if verdict == SWEEP:
             todo.append((b, reason, tip))
@@ -1041,6 +1076,9 @@ def remote_mode(project, apply):
                     print(f"remote branch {b}: git push --delete failed: {line}")
                     code = 1
     print(remote_count_line(counts))
+    if others:
+        print("count of remote branches left out, not opened by the signed-in login: "
+              f"{others}" + (" (the login could not be read)" if login is None else ""))
     return code
 
 

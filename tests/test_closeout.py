@@ -343,15 +343,21 @@ def proj(tmp_path, monkeypatch):
     fakebin.mkdir()
     if WIN:
         (fakebin / "gh.cmd").write_text(
-            '@echo off\r\nif defined FAKE_GH_RC exit /b %FAKE_GH_RC%\r\ntype "%FAKE_GH_JSON%"\r\n',
+            '@echo off\r\nif defined FAKE_GH_RC exit /b %FAKE_GH_RC%\r\n'
+            'if "%1"=="api" (\r\n  if defined FAKE_GH_LOGIN_RC exit /b %FAKE_GH_LOGIN_RC%\r\n'
+            '  echo %FAKE_GH_LOGIN%\r\n  exit /b 0\r\n)\r\ntype "%FAKE_GH_JSON%"\r\n',
             encoding="utf-8")
     else:
         gh = fakebin / "gh"
-        gh.write_text('#!/bin/sh\n[ -n "$FAKE_GH_RC" ] && exit "$FAKE_GH_RC"\ncat "$FAKE_GH_JSON"\n',
+        gh.write_text('#!/bin/sh\n[ -n "$FAKE_GH_RC" ] && exit "$FAKE_GH_RC"\n'
+                      'if [ "$1" = api ]; then\n  [ -n "$FAKE_GH_LOGIN_RC" ] && exit "$FAKE_GH_LOGIN_RC"\n'
+                      '  echo "$FAKE_GH_LOGIN"\n  exit 0\nfi\ncat "$FAKE_GH_JSON"\n',
                       encoding="utf-8")
         gh.chmod(0o755)
     monkeypatch.setenv("PATH", str(fakebin) + os.pathsep + os.environ["PATH"])
     monkeypatch.delenv("FAKE_GH_RC", raising=False)
+    monkeypatch.delenv("FAKE_GH_LOGIN_RC", raising=False)
+    monkeypatch.setenv("FAKE_GH_LOGIN", "me")
     prs_file = tmp_path / "prs.json"
     monkeypatch.setenv("FAKE_GH_JSON", str(prs_file))
 
@@ -362,7 +368,8 @@ def proj(tmp_path, monkeypatch):
     p.prs = []
 
     def set_prs(prs):
-        p.prs = [{"state": "MERGED", "baseRefName": "main", **x} for x in prs]
+        p.prs = [{"state": "MERGED", "baseRefName": "main", "author": {"login": "me"}, **x}
+                 for x in prs]
         prs_file.write_text(json.dumps(p.prs), encoding="utf-8")
     p.set_prs = set_prs
     set_prs([])
@@ -1458,7 +1465,8 @@ LABELS = {"merged": "merged", "open": "open PR", "differs": "tip differs from it
 
 
 def remote_count(out):
-    return [x for x in out.splitlines() if x.startswith("count of remote branches")][-1]
+    return [x for x in out.splitlines()
+            if x.startswith("count of remote branches") and "left out" not in x][-1]
 
 
 def counted(**kw):
@@ -1490,6 +1498,64 @@ def test_remote_merged_pr_head_dry_run_then_apply(proj, capsys):
     assert "remote branch feat-a deleted (merged, PR #21)" in out
     assert remote_count(out) == counted(merged=1)
     assert not on_origin(proj, "feat-a") and on_origin(proj, "main")
+
+
+OTHER_LINE = "count of remote branches left out, not opened by the signed-in login: "
+
+
+def two_authors(proj):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    prs = [dict(x) for x in proj.prs]
+    for x in prs:
+        if x["number"] == 22:
+            x["author"] = {"login": "someone-else"}
+    proj.set_prs(prs)
+    push(proj, "feat-a")
+    push(proj, "feat-b")
+
+
+def test_remote_only_the_signed_in_logins_branch_is_taken(proj, capsys):
+    two_authors(proj)
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete remote branch feat-a (merged, PR #21)" in out
+    assert "remote branch feat-b" not in out and "someone-else" not in out
+    assert OTHER_LINE + "1" in out
+    assert remote_count(out) == counted(merged=1)
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #21)" in out
+    assert "remote branch feat-b" not in out and "someone-else" not in out
+    assert OTHER_LINE + "1" in out
+    assert not on_origin(proj, "feat-a") and on_origin(proj, "feat-b")
+
+
+def test_remote_unreadable_login_leaves_the_branch_out(proj, capsys, monkeypatch):
+    merged_loose(proj, "feat-a", 21)
+    push(proj, "feat-a")
+    monkeypatch.setenv("FAKE_GH_LOGIN_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert "remote branch feat-a deleted" not in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_remote_unreadable_author_leaves_the_branch_out(proj, capsys):
+    merged_loose(proj, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    prs = [dict(x) for x in proj.prs]
+    prs[0]["author"] = None
+    del prs[1]["author"]
+    proj.set_prs([{k: v for k, v in x.items() if k not in ("state", "baseRefName")} for x in prs])
+    # set_prs puts a default author back where the key is missing: write the file as is
+    Path(os.environ["FAKE_GH_JSON"]).write_text(json.dumps(prs), encoding="utf-8")
+    push(proj, "feat-a")
+    push(proj, "feat-b")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert "remote branch feat-a deleted" not in out and "remote branch feat-b deleted" not in out
+    assert OTHER_LINE + "2" in out
+    assert on_origin(proj, "feat-a") and on_origin(proj, "feat-b")
 
 
 def test_remote_ancestor_of_a_merged_pr_head_is_deleted(proj, capsys):
