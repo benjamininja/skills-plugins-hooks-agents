@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 13:00 UTC, by session
+2026-12-26, about 13:10 UTC, by session
 84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
 after a reset by tools-planner. Compacts since the last clear: 0.
@@ -21,7 +21,7 @@ PRs, the running builders and `main` were read on GitHub.
 Sizes of this block: 148 lines and about 7,800 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are at `c867cc5` (PR #481).
-CI on `main` was running there: read it before the next merge. The hand-over is recorded (issues/228
+CI on `main` is green there. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -33,26 +33,24 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
-1. **PR #478** (#471, low) went back to its builder: F1 upheld, F9 new (pull/478
-   issuecomment-8093536051). It must hold `main` at `c867cc5` and plugin version
-   0.9.23. On its answer: read F1 and F9 with the inputs of that comment, one real
-   run on this file, hygiene, the re-proof and Ben's word. Then the pull and the
+1. **PR #478** (#471, low) at `5777f5b`, plugin 0.9.23: the builder's answer is in
+   (pull/478 issuecomment-8093566966), and the failing inputs, one real run on this
+   file and hygiene pass. A fresh reviewer re-checks F1 and F9. Then the ruling table,
+   the re-proof when Windows CI is green, and Ben's word. Then the pull and the
    closeout of `t471-state-refs`.
 2. **PR #476** (the planner's rule text, #427) after PR #478: the document review is
    over (pull/476 issuecomment-8093039827) and its four points are taken at `a4a984e`
    (issuecomment-8093073113): read that change. Tell the planner that #478 has
    merged; it takes `main` in, and Ben's word is asked at that head.
-3. **PR #480** (the planner's rule text, #401) at `2afe615`: the Dugout Standard
-   planner has one objection (pull/480 issuecomment-8093444973). The planner was
-   asked to settle it and send the new head; the one document review starts there.
-   Then Ben's word.
+3. **PR #480** (the planner's rule text, #401) at `2afe615`, label `waits:planner`:
+   what it needs first is in pull/480 issuecomment-8093647374. The one document review
+   starts at the head the planner sends. Then Ben's word.
 4. **PR of #464** (medium, #461 rides along) when its builder reports: review (full,
    high; two passes at 600 lines or more), the hook tests run by the manager, and
    Ben's word. No detail of the gap goes on GitHub: only what the code does now.
-5. **The Tools board (#357):** Ben asked on 2026-12-26 for it to be organized; his
-   words, the figures and the advice are in issues/357 issuecomment-8093357700. The planner
-   plans it with Ben, #366 with it (label `waits:planner`). This manager then runs
-   `tools/board.py` on board 4.
+5. **The Tools board (#357)** is written and read back (issues/357
+   issuecomment-8093728887). Left: a look at whether the Focus view has its columns by
+   Status, and the planner's Status for #482.
 6. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
 7. **#400** closes when a builder past 300K has got its text: the fix is live since
@@ -65,10 +63,9 @@ rule text comes with #401).
 ### Waiting
 
 - On Ben, in the queue: "Start the threat-model reminder twice by hand (#203)",
-  `Session:` 84da061b-4e05-41b7-877c-4a660a0b221f, corrected to the web page after
-  his comment (issues/203 issuecomment-8093510018). When it is ticked: read both runs,
-  post them on #203 and close it. With no tick by 2027-01-01, 13:23 UTC, the
-  schedule makes the first run.
+  `Session:` 84da061b-4e05-41b7-877c-4a660a0b221f. His first run passed (run
+  51951567652) and opened #482; the second is still to come and must open nothing.
+  Then post both on #203 and close it.
 - On the planner's text PRs, each read as not merged on 2026-12-25:
   - ADR-0020 line 206 still says that the closeout script never deletes a remote
     ref (F5 of PR #424's review);
