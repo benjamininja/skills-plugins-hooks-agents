@@ -8,19 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 16:25 UTC, by session
-77c5e81e-4b98-4e88-971a-1ef746089ce9, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
-the 300K alarm. Compacts since the last clear: 0. No run and no reviewer is going on.
-**Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over a reset by the
-planner; after any other clear he types it again.
+2026-12-26, 16:43 UTC, by session
+f7461f6e-5db9-460a-a9a6-2cbf5d08a9d5, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared.
+Compacts since the last clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-26, after the last clear;** it carries over
+a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open PRs, the
 tickets under Next and the running builders were read live.
 
-Sizes of this block: 170 lines and about 9,900 bytes (budget 300 / 18,000).
+Sizes of this block: 163 lines and about 9,100 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `55ecabd` (PR #505), and its test run is green. The
+`origin/main` and both checkouts are at `abaffa1` (PR #503), and its test run is green. The
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -35,29 +35,22 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #503** (#192's rest, medium) is **Green at `587f7b6`**: CI, hygiene and the review, with F1,
-   F2, N1 and N2 closed (issuecomment-8097673814). Next: Ben's word by button at that head. For the
-   question: `settings_lint.py --commands` says before a dispatch what the settings do with each
-   command of a brief; the builders' template gains two exact rules, `git fetch origin` and
-   `git merge origin/main`; Ben's real settings file is not changed by it. Then the merge, the pull
-   (version 0.9.30), closeout of t192.
-2. **PR #509** (#507, step 1 of #191, medium, `Review: two`) at `1ac435b`: CI and hygiene are green,
-   three blocking findings F1 to F3 (issuecomment-8097732769), back with t507. After its answer: a
-   fresh reviewer re-checks the three, the ruling, Green, Ben's word (a plugin). It carries 0.9.30
-   too, so after #503 merges t507 is told to take `main` in and set 0.9.31. For the planner, from the
-   PR's body: how the script knows `gh`'s own folder (F2 may settle it).
-3. **PR #506** (#366, the planner's own rule text): Green at `3603d3e`, six advisory findings
-   (issuecomment-8097096480), label `waits:planner`. It needs a new head for the version, so the
-   advice is to fix F2 and F1 in it (issuecomment-8097440265). The next planner session answers;
-   then Ben's word at the new head.
-4. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+1. **PR #506** (#366, the planner's own rule text, version 0.9.31) at `b030fcb`: the change since the
+   document review is read, F1 to F3, F5 and F6 are fixed, hygiene and sizes pass. Next: CI at that
+   head, Ben's word by button, the merge, the pull (rules changed: tell the other managers and both
+   planners before and after), the worktree `rules-366`, and one line to tools-docs-manager, whose
+   next work waits for it.
+2. **PR #509** (#507, step 1 of #191, medium, `Review: two`): F1, F2, F3 and N1 are closed
+   (issuecomment-8098006005). It carries 0.9.31 as well, so after #506 merges t507 takes `main` in and
+   sets 0.9.32. Then CI and hygiene at the new head, Ben's word (a plugin), the merge, the closeout.
+3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-5. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-6. **#400** closes when a builder past 300K has got its text: the fix is live since
+5. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469.
-7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -71,13 +64,12 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### In flight
 
-- **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: idle, PR #503, medium,
-  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here. It only waits for the merge.
 - **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: PR #509 in its round, medium, `Review: two`,
   dispatched 2026-12-26 from `46ecd39` on Ben's go here (issues/507 issuecomment-8097293756).
 
-Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #505: none
-loose. The worktree `rules-366` is the planner's, of PR #506; `t438-claim-says` is the owner-queue lane's.
+It is on `worktree-t507-app-token`. No reviewer is running. The last sweep was after PR #503: none
+loose. The worktree `rules-366` is the planner's, of PR #506; `t234-notes-heard` is the
+owner-queue lane's.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
@@ -97,7 +89,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id a63a7fcd-2e8f-449e-aae4-2c552c97e409
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 5776fafa-db1f-4d17-b500-8151905bb604
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -121,6 +113,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #503 merged at `abaffa1`, on Ben's word by button here (pull/503
+  issuecomment-8097965436), t192 closed out.
 - 2026-12-26: PR #505 merged at `55ecabd` and PR #484 at `61f8c2b`, each on Ben's word by button here
   (pull/505 issuecomment-8097291356, pull/484 issuecomment-8097213464); t496 and t464 closed out.
   #505 crossed with #504 by five seconds (pull/505 issuecomment-8097440277): read `main` in the same
