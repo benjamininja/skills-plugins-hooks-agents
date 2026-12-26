@@ -34,38 +34,41 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:31 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
-**tools-owner-queue-manager**, at its start; not prepared. No background command and no
-subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
-not in the main checkout.
+2026-12-26, 18:32 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+**tools-owner-queue-manager**. **Prepared** for a clear at the 300K alarm; no background
+command and no subagent runs. One builder runs ("In flight"). Compacts since the last clear:
+0. The session stands in its state worktree, not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and the main checkout stand at `b91f3d2` (PR #524, the general manager's). No merge here
-before the general manager's line that its PR #521 is through, and `main` is green.
-Worktrees by the closeout script: 1 with an open PR, 5 locked, 4 refused for another reason; none is this lane's builder's.
+`main` and the main checkout stand at `b91f3d2` (PR #524, the general manager's); its tests
+still ran at this save.
+Sizes: the Current block has 148 lines, 8747 bytes (budget 300 / 18,000); the read list about 35151 bytes.
 
 ### Next
 
-The order is the planner's of 2026-12-26 (#407's body).
+The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#350 is done** and closed out (PR #519, owner-queue 0.22.0).
-2. **#234 and #512 are done** and closed out (PR #510).
-3. **#185** (low since its new body of 2026-12-26: names only, no entry ids) is dispatched ("In
-   flight"). At its green report: the re-proof, the code review, then Ben's merge word by
-   button. After the merge and the pull: an Action for Ben with the whole new `queues`
-   setting, sent to the general manager. Then **#344** and **#347,** whose bodies the planner
-   updates at their turn (issues/350 issuecomment-8099122835 has what still holds).
-4. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
+1. **#185** (low: names only, no entry ids) is with its second builder ("In flight"). When it
+   reports: failing lines if it asks for them, then the re-proof, the code review, and Ben's
+   merge word by button.
+2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
+   closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
+   setting to paste. Ben chooses the names; #185's body has the form.
+3. **#527** (`tier:unset`), if the planner places it before #344: builders can't read a failing
+   plugin test. It is mostly in `tools/`, so the general manager's lane may get it.
+4. **#344,** then **#347:** both in Backlog; the planner updates each body at its turn. What
+   still holds in the code: issues/350 issuecomment-8099122835. Ask when #185 has merged.
+5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the planner, holding nothing: a tier and a place for #527 (builders can't read a failing
-  plugin test); this manager's advice is before #344.
-- On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
-  `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
+- On the general manager: its line that PR #521 is through. **No merge here before it,** and
+  before `main` is green on the newest commit.
+- On the planner, holding nothing: a tier and a place for #527 (this manager's advice: before
+  #344).
 
 ### In flight
 
@@ -111,8 +114,6 @@ the app on 2026-12-26 at 15:02 UTC:
   entry, the second before the first final question shows.
 - Of PR #499, live, in a process on mod 0.21.1: the pane opens and its Sessions cards are
   drawn as before (pull/499 issuecomment-8096494797).
-- Until #447 is closed: a plugin test that fails in `tools/reproof.py` is run again on a
-  clean export with its whole output kept, for its name.
 - At the next check-in with Ben: the first state PR of this branch. None was ever opened.
 - 2027-01-04: the second trial of #300 ends.
 
@@ -231,6 +232,18 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
   did not (issues/443 issuecomment-8093316060). Look each time.
 - A count over transcripts prints counts only. A listing of the mod's `sessions`
   folder is one row per session, and it is long.
+- The git guard reads a whole command line. A push goes alone, as `git push origin HEAD:<state
+  branch>`; chained with a read that names `main` it is refused. A comment whose text quotes a
+  push command is refused too when it is written in a heredoc: write the file with the Write
+  tool and leave the command out (both seen on 2026-12-26).
+- A failing plugin test, read whole: `git archive` of the branch's `plugins/owner-queue` into
+  the scratchpad, `claude plugin test` on it into a file, then `grep -v '^(pass)'`. For the
+  before-proof, put the old `register.tsx` and `parse.ts` beside the new test file; where the
+  test imports a new function, the old file needs a stand-in, or the file does not load
+  (issues/185 issuecomment-8100252155).
+- Start the code reviewer from the main checkout (`ExitWorktree` first): while this session
+  stands in its state worktree, the reviewer's `git -C <builder's worktree>` reads are refused
+  (pull/519 issuecomment-8099490989).
 - A builder's pytest `--basetemp` never goes under its worktree: the drift tests
   leave a broken link there, and `closeout.py` then refuses
   (seen on `t351-claim`; its record was not looked up on 2026-12-25).
