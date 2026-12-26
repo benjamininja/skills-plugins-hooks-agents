@@ -82,6 +82,23 @@ the example settings files deny it.
    repositories with a fine-grained token, after a test. The central
    repository's `tools/token_check.py` runs that test; it writes only
    throwaway branches and PRs and cleans them up (tools #204).
+10. Optional: lint the real settings files for rules that repeat, shadow
+    each other or never match (tools #192, checks 1, 2, 3 and 7). The
+    central repository's `tools/settings_lint.py` reads the files and
+    writes nothing. It prints one line a finding, `FAULT` or `NOTE`, and
+    exits 1 on a `FAULT`, 2 on a file it can't read:
+
+    ```
+    python <central checkout>/tools/settings_lint.py <builders settings> <managers settings> --profiles <profiles file> --base <builders settings>
+    ```
+
+    A profile that names `baseSettings` also needs
+    `--base-for <profile>=<its base file>`. A file given only after
+    `--base` or `--base-for` is read for check 7 and gets no check 1, 2 or
+    3: name it among the files too, as the command shows for the builders'
+    file, to lint it. CI runs the linter on this
+    plugin's templates only; a real file is linted by this run, and its
+    output goes to the owner as text. The owner adds any allow rule for it.
 
 ## The config, `.claude/dispatch.json`
 
