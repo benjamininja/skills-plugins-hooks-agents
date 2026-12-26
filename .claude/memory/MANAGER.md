@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 13:10 UTC, by session
+2026-12-26, about 13:20 UTC, by session
 84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
 after a reset by tools-planner. Compacts since the last clear: 0.
@@ -21,7 +21,7 @@ PRs, the running builders and `main` were read on GitHub.
 Sizes of this block: 148 lines and about 7,800 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are at `33146f1` (PR #478).
-CI on `main` was running there: read it before the next merge. The hand-over is recorded (issues/228
+CI on `main` is green there. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -39,9 +39,12 @@ rule text comes with #401).
 2. **PR #480** (the planner's rule text, #401) at `2afe615`, label `waits:planner`:
    what it needs first is in pull/480 issuecomment-8093647374. The one document review
    starts at the head the planner sends. Then Ben's word.
-3. **PR of #464** (medium, #461 rides along) when its builder reports: review (full,
-   high; two passes at 600 lines or more), the hook tests run by the manager, and
-   Ben's word. No detail of the gap goes on GitHub: only what the code does now.
+3. **PR #484** (#464 and #461, medium) at `a59eddb`, label `waits:planner`: one
+   blocking finding, confirmed by a run (pull/484 issuecomment-8093957084). Its
+   detail and the two ways are at the end of the draft advisory that #464 names,
+   and nowhere in public. After the ruling: hand it to the builder by message, then
+   the answer round, a fresh re-check, the hook tests again at the new head, and
+   Ben's word. Hygiene passed at `a59eddb`.
 4. **The Tools board (#357)** is written and read back (issues/357
    issuecomment-8093728887). Left: a look at whether the Focus view has its columns by
    Status, and the planner's Status for #482.
@@ -69,8 +72,8 @@ rule text comes with #401).
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running;
-  its last commit on GitHub is `a59eddb`.
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: idle,
+  waits for the ruling on PR #484.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #478: none loose.
