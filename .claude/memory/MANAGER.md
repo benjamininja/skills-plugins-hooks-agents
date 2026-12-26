@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:37 UTC, by session
+2026-12-26, 17:46 UTC, by session
 fd6e3b53-e9bf-464e-840e-82b383a5de20, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work,
 not prepared. Compacts since the last clear: 0.
@@ -20,7 +20,7 @@ tickets under Next and the running builders were read live.
 
 Sizes of this block: 177 lines and about 10,300 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `14ca22c` (PR #513). The
+`origin/main` and both checkouts are at `f5ad685` (PR #516). The
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -35,17 +35,18 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #516** (#511, low, builder t511-hook-snippet): **Ben gave the merge word by button here on
-   2026-12-26, at `1c5d37c`,** Green, no finding (pull/516 issuecomment-8099022900). It merges when
-   the test run of `main` at `14ca22c` is green; then the pull, a line to the two lane managers, the planner
-   and dff-builder-manager, the closeout with `claude rm`, and the branch sweep.
-   **After it, the next dispatch** waits for the planner to put a card in Ready on board 4, or for Ben's
-   go. First candidate: #447 (low, has a brief, still in Backlog). The start check is new since PR #506:
-   read "Before a dispatch" of `session-dispatch` before the next one.
-2. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+1. **#447** (low, `tools/reproof.py`): builder t447-reproof-failure is at work, see In flight. At its green PR:
+   a full review, effort low, the re-proof, then **Ben's word by button** (the script that reads Green), the
+   merge, the pull, the closeout.
+2. **Then #517, then #518** (both low, briefs in their bodies, cards in Ready, no file in common with each other
+   or with #447). The trial of #300 covers both dispatches. One at a time while memory is near the floor of
+   7,168 MB (8,501 free at the last dispatch); if it is well above, they may run side by side. Both PRs can merge
+   on Green alone only if every path is on the closed list: #517's are; #518 changes `plugins/README.md`, so it
+   keeps Ben's word.
+3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-3. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+4. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -53,22 +54,20 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: one Action in the queue, "#191: make the trial repository, the App and its key", the planner's,
   with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
-- On the planner: #447's card in Ready and four lines of its brief (issues/447 issuecomment-8099185705,
-  label `waits:planner`). The planner is cleared and answers that label first.
-- On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged and pulled, and
-  each closes out its own worktree (`t234-notes-heard`, `docs-508`).
+- On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged,
+  pulled and closed out.
 
 ### In flight
 
-- **t511-hook-snippet,** #511, session 8719dd94-1871-43e0-ac02-42767dfcac92: low, dispatched 2026-12-26 from
-  `5809699` on Ben's go here, so outside the trial's count. PR #516, Green, with Ben's word.
+- **t447-reproof-failure,** #447, session 46e4f530-d99a-4532-b7a8-dc9160c0a06a: low, dispatched 2026-12-26 from
+  `f5ad685` under the trial (issues/447 issuecomment-8099348043). No PR yet; its card is in In Progress.
 
-It is on `worktree-t511-hook-snippet`. No reviewer is running. The last sweep was after PR #509: none
+It is on `worktree-t447-reproof-failure`. No reviewer is running. The last sweep was after PR #516: none
 loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488, #495, #498 and #496, merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498 and #496, merged; #447 running. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -108,6 +107,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #516 merged at `f5ad685`, on Ben's word by button here (pull/516
+  issuecomment-8099288362), t511 closed out; #511 is closed.
 - 2026-12-26: PR #513 merged at `14ca22c`, on Ben's word by button here (pull/513
   issuecomment-8099160680), its worktree closed out; #366 is closed.
 - 2026-12-26: the go for #511, "Start #511", in this chat (issues/511 issuecomment-8098820167).
