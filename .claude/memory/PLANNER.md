@@ -10,17 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, about 17:05 UTC, during the day.
+Last state-back: 2026-12-26, 17:05 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, about 17:05 UTC, by session cd3c3ad4-f7a9-4892-b5ca-8e1763bf177d (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
-clear: 0. **Managers:** all three are fresh since today and at work; none was reset at this start. Look at their state files
+2026-12-26, 17:05 UTC, by session cd3c3ad4-f7a9-4892-b5ca-8e1763bf177d (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 305K tokens, for a clear during the
+day. Compacts since the last clear: 0. **Managers:** all three are fresh since today and at work; none was reset at this start. Look at their state files
 for a later prep.
-Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
+Sizes: this block 175 lines / 14101 bytes (budget 300 / 18,000).
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -28,26 +28,26 @@ Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
 1. **PR #513, `human-led` in place of `owner-led`** (#366, version 0.9.33): the document review is answered at
    `e978ece` (pull/513 issuecomment-8098436200); it also lets a fresh builder start while the card is in In Review. Left: the
    dynasty planner's word on the workflow line, then Ben's word in the general manager's chat. It closes #366. PR #506 is merged (`e3e33fa`), and both planners have their line on it.
-   **The docs manager is on the clean-up of #487:** the lane labels are on all 68 open tickets; next the six cards in Ready,
-   `held` by the checked list, the colors, `human-led`, and #508 with the change to `docs/work-standard.md`
-   (issues/487 issuecomment-8098300810). From then on the planner keeps Ready.
-2. **#295** (high, "Safety first" leads Ready): planned again, half done. The findings, the counts and what is left stand in the
+   **The docs manager is on the clean-up of #487:** the lane labels are on all 68 open tickets. Its PR #514 (#508) also takes in
+   `human-led`, by the six places named on #508 (issuecomment-8098430573); then the label itself, the cards in Ready, `held` by
+   the checked list, the colors. From then on the planner keeps Ready. The two other planners have been told of the rename.
+2. **#191** (high): the plan stands in its body, six steps. Step 1 is done (PR #509, `5809699`). **Now the planner writes Ben's
+   steps for step 2:** the App, its key, `store`, the installation, each with its link and what a pass and a fail look like.
+   What the documentation and the script say, and the one open choice (his list of projects, or a trial from a test file), is
+   in issuecomment-8098469996. `store` waits for the general manager's pull of PR #509. Then the trial, then step 3's briefs.
+3. **#295** (high, "Safety first" leads Ready): planned again, half done. The findings, the counts and what is left stand in the
    second draft advisory (Reference, "Draft advisories"), section O. Next: finish the check that section names, then one button to
    Ben, since the smaller way narrows the design he approved. Then the brief. Read the private note on PR 384 first.
-3. **#212 and #363 after PR #490** (merged as `d1d2b1b`, 2026-12-26, 15:04 UTC): #363 closes when the next ten builders
+4. **#212 and #363 after PR #490** (merged as `d1d2b1b`, 2026-12-26, 15:04 UTC): #363 closes when the next ten builders
    push after their review. On #212: S5 waits for the test on #359, then A20 (the trust step in the README's list) and
    PR B's wording. After twenty changes, count whether the second question is a formality (#486).
-4. **#472, the map:** #474 and #493 are merged. Left: which sessions have to be open, and whether a full machine slows the
+5. **#472, the map:** #474 and #493 are merged. Left: which sessions have to be open, and whether a full machine slows the
    work. About 2027-01-09 count again against the baseline of issues/493 issuecomment-8095933989 (13 of 30 refusals by an
    idle holder), and whether a builder is passed over.
-5. **#427, the daily routine:** tonight is the first trial of the evening (`references/day.md`): note on #427 how long
+6. **#427, the daily routine:** tonight is the first trial of the evening (`references/day.md`): note on #427 how long
    the wind-down took, who was asked twice, what was lost.
-6. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
+7. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
-7. **#191** (high): the plan stands in its body, six steps. Step 1 is done (PR #509, `5809699`). The review's two
-   points are settled and in the body (issuecomment-8098170864). **Now the planner writes Ben's steps for step 2**
-   (the App, its key, the throwaway repository; the check that `hosts.yml` keeps its user is one) and runs the trial. Then the
-   briefs of step 3.
 8. **#456, the inbox** (human-led): nothing before the count of 2027-01-04.
 9. **Four old lines in Ben's own memory folder** (dotclaude) still name the planned compact and the delete flag: `MEMORY.md`,
     `preferences-detail.md`, `token-gating-loop.md`, `feedback_claude_merges_after_approval.md`. Asked in this chat on
@@ -77,9 +77,10 @@ Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** the four lines of Next, 9. In the managers' chats, soon: the merge words for PR #513 and #510.
+- **On Ben:** the four lines of Next, 9. In the managers' chats, soon: the merge words for PR #513, #514 and #510.
 - **On the general manager:** PR #513.
-- **On the dynasty planner:** its word on the workflow line of PR #513.
+- **On the dynasty planner:** its word on the workflow line of PR #513, asked by message, to be given on the PR.
+- **On the docs manager:** PR #514 with the six places.
 - **On the queue manager:** PR #510 (#234): Ben asked for one rare case first (issues/234 issuecomment-8098405929); it closes #512. #443 stays open
   for one line, a `Session:` line re-keyed at a reset.
 - **Running in the background of this chat:** nothing. No subagent.
