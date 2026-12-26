@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:05 UTC, by session
+2026-12-26, 17:17 UTC, by session
 f7461f6e-5db9-460a-a9a6-2cbf5d08a9d5, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared.
 Compacts since the last clear: 0.
@@ -35,15 +35,16 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #513** (#366, the planner's own rule text, version 0.9.33) at `e978ece`: the document review
-   found nothing blocking (issuecomment-8098412753), and the change since `52141f7` is read, with no
-   finding. Hygiene and sizes pass. Next: CI at that head, the dynasty planner's read of the workflow
-   line on the PR, then Ben's word by button, the merge, the pull (rules changed: notices before and
-   after), the worktree `human-led`. The label `waits:planner` still stands on it. Anything for the
-   planner goes on the PR: that session is prepared for a clear.
+1. **PR #513** (#366, the planner's own rule text, version 0.9.33) is **Green at `e978ece`**
+   (issuecomment-8098596883), no finding open. It waits for the dynasty planner's read of the workflow
+   line: asked on the dynasty project's issues/918 with `waits:planner`, since that planner is prepared
+   for a clear; its next session posts the read on the PR and sends one line. Then Ben's word by button,
+   the merge, the pull (rules changed: notices before and after), the worktree `human-led`.
 2. **The next dispatch** waits for the planner to put a card in Ready on board 4. Every open ticket has
    its lane label since 2026-12-26 (`lane:general` on 52). Before the first dispatch, read "Before a
    dispatch" of `session-dispatch` again: the start check is new since PR #506.
+   First candidates, both low with a brief and still in Backlog: #511 (asked of Ben here on 2026-12-26,
+   no answer yet) and #447.
 3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
