@@ -38,11 +38,9 @@ start. At work, not prepared. Compacts since the last clear: 0.
 
 ### Next
 
-1. **PR #492, the shared page `docs/work-standard.md`** (branch `docs/work-standard-487`, its
-   own worktree). Reviewed, no blocking finding open (pull/492, the last comments). Next
-   action: read Green at its head, Ben's merge word by button, the merge, one line to the
-   other two managers before and after it, then `closeout.py` for the worktree. The general
-   manager pulls the checkouts.
+1. **PR #492 is merged** (`7309444`, 2026-12-26): `docs/work-standard.md` is the standard now.
+   Left: once the general manager reports its pull, `closeout.py` for the worktree
+   `work-standard-487` (dry run, then `--apply`), and read CI on `main`'s new commit.
 2. After the Tools planner's text PR and the `state_refs.py` ticket: take `held` off the
    tickets that only wait for a turn on a file, put `lane:general` on the 59 tickets with no
    lane, set one color per label family. Until then no `held` comes off.
@@ -53,7 +51,8 @@ start. At work, not prepared. Compacts since the last clear: 0.
 
 ### Waiting
 
-- On Ben: the merge word for PR #492.
+- On Ben: nothing.
+- On the general manager: the pull after PR #492, asked by message.
 - On the Tools planner: its text PR and the script ticket; with them N3 of PR #492 (`waits:` read
   before a dispatch).
 - On the dynasty and Dugout Standard planners: their own regroup, on Ben's yes (dynasty #884, Dugout
@@ -90,7 +89,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-26, Ben by button here: links only for real needs, the `backlog` label goes, and
   yes to dynasty's ten, Dugout Standard's six and the tools regroup
   (issuecomment-8095060674). Tools was regrouped the same day; the read-back is there.
-- 2026-12-26, Ben by button here: an assignee is always a person (issuecomment-8095194268).
+- 2026-12-26, Ben by button here: an assignee is always a person (issuecomment-8095194268);
+  PR #492 merged at `8d5b7e1` as `7309444` (pull/492 issuecomment-8095295578).
 
 ## Reference
 
