@@ -1292,3 +1292,32 @@ def test_precompact_from_a_subagent_or_with_no_transcript_is_silent(env):
     assert_silent(precompact(env, agent_id="agent-1"))
     env.transcript.unlink()
     assert_silent(precompact(env))
+
+
+# The kind of session is found by grep over the first megabyte (#468)
+
+PAD_LINE = j({"type": "system", "subtype": "pad", "content": "x" * 900})
+
+
+def test_a_builder_with_a_manager_message_gets_its_text_in_time(env):
+    messages = [peer_line(f"Go on with step {n} of ticket 468. " + "y" * 5000) for n in range(19)]
+    builder_transcript(env.transcript, *messages, *([PAD_LINE] * 1300), at(LIMIT))
+    assert env.transcript.stat().st_size > 1_048_576
+    start = time.monotonic()
+    result = env.run()
+    assert time.monotonic() - start < 5
+    text, _ = context_of(result)
+    assert "post your state on your ticket" in text
+
+
+def test_a_role_line_typed_late_in_the_first_megabyte_is_a_role(env):
+    quoted = [tool_result_line("Act as the planner " + "z" * 3000) for _ in range(15)]
+    write_transcript(env.transcript, *quoted, *([PAD_LINE] * 900), user_line(ROLE_START),
+                     *([PAD_LINE] * 400), at(LIMIT))
+    assert env.transcript.stat().st_size > 1_048_576
+    start = time.monotonic()
+    result = env.run()
+    assert time.monotonic() - start < 5
+    text, _ = context_of(result)
+    assert "post your state on your ticket" not in text
+    assert "prepare for a clear" in text
