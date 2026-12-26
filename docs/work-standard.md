@@ -115,7 +115,8 @@ Every project's board has the same five columns, in this order:
 - Work starts from Ready. Of the tickets that take turns on one file, only
   the first in line stands there.
 - A map or a record never stands in Ready or In Progress.
-- No session moves a card to In Review. A pull request that says only
+- No session moves a card to In Review, or back while that pull request is
+  open, also when it goes to a fresh builder. A pull request that says only
   `Part of #<n>` does not move the card, since work is left on the ticket.
 - A session shows its work by In Progress and the manager's start comment on
   the ticket. So whoever wants to start looks at both, and at the assignee.
