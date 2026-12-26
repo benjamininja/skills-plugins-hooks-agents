@@ -1262,3 +1262,232 @@ def test_boards_rows_check_their_arguments():
                                 (OWNER, NUMBER, "a/b;rm")):
         with pytest.raises(ValueError):
             board.boards_rows(owner, number, repo, runner=CheckFake(), read=never_read)
+
+
+# ---- status (#498) -----------------------------------------------------------------
+
+STATUS_FIELD = "PVTSSF_lADOstatus1"
+STATUS_OPTIONS = [{"id": "opt_todo", "name": "Todo"}, {"id": "opt_ready", "name": "Ready"},
+                  {"id": "opt_prog", "name": "In Progress"}, {"id": "opt_done", "name": "Done"}]
+OTHER_URL = "https://github.com/someone/some-repo/issues/99"
+
+
+def status_item(url, status=None, archived=False, seen=True, item_id=ITEM):
+    values = [{"__typename": "ProjectV2ItemFieldTextValue", "text": "x",
+               "field": {"id": "PVTF_text", "name": "Note"}}]
+    if status:
+        option = next(o for o in STATUS_OPTIONS if o["name"] == status)
+        values.append({"__typename": "ProjectV2ItemFieldSingleSelectValue", "name": status,
+                       "optionId": option["id"], "field": {"id": STATUS_FIELD, "name": "Status"}})
+    content = {"__typename": "Issue", "number": 1, "title": "t", "url": url, "state": "OPEN",
+               "repository": {"nameWithOwner": "someone/some-repo"}} if seen else None
+    return {"id": item_id, "type": "ISSUE" if seen else "REDACTED", "isArchived": archived,
+            "content": content, "fieldValues": {"nodes": values}}
+
+
+def status_page(nodes, has_next=False, cursor="s1"):
+    return json.dumps({"data": {"viewer": {"projectV2": {"items": {
+        "totalCount": len(nodes), "pageInfo": {"hasNextPage": has_next, "endCursor": cursor},
+        "nodes": nodes}}}}})
+
+
+def status_fields(options=STATUS_OPTIONS, kind="SINGLE_SELECT", name="Status"):
+    node = {"__typename": "ProjectV2SingleSelectField", "id": STATUS_FIELD, "databaseId": 5,
+            "name": name, "dataType": kind, "options": options}
+    return nodes_answer("fields", [FIELD_NODES[0], node])
+
+
+class StatusFake(Fake):
+    """Answers item pages in order and the fields; the rest as Fake."""
+
+    def __init__(self, pages, fields=None, **kw):
+        super().__init__(**kw)
+        self.pages = list(pages)
+        self.fields = status_fields() if fields is None else fields
+
+    def __call__(self, argv, token, stdin=None):
+        query = argv[4].removeprefix("query=") if argv[:3] == ["gh", "api", "graphql"] else None
+        if query in (board.ITEMS_QUERY, board.FIELDS_QUERY):
+            self.calls.append((list(argv), token))
+            self.inputs.append(stdin)
+            if query == board.FIELDS_QUERY:
+                return 0, self.fields, ""
+            answer = self.pages.pop(0)
+            return answer if isinstance(answer, tuple) else (0, answer, "")
+        return super().__call__(argv, token, stdin)
+
+
+def mutations_of(fake):
+    return [c for c in calls_of(fake) if any(a.startswith("query=mutation") for a in c)
+            or c == board.BODY_CALL]
+
+
+@pytest.mark.parametrize("argv", [
+    ["status", OWNER, NUMBER],
+    ["status", OWNER, NUMBER, "https://example.com/a/b/issues/1"],
+    ["status", OWNER, NUMBER, URL + ";rm"],
+    ["status", OWNER, NUMBER, URL, "--to"],
+    ["status", OWNER, NUMBER, URL, "--to", "a\nb"],
+    ["status", OWNER, NUMBER, URL, "--to", ""],
+    ["status", OWNER, NUMBER, URL, "--option", "x"],
+])
+def test_bad_arguments_of_status_stop_before_the_store_and_any_call(argv):
+    fake = StatusFake([])
+    with pytest.raises(SystemExit) as exc:
+        board.main(argv, runner=fake, read=never_read)
+    assert exc.value.code == 2 and fake.calls == []
+
+
+def test_status_is_a_listed_action():
+    with pytest.raises(SystemExit) as exc:
+        board.parse_args(["status", "--help"])
+    assert exc.value.code == 0
+    assert "board.py status" in board.__doc__
+
+
+def test_status_prints_the_url_and_the_status_name_and_sends_no_mutation(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL, "Done"), status_item(URL, "Ready")])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: Ready\n"
+    assert calls_of(fake) == [board.LOGIN_CALL,
+                              gql(board.ITEMS_QUERY, "-F", f"number={NUMBER}", "-F", "first=100")]
+    assert mutations_of(fake) == []
+
+
+def test_status_of_an_item_with_no_status_says_so(capsys):
+    fake = StatusFake([status_page([status_item(URL)])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: no status\n"
+
+
+def test_status_says_archived_for_an_archived_item(capsys):
+    fake = StatusFake([status_page([status_item(URL, "Done", archived=True)])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: Done (archived)\n"
+
+
+def test_status_finds_an_item_on_a_second_page_and_stops_there(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL)], True, "s1"),
+                       status_page([status_item(URL, "Todo")], True, "s2"),
+                       status_page([status_item("https://github.com/a/b/issues/3")])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: Todo\n"
+    pages = calls_of(fake)[1:]
+    assert len(pages) == 2 and "after=s1" in pages[1] and not any(a.startswith("after=") for a in pages[0])
+
+
+def test_status_does_not_read_a_select_field_of_another_name_as_status(capsys):
+    other = status_item(URL)
+    other["fieldValues"]["nodes"].append({
+        "__typename": "ProjectV2ItemFieldSingleSelectValue", "name": "Done", "optionId": "x",
+        "field": {"id": "PVTSSF_other", "name": "Size"}})
+    fake = StatusFake([status_page([other])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: no status\n"
+
+
+def test_status_of_an_item_not_on_the_board_stops_with_exit_2_and_counts_unseen_items(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL), status_item("", seen=False),
+                                    status_item("", seen=False)], True),
+                       status_page([status_item("", seen=False)])])
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "Done"],
+                      runner=fake, read=reader()) == 2
+    captured = capsys.readouterr()
+    assert captured.out == "" and URL in captured.err and "3" in captured.err
+    assert len(captured.err.strip().splitlines()) == 1
+    assert mutations_of(fake) == []
+
+
+def test_status_not_found_with_no_unseen_items_does_not_mention_any(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL)])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 2
+    assert "cannot see" not in capsys.readouterr().err
+
+
+def test_status_to_sets_the_option_with_the_name_matched_without_case(capsys):
+    fake = StatusFake([status_page([status_item(URL, "Ready")])])
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "in progress"],
+                      runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: Ready -> In Progress\n"
+    assert calls_of(fake)[-1] == gql(
+        board.SET_MUTATIONS["option"][0], "-f", f"project={PROJECT_ID}", "-f", f"item={ITEM}",
+        "-f", f"field={STATUS_FIELD}", "-f", "value=opt_prog")
+    assert len(mutations_of(fake)) == 1
+
+
+def test_status_to_on_an_item_with_no_status_names_the_old_one_as_no_status(capsys):
+    fake = StatusFake([status_page([status_item(URL)])])
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "Todo"],
+                      runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: no status -> Todo\n"
+    assert len(mutations_of(fake)) == 1
+
+
+def test_status_to_the_status_it_has_writes_nothing_and_says_so(capsys):
+    fake = StatusFake([status_page([status_item(URL, "In Progress")])])
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "IN PROGRESS"],
+                      runner=fake, read=reader()) == 0
+    assert capsys.readouterr().out == f"{URL}: already In Progress, nothing written\n"
+    assert mutations_of(fake) == []
+
+
+@pytest.mark.parametrize("fields", [
+    nodes_answer("fields", [FIELD_NODES[0]]),
+    status_fields(kind="TEXT"),
+    status_fields(name="State"),
+])
+def test_status_to_stops_with_exit_2_when_the_board_has_no_single_select_status(fields, capsys):
+    fake = StatusFake([status_page([status_item(URL, "Ready")])], fields=fields)
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "Done"],
+                      runner=fake, read=reader()) == 2
+    captured = capsys.readouterr()
+    assert captured.out == "" and "Status" in captured.err
+    assert len(captured.err.strip().splitlines()) == 1 and mutations_of(fake) == []
+
+
+def test_status_to_a_name_no_option_has_lists_the_names_with_exit_2(capsys):
+    fake = StatusFake([status_page([status_item(URL, "Ready")])])
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "Blocked"],
+                      runner=fake, read=reader()) == 2
+    captured = capsys.readouterr()
+    assert captured.out == "" and len(captured.err.strip().splitlines()) == 1
+    for option in STATUS_OPTIONS:
+        assert option["name"] in captured.err
+    assert mutations_of(fake) == []
+
+
+def test_status_passes_on_an_answer_that_is_not_a_page(capsys):
+    fake = StatusFake([(0, "<html>not json</html>", "")])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 1
+    captured = capsys.readouterr()
+    assert captured.out == "<html>not json</html>" and "could not be read" in captured.err
+    assert mutations_of(fake) == []
+
+
+def test_status_passes_on_a_failed_second_page_with_its_exit_code(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL)], True), (1, "", "gh: HTTP 502\n")])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 1
+    captured = capsys.readouterr()
+    assert captured.out == "" and "HTTP 502" in captured.err
+
+
+def test_status_to_passes_on_a_failed_write_with_its_exit_code(capsys):
+    class FailsWrite(StatusFake):
+        def __call__(self, argv, token, stdin=None):
+            if any(a.startswith("query=mutation") for a in argv):
+                self.calls.append((list(argv), token))
+                return 1, "", "gh: HTTP 500\n"
+            return super().__call__(argv, token, stdin)
+
+    fake = FailsWrite([status_page([status_item(URL, "Ready")])])
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "Done"],
+                      runner=fake, read=reader()) == 1
+    captured = capsys.readouterr()
+    assert captured.out == "" and "HTTP 500" in captured.err
+
+
+def test_status_to_passes_on_an_unreadable_fields_answer(capsys):
+    fake = StatusFake([status_page([status_item(URL, "Ready")])], fields="not json")
+    assert board.main(["status", OWNER, NUMBER, URL, "--to", "Done"],
+                      runner=fake, read=reader()) == 1
+    assert mutations_of(fake) == []
