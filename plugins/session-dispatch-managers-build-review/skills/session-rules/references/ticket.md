@@ -56,11 +56,14 @@ asks of a session:
   | It waits for | Mark |
   |---|---|
   | another ticket | a "blocked by" link to it |
-  | the owner's decision, a date, a later day | `held`, and a `Held:` line under the `Tier:` line that says what ends it |
-  | a step by the owner's own hands | `owner-led` |
+  | a decision that is made elsewhere, a date, a later day | `held`, and a `Held:` line under the `Tier:` line that says what ends it |
+  | a person who leads it: the ticket itself is the talk, the decision or the step by hand | `human-led`, with `tier:none`; the Assignee says who. Nobody assigned: any developer of the project may take it |
   | an answer from a session or a person | `waits:<who>`, set by whoever waits, taken off by whoever answers |
   | its turn on a shared file | none: the order of the cards is the order (with no board: `held`) |
 
+- **A session assigns a person only on that person's own word,** also where
+  a skill such as `wayfinder` claims a ticket by assigning it. A map, a
+  record and work a planner writes itself get no `human-led`.
 - Only the planner or the owner sets or lifts `held`. If the label and the
   line disagree, the ticket counts as held.
 - **Ready is the planner's column.** A ticket moves there when it has its
@@ -71,7 +74,8 @@ asks of a session:
 - **Whoever starts the work moves the card to In Progress:** the manager
   at a dispatch, a planner for its own work.
 - **In Review and Done are GitHub's.** The board moves a card to In Review
-  when a PR that closes the ticket opens. No session moves one there.
+  when a PR that closes the ticket opens. No session moves one there, or
+  back while that PR is open, also when it goes to a fresh builder.
 - **A board is written by its own project:** the planner decides what it
   shows, and the planner or a manager runs the script, for a step that can
   be undone with no word from the owner. Deleting a field or a view needs a

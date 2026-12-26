@@ -68,8 +68,8 @@ nothing here. After its planner's reset a manager reads on.
 - A project's rules file may name the work a haiku tier never takes.
 - **The planner sets the tier** on the ticket: a `Tier:` line at the top
   of its body and the matching label. When torn between two, the higher.
-  A ticket worked with the owner (grilling, prototype, a map) is
-  `Tier: none (worked with the owner)`.
+  A ticket that a person leads (a talk, a decision, a step by hand), a map,
+  a record and work a planner writes itself are `Tier: none`.
 - **The manager copies the tier**, in this order: the stage's tier in the
   project rules file, then the ticket's `Tier:` line, then the brief. It
   never picks one. A `Tier:` or `Profile:` line counts only where the

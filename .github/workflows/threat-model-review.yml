@@ -30,7 +30,7 @@ jobs:
             exit 0
           fi
           cat > body.md <<EOF
-          Tier: none (owner-led)
+          Tier: none
 
           This is the dated review of the threat model for role sessions, ADR-0018:
           https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/adr/0018-threat-model-for-role-sessions.md
