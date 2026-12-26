@@ -34,28 +34,30 @@ This file stands in for `MANAGER.md` in that read list.
 
 2026-12-26, by session 138c2cfe-0bec-4884-84db-60b2bd92fdbe, the lane's first
 start. At work, not prepared. Compacts since the last clear: 0.
-**`session-dispatch`:** not typed in this chat yet. #487 does not need it; a
-dispatch, a merge or a closeout does.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-26.
 
 ### Next
 
-1. **#487: the shared document in `docs/`,** from the draft (issues/487
-   issuecomment-8094839641) with the changes of issuecomment-8094956246 and Ben's last
-   answers (issuecomment-8095060674). Next action: Ben's go for this manager's own PR, then
-   write it on a branch of its own from `origin/main`.
+1. **PR #492, the shared page `docs/work-standard.md`** (branch `docs/work-standard-487`, its
+   own worktree). Reviewed, no blocking finding open (pull/492, the last comments). Next
+   action: read Green at its head, Ben's merge word by button, the merge, one line to the
+   other two managers before and after it, then `closeout.py` for the worktree. The general
+   manager pulls the checkouts.
 2. After the Tools planner's text PR and the `state_refs.py` ticket: take `held` off the
    tickets that only wait for a turn on a file, put `lane:general` on the 59 tickets with no
    lane, set one color per label family. Until then no `held` comes off.
 3. Board 4: In review goes and a view by lane is made. The script can change neither a
    column nor a grouping, so both are steps for Ben's hand: one queue entry for all three
    boards once #366 has merged, sent ready to the general manager.
-4. What a claim is (questions 2 and 3 of Dugout Standard's #226) goes to Ben here only on
-   that planner's yes; the ask is on its ticket.
+4. The weekly check is a script ticket, not filed yet: the Tools planner's to size.
 
 ### Waiting
 
-- On Ben: the go for the document's PR.
-- On the Tools planner: its text PR and the script ticket.
+- On Ben: the merge word for PR #492.
+- On the Tools planner: its text PR and the script ticket; with them N3 of PR #492 (`waits:` read
+  before a dispatch).
+- On the dynasty and Dugout Standard planners: their own regroup, on Ben's yes (dynasty #884, Dugout
+  Standard's #230). Both were prepared for a clear when told.
 
 ### In flight
 
@@ -88,6 +90,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-26, Ben by button here: links only for real needs, the `backlog` label goes, and
   yes to dynasty's ten, Dugout Standard's six and the tools regroup
   (issuecomment-8095060674). Tools was regrouped the same day; the read-back is there.
+- 2026-12-26, Ben by button here: an assignee is always a person (issuecomment-8095194268).
 
 ## Reference
 
