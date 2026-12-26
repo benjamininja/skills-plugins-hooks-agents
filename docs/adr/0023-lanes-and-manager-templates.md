@@ -42,7 +42,7 @@ Two things were measured first (#401, 2026-12-23):
 - **What limits the number is the machine:** 7 GB of memory available before
   one more is asked for. It is a first setting, until #379 has measured it.
 - **While two or more managers run, a merge waits** until the tests on the main
-  branch's newest commit have finished green. A project with no such tests
+  branch's newest commit have finished green. A project with no tests on a push
   reads what reached the main branch since its proof, and proves again where a
   file meets.
 - **Shared steps have one named manager:** the pulls of a main checkout, branch
