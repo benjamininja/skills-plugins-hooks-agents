@@ -34,30 +34,22 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 16:10 UTC, by session 35a66cf5-5c53-48e2-82cd-00d6481f3854, named
-**tools-owner-queue-manager**. **Prepared** for a clear, at about 305K tokens; no background
-command runs. Compacts since the last clear: 0. The session stands in its state worktree, not
-in the main checkout.
+2026-12-26, 16:20 UTC, by session a63a7fcd-2e8f-449e-aae4-2c552c97e409, named
+**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0. The
+session stands in its state worktree, not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` stands at `55ecabd` (PR #505, the general manager's), six seconds after `d90557b` (PR
-#504, this lane's); the tests of both were still running at this save.
-Both checkouts stood at `61f8c2b` (PR #484); the pull of #504 is owed by the general manager.
-Sizes: 134 lines, about 7600 bytes (budget 300 / 18,000).
+`main` stands at `55ecabd` (PR #505), and both checkouts with it. The tests on `d90557b` (PR
+#504) and on `55ecabd` are green.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#438 is merged** (PR #504, `d90557b`). Left: read `main`'s tests on that commit and on `55ecabd` (red is a
-   revert PR and an Action for Ben), and, once the general manager reports the pull,
-   the closeout of `t438-claim-says` ("In flight"). The branch sweep is the general manager's.
-2. **#234** (medium): one brief in its body, with point 1 of #494, which is closed into it. After
-   #504's pull: ask Ben's go by button, with the For Ben line and the counts of issues/234
-   issuecomment-8096796708; then dispatch, `-NoSetup`, the version one patch up from 0.21.2.
-   Three points of PR #504's review may go along: the planner is asked on the ticket
-   (`waits:planner`); no answer by Ben's go means the body as it stands.
+1. **#438 is done:** merged (PR #504, `d90557b`), tests green, its builder closed out.
+2. **#234** (medium): in flight, with two points of PR #504's review ("In flight"). Next: at
+   the builder's Green, the code review and the re-proof, then Ben's merge word.
 3. **#443:** the live check of the role passed and is posted. Open for one line: a
    `Session:` line re-keyed at a reset with an open queue entry. The clear of 2026-12-26,
    about 15:00 UTC, had no open entry, and neither has the next one. Look at a later one,
@@ -70,15 +62,14 @@ The order is the planner's of 2026-12-26 (#407's body).
 
 ### Waiting
 
-- On the planner: the three review points on #234, which hold nothing.
-- On Ben: nothing. No entry of this session is in the queue.
-- On the general manager: the pull of both checkouts after PR #504.
+- On the planner, the general manager and Ben: nothing. No entry of this session is in the
+  queue.
 
 ### In flight
 
-- **`t438-claim-says`**, #438, done and idle, its PR merged; to be closed out after the pull:
-  session 5ff4f38e-b4f4-4c40-9900-37855080c4df (short id 5ff4f38e), branch
-  `worktree-t438-claim-says`. `claude stop`, the closeout script, then `claude rm`.
+- **`t234-notes-heard`**, #234, dispatched 2026-12-26 at about 16:18 UTC: session
+  c110f3e8-bc54-4f37-896e-803ecd1a14d8 (short id c110f3e8), branch
+  `worktree-t234-notes-heard`, from `55ecabd`, version 0.21.3.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -119,6 +110,9 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: the go for #234 (issues/234 issuecomment-8097520922).
+- 2026-12-26, the planner: F2 and F3 of PR #504's review go along with #234, F1 stays out
+  (issues/234 issuecomment-8097490400).
 - 2026-12-26, the planner: #494 closed into #234, one brief (issues/234 issuecomment-8096796708).
 - 2026-12-26, Ben by button here: PR #504 merged at `3f010d7` as `d90557b` (pull/504
   issuecomment-8097342748).
