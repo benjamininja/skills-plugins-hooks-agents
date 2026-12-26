@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 16:05 UTC, by session
+2026-12-26, 16:04 UTC, by session
 77c5e81e-4b98-4e88-971a-1ef746089ce9, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Working.** Compacts
 since the last clear: 0.
@@ -19,8 +19,8 @@ The last accuracy pass (#427) was at the save of 2026-12-25. At this save the op
 PRs, the tickets under Next and the running builders were read live.
 
 `origin/main` and both checkouts are at `46ecd39` (PR #501). Its test run 51969601480 hung in
-Windows shard 2 (normal: 4 minutes; its limit is 40, so 16:21 UTC). No merge before it is green;
-if it fails, the re-run is Ben's (an Action). The hand-over is recorded (issues/228 issuecomment-7017901725).
+Windows shard 2 and was started again (attempt 2, 16:03 UTC). No merge before it is green. The
+owner-queue manager has asked Ben about it. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -39,14 +39,14 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    of both checkouts, closeout of t464, both heads to the managers that got the notice (owner-queue,
    docs, dff-builder-manager, dff-etl, dff-app) and tools-planner. Then the one check that the ruling
    at the end of the draft advisory of #464 names, its result there, never in public.
-2. **PR #506** (#366, the planner's own rule text) is Green at `3603d3e`, no blocking finding, six
-   advisory (issuecomment-8097096480). The planner was asked: as it is, or fix F2 and F1 first. Then
-   Ben's word at the head it names. It can merge before #503 and #505 and keeps 0.9.29.
-3. **PR #505** (#496, low) at `dea53e4`: F1 blocking, back with t496 (issuecomment-8097096466). After
-   its answer: a fresh reviewer re-checks F1 alone, then the ruling, Green and Ben's word (a hook).
-4. **PR #503** (#192's rest, medium) at `15364df`: F1 and F2 blocking, back with t192
-   (issuecomment-8097096515). After its answer: a fresh re-check of the two, the ruling, Green and
-   Ben's word. #505 and #503 each take `main` in and one version up after the merge before them.
+2. **PR #505** (#496, low) is Green at `866da1b`, F1 closed, and **Ben gave the merge word** for that
+   head, after #484 (issuecomment-8097291356). Then closeout of t496.
+3. **PR #503** (#192's rest, medium) at `5d3bf6c`: the builder answered F1 and F2
+   (issuecomment-8097266711), and the manager's own run of the triggers is right. Left: the fresh
+   re-check, the ruling, hygiene, CI, `main` taken in with the next version, Ben's word at that head.
+4. **PR #506** (#366, the planner's own rule text) is Green at `3603d3e`, six advisory findings
+   (issuecomment-8097096480). It has the label `waits:planner`: as it is, or fix F2 and F1 first. The
+   next planner session answers; no merge question before that. It takes `main` in after #505.
 5. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
 6. **#400** closes when a builder past 300K has got its text: the fix is live since
@@ -71,18 +71,20 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   (about 185K tokens at 15:42 UTC).
 - **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: PR #503, medium,
   dispatched 2026-12-26 from `d1d2b1b` on Ben's go here (about 198K tokens at 15:42 UTC); in its round.
-- **t496-role-alarm,** #496, session 81d57a7c-9a67-4271-b17b-1c68ac39dcda: PR #505, low,
-  dispatched 2026-12-26 from `5c8d6b5` without Ben's word (#300); in its round.
+- **t496-role-alarm,** #496, session 81d57a7c-9a67-4271-b17b-1c68ac39dcda: idle, PR #505, low,
+  dispatched 2026-12-26 from `5c8d6b5` without Ben's word (#300).
+- **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: medium, `Review: two`,
+  dispatched 2026-12-26 from `46ecd39` on Ben's go here (issues/507 issuecomment-8097293756).
 
 Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #501: none
 loose. The worktree `rules-366` is the planner's, of PR #506.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488 and #495, all merged, and #498, merged, and #496, its PR open. **Five count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488 and #495, all merged, and #498, merged, and #496, its PR open. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336)
-and #495 (pull/497 issuecomment-8095985240).
+#495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
 The first trial's count: issues/300 issuecomment-7914307505.
 
 ### Peers
