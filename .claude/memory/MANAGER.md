@@ -8,16 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 18:10 UTC, by session
+2026-12-26, 18:35 UTC, by session
 bb6ed4a0-6bac-4277-9a22-03315957a556, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work, not prepared.**
-Its planner reset it at 18:00 UTC. Compacts since the last clear: 0. No reviewer is running.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for the morning's reset,** at the
+end of the day (issues/427 issuecomment-8100272320) and past the 300K alarm. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-The last accuracy pass (#427) was at the save of 2026-12-25.
+The accuracy pass (#427) was made at this save: every ticket and PR under Next, Waiting and In flight was read live,
+and the queue file is empty. Not checked: the Reference block, line by line.
 
-`origin/main` and both checkouts are at `b91f3d2` (PR #524); its test run was still going at this save.
+`origin/main` and both checkouts are at `49691ad` (PR #521); the run on `b91f3d2` before it is green, the one on
+`49691ad` was still going at this save: **read it first.** One background wait on that run may still end after this save.
+Sizes: this block 108 lines and 6,748 bytes (budget 300 / 18,000); the read list 33,604 bytes.
 
 ### Next
 
@@ -31,36 +34,29 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
-   never go on GitHub.** Its plan is read and fits. The 92 inputs are in its
-   test file: Ben ran the copy script, checked by program.
-   At its green report the planner's count at the head comes
-   first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
-2. **PR #521** (the planner's own, session-dispatch plugin 0.9.34) merges at `a3cc916` on Ben's word of 2026-12-26, by button
-   here (pull/521 issuecomment-8100084496), once `main`'s run on `b91f3d2` is green. It is Green and re-proved. The docs and
-   owner-queue managers hold their merges until a line that it is through. For its pull: the notices before, a line with
-   both heads after, and the closeout of the worktree `kind-push-advisory`.
-3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
-   character it needs. The result and two ways on stand at the end of section N of the draft advisory
-   that #464 names, for the planner. Never in public.
-4. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
-   a root memory file by the Edit or Write tool in the live folder, read whether
-   the hook's reminder printed, and note it on #241.
+1. **#295** (high): builder t295-odd-syntax was told to go on to its green report, then to save. **Its inputs never go on
+   GitHub** (section P of the second draft advisory; a copy is in its `builder-state` folder). First look for its report
+   and its PR. At a green report the planner's count at the head comes first, then two review passes with no input in any
+   comment, the hook tests by the manager, and Ben's word. The reviewers look at the look-back change and the escaped-space
+   case, which the builder tells by message. No report: it is replaced as `session-dispatch` "Follow up" says.
+2. **The pull after PR #522** (the docs manager's, #382), if it merges in the evening: it sends a line, the pull is this manager's.
+3. **#526** (medium, step 3 of #191, `Review: two`): its brief is in the body, the card stands in Backlog. It needs Ben's go,
+   by button here, and the card in Ready.
+4. **#477 and #53** (both low, cards in Ready): under the trial of #300, in the planner's order. **#54** (low) stands in Backlog.
 
 ### Waiting
 
-- On Ben: nothing.
-- On the planner: the tier of #525.
-- On the owner-queue manager and the docs manager: nothing. PR #519 is merged, #522 is the docs manager's to merge; each
-  sends a line before and after, and the pull after it is this manager's.
+- On Ben: nothing in the queue. His go for #526 is not asked yet.
+- On the planner: nothing now; its count for #295 after the green report.
+- On the docs manager: its line after PR #522. On the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
 
 - **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
-  `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). No PR yet.
+  `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). Branch `worktree-t295-odd-syntax`, local commit `bc090d3` with
+  changes on top, not pushed at this save. No PR yet.
 
-It is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #524:
-none loose.
+No reviewer is running. The last sweep was after PR #521: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -101,79 +97,20 @@ dff-etl-manager and dff-app-manager too.
   again unless a PR on his answer says otherwise. The planner posts the count.
 - After a two-pass review: its tokens in a comment on #376 (so far:
   issuecomment-8044603556 and issuecomment-8069760634).
+- At the next edit of a root memory file by the Edit or Write tool in the live folder: read whether the hook's
+  reminder printed, and note it on #241, which is closed (issues/241 issuecomment-7997138743).
 
 ### Decided since the last merged state PR
 
-- 2026-12-26: the word for #520, #524 and #521, "Merge all three", by button here. PR #520 merged at `635c966` (pull/520
-  issuecomment-8100105832), t447 closed out; #447 is closed. PR #524 merged at
-  `b91f3d2`, t518 closed out; #518 is closed.
-- 2026-12-26: PR #523 merged at `038eb24`, on Ben's permission here for that one command (pull/523
-  issuecomment-8099944486), t517 closed out; #517 is closed.
-- 2026-12-26: the go for #295, by button here (issues/295 issuecomment-8099397026).
-- 2026-12-26: PR #516 merged at `f5ad685`, on Ben's word by button here (pull/516
-  issuecomment-8099288362), t511 closed out; #511 is closed.
-- 2026-12-26: PR #513 merged at `14ca22c`, on Ben's word by button here (pull/513
-  issuecomment-8099160680), its worktree closed out; #366 is closed.
-- 2026-12-26: the go for #511, "Start #511", in this chat (issues/511 issuecomment-8098820167).
-- 2026-12-26: PR #509 merged at `5809699`, on Ben's word by button here (pull/509
-  issuecomment-8098408163), t507 closed out. Step 2 of #191 is next, by Ben's hand, on the planner's
-  steps.
-- 2026-12-26: PR #506 merged at `e3e33fa`, on Ben's word by button here (pull/506
-  issuecomment-8098189601), its worktree closed out; what is left of #366 stands there
-  (issuecomment-8098193557).
-- 2026-12-26: PR #503 merged at `abaffa1`, on Ben's word by button here (pull/503
-  issuecomment-8097965436), t192 closed out.
-- 2026-12-26: PR #505 merged at `55ecabd` and PR #484 at `61f8c2b`, each on Ben's word by button here
-  (pull/505 issuecomment-8097291356, pull/484 issuecomment-8097213464); t496 and t464 closed out.
-  #505 crossed with #504 by five seconds (pull/505 issuecomment-8097440277): read `main` in the same
-  call as the merge while another lane has a PR with Ben's word.
-- 2026-12-26: the go for #507, by button here (issues/507 issuecomment-8097293756).
-- 2026-12-26: PR #501 merged on Green at `46ecd39`, t498 closed out (pull/501
-  issuecomment-8096522574).
-- 2026-12-26: PR #500 merged at `5c8d6b5`, on Ben's word by button here (pull/500
-  issuecomment-8096508788), t493 closed out. A pull that fails with "no such ref was fetched"
-  met another session's fetch: check that nothing moved, then run the pull's steps again.
-- 2026-12-26: PR #497 merged on Green at `bf8ea5b`, t495 closed out (pull/497
-  issuecomment-8096220937).
-- 2026-12-26: PR #490 merged at `d1d2b1b`, on Ben's word by button here
-  (pull/490 issuecomment-8096088003).
-- 2026-12-26: the go for #493, by button here (issues/493 issuecomment-8096012191), and for
-  #192's rest (issues/192 issuecomment-8095985342).
-- 2026-12-26: PR #489 merged at `99ae7dd`, on Ben's word by button here
-  (pull/489 issuecomment-8095695662).
-- 2026-12-26: PR #480 merged at `d899988`, on Ben's word by button here
-  (pull/480 issuecomment-8094471846).
-- 2026-12-26: #203 closed, both runs proven (issues/203 issuecomment-8094200797).
-- 2026-12-26: PR #476 merged at `dead05c`, on Ben's word by button here
-  (pull/476 issuecomment-8094079595).
-- 2026-12-26: PR #478 merged at `33146f1`, on Ben's word by button here
-  (pull/478 issuecomment-8093765678).
-- 2026-12-26: PR #481 merged at `c867cc5`, on Ben's word by button here
-  (pull/481 issuecomment-8093604482).
-- 2026-12-26: PR #475 merged at `9531dee`, on Ben's word by button here
-  (pull/475 issuecomment-8093195398).
-- 2026-12-26: PR #469 merged at `1e58640`, on Ben's word by button here
-  (pull/469 issuecomment-8092819596).
-- 2026-12-26: PR #467 merged at `f091e77`, on Ben's word by button here
-  (pull/467 issuecomment-8092560217).
-- 2026-12-25: PR #466 merged at `d09a87b`, on Ben's word by button here
-  (pull/466 issuecomment-8070155589).
-- 2026-12-25: the go for #192, after #468, by button here (issues/192
-  issuecomment-8069685814).
-- 2026-12-25: PR #453 merged at `ebdacbe` and PR #442 at `17e4031`, each on
-  Ben's word by button here.
-- 2026-12-25: the go for #459 and #464, by button here (issues/459
-  issuecomment-8069009717).
-- 2026-12-25: one plan comment on #464 deleted, on Ben's word by button here
-  (issues/464 issuecomment-8069079846).
-- 2026-12-25: PR #465 merged on Green at `490e08e` (pull/465
-  issuecomment-8069356789).
-- 2026-12-25: PR #462 merged at `a3a7359`, on Ben's word by button here
-  (pull/462 issuecomment-8069260669).
-- 2026-12-25: PR #457 merged on Green at `4a65318` (pull/457
-  issuecomment-8068642553).
-- 2026-12-25: the go for #454, by button here (issues/454
-  issuecomment-8067147026).
+- 2026-12-26: Ben's soft end of day (issues/427 issuecomment-8100272320).
+- 2026-12-26: Ben's word for #520, #524 and #521, "Merge all three", by button here (pull/521
+  issuecomment-8100084496); merged as `635c966`, `b91f3d2` and `49691ad`, all closed out.
+- 2026-12-26: Ben's permission for the merge of #523, that one command (pull/523 issuecomment-8099944486).
+- 2026-12-26: the go for #295, by button here (issues/295 issuecomment-8099397026). A refused restore of the builder's
+  own version is not asked again (issues/295 issuecomment-8100287410).
+- 2026-12-25 and 2026-12-26, each with its record on the PR or the ticket: Ben's merge words for PRs #442, #453, #462, #466,
+  #467, #469, #475, #476, #478, #480, #481, #484, #489, #490, #500, #503, #505, #506, #509, #513 and #516; on Green alone
+  #457, #465, #497 and #501; his go for #192, #454, #459, #464, #493, #507 and #511.
 
 ## Reference
 
@@ -223,6 +160,10 @@ dff-etl-manager and dff-app-manager too.
   and run again without the redirect.
 - The git-guardrails hook reads a search pattern too: a grep for the push command, run from `main`, is refused.
   Use the Grep tool.
+- Auto mode may refuse a merge call that the rules let through on Green alone (PR #523, four times). It went through on
+  Ben's own permission for that command. After his word by button for named PRs the calls passed.
+- Another lane can merge within seconds: read `main` in the same call as the merge (pull/505 issuecomment-8097440277). A
+  pull that fails with "no such ref was fetched" met another session's fetch: check that nothing moved, then run it again.
 - The git-guardrails hook blocks a chained command that holds a push:
   one git command per call, and push with
   `git -C <worktree> push origin <branch>`.
