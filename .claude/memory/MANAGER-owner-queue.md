@@ -34,48 +34,48 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:01 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 18:06 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and both checkouts stand at `f5ad685` (PR #516); its tests are green. Worktrees by the closeout script: 1 merged and
+`main` stands at `9bc0745` (PR #519, this lane's); its tests were queued. Both checkouts stand
+at `f5ad685`; the pull is owed by the general manager, who was told.
+Worktrees by the closeout script: 1 merged and
 still there, 1 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#350: PR #519 is Green at `712bd5a` and has Ben's merge word** (pull/519
-   issuecomment-8099654589). It merges once the general manager answers which of #519, #520 and
-   #521 goes first; read Green and `main` again right before. Then: a line to the general
-   manager for the pull, `main`'s tests, the closeout of `t350-accept`, and ask the planner
-   for #185's brief.
+1. **#350 is done** (PR #519, `9bc0745`, owner-queue 0.22.0). Left: read `main`'s tests on
+   that commit (red is a revert PR and an Action for Ben); once the general manager reports
+   the pull, the closeout of `t350-accept` ("In flight").
 2. **#234 and #512 are done** and closed out (PR #510).
-3. **#185, then #344 and #347,** all in Backlog. The planner brings each body up to date when
-   its turn comes (issues/350 issuecomment-8099269363): ask when #350's PR has merged.
-   What of each still holds in the code is in issues/350 issuecomment-8099122835. #185's three
-   questions are answered (issues/185 issuecomment-6885472513).
+3. **#185** (medium) is next. It waits for the planner's brief and its card in Ready
+   (`waits:planner`, issues/185 issuecomment-8099756807); then Ben's go by button here. After
+   it **#344** and **#347,** whose bodies the planner updates at their turn. What of each still
+   holds in the code is in issues/350 issuecomment-8099122835.
 4. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the general manager: the merge order of PR #519, asked at 18:02 UTC.
+- On the general manager: the pull of both checkouts after PR #519.
+- On the planner: #185's brief and its card in Ready.
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- **`t350-accept`**, #350, idle, its PR #519 open; tier low, no profile: session
+- **`t350-accept`**, #350, idle, its PR #519 merged; to be closed out after the pull; tier low, no profile: session
   7112df82-37b7-4d13-9e64-16b3e99e6f76 (short id 7112df82), branch `worktree-t350-accept`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched three tickets without Ben's
-word, #374 (PR #413), #473 (PR #479) and #350. Nothing went wrong with the first two; #350 is
-its PR waits to merge.
+word, #374 (PR #413), #473 (PR #479) and #350. Nothing went wrong with any of them.
 
 ### Peers
 
@@ -95,7 +95,7 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
-- Of PR #519, once merged, live, in a process on mod 0.22.0: Ben's first press of `Accept
+- Of PR #519, live, in a process on mod 0.22.0: Ben's first press of `Accept
   recommended` on a closed Decision row.
 - Of PR #510, live, in a process on mod 0.21.3: a comment with a Mark done on one entry
   reaches the raising session once (pull/510 issuecomment-8098986901). R1 to R3 of the last
@@ -117,8 +117,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
-- 2026-12-26, Ben by button here: the merge word for PR #519 at `712bd5a` (pull/519
-  issuecomment-8099654589).
+- 2026-12-26, Ben by button here: PR #519 merged at `712bd5a` as `9bc0745` (pull/519
+  issuecomment-8099756795).
 - 2026-12-26, Ben by button here: PR #510 merged at `8bac927` as `7ded68c` (pull/510
   issuecomment-8098986901), after the rare case was fixed first (issuecomment-8098378355).
 - 2026-12-26, Ben by button here: a builder's refused `git push origin <branch>` goes in the
