@@ -576,7 +576,7 @@ test('F2: a write that rejects after it cut the file short keeps the staged word
   expect(w.attempts).toBe(1)
   expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
   expect(w.toasts.some(one => one.includes('1 staged item is kept'))).toBe(true)
-  // The reads that come every 5 seconds are the Refresh button's read.
+  // The reads that come every 15 seconds are the Refresh button's read.
   await ui.press({ key: 'refresh' })
   await ui.press({ key: 'refresh' })
   expect((await ui.find({ key: 'submit' }))?.text).toBe('Submit (1)')
