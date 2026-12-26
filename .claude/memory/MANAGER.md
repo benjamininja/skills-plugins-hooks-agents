@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 15:13 UTC, by session
+2026-12-26, 15:16 UTC, by session
 164a383d-bc48-40b5-9359-ec271a93cecd, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not
 prepared. Compacts since the last clear: 0.
@@ -20,8 +20,8 @@ PRs, the tickets under Next and the running builders were read live.
 
 Sizes of this block: 160 lines and about 8,800 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `bf8ea5b` (PR #497). The tests on `main` were still
-running there: read them before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `bf8ea5b` (PR #497). The tests on `main` passed
+there. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -42,19 +42,23 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 2. **#192's rest** (medium) is with its builder (issues/192 issuecomment-8096240875). Its PR
    changes a settings template and rule text: a full review, then Ben's word. It shares the
    plugin's README and version line with PR #500; whichever merges second takes `main` in.
-3. **PR #484** (#464 and #461, medium): the planner has ruled on F1
+3. **#498** (low) is with its builder (issues/498 issuecomment-8096333252). Its PR merges on Green,
+   and the text PR of #366 waits for it. At re-proof the manager makes the live check that the
+   ticket names, on board 4. **Then #496** (low, not held) is dispatched, after PR #500 has merged:
+   both change the version line of the same plugin.
+4. **PR #484** (#464 and #461, medium): the planner has ruled on F1
    (pull/484 issuecomment-8095347780), and its builder is making that change. The text stands
    only at the end of the draft advisory that #464 names, and never in public. On the
    builder's message: a reviewer checks F1 again at the new head, that one change only; then
    Green, hygiene and the hook tests (how: issuecomment-8094114388), and Ben's word. The
    question to him uses the ruling's general words. After the merge and the pull: the one
    check the ruling names, its result there.
-4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+5. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-5. **#400** closes when a builder past 300K has got its text: the fix is live since
+6. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -75,6 +79,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   dispatched 2026-12-26 from `99ae7dd` on Ben's go here.
 - **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: running, medium,
   dispatched 2026-12-26 from `d1d2b1b` on Ben's go here.
+- **t498-board-status,** #498, session 7841ff34-2ecf-4b42-93e3-0bec0e85970e: running, low,
+  dispatched 2026-12-26 from `bf8ea5b` without Ben's word (#300).
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #497: none loose.
@@ -82,7 +88,7 @@ The worktree `rules-366` is no builder's: it has commits and no PR yet.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488 and #495, all merged. **Five count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488 and #495, all merged, and #498, running. **Five count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336)
 and #495 (pull/497 issuecomment-8095985240).
