@@ -10,16 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 15:50 UTC, at work.
+Last state-back: 2026-12-26, 15:58 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 15:50 UTC, by session fc78c37c-ac50-487d-a59e-3fcdac4998c7 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
-clear: 0. **Managers:** all three are at work and none is prepared, read at 15:32 UTC.
-Sizes: this block 162 lines / 12804 bytes (budget 300 / 18,000); the read list 51275 bytes.
+2026-12-26, 15:58 UTC, by session fc78c37c-ac50-487d-a59e-3fcdac4998c7 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 305K tokens, for a clear during the
+day. Compacts since the last clear: 0. **Managers:** the general one is prepared at `af4249e`; its last run, the hook tests of
+PR #484, has ended green (pull/484 issuecomment-8097096465), and it was still in its turn at 15:56 UTC. **Reset it first,
+if its state file still says prepared.** The queue one and the docs one are not prepared.
+Sizes: this block 167 lines / 13285 bytes (budget 300 / 18,000); the read list 51275 bytes.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -29,7 +31,9 @@ Sizes: this block 162 lines / 12804 bytes (budget 300 / 18,000); the read list 5
 2. **PR #506, the text PR for the work standard** (#366, with #487): open. The tools manager starts the document review, the
    planner answers it, then Ben's word there. After its merge: reset the docs manager (it prepares first) for the clean-up, by
    the checked list issues/487 issuecomment-8095960844; one line to the Dugout planner (its ticket 76) and the dynasty planner
-   (#357); then #366 closes, and the planner keeps the Ready column from that day.
+   (#357); then #366 closes. **The Ready column comes first in
+   that clean-up:** six of its seven cards are not ready, and Ben reads the board by it (issues/487, the planner's last comment
+   of 2026-12-26). From then on the planner keeps it.
 3. **#212 and #363 after PR #490** (merged as `d1d2b1b`, 2026-12-26, 15:04 UTC): #363 closes when the next ten builders
    push after their review. On #212: S5 waits for the test on #359, then A20 (the trust step in the README's list) and
    PR B's wording. After twenty changes, count whether the second question is a formality (#486).
@@ -75,7 +79,8 @@ Sizes: this block 162 lines / 12804 bytes (budget 300 / 18,000); the read list 5
 ### Waiting
 
 - **On Ben:** nothing in this chat. In the managers' chats, the merge words for PR #484, #503, #504, #505 and #506.
-- **On the tools manager:** the dispatch of #507; the document review of PR #506; PR #484 (the ruling on F1: pull/484 issuecomment-8095347780) and
+- **On the tools manager,** after its reset: the dispatch of #507 (Ben's go is on it; its state file does not name it yet);
+  the document review of PR #506; PR #484, Green at `9a8a995`, for Ben's word, and
   after its merge the live check that the ruling names; PR #503 (#192) and PR #505 (#496). All but #484 share the version line.
   The ticked Action on In Review leaves the queue: proven on board 4 (issues/487 issuecomment-8096840185), not checked on 2 and 3.
 - **On the queue manager:** PR #504 (#438). #443 stays open for one line, a `Session:` line re-keyed at a reset.
