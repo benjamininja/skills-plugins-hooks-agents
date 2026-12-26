@@ -10,15 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 13:59 UTC, at work.
+Last state-back: 2026-12-26, 14:00 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 13:59 UTC, by session 4cd5213e-272b-41db-8f25-fe655e2d00c9 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). At work, **not prepared**. Compacts since the last
-clear: 0. No manager was prepared at this start, so none was reset; all three were reset or started today.
+2026-12-26, 14:00 UTC, by session 4cd5213e-272b-41db-8f25-fe655e2d00c9 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 303K tokens, for a clear
+during the day. Compacts since the last clear: 0. No manager was prepared at this session's start, so none was reset;
+all three are at work, and the next start resets one only if it says that it is prepared.
+Sizes: this block 147 lines / 11276 bytes (budget 300 / 18,000); the read list 47086 bytes.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -59,7 +61,7 @@ clear: 0. No manager was prepared at this start, so none was reset; all three we
 - **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 is on it now, with #461. Then
   #295 (high, to be planned again; design: issuecomment-7257949311), #200 (held, behind #295), #213, #215.
 - **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): PR #470 and
-  PR #479 have merged (`ee86f8a`). #443's part two too (PR #483, `129c7e4`). Next is #343 (brief in its body, cut on Ben's
+  PR #479 have merged (`ee86f8a`). #443's part two too (PR #483, `129c7e4`). #343 is on it now (brief in its body, cut on Ben's
   choice, issuecomment-8094623597), then #438
   with #334 and #448 in one brief, #262's half in the mod, #350, #185 (check its three questions of 2026-11-14
   first), #344, #347.
@@ -79,11 +81,12 @@ clear: 0. No manager was prepared at this start, so none was reset; all three we
 
 ### Waiting
 
-- **On Ben:** #343's go, in the queue manager's chat; later the merge words for PR #484 and PR #490, in the tools
+- **On Ben:** the merge words, later, for PR #484 and PR #490, in the tools
   manager's chat; #487's questions, in the docs manager's chat. The two runs of #203 are done, and it is closed.
 - **On the tools manager:** PR #490's document review; PR #484 (#464, #461): F1 is ruled at the end of section N of the
   second draft advisory, and its builder has the one answer round; #488's PR.
-- **On the queue manager:** #343's dispatch; the live check of #443's part two, at the planner's next reset of a manager
+- **On the queue manager:** #343, whose builder is at work since 13:56 UTC (its plan: issues/343 issuecomment-8094714690,
+  not read by the planner yet); the live check of #443's part two, at the planner's next reset of a manager
   whose process started after 13:28 UTC today.
 - **Running in the background of this chat:** nothing. No subagent.
 
