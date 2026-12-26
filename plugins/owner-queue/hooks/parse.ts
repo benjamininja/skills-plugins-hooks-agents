@@ -174,6 +174,11 @@ export function queueSetting(value: unknown): {
   for (const item of list) {
     if (typeof item !== 'string') continue
     const text = item.trim()
+    // A whole path comes first: no allowed name starts like one, so an equals sign inside it is part of it.
+    if (absolute.test(slashed(text))) {
+      files.push({ file: slashed(text) })
+      continue
+    }
     const cut = text.indexOf('=')
     const rest = cut > 0 ? slashed(text.slice(cut + 1).trim()) : ''
     if (absolute.test(rest)) {
