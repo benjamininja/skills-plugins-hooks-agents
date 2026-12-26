@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:07 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
+2026-12-26, 18:04 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
 start, after the Tools planner's reset. **At work, not prepared.** Compacts since the last clear: 0.
 This block: 106 lines, about 6797 bytes.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
@@ -57,7 +57,7 @@ No subagent and no run of this session is left.
    it still stood in the queue.
 3. **`docs/work-standard.md`, with its next change:** one line that By result shows Title, Status,
    Labels, Milestone, Parent issue and Linked pull requests (issues/487 issuecomment-8099370618).
-4. **The other two projects,** read at 18:05 UTC:
+4. **The other two projects,** read at 18:04 UTC:
    - dynasty (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`): the kinds and the 79 `Replaced:`
      lines are done (its issuecomment-8099354600), and board 2 has By result (its #918
      issuecomment-8099696108). Left: Ben's hand step for that view's grouping and columns, in
