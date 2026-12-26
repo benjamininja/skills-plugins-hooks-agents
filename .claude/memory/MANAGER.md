@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 13:20 UTC, by session
+2026-12-26, about 13:30 UTC, by session
 84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
 after a reset by tools-planner. Compacts since the last clear: 0.
@@ -20,8 +20,8 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 148 lines and about 7,800 bytes (budget 300 / 18,000).
 
-`origin/main`, the main checkout and the live clone are at `33146f1` (PR #478).
-CI on `main` is green there. The hand-over is recorded (issues/228
+`origin/main`, the main checkout and the live clone are at `dead05c` (PR #476).
+CI on `main` was running there: read it before the next merge. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
@@ -33,27 +33,25 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
-1. **PR #476** (the planner's rule text, #427), label `waits:planner`: what it needs
-   is in pull/476 issuecomment-8093765685. At the new head read what changed since
-   `77b2ade`, then the re-proof and Ben's word. The document review is over.
-2. **PR #480** (the planner's rule text, #401) at `2afe615`, label `waits:planner`:
-   what it needs first is in pull/480 issuecomment-8093647374. The one document review
-   starts at the head the planner sends. Then Ben's word.
-3. **PR #484** (#464 and #461, medium) at `a59eddb`, label `waits:planner`: one
+1. **PR #480** (the planner's rule text, #401) at `e1f5a07`, label `waits:planner`: the
+   document review has one blocking finding, F1, and `lanes.md` is over its budget
+   (pull/480 issuecomment-8094037609). On the planner's answer: a fresh re-check of F1,
+   the re-proof at the new head and Ben's word. Closeout: worktree `lanes-401`.
+2. **PR #484** (#464 and #461, medium) at `a59eddb`, label `waits:planner`: one
    blocking finding, confirmed by a run (pull/484 issuecomment-8093957084). Its
    detail and the two ways are at the end of the draft advisory that #464 names,
    and nowhere in public. After the ruling: hand it to the builder by message, then
    the answer round, a fresh re-check, the hook tests again at the new head, and
    Ben's word. Hygiene passed at `a59eddb`.
-4. **The Tools board (#357)** is written and read back (issues/357
+3. **The Tools board (#357)** is written and read back (issues/357
    issuecomment-8093728887). Left: a look at whether the Focus view has its columns by
    Status, and the planner's Status for #482.
-5. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
+4. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
-6. **#400** closes when a builder past 300K has got its text: the fix is live since
+5. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -76,7 +74,7 @@ rule text comes with #401).
   waits for the ruling on PR #484.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #478: none loose.
+manager is running. The last sweep was after PR #476: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
@@ -117,6 +115,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #476 merged at `dead05c`, on Ben's word by button here
+  (pull/476 issuecomment-8094079595).
 - 2026-12-26: PR #478 merged at `33146f1`, on Ben's word by button here
   (pull/478 issuecomment-8093765678).
 - 2026-12-26: PR #481 merged at `c867cc5`, on Ben's word by button here
