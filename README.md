@@ -392,6 +392,7 @@ To add a new vendored skill, copy its folder into `skills/` and add a matching e
 - One skill per folder under `skills/`, named for the skill, each with a `SKILL.md` at its root.
 - `SKILL.md` frontmatter carries `name` and `description` (and a trigger hint in the description).
 - Authored skills and vendored copies live side by side; provenance is tracked in **Sources & Credits**, not in the directory layout.
+- Issues are grouped by milestone and labelled by one standard, the same in every project: [docs/work-standard.md](docs/work-standard.md).
 
 ---
 
