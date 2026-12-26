@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:45 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+2026-12-26, 14:55 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
 **tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
@@ -42,49 +42,42 @@ planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner i
 issuecomment-8095256268).
 
 `main` stands at `c1f8316` (PR #491, mod 0.21.0); its tests were still running at this save.
-Both checkouts stand at `7309444`: a pull is owed, by the general manager.
+Both checkouts stand there too.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
 1. **Read `main`'s tests at `c1f8316`.** Red is a revert PR and an Action for Ben.
-2. **After the general manager's pull:** close out `t343-answer-guards` (`closeout.py`, dry
-   run, then `--apply`). The rename probe has run and is posted, so nothing in that folder
-   is needed.
-3. **#474** (low, not held, brief in the body, Ben's go in issues/474
-   issuecomment-8095444943): dispatch it once the main checkout stands at `c1f8316` or
-   later. Before its merge question the planner measures the PR's head.
-4. **#443:** the live check of the role passed and is posted. Open for one line: a
+2. **#474** (low) is in flight. At its PR: the code review at low effort, hygiene,
+   `tools/reproof.py`; the planner measures the PR's head before the merge question; then
+   Ben's merge word by button.
+3. **#443:** the live check of the role passed and is posted. Open for one line: a
    `Session:` line re-keyed at a reset with an open queue entry. Look at the next reset,
    then close.
-5. **#438 with #334 and #448,** one brief (all held). F3 of #334 moved to #474. The rulings
+4. **#438 with #334 and #448,** one brief (all held). F3 of #334 moved to #474. The rulings
    on #438 are in issues/438 issuecomment-8037457489.
-6. **#234** (medium).
-7. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+5. **#234** (medium).
+6. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-8. **#202 and #147:** in a quiet moment, look whether each still happens (a second
+7. **#202 and #147:** in a quiet moment, look whether each still happens (a second
    project's group drawn; a typed comment written before Submit). What does not happen any
    more closes with that finding.
-9. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
+8. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
    on #405 stands (issues/262 issuecomment-8041200108).
 
 ### Waiting
 
-- On the general manager: the pull of both checkouts (the line is on PR #491). It was
-  prepared for its clear at 14:32 UTC, so its reset by the planner comes first; the planner
-  was told at 14:44 UTC.
 - On the planner: whether the queue command gets a short retry at a refused rename (issues/343
   issuecomment-8095464561); a tier and a place for #494 (what PR #491's review left).
-- On Ben: nothing. No entry of this session is open but the ticked probe entry, which the
-  general manager removes.
+- On Ben: nothing. No entry of this session is in the queue.
 
 ### In flight
 
-- **`t343-answer-guards`**, #343, session d712c664-4c69-433b-afcf-3588547d7047, branch
-  `worktree-t343-answer-guards`: PR #491 is merged, it has no work left and waits for its
-  closeout. No other builder runs.
+- **`t474-light-read`**, #474, low, session 7de57df5-01fa-494b-aa61-e36cffd9fefb, branch
+  `worktree-t474-light-read`, base `c1f8316`, `venv: no`, not heavy, no profile. It alone
+  writes `register.tsx`. Dispatched at about 14:52 UTC on Ben's recorded go.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
