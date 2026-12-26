@@ -18,9 +18,9 @@ Last state-back: 2026-12-26, 12:55 UTC, the prep at 300K.
 
 2026-12-26, 12:55 UTC, by session dd03ebf7-9232-4c24-87a3-9d2a5b199198 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 303K tokens, for a clear
-during the day. Compacts since the last clear: 0. **Both managers** were reset at about 12:01 UTC and are at work.
-**tools-owner-queue-manager asks for a reset** once CI on `main` at `ee86f8a` is green: it tests #443's role fix live
-(issues/443 issuecomment-8093316060). The next start looks whether it is prepared.
+during the day. Compacts since the last clear: 0. **Both managers** were reset
+at about 12:52 UTC, after their saves (`fbdca37`, `7df2e8e`), and are at work: the next start resets neither unless
+one says it is prepared. The queue manager's reset is #443's live check; it posts the answer there.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -92,7 +92,8 @@ during the day. Compacts since the last clear: 0. **Both managers** were reset a
   ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is merged. PR #478 (#471)
   has two blocking findings with its builder. **PR #476 takes `main` in only when the manager writes that #478 has
   merged.**
-- **On the queue manager:** its line that it is prepared, then the reset (Saved), then #443's part two.
+- **On the queue manager:** the answer of #443's live check, then #443's part two.
+- **The tools manager's order** is agreed: PR #478, #476, #480 (document review), #481, #464's PR, then the board.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
