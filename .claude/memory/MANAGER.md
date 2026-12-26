@@ -47,14 +47,14 @@ rule text comes with #401).
 3. **#464** (medium, #461 rides along): its builder saved and ended at `b0d7bd1`
    (issues/464 issuecomment-8070464834). **The planner has ruled** on the one
    existing test (issues/464 issuecomment-8092431954; the text is in the draft
-   advisory, for the prompt only). A fresh builder, same name, with `-NoSetup`: the
+   advisory, for the prompt only). A fresh builder runs since 2026-12-26: the
    baseline run, the security review, the PR. Then the review (full, high; two
    passes at 600 lines or more), the re-proof with the hook tests run by the
    manager, and Ben's word. No detail of the gap goes on GitHub; at the PR only
    what the code does now.
-4. **#192** (medium): start a fresh builder on the same go (issues/192
-   issuecomment-8069685814), same name `t192-settings-lint`, with `-NoSetup`. The
-   brief says to go on from issuecomment-8070329140; the PR body says
+4. **#192** (medium): a fresh builder runs since 2026-12-26, on the same go
+   (issues/192 issuecomment-8069685814). It goes on from
+   issuecomment-8070329140; the PR body says
    `Part of #192` (issuecomment-8070335948).
 5. **#460** (low, not held) after PR #469 has merged, and **#471** (low, not held)
    after PR #467 has merged: both may go under the trial of #300. #460 changes the
@@ -85,8 +85,9 @@ rule text comes with #401).
 - **t459-save-state,** PR #467, session bfa36028-b4ea-4b24-a7f4-4e3c8809121f, and
   **t468-alarm-grep,** PR #469, session 862c4be1-2896-4c89-86fb-a031f7849c70: done,
   idle, kept until their merges.
-- **t464-hook-input,** #464, at `b0d7bd1`, and **t192-settings-lint,** #192, at
-  `a8efed8`: stopped after their saves; the worktrees stay.
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d, and
+  **t192-settings-lint,** #192, session c5e09469-b5e1-47e0-8de3-42256294c6a7:
+  running, started 2026-12-26 on their earlier goes.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #466: none loose.
