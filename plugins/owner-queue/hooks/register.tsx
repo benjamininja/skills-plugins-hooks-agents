@@ -80,7 +80,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.20.0'
+const VERSION = '0.21.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -396,7 +396,41 @@ async function deliver(
         ...(fresh.length > 0 ? [`The owner commented: ${fresh.length}`] : []),
       ].join('; '),
     )
-    void $.prompt.submit({ text, asUser: true })
+    $.prompt.submit({ text, asUser: true }).catch(async () => {
+      // A failed submit puts back only what this run took, so the next read
+      // sends it: its own Note lines, its own delivered places, its done marks.
+      try {
+        if (fresh.length > 0) {
+          const now = { ...(await kept<OwnerNotes>($, `noted:${mine}`, {})) }
+          for (const { place, line } of fresh) {
+            const rest = [...(now[place] ?? [])]
+            const index = rest.lastIndexOf(line)
+            if (index >= 0) rest.splice(index, 1)
+            if (rest.length === 0) delete now[place]
+            else now[place] = rest
+          }
+          await $.store.set(`noted:${mine}`, now)
+        }
+        if (due.length > 0) {
+          const now = { ...(await kept<OwnerAnswers>($, `delivered:${mine}`, {})) }
+          for (const item of due) {
+            const place = at(item)
+            // A place that holds another line now was written by a later run.
+            if (now[place] !== answerOf(item)) continue
+            if (had[place] === undefined) delete now[place]
+            else now[place] = had[place]
+          }
+          await $.store.set(`delivered:${mine}`, now)
+        }
+        if (marked.length > 0)
+          await $.store.set(`done:${mine}`, [
+            ...marked,
+            ...(await kept<string[]>($, `done:${mine}`, [])),
+          ])
+      } catch {
+        // The store is gone too: nothing more can be put back.
+      }
+    })
   } finally {
     isDelivering = false
   }
@@ -2207,6 +2241,8 @@ async function write1(
   stamp: string,
   /** The key the pane draws an id of this file under. */
   paneKey: (id: string) => string | undefined,
+  /** The Answer line the pane showed for an id of this file when Submit was pressed. */
+  shown: (id: string) => string | undefined,
 ): Promise<Wrote> {
   const none: Committed = {
     text: '',
@@ -2225,9 +2261,11 @@ async function write1(
     $,
     file,
     text => {
-      // A kept choice never replaces an answer that is not its own: an Answer
-      // line that is the beginning of one a failed write was making is that
-      // write's half line, and the whole answer replaces it; any other stands.
+      // A write never replaces an answer that is not its own. After a failed
+      // write, an Answer line that is the beginning of one it was making is
+      // that write's half line, and the whole answer replaces it. Otherwise
+      // the answer must be the one the pane showed at the press (#343). Any
+      // other stands, and the entry is skipped.
       const skipped: string[] = []
       const use: OwnerStaged = {}
       for (const [id, what] of Object.entries(held)) {
@@ -2236,9 +2274,10 @@ async function write1(
         const given = item === undefined ? undefined : answerOf(item)?.trim()
         if (
           what !== 'done' &&
-          earlier !== undefined &&
           given &&
-          !earlier.some(line => line.startsWith(given))
+          !(earlier === undefined
+            ? given === shown(id)
+            : earlier.some(line => line.startsWith(given)))
         )
           skipped.push(id)
         else use[id] = what
@@ -2490,6 +2529,12 @@ async function submitOnce($: EngineInterface): Promise<void> {
       mine,
       stamp,
       id => keys.get(`${file}|${id}`),
+      id => {
+        const key = keys.get(`${file}|${id}`)
+        const item = key === undefined ? undefined : places.get(key)
+
+        return item === undefined ? undefined : answerOf(item)?.trim()
+      },
     )
     if (one.isRecordLost) lostRecords.push(one.why ?? 'unknown reason')
     for (const id of one.answeredIds) answeredKeys.add(keys.get(`${file}|${id}`) ?? id)
@@ -2776,10 +2821,18 @@ async function typeAnswer($: EngineInterface, id: string): Promise<void> {
 /** "Change answer": the Answer line and the pane's record of it are removed. */
 async function reopen($: EngineInterface, item: OwnerItem): Promise<void> {
   const file = item.queue ?? (await source($)).file
-  const done = await guarded($, file, text => ({
-    text: unanswer(text, item),
-    result: undefined,
-  }))
+  // Only the answer the pane showed is removed: another one stands (#343).
+  const shown = answerOf(item)?.trim()
+  const done = await guarded($, file, text => {
+    const now = parse(text).find(one => idOf(one) === idOf(item))
+    const given = now === undefined ? undefined : answerOf(now)?.trim()
+    const isOther = given !== undefined && given !== shown
+
+    return {
+      text: isOther ? undefined : unanswer(text, item),
+      result: isOther,
+    }
+  })
   if (done.kind !== 'written' && done.kind !== 'unchanged') {
     // Nothing was written, so the Answer line and the pane's record stay.
     $.ui.toast(
@@ -2789,6 +2842,16 @@ async function reopen($: EngineInterface, item: OwnerItem): Promise<void> {
           ? `The queue file could not be written (${done.why}): the Answer line may still be there`
           : 'The queue file could not be read: the Answer line stays',
     )
+
+    return
+  }
+  if (done.result) {
+    // Another answer stands in the entry: nothing was removed, and the pane
+    // and its record keep it.
+    $.ui.toast(
+      `Change answer did not remove the answer of "${item.title}": another answer was given to it in the meantime, and it stands. Press Change answer again to replace it`,
+    )
+    await refresh($)
 
     return
   }

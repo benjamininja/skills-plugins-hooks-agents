@@ -72,6 +72,8 @@ function world(on: On, files: Map<string, string>) {
     /** Runs before each read answers, with the file and how many reads it has had. */
     onRead: undefined as ((path: string, n: number) => void) | undefined,
     failWith: undefined as string | undefined,
+    /** The next this many prompt submits are refused. */
+    failSend: 0,
     attempts: 0,
     isStoreFailing: false,
     /** Holds the next read of the pane at its status line until this settles. */
@@ -165,6 +167,10 @@ function world(on: On, files: Map<string, string>) {
   on('session.id', () => ({ value: w.ids.now }))
   on('session.end', ($$, e) => ({ sessionId: e.sessionId }))
   on('prompt.submit', ($$, e) => {
+    if (w.failSend > 0) {
+      w.failSend -= 1
+      throw new Error('the prompt was refused')
+    }
     sent.push(e.text)
 
     return { text: e.text }
@@ -861,4 +867,137 @@ test('limit: an answer another pane gave after the failed write still stands aft
     ),
   ).toBe(true)
   expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+// #343, guard 1: no write replaces an answer the pane has not shown.
+
+const OTHER_A =
+  '- Answer: (a) The builder | pane, 2026-12-23 11:30:00, session session-9'
+const WITH_OTHER_A = (text: string) =>
+  text.replace('- Session: session-1\n\n## Actions', `- Session: session-1\n${OTHER_A}\n\n## Actions`)
+
+test('#343: an answer another pane gave before the write stands, a toast names the entry, and the other entries are written', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+  await ui.press({ key: `row:${FIRE}` })
+  await ui.press({ key: `done:${FIRE}` })
+
+  // The other pane's answer lands before the write, and a timed read then shows it.
+  w.beforeWrite = async path => {
+    w.beforeWrite = undefined
+    w.touch(path, WITH_OTHER_A(files.get(path) ?? ''))
+    await ui.press({ key: 'refresh' })
+  }
+  await ui.press({ key: 'submit' })
+
+  const text = files.get(OWN) ?? ''
+  expect(text).toContain(OTHER_A)
+  expect(text).not.toContain('(b) Two-key merge | pane')
+  expect(text).toContain('### [x] Fire the first login')
+  expect(
+    w.toasts.some(
+      one =>
+        one.includes('"Who merges"') &&
+        one.includes('not saved') &&
+        one.includes('another answer was given') &&
+        one.includes('Change answer replaces it'),
+    ),
+  ).toBe(true)
+  expect(w.toasts).toContain('Submitted: 1')
+  expect(await ui.find({ key: 'submit' })).toBe(undefined)
+})
+
+test('#343: an answer another pane gave in the read before the write, which the pane had not yet shown, stands too', async ($, on) => {
+  const { files, w, ui } = await staged($, on)
+
+  // The answer lands, then the Submit writes, with no read of the pane between.
+  w.touch(OWN, WITH_OTHER_A(files.get(OWN) ?? ''))
+  await ui.press({ key: 'submit' })
+
+  expect(files.get(OWN)).toContain(OTHER_A)
+  expect(files.get(OWN)).not.toContain('(b) Two-key merge | pane')
+  expect(w.toasts.some(one => one.includes('"Who merges"') && one.includes('not saved'))).toBe(true)
+})
+
+test('#343: Change answer removes the answer it showed and no other', async ($, on) => {
+  const answered = OWN_FILE.replace(
+    '- Session: session-1\n\n## Actions',
+    '- Session: session-1\n- Answer: (b) Two-key merge | pane, 2026-12-23 11:00:00, session session-1\n\n## Actions',
+  )
+  const files = new Map([[OWN, answered]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+
+  // Another pane replaces the answer before the write.
+  w.beforeWrite = path => {
+    w.beforeWrite = undefined
+    w.touch(path, (files.get(path) ?? '').replace(/- Answer: .*\n/, `${OTHER_A}\n`))
+  }
+  await ui.press({ key: `reopen:${WHO}` })
+
+  expect(files.get(OWN)).toContain(OTHER_A)
+  expect(w.toasts.some(one => one.includes('Who merges') && one.includes('another answer'))).toBe(true)
+  expect(w.toasts).not.toContain('Open again: Who merges')
+
+  // The pane now shows the other answer: pressed again, it removes that one.
+  await ui.press({ key: `reopen:${WHO}` })
+  expect(files.get(OWN)).not.toContain('- Answer:')
+  expect(w.toasts).toContain('Open again: Who merges')
+})
+
+// #343, guard 2: a failed send is tried again.
+
+const THREE = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Who merges
+- Options: (a) The builder; (b) Two-key merge
+- Session: session-1
+
+## Actions
+
+### [ ] Fire the first login
+- Session: session-1
+
+### [ ] Tick me
+- Session: session-1
+`
+const TICK = 'action:Tick me'
+
+test('#343: a prompt submit that fails leaves the answer, the comment and the done mark undelivered, and the next read sends each once', async ($, on) => {
+  const files = new Map([[OWN, THREE]])
+  const w = world(on, files)
+  w.ids.now = 'session-2'
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+  await ui.press({ key: `row:${FIRE}` })
+  await ui.press({ key: `post:${FIRE}` })
+  await ui.input({ key: `text:${FIRE}`, text: 'check the login first' })
+  await ui.press({ key: `row:${TICK}` })
+  await ui.press({ key: `done:${TICK}` })
+  await ui.press({ key: 'submit' })
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(files.get(OWN)).toContain('- Note: check the login first | pane, ')
+  expect(w.sent).toHaveLength(0)
+
+  // The session that raised them reads, and its prompt submit is refused.
+  w.ids.now = 'session-1'
+  w.failSend = 1
+  await ui.press({ key: 'refresh' })
+  for (let i = 0; i < 5; i++) await new Promise(done => setTimeout(done, 0))
+  expect(w.sent).toHaveLength(0)
+
+  // The next read sends all three, once.
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Who merges')
+  expect(w.sent[0]).toContain('(b) Two-key merge')
+  expect(w.sent[0]).toContain('check the login first')
+  expect(w.sent[0]).toContain('Tick me')
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
 })
