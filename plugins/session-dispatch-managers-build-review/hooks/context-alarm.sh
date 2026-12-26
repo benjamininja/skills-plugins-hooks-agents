@@ -10,7 +10,10 @@
 #      - a role session: a user message in the transcript starts with
 #        "Act as the", typed, sent as a message from another session, given as
 #        the argument of a typed command, or delivered inside a running turn
-#        (a queued message);
+#        (a queued message); or the FIRST user message of the session holds
+#        a line "Task:" followed at once by a line that begins "Act as the "
+#        (a session its planner opened with the app's own start; the agent
+#        record decides first, #496);
 #      - a builder: the transcript's agent record names BUILDER_AGENT.
 #      Any other session gets no output. Nor does an event that carries an
 #      agent_id (a subagent's own tool batch): it reads and writes no mark.
@@ -67,6 +70,7 @@ KEEP_BUILDER="Keep: the ticket number, the branch, the done condition and the pr
 # start of the transcript is read to tell the kind of session.
 TAIL_WINDOWS=(262144 4194304)
 MAX_LINES=60
+FIRST_USER_LINES=200
 HEAD_BYTES=1048576
 MARK_KEEP_DAYS=30
 INPUT_HEAD=8192
@@ -219,6 +223,20 @@ session_kind() {
     KIND=builder
     return 0
   fi
+  # A role its planner opened with the app's own start (#496): the FIRST user
+  # message holds a line "Task:" and, at once after it, a line that begins
+  # "Act as the ". Only after the builder test, and only that first message.
+  local rest=$data first n=0
+  while [[ -n $rest ]] && (( n++ < FIRST_USER_LINES )); do
+    first=${rest%%$'\n'*}
+    rest=${rest:${#first}+1}
+    [[ $first == *'"type":"user"'* ]] || continue
+    if [[ $first != *tool_result* && ( $first == *'\nTask:\nAct as the '* || $first == *'"Task:\nAct as the '* ) ]]; then
+      KIND=role
+      return 0
+    fi
+    break
+  done
   return 1
 }
 
