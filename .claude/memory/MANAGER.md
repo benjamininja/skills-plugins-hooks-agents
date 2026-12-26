@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 14:36 UTC, by session
+2026-12-26, 14:47 UTC, by session
 2d1bc4e4-daed-490e-b3f7-bfe153efdfd6, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). In work, after
 a clear by Ben. Compacts since the last clear: 0.
@@ -18,10 +18,10 @@ reset by the planner; after any other clear he types it again.
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
 PRs, the running builders and `main` were read on GitHub.
 
-Sizes of this block: 155 lines and about 8,400 bytes (budget 300 / 18,000).
+Sizes of this block: 156 lines and about 8,600 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `7309444` (PR #492, the docs lane's), whose CI on
-`main` is green. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `99ae7dd` (PR #489). Its CI on `main` was still
+running: read it before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -42,18 +42,20 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    new head, that one change only; then Green, hygiene and the hook tests (how:
    issuecomment-8094114388), and Ben's word. The question to him uses the ruling's general
    words. After the merge and the pull: the one check the ruling names, its result there.
-2. **PR #489** (#488, low) at `d38c95c`: F1 is upheld after the re-check, and its builder
-   makes one small change (pull/489 issuecomment-8095148336). On its message: the manager
-   reads that change itself against the trigger and its tests, reads Green, runs hygiene and
-   asks Ben's word (it changes `plugins/`). No second review round.
-3. **PR #490** (the planner's rule text, #212 and #486) at `d2ce721`, 0.9.27: the document
-   review is over, nothing blocking (pull/490 issuecomment-8094772661). After #489 has merged,
-   one line to the planner, who takes `main` in; then Green, hygiene and Ben's word.
-   Closeout: worktree `rules-212`.
+2. **PR #490** (the planner's rule text, #212 and #486), 0.9.27: the document review is
+   over, nothing blocking (pull/490 issuecomment-8094772661). The planner knows that #489
+   has merged and takes `main` in. On its line: Green, hygiene and Ben's word. Closeout:
+   worktree `rules-212`.
+3. **#495** (low) is with its builder. At its re-proof the manager makes the live run of
+   `tools/work_check.py` on this repository, without `--board`, and posts its counts:
+   `gh api` is denied to a builder. It merges on Green, without Ben's word.
 4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-5. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
-   waits for the planner's plan.
+5. **#192's rest** (medium): Ben has given the go, and the brief is in the body
+   (issues/192 issuecomment-8095445915). Dispatch it after PR #490 has merged.
+   **#493** (medium) carries `waits:planner`: the reading its brief asks for has no case
+   yet (issues/493 issuecomment-8095660252). When a builder has ended its turn with its own
+   test run still going, read its row and post it there.
 6. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
@@ -65,8 +67,6 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: nothing. The queue file is empty (the probe of #343 ran on 2026-12-26,
   issues/343 issuecomment-8095464561).
-- The owner-queue manager re-proves PR #491 (#343) and sends a line after its merge; the
-  pull of both checkouts is this manager's.
 - On the planner's text PRs, each read as not merged on 2026-12-25:
   - ADR-0020 on the closeout script's deletes (F5 of PR #424's review): PR #490 holds it;
   - #363: until its text merges, every brief whose builder runs the security review
@@ -77,15 +77,15 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: has the
   ruling on PR #484 and makes that change (about 152K tokens at 14:33 UTC).
-- **t488-sweep-author,** #488, session a6d13178-828c-47f9-b67d-fba90816dda9: running,
-  dispatched 2026-12-26 from `129c7e4` without Ben's word (#300).
+- **t495-work-check,** #495, session 6bd9f2f3-8690-48e1-b7c5-8e5f6daed7fb: running,
+  dispatched 2026-12-26 from `c1f8316` without Ben's word (#300).
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #480: none loose.
+manager is running. The last sweep was after PR #489: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, all merged, and #488, running. **Four count as gone wrong,** each for a blocking finding upheld: #436
+#471 and #488, all merged, and #495, running. **Four count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864) and #488 (pull/489 issuecomment-8095148336).
 The first trial's count: issues/300 issuecomment-7914307505.
@@ -124,6 +124,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #489 merged at `99ae7dd`, on Ben's word by button here
+  (pull/489 issuecomment-8095695662).
 - 2026-12-26: PR #480 merged at `d899988`, on Ben's word by button here
   (pull/480 issuecomment-8094471846).
 - 2026-12-26: #203 closed, both runs proven (issues/203 issuecomment-8094200797).
