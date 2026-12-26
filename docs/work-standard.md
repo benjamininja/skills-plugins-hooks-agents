@@ -108,33 +108,43 @@ it to the owner.
 
 ## The board
 
-Every project's board has the same four columns:
+Every project's board has the same five columns, in this order:
 
 | Column | Means | Moved there by |
 |---|---|---|
 | **Backlog** | open, and not next | GitHub, when the ticket is added |
 | **Ready** | next: it has its brief, the owner's go where one is needed, no open blocker, no `held` and no `waits:`. Work with the owner needs no brief. At most eight. | Planner |
-| **In progress** | somebody works on it now | Whoever starts the work |
+| **In Progress** | somebody works on it now | Whoever starts the work |
+| **In Review** | a pull request that closes it is open | GitHub, by the board's workflow "Pull request linked to issue" |
 | **Done** | closed | GitHub |
 
 - Work starts from Ready. Of the tickets that take turns on one file, only
   the first in line stands there.
-- A map or a record never stands in Ready or In progress.
-- A session shows its work by In progress and the manager's start comment on
+- A map or a record never stands in Ready or In Progress.
+- No session moves a card to In Review. A pull request that says only
+  `Part of #<n>` does not move the card, since work is left on the ticket.
+- A session shows its work by In Progress and the manager's start comment on
   the ticket. So whoever wants to start looks at both, and at the assignee.
 - **By result** is the owner's view on every board: the open tickets
-  grouped by milestone, with their Status. A result with nothing in Ready
-  or In progress stands still.
+  grouped by milestone, with their Status. A result with nothing in Ready,
+  In Progress or In Review stands still.
 
 ## Labels
 
 | Family | Labels | Color |
 |---|---|---|
 | Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work with the owner, a map or a record; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
-| Lane | `lane:general`, and one for each other manager | `1D76DB`, blue |
+| Lane | one `lane:` label for each manager the project has, `lane:general` for a general one | `1D76DB`, blue |
 | Waiting | `held`, `owner-led`, `waits:<who>` | `D93F0B`, orange |
 | Map | `wayfinder:map`; `wayfinder:task`, `wayfinder:research`, `wayfinder:grilling`, `wayfinder:prototype` | `0E8A16`, green |
 
+- **What no lane covers.** Where a project has a general manager, that
+  manager takes it. Elsewhere the docs manager reads it first and drafts a
+  proposal: an existing lane, or a new one with the text for it. The planner
+  decides, and sets the lane and the tier. A new lane also needs the owner's
+  yes. Until then nobody starts the work. The docs manager then writes the new
+  lane's documentation and keeps it as the lane grows. A project with no docs
+  manager leaves all of this to the planner. A map may carry no lane.
 - **`tier:none` and `owner-led` say two things.** `tier:none`: no builder
   works it. `owner-led`: the owner has to do a step by hand, so it comes with
   `tier:none`. A talk that settles a question with the owner is `tier:none`
@@ -154,7 +164,7 @@ Every project's board has the same four columns:
 ## Starting a new project
 
 Begin with one result milestone, the `tier:` labels, `held`, `owner-led`,
-`waits:planner`, and a board with the four columns and By result. Add the
+`waits:planner`, and a board with the five columns and By result. Add the
 rest when it is needed:
 
 | When | Add |
@@ -180,18 +190,18 @@ rest when it is needed:
    then the old label off. A `held` that means only another ticket, a
    turn on a file or an answer comes off last, once the dispatch rules do
    all three things named under "What waits, and why".
-6. **Bring the board** to the four columns and By result.
+6. **Bring the board** to the five columns and By result.
 
 Steps 1 to 4 took one sitting for 77 open tickets here.
 
 ## What keeps it true
 
 - **At filing,** the planner sets milestone, tier and lane in one step.
-- **Once a week** a check lists what has drifted, and changes nothing. Until
-  that script is built, the planner looks for the same at its sweep:
+- **Once a week** the script `tools/work_check.py` of this repository lists
+  what has drifted, and changes nothing. Among what it looks for:
   - a ticket with no milestone, tier or lane, or `tier:unset` for more
     than a few days;
-  - a ticket in Ready or In progress with an open blocker, `held` or
+  - a ticket in Ready or In Progress with an open blocker, `held` or
     `waits:`;
   - a milestone or map with nothing open, or a parent above 80 children;
   - an Upkeep above a quarter of the open tickets.
