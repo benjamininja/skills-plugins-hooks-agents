@@ -58,7 +58,7 @@ def test_script_compares_title_and_author():
 def test_body_first_line_and_adr_link():
     script = _script()
     body = script.split("<<EOF\n", 1)[1].split("\nEOF", 1)[0]
-    assert body.splitlines()[0] == "Tier: none (owner-led)"
+    assert body.splitlines()[0] == "Tier: none"
     link = re.search(r"https://github\.com/benjamininja/skills-plugins-hooks-agents/blob/main/(\S+\.md)", body)
     assert link, "body links no ADR file"
     assert (ROOT / link.group(1)).is_file()
