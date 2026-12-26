@@ -33,10 +33,17 @@ This repository's builder manager is the role `tools-central-builder-manager`
 the `Tier:` and `Profile:` lines, re-proves and merges their PRs, runs the
 closeout pulls and writes this repository's owner queue
 (`.claude/memory/NEEDS-OWNER.md` in the main checkout, untracked; #183,
-ADR-0016). An entry whose ticket is in this repository goes there. It works
-everything in this repository, the owner-queue mod's tickets included; the
-dynasty planner plans those. A builder here parks by messaging the tools
-manager, never by writing a queue file.
+ADR-0016). An entry whose ticket is in this repository goes there. A builder
+parks by messaging the manager that dispatched it, never by writing a queue.
+
+**The lane table** (`session-rules`, `references/lanes.md`). Every manager
+runs on that one role file. The owner-queue lane ends with its parent, #407.
+
+| Lane | Session name | Folders | State branch and file | Label |
+|---|---|---|---|---|
+| general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | none |
+| owner-queue | tools-owner-queue-manager | `plugins/owner-queue/` and its tests | `state/tools-owner-queue-manager`, `MANAGER-owner-queue.md` | `lane:owner-queue` |
+| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, and the upkeep of milestones, labels and board 4 | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
 
 The interpreter for the proofs in this file is this repository's own `.venv`
 in the main checkout, which the owner makes. `.claude/dispatch.json` is the
@@ -47,9 +54,8 @@ that login wrote is the record (`session-rules`, "Whose text counts on a
 ticket").
 
 Every ticket carries a `Tier:` line at the top of its body and the matching
-`tier:` label (`tier:low`, `tier:medium`, `tier:high`, `tier:none`, or
-`tier:unset` until the planner sets one). The `tier:haiku` label exists since
-2026-11-28; no ticket here has been haiku-tier yet.
+`tier:` label (`tier:haiku`, `tier:low`, `tier:medium`, `tier:high`,
+`tier:none`, or `tier:unset` until the planner sets one).
 
 **A held ticket** carries the `held` label and a `Held:` line in its body,
 next to the `Tier:` line, that gives the reason (for example
@@ -111,7 +117,7 @@ ADR or a brief is read when a step needs it.
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:
 
-- before it resets a manager: `references/reset.md`;
+- before a reset: `references/reset.md`; each morning and evening: `references/day.md`;
 - before it writes or changes a ticket or a brief, or sets a tier:
   `references/ticket.md`, and here "Before a dispatch" for a hold, and "Green
   means all of" and "The table of checks" for the proof and the `venv:` line;
@@ -199,11 +205,10 @@ condition there applies as written.
 
 ## The table of checks
 
-This is the table of `session-rules`,
-`references/merge.md`, "CI as a gate", line 5. The CI part of
-Green is the required column, and the ruleset on `main` names the same
-checks: no more, no fewer. Times are whole-check times measured on 2026-11-26
-(#187); the planner re-reads them at its sweep.
+This is the table of `session-rules`, `references/merge.md`, "CI as a gate",
+line 5. The CI part of Green is the required column, and the ruleset on `main`
+names the same checks: no more, no fewer. Times are whole-check times measured
+on 2026-11-26 (#187); the planner re-reads them at its sweep.
 
 | Check | What it protects | Which PRs run it | Time | Required |
 |---|---|---|---|---|
@@ -222,9 +227,6 @@ checks: no more, no fewer. Times are whole-check times measured on 2026-11-26
   Windows-only test reads a tracked `.md` file outside `tests/`. A
   Windows-only test that does is a reason to narrow the skip, and whoever
   adds one says so on the PR.
-- **Two proofs are not CI checks** and stay in the list above: the
-  `check-in-hygiene` hook, and the owner-queue plugin test, which needs the
-  merged tree.
 - **The three harms of line 2, here.** This repository applies no migration
   and publishes no data. No check scans for a secret or personal data, so a
   PR that adds or changes a settings file, a credential file or an `.env`
@@ -275,15 +277,14 @@ checks of the table above. A PR with any changed path outside that list keeps
 the owner's word; a root file such as `vendor-skills.json` or `manifest.json`
 is one. One path inside the list keeps the owner's word too:
 `tools/reproof.py`, the script that reads Green (the owner's button of
-2026-11-29, #353). By the table every path in a PR on that list is covered:
-both test jobs run for it, or, for a PR of `.md` files only, the Ubuntu job
-and the catalog check. The manager reads the ruleset once before its first
-merge on Green and records on #187 that the three names are there.
+2026-11-29, #353). The manager reads the ruleset once before its first merge
+on Green and records on #187 that the three names are there.
 
 **Before each merge** the manager reads `main`'s last finished run. A red run
 stops every merge but the fix or the revert, and the owner and the planner
 are told the same turn. Two PRs that are each green can be red together, and
-a run on `main` is the only place that shows.
+only a run on `main` shows it. **While a second manager is at work, the merge
+waits** until the checks on `main`'s newest commit are green (`lanes.md`).
 
 **After each merge** the manager reads CI on `main`'s new commit. A red check
 there means a revert PR and an Action for the owner; no other PR merges until
@@ -291,10 +292,10 @@ there means a revert PR and an Action for the owner; no other PR merges until
 
 ## Closeout pulls, in this project
 
-After each merge here, at closeout, the manager brings both tools checkouts
-up to date (#112, the owner's answer of 2026-11-09). It runs the same steps
-before a dispatch when the main checkout is behind `origin/main`. Live
-behaviour comes from these two, so they stay at the same commit:
+After each merge here, at closeout, the general manager brings both tools
+checkouts up to date (#112, the owner's answer of 2026-11-09). It does the same
+before a dispatch when the main checkout is behind `origin/main`. Sessions load
+from these two, so they stay at the same commit:
 
 - **the main checkout**, `C:/source/Github/skills-plugins-hooks-agents`: the
   `~/.claude` skill, agent and hook links point here;
@@ -316,5 +317,4 @@ behaviour comes from these two, so they stay at the same commit:
 These pulls change the rules of every session on the machine, the dynasty
 project's included. Before a pull that brings in a change to `session-rules`,
 `session-dispatch`, a role file, a hook or the owner-queue mod, the manager
-tells the other project's manager and both planners, and sends both heads
-afterwards.
+tells the other managers and both planners, and sends both heads afterwards.

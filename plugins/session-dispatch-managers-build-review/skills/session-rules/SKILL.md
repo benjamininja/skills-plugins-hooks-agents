@@ -36,6 +36,8 @@ is. A builder reads its file at its start, before it acts.
 | a re-proof, a merge, a merge question, a change to a gate or a CI check | `references/merge.md` |
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
 | a reset of a manager, and a manager's first turn after one | `references/reset.md` |
+| a dispatch, a merge or a closeout in a project whose rules file has a lane table; opening or ending a second manager | `references/lanes.md` |
+| the owner's word that the day is over, and a planner's first turn of the morning | `references/day.md` |
 
 ## A role session's first turn
 
@@ -260,10 +262,11 @@ it before it resets, a manager in its first turn after a reset.
   `session-dispatch`, the session's role file, a hook or the
   `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
-- the owner ends the day, or will be away for more than about an hour:
-  the prep before, the clear or the reset on return. At the end of the day
-  the prep holds the accuracy pass of `references/save.md`. A manager left
-  unprepared prepares first; any other starts from the pushed state.
+- the owner ends the day (`references/day.md`), or will be away for more
+  than about an hour: the prep before, the clear or the reset on return.
+  At the end of the day the prep holds the accuracy pass of
+  `references/save.md`. A manager left unprepared prepares first; any
+  other starts from the pushed state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
 record, state-back, flush memory, hand over. A session that has not read

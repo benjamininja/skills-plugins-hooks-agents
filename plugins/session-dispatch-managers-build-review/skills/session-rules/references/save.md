@@ -47,6 +47,12 @@ role session (the owner, 2026-12-24, tools #427). It is made at night and
 not in the morning: it costs more then, and that is wanted, because the
 session still has the context.
 
+First the session runs `scripts/state_refs.py` of this plugin on its state
+file. It lists every ticket and PR that the file names, with its live
+state; a closed one under Next or Waiting is looked at first. That script
+is the second check of the pass: no other session or subagent reads the
+file for it.
+
 1. Check every item of the Current block against its record on GitHub, not
    against the session's own memory: is the ticket still open, is the PR
    still open, is the ruling still in force, has the thing it waits on

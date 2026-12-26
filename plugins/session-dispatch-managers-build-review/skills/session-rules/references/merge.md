@@ -20,6 +20,10 @@ The same in every project.
    branch, and Green is read again at the new head.
 3. **The main branch is read, not waited for,** as line 3 of "CI as a
    gate" says. A project's rules file may add a read after each merge.
+   **One exception:** where the project's lane table names more than one
+   manager and tests run on each push to the main branch, a merge waits
+   until the tests on that branch's newest commit have finished green
+   (`references/lanes.md`, "Merging while two or more managers run").
 4. **One word may name several PRs.** Where the owner's word is needed
    (below), one line may name a list of PRs, each at its head. The
    manager merges them in the order named, reads each one's Green again
@@ -74,7 +78,8 @@ lines, the same in every project:
 3. **The main branch stays green.** Before a merge the manager reads
    the last finished run on the main branch. If it is red, the fix or
    the revert goes first. This gives every after-merge check a reader
-   and covers the merged tree. It is a read, never a wait.
+   and covers the merged tree. It is a read, never a wait, but for the
+   exception in merge point 3.
 4. **A skip fails safe.** A check skips by `if:` and only for paths
    named as harmless; a path nobody listed runs it.
 5. **One table per project,** in its rules file: each check, what it

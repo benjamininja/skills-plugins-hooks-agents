@@ -272,6 +272,32 @@ test('#443: heading and tag are each optional; a tag only mentioned further on f
   expect(startLineOf(`Here is the plan.\nAnother Claude session sent a message:\n${tag(LINES.toolsPlanner)}`)).toBe(undefined)
 })
 
+test("#443: a start line behind the app's own leading blocks is one; behind other words, or inside a block, it is not", () => {
+  const want = { kind: 'planner', branch: 'state/tools-central-planner' }
+  const tag = (text: string) => `<cross-session-message from="x">\n${text}\n</cross-session-message>`
+  const reminder = '<system-reminder>\nAs you answer the user\'s questions, you can use the following context.\n</system-reminder>'
+  const view = '<artifact-view-context>\nThe user is viewing an artifact.\n</artifact-view-context>'
+  // One block, two blocks of each kind, with only white space between.
+  expect(startLineOf(`${reminder}\n${LINES.toolsPlanner}`)).toEqual(want)
+  expect(startLineOf(`${view}\n\n${LINES.toolsPlanner}`)).toEqual(want)
+  expect(startLineOf(`${reminder}\n\n  ${view}\r\n${reminder}\n${LINES.toolsPlanner}`)).toEqual(want)
+  expect(startLineOf(`  \n${reminder}${LINES.toolsPlanner}`)).toEqual(want)
+  // With the peer frame as it is: the tag alone, and the heading with the tag.
+  expect(startLineOf(`${reminder}\n${tag(LINES.toolsPlanner)}`)).toEqual(want)
+  expect(startLineOf(`${view}\nAnother Claude session sent a message:\n${tag(LINES.toolsPlanner)}`)).toEqual(want)
+  // A quoted start line, as a role file keeps it.
+  expect(startLineOf(`${reminder}\n${LINES.toolsManager}`)).toEqual({ kind: 'manager', branch: 'state/tools-central-builder-manager' })
+  // Other words in front, even between two blocks: nothing is claimed.
+  expect(startLineOf(`Please use this.\n${reminder}\n${LINES.toolsPlanner}`)).toBe(undefined)
+  expect(startLineOf(`${reminder}\nPlease use this.\n${LINES.toolsPlanner}`)).toBe(undefined)
+  expect(startLineOf(`${reminder}\nHere it is: ${tag(LINES.toolsPlanner)}`)).toBe(undefined)
+  // A start line inside a block is part of the block; so is one behind an unclosed block.
+  expect(startLineOf(`<system-reminder>\n${LINES.toolsPlanner}\n</system-reminder>`)).toBe(undefined)
+  expect(startLineOf(`${reminder}\n<system-reminder>\n${LINES.toolsPlanner}`)).toBe(undefined)
+  // A block of another name is other words.
+  expect(startLineOf(`<other-block>\nx\n</other-block>\n${LINES.toolsPlanner}`)).toBe(undefined)
+})
+
 test('#455: the Prepare request asks for the prep for a clear, in words of its own', () => {
   const text = instruction(WHY.prepare(), '/data/start-lines/planner-1.md')
 
