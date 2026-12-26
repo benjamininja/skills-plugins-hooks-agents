@@ -38,15 +38,21 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 1. **#447** (low, `tools/reproof.py`): builder t447-reproof-failure is at work, see In flight. At its green PR:
    a full review, effort low, the re-proof, then **Ben's word by button** (the script that reads Green), the
    merge, the pull, the closeout.
-2. **Then #517, then #518** (both low, briefs in their bodies, cards in Ready, no file in common with each other
+2. **#295** (high): **Ben gave the go by button here on 2026-12-26** (issues/295 issuecomment-8099397026). The dispatch waits
+   for the planner to complete section P of the second draft advisory (the harmless inputs and the ones cited
+   earlier) and to take off `waits:planner`. Then: the dry run, the apply as t295-odd-syntax, the card, the
+   dispatch line, and section P to the builder **by message, never on GitHub**. The prompt tells it to send its
+   plan by message too, and to push only when the whole test file passes. At its green report the planner's
+   count at the head comes first, then two review passes, the hook tests by the manager, and Ben's word.
+3. **Then #517, then #518** (both low, briefs in their bodies, cards in Ready, no file in common with each other
    or with #447). The trial of #300 covers both dispatches. One at a time while memory is near the floor of
    7,168 MB (8,501 free at the last dispatch); if it is well above, they may run side by side. Both PRs can merge
    on Green alone only if every path is on the closed list: #517's are; #518 changes `plugins/README.md`, so it
    keeps Ben's word.
-3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+4. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-4. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+5. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -54,6 +60,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: one Action in the queue, "#191: make the trial repository, the App and its key", the planner's,
   with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
+- On the planner: the two lists for #295 (sent by message, label `waits:planner` on the ticket).
 - On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged,
   pulled and closed out.
 
