@@ -138,6 +138,13 @@ def main() -> int:
         (p["name"], f"[{p['repo']}](https://github.com/{p['repo']})", p.get("_comment", ""))
         for p in vendors["plugin_manifests_only"]
     ]
+    authored_plugin_rows = []
+    for pj in sorted((ROOT / "plugins").glob("*/.claude-plugin/plugin.json")):
+        meta = json.loads(pj.read_text(encoding="utf-8"))
+        authored_plugin_rows.append(
+            (meta.get("name", pj.parent.parent.name), md_escape(first_sentence(meta.get("description", ""))))
+        )
+    authored_plugin_rows.sort()
     hook_rows = [
         (h, md_escape(hook_summary(ROOT / "hooks" / h))) for h in manifest["hooks"]
     ]
@@ -158,8 +165,10 @@ def main() -> int:
         f"- **Skills** ({len(rows)} loadable: {counts['authored']} authored, "
         f"{counts['vendored']} vendored, {counts['forked']} forked) — one folder per skill under "
         "`skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.",
-        "- **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately "
-        "not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.",
+        f"- **Plugins authored here** ({len(authored_plugin_rows)}) — one folder per plugin under "
+        "`plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.",
+        f"- **Plugins** ({len(plugin_rows)}, manifest-only) — cataloged upstream bundles whose ~30 skills "
+        "are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.",
         f"- **Hooks** ({len(hook_rows)}, all installed on this machine) — deterministic event-triggered "
         "scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.",
         "- **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for "
@@ -181,6 +190,12 @@ def main() -> int:
         "| Skill | Stage | Domain | Invocation | Source | Summary |",
         "|---|---|---|---|---|---|",
         *(f"| **{n}** | {s} | {d} | {inv} | {src} | {desc} |" for n, s, d, inv, src, desc in rows),
+        "",
+        "## Plugins (authored here)",
+        "",
+        "| Plugin | Summary |",
+        "|---|---|",
+        *(f"| **{n}** | {s} |" for n, s in authored_plugin_rows),
         "",
         "## Plugins (manifest-only)",
         "",
