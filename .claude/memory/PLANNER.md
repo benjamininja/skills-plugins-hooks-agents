@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 15:20 UTC, during the work.
+Last state-back: 2026-12-26, 15:40 UTC, during the work.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 15:20 UTC, by session 595fd601-6cc0-455f-847e-e33b5624b784 (app id
+2026-12-26, 15:40 UTC, by session 595fd601-6cc0-455f-847e-e33b5624b784 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
 clear: 0. **Managers:** the general one and the queue one were reset before 15:09 UTC and are at work. The docs one is at
 rest, not prepared, and has no work until the text PR of Next, item 2, has merged.
@@ -24,10 +24,11 @@ rest, not prepared, and has no work until the text PR of Next, item 2, has merge
 
 ### Next
 
-1. **PR #499** (#474): measured at `9e84f0f`, 0.16% against the limit of 0.2% (issues/474 issuecomment-8096298389). The
-   queue manager takes it from there; it is measured again only if a new head changes what a read does.
+1. **PR #499** (#474): measured at its last head, 0.16% against the limit of 0.2% (issues/474 issuecomment-8096298389); Green, and
+   the queue manager asks Ben for the merge word.
 2. **The text PR for the work standard** (#366, with #487): the first draft is on `docs/work-standard-rules-366` at `64116fd`,
-   no PR yet. What it holds and the six steps left before the PR: issuecomment-8096117108. **#498 merges first.** Files
+   no PR yet. What it holds and the six steps left before the PR: issuecomment-8096117108. **#498 merges first** (PR #501 is open). The draft holds the five columns since
+   Ben's decision on In Review (issues/487 issuecomment-8096406121). Files
    are edited in worktree `rules-366`. Step 5, the dry read of the start check, is done
    (#432 stops on its blocker, #431 on `held`, one in flight only on its card, so #498 is needed). After its merge: reset the docs manager (it prepares first) for the clean-up, by the
    checked list issues/487 issuecomment-8095960844; one line to the Dugout planner (its ticket 76) and the dynasty
@@ -42,8 +43,8 @@ rest, not prepared, and has no work until the text PR of Next, item 2, has merge
    the wind-down took, who was asked twice, what was lost.
 6. **#430** (owner-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
-7. **#191** (high): what to find out first is issuecomment-8070214753; it cites ADR-0018 and takes #190's leftovers
-   (issues/190 issuecomment-7244329463). **"Safety first" leads the Ready column** (Ben, by button): #192's rest is free
+7. **#191** (high): the find-out is done (issuecomment-8096442818). Next: compare the ways a running builder gets
+   its next token, then Ben's button, then the body is rewritten to ADR-0018 as a plan of several PRs. **"Safety first" leads the Ready column** (Ben, by button): #192's rest is free
    since PR #490 merged (brief written, Ben's go given), then #191 and #295.
 8. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
 9. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
@@ -75,7 +76,8 @@ rest, not prepared, and has no work until the text PR of Next, item 2, has merge
 
 ### Waiting
 
-- **On Ben:** nothing in this chat. Later the merge words for PR #484 in the tools manager's chat and for PR #499 in the
+- **On Ben:** the setting on three boards that fills In Review (an Action, sent to the general manager for the queue; session
+  595fd601-6cc0-455f-847e-e33b5624b784). Later the merge words for PR #484 in the tools manager's chat and for PR #499 in the
   queue manager's. His queue was empty at 14:52 UTC.
 - **On the tools manager:** PR #484 (the ruling on F1: pull/484 issuecomment-8095347780) and after its merge the live
   check that the ruling names; PR #497 (#495, low, merges on Green); the dispatch of #493 (Ben's go), #498 (low, first),
@@ -168,6 +170,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-26, Ben by button, in this chat: go for #493 (issuecomment-8095942486). In the docs manager's chat: what no lane
   covers goes to the docs manager first, where a project has no general one (issues/487 issuecomment-8096013073).
 - 2026-12-26, the planner: way (a) and tier medium on #474; #493 goes by `status`; `board.py status` is #498; #389 is closed.
+
+- 2026-12-26, Ben, by hand and by button, in this chat: five columns on all three boards, and GitHub fills In Review
+  (issues/487 issuecomment-8096406121).
 
 ## Reference
 
