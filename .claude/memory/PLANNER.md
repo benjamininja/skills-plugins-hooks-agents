@@ -10,30 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 15:58 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 16:45 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 15:58 UTC, by session fc78c37c-ac50-487d-a59e-3fcdac4998c7 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 305K tokens, for a clear during the
-day. Compacts since the last clear: 0. **Managers:** the general one is prepared at `af4249e`; its last run, the hook tests of
-PR #484, has ended green (pull/484 issuecomment-8097096465), and it was still in its turn at 15:56 UTC. **Reset it first,
-if its state file still says prepared.** The queue one and the docs one are not prepared.
-Sizes: this block 167 lines / 13285 bytes (budget 300 / 18,000); the read list 51275 bytes.
-**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
+2026-12-26, 16:45 UTC, by session efa9b5e2-0703-420b-ada6-d6da72935f6d (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Working.** Compacts since the last clear: 0.
+**Managers:** the general one is prepared (`bad7498`) and waits for its two reviewers on PR #509; **reset it on its second
+line,** that they have ended. The queue one was restarted by Ben at 16:12 UTC. The docs one is at rest until PR #506 is merged.
+Budget of this block: 300 lines / 18,000 bytes.
+**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC.
 
 ### Next
 
-1. **#234** (medium): the brief is in its body, with point 1 of #494, which is closed (issuecomment-8096796708). The queue
-   manager asks Ben's go when #438 (PR #504) is merged; then the planner moves its card to Ready.
-2. **PR #506, the text PR for the work standard** (#366, with #487): open. The tools manager starts the document review, the
-   planner answers it, then Ben's word there. After its merge: reset the docs manager (it prepares first) for the clean-up, by
-   the checked list issues/487 issuecomment-8095960844; one line to the Dugout planner (its ticket 76) and the dynasty planner
-   (#357); then #366 closes. **The Ready column comes first in
-   that clean-up:** six of its seven cards are not ready, and Ben reads the board by it (issues/487, the planner's last comment
-   of 2026-12-26). From then on the planner keeps it.
+1. **PR #506, the text PR for the work standard** (#366, with #487): the review's F1, F2, F3, F5 and F6 are fixed in the local
+   commit `a3adc18` of worktree `rules-366`, **not pushed yet**; F4 is noted on #233. It waits for the merge of PR #503, which takes
+   0.9.30: then take `main` in, set 0.9.31 (0.9.32 if #509 went first), push, take the label `waits:planner` off, and one line to
+   the general manager, who asks Ben's word. After its merge: reset the docs manager (it prepares first) for the clean-up, by the
+   checked list issues/487 issuecomment-8095960844, with #508 (its brief is in the body); one line to the Dugout planner (its
+   ticket 76) and the dynasty planner (#357); then #366 closes. **The Ready column comes first in that clean-up** (issues/487, the
+   planner's last comment of 2026-12-26). From then on the planner keeps it.
+2. **#295** (high, "Safety first" leads Ready): PR #484 is merged, so it is planned again now. Read the private note on PR 384 first.
 3. **#212 and #363 after PR #490** (merged as `d1d2b1b`, 2026-12-26, 15:04 UTC): #363 closes when the next ten builders
    push after their review. On #212: S5 waits for the test on #359, then A20 (the trust step in the README's list) and
    PR B's wording. After twenty changes, count whether the second question is a formality (#486).
@@ -44,26 +43,24 @@ Sizes: this block 167 lines / 13285 bytes (budget 300 / 18,000); the read list 5
    the wind-down took, who was asked twice, what was lost.
 6. **#430** (owner-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
-7. **#191** (high): the plan stands in its body, six steps; Ben chose the Windows timer (issuecomment-8096909015). Step 1 is #507
-   (medium, two reviews), with Ben's go of today, sent to the tools manager. **After its merge the planner writes Ben's steps
-   for step 2** (the App, its key, the throwaway repository) and runs the trial. Then the briefs of step 3.
-   **"Safety first" leads the Ready column** (Ben, by button). **#295 is planned again as soon as PR #484 has merged:** both
-   change the same reader.
+7. **#191** (high): the plan stands in its body, six steps. Step 1 is #507, PR #509, in review; the builder's open note is answered
+   (issues/507 issuecomment-8097726508). **After its merge the planner writes Ben's steps for step 2** (the App, its key, the
+   throwaway repository) and runs the trial. Then the briefs of step 3.
 8. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
-9. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
-    who types a clear in his preferences file; a deny rule for that flag in the managers' settings
-    (F6, pull/445); the line on a compact at a seam in his root `CLAUDE.md` (#410);
-    `readLine` in his `.claude/dispatch.json` (R19 of #404 issuecomment-8068487652); and a rule for the plugin test's
-    other forms in the builders' settings (21 refused calls, issues/192 issuecomment-8095149461).
+9. **One sitting for Ben's hand,** three lines in three files: one in his user settings (the private note, item 1);
+    `readLine` in his `.claude/dispatch.json` (R19 of #404 issuecomment-8068487652); and one allow rule in the builders' settings,
+    `Bash(claude plugin test plugins/owner-queue *)` (28 of 238 calls refused, counted again on 2026-12-26). **By a dotclaude PR,**
+    if he says yes: the outdated lines in his preferences and root `CLAUDE.md` (#410, #436). F6 of pull/445 is left out: no manager's
+    session loads such a settings file (#233).
 
 **Later, each with its trigger**
 
-- **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 is on it now, with #461. Then
+- **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 and #461 are merged. Next
   #295 (high, to be planned again; design: issuecomment-7257949311; one harmless call refused: issuecomment-8095171406), #200 (held, behind #295), #213, #215.
-- **The mod's file, one writer at a time:** the order is in the body of #407. After #438: #234, then #350, #185, #344,
+- **The mod's file, one writer at a time:** the order is in the body of #407. #234 is on it now (PR #510), then #350, #185, #344,
   #347; #226 last.
 - **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge. Its one gap, a manager that a
-  planner starts in a new session, is #496 (PR #505). Until that is live, send the start line once more as a message.
+  planner starts in a new session, was #496 (PR #505, merged): look whether it is live before the next such start.
 - **#431 and #432** (held): when it is settled who builds in `project-memory-template`, and from which
   checkout. Until then the `check-in-hygiene` run at re-proof reads nothing (#410 issuecomment-8005265081).
 - **The deny rule for a project's database server** (template and setup guide, #433 issuecomment-8070214085): the
@@ -78,12 +75,10 @@ Sizes: this block 167 lines / 13285 bytes (budget 300 / 18,000); the read list 5
 
 ### Waiting
 
-- **On Ben:** nothing in this chat. In the managers' chats, the merge words for PR #484, #503, #504, #505 and #506.
-- **On the tools manager,** after its reset: the dispatch of #507 (Ben's go is on it; its state file does not name it yet);
-  the document review of PR #506; PR #484, Green at `9a8a995`, for Ben's word, and
-  after its merge the live check that the ruling names; PR #503 (#192) and PR #505 (#496). All but #484 share the version line.
-  The ticked Action on In Review leaves the queue: proven on board 4 (issues/487 issuecomment-8096840185), not checked on 2 and 3.
-- **On the queue manager:** PR #504 (#438). #443 stays open for one line, a `Session:` line re-keyed at a reset.
+- **On Ben:** two questions in this chat: the setting of the private note's item 1, and the dotclaude PR (Next, 9). In the
+  managers' chats, soon: the merge words for PR #503, #506, #509 and #510.
+- **On the general manager,** after its reset: Ben's word on PR #503 (Green at `587f7b6`), then PR #509, then PR #506.
+- **On the queue manager:** PR #510 (#234). #443 stays open for one line, a `Session:` line re-keyed at a reset.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -101,7 +96,6 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
-- **The count that the private note names** is made (2026-12-26). Its question goes to Ben when #464 has merged.
 - **#477** (medium): the session-start hook that is cut at its limit. Its first step is a count.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
@@ -178,6 +172,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   #494 is closed into it.
 - 2026-12-26, Ben by button, in this chat: the Windows timer for #191 (issuecomment-8096909015); go for #507 (issues/507
   issuecomment-8096973735).
+
+- 2026-12-26, the planner: F2 and F3 of PR #504's review go into #234 (issuecomment-8097490400); #508 is low, for the docs manager;
+  the check after PR #484 is closed with no ticket (the draft advisory, end of N).
 
 ## Reference
 
