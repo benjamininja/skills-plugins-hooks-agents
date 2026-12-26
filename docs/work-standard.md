@@ -91,11 +91,10 @@ Example, from this repository:
 | an answer from the planner, or from a person outside the project | `waits:<who>` |
 
 **`held` stays on until the rules can read the rest.** A manager may start
-some small tickets without asking, and only `held` stops that. So in a
-project whose dispatch rules don't yet read open blockers and don't yet
-start work from Ready, a ticket that waits for another one, or for its turn
-on a file, carries `held` and its `Held:` line as well. That goes for new
-tickets and old ones.
+some small tickets without asking, and only `held` stops that. So **every
+ticket that waits for anything in this table also carries `held`** and its
+`Held:` line, new or old, until the project's dispatch rules do all three:
+read open blockers, read `waits:`, and start work only from Ready.
 
 A question or a step for the owner also goes into the project's queue file,
 as `session-rules` says. The label shows it on the ticket; the queue brings
@@ -114,7 +113,7 @@ Every project's board has the same four columns:
 | Column | Means | Moved there by |
 |---|---|---|
 | **Backlog** | open, and not next | GitHub, when the ticket is added |
-| **Ready** | next: it has its brief, the owner's go where one is needed, no open blocker and no `held`. Work with the owner needs no brief. At most eight. | Planner |
+| **Ready** | next: it has its brief, the owner's go where one is needed, no open blocker, no `held` and no `waits:`. Work with the owner needs no brief. At most eight. | Planner |
 | **In progress** | somebody works on it now | Whoever starts the work |
 | **Done** | closed | GitHub |
 
@@ -178,9 +177,9 @@ rest when it is needed:
    one it was sorted to.
 5. **Change the rules that name a label** before the label goes. A
    `backlog` label goes ticket by ticket: `held` and its `Held:` line first,
-   then the old label off. A `held` that means only another ticket or a
-   turn on a file comes off last, once the dispatch rules start work from
-   Ready and read open blockers.
+   then the old label off. A `held` that means only another ticket, a
+   turn on a file or an answer comes off last, once the dispatch rules do
+   all three things named under "What waits, and why".
 6. **Bring the board** to the four columns and By result.
 
 Steps 1 to 4 took one sitting for 77 open tickets here.
@@ -192,7 +191,8 @@ Steps 1 to 4 took one sitting for 77 open tickets here.
   that script is built, the planner looks for the same at its sweep:
   - a ticket with no milestone, tier or lane, or `tier:unset` for more
     than a few days;
-  - a ticket in Ready or In progress with an open blocker or `held`;
+  - a ticket in Ready or In progress with an open blocker, `held` or
+    `waits:`;
   - a milestone or map with nothing open, or a parent above 80 children;
   - an Upkeep above a quarter of the open tickets.
 
