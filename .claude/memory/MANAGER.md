@@ -17,7 +17,9 @@ a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25.
 
-`origin/main` and both checkouts are at `f5ad685` (PR #516), and its test run is green.
+`origin/main` is at `9bc0745` (PR #519, the owner-queue lane's merge of 18:05 UTC); its test run was still going
+at 18:10 UTC. Both checkouts are at `f5ad685`: **the pull is owed,** with the notice first (the owner-queue mod
+changed, 0.22.0), once that run is green.
 
 ### Next
 
@@ -34,7 +36,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 1. **PR #523** (#517, builder t517-no-kind): Green at `9ae266d`, reviewed with no finding, re-proof posted
    (pull/523 issuecomment-8099724934). It merges on Green alone. **Not merged:** the session's own mode refused
    the merge call at 18:05 UTC on 2026-12-26, so it needs Ben's allow in this chat. Tell both lane managers
-   again right before it. Then: `main`'s run, the pull, the closeout.
+   again right before it, and wait until `main`'s newest run is green. Then: `main`'s run, the pull, the closeout.
 2. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
    never go on GitHub.** Its plan comes by message. At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
@@ -43,8 +45,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    stays. Then: read the change, CI, sizes (hygiene has no file in its scope), **Ben's word by button**, the
    notices, the merge, the pull, a line with both heads, the closeout of the worktree `kind-push-advisory`.
 4. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
-   issuecomment-8099537992). The builder works on one more push. Then read the change, the
-   re-proof at the new head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
+   issuecomment-8099537992), all answered at `c412ce1`; the change is read and holds, hygiene skips with exit 0.
+   Once its CI is green: the re-proof posted at that head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
    closeout. **#518** (builder t518-catalog-plugins) is at work; its PR changes `plugins/README.md`, so it keeps
    Ben's word too.
 5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
@@ -60,7 +62,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   both Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
   issues/487 issuecomment-8099641011).
 - On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518), asked again by message at 18:02 UTC.
-- On the owner-queue manager and the docs manager: nothing. PRs #519 and #522 are their own to merge; each
+- On the owner-queue manager and the docs manager: nothing. PR #519 is merged, #522 is the docs manager's to merge; each
   sends a line before and after, and the pull after it is this manager's.
 
 ### In flight
