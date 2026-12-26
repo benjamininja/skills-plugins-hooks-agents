@@ -1531,6 +1531,41 @@ def test_remote_only_the_signed_in_logins_branch_is_taken(proj, capsys):
     assert not on_origin(proj, "feat-a") and on_origin(proj, "feat-b")
 
 
+def other_first(proj, name, other_head):
+    """The branch's tip is the head of #25 (the signed-in login's); an earlier merged PR
+    of another login comes first in the list."""
+    tip = merged_loose(proj, name, 25)
+    mine = proj.prs
+    proj.set_prs([{"number": 21, "headRefName": name if other_head is None else "feat-old",
+                   "headRefOid": other_head or ("1" * 40), "author": {"login": "someone-else"}}]
+                 + [dict(x) for x in mine])
+    push(proj, name)
+    return tip
+
+
+def test_remote_two_prs_of_one_name_by_two_logins_leaves_the_branch_out(proj, capsys):
+    other_first(proj, "feat-a", None)
+    for flag in ([], ["--apply"]):
+        code, out = run_closeout(capsys, proj.main, "--branches", *flag)
+        assert "remote branch feat-a" not in out.replace("count of", ""), out
+        assert OTHER_LINE + "1" in out and "someone-else" not in out
+        assert on_origin(proj, "feat-a")
+
+
+def test_remote_two_prs_sharing_a_head_by_two_logins_leaves_the_branch_out(proj, capsys):
+    tip = merged_loose(proj, "feat-a", 25)
+    mine = proj.prs
+    proj.set_prs([dict(x) for x in mine]
+                 + [{"number": 26, "headRefName": "feat-other", "headRefOid": tip,
+                     "author": {"login": "someone-else"}}])
+    push(proj, "feat-a")
+    for flag in ([], ["--apply"]):
+        code, out = run_closeout(capsys, proj.main, "--branches", *flag)
+        assert "remote branch feat-a" not in out.replace("count of", ""), out
+        assert OTHER_LINE + "1" in out and "someone-else" not in out
+        assert on_origin(proj, "feat-a")
+
+
 def test_remote_unreadable_login_leaves_the_branch_out(proj, capsys, monkeypatch):
     merged_loose(proj, "feat-a", 21)
     push(proj, "feat-a")
@@ -1553,6 +1588,7 @@ def test_remote_unreadable_author_leaves_the_branch_out(proj, capsys):
     push(proj, "feat-a")
     push(proj, "feat-b")
     code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
     assert "remote branch feat-a deleted" not in out and "remote branch feat-b deleted" not in out
     assert OTHER_LINE + "2" in out
     assert on_origin(proj, "feat-a") and on_origin(proj, "feat-b")

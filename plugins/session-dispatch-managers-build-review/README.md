@@ -450,7 +450,7 @@ the owner's word.
 `git ls-remote --heads origin`, and ends with `count of remote
 branches:`. With `--apply` it deletes one, by `git push origin --delete
 <name>`, only when its tip is the head of a PR merged into the main
-branch or an ancestor of one, it has no open PR and is not the base of one, it is not the main
+branch or an ancestor of one, every merged PR with its name or its tip as head was opened by the login `gh` is signed in as (another login's branch is left out and counted on one line, with no name; a login or author that cannot be read leaves it out and the run exits 1), it has no open PR and is not the base of one, it is not the main
 branch and does not start with `state/`, and no worktree holds a branch
 of its name. If a read fails, none is deleted. Every PR is merged with
 `gh pr merge <url> --squash`, never with the delete flag: `gh` would

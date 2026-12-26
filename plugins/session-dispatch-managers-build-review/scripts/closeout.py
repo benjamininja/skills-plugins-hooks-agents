@@ -43,7 +43,10 @@ Branches on origin, read live with `git ls-remote --heads origin`, get the same
 verdicts and their own count line, "count of remote branches". With --apply one is
 deleted, by `git push origin --delete <name>`, one line each, only when all hold:
 its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
-that only sits on the remote main branch is kept); it has no open PR and is not the
+that only sits on the remote main branch is kept); every merged PR with its name or
+its tip as head was opened by the login gh is signed in as (a branch of another login
+is left out and counted on one line, with no name; a login or author that cannot be
+read leaves it out and the run exits 1); it has no open PR and is not the
 base of one; it is not the
 main branch and does not start with `state/`; no worktree holds a branch of the
 same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
@@ -984,24 +987,31 @@ def signed_in_login():
     return out.strip() or None if code == 0 else None
 
 
-def pr_author(project, reason):
-    """The author login of the merged PR a SWEEP reason names, or None when unreadable."""
-    m = re.search(r"PR #(\d+)", reason)
-    if not m:
-        return None
-    for p in project.prs or []:
-        if str(p.get("number")) == m.group(1):
-            a = p.get("author")
-            login = a.get("login") if isinstance(a, dict) else None
-            return login if isinstance(login, str) and login else None
-    return None
+def author_verdict(project, branch, tip, login):
+    """OWN, OTHER or UNREAD: whose branch it is. OWN only when every merged PR with this
+    branch's name as its head, or with this tip as its head, was opened by login."""
+    if login is None:
+        return "UNREAD"
+    found = [p for p in project.prs or []
+             if p.get("headRefName") == branch or p.get("headRefOid") == tip]
+    if not found:
+        return "UNREAD"
+    authors = []
+    for p in found:
+        a = p.get("author")
+        name = a.get("login") if isinstance(a, dict) else None
+        authors.append(name if isinstance(name, str) and name else None)
+    if any(x is not None and x != login for x in authors):
+        return "OTHER"
+    return "UNREAD" if None in authors else "OWN"
 
 
 def remote_mode(project, apply):
     """The origin half of --branches. A branch on origin goes only when all hold: its
-    tip is the head of a PR merged into the main branch, or an ancestor of one; that
-    PR's author is the login gh is signed in as (an unread login or author leaves it
-    out); it has no open PR; it is not the main branch and does not start with state/;
+    tip is the head of a PR merged into the main branch, or an ancestor of one; every
+    merged PR with its name or its tip as head was opened by the login gh is signed in
+    as (another login's leaves it out; an unread login or author leaves it out and the
+    run exits 1); it has no open PR; it is not the main branch and does not start with state/;
     no worktree holds a branch of its name; every read gave a clear answer. One push
     --delete each.
     """
@@ -1034,11 +1044,12 @@ def remote_mode(project, apply):
         if verdict == SWEEP:
             if login is False:
                 login = signed_in_login()
-            author = pr_author(project, reason)
-            if login is None or author is None or author != login:
-                # not shown to be the signed-in login's: left out, counted, never named
+            whose = author_verdict(project, b, tip, login)
+            if whose != "OWN":
+                # not shown to be the signed-in login's: left out, counted, never named;
+                # one that could not be read is a read that failed, so the run exits 1
                 others += 1
-                if login is None:
+                if whose == "UNREAD":
                     code = 1
                 continue
         counts[verdict] += 1
