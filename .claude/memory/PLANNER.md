@@ -10,17 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 18:01 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 18:17 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 18:01 UTC, by session 1dee2b67-fa34-4d71-963f-dc8637719878 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear during the
-day. Compacts since the last clear: 0. **Managers:** the general manager was
-reset at 18:00 UTC. The docs manager was reset at 18:03 UTC. The owner-queue manager is at work.
-Sizes: this block 181 lines / 14674 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
+2026-12-26, 18:17 UTC, by session dbb6e2ed-f442-4f97-aab2-137c59f27e82 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+which a clear keeps), at work since its clear of about 18:04 UTC. Compacts since the last clear: 0. **Managers:** none was
+prepared at the start: the general and the docs manager were reset at 18:00 and 18:03 UTC, the owner-queue manager is at work.
+Sizes: this block 185 lines / 14875 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
 project rules whole, this block; the queue file is outside).
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC. At this save the open PRs, the cards of the tickets under Next
 and the label `waits:planner` were read live.
@@ -37,11 +36,14 @@ and the label `waits:planner` were read live.
    **Left for the planner:** when its builder is green, the count at the PR's head against `main`, over the real calls in the
    transcripts: fewer than 20 newly refused, and the hook's time not up by more than a tenth. It runs in parts side by side.
    Post counts only. Read the private note on PR 384 before any public text.
-3. **PR #521,** the planner's text PR (a kind at filing, the builders' push form, tickets with detail in an advisory): **the review has
-   three advisories for the planner to answer first** (pull/521 issuecomment-8099537518), then Ben's merge word. Its worktree is on the branch `docs/kind-push-advisory`.
-4. **#382** (medium): PR #522 is open and **waits for the planner's read** against `main`: each version and each carried-over
-   rule once (pull/522 issuecomment-8099612295). **#487:** Ben answered the seven ticket talks; six items are the planner's
-   (issues/487 issuecomment-8099370618).
+3. **PR #521,** the planner's text PR (a kind at filing, the builders' push form, tickets with detail in an advisory): the three
+   advisories are fixed at `a3cc916` (pull/521 issuecomment-8099876342). It waits for the general manager's read there and Ben's
+   merge word. Its worktree is on the branch `docs/kind-push-advisory`.
+4. **The rule text that promises ids is the planner's PR:** `references/parking.md` ("The Id line"), the template
+   `NEEDS-OWNER.md` and ADR-0016, since Ben chose names only on #185. The head of each live queue file says it too: a line to
+   each manager when that PR has merged. **#382,** PR #522: read, a small plan breach with 15 points (pull/522
+   issuecomment-8099979278); no second read by the planner. **#487:** six items are the planner's (issues/487
+   issuecomment-8099370618).
 5. **#477** (low now): the brief is the body, in Ready for the general lane. After its merge and the pull, count one day's cut starts
    again and post the number there.
 6. **#472, the map:** left are which sessions have to be open, and whether a full machine slows the
@@ -52,8 +54,8 @@ and the label `waits:planner` were read live.
 7. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
 8. **#456, the inbox** (human-led): nothing before the count of 2027-01-04.
-9. **In Ready for the general lane, after #295:** #517, #518, #477, all low. #447 is in PR #520. **For the owner-queue lane:** #350
-   is in PR #519; then #185, #344, #347: the planner brings each body up to date when its turn comes, #185 next.
+9. **In Ready for the general lane, after #295:** #477, low. In a PR: #447 (#520), #517 (#523), #518 (#524). **For the owner-queue lane:** #185
+   is in Ready (low, names only); then #344, #347: the planner brings each body up to date when its turn comes.
    **#515** (the restore guide) is the planner's own PR in dotclaude, after #432.
 
 **Later, each with its trigger**
@@ -75,9 +77,9 @@ and the label `waits:planner` were read live.
 
 ### Waiting
 
-- **On Ben:** nothing from this session. His ticked #191 entry leaves the queue with the general manager's next edit.
-- **On the general manager:** the document review of PR #521 and its merge question; the start of #295; PR #520.
-- **On the owner-queue manager:** PR #519.
+- **On Ben:** the copy script of #295, in the queue. After #185: an Action with the new text of his `queues` setting.
+- **On the general manager:** Green and the merge question of PR #521; the PRs #520, #523 and #524.
+- **On the owner-queue manager:** #185.
 - **On the docs manager:** the talks with Ben (issues/487 issuecomment-8098287701, part 3), and the closes of the other two
   projects. The planner's answers to it are in issues/487 issuecomment-8098570012.
 - **Running in the background of this chat:** nothing. No subagent.
@@ -191,6 +193,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   the button of #350 takes the option that the open entry marks (issuecomment-8099269363); the catalog lists the plugins
   written here, and two candidate rules of dynasty's are a no (issues/518 issuecomment-8099269434); #477 is low, since its cause is
   found; the baseball guide gets a part on catching up (issues/382 issuecomment-8099387227).
+
+- 2026-12-26, Ben by button, in this chat: "Names only" on #185, so no entry ids; his later words keep the own project on top.
+- 2026-12-26, the planner: #185 is low, since the part with the ids is out; the page of #382 may have 440 lines.
 
 ## Reference
 
