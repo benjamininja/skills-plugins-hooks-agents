@@ -80,14 +80,14 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.18.0'
+const VERSION = '0.19.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
 const PROBLEMS = '.claude/owner-queue/problems.log'
 const PROBLEM_KIND = 'Options line: a key appears twice'
 const PROBLEM_KIND_FEW = 'Options line: fewer than two options'
-const EVERY_MS = 5000
+const EVERY_MS = 15000
 const ANSWERS = 'answers'
 const NOTES = 'notes'
 const LOGGED = 'logged'
@@ -3801,7 +3801,7 @@ export const register: Register = (on, settings) => {
                     <Box flexDirection="column">
                       <Text>
                         Writing in your text editor. Save the file there; what
-                        is saved shows below within 5 seconds.
+                        is saved shows below within {EVERY_MS / 1000} seconds.
                       </Text>
                       <Box flexDirection="row" gap={2} marginTop={1}>
                         <Button
@@ -4230,8 +4230,8 @@ export const register: Register = (on, settings) => {
           {groups.length > 0
             ? groups.map(one => one.file).join(', ')
             : (now.file ?? FILE)}
-          . Last read {lastRead || 'not yet'}; it is read again every 5
-          seconds. Press a row for its context.
+          . Last read {lastRead || 'not yet'}; it is read again every{' '}
+          {EVERY_MS / 1000} seconds. Press a row for its context.
         </Text>
         {groups
           .filter(one => one.hasFile && (one.file !== now.file || now.isMain))

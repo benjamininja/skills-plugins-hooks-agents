@@ -124,7 +124,7 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   is typed is staged, as an option is: it waits for `Submit`.
   - `Write in editor`, beside `Post comment`, is for a longer text: it
     opens a draft file in the system's text editor. What is saved there
-    shows in the box within 5 seconds, and the send buttons stage it, as one
+    shows in the box within 15 seconds, and the send buttons stage it, as one
     line, on the same path as typed text. The draft files are in the mod's
     own `drafts` folder, outside any repository; a staged or cancelled
     draft is emptied. `Copy path` gives the file's path where no editor
@@ -160,7 +160,7 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   reads the session's own copy and says so in bold. Other projects' queues
   the owner lists are read too (see "One queue per project, many in one
   pane").
-- `Refresh` reads the file now. It is also read every 5 seconds and after
+- `Refresh` reads the file now. It is also read every 15 seconds and after
   each tool call.
 - The pane never opens by itself: `Show queue` or `/owner` opens it, and a new entry only updates the status line and shows a toast.
 - `/owner` opens the pane and prints the counts. `/owner show` prints every
@@ -735,7 +735,7 @@ twice, or one that reads to fewer than two options, each logged under its own
 kind), the pane adds one line to `~/.claude/owner-queue/problems.log`:
 `<day> <time> | <queue file> | <entry title> | <kind of problem>`. It holds
 no field value. An entry with the same problem is logged once, not on every
-5-second read; it is logged again if it is fixed and then breaks again. The
+15-second read; it is logged again if it is fixed and then breaks again. The
 mod creates the file when it first has a line to write. It is the owner's, to
 read or delete.
 
