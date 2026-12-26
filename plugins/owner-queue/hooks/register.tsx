@@ -80,7 +80,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.20.0'
+const VERSION = '0.21.1'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -323,6 +323,56 @@ async function kept<T>($: EngineInterface, key: string, none: T): Promise<T> {
 
 let isDelivering = false
 
+/** What a run marked as said to this session before its send: a failed send takes it back. */
+type Said = {
+  noted: { place: string; line: string }[]
+  /** `was` is the line the place held before the run, if any. */
+  delivered: { place: string; line: string; was: string | undefined }[]
+  /** Done marks to be said again, in the order they were. */
+  done: string[]
+}
+
+/**
+ * A failed send puts back only what its run marked as said, so the next read
+ * sends it once: its own Note lines, its own delivered places and its done
+ * marks (#343). A read that fails writes nothing, so earlier marks are never
+ * wiped by an empty default.
+ */
+async function putBack($: EngineInterface, mine: string, back: Said): Promise<void> {
+  const read = async <T,>(key: string, none: T) =>
+    ((await $.store.get(key)) as T | undefined) ?? none
+  try {
+    if (back.noted.length > 0) {
+      const now = { ...(await read<OwnerNotes>(`noted:${mine}`, {})) }
+      for (const { place, line } of back.noted) {
+        const rest = [...(now[place] ?? [])]
+        const index = rest.lastIndexOf(line)
+        if (index >= 0) rest.splice(index, 1)
+        if (rest.length === 0) delete now[place]
+        else now[place] = rest
+      }
+      await $.store.set(`noted:${mine}`, now)
+    }
+    if (back.delivered.length > 0) {
+      const now = { ...(await read<OwnerAnswers>(`delivered:${mine}`, {})) }
+      for (const { place, line, was } of back.delivered) {
+        // A place that holds another line now was written by a later run.
+        if (now[place] !== line) continue
+        if (was === undefined) delete now[place]
+        else now[place] = was
+      }
+      await $.store.set(`delivered:${mine}`, now)
+    }
+    if (back.done.length > 0)
+      await $.store.set(`done:${mine}`, [
+        ...back.done,
+        ...(await read<string[]>(`done:${mine}`, [])),
+      ])
+  } catch {
+    // The store is gone too: nothing more can be put back.
+  }
+}
+
 /**
  * Message back: an entry that names this session and has gained an Answer
  * line or a Note line the pane wrote, or was marked done, in any session's
@@ -396,7 +446,17 @@ async function deliver(
         ...(fresh.length > 0 ? [`The owner commented: ${fresh.length}`] : []),
       ].join('; '),
     )
-    void $.prompt.submit({ text, asUser: true })
+    $.prompt.submit({ text, asUser: true }).catch(() =>
+      putBack($, mine, {
+        noted: fresh,
+        delivered: due.map(item => ({
+          place: at(item),
+          line: answerOf(item) ?? '',
+          was: had[at(item)],
+        })),
+        done: marked,
+      }),
+    )
   } finally {
     isDelivering = false
   }
@@ -404,6 +464,7 @@ async function deliver(
 
 /** Puts the pane on screen and records whether a surface drew it. */
 async function show($: EngineInterface): Promise<void> {
+  forgetSettled()
   const { isPlaced } = await $.ui.open({ id: PANE, title: TITLE })
   await $.state.set(shownRef, isPlaced)
 }
@@ -1305,6 +1366,12 @@ const gone = new Map<string, boolean>()
 
 let isMigrating = false
 
+/**
+ * True once `migrate` has run to its end in this process (#474). `register`
+ * clears it, and so does a run that failed part way: the next read checks.
+ */
+let isChecked = false
+
 /** True when the file is not there; an error counts as there, so nothing moves. */
 async function isGone($: EngineInterface, file: string): Promise<boolean> {
   const name = slashed(file).toLowerCase()
@@ -1332,20 +1399,35 @@ async function isGone($: EngineInterface, file: string): Promise<boolean> {
  * Each session's `delivered:` and `noted:` records move first, then
  * `answers` and `notes`, then `logged`, so a stop part way never says an
  * Answer again, and the next read finishes the move. Nothing is deleted.
+ * It runs at the first read in a process, then only when the last run did not
+ * finish (a store read or write in it failed) (#474). The list of queue files
+ * is made once per `register` call, so it cannot change in between.
  */
 async function migrate(
   $: EngineInterface,
   sources: Source[],
   items: OwnerItem[],
 ): Promise<void> {
-  if (isMigrating) return
+  if (isMigrating || isChecked) return
   isMigrating = true
+  let isClean = true
+  // A store read in this run: a failure is noted, so the next read checks again.
+  const read = async (name: string): Promise<unknown> => {
+    try {
+      return (await $.store.get(name)) ?? undefined
+    } catch {
+      isClean = false
+
+      return undefined
+    }
+  }
   try {
     let all: string[] | undefined
     try {
       all = await $.store.keys()
     } catch {
       all = undefined
+      isClean = false
     }
     const mine = all === undefined ? await me($) : undefined
     const names = PATHED.flatMap(family =>
@@ -1359,7 +1441,7 @@ async function migrate(
     )
     const olds = new Map<string, { path: string; ids: Set<string> }>()
     for (const name of names) {
-      const value = await kept<unknown>($, name, undefined)
+      const value = await read(name)
       const isMark = Array.isArray(value)
       const keys = isMark
         ? value.filter((one): one is string => typeof one === 'string')
@@ -1398,7 +1480,7 @@ async function migrate(
     }
     if (moves.length === 0) return
     for (const name of names) {
-      const was = await kept<unknown>($, name, undefined)
+      const was = await read(name)
       if (was === undefined) continue
       const now = moves.reduce<unknown>(
         (value, one) => repathed(value, one.from, one.to),
@@ -1408,8 +1490,10 @@ async function migrate(
     }
   } catch {
     // Nothing is lost: what did not move moves at the next read.
+    isClean = false
   } finally {
     isMigrating = false
+    isChecked = isClean
   }
 }
 
@@ -1677,7 +1761,11 @@ function briefing(item: OwnerItem, place: string, header: string, penned: string
   ].join('\n')
 }
 
-let isPicking = false
+/**
+ * The end of the last `pickup` begun (#474). A read that finds one at work
+ * waits for it, also when it failed, and then does its own. It never rejects.
+ */
+let picking: Promise<void> = Promise.resolve()
 /** Requests whose entry the last read of its queue file did not hold (F10). */
 const absent = new Set<string>()
 
@@ -1696,8 +1784,12 @@ async function pickup(
   wrote: OwnerNotes,
   read: string[],
 ): Promise<void> {
-  if (isPicking) return
-  isPicking = true
+  const before = picking
+  let ended!: () => void
+  picking = new Promise<void>(done => {
+    ended = done
+  })
+  await before
   try {
     const mine = await me($)
     if (mine === undefined) return
@@ -1782,7 +1874,7 @@ async function pickup(
       })
     }
   } finally {
-    isPicking = false
+    ended()
   }
 }
 
@@ -2125,6 +2217,7 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
 
 /** The Refresh button: reads now and says what it found. */
 async function reread($: EngineInterface): Promise<void> {
+  forgetSettled()
   const now = await refresh($)
   $.ui.toast(
     now.hasFile
@@ -2189,6 +2282,8 @@ type Wrote = {
   why?: string
   /** The file was written, but a record after it was not; `why` says why. */
   isRecordLost?: boolean
+  /** What the write marked as said to this session; a failed send takes it back. */
+  own?: Said
 }
 
 /**
@@ -2207,6 +2302,8 @@ async function write1(
   stamp: string,
   /** The key the pane draws an id of this file under. */
   paneKey: (id: string) => string | undefined,
+  /** The Answer line the pane showed for an id of this file when Submit was pressed. */
+  shown: (id: string) => string | undefined,
 ): Promise<Wrote> {
   const none: Committed = {
     text: '',
@@ -2225,9 +2322,11 @@ async function write1(
     $,
     file,
     text => {
-      // A kept choice never replaces an answer that is not its own: an Answer
-      // line that is the beginning of one a failed write was making is that
-      // write's half line, and the whole answer replaces it; any other stands.
+      // A write never replaces an answer that is not its own. After a failed
+      // write, an Answer line that is the beginning of one it was making is
+      // that write's half line, and the whole answer replaces it. Otherwise
+      // the answer must be the one the pane showed at the press (#343). Any
+      // other stands, and the entry is skipped.
       const skipped: string[] = []
       const use: OwnerStaged = {}
       for (const [id, what] of Object.entries(held)) {
@@ -2236,9 +2335,10 @@ async function write1(
         const given = item === undefined ? undefined : answerOf(item)?.trim()
         if (
           what !== 'done' &&
-          earlier !== undefined &&
           given &&
-          !earlier.some(line => line.startsWith(given))
+          !(earlier === undefined
+            ? given === shown(id)
+            : earlier.some(line => line.startsWith(given)))
         )
           skipped.push(id)
         else use[id] = what
@@ -2308,6 +2408,8 @@ async function write1(
     count - said.answered.length - said.noted.length - said.done.length
   let isRecordLost: Wrote['isRecordLost']
   let lastWhy: string | undefined
+  // What this write marked as said to this session, for a failed send (#343).
+  const own: Said = { noted: [], delivered: [], done: [] }
   if (count > 0) {
     // The file is written; what staged for it is done even if a record after
     // it fails. This session's own marks go first, then the pane's shared
@@ -2324,26 +2426,35 @@ async function write1(
       for (const { item, line } of made.noted) {
         const place = at(item, file)
         noted[place] = [...(noted[place] ?? []), line]
-        if (mine !== undefined && sessionOf(item) === mine)
+        if (mine !== undefined && sessionOf(item) === mine) {
           told[place] = [...(told[place] ?? []), line]
+          own.noted.push({ place, line })
+        }
       }
       // This session's own Notes and entries are said by Submit, not carried.
       if (hasNotes && mine !== undefined) await $.store.set(`noted:${mine}`, told)
       const self = made.answered.filter(
         ({ item }) => mine !== undefined && sessionOf(item) === mine,
       )
-      if (mine !== undefined && self.length > 0)
+      if (mine !== undefined && self.length > 0) {
+        const had = await kept<OwnerAnswers>($, `delivered:${mine}`, {})
+        for (const { item, line } of self)
+          own.delivered.push({ place: at(item, file), line, was: had[at(item, file)] })
         await $.store.set(`delivered:${mine}`, {
-          ...(await kept<OwnerAnswers>($, `delivered:${mine}`, {})),
+          ...had,
           ...Object.fromEntries(
             self.map(({ item, line }) => [at(item, file), line]),
           ),
         })
+      }
       // The pane's own record of each Note: a reader finds the line it places.
       if (hasNotes) await $.store.set(NOTES, noted)
       // An item marked done has left the file: its raiser is told by the store.
       for (const item of made.done) {
         const to = sessionOf(item)
+        // An own done mark is stored nowhere: it is kept for a failed send.
+        if (to !== undefined && to === mine)
+          own.done.push(`${reference(item)}, marked done ${stamp}`)
         if (to === undefined || to === mine) continue
         await $.store.set(`done:${to}`, [
           ...(await kept<string[]>($, `done:${to}`, [])),
@@ -2383,6 +2494,7 @@ async function write1(
     tickedIds: made.done.map(idOf),
     isRecordLost,
     why: lastWhy,
+    own,
   }
 }
 
@@ -2475,6 +2587,8 @@ async function submitOnce($: EngineInterface): Promise<void> {
     failed: { files: 0, held: new Set<string>(), typed: new Set<string>(), reasons: [] as string[] },
   }
   const lostRecords: string[] = []
+  // What each write marked as said to this session, for a failed send.
+  const owns: Said[] = []
   // The pane keys of the entries this Submit answered or marked done, and of
   // the kept choices it did not write because another answer stands.
   const answeredKeys = new Set<string>()
@@ -2490,8 +2604,15 @@ async function submitOnce($: EngineInterface): Promise<void> {
       mine,
       stamp,
       id => keys.get(`${file}|${id}`),
+      id => {
+        const key = keys.get(`${file}|${id}`)
+        const item = key === undefined ? undefined : places.get(key)
+
+        return item === undefined ? undefined : answerOf(item)?.trim()
+      },
     )
     if (one.isRecordLost) lostRecords.push(one.why ?? 'unknown reason')
+    if (one.own !== undefined) owns.push(one.own)
     for (const id of one.answeredIds) answeredKeys.add(keys.get(`${file}|${id}`) ?? id)
     for (const id of one.tickedIds) tickedKeys.add(keys.get(`${file}|${id}`) ?? id)
     for (const id of one.skipped) skippedKeys.add(keys.get(`${file}|${id}`) ?? id)
@@ -2631,10 +2752,22 @@ async function submitOnce($: EngineInterface): Promise<void> {
       )
   }
   if (count - away > 0)
-    void $.prompt.submit({
-      text: report(said, stamp),
-      asUser: true,
-    })
+    // A failed send takes back what the writes marked as said (F1 of the
+    // review of PR #491), so the next read of the queue says it.
+    $.prompt
+      .submit({
+        text: report(said, stamp),
+        asUser: true,
+      })
+      .catch(() =>
+        mine === undefined
+          ? undefined
+          : putBack($, mine, {
+              noted: owns.flatMap(one => one.noted),
+              delivered: owns.flatMap(one => one.delivered),
+              done: owns.flatMap(one => one.done),
+            }),
+      )
 }
 
 /**
@@ -2776,10 +2909,18 @@ async function typeAnswer($: EngineInterface, id: string): Promise<void> {
 /** "Change answer": the Answer line and the pane's record of it are removed. */
 async function reopen($: EngineInterface, item: OwnerItem): Promise<void> {
   const file = item.queue ?? (await source($)).file
-  const done = await guarded($, file, text => ({
-    text: unanswer(text, item),
-    result: undefined,
-  }))
+  // Only the answer the pane showed is removed: another one stands (#343).
+  const shown = answerOf(item)?.trim()
+  const done = await guarded($, file, text => {
+    const now = parse(text).find(one => idOf(one) === idOf(item))
+    const given = now === undefined ? undefined : answerOf(now)?.trim()
+    const isOther = given !== undefined && given !== shown
+
+    return {
+      text: isOther ? undefined : unanswer(text, item),
+      result: isOther,
+    }
+  })
   if (done.kind !== 'written' && done.kind !== 'unchanged') {
     // Nothing was written, so the Answer line and the pane's record stay.
     $.ui.toast(
@@ -2789,6 +2930,16 @@ async function reopen($: EngineInterface, item: OwnerItem): Promise<void> {
           ? `The queue file could not be written (${done.why}): the Answer line may still be there`
           : 'The queue file could not be read: the Answer line stays',
     )
+
+    return
+  }
+  if (done.result) {
+    // Another answer stands in the entry: nothing was removed, and the pane
+    // and its record keep it.
+    $.ui.toast(
+      `Change answer did not remove the answer of "${item.title}": another answer was given to it in the meantime, and it stands. Press Change answer again to replace it`,
+    )
+    await refresh($)
 
     return
   }
@@ -3061,6 +3212,21 @@ async function moveStartLine($: EngineInterface, from: string, to: string): Prom
   }
 }
 
+/** How long `roll` leaves a record it read as ended or cleared unopened (#474). */
+const SETTLED_MS = 10 * 60000
+
+/** The record files `roll` read as ended or cleared, with each record's id, in memory only. */
+const settled = new Map<string, string>()
+
+/** When that list was begun, by the mod's clock. */
+let settledAt: number | undefined
+
+/** Forgets the whole list: the pane opened, Refresh pressed, or 10 minutes gone. */
+function forgetSettled(): void {
+  settled.clear()
+  settledAt = undefined
+}
+
 /**
  * Reads every tracked session's record and start line, and what is held
  * for each one that is not running: pane-written answers and Notes it has
@@ -3073,6 +3239,8 @@ async function roll(
   wrote: OwnerNotes,
 ): Promise<void> {
   const now = await stamp($)
+  if (settledAt !== undefined && now - settledAt >= SETTLED_MS) forgetSettled()
+  const self_ = await me($)
   const folder = `${dataDir($)}/${SESSIONS}`
   let entries: { name: string; kind: string }[] = []
   try {
@@ -3091,11 +3259,24 @@ async function roll(
         : labelOf(file)
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
+    const listed = settled.get(entry.name)
+    if (listed !== undefined) {
+      // A listed id that became this session's own (a resume) is opened again.
+      if (listed !== self_) continue
+      settled.delete(entry.name)
+    }
     const text = await slurp($, `${folder}/${entry.name}`)
     const one = text === undefined ? undefined : recordOf(text)
     if (one === undefined) continue
     const seen = seenOf(one, now)
-    if (seen === undefined) continue
+    if (seen === undefined) {
+      // Not this session's own record, and only one that was read and parsed.
+      if (one.id !== self_) {
+        if (settled.size === 0) settledAt = now
+        settled.set(entry.name, one.id)
+      }
+      continue
+    }
     const stat = await startLineStat($, one.id)
     const group = groupOf(one.project)
     // Times are kept to the minute and the due mark is worked out here, so the
@@ -3269,6 +3450,8 @@ export const register: Register = (on, settings) => {
   isWarned = false
   unmoved.clear()
   gone.clear()
+  isChecked = false
+  forgetSettled()
   outgoing.clear()
 
   on('session.start', async ($, e, next) => {
@@ -3381,6 +3564,8 @@ export const register: Register = (on, settings) => {
   }).catch(($, e, next) => next(e))
 
   on('command.run', { command: 'owner' }, async ($, e) => {
+    // The pane opens after this read, so the list of ended records goes first (#474).
+    if (!/^(show\b|role\b|id$)/i.test((e.args ?? '').trim())) forgetSettled()
     const now = await refresh($, false)
     // `/owner show`, `/owner show a2`: the entries as text in the transcript,
     // where the mouse can select them.

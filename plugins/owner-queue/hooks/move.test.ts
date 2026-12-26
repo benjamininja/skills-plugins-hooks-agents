@@ -66,9 +66,14 @@ function world(
   const toasts: string[] = []
   const writes: string[] = []
   const store = new Map(Object.entries(start))
+  const reads: string[] = []
   mock.clock(on, { now: Date.UTC(2026, 10, 28, 12, 0, 0) })
   mock.env(on, { USERPROFILE: 'C:/home' })
-  on('store.get', ($$, e) => ({ value: store.get(e.key) }))
+  on('store.get', ($$, e) => {
+    reads.push(e.key)
+
+    return { value: store.get(e.key) }
+  })
   on('store.set', ($$, e) => {
     if (ids.failOnce === e.key) {
       ids.failOnce = undefined
@@ -130,7 +135,7 @@ function world(
   })
   on('ui.open', () => ({ value: { isPlaced: true } }))
 
-  return { sent, toasts, writes, store }
+  return { sent, toasts, writes, store, reads }
 }
 
 test(
@@ -377,5 +382,60 @@ test(
     const said = toasts.filter(one => one.includes('own queue file was not found'))
     expect(said).toHaveLength(1)
     expect(said[0]).toContain(OWN)
+  },
+)
+
+const moved = (reads: string[]) =>
+  reads.filter(key => key === 'delivered:session-7' || key === 'noted:session-7')
+
+test(
+  '#474: a second read with the same queue files reads no delivered or noted record for the move',
+  { options: { queues: [NEW] } },
+  async ($, on) => {
+    const files = new Map([
+      [OWN, OWN_FILE],
+      [NEW, ASKED],
+    ])
+    const { reads } = world(on, files, {
+      'delivered:session-7': { [place(NEW)]: GIVEN },
+      'noted:session-7': { [place(NEW)]: [NOTE] },
+    }, { now: 'reader' })
+
+    await $.command.run({ command: 'owner', args: '' })
+    expect(moved(reads).length).toBeGreaterThan(0)
+    const before = reads.length
+    await $.command.run({ command: 'owner', args: '' })
+    await $.command.run({ command: 'owner', args: '' })
+    expect(moved(reads.slice(before))).toEqual([])
+  },
+)
+
+test(
+  '#474: a read after a run that failed part way checks again, and the one after that does not',
+  { options: { queues: [NEW] } },
+  async ($, on) => {
+    const files = new Map([
+      [OWN, OWN_FILE],
+      [NEW, ASKED],
+    ])
+    const ids: { now: string; failOnce?: string } = {
+      now: 'reader',
+      failOnce: 'answers',
+    }
+    const { reads, store } = world(on, files, {
+      answers: { [place(OLD)]: GIVEN },
+      'delivered:session-7': { [place(OLD)]: GIVEN },
+      'noted:session-7': { [place(OLD)]: [NOTE] },
+    }, ids)
+
+    await $.command.run({ command: 'owner', args: '' })
+    expect(store.get('answers')).toEqual({ [place(OLD)]: GIVEN })
+    let before = reads.length
+    await $.command.run({ command: 'owner', args: '' })
+    expect(moved(reads.slice(before)).length).toBeGreaterThan(0)
+    expect(store.get('answers')).toEqual({ [place(NEW)]: GIVEN })
+    before = reads.length
+    await $.command.run({ command: 'owner', args: '' })
+    expect(moved(reads.slice(before))).toEqual([])
   },
 )

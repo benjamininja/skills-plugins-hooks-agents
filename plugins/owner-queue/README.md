@@ -507,6 +507,54 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.21.1 (#474, a lighter read)
+
+- **The check for a moved folder runs once in a process.** A read runs it at
+  the first read, and again only when the last run did not finish because a
+  store read or write in it failed. The list of queue files is made once each
+  time the mod is registered, and a changed `queues` option registers the mod
+  anew, so the check runs again then. What it does when it runs is unchanged.
+- **The Sessions cards do not open a record again that was read as `ended`
+  or `cleared`.** The file names are kept in memory, not in the store, and
+  forgotten 10 minutes after the list was begun, when the pane is opened and
+  when Refresh is pressed. This session's own record and a record that could
+  not be read or parsed are never on the list, and a listed record that
+  becomes this session's own is opened again at once. A session resumed under
+  its old id is back on its card after 10 minutes at the latest. No record is
+  deleted.
+- **A read that finds the step for Bring to chat requests at work waits for
+  it,** also when it failed, and then does its own. Before, it skipped the
+  step and left it to the next read. Two reads that overlap now count as two
+  reads in a row for a request whose entry is gone, so a rewrite of the queue
+  file that both catch half written can drop a held request; the owner presses
+  Bring to chat again.
+
+### What is new in 0.21.0 (#343, three guards for what the owner submitted)
+
+- **No write replaces an answer the pane has not shown.** On every try of a
+  Submit's write to a file, an entry whose `Answer:` line in the newest text
+  differs from the one the pane showed at the press is skipped, with the
+  one toast of "another answer was given to it in the meantime"; the other
+  entries of that Submit are written. The text the pane showed is the read it
+  held when Submit was pressed, so a timed read between the press and the
+  write cannot hide the difference. `Change answer` follows the same rule: it
+  removes the `Answer:` line it showed, and a different one stays, with a
+  toast that names the entry. A kept choice after a failed write keeps its
+  own rule (above).
+- **A failed send is tried again.** The message that says an answer, a
+  comment or a done mark in the chat of the session that raised it is stored
+  as sent before the prompt is submitted. If the submit fails, what that read
+  stored is put back, and only that, so the next read sends it once. The same
+  holds for the message Submit sends to the chat of the session that raised
+  the entries it wrote: if that send fails, the records it stored for those
+  entries are put back, and the next read says them. (An entry with no
+  `Session:` line has no record to put back.)
+- **The queue command never leaves half a file.** It writes a temporary file
+  in the queue file's folder and renames it over the queue file. If the write
+  or the rename fails, the old file stays whole, the temporary file is
+  removed, and the command prints `refused: the queue file was not changed:
+  <reason>` and exits 1.
+
 ### What is new in 0.20.0 (#443, part two)
 
 - **The app's own blocks.** A start line behind one or more leading
@@ -659,8 +707,11 @@ node plugins/owner-queue/hooks/queue-cli.ts <queue file> prune --keep "<text>"
   removed entry would differ, the open entries would not be as expected, or a
   line end would break, nothing is written. A queue with a code fence that is
   never closed is refused. The file is read again just before the write, and a
-  change in between stops the write. A refusal prints `refused: <why>` and
-  exits 1.
+  change in between stops the write. The write itself goes to a temporary file
+  in the same folder, which is then renamed over the queue file (0.21.0): a
+  failed write or rename leaves the old file whole and the temporary file
+  removed, and the refusal says the queue file was not changed. A refusal
+  prints `refused: <why>` and exits 1.
 
 ## Install (one shared copy, read at every launch)
 
@@ -738,7 +789,8 @@ only when none of the files exists.
   since 0.13.0, `bring:<id>` (the Bring to chat requests) and `planners`.
   When a checkout moves, a record's path names a file that is gone, and
   without a move every pane-written line would read as not the pane's and
-  would never be carried. So at each read the mod moves them: a path is
+  would never be carried. So at its first read in a process (and again after
+  a run that did not finish, since 0.21.1) the mod moves them: a path is
   old when no queue the pane reads names it, it is absolute, and the file
   is not there. Its new path is the one queue read now with the same repo
   folder name that holds an entry found under the old path. The records of
