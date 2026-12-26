@@ -32,52 +32,43 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 15:35 UTC, by session c25ccee3-6aab-45fb-a09c-47aa5d3ffcfc, the lane's second
-start. Compacts since the last clear: 0. **Not prepared: at rest, with nothing to do until a
-wait below ends.**
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; after a clear he types it again.
-**Accuracy pass:** made at the save of 14:32 UTC; at this one #487, #366, PR #490 and the two
-other projects' records were read. Not checked: the live boards' grouping.
-The size alarm knows a session as a role only when its first message begins with its start line
-(issues/400 issuecomment-8095418160); any other session watches its own size.
-Sizes: 92 lines, 5468 bytes for this block (budget 300 / 18,000).
+2026-12-26, 16:36 UTC, by session c25ccee3-6aab-45fb-a09c-47aa5d3ffcfc, the lane's second
+start. **Prepared for its clear:** no work in hand, and `session-rules` and `session-dispatch`
+have changed since it started. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
+the Tools planner, and after any other clear he types it again.
+**Accuracy pass:** at this save #487, #508, #366, PR #506, Dugout Standard #230 and the queue file
+were read. Not checked: dynasty #884 since 15:22 UTC, and the live boards.
+Sizes: 83 lines, 4812 bytes for this block (budget 300 / 18,000).
 
 ### Next
 
-1. **#487 stays open for the clean-up; the standard itself is done:** `docs/work-standard.md`,
-   PR #492, and PR #502 of 2026-12-26 (five columns, what no lane covers). Nothing to do on it
-   until the Tools planner's text PR (#366) is on `main`. Next action at a start: look whether
-   it is, and whether a planner has asked something there.
-2. **Then the clean-up,** from the planner's checked list in issues/487 issuecomment-8095960844
-   (`held`) and the older one in issuecomment-8095418197 (closed tickets, lanes): `held` off
-   where it says so, a lane label on every open ticket, the standard's colors. **No `held`
-   comes off before the text is live.**
-3. **Board 4, for Ben's hand,** when #366 has merged: a view by lane is made, and a look that
-   [By result](https://github.com/users/benjamininja/projects/4/views/11) is grouped by
-   milestone. One queue entry with exact steps for all boards that are due, sent ready to the
-   general manager. In Review stays, and GitHub fills it (issues/487 issuecomment-8096406121).
+1. **First look: is PR #506 on `main`?** It is the Tools planner's text PR (#366). At this save it
+   is open and waits for a new head by the planner, then for Ben's word in the general manager's
+   chat. Nothing below starts before it is in.
+2. **#508 (low, this lane, no builder):** one bullet in `docs/work-standard.md` on a private
+   project's board, and in the same PR the paragraph "**`held` stays on until the rules can read
+   the rest**" goes out. The brief is in the ticket's body. One document review, Ben's word.
+3. **The clean-up of #487, in this order:** the six cards in Ready that are not ready
+   (issuecomment-8097111568); then `held`, by the planner's checked list
+   (issuecomment-8095960844) and the closed tickets of issuecomment-8095418197; then a lane label
+   on every open ticket, and the standard's colors. Read back, then #487's closing is Ben's word.
 4. **New tickets** keep to the seven milestones: at a start, `gh issue list --search "no:milestone"`.
-5. **In Review, after Ben has set the workflow's target on board 4:** #464 moves there by hand if
-   it is still open (#474 and #493 have closed); the first PR after it shows whether GitHub
-   fills the column. If it can't, the standard's page is corrected.
+5. **Board 4, for Ben's hand,** after PR #506: a view by lane, and a look that
+   [By result](https://github.com/users/benjamininja/projects/4/views/11) is grouped by
+   milestone. One queue entry with exact steps, sent ready to the general manager.
 6. **#382** (held) and **#357** carry this lane's label too: the first waits for Ben's word or for
    the planned updates, the second is the boards' record.
 
 ### Waiting
 
-- On Ben: no queue entry of this session.
-- On the Tools planner: its text PR (#366), with a rule to read `waits:planner` before a dispatch
-  (issues/487 issuecomment-8095304669), who moves a card back from In Review, and the
-  personal-assistant's role file on `tools/work_check.py` (issuecomment-8096706966); the
-  `state_refs.py` ticket.
-- On Ben, asked by the Tools planner: the workflow's target for In Review, once on each board.
+- On Ben: nothing of this lane, and no queue entry.
+- On the Tools planner: PR #506 (above).
 - On the dynasty planner: the milestones are in place; its label changes wait for the revised
   rule text there (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`,
   issuecomment-8095561403).
-- On the Dugout Standard planner: whether the refined lane wording fits there
-  (`benjamininja/Dugout-Standard-App#230`, issuecomment-8096013888). Tools and dynasty said yes.
-- On the Dugout Standard planner: milestones and labels are done; its texts and Ready are left
-  (`benjamininja/Dugout-Standard-App#230`, issuecomment-8095367754).
+- On the Dugout Standard planner: nothing but whether the refined lane wording fits there
+  (`benjamininja/Dugout-Standard-App#230`, issuecomment-8096013888); its board and labels are done.
 - On the general manager's next branch sweep: the merged branch `docs/work-standard-lanes-487` on
   origin.
 
@@ -118,7 +109,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   proposal; the planner decides (issues/487 issuecomment-8096013073).
 - 2026-12-26, Ben by button in the planner's chat: five columns, GitHub fills In Review
   (issues/487 issuecomment-8096406121). PR #502 merged at `1fb6021` as `f0ee3d0` on his word here
-  (pull/502 issuecomment-8096706983).
+  (pull/502 issuecomment-8096706983). In Review is proven on board 4 (issuecomment-8096840185).
 
 ## Reference
 
