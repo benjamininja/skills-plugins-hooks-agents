@@ -45,11 +45,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 2. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-3. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
-   issues/357 issuecomment-8093728887.
-4. **#400** closes when a builder past 300K has got its text: the fix is live since
-   PR #469.
-5. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+3. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -59,8 +55,6 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
 - On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged and pulled, and
   each closes out its own worktree (`t234-notes-heard`, `docs-508`).
-- The text of #363 is live with PR #490: the review runs through one
-  Agent call, and a reviewer reads the ticket's body. The ticket is still open.
 
 ### In flight
 
