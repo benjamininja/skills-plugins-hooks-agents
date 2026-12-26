@@ -10,19 +10,20 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 18:17 UTC, during the day.
+Last state-back: 2026-12-26, 18:18 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 18:17 UTC, by session dbb6e2ed-f442-4f97-aab2-137c59f27e82 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
-which a clear keeps), at work since its clear of about 18:04 UTC. Compacts since the last clear: 0. **Managers:** none was
-prepared at the start: the general and the docs manager were reset at 18:00 and 18:03 UTC, the owner-queue manager is at work.
-Sizes: this block 185 lines / 14875 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
+2026-12-26, 18:18 UTC, by session dbb6e2ed-f442-4f97-aab2-137c59f27e82 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+which a clear keeps). **Prepared** at about 301K tokens, for a clear during the day. Compacts since the last clear: 0.
+**Managers:** the general and the docs manager were reset at 18:00 and 18:03 UTC; the owner-queue manager is at work. None has
+said that it is prepared.
+Sizes: this block 187 lines / 15176 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
 project rules whole, this block; the queue file is outside).
-**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC. At this save the open PRs, the cards of the tickets under Next
-and the label `waits:planner` were read live.
+**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC. At this save the open PRs, the label
+`waits:planner`, #295's last comment and the queue file were read live; the cards and the other tickets were not.
 
 ### Next
 
@@ -33,12 +34,12 @@ and the label `waits:planner` were read live.
 2. **#295** (high): the brief is the body, with Ben's go in both chats (issuecomment-8099306492, issuecomment-8099397026). The builder's
    whole list of 92 inputs is the last part of section P (issuecomment-8099531583), and it is dispatched
    (issuecomment-8099681326).
-   **Left for the planner:** when its builder is green, the count at the PR's head against `main`, over the real calls in the
+   **The copied inputs are in** (issuecomment-8099984128), and the builder goes on. **Left for the planner:** when it is green, the count at the PR's head against `main`, over the real calls in the
    transcripts: fewer than 20 newly refused, and the hook's time not up by more than a tenth. It runs in parts side by side.
    Post counts only. Read the private note on PR 384 before any public text.
 3. **PR #521,** the planner's text PR (a kind at filing, the builders' push form, tickets with detail in an advisory): the three
-   advisories are fixed at `a3cc916` (pull/521 issuecomment-8099876342). It waits for the general manager's read there and Ben's
-   merge word. Its worktree is on the branch `docs/kind-push-advisory`.
+   advisories are fixed, and it is Green at `a3cc916` (pull/521 issuecomment-8099978151). It waits for Ben's merge word, in the
+   general manager's chat. Its worktree is on the branch `docs/kind-push-advisory`.
 4. **The rule text that promises ids is the planner's PR:** `references/parking.md` ("The Id line"), the template
    `NEEDS-OWNER.md` and ADR-0016, since Ben chose names only on #185. The head of each live queue file says it too: a line to
    each manager when that PR has merged. **#382,** PR #522: read, a small plan breach with 15 points (pull/522
@@ -77,8 +78,9 @@ and the label `waits:planner` were read live.
 
 ### Waiting
 
-- **On Ben:** the copy script of #295, in the queue. After #185: an Action with the new text of his `queues` setting.
-- **On the general manager:** Green and the merge question of PR #521; the PRs #520, #523 and #524.
+- **On Ben:** his merge word for PR #521, in the general manager's chat. After #185: an Action with the new text of his `queues`
+  setting. The trial of #191 has his yes already (issuecomment-8098605091); this chat asked only whether to start it at once.
+- **On the general manager:** the merges of PR #520, #521 and #524, all Green; the green report of #295.
 - **On the owner-queue manager:** #185.
 - **On the docs manager:** the talks with Ben (issues/487 issuecomment-8098287701, part 3), and the closes of the other two
   projects. The planner's answers to it are in issues/487 issuecomment-8098570012.
