@@ -28,13 +28,13 @@ yet, the rule holds until its text has changed.
 | Does a session, or a person outside, owe it an answer? | `waits:<who>` label, such as `waits:planner` | Whoever waits |
 | Is it next, in work or done? | The board's Status | See "The board" |
 | Which person is on it? | Assignee, always a person | That person. A session assigns one only on that person's own word. |
-| How is a map's ticket worked? | `wayfinder:` label | Whoever makes the map |
+| What ends it: a change, a finding, a decision? | Kind: a `wayfinder:` label | Planner, at filing |
 
 A fact that has a home here is not written in a second place.
 
 **Filed by someone other than the planner,** a ticket gets `tier:unset` and
-nothing else from this table. The planner gives it its milestone, size and
-lane.
+nothing else from this table. The planner gives it its milestone, size, kind
+and lane.
 
 ## Milestones
 
@@ -137,7 +137,7 @@ Every project's board has the same five columns, in this order:
 | Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work that a person leads, a map, a record, or work a planner writes itself; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
 | Lane | one `lane:` label for each manager the project has, `lane:general` for a general one | `1D76DB`, blue |
 | Waiting | `held`, `human-led`, `waits:<who>` | `D93F0B`, orange |
-| Map | `wayfinder:map`; `wayfinder:task`, `wayfinder:research`, `wayfinder:grilling`, `wayfinder:prototype` | `0E8A16`, green |
+| Kind | `wayfinder:task`, `wayfinder:research`, `wayfinder:grilling`, `wayfinder:prototype`, `wayfinder:map` | `0E8A16`, green |
 
 - **What no lane covers.** Where a project has a general manager, that
   manager takes it. Elsewhere the docs manager reads it first and drafts a
@@ -156,9 +156,8 @@ Every project's board has the same five columns, in this order:
   session asks that person before it assigns them.
 - **There is no `backlog` label.** Backlog is only the board's column. A
   parked ticket is `held`, and its `Held:` line says what wakes it up.
-- **The `wayfinder:` labels stand only on maps and the tickets under
-  them,** beside their tier and lane. The names are fixed in the
-  `wayfinder` skill. Other tickets carry no label for their kind.
+- **Every ticket has one kind,** open or closed, under a map or not, except
+  a standing record (next section).
 - **A label exists because something reads it:** a rule, a script or a
   view. A project may add its own on that condition.
 - **GitHub's default labels** stay where they are and are not used. The
@@ -166,10 +165,29 @@ Every project's board has the same five columns, in this order:
 - **A label in use is renamed,** never deleted and made again, so its
   tickets keep it. The same holds for a milestone.
 
+## The kind of a ticket
+
+What ends the ticket decides its kind:
+
+| Kind | It ends with | Not to be mixed up with |
+|---|---|---|
+| `wayfinder:task` | a change: code, data, a document, rule text, a setting. Also when something has to be found out first | |
+| `wayfinder:research` | a finding or a figure, written on the ticket. It changes nothing itself | a check that goes on to repair what it finds: a task |
+| `wayfinder:grilling` | a decision that a person makes in a talk | a task whose plan needs a yes |
+| `wayfinder:prototype` | something rough that a person reacts to | the first version of the real thing: a task |
+| `wayfinder:map` | the way to a large question is clear ("Parents and maps") | a ticket that only has children |
+
+- **The names come from the `wayfinder` skill** and are fixed there. The skill
+  uses them for the tickets under a map; this table holds for every ticket.
+- **A standing record has no kind:** a ticket for reports or counts that has
+  no end of its own.
+- **Kind and size are two facts.** A task may be `tier:none`, and research
+  may have a size when a builder does it.
+
 ## Starting a new project
 
-Begin with one result milestone, the `tier:` labels, `held`, `human-led`,
-`waits:planner`, and a board with the five columns and By result. Add the
+Begin with one result milestone, the `tier:` and kind labels, `held`,
+`human-led`, `waits:planner`, and a board with the five columns and By result. Add the
 rest when it is needed:
 
 | When | Add |
@@ -197,12 +215,16 @@ rest when it is needed:
    a turn on a file comes off once the board's cards show that order; with no
    board it stays.
 6. **Bring the board** to the five columns and By result.
+7. **Clean the history,** since later sessions read closed tickets too. Each
+   closed ticket gets its kind. Where a rule or a figure in it was replaced
+   later and it does not say so, its body gets a first line `Replaced:` with
+   what holds now and the link. Nothing else in it changes.
 
 Steps 1 to 4 took one sitting for 77 open tickets here.
 
 ## What keeps it true
 
-- **At filing,** the planner sets milestone, tier and lane in one step.
+- **At filing,** the planner sets milestone, tier, kind and lane in one step.
 - **Once a week** the personal-assistant runs `tools/work_check.py` of this
   repository at its sweep. It lists what has drifted and changes nothing. The
   lanes need `--lanes`, and the board's columns need `--board`. Among what it
