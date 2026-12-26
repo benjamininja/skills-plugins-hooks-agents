@@ -8,19 +8,21 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 16:12 UTC, by session
+2026-12-26, 16:25 UTC, by session
 77c5e81e-4b98-4e88-971a-1ef746089ce9, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Working.** Compacts
-since the last clear: 0.
-**Ben typed `session-dispatch` in this chat on 2026-12-26,** after the clear too; it carries
-over a reset by the planner; after any other clear he types it again.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
+the 300K alarm. Compacts since the last clear: 0. **Two reviewers go on:** both passes on PR #509;
+their lists come as one comment on that PR.
+**Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over a reset by the
+planner; after any other clear he types it again.
 
-The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
-PRs, the tickets under Next and the running builders were read live.
+The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open PRs, the
+tickets under Next and the running builders were read live.
 
-`origin/main` and both checkouts are at `55ecabd` (PR #505, right after PR #504 of the owner-queue
-lane). Its test run 51973151254 was still running: no merge before it is green. The hand-over is
-recorded (issues/228 issuecomment-7017901725).
+Sizes of this block: 170 lines and about 9,900 bytes (budget 300 / 18,000).
+
+`origin/main` and both checkouts are at `55ecabd` (PR #505), and its test run is green. The
+hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -34,16 +36,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #503** (#192's rest, medium): F1, F2 closed, N1 and N2 upheld (issuecomment-8097353675) and
-   fixed at `df400d2`, which the manager has read and run. t192 takes `main` in, sets 0.9.30, pushes
-   and reports the head. Left: CI and hygiene there, the comment that closes N1 and N2, Ben's word
-   (a settings template and rule text), the merge, the pull, closeout.
-2. **PR #506** (#366, the planner's own rule text): Green at `3603d3e`, six advisory findings
-   (issuecomment-8097096480), label `waits:planner`. It needs a new head for the version (0.9.31 after
-   #503), so the advice is to fix F2 and F1 in it (issuecomment-8097440265). The next planner session
-   answers; then Ben's word at the new head.
-3. **#507** (step 1 of #191, medium, `Review: two`): t507 builds. At its PR: two passes at once, full,
-   effort high; then Ben's word (a plugin).
+1. **PR #503** (#192's rest, medium) is **Green at `587f7b6`**: CI, hygiene and the review, with F1,
+   F2, N1 and N2 closed (issuecomment-8097673814). Next: Ben's word by button at that head. For the
+   question: `settings_lint.py --commands` says before a dispatch what the settings do with each
+   command of a brief; the builders' template gains two exact rules, `git fetch origin` and
+   `git merge origin/main`; Ben's real settings file is not changed by it. Then the merge, the pull
+   (version 0.9.30), closeout of t192.
+2. **PR #509** (#507, step 1 of #191, medium, `Review: two`) at `1ac435b`: CI and hygiene are green.
+   Two cold passes run. If their lists are not on the PR, look for the reviewers' reports first
+   (they outlive a clear), else start both again. Then one merged list, the round, Ben's word (a
+   plugin). It also carries 0.9.30, so after #503 it takes `main` in and becomes 0.9.31. For the
+   planner, from its body: the check for `gh`'s own folder reads only the running program's environment.
+3. **PR #506** (#366, the planner's own rule text): Green at `3603d3e`, six advisory findings
+   (issuecomment-8097096480), label `waits:planner`. It needs a new head for the version, so the
+   advice is to fix F2 and F1 in it (issuecomment-8097440265). The next planner session answers;
+   then Ben's word at the new head.
 4. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -65,18 +72,19 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### In flight
 
-- **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: PR #503, medium,
-  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here (about 198K tokens at 15:42 UTC); in its last push.
-- **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: medium, `Review: two`,
+- **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: idle, PR #503, medium,
+  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here. It only waits for the merge.
+- **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: idle, PR #509, medium, `Review: two`,
   dispatched 2026-12-26 from `46ecd39` on Ben's go here (issues/507 issuecomment-8097293756).
 
-Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #505. The worktree `rules-366` is the planner's, of PR #506.
+Each is on `worktree-<its name>`. Two reviewers run on PR #509. The last sweep was after PR #505: none
+loose. The worktree `rules-366` is the planner's, of PR #506; `t438-claim-says` is the owner-queue lane's.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
 #471, #488, #495, #498 and #496, merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
-#471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336)
+#471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
 The first trial's count: issues/300 issuecomment-7914307505.
 
@@ -88,7 +96,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-owner-queue-manager (the lane, #407):
-  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`
+  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id a63a7fcd-2e8f-449e-aae4-2c552c97e409
 - tools-docs-manager (the docs lane, #487):
   `local_44738773-607b-4ac2-8ec2-96d91af60650`
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
