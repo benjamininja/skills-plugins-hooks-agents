@@ -10,16 +10,15 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 12:30 UTC, the prep at 300K.
+Last state-back: 2026-12-26, about 12:40 UTC, in the first turn after a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 12:30 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 300K tokens, for a clear
-during the day. Compacts since the last clear: 0. **Both managers were reset** at about 12:01 UTC and are at work: they
-are not prepared, so the next start resets neither unless one says so.
+2026-12-26, about 12:40 UTC, by session dd03ebf7-9232-4c24-87a3-9d2a5b199198 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work,** after Ben's clear. Compacts since the
+last clear: 0. **Both managers** were reset at about 12:01 UTC and are at work, not prepared: neither was reset again.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -28,8 +27,10 @@ are not prepared, so the next start resets neither unless one says so.
    load is found: the mod's read every 5 seconds (issuecomment-8092579474). #473 (low, 15 seconds) is the queue
    manager's next. **When it has merged:** measure an idle session again, by issuecomment-8092579474, post it on #472; plan #474 (the heavy read, medium, held) with
    Ben; then the three open points in the map's Not yet specified.
-2. **#427, the daily routine:** its text PR #476 is open (`docs/daily-routine-427`). It waits for its document review
-   and for the PR of #471, whose script it names; then Ben's word, and its worktree goes. Tonight is the first trial of
+2. **#427, the daily routine:** its text PR #476 (`docs/daily-routine-427`) is at `a4a984e`: the document review found
+   nothing blocking and its four advisories are taken (pull/476 issuecomment-8093073113). It waits for the PR of #471,
+   whose script it names. Then: take `main` in, set the version (0.9.23 if #475 and #471 have merged), tell the tools
+   manager the head; then Ben's word, and its worktree goes. Tonight is the first trial of
    the evening: note on #427 how long the wind-down took, who was asked twice, what was lost.
 3. **Ben's choice, asked 2026-12-26 and open:** this item (advised) or the plan of #474 first. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
    same files. Work notes: issuecomment-7998815336; changes 2 to 8 of the plan: issuecomment-7995919245; the merge
@@ -73,9 +74,11 @@ are not prepared, so the next start resets neither unless one says so.
 ### Waiting
 
 - **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203.
-- **On the tools manager:** PR #467 and PR #469 are merged. PR #476, its document review and Ben's word; #471, before it; #464 is
+- **On the tools manager:** PR #467 and PR #469 are merged. #471, then PR #476 (reviewed) and Ben's word; #464 is
   ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is open.
-- **On the queue manager:** PR #470 is merged. #473, then #443's part two.
+- **On the queue manager:** PR #470 is merged. #473, then #443's part two. The live check before part two:
+  its process restarts on mod 0.18.0 first (an app restart), then this planner resets it (issues/443
+  issuecomment-8093013718).
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
