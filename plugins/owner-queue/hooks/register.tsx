@@ -232,7 +232,11 @@ function at(item: OwnerItem, file = item.queue ?? own ?? FILE): string {
  * pane recorded under the entry's own key (`raw`) is heard only if `told` holds
  * it under that key, so the same words on two entries are two lines. Any other
  * line was adopted under a new title: it is heard if `told` holds it under the
- * entry's key now, or under a title of `file` that no open entry has.
+ * entry's key now, or if `told` holds it under at least as many titles of
+ * `file` that no open entry has as `raw` does. The same words on two entries
+ * leave two such titles in `raw`, and a session that heard one of them has not
+ * heard the other. Where two cases cannot be told apart, the line is said twice
+ * and never lost.
  */
 function isHeard(
   told: OwnerNotes,
@@ -245,10 +249,12 @@ function isHeard(
   if ((told[place] ?? []).includes(line)) return true
   if ((raw[place] ?? []).includes(line)) return false
   const head = `${file}|`
+  const closed = (record: OwnerNotes) =>
+    Object.entries(record).filter(
+      ([key, lines]) => key.startsWith(head) && !open.has(key) && lines.includes(line),
+    ).length
 
-  return Object.entries(told).some(
-    ([key, lines]) => key.startsWith(head) && !open.has(key) && lines.includes(line),
-  )
+  return closed(told) >= closed(raw)
 }
 
 /**
@@ -2496,11 +2502,15 @@ async function write1(
       // its session has not heard.
       const isRead = hasNotes || made.done.length > 0
       const noted = isRead ? { ...(await kept<OwnerNotes>($, NOTES, {})) } : {}
-      const told = {
-        ...(!isRead || mine === undefined
-          ? {}
-          : await kept<OwnerNotes>($, `noted:${mine}`, {})),
-      }
+      // A read that fails is not an empty record: nothing is written back over it.
+      let isOwnKnown = true
+      let told: OwnerNotes = {}
+      if (isRead && mine !== undefined)
+        try {
+          told = { ...(((await $.store.get(`noted:${mine}`)) as OwnerNotes | undefined) ?? {}) }
+        } catch {
+          isOwnKnown = false
+        }
       // What this session had heard before this write.
       const heard = { ...told }
       let isToldChanged = hasNotes
@@ -2551,7 +2561,8 @@ async function write1(
         own.done.push(doneLine(item, stamp, carry))
       }
       // This session's own Notes and entries are said by Submit, not carried.
-      if (isToldChanged && mine !== undefined) await $.store.set(`noted:${mine}`, told)
+      if (isToldChanged && mine !== undefined && isOwnKnown)
+        await $.store.set(`noted:${mine}`, told)
       const self = made.answered.filter(
         ({ item }) => mine !== undefined && sessionOf(item) === mine,
       )

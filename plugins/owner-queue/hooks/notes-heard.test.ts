@@ -40,11 +40,43 @@ type World = {
   sent: string[]
   fail: boolean
   time: { advance(ms: number): Promise<unknown> }
+  /** The mod's store, as a map of JSON text. */
+  stored: Map<string, string>
+  /** After `skip` more reads of this key, the next read of it fails once. */
+  failRead?: { key: string; skip: number }
 }
 
 function rig(on: On): World {
-  const w = { file: FILE, session: 'session-1', sent: [], fail: false } as World
-  mock.store(on)
+  const w = {
+    file: FILE,
+    session: 'session-1',
+    sent: [],
+    fail: false,
+    stored: new Map<string, string>(),
+  } as World
+  on('store.get', ($$, e) => {
+    if (e.key === w.failRead?.key) {
+      if (w.failRead.skip > 0) w.failRead.skip -= 1
+      else {
+        w.failRead = undefined
+        throw new Error('the store is gone')
+      }
+    }
+    const one = w.stored.get(e.key)
+
+    return { value: one === undefined ? undefined : JSON.parse(one) }
+  })
+  on('store.set', ($$, e) => {
+    w.stored.set(e.key, JSON.stringify(e.value))
+
+    return { value: undefined }
+  })
+  on('store.delete', ($$, e) => {
+    w.stored.delete(e.key)
+
+    return { value: undefined }
+  })
+  on('store.keys', () => ({ value: [...w.stored.keys()] }))
   w.time = mock.clock(on, { now: Date.UTC(2026, 9, 12, 12, 0, 0) })
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
@@ -453,5 +485,168 @@ test('an Answer line under a new title is still flagged', async ($, on) => {
   expect(
     await ui.findAll({ type: 'Text', text: /Not written by the pane\. Check it before anyone acts on it\./ }),
   ).toHaveLength(1)
+  await ui.unmount()
+})
+
+// The ruling on PR #510 (item 2 of #512): the same words on two entries, one of
+// them marked done, the other given a new title before the session reads.
+
+const SECOND_NOW = 'action:Fire the 2nd login'
+const second = (file: string, title: string) =>
+  file.replace('### [ ] Fire the second login', `### [ ] ${title}`)
+
+async function sameWords(ui: Ui) {
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'same words')
+  await type(ui, SECOND, 'same words')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+}
+
+test('#512 item 2: the comment on the entry given a new title is said once, with the other marked done in the same Submit', async ($, on) => {
+  const w = rig(on)
+  w.file = TWO
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await sameWords(ui)
+
+  w.file = second(w.file, 'Fire the 2nd login')
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.unmount()
+})
+
+test('#512 item 2: the same when the renamed entry is then marked done from another session\'s pane before the read', async ($, on) => {
+  const w = rig(on)
+  w.file = TWO
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await sameWords(ui)
+
+  w.file = second(w.file, 'Fire the 2nd login')
+  w.session = 'session-3'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `done:${SECOND_NOW}` })
+  await ui.press({ key: 'submit' })
+  expect(w.file).toContain('### [x] Fire the 2nd login')
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  expect(times(w.sent, 'marked done')).toBe(2)
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.unmount()
+})
+
+test('#512 item 2: a comment said under the old title is not said again under the new one, with another entry done beside it', async ($, on) => {
+  const w = rig(on)
+  w.file = TWO
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await sameWords(ui)
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  w.file = second(w.file, 'Fire the 2nd login')
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  await ui.unmount()
+})
+
+test('#512 item 2: a title that changes twice after the comment was said does not say it again', async ($, on) => {
+  const w = rig(on)
+  w.file = TWO
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await sameWords(ui)
+
+  w.file = second(w.file, 'Fire the 2nd login')
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  w.file = w.file.replace('### [ ] Fire the 2nd login', '### [ ] Fire the third login')
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(times(w.sent, 'Comment: same words')).toBe(2)
+  expect(await ui.findAll({ type: 'Text', text: UNKNOWN })).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('#512 item 2: a single entry whose title changes twice after its comment was said does not say it again', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: 'submit' })
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+
+  w.file = RETITLED(w.file)
+  await ui.press({ key: 'refresh' })
+  w.file = w.file.replace('### [ ] Fire the login', '### [ ] Fire the login again')
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(w.sent).toHaveLength(1)
+  expect(await ui.findAll({ type: 'Text', text: UNKNOWN })).toHaveLength(0)
+  await ui.unmount()
+})
+
+// Item 3 of #512: a failed read of the own session's record is not written back as empty.
+
+const OWN = `${FILE}
+### [ ] Mine too
+- Session: session-1
+`
+
+test('#512 item 3: a failed read of the own session\'s record leaves that record as it was', async ($, on) => {
+  const w = rig(on)
+  w.file = OWN
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, 'action:Mine too', 'first remark')
+  await ui.press({ key: 'submit' })
+  expect(times(w.sent, 'first remark')).toBe(1)
+  const before = w.stored.get('noted:session-1') ?? ''
+  expect(before).toContain('first remark')
+
+  w.session = 'session-2'
+  await type(ui, MINE, 'second remark')
+  await ui.press({ key: 'submit' })
+  w.session = 'session-1'
+  await ui.press({ key: `done:${MINE}` })
+  w.failRead = { key: 'noted:session-1', skip: 0 }
+  await ui.press({ key: 'submit' })
+  expect(w.failRead).toBeUndefined()
+  expect(w.stored.get('noted:session-1')).toBe(before)
+
+  expect(times(w.sent, 'Comment: second remark')).toBe(1)
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'first remark')).toBe(1)
+  expect(times(w.sent, 'second remark')).toBe(1)
+  await ui.unmount()
+})
+
+test('the header of the own pane\'s message says that a comment\'s entry stays open unless it stands under Marked done', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, MINE, 'note to self')
+  await ui.press({ key: `done:${MINE}` })
+  await ui.press({ key: 'submit' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain(
+    'it is not an answer, and its entry stays open unless it stands under Marked done below.',
+  )
+  expect(w.sent[0]).toContain('Marked done:\n- Action: Mine to do')
   await ui.unmount()
 })

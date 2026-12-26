@@ -821,7 +821,7 @@ export function report(done: Committed, when?: string): string {
     `Owner's Submit in the owner-queue pane${when ? `, ${when}` : ''}. ` +
       'An answer is recorded as the Answer line of its entry in NEEDS-OWNER.md. ' +
       'A comment is recorded as a Note line, which no agent writes, edits or removes; ' +
-      'it is not an answer, and its entry stays open.',
+      'it is not an answer, and its entry stays open unless it stands under Marked done below.',
     ...done.answered.map(({ item, chosen }) =>
       answered(item, chosen, when).join('\n'),
     ),

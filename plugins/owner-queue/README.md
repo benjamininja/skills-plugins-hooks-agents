@@ -541,19 +541,26 @@ another (#161, the planner's ruling).
   title stays flagged.
 - **Heard is judged per entry.** The same words typed on two entries are two
   comments: a line the pane recorded under its entry's own title counts as
-  heard only when the session's record holds it under that title. Only a line
-  adopted under a new title is looked up under its new title and under the
-  titles no open entry has. When the raising session's own pane marks its
-  entry done, the comments of an earlier Submit that it had not heard are said
-  in that Submit's message, each with its own time. A comment that a done mark
+  heard only when the session's record holds it under that title. A line
+  adopted under a new title is heard when the session's record holds it under
+  its new title, or under at least as many titles that no open entry has as
+  the pane's record does. So the same words on two entries, one marked done
+  and the other given a new title, are still two comments, and a title that
+  changes twice does not say a comment again. Where two cases cannot be told
+  apart, a comment is said twice and never lost. When the raising session's
+  own pane marks its entry done, the comments of an earlier Submit that it had
+  not heard are said in that Submit's message, each with its own time. A comment that a done mark
   carries says that it is a comment and not an answer, and not that the entry
-  stays open.
-  A failed read of a session's `noted:` record writes nothing over it, and
-  the list of held items shows the first line of a done line.
+  stays open. The first line of a Submit's message says that a comment's entry
+  stays open unless it stands under Marked done below.
+  A failed read of a session's `noted:` record, the pane's own session's
+  included, writes nothing over it, and the list of held items shows the first
+  line of a done line.
 - **The words under a flagged `Note:` line say what is known:** "The pane has
   no record of this line. Check it before anyone takes it as the owner's
   words."
-- **Tests.** `notes-heard.test.ts`; a test in `claim.test.ts` that a
+- **Tests.** `notes-heard.test.ts`; a test in `sessions.test.ts` for the list
+  of held items; a test in `claim.test.ts` that a
   `Session:` line inside a fenced block stays as written when a claim re-keys
   an entry.
 
