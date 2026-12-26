@@ -23,9 +23,9 @@ holds, since most have no record of their own.
 Sizes of this block: 148 lines and 7812 bytes (budget 300 / 18,000); with the
 preferences and `PROJECT-RULES.md`, the read list: 34278 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `f091e77`
-(PR #467), and CI on `main` is green there. The hand-over is recorded
-(issues/228 issuecomment-7017901725).
+`origin/main`, the main checkout and the live clone are level at `1e58640`
+(PR #469). CI on `main` was still running there at this save: read it before the
+next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -37,10 +37,7 @@ or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
 1. Done 2026-12-26: the new queue id is pushed and sent.
-2. **PR #469:** its builder was woken to take `main` in, with version 0.9.20. At
-   the new head: CI, hygiene and the re-proof again, then **Ben's merge word again
-   at that head** (he chose this order by button). It is a hook, so the pull notice
-   goes to dff-etl-manager and dff-app-manager too.
+2. Done 2026-12-26: PR #467 and PR #469 are merged and closed out.
 3. **#464** (medium, #461 rides along): its builder saved and ended at `b0d7bd1`
    (issues/464 issuecomment-8070464834). **The planner has ruled** on the one
    existing test (issues/464 issuecomment-8092431954; the text is in the draft
@@ -53,14 +50,15 @@ rule text comes with #401).
    (issues/192 issuecomment-8069685814). It goes on from
    issuecomment-8070329140; the PR body says
    `Part of #192` (issuecomment-8070335948).
-5. **#471** (low, not held, under the trial of #300): its place has come. The dry
-   run passed on 2026-12-26, but the CPU stood at 100% with four live builders, so
-   it starts when one has ended, as `t471-state-refs`, version 0.9.22. **#460**
-   (low, not held) after PR #469 has merged; that PR's two advisories may ride along
-   if the planner says so (pull/469 issuecomment-8070387633).
-6. **#400** closes when a builder past 300K has got its text, after PR #469 is
-   live. Until then this manager reads its builders' sizes and tells one past 300K
-   to save and end.
+5. **#471** (low, not held, under the trial of #300) may start as
+   `t471-state-refs`, version 0.9.22, once the machine has room: on 2026-12-26 the
+   CPU stood at 99% over 20 seconds with three live builders, 26 threads waiting
+   (#472). Its brief is the ticket's body. **#460** (low, not held) waits for the
+   planner's answer on the ticket (label `waits:planner`): do the two advisories of
+   PR #469 ride along (pull/469 issuecomment-8070387633)?
+6. **#400** closes when a builder past 300K has got its text: the fix is live since
+   PR #469. A builder started before that pull has the old hook, so this manager
+   still reads the sizes of t464 and t192 and tells one past 300K to save and end.
 7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
@@ -81,19 +79,16 @@ rule text comes with #401).
 
 ### In flight
 
-- **t468-alarm-grep,** PR #469, session 862c4be1-2896-4c89-86fb-a031f7849c70:
-  running, woken for the merge of `main`.
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d, and
   **t192-settings-lint,** #192, session c5e09469-b5e1-47e0-8de3-42256294c6a7:
   running, started 2026-12-26 on their earlier goes. #192 takes version 0.9.21; its
   refused call has Ben's answer (issues/192 issuecomment-8092668706).
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #467: none loose.
+manager is running. The last sweep was after PR #469: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
-#420, #368, #434, #425, #436, #449, #203 and #463, all merged, and #468, whose PR
-is open. **Two count as gone wrong,** each for a blocking finding upheld: #436
+#420, #368, #434, #425, #436, #449, #203, #463 and #468, all merged. **Two count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832) and #463 (pull/465 issuecomment-8069214486).
 The first trial's count: issues/300 issuecomment-7914307505.
 
@@ -129,6 +124,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #469 merged at `1e58640`, on Ben's word by button here
+  (pull/469 issuecomment-8092819596).
 - 2026-12-26: PR #467 merged at `f091e77`, on Ben's word by button here
   (pull/467 issuecomment-8092560217).
 - 2026-12-25: PR #466 merged at `d09a87b`, on Ben's word by button here
