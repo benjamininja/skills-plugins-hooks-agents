@@ -10,62 +10,53 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 17:05 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 17:40 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 17:05 UTC, by session cd3c3ad4-f7a9-4892-b5ca-8e1763bf177d (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 305K tokens, for a clear during the
-day. Compacts since the last clear: 0. **Managers:** all three are fresh since today and at work; none was reset at this start. Look at their state files
-for a later prep.
-Sizes: this block 175 lines / 14101 bytes (budget 300 / 18,000).
-**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
+2026-12-26, 17:40 UTC, by session b78a3213-816d-4ae9-b121-8931325e48e7 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 325K tokens, for a clear during the
+day. Compacts since the last clear: 0. **Managers:** all three are at work in fresh processes since about 17:30 UTC; none was
+reset by this session. Look at their state files for a later prep.
+Sizes: this block 169 lines / 13349 bytes (budget 300 / 18,000).
+**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked, and the closed
+tickets were taken out of Next.
 
 ### Next
 
-1. **PR #513, `human-led` in place of `owner-led`** (#366, version 0.9.33): the document review is answered at
-   `e978ece` (pull/513 issuecomment-8098436200); it also lets a fresh builder start while the card is in In Review. Left: the
-   dynasty planner's word on the workflow line, then Ben's word in the general manager's chat. It closes #366. PR #506 is merged (`e3e33fa`), and both planners have their line on it.
-   **The docs manager is on the clean-up of #487:** the lane labels are on all 68 open tickets. Its PR #514 (#508) also takes in
-   `human-led`, by the six places named on #508 (issuecomment-8098430573); then the label itself, the cards in Ready, `held` by
-   the checked list, the colors. From then on the planner keeps Ready. The two other planners have been told of the rename.
-   **Its asks to the planner, not read yet:** issues/487 issuecomment-8098413979 (a ticket for the vendor check that hides
-   removed skills; the review of the open tickets, whose list of outdated texts is the planner's). Whether #366 closes: yes,
-   by PR #513. **It is prepared (`b71b784`) and has work (PR #514), so it is due for a reset** as soon as it is idle.
-2. **#191** (high): the plan stands in its body, six steps. Step 1 is done (PR #509, `5809699`). **Now the planner writes Ben's
-   steps for step 2:** the App, its key, `store`, the installation, each with its link and what a pass and a fail look like.
-   What the documentation and the script say, and the one open choice (his list of projects, or a trial from a test file), is
-   in issuecomment-8098469996. `store` waits for the general manager's pull of PR #509. Then the trial, then step 3's briefs.
-3. **#295** (high, "Safety first" leads Ready): planned again, half done. The findings, the counts and what is left stand in the
-   second draft advisory (Reference, "Draft advisories"), section O. Next: finish the check that section names, then one button to
-   Ben, since the smaller way narrows the design he approved. Then the brief. Read the private note on PR 384 first.
-4. **#212 and #363 after PR #490** (merged as `d1d2b1b`, 2026-12-26, 15:04 UTC): #363 closes when the next ten builders
-   push after their review. On #212: S5 waits for the test on #359, then A20 (the trust step in the README's list) and
-   PR B's wording. After twenty changes, count whether the second question is a formality (#486).
-5. **#472, the map:** #474 and #493 are merged. Left: which sessions have to be open, and whether a full machine slows the
+1. **#191, step 2** (high): **Ben's steps are written and given to him** (issues/191 issuecomment-8098605091), in this chat and as
+   an Action in the Tools queue. He makes the repository `builder-token-trial` and its rule too: the sessions' login can't
+   (403, by #204). When he says that they are done: the trial by that comment's table, lines 1 to 7, with the script's own
+   `main(argv, deps)` and a list of projects of its own, so his list stays alone. Then he merges the second trial pull request.
+   Then step 3's briefs.
+2. **#295** (high): **the check is finished, and the smaller way holds** (issuecomment-8099130264; the detail in the second
+   draft advisory, section P). Next: one button to Ben, the smaller way or the design he approved. Then the brief, high.
+   Read the private note on PR 384 first.
+3. **The owner-queue lane has no ticket in Ready.** Its manager asks which comes next, by its state file. The order is #407's body: #350 (low),
+   #185, #344, #347; `held` is off all of them. Rewrite the body of #350 or #185 as a brief, by the third column of issues/487
+   issuecomment-8098287701, part 4, and put its card in Ready.
+4. **One small text PR** (PR #513 is merged, so the files are free): the kind of a ticket in `references/ticket.md`, "Milestone, lane and board"
+   (issues/487 issuecomment-8098699503); and in `references/builder.md`, that a builder pushes with its branch named every time
+   (issues/234 issuecomment-8098759257). `docs/work-standard.md` has the kind since PR #514.
+5. **Featured on board 4:** #464 and #212 are closed. Ask Ben by button for the next two; #472, #427 and #401 stand.
+6. **#472, the map:** left are which sessions have to be open, and whether a full machine slows the
    work. About 2027-01-09 count again against the baseline of issues/493 issuecomment-8095933989 (13 of 30 refusals by an
    idle holder), and whether a builder is passed over.
-6. **#427, the daily routine:** tonight is the first trial of the evening (`references/day.md`): note on #427 how long
+   **#427, the daily routine:** tonight is the first trial of the evening (`references/day.md`): note on #427 how long
    the wind-down took, who was asked twice, what was lost.
 7. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
 8. **#456, the inbox** (human-led): nothing before the count of 2027-01-04.
-9. **Four old lines in Ben's own memory folder** (dotclaude) still name the planned compact and the delete flag: `MEMORY.md`,
-    `preferences-detail.md`, `token-gating-loop.md`, `feedback_claude_merges_after_approval.md`. Asked in this chat on
-    2026-12-26; on his yes one dotclaude PR, then his merge word. The dynasty copies are with its planner
-    (issues/405 issuecomment-8098340818).
-10. **#511** (low): the hook's settings example. The general manager may take it under the trial of #300; it changes no hook code.
+9. **#511** (low) is in PR #516. **#517** (low, the weekly check names a ticket with no kind) is ready for the general manager:
+   its blocker #508 is closed. **#515** (the restore guide) is the planner's own PR in dotclaude, after #432.
 
 **Later, each with its trigger**
 
-- **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 and #461 are merged. Next
-  #295 (high, to be planned again; design: issuecomment-7257949311; one harmless call refused: issuecomment-8095171406), #200 (held, behind #295), #213, #215.
-- **The mod's file, one writer at a time:** the order is in the body of #407. #234 is on it now (PR #510, a fresh builder, with items 1 to 3 of #512), then #350, #185, #344,
-  #347; #226 last.
-- **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge. Its one gap, a manager that a
-  planner starts in a new session, was #496 (PR #505, merged): look whether it is live before the next such start.
+- **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #295 first, then #200, #213, #215.
+- **The mod's file, one writer at a time:** the order is in the body of #407, #226 last.
+- **On #359** (from #212): whether a builder's settings bind the `web-fetch` subagent; then the web line in the rules.
 - **#431 and #432** (held): when it is settled who builds in `project-memory-template`, and from which
   checkout. Until then the `check-in-hygiene` run at re-proof reads nothing (#410 issuecomment-8005265081).
 - **The deny rule for a project's database server** (template and setup guide, #433 issuecomment-8070214085): the
@@ -80,12 +71,11 @@ Sizes: this block 175 lines / 14101 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** the four lines of Next, 9. In the managers' chats, soon: the merge words for PR #513, #514 and #510.
-- **On the general manager:** PR #513.
-- **On the dynasty planner:** its word on the workflow line of PR #513, asked by message, to be given on the PR.
-- **On the docs manager:** PR #514 with the six places.
-- **On the queue manager:** PR #510 (#234): Ben asked for one rare case first (issues/234 issuecomment-8098405929); it closes #512. #443 stays open
-  for one line, a `Session:` line re-keyed at a reset.
+- **On Ben:** the Action "#191: make the trial repository, the App and its key" (`Session:`
+  b78a3213-816d-4ae9-b121-8931325e48e7), in the Tools queue. A good result of its step 6 is the line "Stored the App's key and id".
+- **On the general manager:** PR #516, with Ben's word; the pull after PR #510, #513 (`14ca22c`) and #514.
+- **On the docs manager:** the talks with Ben (issues/487 issuecomment-8098287701, part 3), and the closes of the other two
+  projects. The planner's answers to it are in issues/487 issuecomment-8098570012.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -104,7 +94,7 @@ across a clear; the other managers are in the app's session list.
 ### Reads and checks due
 
 - **#477** (medium): the session-start hook that is cut at its limit. Its first step is a count.
-- **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
+- **2026-12-30:** the assistant's first weekly report goes on #396. A baseline that is up
   two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
   count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405
@@ -114,14 +104,8 @@ across a clear; the other managers are in the app's session list.
   `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314). Leave the exam's sessions out of it: their
   transcripts stand under the names `exam-old` and `exam-new`.
 - **End of January:** ADR-0022's count for planners alone.
-- **#417:** count the starts that Ben types: one of ten so far, and one in a wrong chat counted apart
-  (issuecomment-8043324622).
 - **#376:** after ten two-pass PRs and ten reviewed role PRs, the token counts and Ben's button.
 - **When #295's PR merges:** tell the dynasty planner.
-- **#183, #433:** finished or not is to be checked, each before closing. #433's four gaps have their places
-  (issuecomment-8070214085). #183 needs a tools entry seen in another project's pane (#202).
-- **Featured on board 4** is #472, #427, #464, #401 and #212 (Ben, 2026-12-26, #357
-  issuecomment-8092995811). When one closes, ask him for the next.
 
 ### Decided since the last merged state PR
 
@@ -189,6 +173,13 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   His other two lines by hand stand in the files too: `readLine` and the allow rule.
 - 2026-12-26, the planner: the dispatch template gets a note for `builderToken` and no live key, and the drift check stops
   counting optional keys, both in step 3 of #191 (issuecomment-8098170864).
+
+- 2026-12-26, Ben by button, in this chat: yes to the trial of #191 with a throwaway repository, the App's key and one trial merge
+  (issuecomment-8098605091); the four old files of his memory folder are corrected (dotclaude PR #27, merged on his word as `dc05fe3`).
+- 2026-12-26, Ben by button, in the docs manager's chat: a kind on every ticket, closed ones too (issues/487
+  issuecomment-8098699503); 17 tickets closed or folded into others (issuecomment-8098287701).
+- 2026-12-26, the planner: the removed entries of `vendor-check.yml` go with #52, whose body is new; the same columns of By result
+  stay out of the standard (issues/487 issuecomment-8098570012); the trial of #191 leaves out a workflow start and a push to `main`.
 
 ## Reference
 
