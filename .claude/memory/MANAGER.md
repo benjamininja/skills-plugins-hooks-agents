@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 16:04 UTC, by session
+2026-12-26, 16:12 UTC, by session
 77c5e81e-4b98-4e88-971a-1ef746089ce9, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Working.** Compacts
 since the last clear: 0.
@@ -18,9 +18,9 @@ over a reset by the planner; after any other clear he types it again.
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
 PRs, the tickets under Next and the running builders were read live.
 
-`origin/main` and both checkouts are at `46ecd39` (PR #501). Its test run 51969601480 hung in
-Windows shard 2 and was started again (attempt 2, 16:03 UTC). No merge before it is green. The
-owner-queue manager has asked Ben about it. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `55ecabd` (PR #505, right after PR #504 of the owner-queue
+lane). Its test run 51973151254 was still running: no merge before it is green. The hand-over is
+recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -34,24 +34,23 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #484** (#464 and #461, medium) is Green at `9a8a995` (issuecomment-8097096465) and **Ben gave
-   the merge word** for that head (issuecomment-8097213464). Left: `main` green, the merge, the pull
-   of both checkouts, closeout of t464, both heads to the managers that got the notice (owner-queue,
-   docs, dff-builder-manager, dff-etl, dff-app) and tools-planner. Then the one check that the ruling
-   at the end of the draft advisory of #464 names, its result there, never in public.
-2. **PR #505** (#496, low) is Green at `866da1b`, F1 closed, and **Ben gave the merge word** for that
-   head, after #484 (issuecomment-8097291356). Then closeout of t496.
-3. **PR #503** (#192's rest, medium) at `5d3bf6c`: the builder answered F1 and F2
-   (issuecomment-8097266711), and the manager's own run of the triggers is right. Left: the fresh
-   re-check, the ruling, hygiene, CI, `main` taken in with the next version, Ben's word at that head.
-4. **PR #506** (#366, the planner's own rule text) is Green at `3603d3e`, six advisory findings
-   (issuecomment-8097096480). It has the label `waits:planner`: as it is, or fix F2 and F1 first. The
-   next planner session answers; no merge question before that. It takes `main` in after #505.
+1. **PR #503** (#192's rest, medium): F1, F2 closed, N1 and N2 upheld (issuecomment-8097353675) and
+   fixed at `df400d2`, which the manager has read and run. t192 takes `main` in, sets 0.9.30, pushes
+   and reports the head. Left: CI and hygiene there, the comment that closes N1 and N2, Ben's word
+   (a settings template and rule text), the merge, the pull, closeout.
+2. **PR #506** (#366, the planner's own rule text): Green at `3603d3e`, six advisory findings
+   (issuecomment-8097096480), label `waits:planner`. It needs a new head for the version (0.9.31 after
+   #503), so the advice is to fix F2 and F1 in it (issuecomment-8097440265). The next planner session
+   answers; then Ben's word at the new head.
+3. **#507** (step 1 of #191, medium, `Review: two`): t507 builds. At its PR: two passes at once, full,
+   effort high; then Ben's word (a plugin).
+4. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+   character it needs. The result and two ways on stand at the end of section N of the draft advisory
+   that #464 names, for the planner. Never in public.
 5. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
 6. **#400** closes when a builder past 300K has got its text: the fix is live since
-   PR #469. t464 was started before that pull and has the old hook, so this manager
-   still reads its size and tells it past 300K to save and end.
+   PR #469.
 7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
@@ -60,28 +59,22 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: nothing. The queue file is empty: the three-boards Action is done and proven on
   board 4 (issues/487 issuecomment-8096840185).
-- On the owner-queue manager: its PR #504 (#438) is open; after its merge the pull of both
-  checkouts is this manager's.
+- On the owner-queue manager: nothing; PR #504 is merged and pulled.
 - The text of #363 is live with PR #490: the review runs through one
   Agent call, and a reviewer reads the ticket's body. The ticket is still open.
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: idle, PR #484
-  (about 185K tokens at 15:42 UTC).
 - **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: PR #503, medium,
-  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here (about 198K tokens at 15:42 UTC); in its round.
-- **t496-role-alarm,** #496, session 81d57a7c-9a67-4271-b17b-1c68ac39dcda: idle, PR #505, low,
-  dispatched 2026-12-26 from `5c8d6b5` without Ben's word (#300).
+  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here (about 198K tokens at 15:42 UTC); in its last push.
 - **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: medium, `Review: two`,
   dispatched 2026-12-26 from `46ecd39` on Ben's go here (issues/507 issuecomment-8097293756).
 
-Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #501: none
-loose. The worktree `rules-366` is the planner's, of PR #506.
+Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #505. The worktree `rules-366` is the planner's, of PR #506.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488 and #495, all merged, and #498, merged, and #496, its PR open. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498 and #496, merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336)
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -121,6 +114,11 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #505 merged at `55ecabd` and PR #484 at `61f8c2b`, each on Ben's word by button here
+  (pull/505 issuecomment-8097291356, pull/484 issuecomment-8097213464); t496 and t464 closed out.
+  #505 crossed with #504 by five seconds (pull/505 issuecomment-8097440277): read `main` in the same
+  call as the merge while another lane has a PR with Ben's word.
+- 2026-12-26: the go for #507, by button here (issues/507 issuecomment-8097293756).
 - 2026-12-26: PR #501 merged on Green at `46ecd39`, t498 closed out (pull/501
   issuecomment-8096522574).
 - 2026-12-26: PR #500 merged at `5c8d6b5`, on Ben's word by button here (pull/500
