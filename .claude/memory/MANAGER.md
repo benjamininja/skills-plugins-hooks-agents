@@ -8,11 +8,11 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 14:32 UTC, by session
-26c0a57a-a832-4ffd-8f1f-d2d46e9b0b75, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
-for a clear,** at the 300K alarm. Compacts since the last clear: 0.
-**Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
+2026-12-26, 14:36 UTC, by session
+2d1bc4e4-daed-490e-b3f7-bfe153efdfd6, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). In work, after
+a clear by Ben. Compacts since the last clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over a
 reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
@@ -20,8 +20,8 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 155 lines and about 8,400 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `7309444` (PR #492, the docs lane's). Its CI on
-`main` was not read yet: read it before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `7309444` (PR #492, the docs lane's), whose CI on
+`main` is green. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -35,13 +35,13 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #484** (#464 and #461, medium) at `7ef6fa0`, label `waits:planner`: F1 is upheld
-   after the re-check (pull/484 issuecomment-8095287590). The detail stands only in the draft
-   advisory that #464 names, as a fourth question for the planner. On the ruling: the text
-   goes to the builder by message, never in public. Then the manager checks the change itself
-   by the inputs written there, runs hygiene and the hook tests at the new head (how:
-   issuecomment-8094114388), and asks Ben's word; the question tells him in general words
-   that the hook now refuses more.
+1. **PR #484** (#464 and #461, medium) at `7ef6fa0`: the planner has ruled on F1
+   (pull/484 issuecomment-8095347780), and the ruling went to the builder by message on
+   2026-12-26, 14:33 UTC. Its text stands only at the end of the draft advisory that #464
+   names, and never in public. On the builder's message: a reviewer checks F1 again at the
+   new head, that one change only; then Green, hygiene and the hook tests (how:
+   issuecomment-8094114388), and Ben's word. The question to him uses the ruling's general
+   words. After the merge and the pull: the one check the ruling names, its result there.
 2. **PR #489** (#488, low) at `d38c95c`: F1 is upheld after the re-check, and its builder
    makes one small change (pull/489 issuecomment-8095148336). On its message: the manager
    reads that change itself against the trigger and its tests, reads Green, runs hygiene and
@@ -76,8 +76,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: idle,
-  waits for the ruling on PR #484.
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: has the
+  ruling on PR #484 and makes that change (about 152K tokens at 14:33 UTC).
 - **t488-sweep-author,** #488, session a6d13178-828c-47f9-b67d-fba90816dda9: running,
   dispatched 2026-12-26 from `129c7e4` without Ben's word (#300).
 
@@ -103,7 +103,7 @@ is another one, and a clear renews it.
 - tools-docs-manager (the docs lane, #487):
   `local_44738773-607b-4ac2-8ec2-96d91af60650`
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
-- dff-builder-manager: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
+- dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
 - dff-etl-manager: `local_8fe6efef-9e47-4026-9cf5-86c94975fbf0`
 - dugout-standard-planner: `local_c7832ab2-0100-4f84-8ce1-b1984368d05a`
