@@ -17,7 +17,7 @@ a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25.
 
-`origin/main` and both checkouts are at `635c966` (PR #520); its test run was going on at 18:23 UTC.
+`origin/main` and both checkouts are at `b91f3d2` (PR #524); its test run was still going at this save.
 
 ### Next
 
@@ -36,11 +36,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    test file: Ben ran the copy script, checked by program.
    At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
-2. **Two merges on Ben's word of 2026-12-26,** by button here, after #520 (pull/521 issuecomment-8100084496): first **PR #524**
-   (#518) at `3fc6363`, then **PR #521** (the planner's own, session-dispatch plugin 0.9.34) at `a3cc916`. Both are Green and
-   re-proved. Each waits until `main`'s newest run is green; the docs and owner-queue managers hold their merges until a line that #521
-   is through. After #524: pull, closeout of t518-catalog-plugins. For #521's pull: the notices before, a line with both heads
-   after, and the closeout of the worktree `kind-push-advisory`.
+2. **PR #521** (the planner's own, session-dispatch plugin 0.9.34) merges at `a3cc916` on Ben's word of 2026-12-26, by button
+   here (pull/521 issuecomment-8100084496), once `main`'s run on `b91f3d2` is green. It is Green and re-proved. The docs and
+   owner-queue managers hold their merges until a line that it is through. For its pull: the notices before, a line with
+   both heads after, and the closeout of the worktree `kind-push-advisory`.
 3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -59,15 +58,13 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
   `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). No PR yet.
-- **t518-catalog-plugins,** #518, session 0ccc8bee-7a5f-4b02-a63d-333f985dbcef: low, dispatched 2026-12-26 from
-  `f5ad685` under the trial (issues/518 issuecomment-8099717273). PR #524.
 
-Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #523: two
-branches on GitHub deleted, none loose.
+It is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #524:
+none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517 and #447, merged; #518 open. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447 and #518, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -108,7 +105,8 @@ dff-etl-manager and dff-app-manager too.
 ### Decided since the last merged state PR
 
 - 2026-12-26: the word for #520, #524 and #521, "Merge all three", by button here. PR #520 merged at `635c966` (pull/520
-  issuecomment-8100105832), t447 closed out; #447 is closed.
+  issuecomment-8100105832), t447 closed out; #447 is closed. PR #524 merged at
+  `b91f3d2`, t518 closed out; #518 is closed.
 - 2026-12-26: PR #523 merged at `038eb24`, on Ben's permission here for that one command (pull/523
   issuecomment-8099944486), t517 closed out; #517 is closed.
 - 2026-12-26: the go for #295, by button here (issues/295 issuecomment-8099397026).
