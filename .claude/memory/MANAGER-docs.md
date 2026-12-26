@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:04 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
+2026-12-26, 18:17 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
 start, after the Tools planner's reset. **At work, not prepared.** Compacts since the last clear: 0.
 This block: 106 lines, about 6797 bytes.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
@@ -41,20 +41,17 @@ No subagent and no run of this session is left.
 
 ### Next
 
-1. **PR #522 (#382, the baseball guide), head `1e5c92a`.** In this order:
-   - the document review is done: no blocking finding, 13 advisories
-     (pull/522 issuecomment-8099663989);
-   - the Tools planner's read, asked in issuecomment-8099612295 with `waits:planner`;
-   - then one message to the builder: fix all 13 and what the planner adds, and say that `1fe3df5` was
-     read again on 2026-12-26. The page may hold 420 lines and has 419. The PR body's table changes too.
-     For F4 the form of step 8 is the one to use;
+1. **PR #522 (#382, the baseball guide).** The builder is at work on one round of 15 points, sent at 18:17 UTC:
+   - 13 of the document review (pull/522 issuecomment-8099663989) and the planner's answers with P1 and
+     P2 (issuecomment-8099979278: a small plan breach, page limit now 440 lines);
+   - at the new head this manager checks each of the 15 points and says so on the PR. Then no second
+     read by the planner is needed. PR #521's two rules join the page only if it has merged by then;
    - re-proof at the new head. One `.md` file under `docs/`, so it merges on Green with no further word
      (`PROJECT-RULES.md`, "Merging on Green"). One line to the other two managers before and after;
    - closeout after the general manager's pull, then Ben gets the link for SpunkyLlama:
      https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
 2. **Done: the columns of By result on board 4,** by Ben's mark in the pane (issues/487
-   issuecomment-8099641011). The general manager was asked to take the ticked entry out; at 18:03 UTC
-   it still stood in the queue.
+   issuecomment-8099641011). The entry is out of the queue, by the general manager's report.
 3. **`docs/work-standard.md`, with its next change:** one line that By result shows Title, Status,
    Labels, Milestone, Parent issue and Linked pull requests (issues/487 issuecomment-8099370618).
 4. **The other two projects,** read at 18:04 UTC:
@@ -71,7 +68,7 @@ No subagent and no run of this session is left.
 ### Waiting
 
 - On Ben: nothing. No queue entry of this lane is open.
-- On the Tools planner: its read of PR #522 (Next, 1). And, by `waits:planner` on #487 (the list in
+- On the Tools planner, by `waits:planner` on #487 (the list in
   issuecomment-8099370618): tiers and briefs for #53 and #54; the steps of the trial on #426; the
   blocker links on #226; a ticket for `vendor-check.yml`. The kind in `tools/work_check.py`
   (issuecomment-8098699503).
@@ -80,9 +77,9 @@ No subagent and no run of this session is left.
 
 ### In flight
 
-- `t382-baseball-guide` (short id 3fb718a4), #382, medium, branch `worktree-t382-baseball-guide`. Its
-  work is done and it is idle; it stays until PR #522 is merged, for fixes.
-- PR #522, head `1e5c92a`: green and `CLEAN`; waits for the planner's read, then the builder's fixes.
+- `t382-baseball-guide` (short id 3fb718a4), #382, medium, branch `worktree-t382-baseball-guide`: at
+  work on the 15 points.
+- PR #522, head `1e5c92a` before that round: its Green is read again at the new head.
 
 ### Peers
 
