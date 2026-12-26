@@ -728,6 +728,13 @@ def test_pretty_printed_json_is_parsed(on_feature):
     assert result.returncode == 2, result.stderr.decode()
 
 
+def test_settings_snippet_has_the_timeout_and_the_failure_setting():
+    snippet = json.loads((HOOK.parent / "settings-snippet.json").read_text(encoding="utf-8"))
+    entry = snippet["hooks"]["PreToolUse"][0]["hooks"][0]
+    assert entry["timeout"] == 120
+    assert entry["onFailure"] == "block"
+
+
 # --- force branch delete: allowed only after its PR merged --------------------
 
 FORCE_DELETES = [
