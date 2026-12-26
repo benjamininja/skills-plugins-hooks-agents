@@ -32,14 +32,15 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:32 UTC, by session 138c2cfe-0bec-4884-84db-60b2bd92fdbe, the lane's first
-start. **Prepared for its clear.** Compacts since the last clear: 0. It prepared late, past
-400,000 tokens and on Ben's ask: the size alarm did not know it as a role (issues/400
-issuecomment-8095418160). Until that is fixed, a session whose first message does not begin
-with its start line watches its own size.
+2026-12-26, 14:45 UTC, by session c25ccee3-6aab-45fb-a09c-47aa5d3ffcfc, the lane's second
+start. Compacts since the last clear: 0. **Not prepared: at rest, with nothing to do until a
+wait below ends.**
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; after a clear he types it again.
-**Accuracy pass:** made at this save against GitHub; not checked: the live boards' grouping.
-Sizes: 75 lines, 4201 bytes for this block (budget 300 / 18,000).
+**Accuracy pass:** made at the save of 14:32 UTC; at this one #487, #366, PR #490 and the two
+other projects' records were read. Not checked: the live boards' grouping.
+The size alarm knows a session as a role only when its first message begins with its start line
+(issues/400 issuecomment-8095418160); any other session watches its own size.
+Sizes: 81 lines, 4764 bytes for this block (budget 300 / 18,000).
 
 ### Next
 
@@ -54,7 +55,11 @@ Sizes: 75 lines, 4201 bytes for this block (budget 300 / 18,000).
    and a look that [By result](https://github.com/users/benjamininja/projects/4/views/11) is grouped by milestone. One queue entry with exact steps
    for all boards that are due, sent ready to the general manager.
 4. **New tickets** keep to the seven milestones: at a start, `gh issue list --search "no:milestone"`.
-5. **#382** (held) and **#357** carry this lane's label too: the first waits for Ben's word or for
+5. **The Lane row of the standard** (`docs/work-standard.md:134`) no longer fits dynasty and Dugout
+   Standard, which give up their general manager. Finding and wording: issues/487
+   issuecomment-8095511320. Next action: when dff-planner has placed what no lane covers
+   (dynasty #884), ask the three planners, then one small PR of this lane on Ben's word.
+6. **#382** (held) and **#357** carry this lane's label too: the first waits for Ben's word or for
    the planned updates, the second is the boards' record.
 
 ### Waiting
@@ -63,11 +68,12 @@ Sizes: 75 lines, 4201 bytes for this block (budget 300 / 18,000).
 - On the Tools planner: its text PR, the `state_refs.py` ticket, a ticket with a tier for the weekly
   check, and a rule to read `waits:planner` before a dispatch (issues/487
   issuecomment-8095304669).
-- On the dynasty and Dugout Standard planners: their own regroup, on Ben's yes. Both were
-  prepared for a clear when told. The records:
-  `benjamininja/Python-PowerBI-DynastyFantasyFootball#884` (issuecomment-8095232565),
-  `benjamininja/Dugout-Standard-App#230` (the list) and `benjamininja/Dugout-Standard-App#226`
-  (what an assignee is).
+- On the dynasty planner: the milestones are in place; its label changes wait for the revised
+  rule text there (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`,
+  issuecomment-8095395839 and issuecomment-8095417056).
+- On the Dugout Standard planner: milestones and labels are done; its texts and its board are left
+  (`benjamininja/Dugout-Standard-App#230`, issuecomment-8095367754).
+- On the general manager's next branch sweep: the merged branch `docs/work-standard-487` on origin.
 
 ### In flight
 
