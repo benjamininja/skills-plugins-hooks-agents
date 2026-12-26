@@ -8,17 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:17 UTC, by session
+2026-12-26, 17:20 UTC, by session
 f7461f6e-5db9-460a-a9a6-2cbf5d08a9d5, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared.
-Compacts since the last clear: 0.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
+the 300K alarm. Compacts since the last clear: 0. No run and no reviewer of this session is going on;
+the builder t511 works by itself.
 **Ben typed `session-dispatch` in this chat on 2026-12-26, after the last clear;** it carries over
 a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open PRs, the
 tickets under Next and the running builders were read live.
 
-Sizes of this block: 166 lines and about 9,400 bytes (budget 300 / 18,000).
+Sizes of this block: 177 lines and about 10,300 bytes (budget 300 / 18,000).
 
 `origin/main` and both checkouts are at `5809699` (PR #509), and its test run is green. The
 hand-over is recorded (issues/228 issuecomment-7017901725).
@@ -36,15 +37,19 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
 1. **PR #513** (#366, the planner's own rule text, version 0.9.33) is **Green at `e978ece`**
-   (issuecomment-8098596883), no finding open. It waits for the dynasty planner's read of the workflow
-   line: asked on the dynasty project's issues/918 with `waits:planner`, since that planner is prepared
-   for a clear; its next session posts the read on the PR and sends one line. Then Ben's word by button,
-   the merge, the pull (rules changed: notices before and after), the worktree `human-led`.
-2. **The next dispatch** waits for the planner to put a card in Ready on board 4. Every open ticket has
-   its lane label since 2026-12-26 (`lane:general` on 52). Before the first dispatch, read "Before a
-   dispatch" of `session-dispatch` again: the start check is new since PR #506.
-   First candidates, both low with a brief and still in Backlog: #511 (asked of Ben here on 2026-12-26,
-   no answer yet) and #447.
+   (issuecomment-8098596883), no finding open, and the dynasty planner has no objection to the workflow
+   line (issuecomment-8098795549). **First thing to do: ask Ben's word by button at that head.** For the
+   question: `human-led` in place of `owner-led`, the Assignee says who; `held` is for a decision made
+   elsewhere; a card in In Review passes the start check when a fresh builder takes over. Then notices to
+   the other managers and dff-builder-manager, the merge, the pull, a line after it, the closeout of the
+   worktree `human-led`. It closes #366.
+2. **#511** (low, on Ben's go here, issues/511 issuecomment-8098820167): builder t511-hook-snippet is at
+   work, see In flight. At its green PR: a full review, effort low (a hook's settings example is gate
+   text), the re-proof, Ben's word by button, the merge, the pull, the closeout. It touches no plugin, so
+   it has no version line in common with PR #513.
+   **After it, the next dispatch** waits for the planner to put a card in Ready on board 4, or for Ben's
+   go. First candidate: #447 (low, has a brief, still in Backlog). The start check is new since PR #506:
+   read "Before a dispatch" of `session-dispatch` before the next one.
 3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -58,16 +63,20 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: nothing. The queue file is empty: the three-boards Action is done and proven on
-  board 4 (issues/487 issuecomment-8096840185).
-- On the owner-queue manager: nothing; PR #504 is merged and pulled.
+- On Ben: nothing. The queue file is empty.
+- On the owner-queue manager: nothing. Its PR #510 is its own to merge; it sends a line before and after.
+- On the docs manager: nothing. Its PR #514 is its own to merge, the same way.
 - The text of #363 is live with PR #490: the review runs through one
   Agent call, and a reviewer reads the ticket's body. The ticket is still open.
 
 ### In flight
 
-No builder of this lane is running, and no reviewer. The last sweep was after PR #509: none loose. The
-worktree `human-led` is the planner's, of PR #513; `t234-notes-heard` is the owner-queue lane's.
+- **t511-hook-snippet,** #511, session 8719dd94-1871-43e0-ac02-42767dfcac92: low, dispatched 2026-12-26 from
+  `5809699` on Ben's go here, so outside the trial's count. No PR yet; its card is in In Progress.
+
+It is on `worktree-t511-hook-snippet`. No reviewer is running. The last sweep was after PR #509: none
+loose. The worktree `human-led` is the planner's, of PR #513; `t234-notes-heard` is the owner-queue
+lane's.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
@@ -111,6 +120,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: the go for #511, "Start #511", in this chat (issues/511 issuecomment-8098820167).
 - 2026-12-26: PR #509 merged at `5809699`, on Ben's word by button here (pull/509
   issuecomment-8098408163), t507 closed out. Step 2 of #191 is next, by Ben's hand, on the planner's
   steps.
