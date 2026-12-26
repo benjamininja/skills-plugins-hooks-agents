@@ -403,8 +403,8 @@ def split_command(line):
             cur.append(ch)
             if ch == '"':
                 quote = None
-            elif ch == "`" or line.startswith("$(", i):
-                substitutes = True
+            elif ch == "`" or line.startswith(("$(", "${"), i):
+                substitutes = True  # a `"` inside "${...}" ends the string here and not in Bash
             i += 1
         elif line.startswith("$'", i):
             quote = "$'"
@@ -414,6 +414,9 @@ def split_command(line):
             quote = ch
             cur.append(ch)
             i += 1
+        elif line.startswith("$$", i):  # the process id: its second `$` does not open `$'`
+            cur.append("$$")
+            i += 2
         elif line.startswith("$(", i):
             substitutes = True
             depth += 1

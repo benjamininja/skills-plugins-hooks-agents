@@ -1161,6 +1161,39 @@ def test_commands_f1_a_refused_part_still_beats_the_unclosed_quote(tmp_path):
     assert answers(rows) == ["REFUSED"]
 
 
+# N1 and N2 of the re-check of PR 503
+
+def test_commands_n1_a_double_dollar_is_one_token_and_not_the_start_of_an_ansi_c_quote(tmp_path):
+    # Bash runs the middle command: $$ is the process id and 'a\' is a plain single-quoted word
+    _, rows = ask_rules(tmp_path, ["echo $$'a\\' && gh pr merge 12 && echo 'b\\'",
+                                   "echo $$ && git status", 'echo "$$" && gh pr merge 12'],
+                        allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert [(r[0], r[2]) for r in rows] == [("REFUSED", "gh pr merge 12"), ("RULE", "git status"),
+                                            ("REFUSED", "gh pr merge 12")]
+
+
+def test_commands_n2_a_brace_expansion_inside_double_quotes_makes_the_command_unsure(tmp_path):
+    # a double quote inside "${...}" ends the string for the script and not for Bash
+    command = "echo \"${x:-\"'\"}\" && gh pr merge 12 && echo \"${x:-\"'\"}\""
+    done, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["UNSURE"]
+    assert done.returncode == 1
+
+
+@pytest.mark.parametrize("command", [
+    'echo "$HOME" && git status',
+    "echo '${x}' && git status",
+    "echo ${x} && git status",
+    'echo "a{b}" && git status',
+])
+def test_commands_n2_near_miss_other_expansions_and_quotes_are_judged_as_before(tmp_path, command):
+    _, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert (rows[0][0], rows[0][2]) == ("RULE", "git status")
+
+
 # F2 of the review of PR 503: a deny or an ask with a glob in the tool's name is read
 
 @pytest.mark.parametrize("rule", ["*", "Ba*", "Bash*", "*ash(git status*)", "Ba*(git status*)", "Ba*(git status:*)"])
