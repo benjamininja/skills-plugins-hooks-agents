@@ -97,6 +97,8 @@ function world(
     keys?: { nth: number; run: () => Promise<void> }
     // `run` happens inside the next read of this store key; a throw fails it.
     get?: { key: string; run: () => Promise<void> }
+    // A store key whose next delete fails, once.
+    delete?: string
   } = {}
   mock.clock(on, { now: Date.UTC(2026, 10, 29, 12, 0, 0) })
   mock.env(on, { USERPROFILE: 'C:/home' })
@@ -116,6 +118,10 @@ function world(
     return { value: undefined }
   })
   on('store.delete', ($$, e) => {
+    if (e.key === fail.delete) {
+      fail.delete = undefined
+      throw new Error('the store refused the delete')
+    }
     store.delete(e.key)
 
     return { value: undefined }
@@ -1137,7 +1143,12 @@ test('F20 and F3 of #423: a sent request goes when its entry is answered, so a l
  * A first read is in `pickup` (its read of the held requests) when a pressed
  * Refresh starts; `ends` says how the first one ends. Returns once both are done.
  */
-async function overlapped($: any, on: On, ends: 'failed' | 'finished', entry: 'answered' | 'gone') {
+async function overlapped(
+  $: any,
+  on: On,
+  ends: 'failed' | 'rejected' | 'finished',
+  entry: 'answered' | 'gone',
+) {
   const { ui, store, held, files, fail, ids } = await brought($, on, D)
   const start = FILE.indexOf('### [ ] Who merges')
   files.set(
@@ -1154,6 +1165,8 @@ async function overlapped($: any, on: On, ends: 'failed' | 'finished', entry: 'a
       second = ui.press({ key: 'refresh' })
       await new Promise(done => setTimeout(done, 50))
       if (ends === 'failed') throw new Error('the store failed')
+      // The step itself rejects: its own delete of the dropped request fails.
+      if (ends === 'rejected') fail.delete = held
     },
   }
   // The first read: with the entry gone, it is the first read that lacks it.
@@ -1167,6 +1180,10 @@ async function overlapped($: any, on: On, ends: 'failed' | 'finished', entry: 'a
 
 test('#474: a read that starts while pickup runs does its own after it, also when the first one failed', async ($, on) => {
   expect(await overlapped($, on, 'failed', 'answered')).toBe(true)
+})
+
+test('#474: a read that starts while pickup runs does its own after it, also when the first pickup rejected', async ($, on) => {
+  expect(await overlapped($, on, 'rejected', 'answered')).toBe(true)
 })
 
 test('#474: a read that starts while pickup runs does its own after it, and counts as the next read for a request whose entry is gone', async ($, on) => {

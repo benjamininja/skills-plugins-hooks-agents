@@ -1175,6 +1175,20 @@ test('#474: a session resumed under an id read as ended is on its card after 10 
   await ui.unmount()
 })
 
+test('#474, F1: a listed record that becomes this session\'s own is opened again at the next read', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  w.other('back-1', { state: 'ended', name: 'back-1' })
+  await plain($)
+  await plain($)
+  expect(times(w.opened, 'back-1.json')).toBe(1)
+  // The owner goes back to that session with /resume; it is now this one.
+  w.ids.now = 'back-1'
+  w.other('back-1', { state: 'idle', name: 'back-1' })
+  await plain($)
+  expect(times(w.opened, 'back-1.json')).toBe(2)
+})
+
 test('#474: a stopped or closed record is read each time and keeps its card; this session and a bad record are never listed', async ($, on) => {
   const w = world(on)
   await enroll($)

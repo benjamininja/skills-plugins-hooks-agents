@@ -509,17 +509,25 @@ another (#161, the planner's ruling).
 
 ### What is new in 0.21.1 (#474, a lighter read)
 
-- **The check for a moved folder runs once for a list of queue files.** A
-  read runs it at the first read in a process, and again only when the list
-  of queue files differs from the one last checked, or when the last run did
-  not finish because a store read or write in it failed. What it does when it
-  runs is unchanged.
+- **The check for a moved folder runs once in a process.** A read runs it at
+  the first read, and again only when the last run did not finish because a
+  store read or write in it failed. The list of queue files is made once each
+  time the mod is registered, and a changed `queues` option registers the mod
+  anew, so the check runs again then. What it does when it runs is unchanged.
 - **The Sessions cards do not open a record again that was read as `ended`
   or `cleared`.** The file names are kept in memory, not in the store, and
   forgotten 10 minutes after the list was begun, when the pane is opened and
   when Refresh is pressed. This session's own record and a record that could
-  not be read or parsed are never on the list. A session resumed under its old
-  id is back on its card after 10 minutes at the latest. No record is deleted.
+  not be read or parsed are never on the list, and a listed record that
+  becomes this session's own is opened again at once. A session resumed under
+  its old id is back on its card after 10 minutes at the latest. No record is
+  deleted.
+- **A read that finds the step for Bring to chat requests at work waits for
+  it,** also when it failed, and then does its own. Before, it skipped the
+  step and left it to the next read. Two reads that overlap now count as two
+  reads in a row for a request whose entry is gone, so a rewrite of the queue
+  file that both catch half written can drop a held request; the owner presses
+  Bring to chat again.
 
 ### What is new in 0.21.0 (#343, three guards for what the owner submitted)
 
@@ -781,7 +789,8 @@ only when none of the files exists.
   since 0.13.0, `bring:<id>` (the Bring to chat requests) and `planners`.
   When a checkout moves, a record's path names a file that is gone, and
   without a move every pane-written line would read as not the pane's and
-  would never be carried. So at each read the mod moves them: a path is
+  would never be carried. So at its first read in a process (and again after
+  a run that did not finish, since 0.21.1) the mod moves them: a path is
   old when no queue the pane reads names it, it is absolute, and the file
   is not there. Its new path is the one queue read now with the same repo
   folder name that holds an entry found under the old path. The records of

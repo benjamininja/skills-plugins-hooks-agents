@@ -3215,8 +3215,8 @@ async function moveStartLine($: EngineInterface, from: string, to: string): Prom
 /** How long `roll` leaves a record it read as ended or cleared unopened (#474). */
 const SETTLED_MS = 10 * 60000
 
-/** The record files `roll` read as ended or cleared, in memory only. */
-const settled = new Set<string>()
+/** The record files `roll` read as ended or cleared, with each record's id, in memory only. */
+const settled = new Map<string, string>()
 
 /** When that list was begun, by the mod's clock. */
 let settledAt: number | undefined
@@ -3259,7 +3259,12 @@ async function roll(
         : labelOf(file)
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
-    if (settled.has(entry.name)) continue
+    const listed = settled.get(entry.name)
+    if (listed !== undefined) {
+      // A listed id that became this session's own (a resume) is opened again.
+      if (listed !== self_) continue
+      settled.delete(entry.name)
+    }
     const text = await slurp($, `${folder}/${entry.name}`)
     const one = text === undefined ? undefined : recordOf(text)
     if (one === undefined) continue
@@ -3268,7 +3273,7 @@ async function roll(
       // Not this session's own record, and only one that was read and parsed.
       if (one.id !== self_) {
         if (settled.size === 0) settledAt = now
-        settled.add(entry.name)
+        settled.set(entry.name, one.id)
       }
       continue
     }
