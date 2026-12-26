@@ -34,50 +34,48 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:55 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+2026-12-26, 14:44 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
 **tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
 **Role in the mod:** held, given by the planner's sent start line (issues/443
 issuecomment-8095256268).
 
-`main` stands at `c1f8316` (PR #491, mod 0.21.0); its tests were still running at this save.
+`main` stands at `c1f8316` (PR #491, mod 0.21.0); its tests are green.
 Both checkouts stand there too.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
-1. **Read `main`'s tests at `c1f8316`.** Red is a revert PR and an Action for Ben.
-2. **#474** (low) is in flight. At its PR: the code review at low effort, hygiene,
+1. **#474** (low) is in flight. At its PR: the code review at low effort, hygiene,
    `tools/reproof.py`; the planner measures the PR's head before the merge question; then
    Ben's merge word by button.
-3. **#443:** the live check of the role passed and is posted. Open for one line: a
+2. **#443:** the live check of the role passed and is posted. Open for one line: a
    `Session:` line re-keyed at a reset with an open queue entry. Look at the next reset,
    then close.
-4. **#438 with #334 and #448,** one brief (all held). F3 of #334 moved to #474. The rulings
+3. **#438 with #334 and #448,** one brief (all held). F3 of #334 moved to #474. The rulings
    on #438 are in issues/438 issuecomment-8037457489.
-5. **#234** (medium).
-6. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+4. **#234 with #494** (both medium, #494 held), planned together.
+5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-7. **#202 and #147:** in a quiet moment, look whether each still happens (a second
+6. **#202 and #147:** in a quiet moment, look whether each still happens (a second
    project's group drawn; a typed comment written before Submit). What does not happen any
    more closes with that finding.
-8. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
+7. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
    on #405 stands (issues/262 issuecomment-8041200108).
 
 ### Waiting
 
-- On the planner: whether the queue command gets a short retry at a refused rename (issues/343
-  issuecomment-8095464561); a tier and a place for #494 (what PR #491's review left).
+- On the planner: nothing.
 - On Ben: nothing. No entry of this session is in the queue.
 
 ### In flight
 
 - **`t474-light-read`**, #474, low, session 7de57df5-01fa-494b-aa61-e36cffd9fefb, branch
   `worktree-t474-light-read`, base `c1f8316`, `venv: no`, not heavy, no profile. It alone
-  writes `register.tsx`. Dispatched at about 14:52 UTC on Ben's recorded go.
+  writes `register.tsx`. Dispatched at 14:42 UTC on Ben's recorded go.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -115,6 +113,9 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, the planner: no retry in the queue command. A session that meets a refused
+  rename puts one line on #494; the second one builds it (issues/343
+  issuecomment-8095607580).
 - 2026-12-26, Ben by button here: PR #491 merged at `1f537f9` as `c1f8316` (pull/491
   issuecomment-8095556959).
 - 2026-12-26, Ben by button in the planner's chat: #474 is built (issues/474
