@@ -372,6 +372,16 @@ any project on the owner's list (or this project) is marked heavy, and
 names it. A dispatch without `-Heavy` is never held by a heavy builder,
 only by the floor.
 
+- **Only a builder at work holds.** A heavy builder whose rows all say
+  `status: idle` does not hold the slot, whatever their `state` says (a
+  builder that has ended its turn with its own command still running is
+  `busy`, so it holds). One row of the worktree with another status
+  holds, so does a row with no status, an unknown status, and a dispatch
+  still in its setup. The printed `heavy:` line names a heavy builder
+  passed over for this reason. After a review round such a builder may
+  run its heavy work again while another has the slot, and a program an
+  idle builder left open still counts only through the memory floor.
+
 - **Where the mark is kept.** A file `dispatch-mark` in the worktree's
   own admin folder, `<main checkout>\.git\worktrees\<id>\`, of four
   lines: `heavy=yes` or `no`, the name, and the process id and start
