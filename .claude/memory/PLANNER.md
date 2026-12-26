@@ -10,18 +10,20 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 17:53 UTC, after the briefs of the morning.
+Last state-back: 2026-12-26, 17:56 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 17:53 UTC, by session 1dee2b67-fa34-4d71-963f-dc8637719878 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
-clear: 0. **Managers:** all three were at work in fresh sessions at this session's start; none was reset by it. Look at
-their state files for a later prep.
-Sizes: this block 174 lines / 13860 bytes (budget 300 / 18,000).
-**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today only the lines that changed were checked.
+2026-12-26, 17:56 UTC, by session 1dee2b67-fa34-4d71-963f-dc8637719878 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear during the
+day. Compacts since the last clear: 0. **Managers:** all three are at work; none was reset by this session, and none had
+said that it is prepared. Look at their state files.
+Sizes: this block 179 lines / 14352 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
+project rules whole, this block; the queue file is outside).
+**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC. At this save the open PRs, the cards of the tickets under Next
+and the label `waits:planner` were read live.
 
 ### Next
 
@@ -30,14 +32,15 @@ Sizes: this block 174 lines / 13860 bytes (budget 300 / 18,000).
    (403, by #204). When he says that they are done: the trial by that comment's table, lines 1 to 7, with the script's own
    `main(argv, deps)` and a list of projects of its own, so his list stays alone. Then he merges the second trial pull request.
    Then step 3's briefs.
-2. **#295** (high): the brief is the body, in Ready, first in the general lane, with Ben's go (issuecomment-8099306492).
+2. **#295** (high): the brief is the body, with Ben's go in both chats (issuecomment-8099306492, issuecomment-8099397026). The builder's
+   whole list of 92 inputs is the last part of section P (issuecomment-8099531583), so the general manager can start it.
    **Left for the planner:** when its builder is green, the count at the PR's head against `main`, over the real calls in the
    transcripts: fewer than 20 newly refused, and the hook's time not up by more than a tenth. It runs in parts side by side.
    Post counts only. Read the private note on PR 384 before any public text.
 3. **PR #521,** the planner's text PR (a kind at filing, the builders' push form, tickets with detail in an advisory): it waits for
    the document review and Ben's merge word. Its worktree is on the branch `docs/kind-push-advisory`.
-4. **#382** (medium): the brief is the body, in Ready, with the docs manager. When its PR is green the planner reads it
-   against `main`: each version and each carried-over rule once.
+4. **#382** (medium): its builder is at work since about 17:50 UTC, under the docs manager. When its PR is green the planner
+   reads it against `main`: each version and each carried-over rule once.
 5. **#477** (low now): the brief is the body, in Ready for the general lane. After its merge and the pull, count one day's cut starts
    again and post the number there.
 6. **#472, the map:** left are which sessions have to be open, and whether a full machine slows the
@@ -48,8 +51,8 @@ Sizes: this block 174 lines / 13860 bytes (budget 300 / 18,000).
 7. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
 8. **#456, the inbox** (human-led): nothing before the count of 2027-01-04.
-9. **In Ready for the general lane, after #295:** #447 (its builder has a worktree), #517, #518, #477, all low. **For the owner-queue
-   lane:** #350 (its builder has a worktree); then #185, #344, #347, each body brought up to date when its turn comes.
+9. **In Ready for the general lane, after #295:** #517, #518, #477, all low. #447 is in PR #520. **For the owner-queue lane:** #350
+   is in PR #519; then #185, #344, #347: the planner brings each body up to date when its turn comes, #185 next.
    **#515** (the restore guide) is the planner's own PR in dotclaude, after #432.
 
 **Later, each with its trigger**
@@ -73,10 +76,11 @@ Sizes: this block 174 lines / 13860 bytes (budget 300 / 18,000).
 
 - **On Ben:** the Action "#191: make the trial repository, the App and its key" (`Session:`
   1dee2b67-fa34-4d71-963f-dc8637719878), in the Tools queue. A good result of its step 6 is the line "Stored the App's key and id".
-- **On the general manager:** the document review of PR #521 and its merge question; the dispatch of #295.
-- **On the docs manager:** the dispatch of #382; the talks with Ben (issues/487 issuecomment-8098287701, part 3), and the
-  closes of the other two projects. The planner's answers to it are in issues/487 issuecomment-8098570012.
-- **Running in the background of this chat:** one local run of `tests/test_drift_check.py`. No subagent.
+- **On the general manager:** the document review of PR #521 and its merge question; the start of #295; PR #520.
+- **On the owner-queue manager:** PR #519.
+- **On the docs manager:** the talks with Ben (issues/487 issuecomment-8098287701, part 3), and the closes of the other two
+  projects. The planner's answers to it are in issues/487 issuecomment-8098570012.
+- **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
 
@@ -185,7 +189,8 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   now (issues/382 issuecomment-8099299433).
 - 2026-12-26, the planner: a failed step of `reproof.py` prints all but the `(pass)` lines (issues/447 issuecomment-8099269263);
   the button of #350 takes the option that the open entry marks (issuecomment-8099269363); the catalog lists the plugins
-  written here, and two candidate rules of dynasty's are a no (issues/518 issuecomment-8099269434).
+  written here, and two candidate rules of dynasty's are a no (issues/518 issuecomment-8099269434); #477 is low, since its cause is
+  found; the baseball guide gets a part on catching up (issues/382 issuecomment-8099387227).
 
 ## Reference
 
