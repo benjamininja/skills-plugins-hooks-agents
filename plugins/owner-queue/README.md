@@ -522,7 +522,11 @@ another (#161, the planner's ruling).
 - **A failed send is tried again.** The message that says an answer, a
   comment or a done mark in the chat of the session that raised it is stored
   as sent before the prompt is submitted. If the submit fails, what that read
-  stored is put back, and only that, so the next read sends it once.
+  stored is put back, and only that, so the next read sends it once. The same
+  holds for the message Submit sends to the chat of the session that raised
+  the entries it wrote: if that send fails, the records it stored for those
+  entries are put back, and the next read says them. (An entry with no
+  `Session:` line has no record to put back.)
 - **The queue command never leaves half a file.** It writes a temporary file
   in the queue file's folder and renames it over the queue file. If the write
   or the rename fails, the old file stays whole, the temporary file is

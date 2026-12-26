@@ -1001,3 +1001,51 @@ test('#343: a prompt submit that fails leaves the answer, the comment and the do
   await ui.press({ key: 'refresh' })
   expect(w.sent).toHaveLength(1)
 })
+
+test('#343 F1 of PR #491: a Submit whose own send fails leaves what it wrote undelivered, and the next read sends each once', async ($, on) => {
+  const files = new Map([[OWN, THREE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+  await ui.press({ key: `row:${FIRE}` })
+  await ui.press({ key: `post:${FIRE}` })
+  await ui.input({ key: `text:${FIRE}`, text: 'check the login first' })
+  await ui.press({ key: `row:${TICK}` })
+  await ui.press({ key: `done:${TICK}` })
+
+  // The entries name this session: the Submit says them in its own chat, and
+  // that send is refused.
+  w.failSend = 1
+  await ui.press({ key: 'submit' })
+  for (let i = 0; i < 5; i++) await new Promise(done => setTimeout(done, 0))
+  expect(files.get(OWN)).toContain('- Answer: (b) Two-key merge | pane, ')
+  expect(w.sent).toHaveLength(0)
+
+  // The next read says all three, once.
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Who merges')
+  expect(w.sent[0]).toContain('(b) Two-key merge')
+  expect(w.sent[0]).toContain('check the login first')
+  expect(w.sent[0]).toContain('Tick me')
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+})
+
+test('#343 F1 of PR #491: a Submit whose own send works is not said again by the next read', async ($, on) => {
+  const files = new Map([[OWN, THREE]])
+  const w = world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `row:${WHO}` })
+  await ui.press({ key: `pick:${WHO}:b` })
+  await ui.press({ key: `row:${TICK}` })
+  await ui.press({ key: `done:${TICK}` })
+  await ui.press({ key: 'submit' })
+  expect(w.sent).toHaveLength(1)
+
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+})

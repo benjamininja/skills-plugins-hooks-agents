@@ -323,6 +323,56 @@ async function kept<T>($: EngineInterface, key: string, none: T): Promise<T> {
 
 let isDelivering = false
 
+/** What a run marked as said to this session before its send: a failed send takes it back. */
+type Said = {
+  noted: { place: string; line: string }[]
+  /** `was` is the line the place held before the run, if any. */
+  delivered: { place: string; line: string; was: string | undefined }[]
+  /** Done marks to be said again, in the order they were. */
+  done: string[]
+}
+
+/**
+ * A failed send puts back only what its run marked as said, so the next read
+ * sends it once: its own Note lines, its own delivered places and its done
+ * marks (#343). A read that fails writes nothing, so earlier marks are never
+ * wiped by an empty default.
+ */
+async function putBack($: EngineInterface, mine: string, back: Said): Promise<void> {
+  const read = async <T,>(key: string, none: T) =>
+    ((await $.store.get(key)) as T | undefined) ?? none
+  try {
+    if (back.noted.length > 0) {
+      const now = { ...(await read<OwnerNotes>(`noted:${mine}`, {})) }
+      for (const { place, line } of back.noted) {
+        const rest = [...(now[place] ?? [])]
+        const index = rest.lastIndexOf(line)
+        if (index >= 0) rest.splice(index, 1)
+        if (rest.length === 0) delete now[place]
+        else now[place] = rest
+      }
+      await $.store.set(`noted:${mine}`, now)
+    }
+    if (back.delivered.length > 0) {
+      const now = { ...(await read<OwnerAnswers>(`delivered:${mine}`, {})) }
+      for (const { place, line, was } of back.delivered) {
+        // A place that holds another line now was written by a later run.
+        if (now[place] !== line) continue
+        if (was === undefined) delete now[place]
+        else now[place] = was
+      }
+      await $.store.set(`delivered:${mine}`, now)
+    }
+    if (back.done.length > 0)
+      await $.store.set(`done:${mine}`, [
+        ...back.done,
+        ...(await read<string[]>(`done:${mine}`, [])),
+      ])
+  } catch {
+    // The store is gone too: nothing more can be put back.
+  }
+}
+
 /**
  * Message back: an entry that names this session and has gained an Answer
  * line or a Note line the pane wrote, or was marked done, in any session's
@@ -396,41 +446,17 @@ async function deliver(
         ...(fresh.length > 0 ? [`The owner commented: ${fresh.length}`] : []),
       ].join('; '),
     )
-    $.prompt.submit({ text, asUser: true }).catch(async () => {
-      // A failed submit puts back only what this run took, so the next read
-      // sends it: its own Note lines, its own delivered places, its done marks.
-      try {
-        if (fresh.length > 0) {
-          const now = { ...(await kept<OwnerNotes>($, `noted:${mine}`, {})) }
-          for (const { place, line } of fresh) {
-            const rest = [...(now[place] ?? [])]
-            const index = rest.lastIndexOf(line)
-            if (index >= 0) rest.splice(index, 1)
-            if (rest.length === 0) delete now[place]
-            else now[place] = rest
-          }
-          await $.store.set(`noted:${mine}`, now)
-        }
-        if (due.length > 0) {
-          const now = { ...(await kept<OwnerAnswers>($, `delivered:${mine}`, {})) }
-          for (const item of due) {
-            const place = at(item)
-            // A place that holds another line now was written by a later run.
-            if (now[place] !== answerOf(item)) continue
-            if (had[place] === undefined) delete now[place]
-            else now[place] = had[place]
-          }
-          await $.store.set(`delivered:${mine}`, now)
-        }
-        if (marked.length > 0)
-          await $.store.set(`done:${mine}`, [
-            ...marked,
-            ...(await kept<string[]>($, `done:${mine}`, [])),
-          ])
-      } catch {
-        // The store is gone too: nothing more can be put back.
-      }
-    })
+    $.prompt.submit({ text, asUser: true }).catch(() =>
+      putBack($, mine, {
+        noted: fresh,
+        delivered: due.map(item => ({
+          place: at(item),
+          line: answerOf(item) ?? '',
+          was: had[at(item)],
+        })),
+        done: marked,
+      }),
+    )
   } finally {
     isDelivering = false
   }
@@ -2223,6 +2249,8 @@ type Wrote = {
   why?: string
   /** The file was written, but a record after it was not; `why` says why. */
   isRecordLost?: boolean
+  /** What the write marked as said to this session; a failed send takes it back. */
+  own?: Said
 }
 
 /**
@@ -2347,6 +2375,8 @@ async function write1(
     count - said.answered.length - said.noted.length - said.done.length
   let isRecordLost: Wrote['isRecordLost']
   let lastWhy: string | undefined
+  // What this write marked as said to this session, for a failed send (#343).
+  const own: Said = { noted: [], delivered: [], done: [] }
   if (count > 0) {
     // The file is written; what staged for it is done even if a record after
     // it fails. This session's own marks go first, then the pane's shared
@@ -2363,26 +2393,35 @@ async function write1(
       for (const { item, line } of made.noted) {
         const place = at(item, file)
         noted[place] = [...(noted[place] ?? []), line]
-        if (mine !== undefined && sessionOf(item) === mine)
+        if (mine !== undefined && sessionOf(item) === mine) {
           told[place] = [...(told[place] ?? []), line]
+          own.noted.push({ place, line })
+        }
       }
       // This session's own Notes and entries are said by Submit, not carried.
       if (hasNotes && mine !== undefined) await $.store.set(`noted:${mine}`, told)
       const self = made.answered.filter(
         ({ item }) => mine !== undefined && sessionOf(item) === mine,
       )
-      if (mine !== undefined && self.length > 0)
+      if (mine !== undefined && self.length > 0) {
+        const had = await kept<OwnerAnswers>($, `delivered:${mine}`, {})
+        for (const { item, line } of self)
+          own.delivered.push({ place: at(item, file), line, was: had[at(item, file)] })
         await $.store.set(`delivered:${mine}`, {
-          ...(await kept<OwnerAnswers>($, `delivered:${mine}`, {})),
+          ...had,
           ...Object.fromEntries(
             self.map(({ item, line }) => [at(item, file), line]),
           ),
         })
+      }
       // The pane's own record of each Note: a reader finds the line it places.
       if (hasNotes) await $.store.set(NOTES, noted)
       // An item marked done has left the file: its raiser is told by the store.
       for (const item of made.done) {
         const to = sessionOf(item)
+        // An own done mark is stored nowhere: it is kept for a failed send.
+        if (to !== undefined && to === mine)
+          own.done.push(`${reference(item)}, marked done ${stamp}`)
         if (to === undefined || to === mine) continue
         await $.store.set(`done:${to}`, [
           ...(await kept<string[]>($, `done:${to}`, [])),
@@ -2422,6 +2461,7 @@ async function write1(
     tickedIds: made.done.map(idOf),
     isRecordLost,
     why: lastWhy,
+    own,
   }
 }
 
@@ -2514,6 +2554,8 @@ async function submitOnce($: EngineInterface): Promise<void> {
     failed: { files: 0, held: new Set<string>(), typed: new Set<string>(), reasons: [] as string[] },
   }
   const lostRecords: string[] = []
+  // What each write marked as said to this session, for a failed send.
+  const owns: Said[] = []
   // The pane keys of the entries this Submit answered or marked done, and of
   // the kept choices it did not write because another answer stands.
   const answeredKeys = new Set<string>()
@@ -2537,6 +2579,7 @@ async function submitOnce($: EngineInterface): Promise<void> {
       },
     )
     if (one.isRecordLost) lostRecords.push(one.why ?? 'unknown reason')
+    if (one.own !== undefined) owns.push(one.own)
     for (const id of one.answeredIds) answeredKeys.add(keys.get(`${file}|${id}`) ?? id)
     for (const id of one.tickedIds) tickedKeys.add(keys.get(`${file}|${id}`) ?? id)
     for (const id of one.skipped) skippedKeys.add(keys.get(`${file}|${id}`) ?? id)
@@ -2676,10 +2719,22 @@ async function submitOnce($: EngineInterface): Promise<void> {
       )
   }
   if (count - away > 0)
-    void $.prompt.submit({
-      text: report(said, stamp),
-      asUser: true,
-    })
+    // A failed send takes back what the writes marked as said (F1 of the
+    // review of PR #491), so the next read of the queue says it.
+    $.prompt
+      .submit({
+        text: report(said, stamp),
+        asUser: true,
+      })
+      .catch(() =>
+        mine === undefined
+          ? undefined
+          : putBack($, mine, {
+              noted: owns.flatMap(one => one.noted),
+              delivered: owns.flatMap(one => one.delivered),
+              done: owns.flatMap(one => one.done),
+            }),
+      )
 }
 
 /**
