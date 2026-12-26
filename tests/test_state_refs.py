@@ -262,6 +262,42 @@ def test_ref_reads_with_git_show(monkeypatch, capsys):
     assert ["git", "show", "origin/x:S.md"] in fake.calls
 
 
+@pytest.mark.parametrize("text", ["- issues/123", "Done. issues/123", "See issues/123",
+                                  "PR pull/123", "Done: issues/123", "* issues/123"])
+def test_f1_a_non_repo_word_before_issues_is_not_a_repo(text):
+    assert list(refs(text)) == [("own", "repo", 123)]
+
+
+def test_f1_an_unknown_plain_word_is_flagged_not_guessed(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "repo", 884): node("Issue", "OPEN", None, "Here")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "dynasty issues/884", fake)
+    line = [ln for ln in out.splitlines() if ln.startswith("#884")][0]
+    assert "dynasty" in line and "repo word" in line
+
+
+def test_f1_a_stop_word_is_not_flagged(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "repo", 5): node("Issue", "OPEN", None, "Here")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "see issues/5", fake)
+    assert "repo word" not in out
+
+
+def test_f2_slash_between_two_numbers():
+    assert sorted(k[2] for k in refs("#64/#65")) == [64, 65]
+
+
+def test_f7_a_number_too_large_is_not_found_and_not_asked(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "repo", 2): node("Issue", "OPEN", None, "Two")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "#2 #99999999999", fake)
+    assert rc == 0 and "Two" in out and "not found" in out
+    assert "99999999999" not in "".join(fake.queries)
+
+
+def test_f8_the_output_names_the_repository_of_bare_numbers(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "repo", 1): node("Issue", "OPEN", None, "One")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "#1", fake)
+    assert "own/repo" in out
+
+
 def test_dash_ref_is_refused(monkeypatch, capsys):
     fake = Fake()
     monkeypatch.setattr(sr, "run", fake)

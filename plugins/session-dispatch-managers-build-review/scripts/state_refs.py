@@ -29,12 +29,13 @@ import subprocess
 import sys
 
 BATCH = 100
+MAX_NUMBER = 2147483647  # GraphQL's Int; a larger number is `not found`, never asked
 TITLE_CUT = 60
 
 LINK = re.compile(r"https?://github\.com/([\w.-]+)/([\w.-]+)/(?:issues|pull)/(\d+)")
 OWNER_REPO_HASH = re.compile(r"(?<![\w./-])([\w.-]+)/([\w.-]+)#(\d+)\b")
 PATH = re.compile(r"(?<![\w/-])(?:([\w.-]+)\s)?(?:issues|pull)/(\d+)\b")
-BARE = re.compile(r"(?<![\w/&#])#(\d+)\b")
+BARE = re.compile(r"(?<![\w&#])#(\d+)\b")
 HEADING = re.compile(r"^#{1,6}\s+(.*)$")
 NAMED_SECTION = re.compile(r"\b(next|waiting)\b", re.I)
 FENCE = re.compile(r"^\s*(```|~~~)")
@@ -55,12 +56,30 @@ def _blank(line, m):
     return line[:m.start()] + " " * (m.end() - m.start()) + line[m.end():]
 
 
+STOP_WORDS = frozenset("""a an and also as at before by closed done fixed for from held in
+is issue issues merged next now of on open or per pr prs pull repo see then ticket tickets
+the to via waiting was with after""".split())
+
+
 def _repo_word_ok(word):
-    return bool(re.search(r"[A-Z\-_.]", word))
+    """A word can be a repository name only when it starts with a letter or digit, does
+    not end in punctuation, and holds an inner `-`, `_` or `.`, or is mixed case."""
+    if not re.fullmatch(r"[A-Za-z0-9][\w.-]*[A-Za-z0-9_]", word):
+        return False
+    if re.search(r"[-_.]", word):
+        return True
+    return bool(re.search(r"[A-Z]", word[1:]) and re.search(r"[a-z]", word))
 
 
-def extract_refs(text, owner, repo):
-    """{(owner, repo, number): [line numbers]} for every ticket the text names."""
+def _unsure_word(word):
+    """A plain word that is no stop word: it may be a repository this script cannot name."""
+    return bool(word) and word.isalpha() and word.lower() not in STOP_WORDS
+
+
+def extract_refs(text, owner, repo, notes=None):
+    """{(owner, repo, number): [line numbers]} for every ticket the text names. `notes`,
+    when given, gets {key: set of words} for a plain word that stood before `issues/n`
+    and was not read as a repository."""
     found = {}
     in_fence = False
     for no, line in enumerate(text.splitlines(), 1):
@@ -87,6 +106,8 @@ def extract_refs(text, owner, repo):
                 add(owner, word, m.group(2))
             else:
                 add(owner, repo, m.group(2))
+                if notes is not None and _unsure_word(word):
+                    notes.setdefault((owner, repo, int(m.group(2))), set()).add(word)
             line = _blank(line, m)
         for m in BARE.finditer(line):
             add(owner, repo, m.group(1))
@@ -127,7 +148,8 @@ def build_query(batch):
 
 def fetch(keys):
     """{(owner, repo, number): node or None}. Raises RuntimeError when gh fails."""
-    out = {}
+    out = {k: None for k in keys if k[2] > MAX_NUMBER}
+    keys = [k for k in keys if k[2] <= MAX_NUMBER]
     for start in range(0, len(keys), BATCH):
         batch = keys[start:start + BATCH]
         query, repos = build_query(batch)
@@ -161,10 +183,12 @@ def origin_repo():
     return (m.group(1), m.group(2)) if m else None
 
 
-def describe(key, node, lines, home):
+def describe(key, node, lines, home, words=()):
     o, r, n = key
     name = "#%d" % n if (o, r) == home else "%s/%s#%d" % (o, r, n)
     where = "lines " + ",".join(str(x) for x in lines)
+    if words:
+        where += "  (repo word %s read as this repo, unsure)" % ",".join(sorted(words))
     if node is None:
         return "%s not found  %s" % (name, where)
     state = node["state"].lower()
@@ -243,7 +267,8 @@ def main(argv=None):
         print("cannot tell the repository: give --repo owner/name", file=sys.stderr)
         return 2
 
-    found = extract_refs(text, *home)
+    notes = {}
+    found = extract_refs(text, home[0], home[1], notes)
     named = line_sections(text)
     keys = sorted(found)
     try:
@@ -256,8 +281,9 @@ def main(argv=None):
         in_named = any(named.get(x) for x in found[k])
         return (_rank(nodes.get(k), in_named), k[0], k[1], k[2])
 
+    print("bare numbers read in %s/%s" % home)
     for k in sorted(keys, key=order):
-        print(describe(k, nodes.get(k), found[k], home))
+        print(describe(k, nodes.get(k), found[k], home, notes.get(k, ())))
     print("%d tickets named" % len(keys))
     for line in sizes(text):
         print(line)
@@ -265,4 +291,9 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main())
