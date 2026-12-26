@@ -15,9 +15,12 @@ nothing, so a planner acts on it as it stands.
 
 1. **Stop starting.** From that word on: no new builder, no merge, no
    closeout pull. What a session has for another one goes on the ticket.
-   One message still goes up: the "prepared" line of the prep, step 5.
+   Three messages still go up: the "prepared" line of the prep, step 5; a
+   manager's second line, when a run that had to finish has ended, since
+   its reset waits for it; and a builder's line that it has saved.
 2. **Each planner tells its managers,** in one message each.
-3. **Builders** finish the step in hand and save as
+3. **Each manager tells its running builders,** in one message each. A
+   builder finishes the step in hand and saves as
    `references/builder.md` says. An idle builder that has pushed is not
    woken.
 4. **Each manager** reads the main branch's CI once and notes each
@@ -39,18 +42,19 @@ The owner clears each planner's chat and pastes its start line. That is
 the "Good morning", and nothing else has to be typed, unless a manager
 asks for its `session-dispatch` command.
 
-1. **The planner reads** its read list, and what moved on GitHub since
-   its save.
+1. **The planner reads** the files of its read list.
 2. **It resets each manager** that is prepared and has work, one after
    the other. Before each clear it looks for what reached that chat after
    its last push. The app's list of a chat's events does not show an
    unread message, so it also reads the tickets of that manager's
    builders for a report that came late. A manager that the owner has
    already started is left alone. One with no work stays closed.
-3. **It answers what waits for it** (`waits:planner`), before its own
-   Next list.
+3. **It runs the issue and PR lists** of its read list, reads what moved
+   since its save, and answers what waits for it (`waits:planner`),
+   before its own Next list.
 4. **It gives the owner a short brief:** what waits on the owner, in
    the order of what it sets free; what each lane does next; what was not reset,
    and why.
-5. **A manager that was reset** replaces its builders that have work left
+5. **Each manager,** reset or started by the owner, replaces its
+   builders that have work left
    (`references/reset.md`, "Builders").
