@@ -197,7 +197,11 @@ it does not see a branch deleted from a script, an alias or a terminal.
    `~/.claude/settings.json` (merge into the existing `PreToolUse` array if
    one is already there — don't overwrite other hooks or settings). The
    matcher is `Bash|PowerShell`: both tools pass the command as
-   `tool_input.command`.
+   `tool_input.command`. With the snippet's `timeout` of 120 and `onFailure`
+   of `block`, a command is refused when the hook can't judge it, and that
+   needs Claude Code 2.1.295 or later; if the hook's own file is broken,
+   every shell command is refused until it is mended from a terminal outside
+   Claude Code.
 3. No other dependencies: it works with the shell tools already present in
    Claude Code's Bash environment (`sed`, `awk`, `tr`, `grep`). Since #289
    a hook run starts few programs, and for a command in plain ASCII their
