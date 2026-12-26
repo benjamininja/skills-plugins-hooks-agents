@@ -34,16 +34,16 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:34 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 17:38 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` stands at `37965db` (PR #514). The tests of `7ded68c` (PR #510, this lane's) are green;
-those of `37965db` still ran, with every finished job green. Both checkouts stand at
-`5809699`; the pull is owed by the general manager, who was told.
+`main` and both checkouts stand at `14ca22c` (PR #513). The tests of `7ded68c` and `37965db`
+are green; those of `14ca22c` were queued. Worktrees by the closeout script: 1 merged and
+still there, 1 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
 
@@ -53,8 +53,7 @@ The order is the planner's of 2026-12-26 (#407's body).
    not dispatched. The ask is on the ticket, with `waits:planner` (issues/350
    issuecomment-8099122835). When the planner has moved it to Ready, it goes under the second
    trial of #300, with no go from Ben.
-2. **#234 and #512 are done** (PR #510). Left: once the general manager reports the pull, the
-   closeout of `t234-notes-heard` ("In flight").
+2. **#234 and #512 are done** and closed out (PR #510).
 3. **#185, #344, #347** follow, all in Backlog and none held now. What of each still holds in
    the code at `7ded68c` stands in the same comment on #350. #185's three questions are
    answered (issues/185 issuecomment-6885472513), and its brief starts from PR #470's filter.
@@ -64,17 +63,14 @@ The order is the planner's of 2026-12-26 (#407's body).
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the general manager: the pull of both checkouts after PR #510.
+- On the general manager: no merge here until its line that PR #516 has merged.
 - On the planner: #350's brief and its card in Ready (`waits:planner` on the ticket).
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- **`t234-notes-heard`**, #234 and #512, done, its PR merged; to be closed out after the pull:
-  session ce4d54b1-3209-488c-bed0-a60b8681d6cd (short id ce4d54b1), branch
-  `worktree-t234-notes-heard`. `claude stop`, the closeout script, then `claude rm`, and
-  `claude rm` for its first session too (c110f3e8, stopped).
+- No builder runs.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
