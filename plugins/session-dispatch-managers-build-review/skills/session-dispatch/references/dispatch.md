@@ -87,8 +87,11 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    printed on the same `memory:` line and decide nothing. A dry run
    prints the line and a `hold:` line, and refuses nothing on memory.
 10. With `-Heavy` (the brief's `Heavy: yes`), the heavy hold: it refuses
-    when a live builder of a listed project is marked heavy, and names
-    it. The mark is a file in the builder's worktree admin folder, which
+    when a live builder of a listed project is marked heavy and at work,
+    and names it. A heavy builder whose rows all say `status: idle` holds
+    nothing, whatever their `state` is; the script names it as passed
+    over. A row with another status or none, and a dispatch still in its
+    setup, hold. The mark is a file in the builder's worktree admin folder, which
     the script writes and git removes with the worktree. With
     `-OverrideReason <text>` (the owner's word, for that dispatch only)
     both holds print the figures, `override` and the reason, and let the
