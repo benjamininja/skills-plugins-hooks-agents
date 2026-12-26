@@ -516,7 +516,9 @@ let isClaiming = false
  * A start line a peer sent was not taken, because a session of the role runs
  * (F11 of #443): the role it names, to be said once with the next prompt.
  */
-let refused: { kind: Kind; branch?: string } | undefined
+let refused:
+  | { id: string; kind: Kind; branch?: string; why: 'running' | 'unread'; isKept: boolean }
+  | undefined
 
 /**
  * The last claim that went through: which role, and whether it finished,
@@ -878,14 +880,27 @@ async function claim(
     const now = await stamp($)
     const missed: string[] = []
     let all: SessionRecord[] = []
-    try {
-      all = await records($)
-    } catch {
-      missed.push('the session records')
+    let isFailed = false
+    // A sent start line takes a role only when it is known to be free, so a
+    // read that was cut, or failed, is tried again a few times over a short
+    // wait: a record read while its own session rewrites it passes (F1 of PR #483).
+    for (let tries = 0; tries < (isSent ? SENT_READS : 1); tries++) {
+      if (tries > 0) await new Promise(done => setTimeout(done, SENT_WAIT_MS))
+      isFailed = false
+      try {
+        all = await records($)
+      } catch {
+        all = []
+        isFailed = true
+      }
+      if (recordsRead) break
     }
+    if (isFailed) missed.push('the session records')
     // Whether the other sessions' records were read: when not, `all` is empty
     // and says nothing about them (#439).
     const isRead = recordsRead
+    // A sent line whose records cannot be read whole finds no role free.
+    if (isSent && !isRead) return refuse($, id, kind, named, 'unread')
     const isSame = (one: SessionRecord) =>
       one.id !== id &&
       one.kind === kind &&
@@ -930,13 +945,8 @@ async function claim(
 
         return seen === 'busy' || seen === 'idle'
       })
-    ) {
-      refused = { kind, branch }
-      const text = refusedLine(refused)
-      $.ui.toast(text)
-
-      return text
-    }
+    )
+      return refuse($, id, kind, branch, 'running')
     // A named claim leaves a record of its kind with no branch alone, and
     // says so (F3, the planner's ruling (a)): nobody named that record.
     const alone =
@@ -1017,9 +1027,38 @@ async function claim(
   }
 }
 
-/** The one line the session is sent when a start line a peer sent was not taken (F11 of #443). */
-function refusedLine(one: { kind: Kind; branch?: string }): string {
-  return `owner-queue: the start line sent to this session did not give it the ${one.kind} role (${branchWords(one.branch)}): another session holds that role and is running. To take the role over, type /owner role ${one.kind}${one.branch === undefined ? '' : ` ${one.branch}`}`
+/** How many times a sent start line reads the session records, and the wait between reads. */
+const SENT_READS = 3
+const SENT_WAIT_MS = 100
+
+/**
+ * The one line the session is sent when a start line a peer sent was not taken
+ * (F11 of #443): a session of the role runs, or the records could not be read
+ * whole, so the role is not known to be free (F1 of PR #483). A session that
+ * already holds a role says that it keeps it (F3 of PR #483).
+ */
+function refusedLine(one: NonNullable<typeof refused>): string {
+  const why =
+    one.why === 'unread'
+      ? 'the session records could not be read, so the role is not known to be free'
+      : 'another session holds that role and is running'
+
+  return `owner-queue: the start line sent to this session did not give it the ${one.kind} role (${branchWords(one.branch)}): ${why}.${one.isKept ? ' This session keeps its own role.' : ''} To take the role over, type /owner role ${one.kind}${one.branch === undefined ? '' : ` ${one.branch}`}`
+}
+
+/** A refused claim: nothing is written or moved; the toast and the one line say so. */
+function refuse(
+  $: EngineInterface,
+  id: string,
+  kind: Kind,
+  branch: string | undefined,
+  why: 'running' | 'unread',
+): string {
+  refused = { id, kind, branch, why, isKept: self?.id === id }
+  const text = refusedLine(refused)
+  $.ui.toast(text)
+
+  return text
 }
 
 /** The line the session is sent after a take-over that stopped (#345, #439). */
@@ -1067,7 +1106,7 @@ function roleLines(
       kind: unbranched.kind,
       text: `owner-queue: this claim left alone the ${unbranched.kind} ${unbranched.ids.length === 1 ? 'record' : 'records'} of ${unbranched.ids.join(', ')}, which ${unbranched.ids.length === 1 ? 'names' : 'name'} no state branch. ${unbranched.ids.length === 1 ? 'Its' : 'Their'} queue entries stay under that id until the queue's manager re-keys them: send the manager this session's id.`,
     })
-  if (refused !== undefined)
+  if (refused !== undefined && refused.id === id)
     lines.push({ key: 'refused', kind: refused.kind, branch: refused.branch, text: refusedLine(refused) })
   if (lost !== undefined)
     lines.push({
@@ -1133,7 +1172,11 @@ async function dueLines($: EngineInterface): Promise<string[]> {
   const due: string[] = []
   for (const { key, ...line } of known) {
     now[key] = line
-    if (was[key]?.text !== line.text) due.push(line.text)
+    if (was[key]?.text !== line.text) {
+      due.push(line.text)
+      // The refusal is said once, to the id it was made for.
+      if (key === 'refused') refused = undefined
+    }
   }
   for (const [key, old] of Object.entries(was)) {
     if (now[key] !== undefined || TAKEN_BACK[key] === undefined) continue

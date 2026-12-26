@@ -418,7 +418,14 @@ another (#161, the planner's ruling).
   <state branch>` command that takes the role. A typed start line, an agent
   role and `/owner role` are not asked, so the owner can still take a role
   from a running session. A refused line uses up the first prompt: a later
-  message does not claim.
+  message does not claim. A role whose session records cannot be read whole
+  is not known to be free: the mod reads them up to three times over a short
+  wait (a record read while its session rewrites it passes), and if they are
+  still not whole it refuses the sent line, with a line that says the records
+  could not be read. A session that already holds a role with no state branch
+  is not given a running holder's branch by a sent line either, and the line
+  says it keeps its own role. The refusal line is said once, to the session
+  it was made for.
 - **The store.** Three folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
   The plugin's `.gitignore` names all three, so they are never committed:

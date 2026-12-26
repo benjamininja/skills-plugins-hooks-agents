@@ -212,7 +212,13 @@ toast, and the line names the `/owner role <kind> <state branch>` command
 that takes the role. A typed start line, an agent role and `/owner role` are
 not asked and work as before, so a running holder can still be taken over
 by the owner's own word. A refused start line uses up the first prompt, as
-any other first prompt does: a later message does not claim.
+any other first prompt does: a later message does not claim. A role whose
+session records cannot be read whole is not known to be free: the mod reads
+them again up to three times over a short wait, and if they are still not
+whole it refuses the sent line, with a line of its own that says the records
+could not be read. A session that holds a role with no state branch is not
+given a running holder's branch by a sent line, and the line says it keeps its
+own role. The refusal is said once, to the session it was made for.
 
 **The app's own blocks.** The app puts blocks of its own in front of a first
 prompt: the note on linked sessions (`system-reminder`) and the view note

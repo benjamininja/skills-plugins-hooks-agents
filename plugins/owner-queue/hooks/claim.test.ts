@@ -40,7 +40,8 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   const ids = { now: 'old-1' }
   // A store key, or every key a pattern matches, that cannot be read; a path
   // part whose read, or whose write, is refused (a lock on Windows).
-  const faults: { key?: string; keys?: RegExp; read?: string; write?: string; list?: boolean } = {}
+  // `once` is a path part whose first read alone fails (a record read while its own session rewrites it).
+  const faults: { key?: string; keys?: RegExp; read?: string; once?: string; write?: string; list?: boolean } = {}
   const time = mock.clock(on, { now: NOW })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => {
@@ -89,6 +90,10 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
     if (faults.read !== undefined && slash(e.path).includes(faults.read)) throw new Error('EBUSY')
+    if (faults.once !== undefined && slash(e.path).includes(faults.once)) {
+      faults.once = undefined
+      throw new Error('EBUSY')
+    }
     const record = named(e.path, 'sessions')
     const line = named(e.path, 'start-lines')
     const text =
@@ -1235,6 +1240,113 @@ test('F11: /owner role while the holder runs still takes over', async ($, on) =>
   await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
   expect(w.record('cmd-1')?.kind).toBe('manager')
   expect(w.record('old-1')?.state).toBe('ended')
+})
+
+// F1 of PR #483: a role whose records cannot be read is not known to be free.
+const UNREAD: [string, (w: ReturnType<typeof world>) => void][] = [
+  ['a record that comes back cut', w => void w.records.set('old-1.json', '{"id": "old-1", "ro')],
+  ['a record whose read throws', w => void (w.faults.read = 'sessions/old-1.json')],
+  ['a folder that cannot be listed', w => void (w.faults.list = true)],
+]
+
+for (const [what, spoil] of UNREAD) {
+  test(`F1 of PR #483: with ${what}, a sent start line claims nothing, moves no entry, and the line says the records could not be read`, async ($, on) => {
+    const w = world(on, new Map([[OWN, queue('old-1')]]), { 'delivered:old-1': { x: 'given' } })
+    w.other('old-1', HOLDER)
+    spoil(w)
+    w.ids.now = 'peer-1'
+    await submitted($, FRAME(MANAGER))
+    expect(w.record('peer-1')).toBe(undefined)
+    expect(w.saved('peer-1')).toBe(0)
+    expect(w.files.get(OWN)).toBe(queue('old-1'))
+    expect(w.store.has('delivered:old-1')).toBe(true)
+    expect(w.store.has('delivered:peer-1')).toBe(false)
+    const said = await settled($, FRAME(MANAGER))
+    expect(said.split('\n')).toHaveLength(1)
+    expect(said).toContain('could not be read')
+    expect(said).toContain(`/owner role manager ${BRANCH}`)
+    expect(said).not.toContain('holds the manager role')
+    expect(said).not.toContain('is running')
+    expect(w.toasts.some(text => text.includes('could not be read'))).toBe(true)
+  })
+
+  test(`F1 of PR #483: with ${what}, a typed start line goes on as today`, async ($, on) => {
+    const typed = world(on, new Map([[OWN, queue('old-1')]]))
+    typed.other('old-1', HOLDER)
+    spoil(typed)
+    typed.ids.now = 'typed-1'
+    await say($, MANAGER)
+    expect(typed.record('typed-1')?.kind).toBe('manager')
+    expect(typed.record('typed-1')?.branch).toBe(BRANCH)
+  })
+}
+
+test('F1 of PR #483: a record that is cut once and whole at the next read is judged by what it says', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
+  w.faults.once = 'sessions/old-1.json'
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test('F1 of PR #483: a record that is cut once and whole at the next read, with the holder running, is refused as running', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', HOLDER)
+  w.faults.once = 'sessions/old-1.json'
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  const said = await settled($, FRAME(MANAGER))
+  expect(said).toContain('another session holds that role and is running')
+  expect(said).not.toContain('could not be read')
+})
+
+test('F1 of PR #483: /owner role with unreadable records still claims', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', HOLDER)
+  w.faults.list = true
+  w.ids.now = 'cmd-1'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.record('cmd-1')?.kind).toBe('manager')
+})
+
+test('F2 of PR #483: the refusal line is said once, not again after a compact, and not to another id', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', HOLDER)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(await settled($, FRAME(MANAGER))).toContain('/owner role manager')
+  await $.classic.SessionStart({ source: 'compact', session_id: 'peer-1' })
+  w.other('old-1', { state: 'closed' })
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+
+test('F2 of PR #483: a refusal not yet told is not told to the id a clear gives the chat', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', HOLDER)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  w.ids.now = 'peer-2'
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+
+test('F3 of PR #483: an agent role with no state branch is not given a running holder\'s branch by a sent line, and the line says it keeps its role', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('holder-1')]]))
+  w.ids.now = 'agent-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'agent-1', agent_type: 'tools-central-builder-manager' })
+  await say($, 'What is open today?')
+  expect(w.record('agent-1')?.kind).toBe('manager')
+  expect(w.record('agent-1')?.branch).toBe(undefined)
+  w.other('holder-1', HOLDER)
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('agent-1')?.branch).toBe(undefined)
+  expect(w.record('holder-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('holder-1'))
+  const said = await settled($, FRAME(MANAGER))
+  expect(said).toContain('keeps its own role')
+  expect(said).toContain(`/owner role manager ${BRANCH}`)
 })
 
 test('#443: a start line typed as the first prompt claims once, and the later events add no claim', async ($, on) => {
