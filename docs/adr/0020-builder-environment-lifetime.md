@@ -1,6 +1,6 @@
 # A builder's environment: light at dispatch, removed at closeout by one script
 
-- Status: accepted
+- Status: accepted, revised (Revision 1, 2026-12-26: what the script unlocks and deletes)
 - Date: 2026-11-23
 - Scope: `plugins/session-dispatch-managers-build-review/` (`scripts/closeout.py`,
   the Closeout text of `session-dispatch`'s `SKILL.md` and
@@ -122,7 +122,7 @@ Ben's, by button:
     config cannot hide an untracked file or a submodule change. Ignored files leave with the
     worktree;
   - it is not locked. The refusal prints the lock's reason, and the
-    script never unlocks;
+    script never unlocks (changed: Revision 1);
   - its HEAD can be read. A record whose HEAD git cannot read (forty
     zeros in `git worktree list --porcelain`) is `no readable HEAD`, is
     never judged by its branch name, and is repaired outside the script;
@@ -203,8 +203,8 @@ Ben's, by button:
   lines that hold no content. A branch is deleted only after its
   worktree is gone, on the same merged test, and only if no worktree has
   it checked out. Other branches of the builder are named with
-  `--branch`. The script never pushes, prunes or deletes a remote ref,
-  and it deletes no file itself.
+  `--branch`. The script never pushes, prunes or deletes a remote ref
+  (changed: Revision 1), and it deletes no file itself.
 - **Refusals go to the owner as one list.** The script ends with
   `refused, for the owner queue:` and each refused worktree with its
   reason. The manager sends it to the queue as one entry.
@@ -294,3 +294,18 @@ each removal; it does not lift that line.
     cause.
   - The first live run will show how many unknowns the no-fetch rule
     leaves.
+
+## Revision 1 (2026-12-26): what the script unlocks and deletes
+
+The script has changed since this record was written, and two lines above
+no longer held. No decision is new here.
+
+- **A lock:** since #360 (PR #375) it releases one kind, the stale lock of a
+  session that has ended. It releases no other.
+- **Loose branches:** since #378 (PR #381) `--branches` deletes local
+  branches of merged PRs that no worktree holds.
+- **Origin:** since #389 (PR #424) the same sweep deletes merged PRs'
+  branches on origin with `git push origin --delete`. It pushes nothing else.
+
+The conditions for each are in `references/dispatch.md` of
+`session-dispatch`, "The closeout script".

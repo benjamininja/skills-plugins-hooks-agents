@@ -26,6 +26,12 @@ All of these hold, or there is no dispatch:
 - the owner has said, in this session, that this work is to be
   dispatched now. A stage in the project rules file says what may be
   dispatched and in what order; it is not, alone, the word to start.
+  When the owner is not in the manager's chat, the go is asked as a queue
+  Decision that names the manager on its `Session:` line, and the pane's
+  answer is the go. A go has no end date, and one that stands on its ticket in
+  the owner's words outlasts the manager's clear or reset. It ends when
+  what the owner would see, or the done condition, changes; then it is
+  asked again.
   A fresh builder in place of one that ended at its save at 300K, or when
   the owner ended the day, needs no new word: the go on its ticket holds,
   unless the ticket has been held since (`references/dispatch.md`,
@@ -92,7 +98,8 @@ Read `references/dispatch.md` before the first dispatch of a session.
    with `-Apply`.
 3. Watch by events, not by polling. A follow-up (`stop`, then
    `--resume`) is only for a builder this session dispatched, on the
-   same ticket.
+   same ticket. An idle builder may be waiting for its security review's
+   report: its last lines are read before a follow-up.
 
 A refusal by the script is not worked around. It is fixed at its cause
 or parked.
@@ -139,5 +146,6 @@ one step with no separate word from the owner, the manager runs
 with `--apply`. The script alone removes the worktree and deletes the
 branch, and only when they hold nothing unmerged or uncommitted.
 Anything it refuses is listed for the owner and left where it is.
-Nothing else is deleted: not another session's branch or worktree, a
+The branch sweep (`--branches`) takes merged branches of the owner's own
+pull requests. Nothing else is deleted: not another session's branch or worktree, a
 `state/` branch or its worktree, and nothing the owner has not named.
