@@ -34,8 +34,9 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 13:54 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
-**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
+2026-12-26, 14:20 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
+**tools-owner-queue-manager**. **Prepared** for a
+reset or a clear, at about 290K tokens; no background command runs. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
 **Role in the mod:** held, given by the planner's sent start line (issues/443
@@ -53,11 +54,12 @@ The order is the one in #407's body, as the planner wrote it on 2026-12-26.
    planner, a manager whose process started after 13:28 UTC
    today has its role. Next action
    then: post it on #443 and close the ticket.
-2. **#343** (medium, on Ben's go, issues/343 issuecomment-8094679048): the builder runs (In
-   flight). Next action, when its PR is green by its own check: the code review (two passes
-   from 600 lines), hygiene, `tools/reproof.py`, then Ben's merge word by button.
+2. **#343, PR #491** at `7593c04` (447 lines, so one review pass; CI passes there, read at
+   14:20 UTC). Next action: the code review at high effort, hygiene, `tools/reproof.py`,
+   then Ben's merge word by button. The merge does not wait for the rename probe.
 3. **After that merge:** one line to the general manager, which alone pulls and sweeps
-   (`references/lanes.md`); then this manager closes out its own builder.
+   (`references/lanes.md`); then this manager closes out its own builder, but
+   only once the probe under Waiting has run: its script lies in that builder's folder.
 4. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
    issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
 5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
@@ -71,14 +73,19 @@ The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
 ### Waiting
 
-- On Ben: no queue entry of this session, and no question open.
+- On Ben: the Action "Run the rename probe for the queue command (#343)", `Session:`
+  f683b4d2-b902-4b82-ba8d-3d6b7feb7e67. Sent to the general manager for the queue at about
+  14:21 UTC; look that it stands there. When it is ticked: read `rename-probe.txt` beside
+  the script, post it on #343, and ask the planner whether a retry is needed (issues/343
+  issuecomment-8095175952).
 - On the planner: the order of item 7; a tier for #485 (the general manager's files).
 
 ### In flight
 
 - **`t343-answer-guards`**, #343, medium, session
   d712c664-4c69-433b-afcf-3588547d7047, branch `worktree-t343-answer-guards`, base
-  `d899988`, `venv: no`, not heavy, no profile. No PR yet. It alone writes `register.tsx`.
+  `d899988`, `venv: no`, not heavy, no profile. PR #491. It has ended its
+  turn and waits. It alone writes `register.tsx`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
