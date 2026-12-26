@@ -34,24 +34,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:33 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
-**tools-owner-queue-manager**. **Prepared** for a clear at the 300K alarm; no background
-command and no subagent runs. One builder runs ("In flight"). Compacts since the last clear:
-0. The session stands in its state worktree, not in the main checkout.
+2026-12-26, 18:35 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+**tools-owner-queue-manager**. **Prepared** for the morning's reset, past the 300K alarm, at
+Ben's soft end of day (issues/427 issuecomment-8100272320): no new builder, work in hand
+finishes. No background command and no subagent runs. One builder runs ("In flight").
+Compacts since the last clear: 0. The session stands in its state worktree.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
+**Accuracy pass:** made at this save, with `state_refs.py` and one read of each open item. Not
+checked: whether the live checks under "Reads and checks due" have been seen since.
 
-`main` and the main checkout stand at `b91f3d2` (PR #524, the general manager's); its tests
-still ran at this save.
-Sizes: the Current block has 148 lines, 8747 bytes (budget 300 / 18,000); the read list about 35151 bytes.
+`main` stands at `49691ad` (PR #521, the general manager's); its tests still ran. The pull of
+both checkouts to it is the general manager's. It changes `session-rules` (`builder.md`,
+`ticket.md`) and `PROJECT-RULES.md`: read them new in the morning.
+Sizes: the Current block has 155 lines, 9305 bytes (budget 300 / 18,000); the read list about
+36161 bytes.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** (low: names only, no entry ids) is with its second builder ("In flight"). When it
-   reports its PR green: the re-proof, the code review, and Ben's
-   merge word by button.
+1. **#185** (low: names only, no entry ids) is with its builder ("In flight"). First look in the
+   morning: its PR and its ticket. PR green: the re-proof, the code review, Ben's merge word
+   by button. No PR yet: a fresh builder on the same branch, on the same go.
 2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
    closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
    setting to paste. Ben chooses the names; #185's body has the form.
@@ -65,8 +70,8 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the general manager: its line that PR #521 is through. **No merge here before it,** and
-  before `main` is green on the newest commit.
+- On the general manager: its line that both checkouts are pulled to `49691ad`. No merge here
+  before `main` is green on its newest commit.
 - On the planner, holding nothing: a tier and a place for #527 (this manager's advice: before
   #344).
 
@@ -75,8 +80,8 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 - **`t185-queue-names`**, #185, tier low, no profile, the second builder on that branch, from
   `7a2427e`: session 4604775b-9beb-4cc7-9150-cec9a403a782 (short id 4604775b), branch
   `worktree-t185-queue-names`. The first (3c67a1cc) is stopped: `claude rm` for both at the
-  closeout. At `4b6702c` the plugin test passes, 389 of 389, run by this manager; the builder
-  was told and goes on to the security review and the PR. **Ben let this
+  closeout. **Head `4b6702c`:** the plugin test passes, 389 of 389, run by this manager. The
+  builder goes on to the security review and its PR tonight, then ends its turn. **Ben let this
   manager run the plugin test and send the failing lines, for #185 only:** a clean export of
   the pushed branch, then the output without its `(pass)` lines.
 
