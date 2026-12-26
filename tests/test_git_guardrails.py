@@ -1661,6 +1661,14 @@ def test_a_branch_name_with_an_accent_is_judged_as_before(locale, utf8_locale, t
     assert run_bytes(shell_payload(b"git push"), main_repo, locale).returncode == 2
 
 
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+def test_a_project_folder_with_an_accent_is_judged_as_before(locale, utf8_locale, tmp_path):
+    main_repo = make_repo(tmp_path / "caf\u00e9-main", "main")
+    assert run_bytes(shell_payload(b"git push"), main_repo, locale).returncode == 2
+    feature_repo = make_repo(tmp_path / "caf\u00e9-feature", "my-feature")
+    assert run_bytes(shell_payload(b"git push"), feature_repo, locale).returncode == 0
+
+
 # --- #461: F14, the mapping of `grep -n`'s line numbers back to readings ------
 # Readings with a byte above 127 are asked of one `grep -n`; the number of each
 # line it prints is mapped back to the reading's place among all readings.
