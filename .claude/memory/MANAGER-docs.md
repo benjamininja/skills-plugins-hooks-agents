@@ -32,23 +32,23 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:00 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
-start. **Prepared for its clear,** at about 303,000 tokens. Compacts since the last clear: 0.
+2026-12-26, 18:02 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
+start. **Prepared for its clear,** at about 322,000 tokens. Compacts since the last clear: 0.
 This block: 104 lines, about 6700 bytes.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-At this save one subagent still ran: the document review of PR #522. Its result goes on the PR.
+No subagent and no run of this session is left.
 
 ### Next
 
 1. **PR #522 (#382, the baseball guide), head `1e5c92a`.** In this order:
-   - the document review (`tools-code-review`, low effort, P10 and P2 only): its findings stand in a
-     comment on the PR. If none is there, start it again with a fresh packet;
-   - the Tools planner's read, asked in pull/522 issuecomment-8099612295 with `waits:planner`;
-   - fixes, if any, go to the builder in one message, with one advisory of this manager: step 2 of
-     "Catching up" says "owner merges", but a manager merges on the owner's word. The line on
-     `project-memory-template` can say that `1fe3df5` was read again on 2026-12-26;
-   - re-proof at the head. One `.md` file under `docs/`, so it merges on Green with no further word
+   - the document review is done: no blocking finding, 13 advisories
+     (pull/522 issuecomment-8099663989);
+   - the Tools planner's read, asked in issuecomment-8099612295 with `waits:planner`;
+   - then one message to the builder: fix all 13 and what the planner adds, and say that `1fe3df5` was
+     read again on 2026-12-26. The page may hold 420 lines and has 419. The PR body's table changes too.
+     For F4 the form of step 8 is the one to use;
+   - re-proof at the new head. One `.md` file under `docs/`, so it merges on Green with no further word
      (`PROJECT-RULES.md`, "Merging on Green"). One line to the other two managers before and after;
    - closeout after the general manager's pull, then Ben gets the link for SpunkyLlama:
      https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
@@ -78,7 +78,7 @@ At this save one subagent still ran: the document review of PR #522. Its result 
 
 - `t382-baseball-guide` (short id 3fb718a4), #382, medium, branch `worktree-t382-baseball-guide`. Its
   work is done and it is idle; it stays until PR #522 is merged, for fixes.
-- PR #522, head `1e5c92a`: green and `CLEAN`; waits for the review's result and the planner's read.
+- PR #522, head `1e5c92a`: green and `CLEAN`; waits for the planner's read, then the builder's fixes.
 
 ### Peers
 
