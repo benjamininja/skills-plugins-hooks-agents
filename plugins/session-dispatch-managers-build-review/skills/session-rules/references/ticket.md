@@ -56,12 +56,13 @@ asks of a session:
   | It waits for | Mark |
   |---|---|
   | another ticket | a "blocked by" link to it |
-  | the owner's decision, a date, a later day | `held`, and a `Held:` line under the `Tier:` line that says what ends it |
-  | a person who leads it: a talk, a decision, a step by hand | `human-led`, with `tier:none`; the Assignee says who. Nobody assigned: any developer of the project may take it |
+  | a decision that is made elsewhere, a date, a later day | `held`, and a `Held:` line under the `Tier:` line that says what ends it |
+  | a person who leads it: the ticket itself is the talk, the decision or the step by hand | `human-led`, with `tier:none`; the Assignee says who. Nobody assigned: any developer of the project may take it |
   | an answer from a session or a person | `waits:<who>`, set by whoever waits, taken off by whoever answers |
   | its turn on a shared file | none: the order of the cards is the order (with no board: `held`) |
 
-- **A session assigns a person only on that person's own word.** A map, a
+- **A session assigns a person only on that person's own word,** also where
+  a skill such as `wayfinder` claims a ticket by assigning it. A map, a
   record and work a planner writes itself get no `human-led`.
 - Only the planner or the owner sets or lifts `held`. If the label and the
   line disagree, the ticket counts as held.
