@@ -18,7 +18,7 @@ reset by the planner; after any other clear he types it again.
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
 PRs, the running builders and `main` were read on GitHub.
 
-Sizes of this block: 150 lines and 7957 bytes (budget 300 / 18,000).
+Sizes of this block: 153 lines and 8127 bytes (budget 300 / 18,000).
 
 `origin/main` and the main checkout are at `ee86f8a` (PR #479, merged by
 tools-owner-queue-manager, who pulls). CI on `main` was still running there: read
@@ -43,12 +43,14 @@ rule text comes with #401).
    script on this file, hygiene, the ruling table, the re-proof and Ben's word. Then
    the pull and the closeout of `t471-state-refs`.
 3. **PR #476** (the planner's rule text, #427) after PR #478: the document review is
-   over, four advisories (pull/476 issuecomment-8093039827). Tell the planner that
-   #478 has merged; it takes `main` in, and Ben's word is asked at that head.
+   over (pull/476 issuecomment-8093039827) and its four points are taken at `a4a984e`
+   (issuecomment-8093073113): read that change. Tell the planner that #478 has
+   merged; it takes `main` in, and Ben's word is asked at that head.
 4. **PR #480** (the planner's rule text, #401) at `2afe615`: its one document review
    is not started. Then Ben's word.
-5. **PR of #460** (low, under the trial of #300) when its builder reports: review
-   (full, low), hygiene, re-proof, Ben's word (a hook).
+5. **PR #481** (#460, low, under the trial of #300) at `814fcb9`, open since this
+   save, CI running: review (full, low), hygiene, re-proof, Ben's word (a hook).
+   Its version line meets those of #478 and #476.
 6. **PR of #464** (medium, #461 rides along) when its builder reports: review (full,
    high; two passes at 600 lines or more), the hook tests run by the manager, and
    Ben's word. No detail of the gap goes on GitHub: only what the code does now.
@@ -86,15 +88,16 @@ rule text comes with #401).
 - **t471-state-refs,** #471, PR #478, session 977ae633-9c52-4c9e-bf3d-894224ca20e1:
   done with round one, idle, kept until the merge.
 - **t460-alarm-text,** #460, session 5d0c583f-007e-4d91-bb77-5fbf989b3044: running;
-  its plan is on the ticket, no commit on GitHub yet.
+  PR #481 is open at `814fcb9`.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #475: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463 and #468, all merged, and
-#471 and #460, which run. **Two count as gone wrong,** each for a blocking finding upheld: #436
-(issues/436 issuecomment-8044048832) and #463 (pull/465 issuecomment-8069214486).
+#471 and #460, which run. **Three count as gone wrong,** each for a blocking finding upheld: #436
+(issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486) and
+#471 (pull/478 issuecomment-8093194864).
 The first trial's count: issues/300 issuecomment-7914307505.
 
 ### Peers
