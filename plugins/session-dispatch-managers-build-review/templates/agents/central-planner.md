@@ -42,6 +42,7 @@ compact:
 
 - before you reset a manager: `reset.md`;
 - before you propose to open or end a second manager: `lanes.md`;
+- in your first turn of the morning, and when the owner's day ends: `day.md`;
 - before you write or change a ticket or a brief, or set a tier:
   `ticket.md`;
 - before you open a PR of your own, answer a review's findings or rule on

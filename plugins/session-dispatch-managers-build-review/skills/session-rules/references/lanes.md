@@ -3,8 +3,7 @@
 Read this only where the project's rules file has a **lane table**, or
 when a planner thinks a second manager would help. A project with no
 lane table has one builder manager, and nothing below applies to it.
-The decision, and what was passed over, is ADR-0023 of the central
-repository.
+The decision is ADR-0023 of the central repository.
 
 ## The resting state
 
@@ -15,8 +14,7 @@ into the general one when the reason is gone.
 - **A lane** is a set of files and tickets that one manager holds. The
   lane's label, `lane:<name>`, decides who takes a ticket.
 - **A lane template** is one row of the table below: a kind of lane
-  this system has met. ("Profile" is another thing: a builder's
-  permission set.)
+  this system has met.
 - **There is one manager role.** Every lane runs on the same role text.
   Only the row in the lane table differs, so a new lane needs no new
   role file, skill or reviewer.
@@ -55,8 +53,7 @@ manager.
 - **Count ready tickets by the files each one names,** not by topic.
 - **For a build lane, test the first row before the count.** A build
   lane also needs at least three of its parent's tickets to have a
-  brief. A large feature whose tickets all change one file is one
-  builder at a time, not a lane.
+  brief.
 - Where one stream's test reads the other's files and the owner still
   wants two lanes, the lane table names that read, and a PR that changes
   those files runs that test.
@@ -76,8 +73,7 @@ the planner shows:
    prints it in GB. Below the floor the question is not asked. The
    floor is a first setting, until tools #379 has measured it;
 4. the cost: a manager has about 85,000 to 95,000 tokens in context at
-   its first reply, and pays a start-up again at every clear. One that
-   sits idle uses no tokens until it gets a message.
+   its first reply, and pays a start-up again at every clear.
 
 On the owner's yes, in this order:
 
@@ -93,8 +89,8 @@ On the owner's yes, in this order:
 ## The rules while a lane is open
 
 **The lane table** stands in the project's rules file. Its columns:
-lane, session name, folders, state branch and file, builder prefix,
-label. The general manager holds every label with no manager of its own.
+lane, session name, folders, state branch and file, builder prefix if the
+project uses one, label. The general manager holds every label with no manager of its own.
 A lane's manager has the same role file as the general one. Its start
 line adds "for the lane `<name>` only" and names its own state branch.
 
@@ -122,13 +118,14 @@ line adds "for the lane `<name>` only" and names its own state branch.
   manager waits. For a generated file or a version line, the second PR to
   merge takes the main branch in instead.
 - **In no lane:** rules, role files, state files and decision records.
-  A ticket on one of these carries the general label. One exception: a
+  A ticket on one of these belongs to the general lane. One exception: a
   decision record that a ticket's brief names.
 
 **Shared steps** belong to one manager, the general one unless the lane
 table names another: pulls of a main checkout, branch sweeps, the order
-of migrations. After a merge that needs a pull, a lane's manager sends
-that one a line. Each manager closes out only the builders it dispatched.
+of migrations. A lane's manager runs none of them, whatever a closeout step
+says: after a merge it sends that one a line, and once the pull is
+reported it closes out the builders it dispatched, and no others.
 
 **The owner's queue** has the one writer that `references/parking.md`
 names, the general manager here, unless the project's rules file names
@@ -143,13 +140,14 @@ starts with its lane, for example "App manager:".
 
 ## Merging while two or more managers run
 
-That is as long as the lane table has a row beside the general one.
+That is while a second manager is at work. One that runs per wave counts
+only during its wave. **One merge at a time:** a manager tells the others
+in one line before its merge and after it, and reads the main branch's
+newest commit again right before it.
 
 **Where tests run on each push to the main branch:** no manager merges
 until the tests on its newest commit have finished green. Only the fix or the
-revert of a red main branch goes before that. This is the one case in
-which the read of the main branch is a wait (`references/merge.md`,
-merge point 3).
+revert of a red main branch goes before that. (`references/merge.md`, merge point 3.)
 
 **Where no test runs on a push to the main branch** (a run at night does
 not count), there is nothing to wait for. Before a merge the manager reads what reached the main branch since the
@@ -163,8 +161,7 @@ commit its re-proof ran against:
 
 This leaves the merged tree untested when no file meets, so such a
 project keeps an open ticket for CI. The read ends when CI runs on each
-push to its main branch. Each project owns its own checks: nothing is shared between
-projects until two of them need the identical check.
+push to its main branch.
 
 ## Folding a lane back
 
@@ -182,12 +179,12 @@ worktree or session that nobody holds) is left:
 
 1. The manager pushes its state a last time. It has no builder alive or
    parked, no open PR and no open queue entry.
-2. The planner moves the lane's open tickets to the general label.
+2. The planner moves the lane's open tickets to the general lane.
 3. The planner sends the general manager the state file's open items,
    and the general manager puts them in its own state file.
 4. The lane's state PR merges, on the owner's word as for any state PR.
-5. The lane's state branch and its worktree go only when the owner names
-   them; the general manager then removes them.
+5. The lane's state branch and its worktree stay, unless the owner names
+   them to the general manager in that manager's own chat.
 6. The planner takes the row out of the lane table in its next text PR,
    and archives the session on the owner's yes.
 
@@ -195,5 +192,4 @@ worktree or session that nobody holds) is left:
 
 The planner keeps **one board** in its state file: per lane, what is in
 flight, what is next and what is held, with the reason. It brings the
-board to each check-in. A lane with nothing moving is the sign to ask
-whether it folds back.
+board to each check-in.

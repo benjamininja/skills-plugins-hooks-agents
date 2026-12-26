@@ -34,7 +34,9 @@ its own:
 
 **In a lane** (the project rules file has a lane table) both lines say
 "for the lane `<lane>` only" after the repository's name, and name the
-lane's own state branch.
+lane's own state branch. A lane's manager reads its own state file in place
+of the one named below. The queue file and the pulls are the general
+manager's: it sends that one the ready entry, and one line after a merge.
 
 ## Read list, after a clear or a new start
 
@@ -65,6 +67,7 @@ it right before the step, if you have not read it since your last clear or
 compact:
 
 - in your first turn after a reset: `reset.md`;
+- when the owner's day ends: `day.md`;
 - before a dispatch: `ticket.md`;
 - before a dispatch, a merge or a closeout where the project rules file has a
   lane table: `lanes.md`;

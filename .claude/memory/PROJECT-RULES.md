@@ -36,13 +36,14 @@ closeout pulls and writes this repository's owner queue
 ADR-0016). An entry whose ticket is in this repository goes there. A builder
 parks by messaging the manager that dispatched it, never by writing a queue.
 
-**The lane table** (`session-rules`, `references/lanes.md`). Both managers run
-on that one role file, and the second lane ends with its parent ticket, #407.
+**The lane table** (`session-rules`, `references/lanes.md`). Every manager
+runs on that one role file. The owner-queue lane ends with its parent, #407.
 
 | Lane | Session name | Folders | State branch and file | Label |
 |---|---|---|---|---|
 | general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | none |
 | owner-queue | tools-owner-queue-manager | `plugins/owner-queue/` and its tests | `state/tools-owner-queue-manager`, `MANAGER-owner-queue.md` | `lane:owner-queue` |
+| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, and the upkeep of milestones, labels and board 4 | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
 
 The interpreter for the proofs in this file is this repository's own `.venv`
 in the main checkout, which the owner makes. `.claude/dispatch.json` is the
@@ -116,7 +117,7 @@ ADR or a brief is read when a step needs it.
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:
 
-- before it resets a manager: `references/reset.md`;
+- before a reset: `references/reset.md`; each morning and evening: `references/day.md`;
 - before it writes or changes a ticket or a brief, or sets a tier:
   `references/ticket.md`, and here "Before a dispatch" for a hold, and "Green
   means all of" and "The table of checks" for the proof and the `venv:` line;
@@ -282,7 +283,7 @@ on Green and records on #187 that the three names are there.
 **Before each merge** the manager reads `main`'s last finished run. A red run
 stops every merge but the fix or the revert, and the owner and the planner
 are told the same turn. Two PRs that are each green can be red together, and
-only a run on `main` shows it. **While the lane table has two rows, the merge
+only a run on `main` shows it. **While a second manager is at work, the merge
 waits** until the checks on `main`'s newest commit are green (`lanes.md`).
 
 **After each merge** the manager reads CI on `main`'s new commit. A red check
@@ -316,5 +317,4 @@ from these two, so they stay at the same commit:
 These pulls change the rules of every session on the machine, the dynasty
 project's included. Before a pull that brings in a change to `session-rules`,
 `session-dispatch`, a role file, a hook or the owner-queue mod, the manager
-tells the other project's manager and both planners, and sends both heads
-afterwards.
+tells the other managers and both planners, and sends both heads afterwards.

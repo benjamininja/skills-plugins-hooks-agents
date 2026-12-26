@@ -105,6 +105,7 @@ it right before the step, if you have not read it since your last clear or
 compact:
 
 - in your first turn after a reset: `reset.md`;
+- when the owner's day ends: `day.md`;
 - before a dispatch: `ticket.md`, and "Before a dispatch" of
   `PROJECT-RULES.md`;
 - before a dispatch, a merge or a closeout, while the lane table has two
@@ -183,9 +184,9 @@ Tickets come from the Tools planner, the owner-queue mod's included
 - A re-proof's result is posted on its PR as soon as it ends, so a
   clear or a restart does not lose it.
 - A builder is dispatched only from a main checkout that is level with
-  `origin/main`. If it is behind, a closeout pull is owed: run the
-  closeout pulls of `PROJECT-RULES.md` first. If they park, there is no
-  dispatch.
+  `origin/main`. If it is behind, a closeout pull is owed: the
+  general manager runs the closeout pulls of `PROJECT-RULES.md` first, and a
+  lane's manager asks it to. If they park, there is no dispatch.
 
 ## What crosses to the other manager
 
@@ -196,7 +197,8 @@ own repository, its own main checkout and its own queue file.
   hooks load from the main checkout and plugins from the live clone, for
   the dynasty sessions too. Before a closeout pull that changes
   `session-rules`, `session-dispatch`, a role file, a hook or the
-  owner-queue mod, tell the other manager and both planners; afterwards
+  owner-queue mod, tell the other manager, this repository's other
+  managers and both planners; afterwards
   send both heads. This notice waits for no answer.
 - **An entry in the wrong queue** is re-raised by the manager whose
   queue it belongs in. Neither edits the other's file.
