@@ -41,7 +41,10 @@ last clear: 0. **Both managers** were reset at about 12:01 UTC and are at work, 
 4. **The rule-text PR 6a (#212),** after item 3: first the wording to Ben at its plan gate, then the brief, and a
    medium builder writes the PR (Ben, #433 issuecomment-8035614730). What it holds: issuecomment-8044863088,
    issuecomment-8067691950, issuecomment-8070141631 and issuecomment-8070214488. It closes #212, #356, #358, #359.
-5. **#191** (high), to be planned after #192: what to find out first is issuecomment-8070214753; it cites ADR-0018
+5. **#192, the rest:** its first PR #475 is merged (`9531dee`). To plan: checks 4, 5, 6 and 8, the path-form finding,
+   and F7 of the re-check (pull/475 issuecomment-8093169832; how the host matches a compound allow is not checked).
+   With it the builders' settings template (below, "Later"), which #475 has freed.
+   Then **#191** (high): what to find out first is issuecomment-8070214753; it cites ADR-0018
    and takes #190's leftovers (issues/190 issuecomment-7244329463).
 6. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
 7. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
@@ -76,7 +79,9 @@ last clear: 0. **Both managers** were reset at about 12:01 UTC and are at work, 
 
 - **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203.
 - **On the tools manager:** PR #467 and PR #469 are merged. #471, then PR #476 (reviewed) and Ben's word; #464 is
-  ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is open.
+  ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is merged. PR #478 (#471)
+  has two blocking findings with its builder. **PR #476 takes `main` in only when the manager writes that #478 has
+  merged.**
 - **On the queue manager:** PR #470 is merged. #473, then #443's part two. The live check before part two:
   its process restarts on mod 0.18.0 first (an app restart), then this planner resets it (issues/443
   issuecomment-8093013718).
