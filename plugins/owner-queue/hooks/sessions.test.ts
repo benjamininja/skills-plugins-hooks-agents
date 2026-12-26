@@ -838,6 +838,24 @@ test('#455: the cards are grouped by project, each group under its own heading',
   await ui.unmount()
 })
 
+test(
+  '#185: a card group is headed with the set name of its queue',
+  { options: { queues: [`tl = ${TOOLS}`] } },
+  async ($, on) => {
+    const w = world(on)
+    await enroll($)
+    w.other('tools-1', { name: 'Tools manager', kind: 'manager', project: TOOLS })
+    await read($)
+    const ui = await mount($)
+    await ui.press({ key: 'page:lines' })
+
+    const texts = (await ui.findAll({ type: 'Text' })).map(one => one.text)
+    expect(texts).toContain('tl')
+    expect(texts).not.toContain('tools')
+    await ui.unmount()
+  },
+)
+
 test('#229: the project filter narrows the Start lines page, starts on All, and keeps its choice', TWO, async ($, on) => {
   const w = world(on)
   w.files.set(TOOLS, { text: QUEUE, mtime: START })
