@@ -32,12 +32,12 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
 1. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
-   never go on GitHub.** Its plan is read and fits. One refused call, the run of
-   its copy script, is parked for Ben (issues/295 issuecomment-8099809514): when it has run, tell the builder.
+   never go on GitHub.** Its plan is read and fits. The 92 inputs are in its
+   test file: Ben ran the copy script, checked by program.
    At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
 2. **One merge question by button for three PRs,** once each is Green; none is asked yet. The changes are read and
-   hold, the reviews are over, hygiene and sizes are fine. The re-proof is posted on #520; left for the other two: CI at the head, then that comment.
+   hold, the reviews are over, hygiene and sizes are fine. The re-proof is posted on #520 and #521; left for #524: CI at the head, then that comment.
    Before each merge `main`'s newest run is green. Auto mode blocked the merge call of #523 until Ben allowed that one command
    in this chat, so expect it here too.
    - **PR #520** (#447, builder t447-reproof-failure) at `c412ce1`: keeps the word as the script that reads Green.
@@ -53,7 +53,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: one Action in the queue, "#295: run one copy script for the builder", on this session's id.
+- On Ben: nothing in the queue. The merge question of Next 2 is asked in this chat.
 - On the planner: the tier of #525.
 - On the owner-queue manager and the docs manager: nothing. PR #519 is merged, #522 is the docs manager's to merge; each
   sends a line before and after, and the pull after it is this manager's.
