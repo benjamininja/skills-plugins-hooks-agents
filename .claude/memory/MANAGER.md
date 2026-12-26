@@ -58,9 +58,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: one Action in the queue, "#191: make the trial repository, the App and its key", the planner's,
-  with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
-- On the planner: the two lists for #295 (sent by message, label `waits:planner` on the ticket).
+- On Ben: two Actions in the queue, both entered 2026-12-26: "#191: make the trial repository, the App and
+  its key" (the planner's) and "Show four more columns in the view By result (tools board)" (the docs
+  manager's, #487). Each has its raiser's own Session id.
+- On the planner: the two lists for #295 (issues/295 issuecomment-8099397026, label `waits:planner`).
 - On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged,
   pulled and closed out.
 
