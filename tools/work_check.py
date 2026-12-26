@@ -66,11 +66,13 @@ CHECKS = ["no-milestone", "no-tier", "no-lane", "unset", "held-text", "held-clos
 
 TIER_RE = re.compile(r"^\W*Tier:\W*(\w+)", re.MULTILINE | re.IGNORECASE)
 HELD_RE = re.compile(r"^\W*Held:(.*)$", re.MULTILINE | re.IGNORECASE)
-# A reference, with the repository it names when it names one: `#7` or `owner/repo#7`.
-REF_RE = re.compile(r"(?<![\w/.#-])(?:([\w.-]+/[\w.-]+))?#(\d+)")
+REF_RE = re.compile(r"#(\d+)")
+OWN_PREFIX_RE = re.compile(r"[\w.-]+/[\w.-]+$")
+# issueOrPullRequest, as state_refs.py asks: a Held: line may name a pull request
 REF_QUERY = (
     "query($owner: String!, $name: String!, $number: Int!) { repository(owner: $owner, name: $name) "
-    "{ issue(number: $number) { state } } }"
+    "{ issueOrPullRequest(number: $number) { __typename ... on Issue { state } "
+    "... on PullRequest { state } } } }"
 )
 
 
@@ -136,12 +138,19 @@ def normalize(node: dict) -> dict:
 def held_refs(body: str, repo: str) -> tuple[set[int], bool]:
     """The local ticket numbers a Held: line names, and whether it names another repository's."""
     line = HELD_RE.search(body)
-    local, foreign = set(), False
-    for named, num in REF_RE.findall(line.group(1) if line else ""):
-        if named and named.lower() != repo.lower():
-            foreign = True
+    text = line.group(1) if line else ""
+    local, foreign = set(), "github.com/" in text.lower()
+    for m in REF_RE.finditer(text):
+        before = text[:m.start()]
+        if before[-1:].isalnum() or before[-1:] in "_.":
+            # `repo#7` or `owner/repo#7`: another repository's, unless it is this one
+            own = OWN_PREFIX_RE.search(before)
+            if own and own.group(0).lower() == repo.lower():
+                local.add(int(m.group(1)))
+            else:
+                foreign = True
         else:
-            local.add(int(num))
+            local.add(int(m.group(1)))
     return local, foreign
 
 
@@ -150,12 +159,22 @@ def ref_state(repo: str, number: int, runner) -> str | None:
     argv = ["gh", "api", "graphql", "-f", f"query={REF_QUERY}", "-f", f"owner={owner}",
             "-f", f"name={name}", "-F", f"number={number}"]
     code, out, err = runner("ref", argv)
-    if code != 0:
-        raise ReadError(f"the ref query failed: {escape(err.strip()[:200])}")
     try:
-        issue = json.loads(out)["data"]["repository"]["issue"]
-        return None if issue is None else str(issue["state"])
-    except (ValueError, KeyError, TypeError):
+        payload = json.loads(out) if out.strip() else None
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
+            payload = None
+    except ValueError:
+        payload = None
+    if payload is None:
+        raise ReadError(f"the ref query failed: {escape(err.strip()[:200])}")
+    errors = payload.get("errors") or []
+    # gh exits 1 for a number that is nothing, with data holding a null: that stops nothing
+    if any(e.get("type") != "NOT_FOUND" for e in errors) or (code != 0 and not errors):
+        raise ReadError(f"the ref query failed: {escape((err or json.dumps(errors)).strip()[:200])}")
+    try:
+        node = payload["data"]["repository"]["issueOrPullRequest"]
+        return None if node is None else str(node["state"])
+    except (KeyError, TypeError):
         raise ReadError("the ref query gave an answer that could not be read")
 
 
@@ -171,7 +190,7 @@ def fetch(repo: str, runner) -> dict:
         if not foreign:
             wanted |= local - known
     # a ticket a Held: line names that neither read covers is read by its number
-    ref_closed = {n for n in sorted(wanted) if ref_state(repo, n, runner) == "CLOSED"}
+    ref_closed = {n for n in sorted(wanted) if ref_state(repo, n, runner) in ("CLOSED", "MERGED")}
     return {"repo": repo, "open": open_, "closed": closed, "milestones": miles, "ref_closed": ref_closed}
 
 

@@ -51,8 +51,13 @@ class Fake:
         if label == "ref":
             number = int(next(a[7:] for a in argv if a.startswith("number=")))
             state = self.refs.get(number)
-            issue = {"state": state} if state else None
-            return 0, json.dumps({"data": {"repository": {"issue": issue}}}), ""
+            if state:
+                return 0, json.dumps({"data": {"repository": {"issueOrPullRequest": {"state": state}}}}), ""
+            # as the real gh answers a number that is nothing: exit 1, a null, the error on stderr
+            body = {"data": {"repository": {"issueOrPullRequest": None}},
+                    "errors": [{"type": "NOT_FOUND", "path": ["repository", "issueOrPullRequest"],
+                                "message": f"Could not resolve to an issue or pull request with the number of {number}."}]}
+            return 1, json.dumps(body), f"gh: Could not resolve to an issue or pull request with the number of {number}."
         pool = {"open": self.open, "closed": self.closed, "milestones": self.milestones}[label]
         after = next((a[6:] for a in argv if a.startswith("after=")), None)
         start = int(after) if after else 0
@@ -289,6 +294,29 @@ def test_f3_held_ticket_not_among_closed_is_read_by_number():
     asked = sorted(next(a for a in argv if a.startswith("number=")) for label, argv in fake.calls
                    if label == "ref")
     assert asked == ["number=50", "number=51"]
+
+
+def test_f3_pull_request_and_missing_number_stop_nothing():
+    t = [ticket(1, labels=("tier:low", "held"), body="Tier: low\nHeld: behind PR #303, by the planner's order\n"),
+         ticket(2, labels=("tier:low", "held"), body="Tier: low\nHeld: behind PR #304\n"),
+         ticket(3, labels=("tier:low", "held"), body="Tier: low\nHeld: behind #999\n")]
+    code, out, _ = run(t, [ms("M1", 3)], refs={303: "MERGED", 304: "OPEN"})
+    assert code == 0
+    assert [l.split("\t")[1] for l in finds(out, "held-closed")] == ["#1"]
+    assert out[-1].startswith("counts\t")
+
+
+def test_f4_every_number_of_a_joined_line_is_read():
+    closed = [ticket(11, state="CLOSED")]
+    for joined in ("#11/#12", "#11-#12", "#11, #12"):
+        t = [ticket(1, labels=("tier:low", "held"), body=f"Tier: low\nHeld: behind {joined}\n"),
+             ticket(12)]
+        _, out, _ = run(t, [ms("M1", 2)], closed=closed)
+        assert finds(out, "held-closed") == [], joined
+    for foreign in ("repo#11", "https://github.com/someone/other-repo/issues/11"):
+        t = [ticket(1, labels=("tier:low", "held"), body=f"Tier: low\nHeld: behind {foreign}\n")]
+        _, out, _ = run(t, [ms("M1", 1)], closed=closed)
+        assert finds(out, "held-closed") == [], foreign
 
 
 def test_f3_failed_ref_read_is_exit_two():
