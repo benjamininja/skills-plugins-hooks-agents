@@ -39,28 +39,29 @@ dispatch, a merge or a closeout does.
 
 ### Next
 
-1. **#487, the common standard for milestones and labels.** Ben answered the first
-   round with research first, one standard for all three projects, dynasty's ways
-   included (issues/487 issuecomment-8094310808). The evidence is in and posted there
-   ("the evidence for the standard").
-2. A blind read runs in this chat: a fresh subagent proposes a standard from the
-   evidence only, never the leanings on #487. Next action: hold it against the
-   leanings, and bring Ben the result by button.
-3. Still to ask: the state labels beside the board's Status, one color per label
-   family, GitHub's unused default labels, who keeps the standard.
-4. Then the planners of the other two projects comment on #487, before any label or
-   milestone of theirs changes.
-5. Then the shared document, with how an existing project is brought to the standard
-   and how a new one starts small; then tools regrouped and read back.
+1. **#487, the common standard.** Ben settled every choice by button on 2026-12-26; the
+   draft standard is issues/487 issuecomment-8094839641. It waits for the three planners'
+   comments, asked that day by message. Next action: read their comments, take in what
+   fits, bring Ben what changes a choice of his, and Dugout's and dynasty's milestone
+   lists for his yes.
+2. Then regroup tools (Ben: "Wait for the planners"): save every ticket's milestone and
+   labels first, rename the milestones that carry on, make the new ones, move. The names
+   and the two sentences of each are below, "The seven for tools".
+3. Then the shared document in `docs/`, by a builder or by this manager's own PR (Ben's
+   word). A `held` that means order becomes a link only after the planner's rule text and
+   `state_refs.py` read open blockers.
+4. Then board 4: four columns (In review goes), the view By result. `tools/board.py` can't
+   change the options of Status or a view's grouping: a step for Ben's hand, or a ticket.
 
 ### Waiting
 
-- On Ben: nothing until the evidence is in.
+- On Ben: nothing.
+- On the Tools, dynasty and Dugout Standard planners: their comments on the draft. #487
+  carries `waits:planner`.
 
 ### In flight
 
-No builder. One subagent: the blind read of Next 2. If a clear came, look for its report
-before starting it again.
+No builder and no subagent.
 
 ### Peers
 
@@ -75,13 +76,55 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- The docs row of the lane table goes in PR #480, or after it: the planner's text.
+- 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
+  lasting areas (Ben, 2026-12-26).
 
 ### Decided since the last merged state PR
 
 - 2026-12-26, Ben, by the planner's report: a docs manager, with #487 first.
+- 2026-12-26, Ben by button here: results plus Upkeep, seven for tools, kind labels only on
+  maps and their tickets (issues/487 issuecomment-8094615279).
+- 2026-12-26, Ben here: the shared columns, if they passed a stress test, and they did;
+  tools waits for the planners (issuecomment-8094747641). By button: links for order of
+  work, one view per project (issuecomment-8094839641).
 
 ## Reference
+
+### The seven for tools
+
+Ben has seen the names and sentences and chose to wait for the planners before they are
+made. The sort is of 2026-12-26 (78 open tickets); check it against the open list first.
+
+| Milestone | Tickets |
+|---|---|
+| Owner queue: no answer lost, light to run | 147 183 185 202 226 234 334 343 344 347 350 407 438 443 448 474 |
+| Sessions start, clear and end smoothly | 209 262 390 396 400 405 426 427 485 |
+| From brief to merge without stalls | 175 212 232 233 323 356 358 359 363 376 382 389 401 403 417 430 447 456 486 488 |
+| No session can do harm | 191 192 193 200 201 213 215 295 461 464 482 |
+| Skills catalog current and safe | 43 50 51 52 53 54 55 57 176 477 |
+| The machine carries the sessions | 217 235 379 472 |
+| Upkeep | 47 357 366 410 431 432 433 487 |
+
+Covers, and Done when, in the same order:
+
+1. The owner-queue pane: answers, entries, roles and start lines in it, its look and its
+   load. Done: no open ticket describes an answer that can get lost, and reading the queue
+   no longer slows the machine.
+2. One session's own life: start, size and tokens, saves, clears, resets, evening and
+   morning. Done: the daily routine runs for a week with no lost state and no forced compact.
+3. What happens to a ticket or between sessions: briefs, lanes, dispatch, messages, reviews,
+   proof, merge, closeout, approvals. Done: ten tickets in a row reach their merge with no
+   stop caused by a missing or unclear rule.
+4. The git guard, credentials, settings checks, branch rules, isolation, the threat model.
+   Done: every open point of the threat model is closed, or accepted by Ben.
+5. The skills carried here: updates, renames, removals, and which may start by themselves.
+   Done: no upstream update has waited longer than a month, and every skill that may start
+   by itself is audited.
+6. The computer: memory, processor, folders, restore. Done: a normal day runs without the
+   machine slowing the sessions, and a second laptop can be set up from the written steps.
+7. Boards, labels, records, the memory template, and whatever fits nowhere else. Standing.
+
+### Facts
 
 - The lane holds `docs/` without `docs/adr/`, the READMEs, and the upkeep of
   milestones, labels and board 4. Its tickets: `gh issue list --label lane:docs`.
@@ -93,3 +136,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   vendored `wayfinder` skill; `tools` scripts read `held`. A rename of these breaks them.
 - The write guard lets this session write its state worktree only after
   `EnterWorktree` with that worktree's path.
+- `tools/board.py items` reads 100 items unless `--limit` says more, and prints no warning:
+  compare `totalCount` with the items read.
+- A chained command with a push that names no branch is refused by the git guard: commit
+  and push in two calls, and name the branch.
