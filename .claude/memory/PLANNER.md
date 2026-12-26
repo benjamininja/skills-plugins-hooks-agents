@@ -10,17 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 18:37 UTC, the soft end of the day.
+Last state-back: 2026-12-26, 20:54 UTC, the soft end of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 18:37 UTC, by session 71f2f77b-23ee-4749-9405-bff1b5ea775c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+2026-12-26, 20:54 UTC, by session 71f2f77b-23ee-4749-9405-bff1b5ea775c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
 which a clear keeps). **Prepared** for the reset of the morning. Compacts since the last clear: 0.
 **The day is ending, softly** (Ben, 18:30 UTC, #427 issuecomment-8100272320): no new builder, work in hand finishes, all save for a
 reset in the morning. The managers have the word, and the other two planners wind down the same way.
-Sizes: this block 139 lines / 11426 bytes (budget 300 / 18,000).
+Sizes: this block 140 lines / 11681 bytes (budget 300 / 18,000).
 **Accuracy pass:** 2026-12-26, 18:37 UTC: open or closed was read live for every ticket and PR named here, and what Ben typed and answered today in this
 chat has its ticket. Not checked: the text of each older ruling under Decided, and the cards of
 board 4 (the docs manager reads them tonight).
@@ -29,30 +29,32 @@ board 4 (the docs manager reads them tonight).
 
 **The morning, in this order**
 
-1. **Reset the managers that are prepared and have work,** each after a look at what reached its chat since:
-   - **general** (saved at `37ff76a`): one wait of its own ran on, for `main`'s test run of `49691ad`; it is reset after its second line. First #295,
-     then #477 and #53. **Tell it that the planner asks Ben about #526,** since that go stands in its list too.
-   - **owner-queue** (saved at `7d17fc8`): first the Decision on #185, whose whole entry is issuecomment-8100382677. It is not in the queue file;
-     that manager puts it to Ben itself, so nobody else asks it.
-   - **docs** (not saved yet at this save): PR #522 is at `900a28a`, its checks were running. Read its state file first.
+1. **Reset the three managers.** All are prepared, nothing of theirs runs, `main` is green at `e534323` and pulled:
+   - **general** (`da3ed20`): the Decisions on #185 and #487 into the queue, then PR #529, #477, #53. **Tell it that the planner asks Ben
+     about #526,** since that go stands in its list too.
+   - **owner-queue** (`7d17fc8`): the Decision on #185 (whole entry: issuecomment-8100382677). One of the two managers asks it, not both.
+   - **docs** (`820fe30`): #528. The entry to close #487 is issues/487 issuecomment-8100487744.
+   **Then, as `waits:planner`: PR #529** (#295) at `9963834`, CI green: item 5 comes before items 2 to 4.
 2. **#191.** Step 2 passed (issuecomment-8100228544). Look whether Ben has merged
    https://github.com/benjamininja/builder-token-trial/pull/2, and post it as line 8; then he can delete that repository. **Ask by button:**
    may #526 (step 3, medium, its body is the brief) be dispatched? Only the planner asks this. On his yes it goes to Ready.
 3. **#426, ask by button:** the one-day trial with the changed step (issuecomment-8100152903): the planner clears itself and the general
    manager sends its start line, since the app lets no manager clear a planner.
-4. **#527** (from the owner-queue manager): a script that prints a failing plugin test without the `(pass)` lines. Tier, milestone and brief,
+4. **Two tickets with `tier:unset`:** #528 (docs lane: README sentences and two lines of the work standard that no longer hold), and **#527**
+   (from the owner-queue manager): a script that prints a failing plugin test without the `(pass)` lines. Tier, milestone and brief,
    before #344 starts. The allow rule is Ben's to add.
-5. **#295** (high): the brief is the body. When its builder is green: the count at the PR's head against `main`, over the real calls in the
+5. **#295** (high): the brief is the body. PR #529 is open (the ask: pull/529 issuecomment-8101285134). The count at its head against `main`, over the real calls in the
    transcripts: fewer than 20 newly refused, and the hook's time not up by more than a tenth. It runs in parts side by side; post counts
-   only. Read the private note on PR 384 before any public text. After its merge tell the dynasty planner.
+   only. Read the private notes in local memory before any public text. Then two review passes and Ben's word. After its merge tell the dynasty planner.
 6. **Two rule-text PRs of the planner:** (a) names only, no entry ids (Ben, on #185): `references/parking.md` ("The Id line"), the template
    `NEEDS-OWNER.md`, ADR-0016, and a line to each manager for the head of its live queue file; (b) step 4 of #191, with step 3: the App's
    text is data, what a builder does when GitHub refuses its token, who builds a workflow file.
 7. **Ready for the general lane:** #477 and #53, both low. **#54** (low) follows #53, since both write `vendor-skills.json`; it holds the two
    lines of #525 too. After #477's merge and pull, count one day's cut starts again and post the number there.
-8. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37): how long, who was asked twice, what was lost, and whether
+8. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last): how long, who was asked twice, what was lost, and whether
    `references/day.md` takes Ben's softer form (merges in hand go on). **#472, the map:** left are which sessions have to
-   be open, and whether a full machine slows the work; about 2027-01-09 count again against issues/493 issuecomment-8095933989.
+   be open, and whether a full machine slows the work, or closing it, since every ticket under it is closed (issues/487
+   issuecomment-8100475141, which also asks whether #401's card belongs in In Progress); about 2027-01-09 count again against issues/493 issuecomment-8095933989.
 9. **#430** (plan it with Ben) and **#401's second PR** (each session writes its own queue entries); Dugout Standard moves over to the lanes when #401 closes.
 10. **The state PR** from this branch: Decided is long since #441. Ben's word for the merge.
 11. **#515** (the restore guide), the planner's own PR in dotclaude, after #432. **#456** (human-led): nothing before the count of 2027-01-04.
@@ -77,11 +79,10 @@ board 4 (the docs manager reads them tonight).
 
 ### Waiting
 
-- **On Ben, nothing tonight.** For the morning: pull request 2 of the trial (Next 2), the buttons of Next 2 and 3, and the Decision on #185. After #185: an Action
+- **On Ben, nothing tonight.** For the morning: pull request 2 of the trial (Next 2), the buttons of Next 2 and 3, the Decisions on #185 and #487. After #185: an Action
   with the new text of his `queues` setting.
-- **On the general manager:** #295's builder, which goes on to its green report and saves; the line that its test run has ended.
-- **On the docs manager:** PR #522 (page limit 470 lines), the evening's read of pages and board (on #487), its prepared line. For #487, Dugout
-  Standard's part is done (issuecomment-8100371767); dynasty's is left.
+- **On the managers:** nothing tonight. No builder is at work here. PR #522 is merged as `e534323`.
+- **For #487:** the Dugout Standard part is done (issuecomment-8100371767). Whether dynasty's is, stands in the entry to close it.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
