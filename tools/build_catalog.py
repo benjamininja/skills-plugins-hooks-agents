@@ -6,6 +6,7 @@ Composes, without duplicating:
   - manifest.json                  -> membership + tags (the only data
                                       authored specifically for the catalog)
   - hooks/*/README.md              -> first paragraph as summary
+  - plugins/*/.claude-plugin/plugin.json -> name, first sentence of description
 
 Also validates that manifest.json membership matches the skills/ directory
 and that every tag is in manifest.json's _tag_taxonomy. Exits non-zero on
@@ -158,7 +159,8 @@ def main() -> int:
         "> **Generated file — do not hand-edit.** Rebuild with",
         "> `python tools/build_catalog.py`. Descriptions come from each",
         "> skill's `SKILL.md` frontmatter, provenance from",
-        "> `vendor-skills.json`, membership + tags from `manifest.json`.",
+        "> `vendor-skills.json`, membership + tags from `manifest.json`, and",
+        "> authored plugins from each `plugins/*/.claude-plugin/plugin.json`.",
         "",
         "## What's in this repo",
         "",
@@ -218,7 +220,8 @@ def main() -> int:
 
     OUT.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"Wrote {OUT.relative_to(ROOT)} ({len(rows)} skills, "
-          f"{len(plugin_rows)} plugins, {len(hook_rows)} hooks)")
+          f"{len(authored_plugin_rows)} authored plugins, "
+          f"{len(plugin_rows)} manifest-only plugins, {len(hook_rows)} hooks)")
     return 0
 
 

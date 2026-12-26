@@ -3,7 +3,8 @@
 > **Generated file — do not hand-edit.** Rebuild with
 > `python tools/build_catalog.py`. Descriptions come from each
 > skill's `SKILL.md` frontmatter, provenance from
-> `vendor-skills.json`, membership + tags from `manifest.json`.
+> `vendor-skills.json`, membership + tags from `manifest.json`, and
+> authored plugins from each `plugins/*/.claude-plugin/plugin.json`.
 
 ## What's in this repo
 
