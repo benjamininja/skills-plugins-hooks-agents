@@ -47,8 +47,7 @@ its CI on that commit is green.
 
 ### Next
 
-The order is #407's (issues/407 issuecomment-8037840823, issuecomment-8066855403,
-issuecomment-8067181641).
+The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
 1. **PR #470** (#229 and #455, with #443's role fix; medium, mod 0.18.0): reviewed at
    `d80ea02`, one blocking finding, F1 (pull/470 issuecomment-8092545696). A fresh builder
@@ -57,29 +56,34 @@ issuecomment-8067181641).
    merge waits for the checks on `main`'s newest commit (#407); the general manager has
    PRs #467 and #469 in line. Then closeout and both pulls.
 2. **The live looks after that merge,** under Reads and checks due. One of them, a reset by
-   the planner that gives this session its role, opens item 3.
-3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
-   planner's brief is issues/443 issuecomment-8069752827. Next action, once items 1 and 2
+   the planner that gives this session its role, opens item 4.
+3. **#473** (low, not held, `venv: light`): the queue is read every 15 seconds, Ben's decision
+   of 2026-12-26. The brief is the ticket's body. Next action, right after PR #470 has
+   merged and both checkouts are pulled: dispatch it without Ben's word (#300's second
+   trial), and list it below. After its merge the planner measures an idle session (#472).
+4. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
+   planner's brief is issues/443 issuecomment-8069752827. Next action, once items 1 to 3
    are done: read its line numbers again on `main`, fill in the version, dispatch a fresh
    builder. One builder at a time writes `register.tsx`.
-4. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
+5. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
    PR #415 are on it (issuecomment-8002569138). Next action: its brief, once the planner
    lifts the hold.
-5. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
+6. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
    issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
-6. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+7. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-7. **#262's half in the mod** (held) stood before item 6. Nothing of it is built until the
+8. **#262's half in the mod** (held) stood before item 7. Nothing of it is built until the
    record on #405 stands; then it closes or gets a new scope (issues/262
    issuecomment-8041200108).
-8. Not ordered by the planner: #147, #202, #226, #234.
+9. Not ordered by the planner: #147, #202, #226, #234. #474 (the heavy read, held) is
+   planned with Ben first; its plan may take #344 and part of #334 along.
 
 ### Waiting
 
 - On Ben: no queue entry of this session. The merge word for PR #470 is asked by button
   after its review.
-- On the planner: Ben's choice for #343, and the order of item 8.
+- On the planner: Ben's choice for #343, and the order of item 9.
 
 ### In flight
 
