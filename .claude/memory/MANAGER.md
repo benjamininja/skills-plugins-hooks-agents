@@ -63,9 +63,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: one Action, the owner-queue manager's: "Run the rename probe for the queue
-  command (#343)", `Session:` 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc. Nothing of this
-  manager's own.
+- On Ben: nothing. The queue file is empty (the probe of #343 ran on 2026-12-26,
+  issues/343 issuecomment-8095464561).
 - The owner-queue manager re-proves PR #491 (#343) and sends a line after its merge; the
   pull of both checkouts is this manager's.
 - On the planner's text PRs, each read as not merged on 2026-12-25:
