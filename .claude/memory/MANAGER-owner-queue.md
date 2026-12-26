@@ -34,25 +34,22 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:06 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 18:12 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` stands at `9bc0745` (PR #519, this lane's); its tests were queued. Both checkouts stand
-at `f5ad685`; the pull is owed by the general manager, who was told.
-Worktrees by the closeout script: 1 merged and
-still there, 1 locked, 4 refused for another reason; none is this lane's builder's.
+`main` and both checkouts stand at `9bc0745` (PR #519, owner-queue 0.22.0); its tests are
+green.
+Worktrees by the closeout script: 1 with an open PR, 5 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#350 is done** (PR #519, `9bc0745`, owner-queue 0.22.0). Left: read `main`'s tests on
-   that commit (red is a revert PR and an Action for Ben); once the general manager reports
-   the pull, the closeout of `t350-accept` ("In flight").
+1. **#350 is done** and closed out (PR #519, owner-queue 0.22.0).
 2. **#234 and #512 are done** and closed out (PR #510).
 3. **#185** (medium) is next. It waits for the planner's brief and its card in Ready
    (`waits:planner`, issues/185 issuecomment-8099756807); then Ben's go by button here. After
@@ -64,15 +61,13 @@ The order is the planner's of 2026-12-26 (#407's body).
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the general manager: the pull of both checkouts after PR #519.
 - On the planner: #185's brief and its card in Ready.
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- **`t350-accept`**, #350, idle, its PR #519 merged; to be closed out after the pull; tier low, no profile: session
-  7112df82-37b7-4d13-9e64-16b3e99e6f76 (short id 7112df82), branch `worktree-t350-accept`.
+- No builder runs.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched three tickets without Ben's
 word, #374 (PR #413), #473 (PR #479) and #350. Nothing went wrong with any of them.
