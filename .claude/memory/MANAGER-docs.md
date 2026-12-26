@@ -39,27 +39,23 @@ dispatch, a merge or a closeout does.
 
 ### Next
 
-1. **#487, the common standard.** Ben settled every choice by button on 2026-12-26 (draft:
-   issues/487 issuecomment-8094839641). All three planners have commented; what is taken in
-   and what goes to Ben is issuecomment-8094956246. Next action: one last round with Ben by
-   button: links only where the work can't be done before the other; the `backlog` label
-   goes and a parked ticket is `held`; and, if the Dugout planner agrees (asked), what an
-   assignee and In progress mean. Then the milestone lists of dynasty
-   (issuecomment-8094918033) and Dugout Standard for his yes.
-2. Then regroup tools (Ben: "Wait for the planners"): save every ticket's milestone and
-   labels first, rename the milestones that carry on, make the new ones, move. The names
-   and the two sentences of each are below, "The seven for tools".
-3. Then the shared document in `docs/`, by a builder or by this manager's own PR (Ben's
-   word). A `held` that means order becomes a link only after the planner's rule text and
-   `state_refs.py` read open blockers.
-4. Then board 4: four columns (In review goes), the view By result. `tools/board.py` can't
-   change the options of Status or a view's grouping: a step for Ben's hand, or a ticket.
+1. **#487: the shared document in `docs/`,** from the draft (issues/487
+   issuecomment-8094839641) with the changes of issuecomment-8094956246 and Ben's last
+   answers (issuecomment-8095060674). Next action: Ben's go for this manager's own PR, then
+   write it on a branch of its own from `origin/main`.
+2. After the Tools planner's text PR and the `state_refs.py` ticket: take `held` off the
+   tickets that only wait for a turn on a file, put `lane:general` on the 59 tickets with no
+   lane, set one color per label family. Until then no `held` comes off.
+3. Board 4: In review goes and a view by lane is made. The script can change neither a
+   column nor a grouping, so both are steps for Ben's hand: one queue entry for all three
+   boards once #366 has merged, sent ready to the general manager.
+4. What a claim is (questions 2 and 3 of Dugout Standard's #226) goes to Ben here only on
+   that planner's yes; the ask is on its ticket.
 
 ### Waiting
 
-- On Ben: nothing.
-- On the Dugout Standard planner: may questions 2 and 3 of its #226 go to Ben here, and the
-  link to its list of milestones. If no answer comes, go on without them.
+- On Ben: the go for the document's PR.
+- On the Tools planner: its text PR and the script ticket.
 
 ### In flight
 
@@ -89,42 +85,11 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-26, Ben here: the shared columns, if they passed a stress test, and they did;
   tools waits for the planners (issuecomment-8094747641). By button: links for order of
   work, one view per project (issuecomment-8094839641).
+- 2026-12-26, Ben by button here: links only for real needs, the `backlog` label goes, and
+  yes to dynasty's ten, Dugout Standard's six and the tools regroup
+  (issuecomment-8095060674). Tools was regrouped the same day; the read-back is there.
 
 ## Reference
-
-### The seven for tools
-
-Ben has seen the names and sentences and chose to wait for the planners before they are
-made. The sort is of 2026-12-26 (78 open tickets); check it against the open list first.
-
-| Milestone | Tickets |
-|---|---|
-| Owner queue: no answer lost, light to run | 147 183 185 202 226 234 334 343 344 347 350 407 438 443 448 474 |
-| Sessions start, clear and end smoothly | 209 262 390 396 400 405 426 427 485 |
-| From brief to merge without stalls | 175 212 232 233 323 356 358 359 363 376 382 389 401 403 417 430 447 456 486 488 |
-| No session can do harm | 191 192 193 200 201 213 215 295 461 464 482 |
-| Skills catalog current and safe | 43 50 51 52 53 54 55 57 176 477 |
-| The machine carries the sessions | 217 235 379 472 |
-| Upkeep | 47 357 366 410 431 432 433 487 |
-
-Covers, and Done when, in the same order:
-
-1. The owner-queue pane: answers, entries, roles and start lines in it, its look and its
-   load. Done: no open ticket describes an answer that can get lost, and reading the queue
-   no longer slows the machine.
-2. One session's own life: start, size and tokens, saves, clears, resets, evening and
-   morning. Done: the daily routine runs for a week with no lost state and no forced compact.
-3. What happens to a ticket or between sessions: briefs, lanes, dispatch, messages, reviews,
-   proof, merge, closeout, approvals. Done: ten tickets in a row reach their merge with no
-   stop caused by a missing or unclear rule.
-4. The git guard, credentials, settings checks, branch rules, isolation, the threat model.
-   Done: every open point of the threat model is closed, or accepted by Ben.
-5. The skills carried here: updates, renames, removals, and which may start by themselves.
-   Done: no upstream update has waited longer than a month, and every skill that may start
-   by itself is audited.
-6. The computer: memory, processor, folders, restore. Done: a normal day runs without the
-   machine slowing the sessions, and a second laptop can be set up from the written steps.
-7. Boards, labels, records, the memory template, and whatever fits nowhere else. Standing.
 
 ### Facts
 
