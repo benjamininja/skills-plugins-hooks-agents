@@ -71,6 +71,9 @@ carry, and what a later scheduled run would publish differently.
   what, or to real data, and for a step on the parking list. There the
   publish is asked apart from the merge, unless the merge itself
   publishes.
+- **A workflow started by hand and a deployment's approval** stay the
+  owner's own acts, also when the word names that publish (`SKILL.md`,
+  "Never").
 - What needs no go or no word by the rules above still needs none.
 
 ## CI as a gate

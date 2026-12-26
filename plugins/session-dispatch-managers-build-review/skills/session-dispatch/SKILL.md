@@ -28,8 +28,10 @@ All of these hold, or there is no dispatch:
   dispatched and in what order; it is not, alone, the word to start.
   When the owner is not in the manager's chat, the go is asked as a queue
   Decision that names the manager on its `Session:` line, and the pane's
-  answer is the go. A go has no end date. It ends when what the owner
-  would see, or the done condition, changes; then it is asked again.
+  answer is the go. A go has no end date, and one that stands on its ticket in
+  the owner's words outlasts the manager's clear or reset. It ends when
+  what the owner would see, or the done condition, changes; then it is
+  asked again.
   A fresh builder in place of one that ended at its save at 300K, or when
   the owner ended the day, needs no new word: the go on its ticket holds,
   unless the ticket has been held since (`references/dispatch.md`,

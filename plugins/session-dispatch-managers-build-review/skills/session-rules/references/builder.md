@@ -34,11 +34,13 @@ A builder opens its PR and does not merge. When the PR is green by its
 own check it messages the manager, ends its turn and waits.
 
 **The security review runs through one Agent call:** one general-purpose
-agent runs the security-review skill on the branch's diff against the main
-branch and returns its report. The turn may end while that report is
-awaited, and its notice resumes the work. The builder fixes what the report
-finds, then commits, pushes, opens the PR, posts the state-back comment and
-messages the manager.
+agent runs the security-review skill on the builder's whole change and
+returns its report. The builder stages every file first (`git add`), and
+the prompt tells the agent to read `git diff --merge-base origin/main`,
+which shows staged and committed work alike. The turn may end while the
+report is awaited, and its notice resumes the work. The builder fixes what
+the report finds, then commits, pushes, opens the PR, posts the state-back
+comment and messages the manager.
 
 - A builder runs the tests its change touches, and CI runs the whole
   suite.
