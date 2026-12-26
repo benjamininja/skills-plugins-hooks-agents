@@ -10,32 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 12:55 UTC, the prep at 300K.
+Last state-back: 2026-12-26, about 13:20 UTC, during work.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 12:55 UTC, by session dd03ebf7-9232-4c24-87a3-9d2a5b199198 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 303K tokens, for a clear
-during the day. Compacts since the last clear: 0. **Both managers** were reset
-at about 12:52 UTC, after their saves (`fbdca37`, `7df2e8e`), and are at work: the next start resets neither unless
-one says it is prepared. The queue manager's reset is #443's live check; it posts the answer there.
+2026-12-26, about 13:20 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the
+last clear: 0. **Both managers** were reset at about 12:52 UTC and are at work.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
-1. **#212's wording, to Ben by button, first.** He asked for the draft on 2026-12-26; it is posted whole:
-   issues/212 issuecomment-8093412772 (PR A, 21 lines, a medium builder's; PR B, under `.claude/`, the planner's). Not
-   put to him yet, one pop-up each, the text shown in chat above it: (a) the wording of PR A; (b) line A22, a go asked
-   while he is away is a queue Decision whose pane answer is the go (advised: yes); (c) one yes for a change's start,
-   merge and publish (advised: Dugout Standard alone, in a ticket of its own, since it loosens a gate). On his yes: the
-   brief goes into #212's body, the small ticket for the sweep and another login's branch is filed, and a medium
-   builder starts after #476 and #480 have merged. It closes #212, #356, #358, #359, #363. Then PR B's wording, with
-   #366, #390, #241's sentence and #295's line.
-2. **#357 carries `waits:planner`:** Ben asks that the Tools board (board 4) be organized (issuecomment-8093357700, with
-   the board's figures). It comes before this list: plan it with him, #366's rules on who writes a board beside it.
-   #455 is closed and still Featured.
+1. **#212 and #486, two rule changes under a second critical review** (Ben, 2026-12-26; #212
+   issuecomment-8093921763). #212 is cut to seven lines by his bar "truly novel and useful"; #486 is one yes for a
+   change's start, merge and publish, all three projects, with a second yes for data and for the safeguards. **Neither
+   wording is approved.** Both other planners are asked to comment on the tickets, and a fresh subagent argues against
+   both. Then: post the critical review with the case against on each ticket, and Ben's button. After his yes #212's
+   brief goes to a medium builder, when #476 and #480 have merged; A18 (the sweep and another login's branch) is a
+   script ticket to file; then PR B's wording, with #366, #390, #241's sentence and #295's line.
+2. **#357, the board:** decided and specified (issuecomment-8093679997); the tools manager writes it. Check its
+   read-back. #183, #389 and #433 may be finished: check each before closing. **Ben, by button: "Safety first" leads
+   the Ready column,** so after the open PRs come #192's rest, #191 and #295.
 3. **#472, a map** (label `wayfinder:map`, its tickets are sub-issues). #473 is merged (`ee86f8a`, mod 0.19.0, the
    queue read every 15 seconds). **Due now:** measure an idle session again, by issuecomment-8092579474, post it on
    #472; then plan #474 (the heavy read, medium, held) with Ben; then the three open points in the map's Not yet
@@ -86,15 +83,15 @@ one says it is prepared. The queue manager's reset is #443's live check; it post
 
 ### Waiting
 
-- **On Ben:** the plan gate of #212 (Next, item 1), asked at the next start; #357 holds his ask that board 4 be
-  organized. In the queue, from the tools manager: the two hand runs of #203.
+- **On Ben:** nothing in chat until the review of #212 and #486 is in. In the queue, from the tools manager: the two hand runs of #203.
 - **On the tools manager:** PR #467 and PR #469 are merged. #471, then PR #476 (reviewed) and Ben's word; #464 is
   ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is merged. PR #478 (#471)
   has two blocking findings with its builder. **PR #476 takes `main` in only when the manager writes that #478 has
   merged.**
 - **On the queue manager:** the answer of #443's live check, then #443's part two.
 - **The tools manager's order** is agreed: PR #478, #476, #480 (document review), #481, #464's PR, then the board.
-- **Running in the background of this chat:** nothing. No subagent.
+- **On the dynasty and the Dugout Standard planner:** their comments on #212 and #486.
+- **Running in the background of this chat:** one read-only subagent, the case against #212's short text and #486.
 
 ### Peers
 
@@ -126,7 +123,7 @@ across a clear; the other managers are in the app's session list.
   (issuecomment-8043324622).
 - **#376:** after ten two-pass PRs and ten reviewed role PRs, the token counts and Ben's button.
 - **When #295's PR merges:** tell the dynasty planner.
-- **Featured on board 4** is #472, #427, #464, #455 and #212 (Ben, 2026-12-26, #357
+- **Featured on board 4** is #472, #427, #464, #401 and #212 (Ben, 2026-12-26, #357
   issuecomment-8092995811). When one closes, ask him for the next.
 
 ### Decided since the last merged state PR
@@ -157,6 +154,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-26, Ben by button: the lanes text (#401) before the plan of #474 (issues/401 issuecomment-8093122356).
 - 2026-12-26, Ben, by button and typed: the queue is read every 15 seconds; the heavy read gets a plan first; the CPU
   work is one map (#472, #473, #474); five tickets are Featured on board 4. The planner: way (a) on #464's second question.
+
+- 2026-12-26, Ben by button: the board's plan, "Safety first" and #401 Featured (#357 issuecomment-8093679997); a go
+  asked while he is away is a queue Decision (#212 issuecomment-8093921763); one yes for all three projects (#486).
 
 ## Reference
 
