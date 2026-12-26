@@ -32,20 +32,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 16:36 UTC, by session c25ccee3-6aab-45fb-a09c-47aa5d3ffcfc, the lane's second
-start. **Prepared for its clear:** no work in hand, and `session-rules` and `session-dispatch`
-have changed since it started. Compacts since the last clear: 0.
+2026-12-26, about 17:15 UTC, by session 5776fafa-db1f-4d17-b500-8151905bb604, the lane's third
+start. At work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-**Accuracy pass:** at this save #487, #508, #366, PR #506, Dugout Standard #230 and the queue file
-were read. Not checked: dynasty #884 since 15:22 UTC, and the live boards.
-Sizes: 83 lines, 4812 bytes for this block (budget 300 / 18,000).
 
 ### Next
 
-1. **First look: is PR #506 on `main`?** It is the Tools planner's text PR (#366). At this save it
-   is open and waits for a new head by the planner, then for Ben's word in the general manager's
-   chat. Nothing below starts before it is in.
+0. **The review of all 67 open tickets** (Ben's ask in this chat): the record is issues/487
+   issuecomment-8098287701. Nothing is closed yet. Ben's yes on its parts 1 and 2 (12 and 5
+   tickets), then the talks of part 3 a few at a time, by button here. What a close moves first
+   stands in the record. The rewrites of part 4 are the planner's.
+1. **PR #506 is on `main`** (2026-12-26, 16:47 UTC). The general manager asked this lane to hold its
+   merges until its line after the pull. **Then the lane labels come first:** `lane:general` does
+   not exist yet, and 55 of 67 open tickets have no lane label, so the general lane can dispatch
+   nothing. Close what Ben says yes to before labelling, so that fewer need one.
 2. **#508 (low, this lane, no builder):** one bullet in `docs/work-standard.md` on a private
    project's board, and in the same PR the paragraph "**`held` stays on until the rules can read
    the rest**" goes out. The brief is in the ticket's body. One document review, Ben's word.
@@ -62,8 +63,8 @@ Sizes: 83 lines, 4812 bytes for this block (budget 300 / 18,000).
 
 ### Waiting
 
-- On Ben: nothing of this lane, and no queue entry.
-- On the Tools planner: PR #506 (above).
+- On Ben: his yes on the closes (Next, 0), asked in this chat. No queue entry.
+- On the general manager: its line after the pull of PR #506 (Next, 1).
 - On the dynasty planner: the milestones are in place; its label changes wait for the revised
   rule text there (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`,
   issuecomment-8095561403).
