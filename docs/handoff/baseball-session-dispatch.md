@@ -8,14 +8,13 @@ For an agent working for **SpunkyLlama**, the owner of:
 Written 2026-11-08 by Tools-central-planner (the planner of
 `benjamininja/skills-plugins-hooks-agents`, "this repository" below), from
 public reads of both repos; brought up to date on 2026-12-26 (#382) from
-this repository's `main` at `f5ad685`. Nothing was written to either repo.
+this repository's `main` at `038eb24`. Nothing was written to either repo.
 Read this file from `main`, not from a copy. If it disagrees with a
-plugin's README or with the `session-rules` skill, those win; file an
+plugin's README or the `session-rules` skill, those win; file an
 [issue](https://github.com/benjamininja/skills-plugins-hooks-agents/issues)
-so this file gets fixed. Earlier dated notes (2026-11-09 to 2026-11-12)
-are folded into the sections below.
+so it gets fixed. Dated notes of 2026-11-09 to 2026-11-12 are folded in.
 
-**Changed since 2026-11-12** (153 commits, 65 in the session-dispatch plugin):
+**Changed since 2026-11-12** (155 commits, 65 in the session-dispatch plugin):
 
 - Role sessions save at 300,000 tokens and are cleared; no compact is
   planned. Each session resets the ones under it; the day has its steps.
@@ -41,17 +40,16 @@ own permissions:
 
 The owner answers decisions in a **queue pane**, the owner-queue mod, read
 from `.claude/memory/NEEDS-OWNER.md`. GitHub issues and PRs are the record;
-chat is not. It runs on `benjamininja/Python-PowerBI-DynastyFantasyFootball`
-and on this repo.
+chat is not.
 
 ## The pieces, and the versions to take
 
 | Piece | Where | Version at 2026-12-26 | What it gives |
 |---|---|---|---|
-| Session-dispatch plugin | [`plugins/session-dispatch-managers-build-review/`](../../plugins/session-dispatch-managers-build-review/) | 0.9.33, rules and scripts as on `main` at `f5ad685` | `dispatch.ps1` (memory hold, `-Heavy`, `-Base`, `-FullSetup`), `closeout.py`, `save_state.py`, `state_refs.py`, the context-alarm hook, the `session-rules` and `session-dispatch` skills, role files, settings examples, profiles, brief template, the reviewer template |
-| Owner-queue mod | [`plugins/owner-queue/`](../../plugins/owner-queue/) | 0.21.3 | The queue pane, `/owner`, `/owner id`, `/owner role`, answers carried back to the session that asked, Bring to chat, End of Day, a command line (`add`, `remove`, `prune`) for queue edits. A start line claims its role, and a `/clear` moves open entries to the new session id. |
-| Skills, agents and hooks | [`skills/`](../../skills/), [`.claude/agents/`](../../.claude/agents/), [`hooks/`](../../hooks/) | `main` at `f5ad685` | The skill catalog ([CATALOG.md](../../CATALOG.md)), the git guardrail hook ([README](../../hooks/git-guardrails/README.md)), the builder Stop hook ([README](../../hooks/builder-stop-check/README.md)) |
-| Memory template | [`benjamininja/project-memory-template`](https://github.com/benjamininja/project-memory-template) | its `main` (`1fe3df5` on 2026-11-12; not re-read since) | `CLAUDE.md` plus `.claude/memory/` tiers (minimal, standard, full), and the `check-in-hygiene` pre-commit hook |
+| Session-dispatch plugin | [`plugins/session-dispatch-managers-build-review/`](../../plugins/session-dispatch-managers-build-review/) | 0.9.33, rules and scripts as on `main` at `038eb24` | `dispatch.ps1` (memory hold, `-Heavy`, `-Base`, `-FullSetup`), `closeout.py`, `save_state.py`, `state_refs.py`, the context-alarm hook, the `session-rules` and `session-dispatch` skills, role files, settings examples, profiles, brief template, the reviewer template |
+| Owner-queue mod | [`plugins/owner-queue/`](../../plugins/owner-queue/) | 0.22.0 | The queue pane, `/owner`, `/owner id`, `/owner role`, answers carried back to the session that asked, Bring to chat, End of Day, a button that accepts a Decision's recommended answer, a command line (`add`, `remove`, `prune`) for queue edits. A start line claims its role, and a `/clear` moves open entries to the new session id. |
+| Skills, agents and hooks | [`skills/`](../../skills/), [`.claude/agents/`](../../.claude/agents/), [`hooks/`](../../hooks/) | `main` at `038eb24` | The skill catalog ([CATALOG.md](../../CATALOG.md)), the git guardrail hook ([README](../../hooks/git-guardrails/README.md)), the builder Stop hook ([README](../../hooks/builder-stop-check/README.md)) |
+| Memory template | [`benjamininja/project-memory-template`](https://github.com/benjamininja/project-memory-template) | its `main` (`1fe3df5`, read again on 2026-12-26) | `CLAUDE.md` plus `.claude/memory/` tiers (minimal, standard, full), and the `check-in-hygiene` pre-commit hook |
 
 Take each piece from a **clone that only ever holds merged `main`**, never
 from a checkout someone edits: whatever a link points at is what every
@@ -60,8 +58,8 @@ Revision 2, and the [README Installation](../../README.md#installation).
 
 ## What the two repos look like
 
-Both were read at their tips on 2026-12-26. They are two different cases,
-and each step below says which one needs it.
+Both were read at their tips on 2026-12-26. Each step below says which
+one needs it.
 
 | | `fantasy-baseball-etl`, `main` at `c990adf` | `hod-decision-engine`, `main` at `d407127` |
 |---|---|---|
@@ -93,28 +91,32 @@ An agent never handles a credential itself. These are the owner's steps.
 For a project with the set-up of late November, in this order. A change to
 a role file, a rules file, a workflow, a hook or a settings file is a gate:
 its PR keeps the owner's word to merge ([`merge.md`][merge]). "Owner" is
-SpunkyLlama. A builder writes no file under `.claude/` ([`builder.md`][builder]),
-so a file there is the owner's by hand or a planner's PR.
+SpunkyLlama. A builder writes no file under `.claude/` ([`builder.md`][builder]).
+A later change to a role file or a rules file is a planner's PR, which the
+manager merges on the owner's word; a first set-up is put in place by the
+owner. Each state file is changed by its own role, on that role's state branch.
 
 1. **Take the new plugin.** Owner, on the machine: pull the live clone, run
    `tools/relink_live.ps1` dry first, then start a new session (plugins load
    once, at launch). No repo file.
 2. **Role files.** Diff the four files in `.claude/agents/` against the
    plugin's `templates/agents/`. The manager's start line now carries the
-   stop text. Planner's PR, owner merges.
+   stop text. Planner's PR; the manager merges it on the owner's word.
 3. **State branches and start lines.** Each state-keeping role has one fixed
    branch, `state/<role name>` (the template's: `state/central-planner`,
    `state/central-builder-manager`), carrying only its state file. The start
    line is a committed constant in the role file, with no state and no local
    path; a manager's pasted line has the stop text. `PLANNER.md` and
    `MANAGER.md` hold one Current block of at most 300 lines and 18,000
-   bytes; `scripts/save_state.py` saves it in one call. Files: both role
-   files and both state files. Planner's PR.
+   bytes; `scripts/save_state.py` saves it in one call. Files: the planner's
+   and the manager's role files (a planner's PR, as step 2), and each role's
+   own state file, which that role changes on its own state branch.
 4. **The queue file stays untracked.** `.gitignore` names
    `.claude/memory/NEEDS-OWNER.md` and `.claude/memory/NEEDS-OWNER.md.*.tmp`;
    check with `git check-ignore`. A builder never writes the queue: its
    message to the manager holds the entry, and every entry has a
-   `- Session:` line. File: `.gitignore`. Any PR.
+   `- Session:` line. Ignoring does not untrack: a copy already tracked is
+   removed by a PR whose brief names it (`git rm`). File: `.gitignore`.
 5. **Briefs.** A brief names `Tier:`, `Ticket:`, `Base:` (`origin/main`, or
    an open PR's branch for a stacked brief), `venv:` (`light`, `full` or
    `no`; `full` when the work changes the list of packages), `Heavy:`
@@ -126,10 +128,13 @@ so a file there is the owner's by hand or a planner's PR.
    Add `setupFull` (the full list; `setup` is the light one) and optionally
    `memoryFloors`: a dispatch is held when under 7 GB is free
    ([README][pd-memory]). Builders' settings: the proof commands as typed,
-   one per call, and the `Stop` entry of `builder-stop-check`. Managers'
-   settings: the plugin example's allow rules, and one that names the
-   project's re-proof script, if it has one. Lint both with
-   `tools/settings_lint.py` ([step 10][pd-hand]).
+   one per call; allow rules for `git rm`, `git mv` and
+   `git restore --source origin/main`; the `Stop` entry of
+   `builder-stop-check`. A `oneshot` profile goes in the profiles file when a
+   brief needs one. Managers' settings: the example's allow rules, and one
+   naming the project's re-proof script, if it has one. Lint both with
+   `tools/settings_lint.py` ([step 10][pd-hand]). Where an allow rule is
+   missing, the step that needs it parks.
 7. **The table of checks and the CI part of Green.** The pytest job of
    `tests.yml` is the check that runs on PRs. Write the table in
    `PROJECT-RULES.md`: each check, what it protects, which PRs run it, its
@@ -137,8 +142,11 @@ so a file there is the owner's by hand or a planner's PR.
    checks and no other for CI. A skip fails safe: a path nobody listed as
    harmless runs the check. Until the table is written **and** the owner has
    had the ruleset name the required checks, every PR keeps the owner's
-   word. The switched-off browser job stays out of Green. Rule:
-   [`merge.md`][merge], "CI as a gate". Planner writes; owner sets the ruleset.
+   word. The switched-off browser job stays out of Green. Name the review
+   ruleset skill that each code-review packet cites ([`code-review.md`][review];
+   this repository's `tools-code-review` is a model); with none, the review
+   parks. Rule: [`merge.md`][merge], "CI as a gate". The planner's PR writes
+   the table; the owner sets the ruleset.
 8. **Two rulesets on GitHub.** Check that the repo has `main: require PR`
    and `all branches: no force push`, active, with an empty bypass list
    ([README][pd-rules]). Owner, in the repo's settings.
@@ -153,13 +161,14 @@ so a file there is the owner's by hand or a planner's PR.
     `Held:` line, `human-led`, `waits:<who>`; one kind label on each ticket
     (`wayfinder:task`, `:research`, `:grilling`, `:prototype`, `:map`); a
     board with Backlog, Ready, In Progress, In Review and Done. One manager
-    needs no `lane:` label. Whether to take it is SpunkyLlama's
-    ("Decisions"). Planner, with the owner's yes to the milestone list.
+    needs no `lane:` label. Whether to take it is SpunkyLlama's (decision 6).
+    Planner, with the owner's yes to the milestone list.
 11. **Size.** The context alarm tells each role session its size; the
     owner's `autoCompactWindow` only backs it up and stands well above
-    360,000 ([README][pd-alarm]).
-12. **Check.** Read the dry run of `dispatch.ps1` on a small ticket (tier,
-    base, setup list, profile, deny rules, hold line) before `-Apply`.
+    360,000 ([README][pd-alarm]). The owner sets it.
+12. **Check.** The manager reads the dry run of `dispatch.ps1` on a small
+    ticket (tier, base, setup list, profile, deny rules, hold line) before
+    `-Apply`.
 
 ## Setup for a repo with none: `hod-decision-engine`
 
@@ -170,13 +179,13 @@ Step 0 comes first. Later, take "Catching up" steps 5, 7, 9, 10, 11 as well.
    HTML pages. You get `CLAUDE.md`, `.claude/memory/MEMORY.md`, `PLAN.md`
    (keep the repo's) and a `GLOSSARY.md` for league terms (HoD, cap hit,
    HOD_Drafts, Minor/FA).
-2. **Git hygiene.** `main` is the working branch. Turn on the two rulesets
-   ([README][pd-rules]) so changes go through PRs.
-3. **A "Green" to gate on.** The repo has no checks, and every builder PR
-   needs a proof. Start small: the pages parse and the CDN script tags are
-   pinned; later a headless smoke load of the two front pages, in a
-   `test.yml` on PRs with no secret and no network, as the ETL repo has.
-   Write it into `PROJECT-RULES.md` with the table of checks (step 7 above).
+2. **Git hygiene.** `main` is the working branch. Check that the repo has
+   `main: require PR` and `all branches: no force push`, active, with an
+   empty bypass list ([README][pd-rules]). Owner, in the repo's settings.
+3. **A "Green" to gate on.** Every builder PR needs a proof. Start small:
+   the pages parse and the CDN script tags are pinned; later a headless
+   smoke load of the two front pages, in a `test.yml` on PRs with no secret
+   and no network, as the ETL repo has. Write it into `PROJECT-RULES.md` with the table of checks (step 7 above).
 4. **Session-dispatch files.** Owner-written; no agent writes them. Follow
    the plugin's [README, "What the project owner does by hand"][pd-hand],
    steps 1 to 10: `dispatch.json` and the user-level
@@ -184,8 +193,9 @@ Step 0 comes first. Later, take "Catching up" steps 5, 7, 9, 10, 11 as well.
    (`PROJECT-RULES.md`, `NEEDS-OWNER.md`, `PLANNER.md`, `MANAGER.md`); the
    builders' and managers' settings files, with deny rules on every
    settings file and on `dispatch.json` and the proof commands in the
-   builders' allow list, one per call, no chains; `builder-state/` and the
-   queue files in `.gitignore`; the two rulesets.
+   builders' allow list, one per call, no chains, with the allow rules of
+   "Catching up" step 6; `builder-state/` and the queue files in
+   `.gitignore`.
 5. **The queue.** The mod reads the session's own project's
    `.claude/memory/NEEDS-OWNER.md`, from the main checkout, plus every queue
    in its `queues` setting (absolute paths, set by the owner, never by an
@@ -213,8 +223,8 @@ is [`session-rules`][sr]; the other files named are in its `references/`.
   manager copies it; no tier, no dispatch. `tier:none` is for work a person
   leads, a map or a record. `SKILL.md`, "Tiers".
 - **A dispatch needs the owner's go for that ticket;** a changed ticket ends
-  it. A project's rules file may name low tiers that skip it (theirs names
-  none); `Profile: oneshot` never skips. [`session-dispatch`][sd], "Before
+  it. A project's rules file may name low tiers that skip it;
+  `Profile: oneshot` never skips. [`session-dispatch`][sd], "Before
   a dispatch"; [`ticket.md`][ticket].
 
 **What no agent does** (`SKILL.md`, "Never, in any role")
@@ -229,8 +239,11 @@ is [`session-rules`][sr]; the other files named are in its `references/`.
   and none re-runs a run** (`gh run rerun`, a rerun endpoint, the web page).
   The owner re-runs one that failed for no fault of the branch, or a new
   commit clears it.
-- No agent writes a settings file, a permission file or `dispatch.json`; it
-  proposes text and the owner creates the file.
+- No agent writes a settings file, a permission file, `dispatch.json` or
+  the owner's list of projects; it proposes text and the owner creates the
+  file.
+- No session starts a builder, merges, or deletes a branch or worktree on
+  its own initiative: only a manager, for a named ticket, under `session-dispatch`.
 - No secret's value in a file, ticket or chat. Builders never read `.env`
   (the settings example denies it). No weakening of a test, check or rule.
 
@@ -258,8 +271,9 @@ is [`session-rules`][sr]; the other files named are in its `references/`.
   profile. The brief names the hosts, the script refuses any other host or
   redirect hop, and the manager reads it at closeout.
 - **A one-shot script** that changes data not rebuilt is always
-  `builder-state/oneshot.py`, under the `oneshot` profile. The builder posts
-  it whole and parks before the run; the manager reads it before the entry,
+  `builder-state/oneshot.py`, under the `oneshot` profile (a project whose
+  profiles file has none keeps the owner's hand rule). The builder posts it
+  whole and parks before the run; the manager reads it before the entry,
   before relaying the answer and at closeout.
 
 **A builder's work** ([`builder.md`][builder])
@@ -274,20 +288,24 @@ is [`session-rules`][sr]; the other files named are in its `references/`.
   `git restore --source origin/main -- <file>` to take a file back;
   `git merge origin/main`, never a rebase; `gh pr checks <n> --watch` for
   CI. Python runs a committed script or the tests: never `-c`, never
-  `pip install`.
-- **The security review runs through one Agent call** on the staged change.
-  The commit, push, PR, state-back comment and message to the manager follow
-  its report in the same turn. A builder never merges: when its PR is green
-  by its own check it messages the manager and ends its turn.
+  `pip install`. Where the builders' settings have no allow rule for a step,
+  that step parks.
+- **The security review runs through one Agent call** on the staged change;
+  the turn may end while the report is awaited. The builder fixes what the
+  report finds, then commits, pushes, opens the PR, posts the state-back
+  comment and messages the manager. A builder never merges: when its PR is
+  green by its own check it messages the manager and ends its turn.
 
 **Saving, the clear and the reset** ([`SKILL.md`][sr], "A role session's
 clear boundary"; [`save.md`][save]; [`reset.md`][reset]; [ADR-0022](../adr/0022-save-at-300k.md))
 
 - **At 300,000 tokens a role session finishes its step and preps:** close
   the step, record on GitHub, push its state file to its state branch,
-  flush memory, hand the owner what to type (`/clear`, the state file's
-  path, the start line). No compact is planned; an automatic one is a fault
-  to be noted. Then it takes no new work until reset or cleared.
+  flush memory, hand over. A manager sends its planner one line, prepared,
+  with its pushed head; then every role session gives the owner what to type
+  (`/clear`, the state file's path, the start line, and a manager's
+  `session-dispatch` command last). No compact is planned; an automatic one
+  is a fault to be noted. Then it takes no new work until reset or cleared.
 - **Each session resets the ones under it.** The owner clears the planners;
   a planner resets each manager that is prepared and has work; a manager
   replaces its builders in the morning. The owner's `session-dispatch` word
@@ -295,9 +313,9 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset]; [ADR-0022](../adr/0022-
   session answers a wake-up in one line and asks for the matter on a ticket.
 - **The daily routine** ([`day.md`][day]). At the owner's word that the day
   is over nobody starts a builder or merges; each manager preps with an
-  accuracy pass (each item checked against its record), then the planner
-  looks back at what was agreed and preps last. In the morning the owner
-  clears each planner, which resets its managers and gives a short brief.
+  accuracy pass, then the planner looks back at what was agreed and preps
+  last. In the morning the owner clears each planner, which resets its
+  managers and gives a short brief.
 
 **Merging** ([`merge.md`][merge]; [`SKILL.md`][sr], "Green, and the two-key merge")
 
@@ -316,7 +334,10 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset]; [ADR-0022](../adr/0022-
   data or could publish a secret or personal data, and a planner's or a
   manager's own PR. The word is for one head, by button.
 - **One word covers the merge and the publish:** at most two asks for one
-  change, the go and this word. A merged PR names its ticket or `Part of #<n>`.
+  change, the go and this word. A yes at each step stays for a change to a
+  gate, to who may read what or to real data, and for a parking-list step:
+  there the publish is asked apart, unless the merge itself publishes. A
+  merged PR names its ticket or `Part of #<n>`.
 
 **The code review** ([`code-review.md`][review])
 
@@ -360,8 +381,8 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset]; [ADR-0022](../adr/0022-
   the parties; never "you" or "I".
 - **Always parked, never decided by an agent:** a new design decision, a
   check that fails on real data, CI red after two fixes, anything that reads
-  or writes a secret, a destructive action on data not rebuilt, closing a
-  map, the project's own checkpoints. A builder's message holds the ready
+  or writes a secret, a destructive action on a database or on data that is
+  not rebuilt, closing a map or a stage, the project's own checkpoints. A builder's message holds the ready
   entry; only the manager writes the queue. An `Answer:` or `Note:` line
   leaves only with its whole entry; no agent writes one.
 - **Everything on GitHub resolves on GitHub:** no scratchpad, Temp,
@@ -385,17 +406,16 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset]; [ADR-0022](../adr/0022-
 
 Put each one to them with the context and a recommendation, through their
 own `NEEDS-OWNER.md` once it exists, and record the answer on a GitHub
-issue. Settled since 2026-11-08: `main` as the working branch of both
-repos, the ETL repo's memory tier and first Green, and agent reads of
-Fantrax (none).
+issue. Settled since 2026-11-08: `main` as the working branch, the ETL
+repo's memory tier and first Green, and agent reads of Fantrax (none).
 
 1. Step 0: the credential check, rotation and RLS check. **Recommended:
    now, before any other work.**
 2. The memory tier of `hod-decision-engine`. Recommended: minimal.
 3. The first Green for `hod-decision-engine` (its setup, step 3).
 4. One planner across both repos, or one each. Recommended: one planner
-   that covers both, with one queue that sessions in both repos read
-   (setup step 5).
+   that covers both. One queue per project: each repo's queue is named in
+   the `queues` setting, so one pane shows both (setup step 5).
 5. Whether the two repos stay public, given the committed SQL batch files
    of league data.
 6. Whether to take the [work standard](../work-standard.md) (milestones,
