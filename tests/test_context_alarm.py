@@ -1321,3 +1321,53 @@ def test_a_role_line_typed_late_in_the_first_megabyte_is_a_role(env):
     text, _ = context_of(result)
     assert "post your state on your ticket" not in text
     assert "prepare for a clear" in text
+
+
+# Each text that points to session-rules names the file of the step (#460)
+
+REFERENCES = PLUGIN / "skills" / "session-rules" / "references"
+
+
+def _five_texts(env):
+    """The five texts that name session-rules: label, text, file the text must name."""
+    texts = []
+    role_transcript(env.transcript, at(LIMIT))
+    texts.append(("role soft", context_of(env.run())[0], "references/save.md"))
+    role_transcript(env.transcript, at(FIRM))
+    texts.append(("role firm", context_of(env.run(session="s2"))[0], "references/save.md"))
+    role_transcript(env.transcript, at(360_000))
+    texts.append(("role late", context_of(env.run(session="s3"))[0], "references/save.md"))
+    role_transcript(env.transcript, at(335_000), COMPACT, COMPACT_SUMMARY)
+    texts.append(("role start", context_of(env.run("SessionStart"))[0], "references/save.md"))
+    builder_transcript(env.transcript, at(385_000), COMPACT, COMPACT_SUMMARY)
+    texts.append(("builder start", context_of(env.run("SessionStart"))[0], "references/builder.md"))
+    return texts
+
+
+def test_each_of_the_five_texts_names_its_file(env):
+    for label, text, name in _five_texts(env):
+        assert f"read its {name}" in text, label
+
+
+def test_the_file_each_text_names_exists_in_the_plugin(env):
+    for label, text, name in _five_texts(env):
+        assert name in text, label
+        assert (PLUGIN / "skills" / "session-rules" / name).is_file(), label
+    assert REFERENCES.is_dir()
+
+
+# The kind is read from the head only; a line the edge cuts is judged on its head part (#460)
+
+
+def test_a_role_line_that_starts_past_the_head_is_no_role(env):
+    write_transcript(env.transcript, *([PAD_LINE] * 1200), user_line(ROLE_START), at(LIMIT))
+    assert env.transcript.read_bytes().find(b"Act as the") > 1_048_576
+    assert_silent(env.run())
+
+
+def test_a_role_line_in_the_head_wins_over_long_matching_lines_past_it(env):
+    quoted = [tool_result_line("Act as the planner " + "z" * 3000) for _ in range(30)]
+    write_transcript(env.transcript, user_line(ROLE_START), *([PAD_LINE] * 1200), *quoted, at(LIMIT))
+    assert env.transcript.stat().st_size > 1_048_576
+    text, _ = context_of(env.run())
+    assert "prepare for a clear" in text
