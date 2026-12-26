@@ -1367,10 +1367,10 @@ const gone = new Map<string, boolean>()
 let isMigrating = false
 
 /**
- * The list of queue files `migrate` last checked and finished on (#474); with
- * none, the next read checks. A run that failed part way leaves it unset.
+ * True once `migrate` has run to its end in this process (#474). `register`
+ * clears it, and so does a run that failed part way: the next read checks.
  */
-let checkedFor: string | undefined
+let isChecked = false
 
 /** True when the file is not there; an error counts as there, so nothing moves. */
 async function isGone($: EngineInterface, file: string): Promise<boolean> {
@@ -1399,20 +1399,16 @@ async function isGone($: EngineInterface, file: string): Promise<boolean> {
  * Each session's `delivered:` and `noted:` records move first, then
  * `answers` and `notes`, then `logged`, so a stop part way never says an
  * Answer again, and the next read finishes the move. Nothing is deleted.
- * It runs at the first read in a process, then only when the list of queue
- * files differs from the one last checked, or when the last run did not finish
- * (a store read or write in it failed) (#474).
+ * It runs at the first read in a process, then only when the last run did not
+ * finish (a store read or write in it failed) (#474). The list of queue files
+ * is made once per `register` call, so it cannot change in between.
  */
 async function migrate(
   $: EngineInterface,
   sources: Source[],
   items: OwnerItem[],
 ): Promise<void> {
-  const list = sources
-    .map(one => slashed(one.file).toLowerCase())
-    .sort()
-    .join('\n')
-  if (isMigrating || list === checkedFor) return
+  if (isMigrating || isChecked) return
   isMigrating = true
   let isClean = true
   // A store read in this run: a failure is noted, so the next read checks again.
@@ -1497,7 +1493,7 @@ async function migrate(
     isClean = false
   } finally {
     isMigrating = false
-    checkedFor = isClean ? list : undefined
+    isChecked = isClean
   }
 }
 
@@ -1765,7 +1761,11 @@ function briefing(item: OwnerItem, place: string, header: string, penned: string
   ].join('\n')
 }
 
-let isPicking = false
+/**
+ * The end of the last `pickup` begun (#474). A read that finds one at work
+ * waits for it, also when it failed, and then does its own. It never rejects.
+ */
+let picking: Promise<void> = Promise.resolve()
 /** Requests whose entry the last read of its queue file did not hold (F10). */
 const absent = new Set<string>()
 
@@ -1784,8 +1784,12 @@ async function pickup(
   wrote: OwnerNotes,
   read: string[],
 ): Promise<void> {
-  if (isPicking) return
-  isPicking = true
+  const before = picking
+  let ended!: () => void
+  picking = new Promise<void>(done => {
+    ended = done
+  })
+  await before
   try {
     const mine = await me($)
     if (mine === undefined) return
@@ -1870,7 +1874,7 @@ async function pickup(
       })
     }
   } finally {
-    isPicking = false
+    ended()
   }
 }
 
@@ -3441,7 +3445,7 @@ export const register: Register = (on, settings) => {
   isWarned = false
   unmoved.clear()
   gone.clear()
-  checkedFor = undefined
+  isChecked = false
   forgetSettled()
   outgoing.clear()
 
@@ -3555,6 +3559,8 @@ export const register: Register = (on, settings) => {
   }).catch(($, e, next) => next(e))
 
   on('command.run', { command: 'owner' }, async ($, e) => {
+    // The pane opens after this read, so the list of ended records goes first (#474).
+    if (!/^(show\b|role\b|id$)/i.test((e.args ?? '').trim())) forgetSettled()
     const now = await refresh($, false)
     // `/owner show`, `/owner show a2`: the entries as text in the transcript,
     // where the mouse can select them.
