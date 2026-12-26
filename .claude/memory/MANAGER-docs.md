@@ -40,7 +40,7 @@ wait below ends.**
 other projects' records were read. Not checked: the live boards' grouping.
 The size alarm knows a session as a role only when its first message begins with its start line
 (issues/400 issuecomment-8095418160); any other session watches its own size.
-Sizes: 92 lines, 5578 bytes for this block (budget 300 / 18,000).
+Sizes: 92 lines, 5468 bytes for this block (budget 300 / 18,000).
 
 ### Next
 
@@ -78,12 +78,12 @@ Sizes: 92 lines, 5578 bytes for this block (budget 300 / 18,000).
   (`benjamininja/Dugout-Standard-App#230`, issuecomment-8096013888). Tools and dynasty said yes.
 - On the Dugout Standard planner: milestones and labels are done; its texts and Ready are left
   (`benjamininja/Dugout-Standard-App#230`, issuecomment-8095367754).
-- On the general manager's next branch sweep: the merged branch `docs/work-standard-487` on origin.
+- On the general manager's next branch sweep: the merged branch `docs/work-standard-lanes-487` on
+  origin.
 
 ### In flight
 
-No builder, no subagent and no open PR. The closeout of the worktree `work-standard-lanes`
-(branch `docs/work-standard-lanes-487`, PR #502) is due after the general manager's pull.
+No builder, no subagent and no open PR. PR #502 is closed out.
 
 ### Peers
 
