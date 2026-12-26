@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:32 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 18:33 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**. **Prepared** for a clear at the 300K alarm; no background
 command and no subagent runs. One builder runs ("In flight"). Compacts since the last clear:
 0. The session stands in its state worktree, not in the main checkout.
@@ -50,7 +50,7 @@ Sizes: the Current block has 148 lines, 8747 bytes (budget 300 / 18,000); the re
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
 1. **#185** (low: names only, no entry ids) is with its second builder ("In flight"). When it
-   reports: failing lines if it asks for them, then the re-proof, the code review, and Ben's
+   reports its PR green: the re-proof, the code review, and Ben's
    merge word by button.
 2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
    closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
@@ -75,7 +75,8 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 - **`t185-queue-names`**, #185, tier low, no profile, the second builder on that branch, from
   `7a2427e`: session 4604775b-9beb-4cc7-9150-cec9a403a782 (short id 4604775b), branch
   `worktree-t185-queue-names`. The first (3c67a1cc) is stopped: `claude rm` for both at the
-  closeout. 386 tests pass and 2 fail (issues/185 issuecomment-8100252155). **Ben let this
+  closeout. At `4b6702c` the plugin test passes, 389 of 389, run by this manager; the builder
+  was told and goes on to the security review and the PR. **Ben let this
   manager run the plugin test and send the failing lines, for #185 only:** a clean export of
   the pushed branch, then the output without its `(pass)` lines.
 
