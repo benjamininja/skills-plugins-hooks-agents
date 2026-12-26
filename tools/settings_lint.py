@@ -40,8 +40,16 @@ For Bash and PowerShell, each `*` of the narrow rule becomes a character no
 rule uses, and that text must match the wide rule. A wide rule's one final
 ` *` also matches the bare command, so the narrow rule's bare form must match
 too. For a path, only an equal path, a bare tool name or a `/**` prefix counts
-(never with `..`, never when the narrow path holds a `*`). A rule with `\\*`
-in it is never judged.
+(never with `..`, never when the narrow path holds a `*`, never with nothing
+left after the prefix). A rule with `\\*` in it is never judged.
+An allow is judged against another allow by plain text only, so a Bash or
+PowerShell allow that holds a shell operator (`&&`, `||`, `;`, `|`, `&`, a
+newline), a redirection, a substitution, or that starts with `find` or an exec
+wrapper (`watch`, `setsid`, `ionice`, `flock` and a few more), is not reported
+against another allow: the host matches those by part, and never by a wildcard.
+A deny or an ask still covers such an allow, because it applies when any part
+matches. A file given only as `--base` or `--base-for` gets check 7 and no
+check 1, 2 or 3; give it as a file argument too to lint it.
 """
 
 import argparse
@@ -54,6 +62,11 @@ SHELLS = ("Bash", "PowerShell")
 DEAD_FORMS = {"Write": "Edit", "NotebookEdit": "Edit", "MultiEdit": "Edit",
               "Glob": "Read", "Grep": "Read"}
 PLACEHOLDER = "\x00"
+SHELL_MARKS = ("&&", "||", ";", "|", "&", "\n", "\r", ">", "<", "$(", "`")
+# Commands a wildcard allow never approves as a wrapper or an action. The host's own list
+# (watch, setsid, ionice, flock, find) is not read, so a few of the same kind are added.
+WRAPPERS = frozenset(("find", "watch", "setsid", "ionice", "flock", "nice", "nohup", "timeout",
+                      "xargs", "env", "time", "stdbuf", "sudo", "doas"))
 MCP_PREFIX = re.compile(r"mcp__[^*]+?__")
 
 
@@ -152,6 +165,7 @@ def covers(wide, narrow):
         prefix = wide.spec[:-2]
         return ("*" not in prefix and "*" not in narrow.spec
                 and narrow.spec.startswith(prefix)
+                and narrow.spec[len(prefix):]  # `src/` is not judged against `src/**`
                 and not narrow.spec[len(prefix):].startswith("/")  # `/**` is not `//x`
                 and ".." not in re.split(r"[\\/]", narrow.spec))
     return False
@@ -193,11 +207,29 @@ def lint_lists(file, lists, prefix, out):
                 out.append(Finding(dead[0], file, prefix + name, 3, rule.raw, dead[1]))
 
 
+def risky(rule):
+    """A Bash or PowerShell rule the host does not match as plain text.
+
+    The host splits a compound command at its operators and an allow must match
+    each part; it judges a redirection apart; and a wildcard allow never approves
+    an exec wrapper or a `find` that runs or deletes. So a wide allow does not
+    cover such a rule by its text, and the script reports no shadow.
+    """
+    if rule.tool not in SHELLS or rule.spec is None:
+        return False
+    if any(mark in rule.spec for mark in SHELL_MARKS):
+        return True
+    word = re.match(r"[\w.-]+", rule.spec)
+    return bool(word) and word.group(0).lower() in WRAPPERS
+
+
 def find_shadow(name, rules, j, kept):
     rule = rules[j]
     for i, other in enumerate(rules):
         if i == j or not covers(other, rule):
             continue
+        if name == "allow" and (risky(rule) or risky(other)):
+            continue  # an allow is judged against an allow by plain text only
         if i > j and covers(rule, other):
             continue  # they cover each other: the later one is reported
         return name, other.raw
@@ -226,11 +258,11 @@ class Failure(Exception):
     pass
 
 
-def check_rules(file, data, where):
+def check_rules(file, data, where, names=LISTS):
     if not isinstance(data, dict):
         raise Failure("%s: %s is not an object" % (clean(file), where))
     lists = {}
-    for name in LISTS:
+    for name in names:
         value = data.get(name, [])
         if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
             raise Failure("%s: %s %s is not a list of strings" % (clean(file), where, name))
@@ -270,9 +302,9 @@ def load_profiles(path):
     for name, profile in profiles.items():
         if name.startswith("//"):
             continue
-        lists = check_rules(path, profile, "profile %s" % clean(name))
-        base = profile.get("baseSettings")
-        result[name] = (lists, base)
+        # dispatch.ps1 reads only a profile's allow and deny, and an empty baseSettings as none
+        lists = check_rules(path, profile, "profile %s" % clean(name), ("allow", "deny"))
+        result[name] = (lists, profile.get("baseSettings") or None)
     return result
 
 

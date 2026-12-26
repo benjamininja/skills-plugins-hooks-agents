@@ -497,6 +497,78 @@ def test_it_writes_no_file(tmp_path):
     assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
 
 
+# --- The code review of PR 475, round one ------------------------------------
+
+@pytest.mark.parametrize("narrow", [
+    "Bash(cd build && make)",
+    "Bash(cd build || make)",
+    "Bash(cd build; make)",
+    "Bash(cd build | tee x)",
+    "Bash(cd build & make)",
+    "Bash(cd build\nmake)",
+    "Bash(cd build > out.txt)",
+    "Bash(cd build < in.txt)",
+    "Bash(cd $(pwd))",
+    "Bash(cd `pwd`)",
+])
+def test_f1_check2_near_miss_a_compound_command_is_not_judged_against_a_wildcard_allow(tmp_path, narrow):
+    done, found = lint(tmp_path, allow=["Bash(cd *)", narrow])
+
+    assert kinds(found, 2) == []
+    assert done.returncode == 0
+
+
+@pytest.mark.parametrize("command", ["find", "watch", "setsid", "ionice", "flock"])
+def test_f1_check2_near_miss_a_find_or_wrapper_rule_is_not_judged_against_a_wildcard_allow(tmp_path, command):
+    done, found = lint(tmp_path, allow=[f"Bash({command} *)", f"Bash({command} build -type f -delete)"])
+
+    assert kinds(found, 2) == []
+    assert done.returncode == 0
+
+
+def test_f1_check2_a_compound_allow_is_not_a_wide_rule_either(tmp_path):
+    _, found = lint(tmp_path, allow=["Bash(cd build && *)", "Bash(cd build && make)"])
+
+    assert kinds(found, 2) == []
+
+
+def test_f1_check2_a_plain_command_is_still_reported(tmp_path):
+    _, found = lint(tmp_path, allow=["Bash(cd *)", "Bash(cd build)"])
+
+    assert kinds(found, 2) == [("FAULT", "allow", "Bash(cd build)", "allow: Bash(cd *)")]
+
+
+def test_f1_check2_a_deny_still_covers_a_compound_allow(tmp_path):
+    _, found = lint(tmp_path, allow=["Bash(cd build && make)", "Bash(find . -delete)"],
+                    deny=["Bash(cd *)", "Bash(find *)"])
+
+    assert kinds(found, 2) == [("FAULT", "allow", "Bash(cd build && make)", "deny: Bash(cd *)"),
+                               ("FAULT", "allow", "Bash(find . -delete)", "deny: Bash(find *)")]
+
+
+def test_f2_a_profiles_ask_list_is_not_read(tmp_path):
+    base = settings(tmp_path, name="base.json")
+    prof = profiles_file(tmp_path, {"p": {"allow": ["Bash(ls *)"], "ask": ["Bash(ls *)", "Write(a)"]}})
+    done = run("--profiles", prof, "--base", base)
+
+    assert (done.returncode, done.stdout) == (0, "")
+
+
+def test_f3_check2_near_miss_a_prefix_with_nothing_after_it_is_not_judged(tmp_path):
+    _, found = lint(tmp_path, allow=["Edit(src/**)", "Edit(src/)"])
+
+    assert kinds(found, 2) == []
+
+
+def test_f5_an_empty_baseSettings_is_no_base_file(tmp_path):
+    shared = settings(tmp_path, allow=["Read"], name="shared.json")
+    prof = profiles_file(tmp_path, {"p": {"baseSettings": "", "allow": ["Read"]}})
+    done = run("--profiles", prof, "--base", shared)
+
+    assert done.returncode == 1
+    assert [f[3:5] for f in findings(done)] == [("check 7", "Read")]
+
+
 # --- Hostile input (the security review of #192) ---------------------------
 
 def test_a_rule_with_many_stars_cannot_make_the_matcher_run_long(tmp_path):

@@ -93,7 +93,10 @@ the example settings files deny it.
     ```
 
     A profile that names `baseSettings` also needs
-    `--base-for <profile>=<its base file>`. CI runs the linter on this
+    `--base-for <profile>=<its base file>`. A file given only after
+    `--base` or `--base-for` is read for check 7 and gets no check 1, 2 or
+    3: name it among the files too, as the command shows for the builders'
+    file, to lint it. CI runs the linter on this
     plugin's templates only; a real file is linted by this run, and its
     output goes to the owner as text. The owner adds any allow rule for it.
 
