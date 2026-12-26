@@ -10,19 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, about 14:00 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 13:31 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, about 14:00 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
+2026-12-26, 13:31 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear
 during the day. Compacts since the last clear: 0. The general and the queue manager were reset at about 12:52 UTC, the
-docs manager started at about 13:25 UTC. **To reset at the next start, first: tools-builder-manager,** prepared at
-`aa5a153` with work. It was not reset by this session: it had a question open to Ben. What reached it after its push
-is on the tickets: PR #480's answer (pull/480 issuecomment-8094150895), the docs lane (#487 issuecomment-8094169172),
-dynasty's lock (#212 issuecomment-8094172215). The other two are at work.
+docs manager started after that; the general manager was reset again at 13:31 UTC, after its save (`35ddc88`). All
+three are at work: the next start resets one only if it says that it is prepared.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -36,7 +34,8 @@ dynasty's lock (#212 issuecomment-8094172215). The other two are at work.
    wording, with #366, #390, #241 and #295's line.
 2. **#487, milestones and labels, is the docs manager's** (new lane, opened on Ben's word of 2026-12-26). Its check of
    the figures is issuecomment-8094123711. The planner comments on its draft standard. Board 4 is written and read back
-   (#357 issuecomment-8093728887). To do: a Status and a milestone for #482 and #485; #183, #389 and #433 may be
+   (#357 issuecomment-8093728887). To do: a Status and a milestone for #482 and #485 (the reset text has no step
+   for a refused start line; PR #483 is merged as `129c7e4`, mod 0.20.0); #183, #389 and #433 may be
    finished, check each before closing. **"Safety first" leads the Ready column** (Ben, by button), so after the open
    PRs come #192's rest, #191 and #295.
 3. **#472, a map** (label `wayfinder:map`, its tickets are sub-issues). #473 is merged (`ee86f8a`, mod 0.19.0, the
