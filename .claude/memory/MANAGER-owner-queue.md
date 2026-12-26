@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 13:35 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
+2026-12-26, 13:54 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
 **tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
@@ -42,20 +42,22 @@ planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
 issuecomment-8093493573).
 Sizes: 108 lines, about 5800 bytes (budget 300 / 18,000).
 
-`main` and both checkouts stand at `129c7e4` (PR #483, mod 0.20.0; pulled at about 13:28
-UTC); CI on that commit is green.
+`main` and both checkouts stand at `d899988` (PR #480, the lane rules, which this session
+has read); CI on that commit is green. PR #483 was pulled at about 13:28 UTC.
 
 ### Next
 
 The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
 1. **#443, the live check of part two** (PR #483 is merged): at the next reset by the
-   planner, a manager whose process started after the pull above has its role. Next action
+   planner, a manager whose process started after 13:28 UTC
+   today has its role. Next action
    then: post it on #443 and close the ticket.
-2. **The lane waits for the planner's next brief** (`waits:planner` on #343, set today).
-3. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
-   PR #415 are on it (issuecomment-8002569138). Next action: its brief, once the planner
-   lifts the hold.
+2. **#343** (medium, on Ben's go, issues/343 issuecomment-8094679048): the builder runs (In
+   flight). Next action, when its PR is green by its own check: the code review (two passes
+   from 600 lines), hygiene, `tools/reproof.py`, then Ben's merge word by button.
+3. **After that merge:** one line to the general manager, which alone pulls and sweeps
+   (`references/lanes.md`); then this manager closes out its own builder.
 4. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
    issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
 5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
@@ -70,12 +72,13 @@ The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 ### Waiting
 
 - On Ben: no queue entry of this session, and no question open.
-- On the planner: #343, with Ben's choice, the lifted hold and the brief (`waits:planner`
-  there); the order of item 7; a tier for #485 (the general manager's files).
+- On the planner: the order of item 7; a tier for #485 (the general manager's files).
 
 ### In flight
 
-- None: no builder runs and no PR of this lane is open.
+- **`t343-answer-guards`**, #343, medium, session
+  d712c664-4c69-433b-afcf-3588547d7047, branch `worktree-t343-answer-guards`, base
+  `d899988`, `venv: no`, not heavy, no profile. No PR yet. It alone writes `register.tsx`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -113,6 +116,8 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button in the planner's chat: #343 covers submitted answers only
+  (issues/343 issuecomment-8094623597).
 - 2026-12-26, Ben by button here: PR #483 merged at `0579224` as `129c7e4` (pull/483
   issuecomment-8094184256); the recorder's `events/` folder in the live clone deleted
   (issues/443, last comment).
