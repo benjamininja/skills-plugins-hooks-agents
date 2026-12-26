@@ -34,39 +34,38 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:28 UTC, by session a63a7fcd-2e8f-449e-aae4-2c552c97e409, named
-**tools-owner-queue-manager**. **Prepared** for a clear, on Ben's word, at about 300K tokens;
-no background command and no subagent runs. Compacts since the last clear: 0. The session
-stands in its state worktree, not in the main checkout.
+2026-12-26, 17:34 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+**tools-owner-queue-manager**, at its start; not prepared. No background command and no
+subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
+not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` stands at `37965db` (PR #514), right after `7ded68c` (PR #510, this lane's); the tests
-of both were not read yet. Both checkouts stood at `5809699`; the pull is owed by the general
-manager, who was told. Sizes: 144 lines, about 8400 bytes (budget 300 / 18,000).
+`main` stands at `37965db` (PR #514). The tests of `7ded68c` (PR #510, this lane's) are green;
+those of `37965db` still ran, with every finished job green. Both checkouts stand at
+`5809699`; the pull is owed by the general manager, who was told.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#234 and #512 are done** (PR #510, `7ded68c`, owner-queue 0.21.3). Left: read `main`'s
-   tests on that commit and on `37965db` (red is a revert PR and an Action for Ben); once the
-   general manager reports the pull, the closeout of `t234-notes-heard` ("In flight").
-2. **The next ticket is #350** (low, held), then **#185** (medium, not held), **#344** and
-   **#347** (held). Ask the planner which of them gets its brief and its hold off first; the
-   start check of `session-dispatch` (since PR #506) wants the card in Ready. #185's three
-   questions are answered (issues/185 issuecomment-6885472513), and its brief starts from
-   PR #470's filter.
-3. **#443:** the live check of the role passed and is posted. Open for one line: a
-   `Session:` line re-keyed at a reset with an open queue entry. No clear of 2026-12-26 had
-   an open entry. Look at a later one, then close.
-4. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
-   on #405 stands (issues/262 issuecomment-8041200108).
+1. **#350** (low) is next. Its card is in Backlog and its brief lacks three things, so it is
+   not dispatched. The ask is on the ticket, with `waits:planner` (issues/350
+   issuecomment-8099122835). When the planner has moved it to Ready, it goes under the second
+   trial of #300, with no go from Ben.
+2. **#234 and #512 are done** (PR #510). Left: once the general manager reports the pull, the
+   closeout of `t234-notes-heard` ("In flight").
+3. **#185, #344, #347** follow, all in Backlog and none held now. What of each still holds in
+   the code at `7ded68c` stands in the same comment on #350. #185's three questions are
+   answered (issues/185 issuecomment-6885472513), and its brief starts from PR #470's filter.
+4. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
+   (2027-01-04) asks for it.
 
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
 - On the general manager: the pull of both checkouts after PR #510.
+- On the planner: #350's brief and its card in Ready (`waits:planner` on the ticket).
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
@@ -109,8 +108,6 @@ the app on 2026-12-26 at 15:02 UTC:
   entry, the second before the first final question shows.
 - Of PR #499, live, in a process on mod 0.21.1: the pane opens and its Sessions cards are
   drawn as before (pull/499 issuecomment-8096494797).
-- At a clear or reset with an open queue entry of this session: was its `Session:` line
-  re-keyed (issues/351 issuecomment-8038046385)?
 - Until #447 is closed: a plugin test that fails in `tools/reproof.py` is run again on a
   clean export with its whole output kept, for its name.
 - At the next check-in with Ben: the first state PR of this branch. None was ever opened.
