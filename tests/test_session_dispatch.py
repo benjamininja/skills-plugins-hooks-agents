@@ -66,8 +66,11 @@ def write_mark(admin, heavy, name, pid=None, started=None):
     (admin / "dispatch-mark").write_text("\n".join(lines) + "\n", encoding="ascii")
 
 
-def make_builder(project, name, heavy=False, rows=True):
-    """A builder worktree folder with a .git file naming an admin folder, as git writes them."""
+def make_builder(project, name, heavy=False, rows=True, status="busy"):
+    """A builder worktree folder with a .git file naming an admin folder, as git writes them.
+
+    The row is at work (status busy) unless a test says otherwise: an idle row holds no heavy slot.
+    """
     top = project / ".claude" / "worktrees" / name
     admin = project / ".git" / "worktrees" / name
     top.mkdir(parents=True)
@@ -75,7 +78,7 @@ def make_builder(project, name, heavy=False, rows=True):
     (top / ".git").write_text(f"gitdir: {admin.as_posix()}\n", encoding="utf-8")
     if heavy:
         write_mark(admin, True, name)
-    return {"name": name, "cwd": str(top), "pid": 100, "status": "idle", "id": name[:8].ljust(8, "0")}
+    return {"name": name, "cwd": str(top), "pid": 100, "status": status, "id": name[:8].ljust(8, "0")}
 
 
 @pytest.fixture
@@ -991,6 +994,90 @@ def test_a_mark_with_no_live_row_holds_nothing(project):
     out = dispatch(project, "-Tier", "low", "-Heavy").stdout
 
     assert "would pass" in hold_line(out)
+
+
+def passed_over_line(out):
+    return next((line for line in out.splitlines() if line.startswith("heavy:     passed over")), "")
+
+
+@pytest.mark.parametrize("state", ["done", "working"])
+def test_an_idle_heavy_builder_does_not_hold_whatever_its_state_says_and_is_named(project, state):
+    row = make_builder(project, "pbi-1", heavy=True, status="idle")
+    set_rows(project, [{**row, "state": state}])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert "held by" not in out
+    assert "no live builder of the" not in out
+    line = passed_over_line(out)
+    assert "the builder pbi-1 (" in line
+    assert "is marked heavy and idle, so it holds no slot" in line
+
+
+def test_an_idle_heavy_builder_passed_over_is_not_printed_for_a_dispatch_that_is_not_heavy(project):
+    row = make_builder(project, "pbi-1", heavy=True, status="idle")
+    set_rows(project, [row])
+    set_memory(project, availableMB=20000)
+
+    assert passed_over_line(dispatch(project, "-Tier", "low").stdout) == ""
+
+
+@pytest.mark.parametrize("status", ["busy", "waiting", "an-unknown-status"])
+def test_a_heavy_builder_whose_status_is_not_idle_holds(project, status):
+    row = make_builder(project, "pbi-1", heavy=True, status=status)
+    set_rows(project, [{**row, "state": "done"}])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "held by pbi-1 in " in out
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert passed_over_line(out) == ""
+
+
+def test_a_heavy_builder_with_no_status_holds(project):
+    row = make_builder(project, "pbi-1", heavy=True)
+    del row["status"]
+    set_rows(project, [{**row, "state": "done"}])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert passed_over_line(out) == ""
+
+
+def test_one_row_that_is_not_idle_is_enough_to_hold_a_worktree(project):
+    row = make_builder(project, "pbi-1", heavy=True, status="idle")
+    set_rows(project, [{**row, "state": "done"}, {**row, "pid": 101, "status": "busy", "state": "working"}])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert passed_over_line(out) == ""
+
+
+def test_an_idle_heavy_builder_passed_over_does_not_hide_one_at_work(project):
+    idle = make_builder(project, "pbi-1", heavy=True, status="idle")
+    busy = make_builder(project, "pbi-2", heavy=True, status="busy")
+    set_rows(project, [idle, busy])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builder pbi-2 (" in hold_line(out)
+    assert "(and " not in hold_line(out)
+    assert "the builder pbi-1 (" in passed_over_line(out)
+
+
+def test_an_idle_heavy_builder_whose_dispatch_is_still_in_its_setup_holds(project, running_process):
+    pid, started = running_process
+    row = make_builder(project, "pbi-1", status="idle")
+    write_mark(project / ".git" / "worktrees" / "pbi-1", True, "pbi-1", pid, started)
+    set_rows(project, [row])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert passed_over_line(out) == ""
 
 
 def test_a_heavy_dispatch_still_in_its_setup_holds_a_second_one(project, running_process):
