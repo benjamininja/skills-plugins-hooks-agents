@@ -14,6 +14,6 @@ Question: <for a medium brief, what to find out, where to start, and the shape o
 
 Done when: <the condition, checkable>
 Proof: <the exact command or commands, each one a builder may run; or: manager runs it>
-<The writer of a brief first runs each command above through the builders' settings: `settings_lint.py <builders settings> --commands <file of the commands>` (README, step 10). A command it calls REFUSED, UNSURE or NO RULE is changed or parked before the dispatch. Delete this line.>
+<The writer of a brief first runs each command above through the builders' settings: `settings_lint.py <builders settings> --commands <file of the commands>` (README, step 10). A command it calls REFUSED, UNSURE or NO RULE is changed or parked before the dispatch. It reads no profile, so for a brief with a `Profile:` line the answer leaves out the profile's rules. Delete this line.>
 
 Park, do not decide: <what in this work is the owner's>

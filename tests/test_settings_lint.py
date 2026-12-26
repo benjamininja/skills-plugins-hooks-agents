@@ -1122,10 +1122,88 @@ def test_commands_it_writes_no_file(tmp_path):
     assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
 
 
-def test_commands_a_deny_with_a_literal_star_escape_is_never_judged(tmp_path):
-    _, rows = ask_rules(tmp_path, ["git push"], allow=["Bash(git push)"], deny=["Bash(git push\\*)"])
+def test_commands_a_deny_with_an_escaped_star_is_a_literal_star_and_never_a_sure_refusal(tmp_path):
+    # F3 of the review of PR 503: the host's reading of `\*` is not documented, so a match is UNSURE
+    deny = ["Bash(git push\\*)"]
+    _, rows = ask_rules(tmp_path, ["git push", "git pushed", "git push*"], allow=["Bash(git push*)"], deny=deny)
+
+    assert rows[0][0] == "RULE" and rows[1][0] == "RULE"
+    assert rows[2] == ("UNSURE", "git push*", "git push*", "deny: Bash(git push\\\\*)")  # a backslash is doubled in the output
+
+
+# F1 of the review of PR 503: a quote left open must not swallow the rest of the chain
+
+@pytest.mark.parametrize("command", [
+    "echo it's done && gh pr merge 12",
+    'echo "a && gh pr merge 12',
+    "echo 'a && gh pr merge 12",
+    "echo $'it\\'s && gh pr merge 12",
+])
+def test_commands_f1_a_quote_that_is_never_closed_makes_the_command_unsure(tmp_path, command):
+    done, rows = ask_rules(tmp_path, [command], allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["UNSURE"]
+    assert done.returncode == 1
+
+
+def test_commands_f1_near_miss_an_ansi_c_quote_with_an_escaped_quote_is_read_whole(tmp_path):
+    _, rows = ask_rules(tmp_path, ["echo $'it\\'s' && gh pr merge 12", "echo $'it\\'s' && git status",
+                                   "echo \"it's\" && gh pr merge 12"],
+                        allow=["Bash(git status*)"], deny=["Bash(gh pr merge*)"])
+
+    assert [(r[0], r[2]) for r in rows] == [("REFUSED", "gh pr merge 12"), ("RULE", "git status"),
+                                            ("REFUSED", "gh pr merge 12")]
+
+
+def test_commands_f1_a_refused_part_still_beats_the_unclosed_quote(tmp_path):
+    _, rows = ask_rules(tmp_path, ["gh pr merge 12 && echo it's"], deny=["Bash(gh pr merge*)"])
+
+    assert answers(rows) == ["REFUSED"]
+
+
+# F2 of the review of PR 503: a deny or an ask with a glob in the tool's name is read
+
+@pytest.mark.parametrize("rule", ["*", "Ba*", "Bash*", "*ash(git status*)", "Ba*(git status*)", "Ba*(git status:*)"])
+def test_commands_f2_a_deny_with_a_glob_in_the_tool_name_refuses(tmp_path, rule):
+    done, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status*)"], deny=[rule])
+
+    assert rows == [("REFUSED", "git status", "git status", f"deny: {rule}")]
+    assert done.returncode == 1
+
+
+def test_commands_f2_an_ask_with_a_glob_in_the_tool_name_refuses(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status*)"], ask=["Ba*(git *)"])
+
+    assert answers(rows) == ["REFUSED"]
+
+
+@pytest.mark.parametrize("rule", ["Re*", "mcp__x__*", "Ba*(git push*)", "Edit*", "Ba*(npm *)"])
+def test_commands_f2_near_miss_a_glob_that_names_another_tool_or_command_refuses_nothing(tmp_path, rule):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Bash(git status*)"], deny=[rule])
 
     assert answers(rows) == ["RULE"]
+
+
+def test_commands_f2_near_miss_an_allow_with_a_glob_in_the_tool_name_is_skipped(tmp_path):
+    _, rows = ask_rules(tmp_path, ["git status"], allow=["Ba*(git status*)", "*"])
+
+    assert answers(rows) == ["NO RULE"]
+
+
+# F6 of the review of PR 503: an empty --commands is still --commands
+
+def test_commands_f6_an_empty_path_is_a_file_it_cannot_read(tmp_path):
+    done = run(settings(tmp_path, allow=["Bash(*foo)"]), "--commands", "")
+
+    assert done.returncode == 2 and done.stdout == ""
+
+
+# F9 of the review of PR 503: check 5 reads a backslash path too
+
+def test_check5_f9_a_builder_state_path_with_a_backslash_is_a_note(tmp_path):
+    _, found = lint(tmp_path, allow=["Edit(builder-state\\\\x.md)"])
+
+    assert [f[0] for f in kinds(found, 5)] == ["NOTE"]
 
 
 # The commands that the rule texts prescribe to every builder (#192)

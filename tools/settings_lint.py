@@ -25,9 +25,12 @@ skipped). The lists of the files are added together, as the host does, and the
 checks do not run. A command is split into parts at `&&`, `||`, `;`, `|`, `|&`
 and `&` outside quotes, and each part is judged; the answer of the command is
 that of its worst part. The answers, worst first:
-    REFUSED    a deny or an ask rule matches the part, or the whole line
-    UNSURE     a redirection, a substitution, a variable set in front, or a
-               wrapper word first (WRAPPERS, and `find` with an action)
+    REFUSED    a deny or an ask rule matches the part, or the whole line (a glob
+               in the rule's tool name counts: `*`, `Ba*`)
+    UNSURE     a redirection, a substitution, a quote that never closes, a
+               variable set in front, a wrapper word first (WRAPPERS, and `find`
+               with an action), or a match of a rule that holds an escaped
+               star, whose reading by the host is not documented
     NO RULE    no allow rule matches, and the part is not read-only
     RULE       an allow rule matches
     READ-ONLY  needs no rule: ls cat echo pwd head tail grep find wc which diff
@@ -75,10 +78,11 @@ PowerShell allow that holds a shell operator (`&&`, `||`, `;`, `|`, `&`, a
 newline), a redirection, a substitution, or that starts with `find` or an exec
 wrapper (`watch`, `setsid`, `ionice`, `flock` and a few more), is not reported
 against another allow: the host matches those by part, and never by a wildcard.
-An allow that holds a shell operator is judged against nothing: a deny or an ask
-is matched against the whole text, and the host matches it by part. One that
-only starts with `find` or a wrapper is still covered by a deny or an ask. A file given only as `--base` or `--base-for` gets check 7 and no
-check 1, 2 or 3; give it as a file argument too to lint it.
+An allow that holds a shell operator, a redirection or a substitution is judged
+against nothing: a deny or an ask is matched against the whole text, and the host
+matches it by part. One that only starts with `find` or a wrapper is still covered
+by a deny or an ask. A file given only as `--base` or `--base-for` gets check 7
+and no check 1 to 5; give it as a file argument too to lint it.
 """
 
 import argparse
@@ -98,7 +102,7 @@ WRAPPERS = frozenset(("find", "watch", "setsid", "ionice", "flock", "nice", "noh
                       "xargs", "env", "time", "stdbuf", "sudo", "doas"))
 MCP_PREFIX = re.compile(r"mcp__[^*]+?__")
 # Check 5: text that ties a rule to one job. A `t` counts only after a character that is no letter or digit.
-ONE_JOB = re.compile(r"#\d+|(?<![A-Za-z0-9])t\d+-|builder-state/")
+ONE_JOB = re.compile(r"#\d+|(?<![A-Za-z0-9])t\d+-|builder-state[/\\]")
 # --commands: words that need no rule inside the working folders, and the `find` actions that do
 READ_ONLY = frozenset(("ls", "cat", "echo", "pwd", "head", "tail", "grep", "find", "wc", "which",
                        "diff", "stat", "du", "cd"))
@@ -390,6 +394,11 @@ def split_command(line):
         elif ch == "\\" and i + 1 < n:
             cur.append(line[i:i + 2])
             i += 2
+        elif quote == "$'":  # ANSI-C quoting: a backslash escapes the quote (handled above)
+            cur.append(ch)
+            if ch == "'":
+                quote = None
+            i += 1
         elif quote == '"':
             cur.append(ch)
             if ch == '"':
@@ -397,6 +406,10 @@ def split_command(line):
             elif ch == "`" or line.startswith("$(", i):
                 substitutes = True
             i += 1
+        elif line.startswith("$'", i):
+            quote = "$'"
+            cur.append("$'")
+            i += 2
         elif ch == "'" or ch == '"':
             quote = ch
             cur.append(ch)
@@ -433,23 +446,55 @@ def split_command(line):
         else:
             cur.append(ch)
             i += 1
+    if quote:  # a quote never closed swallows the rest of the line: the parse is not to be trusted
+        substitutes = True
     flush()
     return parts
 
 
 def rule_matches(rule, text):
-    """True when a Bash rule matches the text. A rule the script can't judge (`\\*`) matches nothing."""
+    """True when an allow rule for Bash matches the text. A rule the script can't judge (`\\*`) matches nothing."""
     if rule.tool != "Bash" or rule.unjudged:
         return False
     return rule.spec is None or shell_match(rule.spec, text)
 
 
-def judge_part(part, redirects, substitutes, rules):
-    """(answer, covering) of one part; `rules` is {'allow': [Rule], 'deny': [...], 'ask': [...]}."""
+def deny_hit(rules, text):
+    """(answer, covering) when a deny or an ask rule reaches the text, else None.
+
+    A deny or an ask may carry a glob in the tool's name (`*`, `Ba*`): the host skips only an allow of
+    that form. A rule with `\\*` reads it as a literal star, and its host reading is not documented, so
+    its match is UNSURE and never REFUSED. A REFUSED later in the lists beats an earlier UNSURE.
+    """
+    unsure = None
     for name in ("deny", "ask"):
         for rule in rules[name]:
-            if rule_matches(rule, part):
+            if rule.tool is None or not glob_match(rule.tool, "Bash"):
+                continue
+            spec = rule.spec
+            if spec is not None:
+                if PLACEHOLDER in spec:
+                    continue
+                if spec == "*":
+                    spec = None
+                elif spec.endswith(":*"):
+                    spec = spec[:-2] + " *"
+            if spec is None:
                 return "REFUSED", "%s: %s" % (name, rule.raw)
+            if "\\*" in spec:
+                if unsure is None and shell_match(spec.replace("\\*", PLACEHOLDER),
+                                                  text.replace("*", PLACEHOLDER)):
+                    unsure = ("UNSURE", "%s: %s" % (name, rule.raw))
+            elif shell_match(spec, text):
+                return "REFUSED", "%s: %s" % (name, rule.raw)
+    return unsure
+
+
+def judge_part(part, redirects, substitutes, rules):
+    """(answer, covering) of one part; `rules` is {'allow': [Rule], 'deny': [...], 'ask': [...]}."""
+    hit = deny_hit(rules, part)
+    if hit:
+        return hit
     words = part.split()
     first = words[0] if words else ""
     if (redirects or substitutes or VARIABLE_FIRST.match(first)
@@ -469,11 +514,9 @@ def judge_command(line, rules):
     """(answer, part, covering) of a command: that of its worst part, the first one on a tie."""
     parts = split_command(line)
     judged = [(judge_part(text, redirects, substitutes, rules), text) for text, redirects, substitutes in parts]
-    if not any(j[0][0] == "REFUSED" for j in judged):
-        for name in ("deny", "ask"):
-            for rule in rules[name]:
-                if rule_matches(rule, line):
-                    judged.append((("REFUSED", "%s: %s" % (name, rule.raw)), line))
+    hit = deny_hit(rules, line)  # the whole line, after the parts: a part's own answer wins a tie
+    if hit:
+        judged.append((hit, line))
     if not judged:
         return "NO RULE", line, "-"
     (answer, covering), text = min(judged, key=lambda j: ANSWERS.index(j[0][0]))
@@ -531,7 +574,7 @@ def parse_args(argv):
     parser.add_argument("--base-for", action="append", default=[], metavar="NAME=FILE",
                         help="the base file of a profile that names baseSettings")
     args = parser.parse_args(argv)
-    if args.commands:
+    if args.commands is not None:
         if not args.files:
             parser.error("--commands needs a settings file")
         if args.profiles or args.base or args.base_for:
@@ -558,7 +601,7 @@ def main(argv=None):
     for stream in (sys.stdout, sys.stderr):  # a rule the console codec can't hold is escaped, not a crash
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="backslashreplace")
-    if args.commands:
+    if args.commands is not None:
         return ask_commands(args)
     findings, errors = [], []
 

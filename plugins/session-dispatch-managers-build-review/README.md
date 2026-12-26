@@ -125,7 +125,9 @@ the example settings files deny it.
     rule). Exit 0 when every command is `RULE` or `READ-ONLY`, 1 when one
     is not, 2 for a file it can't read. `REFUSED` is certain; `RULE` and
     `READ-ONLY` are not a promise, because the host has forms it does not
-    document. PowerShell commands are not judged. The checks do not run
+    document. PowerShell commands are not judged, and no profile is read:
+    for a brief with a `Profile:` line the answer leaves out the profile's
+    own rules. The checks do not run
     with `--commands`. A test runs the commands that the rule texts
     prescribe to every builder against the builders' template.
 
