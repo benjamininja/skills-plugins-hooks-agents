@@ -32,50 +32,45 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, about 17:15 UTC, by session 5776fafa-db1f-4d17-b500-8151905bb604, the lane's third
-start. At work. Compacts since the last clear: 0.
+2026-12-26, about 17:30 UTC, by session 5776fafa-db1f-4d17-b500-8151905bb604, the lane's third
+start. **Prepared for its clear,** at about 300,000 tokens. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
+Nothing runs in the background.
 
 ### Next
 
-0. **The review of all 67 open tickets** (Ben's ask in this chat): the record is issues/487
-   issuecomment-8098287701. Nothing is closed yet. Ben's yes on its parts 1 and 2 (12 and 5
-   tickets), then the talks of part 3 a few at a time, by button here. What a close moves first
-   stands in the record. The rewrites of part 4 are the planner's.
-1. **PR #506 is on `main`** (2026-12-26, 16:47 UTC). The general manager asked this lane to hold its
-   merges until its line after the pull. **Then the lane labels come first:** `lane:general` does
-   not exist yet, and 55 of 67 open tickets have no lane label, so the general lane can dispatch
-   nothing. Close what Ben says yes to before labelling, so that fewer need one.
-2. **#508 (low, this lane, no builder):** one bullet in `docs/work-standard.md` on a private
-   project's board, and in the same PR the paragraph "**`held` stays on until the rules can read
-   the rest**" goes out. The brief is in the ticket's body. One document review, Ben's word.
-3. **The clean-up of #487, in this order:** the six cards in Ready that are not ready
-   (issuecomment-8097111568); then `held`, by the planner's checked list
-   (issuecomment-8095960844) and the closed tickets of issuecomment-8095418197; then a lane label
-   on every open ticket, and the standard's colors. Read back, then #487's closing is Ben's word.
-4. **New tickets** keep to the seven milestones: at a start, `gh issue list --search "no:milestone"`.
-5. **Board 4, for Ben's hand,** after PR #506: a view by lane, and a look that
-   [By result](https://github.com/users/benjamininja/projects/4/views/11) is grouped by
-   milestone. One queue entry with exact steps, sent ready to the general manager.
-6. **#382** (held) and **#357** carry this lane's label too: the first waits for Ben's word or for
-   the planned updates, the second is the boards' record.
+1. **Ben's yes on 17 closes** (issues/487 issuecomment-8098287701, parts 1 and 2). Asked in this
+   chat with two answers, "Close all 17" and "Only the 12 finished"; not answered at this save. On his
+   yes: first move what the record's third column names, then close each with one line that links the
+   record. #366 first needs the planner's word (issues/366 issuecomment-8098193557).
+2. **PR #514 (#508)**, head `dd99e61`: its review is done and posted. Left: the three required checks,
+   the general manager's line that merges are free (it merges PR #509 at this save), then Ben's
+   merge word by button at that head. After the merge: closeout of the worktree and branch
+   `docs/work-standard-private-board-508`, and one line to the general manager.
+3. **The talks with Ben,** part 3 of the same record, a few at a time by button here: #426, #54, #53,
+   #50, #226, #215, #382. #295 is the planner's to ask.
+4. **What is open in this lane** (issues/487 issuecomment-8098413979): the columns of By result; the
+   label `owner-led` after Ben's answer to the planner; a ticket for `vendor-check.yml`.
+5. **Board 4, for Ben's hand:** a view by lane. One queue entry with exact steps, sent ready to the
+   general manager, together with the columns of By result if Ben wants them.
+6. **At a start:** `gh issue list --search "no:milestone"`, and a look for an open ticket with no lane.
+7. #487 closes on Ben's word when 1 to 5 are done. #382 (held) and #357 carry this lane's label.
 
 ### Waiting
 
-- On Ben: his yes on the closes (Next, 0), asked in this chat. No queue entry.
-- On the general manager: its line after the pull of PR #506 (Next, 1).
-- On the dynasty planner: the milestones are in place; its label changes wait for the revised
-  rule text there (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`,
-  issuecomment-8095561403).
-- On the Dugout Standard planner: nothing but whether the refined lane wording fits there
-  (`benjamininja/Dugout-Standard-App#230`, issuecomment-8096013888); its board and labels are done.
-- On the general manager's next branch sweep: the merged branch `docs/work-standard-lanes-487` on
-  origin.
+- On Ben: the closes (Next, 1); soon the merge word for PR #514. No queue entry of this lane.
+- On the Tools planner: Ben's answer on the word `owner-led`; whether #366 closes.
+- On the general manager: its line that merges are free; the next branch sweep, for the merged branch
+  `docs/work-standard-lanes-487` on origin.
+- On the dynasty planner: its label changes wait for its own rule text
+  (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`, issuecomment-8095561403).
+- On Dugout Standard: nothing. Its docs manager's three questions are answered there
+  (`benjamininja/Dugout-Standard-App#230`, issuecomment-8098370951).
 
 ### In flight
 
-No builder, no subagent and no open PR. PR #502 is closed out.
+PR #514 (above). No builder and no subagent.
 
 ### Peers
 
@@ -111,6 +106,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-26, Ben by button in the planner's chat: five columns, GitHub fills In Review
   (issues/487 issuecomment-8096406121). PR #502 merged at `1fb6021` as `f0ee3d0` on his word here
   (pull/502 issuecomment-8096706983). In Review is proven on board 4 (issuecomment-8096840185).
+- 2026-12-26: PR #506 is on `main`; the clean-up of #487 is done but for PR #514: lanes, the Ready
+  column, `held` and colors (issues/487 issuecomment-8098370997).
 
 ## Reference
 
