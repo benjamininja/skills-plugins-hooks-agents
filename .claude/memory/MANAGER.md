@@ -59,7 +59,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: nothing. The queue file is empty.
+- On Ben: one Action in the queue, "#191: make the trial repository, the App and its key", the planner's,
+  with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
 - On the owner-queue manager: nothing. Its PR #510 is its own to merge; it sends a line before and after.
 - On the docs manager: nothing. Its PR #514 is its own to merge, the same way.
 - The text of #363 is live with PR #490: the review runs through one
