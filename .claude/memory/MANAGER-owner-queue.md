@@ -34,15 +34,15 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:19 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 18:31 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and both checkouts stand at `038eb24` (PR #523, the general manager's); its tests still
-ran. No merge here before they are green.
+`main` and the main checkout stand at `b91f3d2` (PR #524, the general manager's). No merge here
+before the general manager's line that its PR #521 is through, and `main` is green.
 Worktrees by the closeout script: 1 with an open PR, 5 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
@@ -62,14 +62,19 @@ The order is the planner's of 2026-12-26 (#407's body).
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
+- On the planner, holding nothing: a tier and a place for #527 (builders can't read a failing
+  plugin test); this manager's advice is before #344.
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- **`t185-queue-names`**, #185, tier low, no profile, base `038eb24`: session
-  3c67a1cc-1235-47ab-a2be-9de2bb5fbba9 (short id 3c67a1cc), branch
-  `worktree-t185-queue-names`.
+- **`t185-queue-names`**, #185, tier low, no profile, the second builder on that branch, from
+  `7a2427e`: session 4604775b-9beb-4cc7-9150-cec9a403a782 (short id 4604775b), branch
+  `worktree-t185-queue-names`. The first (3c67a1cc) is stopped: `claude rm` for both at the
+  closeout. 386 tests pass and 2 fail (issues/185 issuecomment-8100252155). **Ben let this
+  manager run the plugin test and send the failing lines, for #185 only:** a clean export of
+  the pushed branch, then the output without its `(pass)` lines.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched four tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519) and #185. Nothing went wrong with the
@@ -115,6 +120,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: the manager runs the plugin test for #185's builder and
+  passes on the failing lines (issues/185 issuecomment-8100252155).
 - 2026-12-26, Ben by button here: PR #519 merged at `712bd5a` as `9bc0745` (pull/519
   issuecomment-8099756795).
 - 2026-12-26, Ben by button here: PR #510 merged at `8bac927` as `7ded68c` (pull/510
