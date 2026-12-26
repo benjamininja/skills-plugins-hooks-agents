@@ -101,16 +101,40 @@ const PEER =
   /^\s*(?:Another Claude session sent a message:\s*)?(?:<cross-session-message[^>]*>\s*)?/i
 
 /**
+ * A block of the app's own, from its opening tag to its closing tag: the note
+ * on linked sessions (`system-reminder`) and the view note
+ * (`artifact-view-context`). The app puts one or more in front of a first
+ * prompt, and a start line behind them is still the first words the owner or
+ * the sender wrote (#443). Only white space may stand between blocks.
+ */
+const APP_BLOCK =
+  /^\s*<(system-reminder|artifact-view-context)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/i
+
+/** The text with its leading blocks of the app taken off, then the peer frame. */
+function unframed(text: string): string {
+  let body = text
+  for (;;) {
+    const next = body.replace(APP_BLOCK, '')
+    if (next === body) break
+    body = next
+  }
+
+  return body.replace(PEER, '')
+}
+
+/**
  * A role's start line, when the text is one: it begins `Act as the` (inside a
- * peer message's frame, or bare) and holds `state branch`, in any letter case.
- * The kind is read from the role's words, up to the first ` of ` or full stop;
- * the branch is the name after `state branch`, with or without code marks.
+ * peer message's frame, or bare, behind any leading blocks of the app) and
+ * holds `state branch`, in any letter case. A start line after any other words,
+ * or inside a block, is none. The kind is read from the role's words, up to the
+ * first ` of ` or full stop; the branch is the name after `state branch`, with
+ * or without code marks.
  */
 export function startLineOf(
   text: string,
 ): { kind: Kind | undefined; branch: string | undefined } | undefined {
   // A start line copied from a role file may keep its `> ` quote marks.
-  const body = text.replace(PEER, '').replace(/^[ \t]*>[ \t]?/gm, '').trimStart()
+  const body = unframed(text).replace(/^[ \t]*>[ \t]?/gm, '').trimStart()
   const begun = /^act as the\s/i.exec(body)
   if (!begun || !/state branch/i.test(body)) return undefined
   const rest = body.slice(begun[0].length)
