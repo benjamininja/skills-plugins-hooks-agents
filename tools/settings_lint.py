@@ -61,7 +61,9 @@ def clean(text):
     """Escape control and line characters, so a rule can't forge an output line."""
     out = []
     for ch in str(text):
-        if ch == "\\" or ch.isprintable():
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch.isprintable():
             out.append(ch)
         elif ch == "\n":
             out.append("\\n")
@@ -97,14 +99,38 @@ class Rule:
                 spec = spec.lower()
         self.spec = spec
         self.key = (self.tool, spec)
-        self.unjudged = spec is not None and "\\*" in spec
+        # `\*`, and the NUL that stands for a star in the cover test, are never judged
+        self.unjudged = spec is not None and ("\\*" in spec or PLACEHOLDER in spec)
 
 
-def shell_regex(spec):
-    parts = spec.split("*")
-    if len(parts) == 2 and spec.endswith(" *"):
-        return re.compile(re.escape(spec[:-2]) + r"( .*)?", re.S)
-    return re.compile(".*".join(re.escape(p) for p in parts), re.S)
+def glob_match(pattern, text):
+    """Whole-text match where `*` is any run of characters. No regex, so a
+    rule with many stars can't make it run long (at worst len(p) * len(t))."""
+    p = t = 0
+    star = mark = -1
+    while t < len(text):
+        if p < len(pattern) and pattern[p] == "*":
+            star, mark = p, t
+            p += 1
+        elif p < len(pattern) and pattern[p] == text[t]:
+            p += 1
+            t += 1
+        elif star >= 0:
+            mark += 1
+            t = mark
+            p = star + 1
+        else:
+            return False
+    while p < len(pattern) and pattern[p] == "*":
+        p += 1
+    return p == len(pattern)
+
+
+def shell_match(spec, text):
+    """The host's match of a Bash or PowerShell rule: one final ` *` also matches the bare command."""
+    if spec.count("*") == 1 and spec.endswith(" *") and text == spec[:-2]:
+        return True
+    return glob_match(spec, text)
 
 
 def covers(wide, narrow):
@@ -119,14 +145,14 @@ def covers(wide, narrow):
         texts = [narrow.spec.replace("*", PLACEHOLDER)]
         if narrow.spec.count("*") == 1 and narrow.spec.endswith(" *"):
             texts.append(narrow.spec[:-2])
-        pattern = shell_regex(wide.spec)
-        return all(pattern.fullmatch(t) for t in texts)
+        return all(shell_match(wide.spec, t) for t in texts)
     if wide.spec == narrow.spec:
         return True
     if wide.spec.endswith("/**"):
         prefix = wide.spec[:-2]
         return ("*" not in prefix and "*" not in narrow.spec
                 and narrow.spec.startswith(prefix)
+                and not narrow.spec[len(prefix):].startswith("/")  # `/**` is not `//x`
                 and ".." not in re.split(r"[\\/]", narrow.spec))
     return False
 
@@ -223,6 +249,8 @@ def load(path):
         raise Failure("%s: the file is not UTF-8 text" % clean(path))
     except ValueError as exc:
         raise Failure("%s: not valid JSON (%s)" % (clean(path), clean(exc)))
+    except RecursionError:
+        raise Failure("%s: the JSON is nested too deeply" % clean(path))
 
 
 def load_settings(path):
@@ -275,6 +303,9 @@ def parse_args(argv):
 
 def main(argv=None):
     args, base_for = parse_args(sys.argv[1:] if argv is None else argv)
+    for stream in (sys.stdout, sys.stderr):  # a rule the console codec can't hold is escaped, not a crash
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     findings, errors = [], []
 
     for path in args.files:

@@ -6,6 +6,7 @@ a subprocess, so the exit code and the printed line are what is tested.
 """
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -494,6 +495,55 @@ def test_it_writes_no_file(tmp_path):
     run(path)
 
     assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+# --- Hostile input (the security review of #192) ---------------------------
+
+def test_a_rule_with_many_stars_cannot_make_the_matcher_run_long(tmp_path):
+    wide = "Bash(" + "a*" * 60 + "b)"
+    narrow = "Bash(" + "a*" * 60 + "c)"
+    path = settings(tmp_path, allow=[wide, narrow, "Bash(" + "*" * 200 + "x)"])
+    done = subprocess.run([sys.executable, "-I", str(SCRIPT), str(path)],
+                          capture_output=True, text=True, encoding="utf-8", timeout=30)
+
+    assert done.returncode == 0 and done.stdout == ""
+
+
+def test_a_nul_in_a_rule_is_never_judged(tmp_path):
+    _, found = lint(tmp_path, allow=["Bash(a\x00b)", "Bash(a*b)"])
+
+    assert kinds(found, 2) == []
+
+
+def test_check2_near_miss_a_root_slash_prefix_does_not_cover_a_double_slash_path(tmp_path):
+    _, found = lint(tmp_path, allow=["Read(/**)", "Read(//etc/x)"])
+    assert kinds(found, 2) == []
+
+    _, found = lint(tmp_path, allow=["Read(/**)", "Read(/x)"])
+    assert kinds(found, 2) == [("FAULT", "allow", "Read(/x)", "allow: Read(/**)")]
+
+
+def test_a_backslash_is_doubled_in_the_output(tmp_path):
+    done = run(settings(tmp_path, deny=["Write(a\\nb)"]))
+
+    assert done.stdout.split("\t")[4] == "Write(a\\\\nb)"
+
+
+def test_a_character_the_console_cannot_hold_is_escaped_not_a_crash(tmp_path):
+    path = settings(tmp_path, deny=["Write(\u65e5\u672c)"])
+    env = dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0")  # -I would ignore both
+    done = subprocess.run([sys.executable, str(SCRIPT), str(path)], capture_output=True, env=env)
+
+    assert done.returncode == 1
+    assert b"\\u65e5\\u672c" in done.stdout
+
+
+def test_a_deeply_nested_file_exits_2(tmp_path):
+    bad = tmp_path / "deep.json"
+    bad.write_text("[" * 200000, encoding="utf-8")
+    done = run(bad)
+
+    assert done.returncode == 2 and done.stdout == ""
 
 
 # --- The plugin's four templates -------------------------------------------
