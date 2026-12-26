@@ -61,6 +61,7 @@ it right before the step, if you have not read it since your last clear or
 compact:
 
 - in your first turn after a reset: `reset.md`;
+- when the owner's day ends: `day.md`;
 - before a dispatch: `ticket.md`;
 - before you start a reviewer, or answer or rule on findings:
   `code-review.md`;
