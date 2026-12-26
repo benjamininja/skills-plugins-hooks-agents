@@ -23,8 +23,8 @@ holds, since most have no record of their own.
 Sizes of this block: 148 lines and 7812 bytes (budget 300 / 18,000); with the
 preferences and `PROJECT-RULES.md`, the read list: 34278 bytes.
 
-`origin/main`, the main checkout and the live clone are level at `d09a87b`
-(PR #466), and CI on `main` is green there. The hand-over is recorded
+`origin/main`, the main checkout and the live clone are level at `f091e77`
+(PR #467), and CI on `main` is green there. The hand-over is recorded
 (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -37,13 +37,10 @@ or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
 1. Done 2026-12-26: the new queue id is pushed and sent.
-2. **PR #467 and PR #469: Ben's merge word,** one button for both. Both are Green
-   with the re-proof posted: #467 at `51e8c74` (pull/467 issuecomment-8070454236),
-   #469 at `4847b60` (pull/469 issuecomment-8070411931). They change the same
-   version line, so the second takes `main` in, and Ben's word is asked again at
-   its new head. The planner asked for #467 first. Then the pull and the closeout.
-   #469 is a hook, so the pull notice goes to dff-etl-manager and dff-app-manager
-   too.
+2. **PR #469:** its builder was woken to take `main` in, with version 0.9.20. At
+   the new head: CI, hygiene and the re-proof again, then **Ben's merge word again
+   at that head** (he chose this order by button). It is a hook, so the pull notice
+   goes to dff-etl-manager and dff-app-manager too.
 3. **#464** (medium, #461 rides along): its builder saved and ended at `b0d7bd1`
    (issues/464 issuecomment-8070464834). **The planner has ruled** on the one
    existing test (issues/464 issuecomment-8092431954; the text is in the draft
@@ -56,10 +53,11 @@ rule text comes with #401).
    (issues/192 issuecomment-8069685814). It goes on from
    issuecomment-8070329140; the PR body says
    `Part of #192` (issuecomment-8070335948).
-5. **#460** (low, not held) after PR #469 has merged, and **#471** (low, not held)
-   after PR #467 has merged: both may go under the trial of #300. #460 changes the
-   same script as PR #469, whose two advisories may ride along if the planner says
-   so (pull/469 issuecomment-8070387633).
+5. **#471** (low, not held, under the trial of #300): its place has come. The dry
+   run passed on 2026-12-26, but the CPU stood at 100% with four live builders, so
+   it starts when one has ended, as `t471-state-refs`, version 0.9.22. **#460**
+   (low, not held) after PR #469 has merged; that PR's two advisories may ride along
+   if the planner says so (pull/469 issuecomment-8070387633).
 6. **#400** closes when a builder past 300K has got its text, after PR #469 is
    live. Until then this manager reads its builders' sizes and tells one past 300K
    to save and end.
@@ -70,7 +68,8 @@ rule text comes with #401).
 ### Waiting
 
 - On Ben, in the queue: "Start the threat-model reminder twice by hand (#203)",
-  Session 14742fd3-88b3-4500-a7e7-4545dc03959d. When it is ticked: read both runs,
+  its `Session:` line still
+  names 1acb8949-e6ee-4311-b9a5-b8d06e027475: the mod has not moved it. When it is ticked: read both runs,
   post them on #203 and close it. With no tick by 2027-01-01, 13:23 UTC, the
   schedule makes the first run.
 - On the planner's text PRs, each read as not merged on 2026-12-25:
@@ -82,15 +81,15 @@ rule text comes with #401).
 
 ### In flight
 
-- **t459-save-state,** PR #467, session bfa36028-b4ea-4b24-a7f4-4e3c8809121f, and
-  **t468-alarm-grep,** PR #469, session 862c4be1-2896-4c89-86fb-a031f7849c70: done,
-  idle, kept until their merges.
+- **t468-alarm-grep,** PR #469, session 862c4be1-2896-4c89-86fb-a031f7849c70:
+  running, woken for the merge of `main`.
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d, and
   **t192-settings-lint,** #192, session c5e09469-b5e1-47e0-8de3-42256294c6a7:
-  running, started 2026-12-26 on their earlier goes.
+  running, started 2026-12-26 on their earlier goes. #192 takes version 0.9.21; its
+  refused call has Ben's answer (issues/192 issuecomment-8092668706).
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #466: none loose.
+manager is running. The last sweep was after PR #467: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203 and #463, all merged, and #468, whose PR
@@ -130,6 +129,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #467 merged at `f091e77`, on Ben's word by button here
+  (pull/467 issuecomment-8092560217).
 - 2026-12-25: PR #466 merged at `d09a87b`, on Ben's word by button here
   (pull/466 issuecomment-8070155589).
 - 2026-12-25: the go for #192, after #468, by button here (issues/192
