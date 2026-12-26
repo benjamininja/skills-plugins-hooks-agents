@@ -3,9 +3,8 @@
 Read this only where the project's rules file has a **lane table**, or
 when a planner thinks a second manager would help. A project with no
 lane table has one builder manager, and nothing below applies to it.
-
-The decision and the options passed over are in ADR-0021 of the central
-repository (`docs/adr/0021-lanes-and-manager-templates.md`).
+The decision, and what was passed over, is ADR-0023 of the central
+repository.
 
 ## The resting state
 
@@ -96,6 +95,8 @@ On the owner's yes, in this order:
 **The lane table** stands in the project's rules file. Its columns:
 lane, session name, folders, state branch and file, builder prefix,
 label. The general manager holds every label with no manager of its own.
+A lane's manager has the same role file as the general one. Its start
+line adds "for the lane `<name>` only" and names its own state branch.
 
 **Tickets**
 
@@ -117,15 +118,17 @@ label. The general manager holds every label with no manager of its own.
   that makes the other true goes first.
 - **One line of another lane's document:** when a PR makes such a line
   untrue, the same PR changes it, if the ticket names the line.
-- Across lanes, two open PRs never change the same file. The second
-  manager waits.
+- Across lanes, two open PRs never change the same file: the second
+  manager waits. For a generated file or a version line, the second PR to
+  merge takes the main branch in instead.
 - **In no lane:** rules, role files, state files and decision records.
   A ticket on one of these carries the general label. One exception: a
   decision record that a ticket's brief names.
 
 **Shared steps** belong to one manager, the general one unless the lane
 table names another: pulls of a main checkout, branch sweeps, the order
-of migrations. Each manager closes out only the builders it dispatched.
+of migrations. After a merge that needs a pull, a lane's manager sends
+that one a line. Each manager closes out only the builders it dispatched.
 
 **The owner's queue** has the one writer that `references/parking.md`
 names, the general manager here. A manager of another lane sends it a
@@ -139,11 +142,13 @@ starts with its lane, for example "App manager:".
 
 ## Merging while two or more managers run
 
+That is as long as the lane table has a row beside the general one.
+
 **Where tests run on the main branch:** no manager merges until the
 tests on its newest commit have finished green. Only the fix or the
 revert of a red main branch goes before that. This is the one case in
-which the read of the main branch is a wait (`session-rules`, "CI as a
-gate", line 3). A project with one manager running merges as before.
+which the read of the main branch is a wait (`references/merge.md`,
+merge point 3).
 
 **Where no test runs on the main branch,** there is nothing to wait for.
 Before a merge the manager reads what reached the main branch since the
@@ -176,8 +181,8 @@ worktree or session that nobody holds) is left:
 3. The planner sends the general manager the state file's open items,
    and the general manager puts them in its own state file.
 4. The lane's state PR merges, on the owner's word as for any state PR.
-5. The general manager removes the lane's worktree by the closeout
-   steps. The state branch goes only on the owner's word for it.
+5. The lane's state branch and its worktree go only when the owner names
+   them; the general manager then removes them.
 6. The planner takes the row out of the lane table in its next text PR,
    and archives the session on the owner's yes.
 

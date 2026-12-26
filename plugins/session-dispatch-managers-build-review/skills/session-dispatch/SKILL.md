@@ -43,6 +43,11 @@ All of these hold, or there is no dispatch:
   `session-rules` loosens. The manager says in its next report which
   tickets it dispatched this way. A project whose rules file names no
   such tier keeps the owner's word for every dispatch;
+- where the project's rules file has a lane table, the ticket is this
+  manager's by its lane label, and no comment on it is a dispatch line
+  whose work is still open. At the dispatch the manager posts its own:
+  the lane and the builder's name (`session-rules`,
+  `references/lanes.md`);
 - the brief is written to a file and holds no double quote;
 - a brief whose work changes the project's list of packages says
   `venv: full` (`session-rules`, `references/ticket.md`). One that says anything

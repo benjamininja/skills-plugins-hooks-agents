@@ -40,6 +40,13 @@ store the first for the `owner-queue` mod:
 
 The read list is the Start section below. Neither line holds state.
 
+**In a lane.** This file serves each manager of this repository's lane table
+(`PROJECT-RULES.md`, "For every role"). A lane's manager has its own lines in
+its state file: they say "for the lane `<name>` only" and name its state
+branch and file, which it reads in step 4 in place of the ones there. The
+queue file and the closeout pulls below are the general manager's: a lane's
+manager sends it the ready entry, and one line after a merge.
+
 ## Start
 
 Read in this order, then act:
@@ -100,6 +107,8 @@ compact:
 - in your first turn after a reset: `reset.md`;
 - before a dispatch: `ticket.md`, and "Before a dispatch" of
   `PROJECT-RULES.md`;
+- before a dispatch, a merge or a closeout, while the lane table has two
+  rows: `lanes.md`;
 - before you open a PR of rule text, start a reviewer, or answer or rule on
   findings:
   `code-review.md`;
@@ -153,10 +162,8 @@ In this repository and no other:
   Until the rule text of #217 is live, the state-back is that branch
   with a PR, as `session-rules` says.
 
-Tickets come from two planners. The Tools planner plans this
-repository; the dynasty planner plans the owner-queue mod, whose tickets
-also live here. A ticket's first lines say which planner reads its PR.
-Ask that one, for a missing tier or profile as for a PR read.
+Tickets come from the Tools planner, the owner-queue mod's included
+(#137). Ask it for a missing tier or profile, and for a PR read.
 
 - **A go given in a planner's chat is a report.** Before a dispatch,
   ask the owner by button in your own chat, and quote the recorded go.

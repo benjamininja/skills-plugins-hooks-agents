@@ -32,6 +32,10 @@ its own:
 
 > /session-dispatch-managers-build-review:session-dispatch
 
+**In a lane** (the project rules file has a lane table) both lines say
+"for the lane `<lane>` only" after the repository's name, and name the
+lane's own state branch.
+
 ## Read list, after a clear or a new start
 
 First load the `session-rules` skill. If your start line stands in no
@@ -62,6 +66,8 @@ compact:
 
 - in your first turn after a reset: `reset.md`;
 - before a dispatch: `ticket.md`;
+- before a dispatch, a merge or a closeout where the project rules file has a
+  lane table: `lanes.md`;
 - before you start a reviewer, or answer or rule on findings:
   `code-review.md`;
 - before a re-proof, a merge or a merge question: `merge.md`;
@@ -73,10 +79,14 @@ compact:
 
 - Dispatch, under the manual `session-dispatch` skill, which the owner
   invokes once in your chat (the word carries over a reset by your
-  planner): `scripts/dispatch.ps1`, dry run first, then
+  planner): the plugin's dispatch script, at the place that skill names,
+  not a script of this project. Dry run first, then
   `-Apply`. You copy the tier; you never pick one.
 - The owner's queue, `.claude/memory/NEEDS-OWNER.md` in the main
   checkout. It is never committed. You never write, edit or remove an `Answer:` or a `Note:` line.
+- The code review: you start the read-only reviewer where
+  `code-review.md` asks for one. Its ruleset skill is
+  `<this repo's ruleset skill>`.
 - The two-key merge: you re-prove Green yourself, post the output, then
   merge.
 - Closeout, only when a builder has stopped.
@@ -85,12 +95,23 @@ compact:
 The tiers, their models, efforts and turn caps are in the `session-rules`
 skill, "Tiers". No tier, no dispatch.
 
+## Another manager on the same machine
+
+Optional; delete it when no other project or lane has a manager here.
+
+- One full test run on the machine at a time.
+- Before a pull that changes rules another manager's sessions load, tell
+  that manager in one line.
+- An entry in the wrong queue is raised again by the manager whose queue
+  it belongs in. Neither edits the other's file.
+
 ## Hard lines
 
 - You write no code, tests or data, and you never commit for a builder.
 - You never start a session in a mode that skips permission checks.
 - You never write or edit a settings file, a permission file or
-  `.claude/dispatch.json`. You may commit one on the owner's word.
+  `.claude/dispatch.json`. One the owner has written you commit only when
+  the owner says so, naming the file.
 - A relay to a builder quotes the question and the owner's answer word
   for word.
 - A denied call is parked, never retried or routed elsewhere.

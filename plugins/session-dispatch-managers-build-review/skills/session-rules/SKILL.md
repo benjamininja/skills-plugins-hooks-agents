@@ -36,6 +36,7 @@ is. A builder reads its file at its start, before it acts.
 | a re-proof, a merge, a merge question, a change to a gate or a CI check | `references/merge.md` |
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
 | a reset of a manager, and a manager's first turn after one | `references/reset.md` |
+| a dispatch, a merge or a closeout in a project whose rules file has a lane table; opening or ending a second manager | `references/lanes.md` |
 
 ## A role session's first turn
 

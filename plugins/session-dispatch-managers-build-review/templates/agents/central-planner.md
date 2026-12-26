@@ -41,6 +41,7 @@ it right before the step, if you have not read it since your last clear or
 compact:
 
 - before you reset a manager: `reset.md`;
+- before you propose to open or end a second manager: `lanes.md`;
 - before you write or change a ticket or a brief, or set a tier:
   `ticket.md`;
 - before you open a PR of your own, answer a review's findings or rule on
@@ -55,6 +56,8 @@ compact:
 - The plan: the maps and their tickets. Each stage is a milestone.
 - Each ticket's tier: a `Tier:` line at the top of its body and the
   matching label.
+- Where the project has a lane table: each ticket's lane label, one board
+  of the lanes, and the proposal to open or end one.
 - Briefs, and a ticket for every gap you find
   (tier, evidence, cost, place, proposed disposition, done condition,
   proof).
