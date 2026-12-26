@@ -8,10 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 15:06 UTC, by session
-2d1bc4e4-daed-490e-b3f7-bfe153efdfd6, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a
-clear,** at the 300K alarm. Compacts since the last clear: 0.
+2026-12-26, 15:13 UTC, by session
+164a383d-bc48-40b5-9359-ec271a93cecd, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not
+prepared. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over a
 reset by the planner; after any other clear he types it again.
 
@@ -20,7 +20,7 @@ PRs, the tickets under Next and the running builders were read live.
 
 Sizes of this block: 160 lines and about 8,800 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `d1d2b1b` (PR #490). The tests on `main` were still
+`origin/main` and both checkouts are at `bf8ea5b` (PR #497). The tests on `main` were still
 running there: read them before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -35,16 +35,13 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #497** (#495, low) at `c6bfd60`: the builder has answered F3 and F4
-   (pull/497 issuecomment-8096014352). No further review round. The manager checks that change
-   itself against the inputs in issuecomment-8095985240, reads Green, runs hygiene and makes
-   the live run (`--lanes`, no `--board`). It merges on Green, without Ben's word. The findings
-   for the planner are on the ticket already: say there only what differs.
-2. **Dispatch #192's rest** (medium): Ben's go was given here (issues/192
-   issuecomment-8095985342), and PR #490 is merged and pulled. The prompt is the ticket's body
-   and three lines: the PR shares the plugin's README and version line with #493, whichever
-   merges second takes `main` in; tests first, seen to fail; the security review through one
-   Agent call. The dry run comes first.
+1. **PR #500** (#493, medium): its builder takes `main` in (PR #490 made a conflict) and
+   keeps version 0.9.28. On its message: one full review at effort high, at the new head; then
+   Green, hygiene and Ben's word, since it changes the dispatch script. The pull notice goes to
+   the dynasty managers too ("Pull notices" below).
+2. **#192's rest** (medium) is with its builder (issues/192 issuecomment-8096240875). Its PR
+   changes a settings template and rule text: a full review, then Ben's word. It shares the
+   plugin's README and version line with PR #500; whichever merges second takes `main` in.
 3. **PR #484** (#464 and #461, medium): the planner has ruled on F1
    (pull/484 issuecomment-8095347780), and its builder is making that change. The text stands
    only at the end of the draft advisory that #464 names, and never in public. On the
@@ -54,12 +51,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    check the ruling names, its result there.
 4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-5. **#493** (medium) is with its builder. Its PR changes the dispatch script: a full review,
-   then Ben's word. Version 0.9.28, or one up from `main` if #192 merges first.
-6. **#400** closes when a builder past 300K has got its text: the fix is live since
+5. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -78,15 +73,16 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   ruling on PR #484 and makes that change (about 175K tokens at 15:06 UTC).
 - **t493-idle-slot,** #493, session 5714023d-7c9f-4544-903d-daf7a9963a48: running, medium,
   dispatched 2026-12-26 from `99ae7dd` on Ben's go here.
-- **t495-work-check,** #495, session 6bd9f2f3-8690-48e1-b7c5-8e5f6daed7fb: running,
-  dispatched 2026-12-26 from `c1f8316` without Ben's word (#300).
+- **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: running, medium,
+  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #490: none loose.
+manager is running. The last sweep was after PR #497: none loose.
+The worktree `rules-366` is no builder's: it has commits and no PR yet.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471 and #488, all merged, and #495, running. **Five count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488 and #495, all merged. **Five count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336)
 and #495 (pull/497 issuecomment-8095985240).
@@ -126,6 +122,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #497 merged on Green at `bf8ea5b`, t495 closed out (pull/497
+  issuecomment-8096220937).
 - 2026-12-26: PR #490 merged at `d1d2b1b`, on Ben's word by button here
   (pull/490 issuecomment-8096088003).
 - 2026-12-26: the go for #493, by button here (issues/493 issuecomment-8096012191), and for
