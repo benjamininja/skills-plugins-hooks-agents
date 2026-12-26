@@ -23,9 +23,9 @@ holds, since most have no record of their own.
 Sizes of this block: 148 lines and 7812 bytes (budget 300 / 18,000); with the
 preferences and `PROJECT-RULES.md`, the read list: 34278 bytes.
 
-`origin/main`, the main checkout and the live clone were level at `76aaf59`
-(PR #470, merged by tools-owner-queue-manager). Read CI on `main` before the next
-merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main`, the main checkout and the live clone are level at `9531dee`
+(PR #475). CI on `main` was still running there at this save: read it before the
+next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -46,21 +46,21 @@ rule text comes with #401).
    passes at 600 lines or more), the re-proof with the hook tests run by the
    manager, and Ben's word. No detail of the gap goes on GitHub; at the PR only
    what the code does now.
-4. **#192** (medium), PR #475: round one of the review is posted at `13ede1b`, with
-   F1 and F2 blocking (pull/475 issuecomment-8092993571), and the builder has it.
-   After its answer: a fresh reviewer re-checks F1 and F2 only, then the ruling
-   table, the re-proof (hygiene passed at `13ede1b`; again at the new head) and
-   Ben's word (a settings template). Post the review's tokens on #376.
-5. **#471** (low, under the trial of #300) runs since 2026-12-26, version 0.9.22:
-   then the review (full, low), the re-proof with one real run of the script by the
-   manager, and Ben's word. **PR #476** (the planner's rule text, #427) merges after
-   it: one document review at `77b2ade` was started on 2026-12-26, then Ben's word;
-   its version line meets PR #475's. **#460** (low, under the trial) may start, both
-   advisories of PR #469 in its body; it waits only for room on the machine (100%
-   CPU, 44 threads waiting, on 2026-12-26), since its tests measure time.
+4. **#192:** PR #475 (checks 1, 2, 3 and 7) is merged and closed out. The rest,
+   checks 4, 5, 6 and 8 with advisory F7 (pull/475 issuecomment-8093169832), waits
+   for the planner's plan; no builder until then.
+5. **#471** (low), PR #478: round one of the review is posted at `89817fa`, with F1
+   and F2 blocking (pull/478 issuecomment-8093194864); its builder has it and takes
+   `main` in, version 0.9.22. After its answer: a fresh re-check of the two, one
+   real run of the script on this file, hygiene, the re-proof and Ben's word.
+   **PR #476** (the planner's rule text, #427) merges after it: the document review
+   is over, four advisories (pull/476 issuecomment-8093039827). Tell the planner when
+   #478 has merged; it then takes `main` in, and Ben's word is asked at that head.
+   **#460** (low, under the trial of #300) runs since 2026-12-26: review (full, low),
+   re-proof, Ben's word (a hook).
 6. **#400** closes when a builder past 300K has got its text: the fix is live since
-   PR #469. A builder started before that pull has the old hook, so this manager
-   still reads the sizes of t464 and t192 and tells one past 300K to save and end.
+   PR #469. t464 was started before that pull and has the old hook, so this manager
+   still reads its size and tells it past 300K to save and end.
 7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
@@ -81,16 +81,16 @@ rule text comes with #401).
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d, and
-  **t192-settings-lint,** #192, session c5e09469-b5e1-47e0-8de3-42256294c6a7:
-  running, started 2026-12-26 on their earlier goes. #192 takes version 0.9.21; its
-  refused call has Ben's answer (issues/192 issuecomment-8092668706).
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running.
 - **t471-state-refs,** #471, session 977ae633-9c52-4c9e-bf3d-894224ca20e1: running.
+- **t460-alarm-text,** #460: started 2026-12-26; its id is in `claude agents --json`.
 
-Each is on `worktree-<its name>`. One reviewer runs, on PR #476. The last sweep was after PR #469: none loose.
+Each is on `worktree-<its name>`. No reviewer and no background command of this
+manager is running. The last sweep was after PR #475: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
-#420, #368, #434, #425, #436, #449, #203, #463 and #468, all merged, and #471, which runs. **Two count as gone wrong,** each for a blocking finding upheld: #436
+#420, #368, #434, #425, #436, #449, #203, #463 and #468, all merged, and
+#471 and #460, which run. **Two count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832) and #463 (pull/465 issuecomment-8069214486).
 The first trial's count: issues/300 issuecomment-7914307505.
 
@@ -126,6 +126,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #475 merged at `9531dee`, on Ben's word by button here
+  (pull/475 issuecomment-8093195398).
 - 2026-12-26: PR #469 merged at `1e58640`, on Ben's word by button here
   (pull/469 issuecomment-8092819596).
 - 2026-12-26: PR #467 merged at `f091e77`, on Ben's word by button here
