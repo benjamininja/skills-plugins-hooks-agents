@@ -32,16 +32,18 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:47 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
+2026-12-26, 17:49 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
 start. A save during the day, not prepared for a clear. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-Nothing runs in the background.
+One builder runs (In flight).
 
 ### Next
 
-1. **#382, the baseball guide:** dispatch it once the planner has written the brief and `waits:planner`
-   is off. Ben's go is on the ticket (issuecomment-8099299433). It is this lane's only build.
+1. **#382, the baseball guide:** its builder is at work. At its green report: send the Tools planner the
+   link for its read against `main` (issuecomment-8099387227), re-prove, and merge. One `.md` file under
+   `docs/`, so it merges on Green with no further word (`PROJECT-RULES.md`, "Merging on Green"). Then
+   closeout, and Ben gets the link to pass on to SpunkyLlama.
 2. **The columns of By result, on Ben's hand:** the steps for board 4 were given in this chat on
    2026-12-26. Ask him once whether it is done; the other two boards are their docs managers'.
 3. **`docs/work-standard.md`, with its next change:** one line that By result shows Title, Status,
@@ -55,8 +57,9 @@ Nothing runs in the background.
 
 ### Waiting
 
-- On Ben: the columns on board 4 (Next, 2). No queue entry of this lane.
-- On the Tools planner (issues/487 issuecomment-8099370618): the brief for #382; tiers and briefs for
+- On Ben: the columns on board 4 (Next, 2). The queue entry "Show four more columns in the view By
+  result (tools board)" was sent ready to the general manager; `Session:` f43df3d6.
+- On the Tools planner (issues/487 issuecomment-8099370618): tiers and briefs for
   #53 and #54; the steps of the trial on #426; the blocker links on #226; the size, kind, milestone and
   lane of #515; a ticket for `vendor-check.yml`; the kind in `ticket.md` and in `tools/work_check.py`
   (issuecomment-8098699503).
@@ -65,7 +68,8 @@ Nothing runs in the background.
 
 ### In flight
 
-No open PR, no builder and no subagent.
+- `t382-baseball-guide` (short id 3fb718a4), #382, medium, dispatched 2026-12-26 from `f5ad685`
+  (issuecomment-8099418204). Branch `worktree-t382-baseball-guide`. No PR yet.
 
 ### Peers
 
