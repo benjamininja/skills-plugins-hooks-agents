@@ -262,6 +262,19 @@ def test_ref_reads_with_git_show(monkeypatch, capsys):
     assert ["git", "show", "origin/x:S.md"] in fake.calls
 
 
+def test_dash_ref_is_refused(monkeypatch, capsys):
+    fake = Fake()
+    monkeypatch.setattr(sr, "run", fake)
+    assert sr.main(["--ref=--output=x", "S.md"]) == 2
+    assert fake.calls == []
+
+
+def test_control_characters_in_a_title_are_blanked(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "repo", 1): node("Issue", "OPEN", None, "a\x1b[31mb")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "#1", fake)
+    assert "\x1b" not in out
+
+
 def test_the_script_runs_no_shell():
     src = SCRIPT.read_text(encoding="utf-8")
     assert "shell=True" not in src and "os.system" not in src

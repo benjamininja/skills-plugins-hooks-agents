@@ -176,7 +176,8 @@ def describe(key, node, lines, home):
     if "held" in labels:
         parts.append("held")
     parts.append(where)
-    parts.append((node.get("title") or "")[:TITLE_CUT])
+    title = "".join(c if c.isprintable() else " " for c in (node.get("title") or ""))
+    parts.append(title[:TITLE_CUT])
     return "  ".join(parts)
 
 
@@ -218,6 +219,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     if a.ref:
+        if a.ref.startswith("-"):
+            print("refused: a ref may not start with '-'", file=sys.stderr)
+            return 2
         rc, text, err = run(["git", "show", "%s:%s" % (a.ref, a.path)])
         if rc != 0:
             print("cannot read %s:%s: %s" % (a.ref, a.path, err.strip()), file=sys.stderr)
@@ -231,7 +235,7 @@ def main(argv=None):
             return 2
 
     if a.repo:
-        m = re.match(r"^([\w.-]+)/([\w.-]+)$", a.repo)
+        m = re.fullmatch(r"([\w.-]+)/([\w.-]+)", a.repo)
         home = (m.group(1), m.group(2)) if m else None
     else:
         home = origin_repo()
