@@ -8,18 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:58 UTC, by session
-fd6e3b53-e9bf-464e-840e-82b383a5de20, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
-the 300K alarm. Compacts since the last clear: 0. No run and no reviewer of this session is going on;
-the builders t447 and t517 work by themselves.
-**Ben typed `session-dispatch` in this chat on 2026-12-26, after the last clear;** it carries over
+2026-12-26, 18:10 UTC, by session
+bb6ed4a0-6bac-4277-9a22-03315957a556, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work, not prepared.**
+Its planner reset it at 18:00 UTC. Compacts since the last clear: 0. No reviewer is running.
+**Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open PRs, the
-tickets under Next, the queue file and the running builders were read live.
-
-Sizes of this block: 184 lines and about 11,200 bytes (budget 300 / 18,000).
+The last accuracy pass (#427) was at the save of 2026-12-25.
 
 `origin/main` and both checkouts are at `f5ad685` (PR #516), and its test run is green.
 
@@ -35,25 +31,22 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **#295** (high): **the first dispatch of the next session.** Ben's go was given by button here on
-   2026-12-26 and stands (issues/295 issuecomment-8099397026); the planner's lists are in; the prompt and what
-   to watch are on the ticket (issuecomment-8099603809). The start check and the dry run once more, the apply as t295-odd-syntax,
-   the card, the dispatch line. Section P of the second draft advisory goes to it privately, copied by a
-   program and never typed, **never on GitHub**. At its green report the planner's count at the head comes
+1. **PR #523** (#517, builder t517-no-kind): Green at `9ae266d`, reviewed with no finding, re-proof posted
+   (pull/523 issuecomment-8099724934). It merges on Green alone. **Not merged:** the session's own mode refused
+   the merge call at 18:05 UTC on 2026-12-26, so it needs Ben's allow in this chat. Tell both lane managers
+   again right before it. Then: `main`'s run, the pull, the closeout.
+2. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
+   never go on GitHub.** Its plan comes by message. At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
-2. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): Green at `aaf3f4c`, reviewed, three
+3. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): Green at `aaf3f4c`, reviewed, three
    advisories (pull/521 issuecomment-8099537518). It waits for the planner's push or its word that the text
    stays. Then: read the change, CI, sizes (hygiene has no file in its scope), **Ben's word by button**, the
    notices, the merge, the pull, a line with both heads, the closeout of the worktree `kind-push-advisory`.
-3. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
-   issuecomment-8099537992). The builder was asked for one more push and works on it. Then read the change, the
+4. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
+   issuecomment-8099537992). The builder works on one more push. Then read the change, the
    re-proof at the new head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
-   closeout.
-4. **#517** (low): builder t517-no-kind is at work. Its paths are all on the closed list, so its PR merges on
-   Green alone, after a full review, effort low.
-   **Then #518** (low, brief in its body, card in Ready), under the trial, when memory allows. It changes
-   `plugins/README.md`, so its PR keeps Ben's word. Its prompt gets the three reminders under "Dispatch, as
-   proven".
+   closeout. **#518** (builder t518-catalog-plugins) is at work; its PR changes `plugins/README.md`, so it keeps
+   Ben's word too.
 5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -63,26 +56,29 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: two Actions in the queue, both entered 2026-12-26: "#191: make the trial repository, the App and
-  its key" (the planner's) and "Show four more columns in the view By result (tools board)" (the docs
-  manager's, #487). Each has its raiser's own Session id.
-- On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518).
+- On Ben: the merge of PR #523, refused by the session's mode; the ask stands in this chat. The queue is empty:
+  both Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
+  issues/487 issuecomment-8099641011).
+- On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518), asked again by message at 18:02 UTC.
 - On the owner-queue manager and the docs manager: nothing. PRs #519 and #522 are their own to merge; each
   sends a line before and after, and the pull after it is this manager's.
 
 ### In flight
 
+- **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
+  `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). No PR yet.
+- **t518-catalog-plugins,** #518, session 0ccc8bee-7a5f-4b02-a63d-333f985dbcef: low, dispatched 2026-12-26 from
+  `f5ad685` under the trial (issues/518 issuecomment-8099717273). No PR yet.
 - **t447-reproof-failure,** #447, session 46e4f530-d99a-4532-b7a8-dc9160c0a06a: low, dispatched 2026-12-26 from
   `f5ad685` under the trial (issues/447 issuecomment-8099348043). PR #520.
-- **t517-no-kind,** #517, session e7879c57-c04d-4963-ab85-55f6e320e03e: low, dispatched 2026-12-26 from
-  `f5ad685` under the trial (issues/517 issuecomment-8099567466). No PR yet.
+- **t517-no-kind,** #517, session e7879c57-c04d-4963-ab85-55f6e320e03e: low, idle, its work done. PR #523.
 
 Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #516: none
 loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488, #495, #498 and #496, merged; #447 and #517 running. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498 and #496, merged; #447, #517 and #518 open. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
