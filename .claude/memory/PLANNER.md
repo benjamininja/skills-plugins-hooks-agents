@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 12:35 UTC, during the day.
+Last state-back: 2026-12-26, 12:17 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 12:35 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
+2026-12-26, 12:17 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Not prepared:** a save during the day. Compacts
 since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today only the lines this session changed were checked.
