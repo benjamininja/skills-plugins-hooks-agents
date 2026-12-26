@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 15:44 UTC, at work.
+Last state-back: 2026-12-26, 15:50 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 15:44 UTC, by session fc78c37c-ac50-487d-a59e-3fcdac4998c7 (app id
+2026-12-26, 15:50 UTC, by session fc78c37c-ac50-487d-a59e-3fcdac4998c7 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
 clear: 0. **Managers:** all three are at work and none is prepared, read at 15:32 UTC.
-Sizes: this block 161 lines / 12764 bytes (budget 300 / 18,000); the read list 51275 bytes.
+Sizes: this block 162 lines / 12804 bytes (budget 300 / 18,000); the read list 51275 bytes.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -40,12 +40,11 @@ Sizes: this block 161 lines / 12764 bytes (budget 300 / 18,000); the read list 5
    the wind-down took, who was asked twice, what was lost.
 6. **#430** (owner-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
-7. **#191** (high): a running builder gets its next token through a file that `gh` reads at every call; tried, and counted
-   (issuecomment-8096751683). Ben's button says who renews it. Then the body is rewritten to ADR-0018 as a plan of several PRs.
-   To hold in the plan: the file never stands without a token line; `git` with a dead token must not open a login window;
-   `closeout.py --branches` takes only the owner's login's PRs, so the App's branches need a rule; research builders get a
-   token with no write to code. **"Safety first" leads the Ready column** (Ben, by button): #192's rest is PR #503, then #191
-   and #295.
+7. **#191** (high): the plan stands in its body, six steps; Ben chose the Windows timer (issuecomment-8096909015). Step 1 is #507
+   (medium, two reviews), with Ben's go of today, sent to the tools manager. **After its merge the planner writes Ben's steps
+   for step 2** (the App, its key, the throwaway repository) and runs the trial. Then the briefs of step 3.
+   **"Safety first" leads the Ready column** (Ben, by button). **#295 is planned again as soon as PR #484 has merged:** both
+   change the same reader.
 8. **#456, the inbox** (owner-led): nothing before the count of 2027-01-04.
 9. **One sitting for Ben's hand,** to be written out in full: the `--delete-branch` lines and the line on
     who types a clear in his preferences file; a deny rule for that flag in the managers' settings
@@ -75,8 +74,8 @@ Sizes: this block 161 lines / 12764 bytes (budget 300 / 18,000); the read list 5
 
 ### Waiting
 
-- **On Ben:** in this chat, the button on #191. In the managers' chats, the merge words for PR #484, #503, #504, #505 and #506.
-- **On the tools manager:** the document review of PR #506; PR #484 (the ruling on F1: pull/484 issuecomment-8095347780) and
+- **On Ben:** nothing in this chat. In the managers' chats, the merge words for PR #484, #503, #504, #505 and #506.
+- **On the tools manager:** the dispatch of #507; the document review of PR #506; PR #484 (the ruling on F1: pull/484 issuecomment-8095347780) and
   after its merge the live check that the ruling names; PR #503 (#192) and PR #505 (#496). All but #484 share the version line.
   The ticked Action on In Review leaves the queue: proven on board 4 (issues/487 issuecomment-8096840185), not checked on 2 and 3.
 - **On the queue manager:** PR #504 (#438). #443 stays open for one line, a `Session:` line re-keyed at a reset.
@@ -172,6 +171,8 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   issuecomment-8096581687); #334 and #448 are closed; #417 and #431 have their marks (issues/495 issuecomment-8096459374).
 - 2026-12-26, the planner: #234's cause is the new title, read in the mod's store; an Answer under a new title stays flagged;
   #494 is closed into it.
+- 2026-12-26, Ben by button, in this chat: the Windows timer for #191 (issuecomment-8096909015); go for #507 (issues/507
+  issuecomment-8096973735).
 
 ## Reference
 
