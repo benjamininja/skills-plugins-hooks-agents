@@ -125,7 +125,8 @@ Every project's board has the same five columns, in this order:
 - **On a private project's board no script can read or move a card,** since
   the boards token has no right to that repository. There the planner's word
   on the ticket stands in for Ready, and the check before a start reads the
-  ticket. GitHub still fills Backlog, In Review and Done. The owner may move
+  ticket. The manager's start comment alone shows that work has begun.
+  GitHub still fills Backlog, In Review and Done. The owner may move
   cards by hand; nothing waits for it.
 
 ## Labels
@@ -186,9 +187,10 @@ rest when it is needed:
    one it was sorted to.
 5. **Change the rules that name a label** before the label goes. A
    `backlog` label goes ticket by ticket: `held` and its `Held:` line first,
-   then the old label off. A `held` that means only another ticket, a
-   turn on a file or an answer comes off once the ticket has the mark that
-   "What waits, and why" gives it.
+   then the old label off. A `held` that means only another ticket or an
+   answer comes off once the link or the `waits:` label is on. One that means
+   a turn on a file comes off once the board's cards show that order; with no
+   board it stays.
 6. **Bring the board** to the five columns and By result.
 
 Steps 1 to 4 took one sitting for 77 open tickets here.
