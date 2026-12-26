@@ -1,0 +1,7 @@
+# The commands that the rule texts leave to each project (#192): a deletion, a
+# rename, the project's hook runner and its interpreter. The template cannot
+# hold a rule for them, so each one has to come out NO RULE against it.
+git rm docs/x.md
+git mv docs/x.md docs/y.md
+pre-commit run --from-ref origin/main --to-ref HEAD
+.venv/Scripts/python.exe -m pytest tests/x.py -q

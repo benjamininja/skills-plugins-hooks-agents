@@ -18,6 +18,8 @@
       "Bash(git commit -F *)",
       "Bash(git push -u origin *)",
       "Bash(git push)",
+      "Bash(git fetch origin)",
+      "Bash(git merge origin/main)",
       "Bash(git restore --source origin/main -- *)",
       "Bash(gh pr create *)",
       "Bash(gh pr view *)",
