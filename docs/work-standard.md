@@ -90,12 +90,6 @@ Example, from this repository:
 | the owner's own hands: a setting, an account, a machine | `owner-led` |
 | an answer from the planner, or from a person outside the project | `waits:<who>` |
 
-**`held` stays on until the rules can read the rest.** A manager may start
-some small tickets without asking, and only `held` stops that. So **every
-ticket that waits for anything in this table also carries `held`** and its
-`Held:` line, new or old, until the project's dispatch rules do all three:
-read open blockers, read `waits:`, and start work only from Ready.
-
 A question or a step for the owner also goes into the project's queue file,
 as `session-rules` says. The label shows it on the ticket; the queue brings
 it to the owner.
@@ -128,6 +122,11 @@ Every project's board has the same five columns, in this order:
 - **By result** is the owner's view on every board: the open tickets
   grouped by milestone, with their Status. A result with nothing in Ready,
   In Progress or In Review stands still.
+- **On a private project's board no script can read or move a card,** since
+  the boards token has no right to that repository. There the planner's word
+  on the ticket stands in for Ready, and the check before a start reads the
+  ticket. GitHub still fills Backlog, In Review and Done. The owner may move
+  cards by hand; nothing waits for it.
 
 ## Labels
 
@@ -188,8 +187,8 @@ rest when it is needed:
 5. **Change the rules that name a label** before the label goes. A
    `backlog` label goes ticket by ticket: `held` and its `Held:` line first,
    then the old label off. A `held` that means only another ticket, a
-   turn on a file or an answer comes off last, once the dispatch rules do
-   all three things named under "What waits, and why".
+   turn on a file or an answer comes off once the ticket has the mark that
+   "What waits, and why" gives it.
 6. **Bring the board** to the five columns and By result.
 
 Steps 1 to 4 took one sitting for 77 open tickets here.
