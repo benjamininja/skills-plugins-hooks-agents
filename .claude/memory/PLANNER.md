@@ -10,16 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 14:42 UTC, at work.
+Last state-back: 2026-12-26, 14:42 UTC, the prep near 300K.
 
 ## Current
 
 ### Saved
 
 2026-12-26, 14:42 UTC, by session 388cda9f-e339-4f72-a15d-f721f9ce5d3b (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
-clear: 0. No manager was reset by this session: at its start none was prepared (tools-owner-queue-manager was reset at
-about 14:23 UTC by the session before).
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 290K tokens, for a clear
+during the day. Compacts since the last clear: 0. **Managers:** the general one is at work after a clear by Ben, the
+queue one is at work, the docs one is prepared (`d180d67`) and has no work until the text PR of Next, item 2, has merged:
+it is not reset before that.
+Sizes: this block 160 lines / 12628 bytes (budget 300 / 18,000); the read list 48595 bytes.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
@@ -33,11 +35,11 @@ about 14:23 UTC by the session before).
 2. **The text PR for the work standard** (#366): **Ben said yes, in one PR** (issuecomment-8095549817). The plan is
    issuecomment-8095495869; written after PR #490 has merged, from a new branch off `main`. Two files are at their size
    limit. The wording for the assistant's file is ruled on in #390 (issuecomment-8070141563), the auditor's sentence is in
-   issues/241 issuecomment-7996899861. After its merge: check the `held` tickets that only wait for a turn or another
-   ticket (the docs manager's list, issues/487 issuecomment-8095418197), then it takes the labels off; and one line
+   issues/241 issuecomment-7996899861, a line for `.gitignore` in issuecomment-8095609899. After its merge: check the `held` tickets that only wait for a turn or another
+   ticket (the docs manager's list, issues/487 issuecomment-8095418197), then reset the docs manager, which takes the labels off; and one line
    to the Dugout planner (its ticket 76) and the dynasty planner (#357).
 3. **#474, before its merge question:** measure the PR's head as in issues/474 issuecomment-8095049413 (limit 0.2% for an
-   idle session). It starts after PR #491 has merged.
+   idle session). PR #491 has merged, so its builder starts now.
 4. **#493** (medium, new): a heavy builder that has ended its turn still holds the one heavy slot. Before a dispatch
    the tools manager posts what a builder's row says while its test runs in the background. Then Ben's go. Two weeks
    after its merge count again whether a builder is passed over (issues/472 issuecomment-8095149073). It is not on board 4 yet.
@@ -61,10 +63,11 @@ about 14:23 UTC by the session before).
 
 - **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 is on it now, with #461. Then
   #295 (high, to be planned again; design: issuecomment-7257949311; one harmless call refused: issuecomment-8095171406), #200 (held, behind #295), #213, #215.
-- **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): #343 is on it now
-  (PR #491). The order after it is issues/407 issuecomment-8095454487: #474, #438 with #334 and #448, #234, #350, #185,
+- **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): #474 is on it now.
+  The order after it is issues/407 issuecomment-8095454487: #438 with #334 and #448, #234 with #494, #350, #185,
   #344, #347; #202 and #147 are checked first; #226 last.
-- **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge.
+- **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge. Its one gap, a manager that a
+  planner starts in a new session, is #496 (low). Until that is live, send the start line once more as a message.
 - **#431 and #432** (held): when it is settled who builds in `project-memory-template`, and from which
   checkout. Until then the `check-in-hygiene` run at re-proof reads nothing (#410 issuecomment-8005265081).
 - **The deny rule for a project's database server** (template and setup guide, #433 issuecomment-8070214085): the
@@ -79,13 +82,13 @@ about 14:23 UTC by the session before).
 
 ### Waiting
 
-- **On Ben:** nothing in this chat. Later the merge words for PR #484, #489 and #490 in the tools manager's chat, and
-  for PR #491 in the queue manager's chat (Green at `1f537f9`, asked there).
-- **On the tools manager:** its line that PR #489 has merged; PR #484, whose builder makes the change of the ruling on F1
-  (pull/484 issuecomment-8095347780); after its merge the live check that the ruling names; the reading for #493. It has
-  #495 (free now) and #192 (after PR #490) to dispatch.
-- **On the queue manager:** PR #491 (#343); then #474 at once, on Ben's go. The builder's rename probe is an Action in
-  Ben's queue. #443 stays open for one line, a `Session:` line re-keyed at a reset.
+- **On Ben:** nothing in this chat. Later the merge words for PR #484, #489 and #490 in the tools manager's chat. His
+  queue is empty.
+- **On the tools manager:** its line that PR #489 has merged (new head `2318f62`, its checks ran at 14:39 UTC); PR #484,
+  whose builder makes the change of the ruling on F1 (pull/484 issuecomment-8095347780); after its merge the live check
+  that the ruling names; the reading for #493. It has #495 and #496 (both low, free now) and #192 (after PR #490) to
+  dispatch.
+- **On the queue manager:** #474, on Ben's go. #443 stays open for one line, a `Session:` line re-keyed at a reset.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -166,7 +169,8 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-26, Ben by button, in this chat: yes to #474 (issuecomment-8095444943), to #192's rest (issuecomment-8095445915)
   and to the text PR of #366 (issuecomment-8095549817).
 - 2026-12-26, the planner: the third way on F1 of PR #484; the weekly check is #495, low; no ticket for `state_refs.py`,
-  since GitHub gives the number of open blockers with the ticket.
+  since GitHub gives the number of open blockers with the ticket; no retry in the queue command (issues/343
+  issuecomment-8095607580); the alarm's gap is #496.
 
 ## Reference
 
