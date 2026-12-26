@@ -8,11 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 16:25 UTC, by session
+2026-12-26, 16:35 UTC, by session
 77c5e81e-4b98-4e88-971a-1ef746089ce9, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
-the 300K alarm. Compacts since the last clear: 0. **Two reviewers go on:** both passes on PR #509;
-their lists come as one comment on that PR.
+the 300K alarm. Compacts since the last clear: 0. No run and no reviewer is going on.
 **Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over a reset by the
 planner; after any other clear he types it again.
 
@@ -42,11 +41,11 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    command of a brief; the builders' template gains two exact rules, `git fetch origin` and
    `git merge origin/main`; Ben's real settings file is not changed by it. Then the merge, the pull
    (version 0.9.30), closeout of t192.
-2. **PR #509** (#507, step 1 of #191, medium, `Review: two`) at `1ac435b`: CI and hygiene are green.
-   Two cold passes run. If their lists are not on the PR, look for the reviewers' reports first
-   (they outlive a clear), else start both again. Then one merged list, the round, Ben's word (a
-   plugin). It also carries 0.9.30, so after #503 it takes `main` in and becomes 0.9.31. For the
-   planner, from its body: the check for `gh`'s own folder reads only the running program's environment.
+2. **PR #509** (#507, step 1 of #191, medium, `Review: two`) at `1ac435b`: CI and hygiene are green,
+   three blocking findings F1 to F3 (issuecomment-8097732769), back with t507. After its answer: a
+   fresh reviewer re-checks the three, the ruling, Green, Ben's word (a plugin). It carries 0.9.30
+   too, so after #503 merges t507 is told to take `main` in and set 0.9.31. For the planner, from the
+   PR's body: how the script knows `gh`'s own folder (F2 may settle it).
 3. **PR #506** (#366, the planner's own rule text): Green at `3603d3e`, six advisory findings
    (issuecomment-8097096480), label `waits:planner`. It needs a new head for the version, so the
    advice is to fix F2 and F1 in it (issuecomment-8097440265). The next planner session answers;
@@ -74,10 +73,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: idle, PR #503, medium,
   dispatched 2026-12-26 from `d1d2b1b` on Ben's go here. It only waits for the merge.
-- **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: idle, PR #509, medium, `Review: two`,
+- **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: PR #509 in its round, medium, `Review: two`,
   dispatched 2026-12-26 from `46ecd39` on Ben's go here (issues/507 issuecomment-8097293756).
 
-Each is on `worktree-<its name>`. Two reviewers run on PR #509. The last sweep was after PR #505: none
+Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #505: none
 loose. The worktree `rules-366` is the planner's, of PR #506; `t438-claim-says` is the owner-queue lane's.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
