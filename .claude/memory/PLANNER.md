@@ -10,27 +10,26 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 15:07 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 15:20 UTC, during the work.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 15:07 UTC, by session 5a3f2a5b-c37c-4edb-87ab-305d61a8325b (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear
-during the day. Compacts since the last clear: 0. **Managers:** the general one and the queue one are at work, not
-prepared. The docs one is at rest, not prepared, and has no work until the text PR of Next, item 2, has merged.
-Sizes: this block 158 lines / 12437 bytes (budget 300 / 18,000); the read list 48404 bytes.
+2026-12-26, 15:20 UTC, by session 595fd601-6cc0-455f-847e-e33b5624b784 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the last
+clear: 0. **Managers:** the general one and the queue one were reset before 15:09 UTC and are at work. The docs one is at
+rest, not prepared, and has no work until the text PR of Next, item 2, has merged.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
-1. **PR #499** (#474, at `404fdf1` when saved): before its merge question measure the PR's head as in issues/474
-   issuecomment-8095049413 (limit 0.2% for an idle session), and post it there. The queue manager waits for that. The
-   ruling is issuecomment-8095905559.
+1. **PR #499** (#474): measured at `9e84f0f`, 0.16% against the limit of 0.2% (issues/474 issuecomment-8096298389). The
+   queue manager takes it from there; it is measured again only if a new head changes what a read does.
 2. **The text PR for the work standard** (#366, with #487): the first draft is on `docs/work-standard-rules-366` at `64116fd`,
    no PR yet. What it holds and the six steps left before the PR: issuecomment-8096117108. **#498 merges first.** Files
-   are edited in worktree `rules-366`. After its merge: reset the docs manager (it prepares first) for the clean-up, by the
+   are edited in worktree `rules-366`. Step 5, the dry read of the start check, is done
+   (#432 stops on its blocker, #431 on `held`, one in flight only on its card, so #498 is needed). After its merge: reset the docs manager (it prepares first) for the clean-up, by the
    checked list issues/487 issuecomment-8095960844; one line to the Dugout planner (its ticket 76) and the dynasty
    planner (#357).
 3. **#212 and #363 after PR #490** (merged as `d1d2b1b`, 2026-12-26, 15:04 UTC): #363 closes when the next ten builders
