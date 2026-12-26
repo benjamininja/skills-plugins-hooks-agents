@@ -28,8 +28,8 @@ All of these hold, or there is no dispatch:
   `gh api repos/<owner>/<repo>/issues/<n> --jq '[.state, .issue_dependencies_summary.blocked_by, ([.labels[].name] | join(" ")), ((.body // "") | [scan("(?m)^Held:.*")] | join(" "))]'`.
   It is open, the number is 0, no label is `held` or begins with
   `waits:`, and there is no `Held:` line. Where the project's rules file
-  names a board, the card also stands in Ready, or in In Progress when a
-  fresh builder takes over from one that ended (`session-rules`,
+  names a board, the card also stands in Ready, or in In Progress or In
+  Review when a fresh builder takes over from one that ended (`session-rules`,
   `references/ticket.md`, "Milestone, lane and board", has the call; for a
   repository it can't see, the planner's word on the ticket counts). If one
   of these fails there is no dispatch, and the planner gets one line. A held
@@ -62,7 +62,7 @@ All of these hold, or there is no dispatch:
   whose work is still open. At the dispatch the manager posts its own:
   the lane and the builder's name (`session-rules`,
   `references/lanes.md`). In every project with a board it moves the card to
-  In Progress then;
+  In Progress then, but leaves one that stands in In Review;
 - the brief is written to a file and holds no double quote;
 - a brief whose work changes the project's list of packages says
   `venv: full` (`session-rules`, `references/ticket.md`). One that says anything

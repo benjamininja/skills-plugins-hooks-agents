@@ -73,7 +73,8 @@ asks of a session:
 - **Whoever starts the work moves the card to In Progress:** the manager
   at a dispatch, a planner for its own work.
 - **In Review and Done are GitHub's.** The board moves a card to In Review
-  when a PR that closes the ticket opens. No session moves one there.
+  when a PR that closes the ticket opens. No session moves one there, or
+  back while that PR is open, also when it goes to a fresh builder.
 - **A board is written by its own project:** the planner decides what it
   shows, and the planner or a manager runs the script, for a step that can
   be undone with no word from the owner. Deleting a field or a view needs a
