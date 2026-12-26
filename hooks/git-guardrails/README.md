@@ -102,8 +102,26 @@ this is a behavior adaptation.
   blocks with "cannot tell whether '$g' is git — name git literally".
   The literal reading above still runs; a block from any reading stands,
   and an exemption holds only when it holds in every reading.
-  The reader is not a full shell parser: shell syntax it does not parse is
-  tracked on #295.
+- **Odd syntax next to a guarded verb is read as git** (#295). The reader is
+  not a full shell parser, so a backtick, a bracket of any kind, a `$` or a
+  redirection can make it read past a git word or a verb it has not
+  understood. Each segment that holds one of these marks gets three more
+  readings. A guarded verb whose word before it is a mark, or follows one,
+  is read as git, with its arguments split at the marks. A redirection with
+  its target counts as one mark but no word: the hook looks past it for the
+  word before the verb, and a literal git found there counts too. And after
+  a literal git, a word at the verb's place that holds a mark is tried as
+  each guarded verb. Such a block says that the command was read as git
+  because of shell syntax next to a guarded verb, and asks for the plain
+  command. An unknown git option of the form `--word` or `--word=value` no
+  longer hides the verb, and input duplication (`<&`) is dropped like
+  output duplication.
+- **Prose in a here-document can be refused.** The hook does not know that
+  a here-document's lines are text, so a line of prose that names a guarded
+  verb next to one of the marks can be read as a command. A placeholder in
+  angle brackets in a sentence is not read that way, since the shell treats
+  the brackets as redirections. Where such a text is refused anyway, write
+  it with a file tool and pass the file.
 - **Redirections are dropped before matching.** `2>&1`, `&>file`, `>file`
   and `<file` are removed with their target, so `git push 2>&1 origin main`
   and `git clean -fd>/dev/null` are judged like the plain command, and a
@@ -180,8 +198,13 @@ It does not see:
   `CLAUDE_PROJECT_DIR`
 - a direct terminal `git push`, or another machine
 - a git name built at run time that the hook cannot read and that does
-  not sit right before a guarded verb or a dash word, or a git global
-  option the hook does not know (tracked on #200)
+  not sit right before a guarded verb or a dash word, and that holds none
+  of the odd marks above: a git name kept in a variable and run in a later
+  call, or a word built by syntax with no backtick, bracket, `$` or
+  redirection in it
+- a guarded verb whose word before it is plain, with the mark only further
+  back, and a git global option of one dash the hook does not know
+  (#200)
 
 The ruleset above is the layer that cannot be bypassed locally; this hook
 is the seatbelt in front of it.

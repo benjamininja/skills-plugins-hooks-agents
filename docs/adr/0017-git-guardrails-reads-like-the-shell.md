@@ -68,9 +68,28 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   That is the fail-closed side.
 - Still out of reach: a refspec built at run time, F13,
   `git switch -c "$x"main`, a name built at run time that does not sit
-  before a guarded verb, and unknown git global options (#200). The
+  before a guarded verb, and unknown git global options of one dash (#200). The
   ruleset covers these only when they push to `main`. For the local
   destructive commands (`reset --hard`, `clean -f`, `checkout .`,
   `restore .`, a force branch delete) nothing behind the hook covers them.
-- The reader is not a full shell parser: shell syntax it does not parse is
-  tracked on #295.
+- The reader is not a full shell parser. Since #295, odd syntax next to a
+  guarded verb is read as git instead of parsed: a backtick, a bracket of
+  any kind, a `$` or a redirection. A guarded verb whose word before it is
+  such a mark, or follows one, gets a reading as git, with its arguments
+  split at the marks. A redirection with its target is one mark but no
+  word: the hook looks past it for the word before the verb, and a literal
+  git found there counts. After a literal git, a word at the verb's place
+  that holds a mark is tried as each guarded verb. These readings are added
+  to the others, as the decision above says. Ben chose this smaller way
+  over a list of all syntax that the reader parses (#295, 2026-12-26).
+- What #295 does not see: a guarded verb whose word before it is plain,
+  with the odd syntax only further back; a git name built with none of the
+  marks; a git name kept in a variable and run in a later call. A git
+  option of the form `--word` or `--word=value` no longer hides the verb.
+  A git global option of one dash that the hook does not know still can
+  (#200).
+- The cost: a line of prose in a here-document that names a guarded verb
+  next to one of the marks can be refused, since the hook does not know
+  that a here-document holds text. A placeholder in angle brackets in a
+  sentence is not read as a mark before the word after it, so the commonest
+  such prose passes. The rest is written with a file tool.

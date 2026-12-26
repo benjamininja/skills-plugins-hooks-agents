@@ -43,6 +43,8 @@
 #      text is read again, up to 3 passes, for `bash -c '...'`. A word the
 #      hook cannot read (`$`, a glob) right before a guarded verb or a dash
 #      word is tried as `git`. Every reading is judged; any one blocks.
+#   6. Odd syntax next to a guarded verb (a backtick, a bracket, `$`, a
+#      redirection) gives readings of its own, with that verb as git (#295).
 # When in doubt the hook blocks: text after a `#` still counts toward a
 # block, and never toward an exemption.
 #
@@ -531,7 +533,7 @@ check_segment() {
 # Readings equal up to whitespace are printed once, and a reading with no
 # `git` word (which the gate in check_segment would pass over) is not printed.
 VIEWS_AWK='
-BEGIN { SQ = "\047"; DQ = "\042"; BS = "\\"; BT = "`"; US = "\037"
+BEGIN { SQ = "\047"; DQ = "\042"; BS = "\\"; BT = "`"; US = "\037"; ODD = "\004"
         VERBS = " push reset clean checkout restore branch switch "
         VALOPT = " -C -c --git-dir --work-tree --namespace --exec-path --super-prefix --config-env --attr-source "
         LDQ1 = "\342\200\234"; LDQ2 = "\342\200\235"; LDQ3 = "\342\200\236"
@@ -720,6 +722,18 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
   }
   odd(seg, 0); odd(seg, 1)
 }
+# Odd syntax next to a guarded verb (#295): a backtick, a bracket of any kind,
+# a dollar sign or a redirection, which the readings above may not resolve.
+# Its readings carry the note ODD. With mask set, a quoted text with spaces is
+# one word. Three readings are added:
+#  1. a guarded verb whose word before it, options and their values skipped,
+#     is a mark or follows one, is read as git. A redirection with its target
+#     is one mark, but no word: the word before the verb is found past it, and
+#     a literal git found past one also counts, so prose that holds a
+#     placeholder in angle brackets is not read as git;
+#  2. the arguments of that verb are split at the marks;
+#  3. after a literal git, a word at the verb place that holds a mark is tried
+#     as each guarded verb.
 function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) {
   s = seg
   if (seg !~ /[`(){}<>$\[\]]/) return
@@ -732,6 +746,7 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) 
     }
     s = t s
   }
+  # an escaped space or tab joins two words into one, as in the shell
   gsub(/\\[ \t]/, "_", s)
   gsub(/[\042\047\\]/, "", s)
   raw = s
@@ -757,8 +772,9 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) 
     if (!had) continue
     rest = ""
     for (r = k + 1; r <= cnt; r++) if (X[r] !~ /^[\001\002]?$/) rest = rest " " X[r]
-    emit("", "git " v rest)
+    emit(ODD, "git " v rest)
   }
+  # Whole words here, so a value such as -C $dir stays the value of its option.
   s = raw; gsub(/[0-9]*[<>]+&?[ \t]*[^ \t<>]+/, " ", s)
   cnt = split(s, X, /[ \t]+/)
   for (k = 1; k < cnt; k++) {
@@ -769,6 +785,7 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) 
       if (substr(w, 1, 1) != "-") break
       if (index(VALOPT, " " w " ")) {
         j++
+        # a value in brackets with spaces ends where its bracket ends
         w = X[j]; o = gsub(/[({]/, "&", w); c = gsub(/[)}]/, "&", w)
         while (o > c && j < cnt) { j++; w = X[j]; o += gsub(/[({]/, "&", w); c += gsub(/[)}]/, "&", w) }
       }
@@ -776,8 +793,8 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) 
     if (j > cnt || X[j] !~ /[`(){}$\[\]]/) continue
     rest = ""
     for (r = j; r <= cnt; r++) { w = X[r]; gsub(/[`(){}$\[\],]/, " ", w); rest = rest " " w }
-    t = split("push reset clean checkout restore branch switch", Y, " ")
-    for (r = 1; r <= t; r++) emit("", "git " Y[r] rest)
+    t = split(VERBS, Y, " ")
+    for (r = 1; r <= t; r++) emit(ODD, "git " Y[r] rest)
   }
 }
 function toplevel(s,    i, c, q, depth, bt, start, L2) {
@@ -948,7 +965,11 @@ fi
 
 for ((k = 0; k < ${#TEXTS[@]}; k++)); do
   VIEW_NOTE=""
-  [[ -n "${NOTES[k]}" ]] && VIEW_NOTE=" (cannot tell whether '${NOTES[k]}' is git — name git literally)"
+  if [[ "${NOTES[k]}" == $'\x04' ]]; then
+    VIEW_NOTE=" (read as git because of shell syntax next to a guarded verb: a backtick, a bracket, \$ or a redirection — write the git command plainly)"
+  elif [[ -n "${NOTES[k]}" ]]; then
+    VIEW_NOTE=" (cannot tell whether '${NOTES[k]}' is git — name git literally)"
+  fi
   check_segment "${TEXTS[k]}" "$k"
 done
 
