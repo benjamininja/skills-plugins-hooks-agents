@@ -34,23 +34,25 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:43 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 18:01 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and the main checkout stand at `f5ad685` (PR #516); its tests still ran. The live
-clone was at `14ca22c` when last reported. Worktrees by the closeout script: 1 merged and
+`main` and both checkouts stand at `f5ad685` (PR #516); its tests are green. Worktrees by the closeout script: 1 merged and
 still there, 1 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#350** (low) is dispatched ("In flight"). At its green report: the re-proof, the code
-   review, then Ben's merge word by button.
+1. **#350: PR #519 is Green at `712bd5a` and has Ben's merge word** (pull/519
+   issuecomment-8099654589). It merges once the general manager answers which of #519, #520 and
+   #521 goes first; read Green and `main` again right before. Then: a line to the general
+   manager for the pull, `main`'s tests, the closeout of `t350-accept`, and ask the planner
+   for #185's brief.
 2. **#234 and #512 are done** and closed out (PR #510).
 3. **#185, then #344 and #347,** all in Backlog. The planner brings each body up to date when
    its turn comes (issues/350 issuecomment-8099269363): ask when #350's PR has merged.
@@ -62,19 +64,18 @@ The order is the planner's of 2026-12-26 (#407's body).
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the general manager, holding nothing yet: its line that PR #516 is done. No merge here
-  before it.
+- On the general manager: the merge order of PR #519, asked at 18:02 UTC.
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- **`t350-accept`**, #350, tier low, no profile, base `f5ad685`: session
+- **`t350-accept`**, #350, idle, its PR #519 open; tier low, no profile: session
   7112df82-37b7-4d13-9e64-16b3e99e6f76 (short id 7112df82), branch `worktree-t350-accept`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched three tickets without Ben's
 word, #374 (PR #413), #473 (PR #479) and #350. Nothing went wrong with the first two; #350 is
-in flight.
+its PR waits to merge.
 
 ### Peers
 
@@ -94,6 +95,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
+- Of PR #519, once merged, live, in a process on mod 0.22.0: Ben's first press of `Accept
+  recommended` on a closed Decision row.
 - Of PR #510, live, in a process on mod 0.21.3: a comment with a Mark done on one entry
   reaches the raising session once (pull/510 issuecomment-8098986901). R1 to R3 of the last
   review stay on that PR (issuecomment-8098953636): the next ticket on these lines may
@@ -114,6 +117,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: the merge word for PR #519 at `712bd5a` (pull/519
+  issuecomment-8099654589).
 - 2026-12-26, Ben by button here: PR #510 merged at `8bac927` as `7ded68c` (pull/510
   issuecomment-8098986901), after the rare case was fixed first (issuecomment-8098378355).
 - 2026-12-26, Ben by button here: a builder's refused `git push origin <branch>` goes in the
