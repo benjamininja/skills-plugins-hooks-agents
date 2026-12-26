@@ -35,20 +35,23 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **#447** (low, `tools/reproof.py`): builder t447-reproof-failure is at work, see In flight. At its green PR:
-   a full review, effort low, the re-proof, then **Ben's word by button** (the script that reads Green), the
-   merge, the pull, the closeout.
+1. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): reviewed at `aaf3f4c`, three
+   advisories (pull/521 issuecomment-8099537518). It waits for the planner's push or its word that the text
+   stays. Then: read the change, CI, hygiene (no file in its scope), sizes, **Ben's word by button**, the
+   notices, the merge, the pull, the closeout of the worktree `kind-push-advisory`.
+   **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
+   issuecomment-8099537992). The builder was asked for one more push. Then the re-proof at the new head and
+   **Ben's word by button** (the script that reads Green), the merge, the pull, the closeout.
 2. **#295** (high): **Ben gave the go by button here on 2026-12-26** (issues/295 issuecomment-8099397026). The dispatch waits
    for the planner to complete section P of the second draft advisory (the harmless inputs and the ones cited
    earlier) and to take off `waits:planner`. Then: the dry run, the apply as t295-odd-syntax, the card, the
    dispatch line, and section P to the builder **by message, never on GitHub**. The prompt tells it to send its
    plan by message too, and to push only when the whole test file passes. At its green report the planner's
    count at the head comes first, then two review passes, the hook tests by the manager, and Ben's word.
-3. **Then #517, then #518** (both low, briefs in their bodies, cards in Ready, no file in common with each other
-   or with #447). The trial of #300 covers both dispatches. One at a time while memory is near the floor of
-   7,168 MB (8,501 free at the last dispatch); if it is well above, they may run side by side. Both PRs can merge
-   on Green alone only if every path is on the closed list: #517's are; #518 changes `plugins/README.md`, so it
-   keeps Ben's word.
+3. **#517** (low): builder t517-no-kind is at work, see In flight. Its paths are all on the closed list, so its
+   PR merges on Green alone, after a full review, effort low.
+   **Then #518** (low, brief in its body, card in Ready), under the trial, when memory allows (floor 7,168 MB;
+   8,225 free before #517). It changes `plugins/README.md`, so its PR keeps Ben's word.
 4. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -68,14 +71,16 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 ### In flight
 
 - **t447-reproof-failure,** #447, session 46e4f530-d99a-4532-b7a8-dc9160c0a06a: low, dispatched 2026-12-26 from
-  `f5ad685` under the trial (issues/447 issuecomment-8099348043). No PR yet; its card is in In Progress.
+  `f5ad685` under the trial (issues/447 issuecomment-8099348043). PR #520.
+- **t517-no-kind,** #517, session e7879c57-c04d-4963-ab85-55f6e320e03e: low, dispatched 2026-12-26 from
+  `f5ad685` under the trial (issues/517 issuecomment-8099567466). No PR yet.
 
-It is on `worktree-t447-reproof-failure`. No reviewer is running. The last sweep was after PR #516: none
+Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #516: none
 loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488, #495, #498 and #496, merged; #447 running. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498 and #496, merged; #447 and #517 running. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
