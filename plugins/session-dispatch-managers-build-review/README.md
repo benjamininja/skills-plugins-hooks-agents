@@ -591,12 +591,16 @@ tool result are escaped there and do not count.
   tag, then the text, with an origin of kind peer; a peer message that only
   quotes the words further down does not count), given as the argument of a
   typed command, or delivered inside a running turn (recorded as a queued
-  message, not a user message). A tool result that quotes the words does not
+  message, not a user message), or whose first user message holds a line
+  `Task:` and, at once after it, a line that begins `Act as the` (a session its
+  planner opened with the app's own start; the builder record decides before
+  this form, and a later message or a tool result with the pair does not
+  count). A tool result that quotes the words does not
   count. A builder is a session
   whose transcript's agent record (`agent-setting`) names `stage-builder`,
   the `agent` the config template names; the name is a constant at the top of
   the script, and a project that names another builder agent gets no builder
-  text until it is changed. The role test comes first. Any other session gets
+  text until it is changed. The role test comes first, except for the first-message form. Any other session gets
   no output, and neither does an event that carries an `agent_id` (a
   subagent's own tool batch): it reads and writes no mark. The worktree folder is not used: the planner's
   and the manager's state sessions and a subagent with worktree isolation sit

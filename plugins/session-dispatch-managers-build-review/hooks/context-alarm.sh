@@ -10,7 +10,10 @@
 #      - a role session: a user message in the transcript starts with
 #        "Act as the", typed, sent as a message from another session, given as
 #        the argument of a typed command, or delivered inside a running turn
-#        (a queued message);
+#        (a queued message); or the FIRST user message of the session holds
+#        a line "Task:" followed at once by a line that begins "Act as the "
+#        (a session its planner opened with the app's own start; the agent
+#        record decides first, #496);
 #      - a builder: the transcript's agent record names BUILDER_AGENT.
 #      Any other session gets no output. Nor does an event that carries an
 #      agent_id (a subagent's own tool batch): it reads and writes no mark.
@@ -151,7 +154,8 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 [[ -n "$TRANSCRIPT" && -f "$TRANSCRIPT" && -r "$TRANSCRIPT" ]] || exit 0
 
 # Rule 1: the kind of session. Sets KIND to "role", "builder", or '' (and
-# returns 1) for any other session. The role test comes first.
+# returns 1) for any other session. The role test comes first,
+# except the first-message form, which follows the builder test.
 #  - role: a user message that starts with "Act as the", typed, or sent by
 #    another session. A message from another session is stored with its own
 #    first line, "Another Claude session sent a message:", then a
@@ -217,6 +221,17 @@ session_kind() {
   done < <(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER")
   if [[ $data == *'"agentSetting":"'"$BUILDER_AGENT"'"'* ]]; then
     KIND=builder
+    return 0
+  fi
+  # A role its planner opened with the app's own start (#496): the FIRST user
+  # message holds a line "Task:" and, at once after it, a line that begins
+  # "Act as the ". Only after the builder test, and only that first message.
+  # One grep finds that first line (no copy of the rest of the head, which
+  # made the time grow with the message's length, #496 F1).
+  local first
+  first=$(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 1 -e '"type":"user"')
+  if [[ -n $first && $first != *tool_result* && ( $first == *'\nTask:\nAct as the '* || $first == *'"Task:\nAct as the '* ) ]]; then
+    KIND=role
     return 0
   fi
   return 1
