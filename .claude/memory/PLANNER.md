@@ -110,6 +110,11 @@ across a clear; the other managers are in the app's session list.
 - **#376:** after ten two-pass PRs and ten reviewed role PRs, the token counts and Ben's button.
 - **When #295's PR merges:** tell the dynasty planner.
 - **Featured on board 4** is #472, #427, #464, #455 and #212 (Ben, 2026-12-26). When one closes, ask him for the next.
+
+### Decided since the last merged state PR
+
+State PR #441 is merged (`500a008`, 2026-12-24).
+
 - 2026-12-24, Ben by button: the save at 300,000 for all as a test, the deny lists, "Competence first" (#405
   issuecomment-8044464758). By his own hand: the automatic compact at 500,000 for Opus 5.6 and 400,000 for every
   other model (issues/449 issuecomment-8046287883).
