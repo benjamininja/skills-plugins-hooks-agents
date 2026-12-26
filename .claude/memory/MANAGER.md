@@ -38,7 +38,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the merge call at 18:05 UTC on 2026-12-26, so it needs Ben's allow in this chat. Tell both lane managers
    again right before it, and wait until `main`'s newest run is green. Then: `main`'s run, the pull, the closeout.
 2. **#295** (high): builder t295-odd-syntax is at work and has section P in its `builder-state` folder. **Its inputs
-   never go on GitHub.** Its plan comes by message. At its green report the planner's count at the head comes
+   never go on GitHub.** Its plan is read and fits. One refused call, the run of
+   its copy script, is parked for Ben (issues/295 issuecomment-8099809514): when it has run, tell the builder. At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
 3. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): Green at `aaf3f4c`, reviewed, three
    advisories (pull/521 issuecomment-8099537518). It waits for the planner's push or its word that the text
@@ -58,8 +59,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: the merge of PR #523, refused by the session's mode; the ask stands in this chat. The queue is empty:
-  both Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
+- On Ben: the merge of PR #523, refused by the session's mode; the ask stands in this chat. One Action in the queue,
+  "#295: run one copy script for the builder", on this session's id. Both earlier Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
   issues/487 issuecomment-8099641011).
 - On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518), asked again by message at 18:02 UTC.
 - On the owner-queue manager and the docs manager: nothing. PR #519 is merged, #522 is the docs manager's to merge; each
