@@ -19,8 +19,7 @@ Last state-back: 2026-12-26, 18:01 UTC, the prep at 300K.
 2026-12-26, 18:01 UTC, by session 1dee2b67-fa34-4d71-963f-dc8637719878 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear during the
 day. Compacts since the last clear: 0. **Managers:** the general manager was
-reset at 18:00 UTC. The docs manager is prepared at `d2537f9` and is reset only when it says that the review of PR #522 has
-ended. The owner-queue manager is at work.
+reset at 18:00 UTC. The docs manager was reset at 18:03 UTC. The owner-queue manager is at work.
 Sizes: this block 181 lines / 14674 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
 project rules whole, this block; the queue file is outside).
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC. At this save the open PRs, the cards of the tickets under Next
