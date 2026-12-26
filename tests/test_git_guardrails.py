@@ -232,6 +232,8 @@ def on_feature(tmp_path):
     "git\tpush origin main",
     # a comment never clears a block
     "git push origin my-feature # not main",
+    # an empty command does nothing, so refusing it costs nothing
+    "",
 ])
 def test_blocked(command, on_feature):
     result = run_hook(command, project_dir=on_feature)
@@ -285,7 +287,6 @@ def test_blocked_from_the_powershell_tool(command, on_feature):
     "git checkout main && git pull && git checkout -b next && git push -u origin next",
     "ls -la",
     "echo git is great",
-    "",
 ])
 def test_allowed(command, on_feature):
     result = run_hook(command, project_dir=on_feature)
