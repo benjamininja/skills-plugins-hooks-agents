@@ -68,11 +68,13 @@ asks of a session:
   eight at most, and of those that share a file only the first in line.
   When a last blocker closes, the planner reads the ticket again before it
   moves.
-- **Whoever starts the work moves the card to In progress:** the manager
+- **Whoever starts the work moves the card to In Progress:** the manager
   at a dispatch, a planner for its own work.
+- **In Review and Done are GitHub's.** The board moves a card to In Review
+  when a PR that closes the ticket opens. No session moves one there.
 - **A board is written by its own project:** the planner decides what it
   shows, and the planner or a manager runs the script, for a step that can
   be undone with no word from the owner. Deleting a field or a view needs a
   ticket. A ticket goes on another project's board by asking that planner.
 - **The call** reads a card, and with `--to` moves it:
-  `python <central checkout>/tools/board.py status <owner> <board> <issue URL> [--to "In progress"]`.
+  `python <central checkout>/tools/board.py status <owner> <board> <issue URL> [--to "In Progress"]`.
