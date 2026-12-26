@@ -46,8 +46,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 4. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
    issuecomment-8099537992), all answered at `c412ce1`; the change is read and holds, hygiene skips with exit 0.
    Once its CI is green: the re-proof posted at that head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
-   closeout. **PR #524** (#518, builder t518-catalog-plugins) is Green by CI at `021d8c4`, hygiene passes and its
-   review was started at 18:11 UTC; it changes `plugins/README.md`, so it keeps Ben's word too.
+   closeout. **PR #524** (#518, builder t518-catalog-plugins) is Green by CI at `021d8c4`, hygiene passes and it is reviewed
+   (pull/524 issuecomment-8099885044, two advisories; the rest is #525). The builder makes one more push for F1. It changes `plugins/README.md`, so it keeps Ben's word too.
 5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -57,7 +57,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: the merge of PR #523, refused by the session's mode; the ask stands in this chat. One Action in the queue,
+- On Ben: the Decision "Merge PR #523 (the weekly check names a ticket with no kind label)", since the session's
+  auto mode blocked the merge call four times; no further try without his yes. One Action in the queue,
   "#295: run one copy script for the builder", on this session's id. Both earlier Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
   issues/487 issuecomment-8099641011).
 - On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518), asked again by message at 18:02 UTC.
