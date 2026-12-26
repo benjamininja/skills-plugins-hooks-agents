@@ -8,19 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 13:36 UTC, by session
+2026-12-26, about 14:32 UTC, by session
 26c0a57a-a832-4ffd-8f1f-d2d46e9b0b75, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, reset
-by the planner today; not prepared. Compacts since the last clear: 0.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
+for a clear,** at the 300K alarm. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
 reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
 PRs, the running builders and `main` were read on GitHub.
 
-Sizes of this block: 146 lines and about 7,700 bytes (budget 300 / 18,000).
+Sizes of this block: 155 lines and about 8,400 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `d899988` (PR #480); its CI is green. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `7309444` (PR #492, the docs lane's). Its CI on
+`main` was not read yet: read it before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -41,10 +42,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    by the inputs written there, runs hygiene and the hook tests at the new head (how:
    issuecomment-8094114388), and asks Ben's word; the question tells him in general words
    that the hook now refuses more.
-2. **PR #489** (#488, low): F1 is upheld after the re-check, and the PR is back with its
-   builder for one small change (pull/489 issuecomment-8095148336). Then the manager reads
-   that change itself against the trigger and its tests, reads Green, runs hygiene and asks
-   Ben's word (it changes `plugins/`).
+2. **PR #489** (#488, low) at `d38c95c`: F1 is upheld after the re-check, and its builder
+   makes one small change (pull/489 issuecomment-8095148336). On its message: the manager
+   reads that change itself against the trigger and its tests, reads Green, runs hygiene and
+   asks Ben's word (it changes `plugins/`). No second review round.
 3. **PR #490** (the planner's rule text, #212 and #486) at `d2ce721`, 0.9.27: the document
    review is over, nothing blocking (pull/490 issuecomment-8094772661). After #489 has merged,
    one line to the planner, who takes `main` in; then Green, hygiene and Ben's word.
@@ -62,10 +63,13 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: nothing; the queue is empty.
+- On Ben: one Action, the owner-queue manager's: "Run the rename probe for the queue
+  command (#343)", `Session:` 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc. Nothing of this
+  manager's own.
+- The owner-queue manager re-proves PR #491 (#343) and sends a line after its merge; the
+  pull of both checkouts is this manager's.
 - On the planner's text PRs, each read as not merged on 2026-12-25:
-  - ADR-0020 line 206 still says that the closeout script never deletes a remote
-    ref (F5 of PR #424's review);
+  - ADR-0020 on the closeout script's deletes (F5 of PR #424's review): PR #490 holds it;
   - #363: until its text merges, every brief whose builder runs the security review
     carries the subagent line of issuecomment-7258333936, and a ticket read by a
     reviewer is recorded and holds no merge (issuecomment-7259067509).
