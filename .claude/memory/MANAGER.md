@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 14:47 UTC, by session
+2026-12-26, 14:51 UTC, by session
 2d1bc4e4-daed-490e-b3f7-bfe153efdfd6, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). In work, after
 a clear by Ben. Compacts since the last clear: 0.
@@ -20,8 +20,8 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 156 lines and about 8,600 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `99ae7dd` (PR #489). Its CI on `main` was still
-running: read it before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `99ae7dd` (PR #489). The tests on `main` are
+green there. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -46,13 +46,16 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    over, nothing blocking (pull/490 issuecomment-8094772661). The planner knows that #489
    has merged and takes `main` in. On its line: Green, hygiene and Ben's word. Closeout:
    worktree `rules-212`.
-3. **#495** (low) is with its builder. At its re-proof the manager makes the live run of
-   `tools/work_check.py` on this repository, without `--board`, and posts its counts:
-   `gh api` is denied to a builder. It merges on Green, without Ben's word.
+3. **PR #497** (#495, low) at `79374a3`: the review found F1 to F4 blocking, and its builder
+   has the one answer round (pull/497 issuecomment-8095806600). On its message: a fresh
+   reviewer re-checks those four; then Green, hygiene, and the live run again (`--lanes`,
+   no `--board`), with its counts and the tickets to correct in a comment on #495 for the
+   planner. It merges on Green, without Ben's word.
 4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
 5. **#192's rest** (medium): Ben has given the go, and the brief is in the body
    (issues/192 issuecomment-8095445915). Dispatch it after PR #490 has merged.
+   The planner is prepared for its clear: PR #490 is its first item, #493 its second.
    **#493** (medium) carries `waits:planner`: the reading its brief asks for has no case
    yet (issues/493 issuecomment-8095660252). When a builder has ended its turn with its own
    test run still going, read its row and post it there.
