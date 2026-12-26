@@ -9,9 +9,6 @@
       "allow": [
         "WebSearch",
         "WebFetch",
-        "Read",
-        "Grep",
-        "Glob",
         "Edit(builder-state/**)",
         "Bash(git status*)",
         "Bash(git diff*)",
