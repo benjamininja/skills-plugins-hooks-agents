@@ -197,10 +197,12 @@ Steps 1 to 4 took one sitting for 77 open tickets here.
 ## What keeps it true
 
 - **At filing,** the planner sets milestone, tier and lane in one step.
-- **Once a week** the script `tools/work_check.py` of this repository lists
-  what has drifted, and changes nothing. Among what it looks for:
+- **Once a week** the personal-assistant runs `tools/work_check.py` of this
+  repository at its sweep. It lists what has drifted and changes nothing. The
+  lanes need `--lanes`, and the board's columns need `--board`. Among what it
+  looks for:
   - a ticket with no milestone, tier or lane, or `tier:unset` for more
-    than a few days;
+    than a few days (a map with no lane is listed too, and is fine);
   - a ticket in Ready or In Progress with an open blocker, `held` or
     `waits:`;
   - a milestone or map with nothing open, or a parent above 80 children;
