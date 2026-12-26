@@ -20,8 +20,7 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 146 lines and about 7,700 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `d899988` (PR #480); CI on `main` was running
-there at this save. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `d899988` (PR #480); its CI is green. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -41,17 +40,22 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    manager's one run for the ruling is done and written there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
    the new head (how: issuecomment-8094114388), and Ben's word; the question tells him
    in general words that the hook now refuses more.
-2. **PR of #488** (low, in flight): one full review at effort low, the re-proof, and Ben's
-   word (it changes `plugins/`). PR #480 took 0.9.25, so it takes
-   `main` in at 0.9.26.
-3. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+2. **PR #489** (#488, low): F1 is upheld after the re-check, and the PR is back with its
+   builder for one small change (pull/489 issuecomment-8095148336). Then the manager reads
+   that change itself against the trigger and its tests, reads Green, runs hygiene and asks
+   Ben's word (it changes `plugins/`).
+3. **PR #490** (the planner's rule text, #212 and #486) at `d2ce721`, 0.9.27: the document
+   review is over, nothing blocking (pull/490 issuecomment-8094772661). After #489 has merged,
+   one line to the planner, who takes `main` in; then Green, hygiene and Ben's word.
+   Closeout: worktree `rules-212`.
+4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-4. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
+5. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
-5. **#400** closes when a builder past 300K has got its text: the fix is live since
+6. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -77,9 +81,9 @@ manager is running. The last sweep was after PR #480: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, all merged, and #488, running. **Three count as gone wrong,** each for a blocking finding upheld: #436
-(issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486) and
-#471 (pull/478 issuecomment-8093194864).
+#471, all merged, and #488, running. **Four count as gone wrong,** each for a blocking finding upheld: #436
+(issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
+#471 (pull/478 issuecomment-8093194864) and #488 (pull/489 issuecomment-8095148336).
 The first trial's count: issues/300 issuecomment-7914307505.
 
 ### Peers
