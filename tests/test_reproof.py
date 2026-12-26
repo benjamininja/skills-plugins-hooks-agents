@@ -474,6 +474,26 @@ def test_a_failed_build_catalog_keeps_its_whole_output_without_pass_lines(
     assert "(pass)" not in out
 
 
+def test_a_timeout_after_a_pass_line_without_a_newline_still_says_why(
+    tmp_path, export_area, monkeypatch, capsys
+):
+    stub_claude(monkeypatch, (124, "(pass) test_last", "timed out after 3600s"))
+    clone, head, _ = scenario(tmp_path, pr_files=OWNER_QUEUE_FILE)
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "timed out after 3600s" in out
+    assert "(pass)" not in out
+
+
+def test_an_indented_pass_text_in_a_failure_is_kept(tmp_path, export_area, monkeypatch, capsys):
+    stub_claude(monkeypatch, (1, "(pass) test_ok\n  (pass) quoted in an error\nboom\n", ""))
+    clone, head, _ = scenario(tmp_path, pr_files=OWNER_QUEUE_FILE)
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "  (pass) quoted in an error" in out
+    assert "test_ok" not in out
+
+
 def test_owner_queue_path_and_claude_missing_fails(tmp_path, export_area, monkeypatch, capsys):
     stub_claude(monkeypatch, (127, "", "[WinError 2] The system cannot find the file"))
     clone, head, _ = scenario(tmp_path, pr_files=OWNER_QUEUE_FILE)

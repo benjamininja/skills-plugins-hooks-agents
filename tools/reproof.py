@@ -131,7 +131,7 @@ def tail(text: str, count: int) -> str:
 def without_pass(text: str) -> str:
     lines = [
         line for line in text.splitlines()
-        if line.strip() and not line.lstrip().startswith("(pass)")
+        if line.strip() and not line.startswith("(pass)")
     ]
     return "\n".join(lines)
 
@@ -394,7 +394,7 @@ def run_steps(pr: str, head: str, repo: Path) -> int:
         before = catalog.read_bytes() if catalog.exists() else None
 
         code, out, err = run([sys.executable, "tools/build_catalog.py"], str(dest))
-        text = out + err
+        text = out + "\n" + err
         build_ok = record(
             "build_catalog", PASS if code == 0 else FAIL, tail(text, 2) if code == 0 else without_pass(text)
         )
@@ -404,7 +404,7 @@ def run_steps(pr: str, head: str, repo: Path) -> int:
 
         if plugin_changed:
             code, out, err = run(["claude", "plugin", "test", PLUGIN_DIR], str(dest))
-            text = out + err
+            text = out + "\n" + err
             record(
                 "plugin test",
                 PASS if code == 0 else FAIL,
