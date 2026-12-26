@@ -39,23 +39,30 @@ dispatch, a merge or a closeout does.
 
 ### Next
 
-1. **#487, the common standard for milestones and labels.** Its figures are
-   checked, and the result is a comment there. Next action: Ben's answers to the
-   first three questions (what a milestone is, how far tools is split, the kind
-   labels), recorded on #487 in the turn they are given.
-2. Second round with Ben: the state labels beside the board's Status, one color per
-   label family, GitHub's unused default labels, who keeps the standard.
-3. Then the planners of the other two projects comment on #487, before any label or
+1. **#487, the common standard for milestones and labels.** Ben answered the first
+   round with research first, one standard for all three projects, dynasty's ways
+   included (issues/487 issuecomment-8094310808). Four read-only subagents run in this
+   chat: one per repository, one on the planning skills and GitHub's documentation.
+   Next action: check their main figures, then write one evidence summary, safe for a
+   public ticket.
+2. A blind read: a fresh subagent gets the evidence only, never the leanings on #487,
+   and proposes a standard. Then hold it against the leanings and bring Ben the
+   result by button.
+3. Still to ask: the state labels beside the board's Status, one color per label
+   family, GitHub's unused default labels, who keeps the standard.
+4. Then the planners of the other two projects comment on #487, before any label or
    milestone of theirs changes.
-4. Then the short document, and tools regrouped and read back.
+5. Then the shared document, with how an existing project is brought to the standard
+   and how a new one starts small; then tools regrouped and read back.
 
 ### Waiting
 
-- On Ben: the first three questions of #487, by button in this chat.
+- On Ben: nothing until the evidence is in.
 
 ### In flight
 
-No builder.
+No builder. Subagents: the four of Next 1. If a clear came, look for their reports
+before starting them again.
 
 ### Peers
 
