@@ -32,11 +32,12 @@ last clear: 0. **Both managers** were reset at about 12:01 UTC and are at work, 
    whose script it names. Then: take `main` in, set the version (0.9.23 if #475 and #471 have merged), tell the tools
    manager the head; then Ben's word, and its worktree goes. Tonight is the first trial of
    the evening: note on #427 how long the wind-down took, who was asked twice, what was lost.
-3. **Ben's choice, asked 2026-12-26 and open:** this item (advised) or the plan of #474 first. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
-   same files. Work notes: issuecomment-7998815336; changes 2 to 8 of the plan: issuecomment-7995919245; the merge
-   wait: issuecomment-8070104111. Work in it by path, never by `cd`. `lanes.md` then goes to the other two planners,
-   with the six trial reports for Dugout's (Dugout-Standard-App issues/30 issuecomment-7997928527). It closes #232;
-   #430 follows it.
+3. **#401's PR one is open: PR #480** (`docs/lanes-401`, `2afe615`; Ben chose it first by button, 2026-12-26,
+   issuecomment-8093122356). ADR-0023, and this repository's lane table. The dynasty and the Dugout planner were asked
+   to read `lanes.md` and answer on the PR. Then: take their points in, tell the tools manager to start the document
+   review, and after PR #476 has merged take `main` in and set the version line; then Ben's word. It closes #232; #430
+   follows it. **#401's second PR** (each session writes its own queue entries) is free to plan: #142 is closed.
+   After #480: the plan of #474, once #473 has merged and the idle session is measured again.
 4. **The rule-text PR 6a (#212),** after item 3: first the wording to Ben at its plan gate, then the brief, and a
    medium builder writes the PR (Ben, #433 issuecomment-8035614730). What it holds: issuecomment-8044863088,
    issuecomment-8067691950, issuecomment-8070141631 and issuecomment-8070214488. It closes #212, #356, #358, #359.
@@ -139,6 +140,7 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   claim at one event and takes code out (issues/443 issuecomment-8069752827); #390's five findings, the
   assistant's draft and #433's eight facts are ruled (issuecomment-8070141563, issuecomment-8070141815).
 
+- 2026-12-26, Ben by button: the lanes text (#401) before the plan of #474 (issues/401 issuecomment-8093122356).
 - 2026-12-26, Ben, by button and typed: the queue is read every 15 seconds; the heavy read gets a plan first; the CPU
   work is one map (#472, #473, #474); five tickets are Featured on board 4. The planner: way (a) on #464's second question.
 
@@ -162,7 +164,7 @@ Cut to what still holds on 2026-12-25; the older text is in this file's history.
   `gh api repos/benjamininja/skills-plugins-hooks-agents/security-advisories/GHSA-rmcm-hp7c-7x2x --jq .description`.
 - **Planner PRs** come from a worktree of their own on a fresh branch from `origin/main`; this branch's worktree
   stays on the state branch. `/security-review` runs on the committed diff before the PR.
-- **ADR numbers:** the last one is 0022.
+- **ADR numbers:** the last one on `main` is 0022; 0023 is in PR #480.
 - **`venv:` lines in briefs:** `light` for a ticket proved by pytest or one that may change the catalog (Ben, #349);
   `no` for one proved by the plugin's own test command alone.
 - **Two PRs that set the same version** do not conflict in git: the second to merge goes one higher (PR #352).
