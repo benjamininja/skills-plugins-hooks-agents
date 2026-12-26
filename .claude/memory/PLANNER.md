@@ -10,27 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 12:26 UTC, during the day.
+Last state-back: 2026-12-26, 12:30 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 12:26 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Not prepared:** a save during the day. Compacts
-since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
-**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today only the lines this session changed were checked.
+2026-12-26, 12:30 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 300K tokens, for a clear
+during the day. Compacts since the last clear: 0. **Both managers were reset** at about 12:01 UTC and are at work: they
+are not prepared, so the next start resets neither unless one says so.
+**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
 1. **#472, now a map** (label `wayfinder:map`, its tickets are sub-issues; Ben, 2026-12-26). The cause of the idle
-   load is found: the mod's read every 5 seconds (issuecomment-8092579474). #473 (low, 15 seconds) goes right after
-   PR #470. **Then:** measure an idle session again and post it on #472; plan #474 (the heavy read, medium, held) with
+   load is found: the mod's read every 5 seconds (issuecomment-8092579474). #473 (low, 15 seconds) is the queue
+   manager's next. **When it has merged:** measure an idle session again, by issuecomment-8092579474, post it on #472; plan #474 (the heavy read, medium, held) with
    Ben; then the three open points in the map's Not yet specified.
 2. **#427, the daily routine:** its text PR #476 is open (`docs/daily-routine-427`). It waits for its document review
    and for the PR of #471, whose script it names; then Ben's word, and its worktree goes. Tonight is the first trial of
    the evening: note on #427 how long the wind-down took, who was asked twice, what was lost.
-3. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
+3. **Ben's choice, asked 2026-12-26 and open:** this item (advised) or the plan of #474 first. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
    same files. Work notes: issuecomment-7998815336; changes 2 to 8 of the plan: issuecomment-7995919245; the merge
    wait: issuecomment-8070104111. Work in it by path, never by `cd`. `lanes.md` then goes to the other two planners,
    with the six trial reports for Dugout's (Dugout-Standard-App issues/30 issuecomment-7997928527). It closes #232;
@@ -50,11 +51,11 @@ since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
 
 - **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 is on it now, with #461. Then
   #295 (high, to be planned again; design: issuecomment-7257949311), #200 (held, behind #295), #213, #215.
-- **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): PR #470 is on
-  it. Then #473 (low), then #443's part two (brief: issuecomment-8069752827), #343 (ask Ben its one choice first, by button), #438
+- **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): PR #470 has
+  merged (`76aaf59`). #473 (low) is on it, then #443's part two (brief: issuecomment-8069752827), #343 (ask Ben its one choice first, by button), #438
   with #334 and #448 in one brief, #262's half in the mod, #350, #185 (check its three questions of 2026-11-14
   first), #344, #347.
-- **#460** (low, off hold): after PR #469, the same script. **#471** (low): after PR #467, the same README.
+- **#460** (low) goes now, with the two advisories of PR #469's review in its body. **#471** (low) goes now too.
 - **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge.
 - **#431 and #432** (held): when it is settled who builds in `project-memory-template`, and from which
   checkout. Until then the `check-in-hygiene` run at re-proof reads nothing (#410 issuecomment-8005265081).
@@ -72,10 +73,9 @@ since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
 ### Waiting
 
 - **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203.
-- **On the tools manager:** PR #467 and PR #469 are merged. PR #476, review and Ben's word; #471, before it; #464 is
-  ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192, its builder runs.
-- **On the queue manager,** reset today: PR #470 has one blocking finding (pull/470 issuecomment-8092545696); a fresh
-  builder answers it, then the re-check and Ben's word. Then #473.
+- **On the tools manager:** PR #467 and PR #469 are merged. PR #476, its document review and Ben's word; #471, before it; #464 is
+  ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192's PR #475 is open.
+- **On the queue manager:** PR #470 is merged. #473, then #443's part two.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -93,8 +93,7 @@ across a clear; the other managers are in the app's session list.
 ### Reads and checks due
 
 - **The count that the private note names** is made (2026-12-26). Its question goes to Ben when #464 has merged.
-- **`skill-catalog-health`,** the hook at each session start: cut at its 5 s limit about 320 times in the 24 hours to
-  2026-12-26, 12:10 UTC, so its warning does not come. No ticket yet: look at how often it finishes, then file one.
+- **#477** (tier unset): the session-start hook that is cut at its limit. Count how often it finishes, then set its tier.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
@@ -109,7 +108,8 @@ across a clear; the other managers are in the app's session list.
   (issuecomment-8043324622).
 - **#376:** after ten two-pass PRs and ten reviewed role PRs, the token counts and Ben's button.
 - **When #295's PR merges:** tell the dynasty planner.
-- **Featured on board 4** is #472, #427, #464, #455 and #212 (Ben, 2026-12-26). When one closes, ask him for the next.
+- **Featured on board 4** is #472, #427, #464, #455 and #212 (Ben, 2026-12-26, #357
+  issuecomment-8092995811). When one closes, ask him for the next.
 
 ### Decided since the last merged state PR
 
