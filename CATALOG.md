@@ -3,11 +3,13 @@
 > **Generated file — do not hand-edit.** Rebuild with
 > `python tools/build_catalog.py`. Descriptions come from each
 > skill's `SKILL.md` frontmatter, provenance from
-> `vendor-skills.json`, membership + tags from `manifest.json`.
+> `vendor-skills.json`, membership + tags from `manifest.json`, and
+> authored plugins from each `plugins/*/.claude-plugin/plugin.json`.
 
 ## What's in this repo
 
 - **Skills** (44 loadable: 5 authored, 38 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
+- **Plugins authored here** (2) — one folder per plugin under `plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.
 - **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
 - **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.
 - **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for diffing. See ADR-0001.
@@ -63,6 +65,13 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **two-axis-code-review** | execute | engineering-flow | model | forked from [mattpocock/skills](https://github.com/mattpocock/skills) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating is… |
 | **wayfinder** | plan | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
 | **writing-great-skills** | crystallize | meta | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable. |
+
+## Plugins (authored here)
+
+| Plugin | Summary |
+|---|---|
+| **owner-queue** | A live pane of the decisions and hands-on actions waiting on the owner, read from the main checkout's .claude/memory/NEEDS-OWNER.md and from any other project's queue the owner lists; a decision is answered by pressing… |
+| **session-dispatch-managers-build-review** | Dispatch builder sessions at the tier planning set: one script for the fixed steps, one skill for the rules of planner, builder manager and builder, and blank templates for a new project. |
 
 ## Plugins (manifest-only)
 

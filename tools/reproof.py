@@ -128,6 +128,14 @@ def tail(text: str, count: int) -> str:
     return "\n".join(lines[-count:])
 
 
+def without_pass(text: str) -> str:
+    lines = [
+        line for line in text.splitlines()
+        if line.strip() and not line.startswith("(pass)")
+    ]
+    return "\n".join(lines)
+
+
 def fetch_sha(repo: Path, ref: str) -> tuple[str | None, str]:
     code, _, err = git(
         repo, "fetch", "--refmap=", "--no-tags", "--no-recurse-submodules", "origin", ref
@@ -386,9 +394,9 @@ def run_steps(pr: str, head: str, repo: Path) -> int:
         before = catalog.read_bytes() if catalog.exists() else None
 
         code, out, err = run([sys.executable, "tools/build_catalog.py"], str(dest))
-        text = out + err
+        text = out + "\n" + err
         build_ok = record(
-            "build_catalog", PASS if code == 0 else FAIL, tail(text, 2 if code == 0 else 40)
+            "build_catalog", PASS if code == 0 else FAIL, tail(text, 2) if code == 0 else without_pass(text)
         )
 
         status, text = check_catalog(dest, before, build_ok)
@@ -396,11 +404,11 @@ def run_steps(pr: str, head: str, repo: Path) -> int:
 
         if plugin_changed:
             code, out, err = run(["claude", "plugin", "test", PLUGIN_DIR], str(dest))
-            text = out + err
+            text = out + "\n" + err
             record(
                 "plugin test",
                 PASS if code == 0 else FAIL,
-                plugin_note + tail(text, 3 if code == 0 else 40),
+                plugin_note + (tail(text, 3) if code == 0 else without_pass(text)),
             )
     finally:
         remove_tree(work)

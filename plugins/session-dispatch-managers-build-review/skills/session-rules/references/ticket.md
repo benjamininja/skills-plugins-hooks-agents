@@ -48,9 +48,11 @@ knows these three:
 The standard is `docs/work-standard.md` of the central repository. What it
 asks of a session:
 
-- **At filing** the planner sets the milestone, the tier and, where the
-  project has a lane table, the lane. A ticket split from a larger one gets
-  that one as its parent. Anyone else files with `tier:unset` alone.
+- **At filing** the planner sets the milestone, the tier, the kind (one
+  `wayfinder:` label, by what ends the ticket; a standing record has none)
+  and, where the project has a lane table, the lane. A ticket split from a
+  larger one gets that one as its parent. Anyone else files with
+  `tier:unset` alone.
 - **What a ticket waits for** has one mark:
 
   | It waits for | Mark |
