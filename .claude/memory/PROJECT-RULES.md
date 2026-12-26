@@ -41,7 +41,7 @@ runs on that one role file. The owner-queue lane ends with its parent, #407.
 
 | Lane | Session name | Folders | State branch and file | Label |
 |---|---|---|---|---|
-| general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | none |
+| general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | `lane:general` |
 | owner-queue | tools-owner-queue-manager | `plugins/owner-queue/` and its tests | `state/tools-owner-queue-manager`, `MANAGER-owner-queue.md` | `lane:owner-queue` |
 | docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, and the upkeep of milestones, labels and board 4 | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
 
@@ -57,11 +57,9 @@ Every ticket carries a `Tier:` line at the top of its body and the matching
 `tier:` label (`tier:haiku`, `tier:low`, `tier:medium`, `tier:high`,
 `tier:none`, or `tier:unset` until the planner sets one).
 
-**A held ticket** carries the `held` label and a `Held:` line in its body,
-next to the `Tier:` line, that gives the reason (for example
-`Held: behind PR #303, by the planner's order`). Only the planner or the
-owner sets or removes either. A held ticket is dispatched only on the owner's
-word.
+**The work standard** ([docs/work-standard.md](../../docs/work-standard.md))
+holds here. The board is number 4 of `benjamininja`, written as `ticket.md`
+of `session-rules` says.
 
 ## Never, in this project
 
@@ -150,9 +148,6 @@ session started in the desktop app does not load one (#233 finds where a
 manager's rules live). Until then a call the session's mode does not let
 through is asked of the owner.
 
-The hand-over from the dynasty project's builder manager is recorded as done
-(#228 issuecomment-7017901725). Two managers never work the same PR.
-
 ## Before a dispatch
 
 **Dispatch without the owner's word: a second trial, 2026-12-21 to
@@ -162,10 +157,8 @@ its count, Run it again). The tiers this repository names for the exception
 in `session-dispatch`, "Before a dispatch", are **low and haiku**. Every
 condition there applies as written.
 
-- Before each such dispatch the manager reads the ticket's labels and body. A
-  `held` label or a `Held:` line means no dispatch without the owner's word.
-  If the two disagree, the ticket counts as held and the manager tells the
-  planner.
+- The start check of `session-dispatch` comes before each such dispatch too: a
+  ticket that is held, blocked or waiting is not dispatched under the trial.
 - The manager lists each such dispatch in its state file by ticket, and marks
   any that went wrong: the work outgrew its tier, the planner read a plan
   breach, a blocking finding was upheld, or the merge was reverted.

@@ -81,7 +81,6 @@ Read in this order, then act:
    and you say to the owner which one is missing:
    - `.claude/dispatch.json` and the interpreter `PROJECT-RULES.md`
      names exist in the main checkout;
-   - the hand-over is recorded as done, as `PROJECT-RULES.md` says;
    - the owner has invoked the `session-dispatch` skill in this session,
      or that word carries over your planner's reset. If neither holds,
      ask for it once, unless the first turn already has.

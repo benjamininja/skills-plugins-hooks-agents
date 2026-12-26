@@ -23,6 +23,16 @@ All of these hold, or there is no dispatch:
 
 - a ticket or a stage is named, and it has a tier (`session-rules`,
   "Tiers"). No tier, no dispatch: ask the planner;
+- nothing holds the ticket. One call shows its state, its number of open
+  blockers and its labels:
+  `gh api repos/<owner>/<repo>/issues/<n> --jq '[.state, .issue_dependencies_summary.blocked_by, ([.labels[].name] | join(" "))]'`.
+  It is open, the number is 0, and no label is `held` or begins with
+  `waits:`. Where the project's rules file names a board, the card also
+  stands in Ready (`session-rules`, `references/ticket.md`, "Milestone,
+  lane and board", has the call; for a repository it can't see, the
+  planner's word on the ticket counts). If one of these fails there is no
+  dispatch, and the planner gets one line. A held ticket goes only on the
+  owner's word;
 - the owner has said, in this session, that this work is to be
   dispatched now. A stage in the project rules file says what may be
   dispatched and in what order; it is not, alone, the word to start.
@@ -39,10 +49,7 @@ All of these hold, or there is no dispatch:
   **One exception.** A project rules file may name tiers, never above
   low, whose tickets are dispatched without that word. It holds only
   for a ticket whose `Tier:` line the planner set, whose brief names
-  its files and its proof, and which is not held: neither by the
-  owner, nor by the planner's order behind another ticket. The project
-  rules file names how a hold is marked, and a held ticket keeps the
-  owner's word. Nor does the exception hold for a ticket with
+  its files and its proof. It does not hold for a ticket with
   `Profile: oneshot`, which keeps the owner's word whatever its tier.
   The owner having invoked this skill in
   the session stays required, and nothing under "Never" in
@@ -53,7 +60,8 @@ All of these hold, or there is no dispatch:
   manager's by its lane label, and no comment on it is a dispatch line
   whose work is still open. At the dispatch the manager posts its own:
   the lane and the builder's name (`session-rules`,
-  `references/lanes.md`);
+  `references/lanes.md`). In every project with a board it moves the card to
+  In progress then;
 - the brief is written to a file and holds no double quote;
 - a brief whose work changes the project's list of packages says
   `venv: full` (`session-rules`, `references/ticket.md`). One that says anything

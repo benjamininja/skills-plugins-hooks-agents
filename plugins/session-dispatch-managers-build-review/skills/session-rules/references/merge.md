@@ -76,6 +76,13 @@ carry, and what a later scheduled run would publish differently.
   "Never").
 - What needs no go or no word by the rules above still needs none.
 
+## After the merge
+
+A merged PR leaves nothing loose (tools #366). Its title names its
+ticket. One that does only a part of it says `Part of #<n>` in its body, and
+what is left. Whoever merges looks at the ticket right after: it is closed,
+or a comment there says what is left and who has it.
+
 ## CI as a gate
 
 A check holds a merge for what it stops, not because it exists. Five
