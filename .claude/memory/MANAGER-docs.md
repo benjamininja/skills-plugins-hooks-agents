@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:45 UTC, by session c25ccee3-6aab-45fb-a09c-47aa5d3ffcfc, the lane's second
+2026-12-26, 14:55 UTC, by session c25ccee3-6aab-45fb-a09c-47aa5d3ffcfc, the lane's second
 start. Compacts since the last clear: 0. **Not prepared: at rest, with nothing to do until a
 wait below ends.**
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; after a clear he types it again.
@@ -40,7 +40,7 @@ wait below ends.**
 other projects' records were read. Not checked: the live boards' grouping.
 The size alarm knows a session as a role only when its first message begins with its start line
 (issues/400 issuecomment-8095418160); any other session watches its own size.
-Sizes: 81 lines, 4764 bytes for this block (budget 300 / 18,000).
+Sizes: 84 lines, 4957 bytes for this block (budget 300 / 18,000).
 
 ### Next
 
@@ -57,8 +57,8 @@ Sizes: 81 lines, 4764 bytes for this block (budget 300 / 18,000).
 4. **New tickets** keep to the seven milestones: at a start, `gh issue list --search "no:milestone"`.
 5. **The Lane row of the standard** (`docs/work-standard.md:134`) no longer fits dynasty and Dugout
    Standard, which give up their general manager. Finding and wording: issues/487
-   issuecomment-8095511320. Next action: when dff-planner has placed what no lane covers
-   (dynasty #884), ask the three planners, then one small PR of this lane on Ben's word.
+   issuecomment-8095511320. The three planners are asked; the asks are under Waiting. Next
+   action: when all have answered, one small PR of this lane on Ben's word.
 6. **#382** (held) and **#357** carry this lane's label too: the first waits for Ben's word or for
    the planned updates, the second is the boards' record.
 
@@ -70,8 +70,11 @@ Sizes: 81 lines, 4764 bytes for this block (budget 300 / 18,000).
   issuecomment-8095304669).
 - On the dynasty planner: the milestones are in place; its label changes wait for the revised
   rule text there (`benjamininja/Python-PowerBI-DynastyFantasyFootball#884`,
-  issuecomment-8095395839 and issuecomment-8095417056).
-- On the Dugout Standard planner: milestones and labels are done; its texts and its board are left
+  issuecomment-8095561403).
+- On all three planners, whether the Lane wording fits: dynasty #884 issuecomment-8095659550
+  and tools #487 (both `waits:planner`), Dugout Standard #230 (its last comment by this
+  manager; that project has no `waits:planner` label).
+- On the Dugout Standard planner: milestones and labels are done; its texts and Ready are left
   (`benjamininja/Dugout-Standard-App#230`, issuecomment-8095367754).
 - On the general manager's next branch sweep: the merged branch `docs/work-standard-487` on origin.
 
