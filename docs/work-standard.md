@@ -23,11 +23,11 @@ yet, the rule holds until its text has changed.
 | How big is it? | `tier:` label | Planner, at filing |
 | Which manager works it? | `lane:` label, once a project has two managers | Planner, at filing |
 | What must be finished before it can be done? | "Blocked by" link | Planner. A blocker that closes stops blocking. |
-| Must it wait for a decision, a date, or a later day? | `held` label, with a `Held:` line that says what ends the wait | Planner |
-| Does it need the owner's own hands? | `owner-led` label | Planner |
+| Must it wait for a decision made elsewhere, a date, or a later day? | `held` label, with a `Held:` line that says what ends the wait | Planner |
+| Must a person lead it? | `human-led` label | Planner |
 | Does a session, or a person outside, owe it an answer? | `waits:<who>` label, such as `waits:planner` | Whoever waits |
 | Is it next, in work or done? | The board's Status | See "The board" |
-| Which person is on it? | Assignee, always a person | That person. Sessions assign nobody. |
+| Which person is on it? | Assignee, always a person | That person. A session assigns one only on that person's own word. |
 | How is a map's ticket worked? | `wayfinder:` label | Whoever makes the map |
 
 A fact that has a home here is not written in a second place.
@@ -86,8 +86,8 @@ Example, from this repository:
 |---|---|
 | another ticket, without which it can't be done or can't be right | a "blocked by" link to that ticket |
 | its turn on a file that another ticket changes first | no mark: its place in the order of the board's cards |
-| the owner's decision, a date, or a later day (parked) | `held`, and the `Held:` line |
-| the owner's own hands: a setting, an account, a machine | `owner-led` |
+| a decision that is made elsewhere, a date, or a later day (parked) | `held`, and the `Held:` line |
+| a person who leads it: the ticket itself is a talk, a decision, or a step by hand (a setting, an account, a machine) | `human-led` |
 | an answer from the planner, or from a person outside the project | `waits:<who>` |
 
 A question or a step for the owner also goes into the project's queue file,
@@ -107,7 +107,7 @@ Every project's board has the same five columns, in this order:
 | Column | Means | Moved there by |
 |---|---|---|
 | **Backlog** | open, and not next | GitHub, when the ticket is added |
-| **Ready** | next: it has its brief, the owner's go where one is needed, no open blocker, no `held` and no `waits:`. Work with the owner needs no brief. At most eight. | Planner |
+| **Ready** | next: it has its brief, the owner's go where one is needed, no open blocker, no `held` and no `waits:`. Work that a person leads needs no brief. At most eight. | Planner |
 | **In Progress** | somebody works on it now | Whoever starts the work |
 | **In Review** | a pull request that closes it is open | GitHub, by the board's workflow "Pull request linked to issue" |
 | **Done** | closed | GitHub |
@@ -133,9 +133,9 @@ Every project's board has the same five columns, in this order:
 
 | Family | Labels | Color |
 |---|---|---|
-| Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work with the owner, a map or a record; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
+| Size | `tier:low`, `tier:medium`, `tier:high`; `tier:haiku` for mechanical work; `tier:none` for work that a person leads, a map, a record, or work a planner writes itself; `tier:unset` until the planner has seen it | `FEF2C0`, pale yellow |
 | Lane | one `lane:` label for each manager the project has, `lane:general` for a general one | `1D76DB`, blue |
-| Waiting | `held`, `owner-led`, `waits:<who>` | `D93F0B`, orange |
+| Waiting | `held`, `human-led`, `waits:<who>` | `D93F0B`, orange |
 | Map | `wayfinder:map`; `wayfinder:task`, `wayfinder:research`, `wayfinder:grilling`, `wayfinder:prototype` | `0E8A16`, green |
 
 - **What no lane covers.** Where a project has a general manager, that
@@ -145,10 +145,14 @@ Every project's board has the same five columns, in this order:
   yes. Until then nobody starts the work. The docs manager then writes the new
   lane's documentation and keeps it as the lane grows. A project with no docs
   manager leaves all of this to the planner. A map may carry no lane.
-- **`tier:none` and `owner-led` say two things.** `tier:none`: no builder
-  works it. `owner-led`: the owner has to do a step by hand, so it comes with
-  `tier:none`. A talk that settles a question with the owner is `tier:none`
-  alone.
+- **`tier:none` and `human-led` say two things.** `tier:none`: no builder
+  works it. `human-led`: no session finishes it alone, since a person has to
+  lead it, so it comes with `tier:none`. A map, a record, work a planner
+  writes itself, and a ticket that waits for somebody outside the project
+  are `tier:none` without it.
+- **The Assignee says which person leads.** With nobody assigned, any
+  developer of the project may take it. Where only one person can do it, a
+  session asks that person before it assigns them.
 - **There is no `backlog` label.** Backlog is only the board's column. A
   parked ticket is `held`, and its `Held:` line says what wakes it up.
 - **The `wayfinder:` labels stand only on maps and the tickets under
@@ -163,7 +167,7 @@ Every project's board has the same five columns, in this order:
 
 ## Starting a new project
 
-Begin with one result milestone, the `tier:` labels, `held`, `owner-led`,
+Begin with one result milestone, the `tier:` labels, `held`, `human-led`,
 `waits:planner`, and a board with the five columns and By result. Add the
 rest when it is needed:
 
