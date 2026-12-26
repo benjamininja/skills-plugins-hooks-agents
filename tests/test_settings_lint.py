@@ -116,7 +116,7 @@ def test_check2_the_one_final_star_rule_also_covers_the_bare_command(tmp_path):
 def test_check2_near_miss_a_bare_command_does_not_cover_its_star_rule(tmp_path):
     _, found = lint(tmp_path, allow=["Bash(ls)", "Bash(ls *)"])
 
-    assert kinds(found, 2) == []
+    assert kinds(found, 2) == [("FAULT", "allow", "Bash(ls)", "allow: Bash(ls *)")]
 
 
 def test_check2_a_star_in_the_narrow_rule_is_not_taken_for_a_literal(tmp_path):
@@ -268,7 +268,7 @@ def test_check3_glob_and_grep_with_a_path_want_a_read_twin(tmp_path, tool):
 def test_check3_near_miss_the_wrong_twin_does_not_save_a_rule(tmp_path):
     _, found = lint(tmp_path, deny=["Read(a)", "Write(a)", "Edit(b)", "Glob(b)"])
 
-    assert [(f[0], f[4]) for f in kinds(found, 3)] == [("FAULT", "Write(a)"), ("FAULT", "Glob(b)")]
+    assert [(f[0], f[2]) for f in kinds(found, 3)] == [("FAULT", "Write(a)"), ("FAULT", "Glob(b)")]
 
 
 def test_check3_near_miss_the_twin_in_another_list_does_not_save_a_rule(tmp_path):
@@ -288,7 +288,7 @@ def test_check3_an_allow_with_a_glob_in_the_tool_name_is_a_fault(tmp_path):
     done, found = lint(tmp_path, allow=["Ba*", "mcp__*__read", "*"])
 
     assert done.returncode == 1
-    assert [(f[0], f[4]) for f in kinds(found, 3)] == [("FAULT", "Ba*"), ("FAULT", "mcp__*__read"), ("FAULT", "*")]
+    assert [(f[0], f[2]) for f in kinds(found, 3)] == [("FAULT", "Ba*"), ("FAULT", "mcp__*__read"), ("FAULT", "*")]
 
 
 def test_check3_near_miss_a_glob_after_a_literal_mcp_server_prefix_is_kept(tmp_path):
@@ -312,7 +312,7 @@ def profiles_file(tmp_path, profiles):
 
 def test_check7_a_profile_rule_that_its_base_file_holds_is_a_fault(tmp_path):
     base = settings(tmp_path, allow=["Read", "Grep"], deny=["Bash(gh pr merge*)"], name="base.json")
-    prof = profiles_file(tmp_path, {"p": {"allow": ["Read", "WebSearch"], "deny": ["Bash(gh pr merge*)", "Bash(gh pr *)"]}})
+    prof = profiles_file(tmp_path, {"p": {"allow": ["Read", "WebSearch"], "deny": ["Bash(gh pr merge*)", "Bash(git push*)"]}})
     done = run("--profiles", prof, "--base", base)
 
     assert done.returncode == 1
