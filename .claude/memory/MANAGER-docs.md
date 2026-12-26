@@ -32,47 +32,40 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:25 UTC, by session 73df56d4-0c77-47f2-953e-3e766f422b6b, the lane's fourth
-start. **Prepared for its clear,** at about 310,000 tokens. Compacts since the last clear: 0.
+2026-12-26, 17:47 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
+start. A save during the day, not prepared for a clear. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
 Nothing runs in the background.
 
 ### Next
 
-1. **PR #514 (#508), head `211dee4`: ask Ben's merge word by button.** Review and answers are posted
-   (pull/514 issuecomment-8098834376); its checks passed and it was `CLEAN` at this save. Before the
-   merge: read its Green and `main`'s newest run again, and tell the other two managers in one line;
-   PR #513 and PR #510 are open too. After it: closeout of the worktree and branch
-   `docs/work-standard-private-board-508`, and one line to the general manager.
-2. **The talks with Ben,** a few at a time by button here (issues/487 issuecomment-8098287701,
-   part 3): #426, #54, #53, #50, #226, #215, #382. #295 is the planner's to ask.
-3. **The other two projects:** kinds on all tickets and a clean history, by their docs managers.
-   Look for the result on `benjamininja/Python-PowerBI-DynastyFantasyFootball#884`
-   (after issuecomment-8098700020) and `benjamininja/Dugout-Standard-App#230`
-   (after issuecomment-8098700506). Nothing to do before that but answer a question.
-4. **For Ben, a small choice:** the same columns in By result on all three boards (Labels, Milestone,
-   Parent issue, Linked pull requests)? The advice is yes; the planners comment first
-   (issues/487 issuecomment-8098413979, point 3).
-5. **Board 4, for Ben's hand:** a view by lane, with the columns of 4 if Ben wants them. One queue
-   entry with exact steps, sent ready to the general manager.
-6. **At a start:** `gh issue list --search "no:milestone"`, and a look for an open ticket with no
-   lane or no kind. #515 has none of them until the planner has sized it.
-7. #487 closes on Ben's word when 1 to 5 are done. #382 carries this lane's label too.
+1. **#382, the baseball guide:** dispatch it once the planner has written the brief and `waits:planner`
+   is off. Ben's go is on the ticket (issuecomment-8099299433). It is this lane's only build.
+2. **The columns of By result, on Ben's hand:** the steps for board 4 were given in this chat on
+   2026-12-26. Ask him once whether it is done; the other two boards are their docs managers'.
+3. **`docs/work-standard.md`, with its next change:** one line that By result shows Title, Status,
+   Labels, Milestone, Parent issue and Linked pull requests (issues/487 issuecomment-8099370618).
+4. **The other two projects:** `benjamininja/Python-PowerBI-DynastyFantasyFootball#884`: the kinds are
+   on, and its 79 `Replaced:` lines wait for Ben's yes there. `benjamininja/Dugout-Standard-App#230`:
+   steps 9 and 10 are being done. Read their last comments for the end of it.
+5. **At a start:** `gh issue list --search "no:milestone"`, and a look for an open ticket with no
+   lane or no kind.
+6. #487 closes on Ben's word when 2 and 4 are done.
 
 ### Waiting
 
-- On Ben: the merge word for PR #514 (Next, 1), asked by the next session. No queue entry of this lane.
-- On the Tools planner: the size, kind, milestone and lane of #515; the kind in `ticket.md` and in
-  `tools/work_check.py` (issues/487 issuecomment-8098699503); a ticket for `vendor-check.yml`, which
-  hides removed entries (issuecomment-8098413979, point 5).
-- On the general manager: the next branch sweep, for the merged branch
-  `docs/work-standard-lanes-487` on origin.
-- On the dynasty and Dugout Standard docs managers: Next, 3.
+- On Ben: the columns on board 4 (Next, 2). No queue entry of this lane.
+- On the Tools planner (issues/487 issuecomment-8099370618): the brief for #382; tiers and briefs for
+  #53 and #54; the steps of the trial on #426; the blocker links on #226; the size, kind, milestone and
+  lane of #515; a ticket for `vendor-check.yml`; the kind in `ticket.md` and in `tools/work_check.py`
+  (issuecomment-8098699503).
+- On the general manager: the next branch sweep, for `docs/work-standard-lanes-487` and
+  `docs/work-standard-private-board-508` on origin, both merged.
 
 ### In flight
 
-PR #514, at `211dee4`: waits for Ben's merge word. No builder and no subagent.
+No open PR, no builder and no subagent.
 
 ### Peers
 
@@ -118,6 +111,12 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   history holds no bad precedent (issuecomment-8098699503). Tools is done: 232 tickets have a kind.
 - 2026-12-26, Ben by button here: "Close all 16". Closed, with 24 closed tickets marked `Replaced:`
   (issuecomment-8098834903).
+- 2026-12-26, Ben by button here: PR #514 merged at `211dee4` as `37965db`
+  (pull/514 issuecomment-8098987854).
+- 2026-12-26, Ben by button here, the seven talks and the boards' columns (issues/487
+  issuecomment-8099370618): #54 remove, #53 pointers out, #50 into #176 with natural use first,
+  #215 closed, #426 a one-day trial, #226 the full walkthrough later, #382 the long guide now, the same
+  columns on all three boards, no view by lane.
 
 ## Reference
 
@@ -138,5 +137,6 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   `EnterWorktree` with that worktree's path.
 - `tools/board.py items` reads 100 items unless `--limit` says more, and prints no warning:
   compare `totalCount` with the items read.
+- `gh project` and GraphQL on a board are refused with the usual token; `tools/board.py` is the route.
 - A chained command with a push that names no branch is refused by the git guard: commit
   and push in two calls, and name the branch.
