@@ -10,30 +10,23 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-25, 15:58 UTC, the prep for the night.
+Last state-back: 2026-12-26, 12:35 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-25, 15:58 UTC, by session 90b10c9b-07ce-4e8c-a8ef-950b2b17224e (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** for the end of the day: Ben
-winds down and clears this chat in the morning. Compacts since the last clear: 0. No manager was reset today by
-this session: neither was prepared at its start.
-**Accuracy pass:** made at this save. Every ticket and PR this file names was read for its state on GitHub in one
-call, and the Reference part was cut to what still holds. Not checked: the wording of each older comment that a
-line links to, and the app ids of the other projects' sessions.
-The block is 131 lines and 9715 bytes (budget 300 / 18,000).
+2026-12-26, 12:35 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Not prepared:** a save during the day. Compacts
+since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
+**Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today only the lines this session changed were checked.
 
 ### Next
 
-**Good morning first** (#427 issuecomment-8069780944, approved by Ben): before any item below, look at what
-reached each manager's chat after its last push, then reset each one that is prepared and has work. Both have work
-(Waiting). Then give Ben a short brief: what waits on him, what each lane does next, what was not reset and why.
-
-1. **#472, the CPU at 100%** (Ben asked for it for this morning). First step:
-   its question 1, one idle session with the owner-queue mod and one without it, on a quiet machine, before the
-   lanes start. Then his button on what changes. Two short readings of 2026-12-25 are on it.
+1. **#472, now a map** (label `wayfinder:map`, its tickets are sub-issues; Ben, 2026-12-26). The cause of the idle
+   load is found: the mod's read every 5 seconds (issuecomment-8092579474). #473 (low, 15 seconds) goes right after
+   PR #470. **Then:** measure an idle session again and post it on #472; plan #474 (the heavy read, medium, held) with
+   Ben; then the three open points in the map's Not yet specified.
 2. **#427, the text PR of the daily routine.** Ben approved the draft (issuecomment-8070088931): one new step file,
    `references/day.md`, about 60 lines, and a row in the core's table. The planner writes it, in a worktree of its
    own from `origin/main`. Tonight is its first trial: note on #427 how long the wind-down took, who was asked
@@ -59,7 +52,7 @@ reached each manager's chat after its last push, then reset each one that is pre
 - **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 is on it now, with #461. Then
   #295 (high, to be planned again; design: issuecomment-7257949311), #200 (held, behind #295), #213, #215.
 - **The mod's file, one writer at a time** (#407 issuecomment-8037840823, issuecomment-8039877933): PR #470 is on
-  it. Then #443's part two (brief: issuecomment-8069752827), #343 (ask Ben its one choice first, by button), #438
+  it. Then #473 (low), then #443's part two (brief: issuecomment-8069752827), #343 (ask Ben its one choice first, by button), #438
   with #334 and #448 in one brief, #262's half in the mod, #350, #185 (check its three questions of 2026-11-14
   first), #344, #347.
 - **#460** (low, off hold): after PR #469, the same script. **#471** (low): after PR #467, the same README.
@@ -79,12 +72,12 @@ reached each manager's chat after its last push, then reset each one that is pre
 
 ### Waiting
 
-- **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203. The
-  exam's two worktrees are removed.
-- **On the tools manager**prepared at `c252103`: PR #467 (#459) and PR #469 (#468) are Green and wait for Ben's word; #192, a
-  fresh builder on the same go. **#464 waits for this planner's ruling** (label `waits:planner`): the question is at
-  the end of section N of the second draft advisory. Rule on it right after the resets, before Next 1.
-- **On the queue manager,** prepared at `3ec8ce3`: PR #470 (#229 and #455, `d80ea02`), review, then Ben's word.
+- **On Ben:** which tickets are Featured on board 4 (asked 2026-12-26: three of the five marked are closed). In the queue, from the tools manager: the two hand runs of #203.
+- **On the tools manager,** reset today: PR #467 is merged (`f091e77`). PR #469 (#468) waits for Ben's word; #464 is
+  ruled on both questions (end of section N of the second draft advisory) and needs a fresh builder; #192, a fresh
+  builder on the same go.
+- **On the queue manager,** reset today: PR #470 has one blocking finding (pull/470 issuecomment-8092545696); a fresh
+  builder answers it, then the re-check and Ben's word. Then #473.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -101,7 +94,9 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
-- **From 2026-12-26:** the count that the private note names.
+- **The count that the private note names** is made (2026-12-26). Its question goes to Ben when #464 has merged.
+- **`skill-catalog-health`,** the hook at each session start: cut at its 5 s limit about 320 times in the 24 hours to
+  2026-12-26, 12:10 UTC, so its warning does not come. No ticket yet: look at how often it finishes, then file one.
 - **2026-12-30:** the assistant's first weekly report goes on #396; then #390 closes. A baseline that is up
   two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
@@ -142,6 +137,9 @@ State PR #441 is merged (`500a008`, 2026-12-24).
 - 2026-12-25, the planner: #411 went ahead of the rest of #443 (#407 issuecomment-8066704370); part two reads the
   claim at one event and takes code out (issues/443 issuecomment-8069752827); #390's five findings, the
   assistant's draft and #433's eight facts are ruled (issuecomment-8070141563, issuecomment-8070141815).
+
+- 2026-12-26, Ben, by button and typed: the queue is read every 15 seconds; the heavy read gets a plan first; the CPU
+  work is one map (#472, #473, #474). The planner: way (a) on #464's second question.
 
 ## Reference
 
