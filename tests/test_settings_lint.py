@@ -508,8 +508,9 @@ def run_templates():
 
 def test_the_templates_give_no_fault():
     done = run_templates()
+    shown = "\n" + "\n".join(" | ".join(f[:5]) for f in findings(done))
 
-    assert done.returncode == 0, done.stdout
+    assert done.returncode == 0, shown
     assert [f for f in findings(done) if f[0] == "FAULT"] == []
 
 
