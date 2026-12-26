@@ -39,11 +39,13 @@ dispatch, a merge or a closeout does.
 
 ### Next
 
-1. **#487, the common standard.** Ben settled every choice by button on 2026-12-26; the
-   draft standard is issues/487 issuecomment-8094839641. It waits for the three planners'
-   comments, asked that day by message. Next action: read their comments, take in what
-   fits, bring Ben what changes a choice of his, and Dugout's and dynasty's milestone
-   lists for his yes.
+1. **#487, the common standard.** Ben settled every choice by button on 2026-12-26 (draft:
+   issues/487 issuecomment-8094839641). All three planners have commented; what is taken in
+   and what goes to Ben is issuecomment-8094956246. Next action: one last round with Ben by
+   button: links only where the work can't be done before the other; the `backlog` label
+   goes and a parked ticket is `held`; and, if the Dugout planner agrees (asked), what an
+   assignee and In progress mean. Then the milestone lists of dynasty
+   (issuecomment-8094918033) and Dugout Standard for his yes.
 2. Then regroup tools (Ben: "Wait for the planners"): save every ticket's milestone and
    labels first, rename the milestones that carry on, make the new ones, move. The names
    and the two sentences of each are below, "The seven for tools".
@@ -56,8 +58,8 @@ dispatch, a merge or a closeout does.
 ### Waiting
 
 - On Ben: nothing.
-- On the Tools, dynasty and Dugout Standard planners: their comments on the draft. #487
-  carries `waits:planner`.
+- On the Dugout Standard planner: may questions 2 and 3 of its #226 go to Ben here, and the
+  link to its list of milestones. If no answer comes, go on without them.
 
 ### In flight
 
