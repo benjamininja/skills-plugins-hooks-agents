@@ -44,7 +44,7 @@ the pulls of today.
 Sizes: this block about 113 lines, 6073 bytes (budget 300 / 18,000).
 
 `main` and both checkouts stand at `ee86f8a` (PR #479, mod 0.19.0; pulled at about 12:44
-UTC); CI on that commit was still running when read.
+UTC); CI on that commit is green.
 
 ### Next
 
@@ -111,8 +111,6 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
   entry, the second before the first final question shows.
 - At a clear or reset with an open queue entry of this session: was its `Session:` line
   re-keyed (issues/351 issuecomment-8038046385)?
-- Until #468 is closed: a builder's size is read from its transcript. A message from its
-  manager stops the builder's own alarm.
 - Until #447 is closed: a plugin test that fails in `tools/reproof.py` is run again on a
   clean export with its whole output kept, for its name.
 - At the next check-in with Ben: the first state PR of this branch. None was ever opened.
