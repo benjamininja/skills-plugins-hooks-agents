@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 12:17 UTC, during the day.
+Last state-back: 2026-12-26, 12:26 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 12:17 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
+2026-12-26, 12:26 UTC, by session 9f3a739c-8c2b-441c-961f-89efa5be080e (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Not prepared:** a save during the day. Compacts
 since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today only the lines this session changed were checked.
@@ -27,10 +27,9 @@ since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
    load is found: the mod's read every 5 seconds (issuecomment-8092579474). #473 (low, 15 seconds) goes right after
    PR #470. **Then:** measure an idle session again and post it on #472; plan #474 (the heavy read, medium, held) with
    Ben; then the three open points in the map's Not yet specified.
-2. **#427, the text PR of the daily routine.** Ben approved the draft (issuecomment-8070088931): one new step file,
-   `references/day.md`, about 60 lines, and a row in the core's table. The planner writes it, in a worktree of its
-   own from `origin/main`. Tonight is its first trial: note on #427 how long the wind-down took, who was asked
-   twice, what was lost. #471 is its script.
+2. **#427, the daily routine:** its text PR #476 is open (`docs/daily-routine-427`). It waits for its document review
+   and for the PR of #471, whose script it names; then Ben's word, and its worktree goes. Tonight is the first trial of
+   the evening: note on #427 how long the wind-down took, who was asked twice, what was lost.
 3. **#401's PR one:** branch `docs/lanes-401` (`317ae65`), no PR yet. Take `main` in first: #404's PR changed the
    same files. Work notes: issuecomment-7998815336; changes 2 to 8 of the plan: issuecomment-7995919245; the merge
    wait: issuecomment-8070104111. Work in it by path, never by `cd`. `lanes.md` then goes to the other two planners,
@@ -72,10 +71,9 @@ since the last clear: 0. **Both managers were reset** at about 12:01 UTC.
 
 ### Waiting
 
-- **On Ben:** which tickets are Featured on board 4 (asked 2026-12-26: three of the five marked are closed). In the queue, from the tools manager: the two hand runs of #203.
-- **On the tools manager,** reset today: PR #467 is merged (`f091e77`). PR #469 (#468) waits for Ben's word; #464 is
-  ruled on both questions (end of section N of the second draft advisory) and needs a fresh builder; #192, a fresh
-  builder on the same go.
+- **On Ben:** nothing from this planner. In the queue, from the tools manager: the two hand runs of #203.
+- **On the tools manager:** PR #467 and PR #469 are merged. PR #476, review and Ben's word; #471, before it; #464 is
+  ruled on both questions (end of section N of the second draft advisory) and its builder runs; #192, its builder runs.
 - **On the queue manager,** reset today: PR #470 has one blocking finding (pull/470 issuecomment-8092545696); a fresh
   builder answers it, then the re-check and Ben's word. Then #473.
 - **Running in the background of this chat:** nothing. No subagent.
@@ -111,12 +109,7 @@ across a clear; the other managers are in the app's session list.
   (issuecomment-8043324622).
 - **#376:** after ten two-pass PRs and ten reviewed role PRs, the token counts and Ben's button.
 - **When #295's PR merges:** tell the dynasty planner.
-- **When the head of a one-writer line changes:** send the assistant the new Featured list.
-
-### Decided since the last merged state PR
-
-State PR #441 is merged (`500a008`, 2026-12-24).
-
+- **Featured on board 4** is #472, #427, #464, #455 and #212 (Ben, 2026-12-26). When one closes, ask him for the next.
 - 2026-12-24, Ben by button: the save at 300,000 for all as a test, the deny lists, "Competence first" (#405
   issuecomment-8044464758). By his own hand: the automatic compact at 500,000 for Opus 5.6 and 400,000 for every
   other model (issues/449 issuecomment-8046287883).
@@ -139,7 +132,7 @@ State PR #441 is merged (`500a008`, 2026-12-24).
   assistant's draft and #433's eight facts are ruled (issuecomment-8070141563, issuecomment-8070141815).
 
 - 2026-12-26, Ben, by button and typed: the queue is read every 15 seconds; the heavy read gets a plan first; the CPU
-  work is one map (#472, #473, #474). The planner: way (a) on #464's second question.
+  work is one map (#472, #473, #474); five tickets are Featured on board 4. The planner: way (a) on #464's second question.
 
 ## Reference
 
