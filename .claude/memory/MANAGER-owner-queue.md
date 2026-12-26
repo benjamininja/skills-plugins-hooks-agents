@@ -34,37 +34,34 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:58 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
-**tools-owner-queue-manager**. **Prepared** for a reset or a clear, at about 301K tokens; no
-background command runs. Compacts since the last clear: 0. The session stands in its state
-worktree, not in the main checkout.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
-planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
-**Role in the mod:** held, given by the planner's sent start line (issues/443
-issuecomment-8095256268).
+2026-12-26, 15:35 UTC, by session 35a66cf5-5c53-48e2-82cd-00d6481f3854, named
+**tools-owner-queue-manager**. At work, not prepared; no background command runs. Compacts
+since the last clear: 0. The session stands in its state worktree, not in the main checkout.
+**`session-dispatch`:** Ben typed it in this session on 2026-12-26.
+**Role in the mod:** held, by the start line Ben pasted.
 
-`main` and both checkouts stand at `99ae7dd` (PR #489, session-dispatch 0.9.26), by the general
-manager; its tests are green.
-Sizes: 121 lines, about 6500 bytes (budget 300 / 18,000).
+`main` and both checkouts stand at `5c8d6b5` (PR #500, session-dispatch 0.9.28), by the general
+manager; its tests were still running at this save. PR #502, then PR #501, merge next, both by
+other managers.
+Sizes: 126 lines, about 6900 bytes (budget 300 / 18,000).
 
 ### Next
 
-The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
+The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487). #474 is done.
 
-1. **#474** (medium) is in flight again; its builder reports on the ticket or by message.
-   Look for its PR first (`gh pr list`). At its PR: the code review at high effort, hygiene,
-   `tools/reproof.py`; when it is Green, tell the planner, who measures the PR's head
-   before the merge question; then Ben's merge word by button.
+1. **#438** (medium) is in flight; its builder reports on the ticket or by message. It takes
+   what was left of #334 and #448, both closed (issues/438 issuecomment-8096581687). At its
+   PR: the code review at high effort, hygiene, `tools/reproof.py`; then Ben's merge word by
+   button.
 2. **#443:** the live check of the role passed and is posted. Open for one line: a
-   `Session:` line re-keyed at a reset with an open queue entry. Look at the next reset,
-   then close.
-3. **#438 with #334 and #448,** one brief (all held). F3 of #334 moved to #474. The rulings
-   on #438 are in issues/438 issuecomment-8037457489.
-4. **#234 with #494** (both medium, #494 held), planned together.
-5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+   `Session:` line re-keyed at a reset with an open queue entry. The clear of 2026-12-26,
+   about 15:00 UTC, had no open entry. Look at the next one, then close.
+3. **#234 with #494** (both medium, #494 held), planned together by the planner; no joint brief yet.
+   Ask for it when #438's PR opens.
+4. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-6. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
+5. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
    on #405 stands (issues/262 issuecomment-8041200108).
 
 ### Waiting
@@ -74,9 +71,9 @@ The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
 ### In flight
 
-- **`t474-light-read`**, #474, medium, session 3eda3724-e3f0-4598-8fe7-75c4653fe612, branch
-  `worktree-t474-light-read`, going on from `e884544`, `venv: no`, not heavy, no profile.
-  Dispatched at about 14:57 UTC. It alone writes `register.tsx`.
+- **`t438-claim-says`**, #438, medium, session 5ff4f38e-b4f4-4c40-9900-37855080c4df, branch
+  `worktree-t438-claim-says` from `5c8d6b5`, `venv: no`, not heavy, no profile. Dispatched at
+  about 15:31 UTC (issues/438 issuecomment-8096655187). It alone writes `register.tsx`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -84,16 +81,17 @@ word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
 ### Peers
 
 The app's session ids, which a clear does not change; `SendMessage` takes them. Read in
-the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
+the app on 2026-12-26 at 15:02 UTC:
 
 - tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general manager;
   it alone writes the queue file)
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
-- dff-builder-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
+- dff-docs-manager (until 2026-12-26 dff-builder-manager): local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
 - dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
 - dff-app-manager: local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc
 - personal-assistant: local_28031f8d-7a44-45fd-be03-942abadaed2a
+- tools-docs-manager: local_44738773-607b-4ac2-8ec2-96d91af60650
 - this session: local_cebbdac0-e37f-4974-91ef-046c7178ad30
 
 ### Reads and checks due
@@ -103,6 +101,8 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 - #411, live, in a chat on mod 0.17.0 or later (pull/458 issuecomment-8069465879): one
   final question's answer is staged, its chip like `d1 k3f`; then two presses on one
   entry, the second before the first final question shows.
+- Of PR #499, live, in a process on mod 0.21.1: the pane opens and its Sessions cards are
+  drawn as before (pull/499 issuecomment-8096494797).
 - At a clear or reset with an open queue entry of this session: was its `Session:` line
   re-keyed (issues/351 issuecomment-8038046385)?
 - Until #447 is closed: a plugin test that fails in `tools/reproof.py` is run again on a
@@ -114,6 +114,11 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: the go for #438 (issues/438 issuecomment-8096655187).
+- 2026-12-26, the planner: #438, #334 and #448 cut to one brief of three changes (issues/438
+  issuecomment-8096581687).
+- 2026-12-26, Ben by button here: PR #499 merged at `9e84f0f` as `c9b1e01` (pull/499
+  issuecomment-8096494797).
 - 2026-12-26, Ben by button here: the go for #474 at medium (issues/474, the second dispatch
   line); the planner's ruling is issues/474 issuecomment-8095905559.
 - 2026-12-26, this manager, on the planner's order: #202 and #147 no longer happen and are
