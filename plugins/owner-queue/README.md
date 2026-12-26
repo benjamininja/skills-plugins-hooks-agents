@@ -154,7 +154,17 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
 - The pane keeps its own record of the `Answer:` and `Note:` lines it
   wrote. A line it did not write is flagged and is never carried to a
   session, so text typed into the file by anything else is not taken for
-  the owner's.
+  the owner's. The flag under a `Note:` line says what is known: "The pane
+  has no record of this line. Check it before anyone takes it as the owner's
+  words."
+  - A comment typed on an entry that the same `Submit` marks done, and any
+    comment of an earlier `Submit` that the raising session has not read, is
+    carried with the done mark, in the words of a comment, once (0.21.3).
+  - A `Note:` line keeps its record when a manager changes the entry's title:
+    it is the pane's when the record holds exactly that line, time included,
+    under a title no open entry of that queue has. An `Answer:` line does not:
+    it belongs to the question it was given to, and under a new title it is
+    flagged (0.21.3).
 - One queue for every session of a project: from a git worktree the pane
   reads the main checkout's file. When it cannot find the main checkout it
   reads the session's own copy and says so in bold. Other projects' queues
@@ -512,13 +522,37 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.21.3 (#234, a comment reaches its session with the done mark, and stays the owner's under a new title)
+
+- **The done mark carries the comments its session has not heard.** The
+  line put on `done:<session>` for an entry marked done also holds each
+  `Note:` line of that entry that the pane recorded and that `noted:<session>`
+  does not hold, in the words of a carried comment, from the same `Submit` or
+  an earlier one. The same lines go on `noted:<session>`, so none is said
+  twice. The line kept for the pane's own session, used only after a failed
+  send, is made the same way. An entry with no such comment gives the line it
+  always gave.
+- **A `Note:` line keeps its record when the title changes.** An open entry's
+  `Note:` line counts as the pane's when a record of the same queue file
+  holds exactly that line, time included, under a title that no open entry of
+  that file has. The marks in the pane and the message back read the same
+  result; nothing in the store is moved or written for it. A line that
+  `noted:<session>` holds under any title of that file is not said again. An
+  `Answer:` line under a new title stays flagged.
+- **The words under a flagged `Note:` line say what is known:** "The pane has
+  no record of this line. Check it before anyone takes it as the owner's
+  words."
+- **Tests.** `notes-heard.test.ts`; a test in `claim.test.ts` that a
+  `Session:` line inside a fenced block stays as written when a claim re-keys
+  an entry.
+
 ### What is new in 0.21.2 (#438, a claim that cannot read a record says so)
 
 - **A claim that could not read every session record says that its
   take-over stopped.** It names `the session records` when the folder is
   there and cannot be listed, and `the record of <id>` for each record that
   is empty or cut. Every claim, a typed start line and `/owner role` too,
-  reads again up to three times over a short wait when a read was not whole,
+  makes three reads in all, at most, over a short wait when a read was not whole,
   so a record that is being rewritten at that moment passes and nothing is
   said. A whole read costs nothing more. The claim goes on with the records
   it has, as before.

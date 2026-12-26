@@ -782,11 +782,27 @@ export function carried(item: OwnerItem, given: string): string {
   ].join('\n')
 }
 
+/**
+ * What a done mark leaves for the raising session: the entry and when it was
+ * marked done, then each Note line of it that session has not heard, in the
+ * words of a carried comment. With no such line it is the plain mark.
+ */
+export function doneLine(item: OwnerItem, stamp: string, unheard: string[] = []): string {
+  return [
+    `${reference(item)}, marked done ${stamp}`,
+    ...unheard.map(line => {
+      const { text, when } = said(line)
+
+      return comment(item, text, true, when)
+    }),
+  ].join('\n')
+}
+
 /** The same, for entries of the raising session that were marked done. */
 export function carriedDone(names: string[]): string {
   return [
     'Marked done by the owner in the owner-queue pane, carried to this session, which raised them:',
-    ...names.map(name => `- ${name}`),
+    ...names.map(name => `- ${name.replaceAll('\n', '\n  ')}`),
   ].join('\n')
 }
 

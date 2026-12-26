@@ -1607,6 +1607,29 @@ old-1
   expect(w.toasts.filter(one => one.startsWith('Re-keyed'))).toHaveLength(0)
 })
 
+test('F2 of PR #504, rekeyed: a Session line inside a fenced block stays as written, and the entry\'s own line below it is re-keyed', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Fenced example
+- Options: (a) yes; (b) no
+${FENCE}
+- Session: old-1
+${FENCE}
+- Session: old-1
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Fenced example
+- Options: (a) yes; (b) no
+${FENCE}
+- Session: old-1
+${FENCE}
+- Session: new-1
+`)
+  expect(w.toasts).toContain("Re-keyed 1 entry to this session's id")
+})
+
 test('#438 rekeyed: a failed write of a queue file says that the take-over stopped, once', async ($, on) => {
   const text = queue('old-1')
   const w = await rekeyClaim(on, $, text, one => void (one.faults.write = 'NEEDS-OWNER.md'))

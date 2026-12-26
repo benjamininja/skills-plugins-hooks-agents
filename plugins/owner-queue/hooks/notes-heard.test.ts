@@ -1,0 +1,309 @@
+import { expect, mock, test } from 'claude-code/testing'
+import type { On } from 'claude-code/testing'
+
+// #234: a comment reaches its session with the done mark, and a Note keeps its
+// record when its entry gets a new title.
+
+const FILE = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Who merges
+- Options: (a) The builder; (b) Two-key merge
+- Session: session-2
+
+## Actions
+
+### [ ] Fire the first login
+- Ticket: #92
+- Session: session-2
+
+### [ ] Mine to do
+- Session: session-1
+`
+
+const PANE = {
+  plugin: 'owner-queue',
+  component: 'Pane',
+  requestId: 'owner-queue',
+  props: {},
+} as const
+
+const THEIRS = 'action:Fire the first login'
+const MINE = 'action:Mine to do'
+const ASKED = 'decision:Who merges'
+const UNKNOWN = /The pane has no record of this line\. Check it before anyone takes it as the owner's words\./
+
+type World = { file: string; session: string; sent: string[]; fail: boolean }
+
+function rig(on: On): World {
+  const w: World = { file: FILE, session: 'session-1', sent: [], fail: false }
+  mock.store(on)
+  mock.clock(on, { now: Date.UTC(2026, 9, 12, 12, 0, 0) })
+  on('fs.read', ($$, e) => {
+    if (e.path.endsWith('.git')) throw new Error('a folder')
+
+    return { value: w.file }
+  })
+  on('fs.write', ($$, e) => {
+    w.file = e.text
+
+    return { value: undefined }
+  })
+  on('process.run', () => ({
+    value: { exitCode: 128, stdout: '', stderr: 'not a repository' },
+  }))
+  on('session.id', () => ({ value: w.session }))
+  on('prompt.submit', ($$, e) => {
+    if (w.fail) {
+      w.fail = false
+      throw new Error('the send failed')
+    }
+    w.sent.push(e.text)
+
+    return { text: e.text }
+  })
+  on('ui.status', () => ({ value: undefined }))
+  on('ui.toast', () => ({ value: undefined }))
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+
+  return w
+}
+
+type Ui = {
+  press(one: { key: string }): Promise<unknown>
+  input(one: { key: string; text: string; kind?: 'change' }): Promise<unknown>
+}
+
+async function type(ui: Ui, id: string, text: string) {
+  await ui.press({ key: `post:${id}` })
+  await ui.input({ key: `text:${id}`, text, kind: 'change' })
+  await ui.press({ key: `send:${id}` })
+}
+
+const times = (all: string[], words: string) => all.join('\n').split(words).length - 1
+
+test('a comment and a done mark submitted together are both said in the raising session, once each', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+  expect(w.file).toContain('### [x] Fire the first login')
+  expect(w.sent).toHaveLength(0)
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Marked done by the owner in the owner-queue pane')
+  expect(w.sent[0]).toContain('Action: Fire the first login (#92), marked done')
+  expect(w.sent[0]).toContain('Comment: which login?')
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(times(w.sent, 'which login?')).toBe(1)
+  await ui.unmount()
+})
+
+test('a comment of an earlier Submit that the raising session had not read is said with the done mark', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  await type(ui, THEIRS, 'first thought')
+  await ui.press({ key: 'submit' })
+  await type(ui, THEIRS, 'second thought')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: first thought')).toBe(1)
+  expect(times(w.sent, 'Comment: second thought')).toBe(1)
+  expect(times(w.sent, 'marked done')).toBe(1)
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: first thought')).toBe(1)
+  expect(times(w.sent, 'Comment: second thought')).toBe(1)
+  await ui.unmount()
+})
+
+test('a comment the raising session had read is not said again with the done mark', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  await type(ui, THEIRS, 'first thought')
+  await ui.press({ key: 'submit' })
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: first thought')).toBe(1)
+
+  w.session = 'session-1'
+  await ui.press({ key: 'refresh' })
+  await type(ui, THEIRS, 'second thought')
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(times(w.sent, 'Comment: first thought')).toBe(1)
+  expect(times(w.sent, 'Comment: second thought')).toBe(1)
+  expect(times(w.sent, 'marked done')).toBe(1)
+  await ui.unmount()
+})
+
+test('after a failed send from the raising session\'s own pane the comment and the done mark are said once', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  await type(ui, MINE, 'note to self')
+  await ui.press({ key: `done:${MINE}` })
+  w.fail = true
+  await ui.press({ key: 'submit' })
+  expect(w.sent).toHaveLength(0)
+
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Comment: note to self')
+  expect(w.sent[0]).toContain('Action: Mine to do, marked done')
+  expect(times(w.sent, 'note to self')).toBe(1)
+  await ui.unmount()
+})
+
+test('a send that works from the raising session\'s own pane says nothing more at the next read', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  await type(ui, MINE, 'note to self')
+  await ui.press({ key: `done:${MINE}` })
+  await ui.press({ key: 'submit' })
+  expect(w.sent).toHaveLength(1)
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  await ui.unmount()
+})
+
+test('a done mark without a comment gives the text it always gave', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+
+  await ui.press({ key: `done:${THEIRS}` })
+  await ui.press({ key: 'submit' })
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toMatch(
+    /^Marked done by the owner in the owner-queue pane, carried to this session, which raised them:\n- Action: Fire the first login \(#92\), marked done \d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/,
+  )
+  await ui.unmount()
+})
+
+const RETITLED = (file: string) =>
+  file.replace('### [ ] Fire the first login', '### [ ] Fire the login')
+
+test('a Note whose entry got a new title is not flagged and reaches the session the entry names', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: 'submit' })
+
+  w.file = RETITLED(w.file)
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(await ui.findAll({ type: 'Text', text: UNKNOWN })).toHaveLength(0)
+  expect(await ui.find({ text: /You said/ })).toBeDefined()
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('Comment: which login?')
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+  await ui.unmount()
+})
+
+test('a Note said under the old title is not said again under the new one', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: 'submit' })
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  expect(w.sent).toHaveLength(1)
+
+  w.file = RETITLED(w.file)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(w.sent).toHaveLength(1)
+  expect(await ui.findAll({ type: 'Text', text: UNKNOWN })).toHaveLength(0)
+  await ui.unmount()
+})
+
+test('the same line under a title while the old entry is still open is flagged and not said', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: 'submit' })
+  const line = /- Note: .*/.exec(w.file)?.[0] ?? ''
+  expect(line).toContain('which login?')
+  w.file = `${w.file}\n### [ ] Fire it again\n- Session: session-2\n${line}\n`
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(await ui.findAll({ type: 'Text', text: UNKNOWN })).toHaveLength(1)
+  expect(times(w.sent, 'Comment: which login?')).toBe(1)
+  await ui.unmount()
+})
+
+test('a line with a stamp and no record is flagged, the stamp alone is no proof', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await type(ui, THEIRS, 'which login?')
+  await ui.press({ key: 'submit' })
+  // A hand-written line with the same stamp, under a new title.
+  const line = /- Note: .*/.exec(w.file)?.[0] ?? ''
+  const stamp = line.slice(line.lastIndexOf(' | pane, '))
+  w.file = RETITLED(w.file).replace(line, `- Note: sneaky${stamp}`)
+
+  w.session = 'session-2'
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(await ui.findAll({ type: 'Text', text: UNKNOWN })).toHaveLength(1)
+  expect(times(w.sent, 'sneaky')).toBe(0)
+  await ui.unmount()
+})
+
+test('an Answer line under a new title is still flagged', async ($, on) => {
+  const w = rig(on)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `pick:${ASKED}:b` })
+  await ui.press({ key: 'submit' })
+  expect(w.file).toContain('- Answer: (b) Two-key merge | pane')
+
+  w.file = w.file.replace('### [ ] Who merges', '### [ ] Who merges it')
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'expand-all' })
+  expect(
+    await ui.findAll({ type: 'Text', text: /Not written by the pane\. Check it before anyone acts on it\./ }),
+  ).toHaveLength(1)
+  await ui.unmount()
+})

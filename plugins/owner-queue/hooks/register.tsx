@@ -51,6 +51,7 @@ import {
   answerOf,
   carried,
   carriedDone,
+  doneLine,
   clean,
   comment,
   commit,
@@ -80,7 +81,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.21.2'
+const VERSION = '0.21.3'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -223,6 +224,41 @@ function keyOf(item: OwnerItem): string {
 /** The key of an entry in the mod's store: its queue file, then its id. */
 function at(item: OwnerItem, file = item.queue ?? own ?? FILE): string {
   return `${file}|${idOf(item)}`
+}
+
+/** True when a record of Note lines holds `line` under any title of `file`. */
+function holds(record: OwnerNotes, file: string, line: string): boolean {
+  const head = `${file}|`
+
+  return Object.entries(record).some(
+    ([key, lines]) => key.startsWith(head) && lines.includes(line),
+  )
+}
+
+/**
+ * The pane's record of its Note lines, read for the entries now open: a Note
+ * line of an open entry also counts as the pane's when the record holds exactly
+ * that line, time included, under a title that no open entry of that file has.
+ * That is an entry whose title was changed. Nothing in the store is moved or
+ * written; an Answer line is not looked at.
+ */
+function adopted(items: OwnerItem[], wrote: OwnerNotes): OwnerNotes {
+  const open = new Set(items.map(item => at(item)))
+  const now = { ...wrote }
+  for (const item of items) {
+    const place = at(item)
+    const head = `${item.queue ?? own ?? FILE}|`
+    const found = notesOf(item).filter(
+      one =>
+        !(wrote[place] ?? []).includes(one) &&
+        Object.entries(wrote).some(
+          ([key, lines]) => key.startsWith(head) && !open.has(key) && lines.includes(one),
+        ),
+    )
+    if (found.length > 0) now[place] = [...(wrote[place] ?? []), ...found]
+  }
+
+  return now
 }
 
 /**
@@ -411,7 +447,7 @@ async function deliver(
         .filter(
           one =>
             (wrote[place] ?? []).includes(one) &&
-            !(told[place] ?? []).includes(one),
+            !holds(told, item.queue ?? own ?? FILE, one),
         )
         .map(one => ({ item, place, line: one }))
     })
@@ -1106,7 +1142,7 @@ async function claim(
   }
 }
 
-/** How many times a sent start line reads the session records, and the wait between reads. */
+/** How many times at most every claim reads the session records, a sent start line included, and the wait between reads. */
 const SENT_READS = 3
 const SENT_WAIT_MS = 100
 
@@ -2143,7 +2179,7 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   await migrate($, sources, items)
   await pull($)
   const answered = await penned($)
-  const wrote = await kept<OwnerNotes>($, NOTES, {})
+  const wrote = adopted(items, await kept<OwnerNotes>($, NOTES, {}))
   if (canPrep)
     await pickup(
       $,
@@ -2368,7 +2404,8 @@ async function write1(
           made.answered.length + made.noted.length + made.done.length > 0
             ? made.text
             : undefined,
-        result: { made, skipped },
+        // The entries open before this write, to find a Note record under a title that changed.
+        result: { made, skipped, open: parse(text) },
       }
     },
     {
@@ -2419,7 +2456,7 @@ async function write1(
     const key = paneKey(id)
     if (key !== undefined) cutShort.delete(key)
   }
-  const { made, skipped } = wrote.result
+  const { made, skipped, open } = wrote.result
   const count = made.answered.length + made.noted.length + made.done.length
   const said = here(made, mine)
   const away =
@@ -2435,12 +2472,18 @@ async function write1(
     // mark does not, so the other order would say it twice.
     try {
       const hasNotes = made.noted.length > 0
-      const noted = hasNotes ? { ...(await kept<OwnerNotes>($, NOTES, {})) } : {}
+      // An entry marked done reads the records too: it carries the comments
+      // its session has not heard.
+      const isRead = hasNotes || made.done.length > 0
+      const noted = isRead ? { ...(await kept<OwnerNotes>($, NOTES, {})) } : {}
       const told = {
-        ...(!hasNotes || mine === undefined
+        ...(!isRead || mine === undefined
           ? {}
           : await kept<OwnerNotes>($, `noted:${mine}`, {})),
       }
+      // What this session had heard before this write.
+      const heard = { ...told }
+      let isToldChanged = hasNotes
       for (const { item, line } of made.noted) {
         const place = at(item, file)
         noted[place] = [...(noted[place] ?? []), line]
@@ -2449,8 +2492,37 @@ async function write1(
           own.noted.push({ place, line })
         }
       }
+      // The Note lines of an entry that the pane recorded and `have` does not hold.
+      const recorded = adopted(
+        open.map(one => ({ ...one, queue: file })),
+        noted,
+      )
+      const unheard = (item: OwnerItem, have: OwnerNotes) =>
+        [
+          ...notesOf(item),
+          ...made.noted
+            .filter(one => idOf(one.item) === idOf(item))
+            .map(one => one.line),
+        ].filter(
+          line =>
+            (recorded[at(item, file)] ?? []).includes(line) && !holds(have, file, line),
+        )
+      // An own done mark is stored nowhere: it is kept for a failed send, with
+      // the comments of the entry this session had not heard.
+      for (const item of made.done) {
+        if (mine === undefined || sessionOf(item) !== mine) continue
+        const place = at(item, file)
+        const carry = unheard(item, heard)
+        for (const line of carry)
+          if (!holds(told, file, line)) {
+            told[place] = [...(told[place] ?? []), line]
+            own.noted.push({ place, line })
+            isToldChanged = true
+          }
+        own.done.push(doneLine(item, stamp, carry))
+      }
       // This session's own Notes and entries are said by Submit, not carried.
-      if (hasNotes && mine !== undefined) await $.store.set(`noted:${mine}`, told)
+      if (isToldChanged && mine !== undefined) await $.store.set(`noted:${mine}`, told)
       const self = made.answered.filter(
         ({ item }) => mine !== undefined && sessionOf(item) === mine,
       )
@@ -2468,16 +2540,24 @@ async function write1(
       // The pane's own record of each Note: a reader finds the line it places.
       if (hasNotes) await $.store.set(NOTES, noted)
       // An item marked done has left the file: its raiser is told by the store.
+      // The line holds the comments its session has not heard, and they go on
+      // that session's `noted:` record, so none is said twice.
+      const heardBy = new Map<string, OwnerNotes>()
       for (const item of made.done) {
         const to = sessionOf(item)
-        // An own done mark is stored nowhere: it is kept for a failed send.
-        if (to !== undefined && to === mine)
-          own.done.push(`${reference(item)}, marked done ${stamp}`)
         if (to === undefined || to === mine) continue
+        const have = heardBy.get(to) ?? { ...(await kept<OwnerNotes>($, `noted:${to}`, {})) }
+        const carry = unheard(item, have)
+        const place = at(item, file)
         await $.store.set(`done:${to}`, [
           ...(await kept<string[]>($, `done:${to}`, [])),
-          `${reference(item)}, marked done ${stamp}`,
+          doneLine(item, stamp, carry),
         ])
+        if (carry.length > 0) {
+          have[place] = [...(have[place] ?? []), ...carry]
+          heardBy.set(to, have)
+          await $.store.set(`noted:${to}`, have)
+        }
       }
       if (made.answered.length > 0)
         await $.store.set(ANSWERS, {
@@ -3347,7 +3427,8 @@ async function roll(
         lines.push(`Answer: ${reference(item)}`)
       const notes = notesOf(item).filter(
         line =>
-          (wrote[place] ?? []).includes(line) && !(noted[place] ?? []).includes(line),
+          (wrote[place] ?? []).includes(line) &&
+          !holds(noted, item.queue ?? own ?? FILE, line),
       )
       if (notes.length > 0)
         lines.push(
@@ -3815,7 +3896,7 @@ export const register: Register = (on, settings) => {
                 </Text>
                 {!isMine && (
                   <Text bold>
-                    Not written by the pane. It is not the owner's comment.
+                    The pane has no record of this line. Check it before anyone takes it as the owner's words.
                   </Text>
                 )}
               </Box>
