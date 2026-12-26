@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 15:16 UTC, by session
+2026-12-26, 15:30 UTC, by session
 164a383d-bc48-40b5-9359-ec271a93cecd, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not
 prepared. Compacts since the last clear: 0.
@@ -20,8 +20,8 @@ PRs, the tickets under Next and the running builders were read live.
 
 Sizes of this block: 160 lines and about 8,800 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `bf8ea5b` (PR #497). The tests on `main` passed
-there. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `5c8d6b5` (PR #500). The tests on `main` were still
+running there. The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -35,17 +35,16 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #500** (#493, medium): its builder takes `main` in (PR #490 made a conflict) and
-   keeps version 0.9.28. On its message: one full review at effort high, at the new head; then
-   Green, hygiene and Ben's word, since it changes the dispatch script. The pull notice goes to
-   the dynasty managers too ("Pull notices" below).
+1. **PR #501** (#498, low) at `1cee722` is Green, reviewed and live-checked (pull/501
+   issuecomment-8096522574). It merges on Green, without Ben's word, after the docs lane's PR #502
+   is in and `main`'s tests are green: read its Green again, then merge, pull, close out t498.
+   The text PR of #366 waits for it.
 2. **#192's rest** (medium) is with its builder (issues/192 issuecomment-8096240875). Its PR
-   changes a settings template and rule text: a full review, then Ben's word. It shares the
-   plugin's README and version line with PR #500; whichever merges second takes `main` in.
-3. **#498** (low) is with its builder (issues/498 issuecomment-8096333252). Its PR merges on Green,
-   and the text PR of #366 waits for it. At re-proof the manager makes the live check that the
-   ticket names, on board 4. **Then #496** (low, not held) is dispatched, after PR #500 has merged:
-   both change the version line of the same plugin.
+   changes a settings template and rule text: a full review, then Ben's word. Its version line
+   and README meet PR #500's (0.9.28 is taken), so its branch takes `main` in.
+3. **#496** (low, not held) waits for the planner's `venv:` line (label `waits:planner`). Then it
+   is dispatched without Ben's word (#300). It changes a hook, so its merge keeps his word. It
+   shares the version line with #192.
 4. **PR #484** (#464 and #461, medium): the planner has ruled on F1
    (pull/484 issuecomment-8095347780), and its builder is making that change. The text stands
    only at the end of the draft advisory that #464 names, and never in public. On the
@@ -64,31 +63,29 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: nothing. The queue file is empty (the probe of #343 ran on 2026-12-26,
-  issues/343 issuecomment-8095464561).
-- On the owner-queue manager: its PR #499 (#474) is open; after its merge the pull of both
-  checkouts is this manager's.
-- On nothing from the planner. The text of #363 is live with PR #490: the review runs through one
+- On Ben: one Action, the In Review workflow on three boards (#487). It names the planner's id
+  595fd601-6cc0-455f-847e-e33b5624b784, and the planner says when he has done it there.
+- On the docs manager: its line that PR #502 is in.
+- On the planner: the `venv:` line of #496.
+- The text of #363 is live with PR #490: the review runs through one
   Agent call, and a reviewer reads the ticket's body. The ticket is still open.
 
 ### In flight
 
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: has the
   ruling on PR #484 and makes that change (about 175K tokens at 15:06 UTC).
-- **t493-idle-slot,** #493, session 5714023d-7c9f-4544-903d-daf7a9963a48: running, medium,
-  dispatched 2026-12-26 from `99ae7dd` on Ben's go here.
 - **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: running, medium,
   dispatched 2026-12-26 from `d1d2b1b` on Ben's go here.
 - **t498-board-status,** #498, session 7841ff34-2ecf-4b42-93e3-0bec0e85970e: running, low,
-  dispatched 2026-12-26 from `bf8ea5b` without Ben's word (#300).
+  dispatched 2026-12-26 from `bf8ea5b` without Ben's word (#300). Idle: its PR #501 is open.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
-manager is running. The last sweep was after PR #497: none loose.
+manager is running. The last sweep was after PR #500: none loose.
 The worktree `rules-366` is no builder's: it has commits and no PR yet.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
-#471, #488 and #495, all merged, and #498, running. **Five count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488 and #495, all merged, and #498, its PR open. **Five count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336)
 and #495 (pull/497 issuecomment-8095985240).
@@ -128,6 +125,9 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #500 merged at `5c8d6b5`, on Ben's word by button here (pull/500
+  issuecomment-8096508788), t493 closed out. A pull that fails with "no such ref was fetched"
+  met another session's fetch: check that nothing moved, then run the pull's steps again.
 - 2026-12-26: PR #497 merged on Green at `bf8ea5b`, t495 closed out (pull/497
   issuecomment-8096220937).
 - 2026-12-26: PR #490 merged at `d1d2b1b`, on Ben's word by button here
