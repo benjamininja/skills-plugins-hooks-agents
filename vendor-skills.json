@@ -404,6 +404,86 @@
           "local_sha": "fc2878d212d4bc2024ef5fe30118c7fc626d8221"
         }
       ]
+    },
+    {
+      "name": "journey",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/journey",
+      "local_path": "skills/journey",
+      "known_local_edits": [
+        {
+          "file": "SKILL.md",
+          "reason": "Local note added after the frontmatter (#388, owner's answers of 2026-12-23): a self-started run gives its result in the reply and writes, opens, posts and calls no design tool; an asked-for run writes where told, never overwrites, posts on a ticket only when asked; decisions go to the ticket or an ADR; no handover to skills outside this set; no diagram question in an unattended session; no Figma or pencil option on a run no one asked for. The description is upstream's, unchanged.",
+          "local_sha": "9f9a563ff5ec8352e65d6c55b15bfdb1386ba43d"
+        }
+      ]
+    },
+    {
+      "name": "fortify",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/fortify",
+      "local_path": "skills/fortify",
+      "known_local_edits": [
+        {
+          "file": "SKILL.md",
+          "reason": "Local note added after the frontmatter (#388, owner's answers of 2026-12-23): a self-started run gives its result in the reply and writes, opens, posts and calls no design tool; an asked-for run writes where told, never overwrites, posts on a ticket only when asked; decisions go to the ticket or an ADR; no handover to skills outside this set. The description is upstream's, unchanged.",
+          "local_sha": "d4937b2925891a7493bc207c076335ff150e134d"
+        }
+      ]
+    },
+    {
+      "name": "evaluate",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/evaluate",
+      "local_path": "skills/evaluate",
+      "known_local_edits": [
+        {
+          "file": "SKILL.md",
+          "reason": "Local note added after the frontmatter (#388, owner's answers of 2026-12-23): a self-started run gives its result in the reply and writes, opens, posts and calls no design tool; an asked-for run writes where told, never overwrites, posts on a ticket only when asked; decisions go to the ticket or an ADR; no handover to skills outside this set. The description is upstream's, unchanged.",
+          "local_sha": "c2729f248bde861d90a83417240286d10f6001f1"
+        }
+      ]
+    },
+    {
+      "name": "articulate",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/articulate",
+      "local_path": "skills/articulate",
+      "known_local_edits": [
+        {
+          "file": "SKILL.md",
+          "reason": "Local note added after the frontmatter (#388, owner's answers of 2026-12-23): a self-started run gives its result in the reply and writes, opens, posts and calls no design tool; an asked-for run writes where told, never overwrites, posts on a ticket only when asked; decisions go to the ticket or an ADR; no handover to skills outside this set; the writing rules apply to the words being worked on, not to the rest of the session. The description is upstream's, unchanged.",
+          "local_sha": "9cbf579e8addc88e504c631c7ce8a1e047e7da3d"
+        }
+      ]
+    },
+    {
+      "name": "investigate",
+      "repo": "ghaida/intent",
+      "branch": "main",
+      "pinned_ref": "1c89261",
+      "pinned_commit": "1c892613256656df4afe90c220774562ebc7b8d8",
+      "source_path": "skills/investigate",
+      "local_path": "skills/investigate",
+      "known_local_edits": [
+        {
+          "file": "SKILL.md",
+          "reason": "Local note added after the frontmatter (#388, owner's answers of 2026-12-23): a self-started run gives its result in the reply and writes, opens, posts and calls no design tool; an asked-for run writes where told, never overwrites, posts on a ticket only when asked; decisions go to the ticket or an ADR; no handover to skills outside this set; a persona page is not a participant, so what comes from one is a hypothesis marked as one. The description is upstream's, unchanged.",
+          "local_sha": "270f705106f6e1d2c3ac39b7048bee11b18c3075"
+        }
+      ]
     }
   ],
   "plugin_manifests_only": [

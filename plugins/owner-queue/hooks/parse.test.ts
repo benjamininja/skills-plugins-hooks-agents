@@ -9,6 +9,7 @@ import {
   comment,
   commit,
   detail,
+  fault,
   here,
   hint,
   isMalformed,
@@ -176,6 +177,21 @@ test('a key twice at option boundaries draws no options', () => {
   // A key inside an option's text is not a boundary, so it is not a twice.
   expect(isMalformed(withOptions('(a) one; (b) as in (a)'))).toBe(false)
   expect(isMalformed(parse(FILE)[1])).toBe(false)
+})
+
+test('#293 and #392: a second key with no semicolon before it, or a full stop, is no second option', () => {
+  for (const line of [
+    '(a) one (b) two',
+    '(a) one. (b) two. (c) three',
+    '(a) one, (b) two',
+    'Accept A. Accept B.',
+  ]) {
+    const item = withOptions(line)
+
+    expect(options(item)).toEqual([])
+    expect(isMalformed(item)).toBe(true)
+    expect(fault(item)).toBe('few')
+  }
 })
 
 test('finds the recommended option by key or by its text', () => {

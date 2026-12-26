@@ -24,7 +24,8 @@
 #     10 s cap). No branch named, a pattern, `$`, a backtick, or a missing or
 #     failing gh all block.
 #   - No jq dependency: the command string is pulled out of the hook JSON
-#     with sed, honoring escaped quotes (jq isn't reliably on PATH here).
+#     with bash's own `=~` (with sed for a long input), honoring escaped
+#     quotes (jq isn't reliably on PATH here).
 #
 # How a command is read (each step exists because a real bypass got through
 # without it — see tests/test_git_guardrails.py):
@@ -52,55 +53,155 @@
 
 set -uo pipefail
 
-INPUT=$(cat)
+# --- patterns (#289) ---------------------------------------------------------
+# Every pattern the hook matches with, and the parts they are built from, set
+# here and nowhere else: tests/test_git_guardrails.py compiles each one. A
+# pattern that does not compile makes `[[ =~ ]]` return 2, which reads as no
+# match and would let a command pass.
 
 # tool_input.command, as a JSON string body: any run of escaped chars (\x)
 # or non-quote/non-backslash chars, up to the closing unescaped quote.
-RAW=$(printf '%s' "$INPUT" | tr '\n' ' ' \
-  | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p')
+RAW_RE='.*"command"[[:space:]]*:[[:space:]]*"((\\.|[^"\\])*)".*'
+
+# Rule B's plain push (see USE_HOOK_CWD below).
+PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9._-]*)?[[:space:]]*$'
+
+# A value for a global option: "quoted", 'quoted', or a bare word.
+VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
+# git's global options that can sit between `git` and the subcommand.
+GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path)"
+
+# Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
+ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
+END='([[:space:]]|$)'
+
+# The checks of check_segment, in the order they run.
+RE_GIT='(^|[^[:alnum:]_.-])git(\.exe)?([[:space:]]|$)'
+RE_RESET="git reset${ARGS}--hard${END}"
+RE_CLEAN="git clean${ARGS}(-[[:alnum:]]*f[[:alnum:]]*|--force)${END}"
+RE_BRANCH="git branch${END}"
+# `.` and its other spellings: `./`, `./.`, `./*`, `..`
+RE_CHECKOUT_DOT="git checkout${ARGS}\.[./*]*${END}"
+RE_RESTORE_DOT="git restore${ARGS}\.[./*]*${END}"
+RE_STAGED="[[:space:]](--staged|-S)${END}"
+RE_WORKTREE="[[:space:]](--worktree|-W)${END}"
+RE_SWITCH="git (checkout|switch)${END}"
+RE_CREATE='(-[[:alpha:]]*[bBcC]|--create|--force-create|--orphan)'
+RE_NAMED='(main|master)'
+RE_SET_SWITCH="git (checkout|switch)${ARGS}(${RE_CREATE}[[:space:]]+${RE_NAMED}${END}|-[[:alpha:]]*[bBcC]${RE_NAMED}${END}|--[[:alpha:]-]+=${RE_NAMED}${END})"
+RE_TO_MAIN="git (checkout|switch)${ARGS}${RE_NAMED}${END}"
+RE_PUSH="git push${END}"
+RE_PUSH_MAIN="(^|[[:space:]:+]|refs/heads/)(main|master)${END}"
+# --- end of patterns ---------------------------------------------------------
+
+# For a hook input of up to LONG characters (below), builtins only up to the
+# one awk run below (#289): each program started costs a fork and an exec,
+# which is slow on Windows. A longer input starts `tr` and `sed` here too.
+IFS= read -rd '' INPUT
+# As `$(cat)` did: drop the trailing newlines.
+while [[ "$INPUT" == *$'\n' ]]; do INPUT=${INPUT%$'\n'}; done
+
+BS='\'
+# Character sets for check_segment, as `tr` had them: for `flat`, quotes,
+# backticks, parentheses, braces, `$` and tab become spaces; for `sw_all`,
+# quotes, backticks and backslashes are deleted, and the rest become spaces.
+FLAT_TO_SPACE=$'["\'`(){}$\t]'
+SW_DELETE=$'["\'`\\\\]'
+SW_TO_SPACE=$'[(){}$\t]'
+# A hook input longer than LONG characters is read with the `tr` and `sed`
+# lines the hook ran before #289, whose time grows in line with the input.
+# Bash's own `=~` on RAW_RE and the cuts of `unescape` take time that grows
+# faster than that, so on a long input they cost more than the few programs
+# they save.
+LONG=2000
+is_long() { ((${#1} > LONG)); }
+# True when the text in $1 matches the pattern named by $2 (a pattern of the
+# block above). A text with a byte above 127 goes to `grep -E`, as before
+# #289: grep and bash's own `=~` disagree on such bytes (with `\xffgit`, grep
+# finds `git` as a word and bash does not), and grep's answer is the one the
+# rules were written against. Plain ASCII is matched by bash itself.
+matches() {
+  if has_high_byte "$1"; then
+    echo "$1" | grep -qE -- "${!2}"
+  else
+    [[ "$1" =~ ${!2} ]]
+  fi
+}
+has_high_byte() {
+  local LC_ALL=C
+  [[ "$1" == *[$'\x80'-$'\xff']* ]]
+}
+# As `tr -s ' '`: each run of spaces becomes one, into SQUEEZED.
+squeeze() {
+  SQUEEZED=$1
+  while [[ "$SQUEEZED" == *'  '* ]]; do SQUEEZED=${SQUEEZED//'  '/' '}; done
+}
+
+# The command (RAW_RE above); the input's newlines count as spaces. A long
+# input is read with the hook's `tr` and `sed` of before #289 (LONG, above),
+# here and for COMMAND and COMMAND_JOINED below.
+RAW=""
+if is_long "$INPUT"; then
+  RAW=$(printf '%s' "$INPUT" | tr '\n' ' ' \
+    | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(\(\\.\|[^"\\]\)*\)".*/\1/p')
+else
+  [[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
+fi
 [[ -z "$RAW" ]] && exit 0
 
-# JSON-unescape what matters for matching. \x01 stands in for a literal
-# backslash while the other escapes are handled. A backslash or backtick
-# right before a newline is a line continuation: join the lines. Any other
-# newline separates commands, like `;`.
-COMMAND=$(printf '%s' "$RAW" | sed -e 's/\\\\/\x01/g' \
-  -e 's/\x01\(\\r\)\{0,1\}\\n/ /g' -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
-  -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
-  -e 's/\x01/\\/g')
+# JSON-unescape what matters for matching, into UNESCAPED. \x01 stands in
+# for a literal backslash while the other escapes are handled. A backslash
+# right before a newline is a line continuation and becomes $2 (a space, or
+# nothing for the joined text below); a backtick there becomes a space. Any
+# other newline separates commands, like `;`.
+unescape() {
+  local s=$1 rest part
+  s=${s//"$BS$BS"/$'\x01'}
+  # One pass over the \x01s, as sed's `s/\x01\(\\r\)\{0,1\}\\n/../g` made
+  # it: two passes in a row would also match a \x01 that the first pass
+  # put next to a \n by deleting what stood between them.
+  if [[ "$s" == *$'\x01'* ]]; then
+    rest=${s#*$'\x01'}
+    s=${s%%$'\x01'*}
+    while :; do
+      part=${rest%%$'\x01'*}
+      case "$part" in
+        "${BS}r${BS}n"*) s+=$2${part#"${BS}r${BS}n"} ;;
+        "${BS}n"*) s+=$2${part#"${BS}n"} ;;
+        *) s+=$'\x01'$part ;;
+      esac
+      [[ "$rest" == *$'\x01'* ]] || break
+      rest=${rest#*$'\x01'}
+    done
+  fi
+  s=${s//'`'"${BS}r${BS}n"/' '}
+  s=${s//'`'"${BS}n"/' '}
+  s=${s//"$BS"[nr]/';'}
+  s=${s//"${BS}t"/' '}
+  s=${s//"$BS\""/'"'}
+  s=${s//"$BS/"/'/'}
+  s=${s//$'\x01'/"$BS"}
+  UNESCAPED=$s
+}
+# The same, for a long input, with the sed lines of before #289.
+unescape_long() {
+  UNESCAPED=$(printf '%s' "$1" | sed -e 's/\\\\/\x01/g' \
+    -e "s/\x01\(\\\\r\)\{0,1\}\\\\n/$2/g" -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
+    -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
+    -e 's/\x01/\\/g')
+}
+if is_long "$INPUT"; then unescape_long "$RAW" ' '; else unescape "$RAW" ' '; fi
+COMMAND=$UNESCAPED
 
 # The top-level `cwd` of the hook input: the folder the tool call starts in.
 # In a worktree session it is the worktree, while CLAUDE_PROJECT_DIR stays the
 # main checkout. Only a string-valued key named cwd directly inside the
 # outermost object counts: a cwd key nested in tool_input, or the text "cwd"
 # inside the command (which arrives escaped), is skipped. Empty when the field
-# is missing. The JSON escapes \\ and \/ are decoded; \x01 stands in for a
-# literal backslash while \/ is handled.
-HOOK_CWD=$(printf '%s' "$INPUT" | tr '\n\t\r' '   ' | awk '{
-  s = $0; n = length(s); depth = 0; i = 1
-  while (i <= n) {
-    c = substr(s, i, 1)
-    if (c == "{" || c == "[") { depth++; i++ }
-    else if (c == "}" || c == "]") { depth--; i++ }
-    else if (c == "\"") {
-      j = i + 1
-      while (j <= n) { d = substr(s, j, 1); if (d == "\\") j += 2; else if (d == "\"") break; else j++ }
-      key = substr(s, i + 1, j - i - 1); i = j + 1
-      if (depth == 1 && key == "cwd") {
-        k = i; while (substr(s, k, 1) == " ") k++
-        if (substr(s, k, 1) == ":") {
-          k++; while (substr(s, k, 1) == " ") k++
-          if (substr(s, k, 1) == "\"") {
-            m = k + 1
-            while (m <= n) { d = substr(s, m, 1); if (d == "\\") m += 2; else if (d == "\"") break; else m++ }
-            print substr(s, k + 1, m - k - 1); exit
-          }
-        }
-      }
-    }
-    else i++
-  }
-}' | sed -e 's/\\\\/\x01/g' -e 's/\\\//\//g' -e 's/\x01/\\/g')
+# is missing. The awk run below finds it (cwd_of); the JSON escapes \\ and \/
+# are decoded here, \x01 standing in for a literal backslash while \/ is
+# handled.
+HOOK_CWD=""
 
 # Rule B (an allowlist, fail-closed): the hook input's cwd is used for the
 # implicit-push branch lookup only when the WHOLE command is exactly a plain
@@ -111,8 +212,7 @@ HOOK_CWD=$(printf '%s' "$INPUT" | tr '\n\t\r' '   ' | awk '{
 # variable, `$` or env prefix; no global git option, no other push flag and no
 # refspec. Anything else, even a command close to a plain push, uses the
 # lookup as before: the command's own -C, then CLAUDE_PROJECT_DIR, then $PWD.
-# The same for the Bash and the PowerShell tool.
-PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9._-]*)?[[:space:]]*$'
+# The same for the Bash and the PowerShell tool. The pattern is PLAIN_PUSH.
 USE_HOOK_CWD=""
 [[ "$COMMAND" =~ $PLAIN_PUSH ]] && USE_HOOK_CWD=1
 
@@ -123,15 +223,6 @@ block() {
   echo "BLOCKED: '$COMMAND' — $1${VIEW_NOTE}. The user has prevented you from doing this." >&2
   exit 2
 }
-
-# A value for a global option: "quoted", 'quoted', or a bare word.
-VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
-# git's global options that can sit between `git` and the subcommand.
-GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path)"
-
-# Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
-ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
-END='([[:space:]]|$)'
 
 # Set when an earlier segment of the same command switches to main/master.
 SWITCHED_TO_MAIN=""
@@ -234,46 +325,40 @@ check_force_branch_delete() {
 }
 
 check_segment() {
-  local seg="$1"
+  # Not a git invocation at all? Nothing to do. $2 is this reading's index;
+  # whether it names git (RE_GIT) was asked once for every reading (GIT_HIT,
+  # below).
+  [[ -n "${GIT_HIT[$2]-}" ]] || return 0
 
-  # Not a git invocation at all? Nothing to do.
-  echo "$seg" | grep -qE '(^|[^[:alnum:]_.-])git(\.exe)?([[:space:]]|$)' || return 0
-
-  # Remember the first -C path (used to find the checked-out branch).
-  local cdir
-  cdir=$(echo "$seg" | sed -nE "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/p" \
-    | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/")
-
-  # `git <subcommand> ...` with global options removed, redirections
-  # (`>file`, `2>>file`, `<file`) and backslashes dropped, then every shell
-  # delimiter turned into a space and whitespace collapsed.
-  local pre flat
-  pre=$(echo "$seg" \
-    | sed -E "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
-    | sed -E 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
-  flat=$(echo "$pre" \
-    | tr -d '\\' | tr "\"'\`(){}\$\t" '         ' | tr -s ' ')
+  # The first -C path (used to find the checked-out branch), and `pre`:
+  # `git <subcommand> ...` with global options and redirections (`>file`,
+  # `2>>file`, `<file`) removed. Both were made for every reading at once
+  # (CDIRS and PRES, below); $2 is this reading's index. Then `flat`:
+  # backslashes dropped, every shell delimiter turned into a space and
+  # whitespace collapsed.
+  local cdir=${CDIRS[$2]-} pre=${PRES[$2]-} flat
+  flat=${pre//"$BS"/}
+  flat=${flat//$FLAT_TO_SPACE/' '}
+  squeeze "$flat"; flat=$SQUEEZED
 
   # --- Blanket-blocked destructive commands ---
-  if echo "$flat" | grep -qE "git reset${ARGS}--hard${END}"; then
+  if matches "$flat" RE_RESET; then
     block "matches blanket-blocked pattern 'git reset --hard'"
   fi
-  if echo "$flat" | grep -qE "git clean${ARGS}(-[[:alnum:]]*f[[:alnum:]]*|--force)${END}"; then
+  if matches "$flat" RE_CLEAN; then
     block "matches blanket-blocked pattern 'git clean -f'"
   fi
-  if echo "$flat" | grep -qE "git branch${END}"; then
+  if matches "$flat" RE_BRANCH; then
     check_force_branch_delete "$flat" "$pre" "$cdir"
   fi
-  # `.` and its other spellings: `./`, `./.`, `./*`, `..`
-  if echo "$flat" | grep -qE "git checkout${ARGS}\.[./*]*${END}"; then
+  if matches "$flat" RE_CHECKOUT_DOT; then
     block "matches blanket-blocked pattern 'git checkout .'"
   fi
-  if echo "$flat" | grep -qE "git restore${ARGS}\.[./*]*${END}"; then
+  if matches "$flat" RE_RESTORE_DOT; then
     # `git restore --staged .` only unstages; the working tree is untouched.
     local args
     args=$(uncommented "$flat")
-    if ! echo "$args" | grep -qE -- "[[:space:]](--staged|-S)${END}" \
-       || echo "$args" | grep -qE -- "[[:space:]](--worktree|-W)${END}"; then
+    if ! matches "$args" RE_STAGED || matches "$args" RE_WORKTREE; then
       block "matches blanket-blocked pattern 'git restore .'"
     fi
   fi
@@ -283,10 +368,10 @@ check_segment() {
   # spaces, so a split name (`ma''in`) reads as `main`. `sw_all` keeps a
   # comment: text after a `#` can set the switch.
   local sw_all
-  sw_all=$(echo "$pre" | tr -d "\"'\`\\\\" | tr '(){}$\t' '      ' | tr -s ' ')
-  if echo "$sw_all" | grep -qE "git (checkout|switch)${END}"; then
-    local create='(-[[:alpha:]]*[bBcC]|--create|--force-create|--orphan)'
-    local named='(main|master)'
+  sw_all=${pre//$SW_DELETE/}
+  sw_all=${sw_all//$SW_TO_SPACE/' '}
+  squeeze "$sw_all"; sw_all=$SQUEEZED
+  if matches "$sw_all" RE_SWITCH; then
     local set_switch t set_hit=""
     set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
     # Setting reads the text both ways, quotes deleted (`ma''in`) and quotes
@@ -297,7 +382,7 @@ check_segment() {
     # spelled short with `=` (`--cre=main`, `--force-c=main`, `--orph=main`),
     # any other option in between: a later push is on main. Set the switch.
     for t in "$sw_all" "$flat"; do
-      if echo "$t" | grep -qE "git (checkout|switch)${ARGS}(${create}[[:space:]]+${named}${END}|-[[:alpha:]]*[bBcC]${named}${END}|--[[:alpha:]-]+=${named}${END})"; then
+      if matches "$t" RE_SET_SWITCH; then
         set_hit=1
       fi
     done
@@ -309,7 +394,7 @@ check_segment() {
       SWITCHED_TO_MAIN="$set_switch"
     else
       for t in "$sw_all" "$flat"; do
-        if echo "$t" | grep -qE "git (checkout|switch)${ARGS}${named}${END}"; then
+        if matches "$t" RE_TO_MAIN; then
           SWITCHED_TO_MAIN="$set_switch"
         fi
       done
@@ -317,12 +402,12 @@ check_segment() {
   fi
 
   # --- Branch-aware push guard ---
-  if echo "$flat" | grep -qE "git push${END}"; then
+  if matches "$flat" RE_PUSH; then
     local rest="${flat#*git push}"   # text after the FIRST `git push`
 
     # An explicit main/master target: `main`, `HEAD:main`, `:main`,
     # `+main`, `refs/heads/main`.
-    if echo "$rest" | grep -qE "(^|[[:space:]:+]|refs/heads/)(main|master)${END}"; then
+    if matches "$rest" RE_PUSH_MAIN; then
       block "pushes directly to main/master — push a feature branch and open a PR instead"
     fi
 
@@ -594,7 +679,39 @@ function toplevel(s,    i, c, q, depth, bt, start, L2) {
   }
   T[++nt] = substr(s, start)
 }
+# The top-level cwd (above, at HOOK_CWD), from the input with its line ends
+# flattened. Empty when there is none.
+function cwd_of(s,    n, depth, i, c, j, d, key, k, m) {
+  n = length(s); depth = 0; i = 1
+  while (i <= n) {
+    c = substr(s, i, 1)
+    if (c == "{" || c == "[") { depth++; i++ }
+    else if (c == "}" || c == "]") { depth--; i++ }
+    else if (c == "\"") {
+      j = i + 1
+      while (j <= n) { d = substr(s, j, 1); if (d == "\\") j += 2; else if (d == "\"") break; else j++ }
+      key = substr(s, i + 1, j - i - 1); i = j + 1
+      if (depth == 1 && key == "cwd") {
+        k = i; while (substr(s, k, 1) == " ") k++
+        if (substr(s, k, 1) == ":") {
+          k++; while (substr(s, k, 1) == " ") k++
+          if (substr(s, k, 1) == "\"") {
+            m = k + 1
+            while (m <= n) { d = substr(s, m, 1); if (d == "\\") m += 2; else if (d == "\"") break; else m++ }
+            return substr(s, k + 1, m - k - 1)
+          }
+        }
+      }
+    }
+    else i++
+  }
+  return ""
+}
+# Line 1 is the hook input: print its cwd. Each later line is a command: a
+# line of \036 alone, then its readings.
+NR == 1 { print cwd_of($0); next }
 {
+  print "\036"
   toplevel($0)
   for (t = 1; t <= nt; t++) {
     tt = T[t]
@@ -616,28 +733,102 @@ function toplevel(s,    i, c, q, depth, bt, start, L2) {
 # (each piece judged as it is and by its readings), and only on separators
 # outside quotes, parentheses and backticks (a piece that holds more than
 # one of the first kind is also read whole).
-views_of() {
-  printf '%s\n' "$1" | sed -E -e 's/&>/>/g' -e 's/>&/>/g' -e 's/>\|/>/g' \
-    | LC_ALL=C awk "$VIEWS_AWK"
-}
-VIEWS=$(views_of "$COMMAND") || block "the hook could not read the command (awk failed)"
+#
+# One awk run does it all (#289): line 1 is the hook input with its line ends
+# flattened, for the cwd; line 2 the command; line 3, when it differs, the
+# joined command below.
+redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; }
+# Bash removes a backslash-newline and joins the words around it. The command
+# reads it as a space; the joined text is read as well.
+if is_long "$INPUT"; then unescape_long "$RAW" ''; else unescape "$RAW" ''; fi
+COMMAND_JOINED=$UNESCAPED
+AWK_IN=${INPUT//[$'\n\t\r']/ }
+redirects "$COMMAND"
+AWK_IN+=$'\n'"$REDIRECTED"
+if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
+  redirects "$COMMAND_JOINED"
+  AWK_IN+=$'\n'"$REDIRECTED"
+fi
+AWK_OUT=$(LC_ALL=C awk "$VIEWS_AWK" <<< "$AWK_IN") || block "the hook could not read the command (awk failed)"
+mapfile -t AWK_LINES <<< "$AWK_OUT"
+HOOK_CWD=${AWK_LINES[0]-}
+HOOK_CWD=${HOOK_CWD//"$BS$BS"/$'\x01'}
+HOOK_CWD=${HOOK_CWD//"$BS/"/'/'}
+HOOK_CWD=${HOOK_CWD//$'\x01'/"$BS"}
+# The readings of each command, by the \036 line before them.
+PART=0 VIEWS="" MORE=""
+for ((i = 1; i < ${#AWK_LINES[@]}; i++)); do
+  if [[ "${AWK_LINES[i]}" == $'\036' ]]; then ((PART++)); continue; fi
+  if ((PART <= 1)); then VIEWS+=${VIEWS:+$'\n'}${AWK_LINES[i]}
+  else MORE+=${MORE:+$'\n'}${AWK_LINES[i]}; fi
+done
 if [[ -z "$VIEWS" && -n "${COMMAND//[[:space:];&|]/}" ]]; then
   block "the hook could not read the command (no readings)"
 fi
-# Bash removes a backslash-newline and joins the words around it. The text
-# above reads it as a space; the joined text is read as well.
-COMMAND_JOINED=$(printf '%s' "$RAW" | sed -e 's/\\\\/\x01/g' \
-  -e 's/\x01\(\\r\)\{0,1\}\\n//g' -e 's/`\(\\r\)\{0,1\}\\n/ /g' \
-  -e 's/\\[nr]/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g' -e 's/\\\//\//g' \
-  -e 's/\x01/\\/g')
-if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
-  MORE=$(views_of "$COMMAND_JOINED") || block "the hook could not read the command (awk failed)"
-  VIEWS+=$'\n'"$MORE"
-fi
+[[ "$COMMAND_JOINED" != "$COMMAND" ]] && VIEWS+=$'\n'"$MORE"
+NOTES=() TEXTS=()
 while IFS=$'\x1f' read -r note view; do
-  VIEW_NOTE=""
-  [[ -n "$note" ]] && VIEW_NOTE=" (cannot tell whether '$note' is git — name git literally)"
-  check_segment "$view"
+  NOTES+=("$note")
+  TEXTS+=("$view")
 done <<< "$VIEWS"
+
+# The four sed expressions of check_segment, each run once over every
+# reading, one reading a line (#289). For CDIRS a reading with no -C gives
+# an empty line (`z`), so line k is reading k's in both lists. They run only
+# when some reading passes check_segment's first test (RE_GIT): the rest
+# never read them.
+#
+# Which readings name git (RE_GIT, check_segment's first test), asked once
+# each, into GIT_HIT (#289, F9). Plain ASCII is matched by bash. The readings
+# with a byte above 127 go to `grep` all at once, one a line, and `grep -n`
+# prints the number of each line that matches. Where it prints anything else
+# (it stops printing lines at bytes that are not valid UTF-8), each of them
+# is asked alone, as `matches` does.
+GIT_HIT=() HIGH=() HIGH_AT=()
+for ((k = 0; k < ${#TEXTS[@]}; k++)); do
+  if has_high_byte "${TEXTS[k]}"; then
+    HIGH+=("${TEXTS[k]}") HIGH_AT+=("$k")
+  elif [[ "${TEXTS[k]}" =~ $RE_GIT ]]; then
+    GIT_HIT[k]=1
+  fi
+done
+if ((${#HIGH[@]})); then
+  HIGH_OUT=$(printf '%s\n' "${HIGH[@]}" | grep -nE -- "$RE_GIT" 2>&1)
+  HIGH_READ=1
+  if [[ -n "$HIGH_OUT" ]]; then
+    while IFS= read -r LINE; do
+      N=${LINE%%:*}
+      if [[ "$LINE" == *:* && -n "$N" && "$N" != *[!0-9]* ]] && ((10#$N >= 1 && 10#$N <= ${#HIGH[@]})); then
+        GIT_HIT[${HIGH_AT[10#$N - 1]}]=1
+      else
+        HIGH_READ=""
+      fi
+    done <<< "$HIGH_OUT"
+  fi
+  if [[ -z "$HIGH_READ" ]]; then
+    for ((i = 0; i < ${#HIGH[@]}; i++)); do
+      matches "${HIGH[i]}" RE_GIT && GIT_HIT[${HIGH_AT[i]}]=1
+    done
+  fi
+fi
+ANY_GIT=""
+((${#GIT_HIT[@]})) && ANY_GIT=1
+CDIRS=() PRES=()
+if [[ -n "$ANY_GIT" ]]; then
+  CDIR_OUT=$(printf '%s\n' "${TEXTS[@]}" \
+    | sed -E -e "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/" -e 't q' -e 'z' \
+      -e ':q' -e 's/^"(.*)"$/\1/' -e "s/^'(.*)'\$/\1/")
+  PRE_OUT=$(printf '%s\n' "${TEXTS[@]}" \
+    | sed -E -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
+      -e 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
+  mapfile -t CDIRS <<< "$CDIR_OUT"
+  mapfile -t PRES <<< "$PRE_OUT"
+fi
+
+for ((k = 0; k < ${#TEXTS[@]}; k++)); do
+  VIEW_NOTE=""
+  [[ -n "${NOTES[k]}" ]] && VIEW_NOTE=" (cannot tell whether '${NOTES[k]}' is git — name git literally)"
+  check_segment "${TEXTS[k]}" "$k"
+done
 
 exit 0

@@ -5,3 +5,5 @@ drafts/
 sessions/
 requests/
 start-lines/
+# The events a session's first prompt raised, for the live run of #443; leaves with the recorder.
+events/

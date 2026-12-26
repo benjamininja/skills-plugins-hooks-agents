@@ -114,6 +114,103 @@ test(
   },
 )
 
+const TWO = { options: { queues: [DYN] } }
+const BOTH = () =>
+  new Map([
+    [OWN, OWN_FILE],
+    [DYN, DYN_FILE],
+  ])
+const options = (found: { props: Record<string, unknown> } | undefined) =>
+  (found?.props.options ?? []) as { value: string; label?: string }[]
+/** How many entries are drawn open: an open decision shows its options line. */
+const opened = async (ui: { findAll: (query: { type: string; text: RegExp }) => Promise<unknown[]> }) =>
+  (await ui.findAll({ type: 'Text', text: /^Options:$/ })).length
+
+test('#229: with two queues the pane has a project filter, All first and chosen, then each project with its counts', TWO, async ($, on) => {
+  world(on, BOTH())
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+
+  const pick = await ui.find({ key: 'project' })
+  expect(pick?.type).toBe('Select')
+  expect(options(pick).map(one => one.value)).toEqual(['all', OWN, DYN])
+  expect(pick?.props.value).toBe('all')
+  expect(options(pick)[0].label).toContain('All')
+  expect(options(pick)[2].label).toContain('dynasty')
+  expect(options(pick)[2].label).toContain('1 decision, 0 actions')
+  // The view starts on All: both projects' entries are drawn.
+  expect(await ui.find({ key: 'row:decision:Own thing' })).toBeDefined()
+  expect(await ui.find({ key: `row:${DYN}|decision:Their thing` })).toBeDefined()
+  // Every project's counts are drawn whatever the filter shows.
+  expect(await ui.find({ text: /Open: .*this project 1 decision, 0 actions; dynasty 1 decision, 0 actions/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('#229: a pick narrows the queue to that project; Refresh, the version line, the warning and Submit stay', TWO, async ($, on) => {
+  const files = BOTH()
+  world(on, files)
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  await ui.press({ key: `pick:${DYN}|decision:Their thing:b` })
+
+  await ui.select({ key: 'project', value: OWN })
+  expect(await ui.find({ key: 'row:decision:Own thing' })).toBeDefined()
+  expect(await ui.find({ key: `row:${DYN}|decision:Their thing` })).toBe(undefined)
+  expect(await ui.find({ key: 'refresh' })).toBeDefined()
+  expect(await ui.find({ text: /owner-queue 0\.18\.0/ })).toBeDefined()
+  expect(await ui.find({ text: /Reading this session's copy, not the main checkout's/ })).toBeDefined()
+  // An answer staged on the project that is not shown: Submit counts it and the line marks it.
+  expect(await ui.find({ key: 'submit' })).toBeDefined()
+  expect(await ui.find({ text: /dynasty 1 decision, 0 actions \(answer staged\)/ })).toBeDefined()
+  expect(await ui.find({ text: /this project 1 decision, 0 actions;/ })).toBeDefined()
+  await ui.press({ key: 'submit' })
+  expect(files.get(DYN)).toContain('- Answer: (b) no | pane, ')
+  expect(files.get(OWN)).toBe(OWN_FILE)
+
+  await ui.select({ key: 'project', value: DYN })
+  expect(await ui.find({ key: 'row:decision:Own thing' })).toBe(undefined)
+  expect(await ui.find({ key: `row:${DYN}|decision:Their thing` })).toBeDefined()
+  expect(await ui.find({ key: 'refresh' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('#229: Expand all and Collapse all act on what is shown; the choice is kept for the session', TWO, async ($, on) => {
+  world(on, BOTH())
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+
+  await ui.select({ key: 'project', value: DYN })
+  await ui.press({ key: 'expand-all' })
+  await ui.select({ key: 'project', value: 'all' })
+  expect(await opened(ui)).toBe(1)
+  await ui.press({ key: 'expand-all' })
+  expect(await opened(ui)).toBe(2)
+  await ui.select({ key: 'project', value: OWN })
+  await ui.press({ key: 'collapse-all' })
+  await ui.select({ key: 'project', value: 'all' })
+  expect(await opened(ui)).toBe(1)
+
+  // A new drawing of the pane starts where the choice was left.
+  await ui.select({ key: 'project', value: DYN })
+  await ui.unmount()
+  const again = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect((await again.find({ key: 'project' }))?.props.value).toBe(DYN)
+  expect(await again.find({ key: 'row:decision:Own thing' })).toBe(undefined)
+  await again.unmount()
+})
+
+test('#229: with one queue no filter is drawn', async ($, on) => {
+  world(on, new Map([[OWN, OWN_FILE]]))
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+
+  expect(await ui.find({ key: 'project' })).toBe(undefined)
+  expect(await ui.find({ text: /^Open: / })).toBe(undefined)
+  expect(await ui.find({ key: 'row:decision:Own thing' })).toBeDefined()
+  await ui.unmount()
+})
+
 test(
   'an answer is written into the file its entry came from',
   { options: { queues: [DYN] } },

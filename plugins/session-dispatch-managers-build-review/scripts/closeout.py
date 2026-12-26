@@ -14,7 +14,8 @@ count line of worktrees by verdict, then one count line of loose branches by
 verdict (below).
 
 --branches takes no builder name. It prints each loose branch, a local branch
-no worktree holds, with its verdict, and a count line by verdict. Without
+no worktree holds, with its verdict, and a count line by verdict. Then it does
+the same for the branches on origin (the last section below). Without
 --apply it changes nothing. With --apply it deletes, with `git branch -D`,
 each branch whose verdict is merged, one line per branch deleted, and leaves
 every other branch alone. A branch is deleted only when all of these hold:
@@ -22,7 +23,8 @@ every other branch alone. A branch is deleted only when all of these hold:
 1. no worktree holds it, the main checkout included, by
    `git worktree list --porcelain` read in the same run (and read again
    right before the deletes);
-2. it is not the main branch (read from refs/remotes/origin/HEAD);
+2. it is not the main branch (read from refs/remotes/origin/HEAD) and does not
+   start with `state/`;
 3. it is merged, by the same test as a builder's branch below: its tip is the
    head of a PR merged into the main branch or an ancestor of one, or its tip
    is an ancestor of the remote main branch and so holds no commit of its
@@ -36,6 +38,18 @@ every other branch alone. A branch is deleted only when all of these hold:
 A kept branch is printed with its verdict and reason: open PR, tip differs
 from its merged PR's head, PR closed without a merge, no PR (a PR merged into
 another base is reported here, by number and base), could not be checked.
+
+Branches on origin, read live with `git ls-remote --heads origin`, get the same
+verdicts and their own count line, "count of remote branches". With --apply one is
+deleted, by `git push origin --delete <name>`, one line each, only when all hold:
+its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
+that only sits on the remote main branch is kept); it has no open PR and is not the
+base of one; it is not the
+main branch and does not start with `state/`; no worktree holds a branch of the
+same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
+local is checked only by equality with a merged PR's head, else it could not be
+checked). The worktrees and the tips on origin are read again right before the
+deletes. If a read fails, none is deleted and the run exits 1.
 If a delete fails, git's line is printed, the others go on, and the run exits
 1; it also exits 1 when a branch could not be checked. Otherwise it exits 0,
 whether or not anything was deleted.
@@ -43,6 +57,9 @@ whether or not anything was deleted.
 It acts only on a worktree that `git worktree list --porcelain` names and that
 sits directly under <main checkout>/.claude/worktrees. A worktree is removed
 only when all of these hold:
+
+- its branch does not start with `state/`: a role's state worktree is refused,
+  in --list and by name, and a `state/` branch named with --branch is kept;
 
 - its branch is merged: the tip is the head of a PR merged into the main
   branch (read from refs/remotes/origin/HEAD; a PR merged into any other base
@@ -79,9 +96,10 @@ There is no force option of any kind. The only deletes are
 `git worktree remove` without --force and, after it, `git branch -D` of the
 builder's local branch on the same merged test, and in --branches --apply
 `git branch -D` of a loose branch on the five conditions above; the only other writes are the
-restore above and the unlock of a stale session lock. It never fetches,
-pushes, unlocks any other lock, deletes a remote ref or prunes, and deletes
-no file itself.
+restore above and the unlock of a stale session lock; and in --branches --apply
+`git push origin --delete` of a branch on origin on the conditions above. It never
+fetches, pushes anything else, unlocks any other lock, deletes any other remote
+ref or prunes, and deletes no file itself.
 
 Exit codes: 0 all done (or would be); 1 something refused or unknown;
 2 the run itself is refused (bad arguments, not a main checkout);
@@ -579,6 +597,8 @@ def judge(project, wt):
     if wt["bare"]:
         v.reasons.append("a bare entry")
         return v
+    if (wt["branch"] or "").startswith("state/"):
+        v.reasons.append(f"state branch {wt['branch']}: a role's state worktree is never removed")
     tip = project.oid("refs/heads/" + wt["branch"]) if wt["branch"] else project.oid(wt["head"] or "")
     v.state, v.detail = project.merge_state(tip, wt["branch"])
     return v
@@ -651,6 +671,8 @@ def still_listed(project, path):
 
 def delete_branch(project, branch, worktrees):
     """Delete a local branch on the merged test. Returns (deleted, reason)."""
+    if branch.startswith("state/"):
+        return False, f"branch {branch} is a state branch: never deleted"
     if any(w["branch"] == branch for w in worktrees):
         return False, f"branch {branch} is checked out in a worktree"
     tip = project.oid("refs/heads/" + branch)
@@ -815,27 +837,44 @@ def branch_count_line(counts):
 
 
 def loose_branches(project):
-    """(names, error): local branches no worktree holds, the main branch left out."""
+    """(names, error): local branches no worktree holds, the main branch and state/ left out."""
     code, out, err = git(project.main, "for-each-ref", "--format=%(refname)", "refs/heads/")
     if code != 0:
         return None, "git for-each-ref failed: " + (err.strip() or "exit %d" % code)
     held = {w["branch"] for w in project.worktrees if w["branch"]}
     names = [line[len("refs/heads/"):] for line in out.split("\n") if line.startswith("refs/heads/")]
-    return [b for b in names if b and b not in held and b != project.main_branch], None
+    return [b for b in names if b and b not in held and b != project.main_branch
+            and not b.startswith("state/")], None
 
 
-def branch_verdict(project, branch):
+def branch_verdict(project, branch, tip=None):
     """(verdict, reason, tip) for a loose branch. Only SWEEP is ever deleted.
 
     SWEEP needs a positive find on a clear read: nothing not found reads as merged.
+    With a tip given the branch is one on origin: its commit may not be local, and
+    "no commit of its own" is never SWEEP there (an origin branch goes only on a
+    merged PR's head or an ancestor of one).
     """
+    remote = tip is not None
     if project.prs is None or project.pr_note:
         return KEEP_UNCHECKED, project.pr_note or "the PR list was not read", None
-    tip = project.oid("refs/heads/" + branch)
-    if tip is None:
-        return KEEP_UNCHECKED, "its commit cannot be read", None
+    if not remote:
+        tip = project.oid("refs/heads/" + branch)
+        if tip is None:
+            return KEEP_UNCHECKED, "its commit cannot be read", None
+    if remote:
+        based = [p for p in project.open_prs if p.get("baseRefName") == branch]
+        if based:
+            return KEEP_OPEN, f"PR #{based[0]['number']} is open with it as its base", tip
     try:
         state, detail = project._merge_state(tip, branch)
+        if state == EMPTY and remote:
+            # on the main branch already: it goes only if a merged PR of its name holds it
+            for p in project.prs:
+                if (p.get("headRefName") == branch and project.oid(p["headRefOid"]) is not None
+                        and project.ancestor(tip, p["headRefOid"])):
+                    return SWEEP, f"{MERGED}, PR #{p['number']}", tip
+            return KEEP_NOPR, f"{detail} and no merged PR's head holds it", tip
     except Refusal as e:
         return KEEP_UNCHECKED, str(e), tip
     if state in (MERGED, EMPTY):
@@ -905,6 +944,103 @@ def branches_mode(project, apply):
                     print(f"branch {b}: git branch -D failed: {line}")
                     code = 1
     print(branch_count_line(counts))
+    return max(code, remote_mode(project, apply))
+
+
+# ---- branches on origin -------------------------------------------------------
+
+LEFT_ALONE = "left alone (state/ or held by a worktree)"
+
+
+def remote_count_line(counts):
+    return ("count of remote branches: "
+            + "; ".join(f"{k} {counts[k]}" for k in BRANCH_ORDER + [LEFT_ALONE]))
+
+
+def remote_branches(project):
+    """({name: tip}, error): the branches on origin, read live, never from a stale ref."""
+    code, out, err = git(project.main, "ls-remote", "--heads", "origin")
+    if code != 0:
+        return None, "git ls-remote failed: " + ((err.strip().splitlines() or ["exit %d" % code])[-1])
+    found = {}
+    for line in out.split("\n"):
+        tip, _, ref = line.partition("\t")
+        if ref.startswith("refs/heads/") and tip:
+            found[ref[len("refs/heads/"):]] = tip
+    return found, None
+
+
+def worktree_branches(project):
+    code, out, _ = git(project.main, "worktree", "list", "--porcelain")
+    return {w["branch"] for w in parse_worktrees(out) if w["branch"]} if code == 0 else None
+
+
+def remote_mode(project, apply):
+    """The origin half of --branches. A branch on origin goes only when all hold: its
+    tip is the head of a PR merged into the main branch, or an ancestor of one; it has
+    no open PR; it is not the main branch and does not start with state/; no worktree
+    holds a branch of its name; every read gave a clear answer. One push --delete each.
+    """
+    names, err = remote_branches(project)
+    if names is None:
+        print(f"count of remote branches: not read: {err}: none is deleted")
+        return 1
+    held = worktree_branches(project)
+    counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
+    todo, code = [], 0
+    unread = held is None
+    if unread:
+        print("note: git worktree list failed: no remote branch is deleted")
+        code = 1
+        held = set()
+    for b in sorted(names):
+        if b == project.main_branch:
+            continue
+        if b.startswith("state/") or b in held:
+            counts[LEFT_ALONE] += 1
+            print(f"kept: remote branch {b}: " +
+                  ("a state branch" if b.startswith("state/") else "a worktree holds a branch of its name"))
+            continue
+        verdict, reason, tip = branch_verdict(project, b, names[b])
+        if verdict == SWEEP and b.startswith("-"):
+            verdict, reason = KEEP_UNCHECKED, "its name starts with a hyphen"
+        if verdict == SWEEP and unread:
+            verdict, reason = KEEP_UNCHECKED, "git worktree list failed"
+        counts[verdict] += 1
+        if verdict == SWEEP:
+            todo.append((b, reason, tip))
+            if not apply:
+                print(f"would delete remote branch {b} ({reason})")
+        else:
+            print(f"kept: remote branch {b}: {verdict}: {reason}")
+            if verdict == KEEP_UNCHECKED:
+                code = 1
+    if apply and todo:
+        # the worktrees and the tips on origin once more, right before the deletes
+        held_now = worktree_branches(project)
+        tips_now, _ = remote_branches(project)
+        for b, reason, tip in todo:
+            if held_now is None or tips_now is None:
+                print(f"kept: remote branch {b}: {KEEP_UNCHECKED}: a read failed before the delete")
+                code = 1
+            elif b in held_now:
+                print(f"kept: remote branch {b}: a worktree holds a branch of its name now")
+                code = 1
+            elif tips_now.get(b) != tip:
+                why = "it is gone" if b not in tips_now else "its tip moved during the run"
+                print(f"kept: remote branch {b}: {KEEP_UNCHECKED}: {why}")
+                code = 1
+            else:
+                # the lease: a commit pushed since the read above makes git refuse
+                rc, _, gerr = git(project.main, "push", f"--force-with-lease=refs/heads/{b}:{tip}",
+                                  "origin", "--delete", b)
+                if rc == 0:
+                    print(f"remote branch {b} deleted ({reason})")
+                else:
+                    line = (gerr.strip().splitlines() or [f"exit {rc}"])[-1]
+                    print(f"remote branch {b}: git push --delete failed: {line}")
+                    code = 1
+    print(remote_count_line(counts))
     return code
 
 
@@ -975,6 +1111,8 @@ def builder_mode(project, name, branches, apply):
 
 def check_branch(project, branch, own):
     """Dry-run view of an extra branch."""
+    if branch.startswith("state/"):
+        return False, f"kept: branch {branch} is a state branch: never deleted"
     tip = project.oid("refs/heads/" + branch)
     if tip is None:
         return False, f"kept: branch {branch} not found"
@@ -995,7 +1133,8 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true", help="act; without it, a dry run")
     ap.add_argument("--list", action="store_true", help="list every worktree; changes nothing")
     ap.add_argument("--branches", action="store_true",
-                    help="list local branches no worktree holds; with --apply, delete the merged ones")
+                    help="list local branches no worktree holds, then the branches on origin; "
+                         "with --apply, delete the merged ones")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:  # argparse has printed the usage

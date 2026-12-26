@@ -56,7 +56,51 @@ export type OwnerQueue = {
   unpenned?: Record<string, string[]>
   /** False when the main checkout was not found and the session's copy is read. */
   isMain?: boolean
+  /** By item id, the entries sent with Bring to chat and not yet answered. */
+  brought?: Record<string, OwnerBrought>
 }
+
+/**
+ * Where a Bring to chat request stands: `brought` once the session the
+ * entry's `Session:` line names has picked it up, `away` until then,
+ * `sent` once the planner has picked it up, `held` until then.
+ */
+export type OwnerBrought = 'brought' | 'away' | 'sent' | 'held'
+
+/**
+ * One Bring to chat request, in the store under `bring:<receiving session
+ * id>` (or `bring:held`), keyed `<file>|<kind:title>`. It holds no absolute
+ * path.
+ */
+export type OwnerBring = {
+  kind: OwnerItem['kind']
+  title: string
+  /** When the owner pressed, as `YYYY-MM-DD HH:MM`. */
+  time: string
+  /**
+   * The request's own mark: three characters of `a-z` and `0-9`, made at the
+   * press and different from the mark of every request in the store. The final
+   * question's header is the place, a space and this mark (`d1 k3f`): a
+   * place is one that entries take in turn, a mark names one request. A
+   * request stored before marks (0.16.0) has none.
+   */
+  mark?: string
+  /** Sent to the session the entry's `Session:` line names, not to the planner. */
+  isNamed?: boolean
+  /** The entry's place (`d2`) the prompt named, once it was sent. */
+  place?: string
+  isSent?: boolean
+  /** The entry's options as the prompt quoted them, once it was sent. */
+  options?: OwnerOption[]
+}
+
+export type OwnerBrings = Record<string, OwnerBring>
+
+/**
+ * The mod's store, key `planners`: the session registered by
+ * `/owner role planner` for each queue, under `<file>|planner`.
+ */
+export type OwnerPlanners = Record<string, { id: string; at: number }>
 
 /**
  * What the owner has pressed and not yet submitted, by item id: the option
@@ -91,15 +135,33 @@ export type OwnerSeen = 'busy' | 'idle' | 'stopped' | 'closed'
 export type OwnerSession = {
   id: string
   role: string
+  /** The title the app gave, or with none the project and the state branch. */
   name: string
   seen: OwnerSeen
+  /** The queue file of the session's project; none when the record names none. */
+  project?: string
+  /** The project's name as its group is headed with. */
+  group?: string
+  /** The context in tokens; left out when the record has none (not zero). */
+  tokens?: number
+  /** When the last turn ended, as `YYYY-MM-DD HH:MM`; left out before the first. */
+  turnEnd?: string
+  /**
+   * The last check-in (the heartbeat), to the minute, so the roster changes at
+   * most once a minute for each session and not at every read. Several sessions
+   * give several redraws a minute.
+   */
+  checkIn: string
+  /** Why it is due to prepare, worked out at the read; a mark only, nothing is sent. */
+  due?: 'context' | 'idle'
   /** The start line's file, when it holds text. */
   prompt?: {
     path: string
     /** Its file time, as `YYYY-MM-DD HH:MM`. */
     at: string
+    /** Its file time is at or after the last turn start. A used line is fresh too until the next turn. */
     isFresh: boolean
-    /** Moved here by a `/clear` and not written over since. */
+    /** Moved here by a claim and not written over since: no start line this session wrote. */
     isUsed: boolean
   }
 }
@@ -138,6 +200,10 @@ declare module 'claude-code' {
       writing: string[]
       /** Counts the key presses in a comment box, to redraw what was typed. */
       strokes: number
+      /** The project filter: `all`, or a queue file's path. Starts on `all`. */
+      filter: string
+      /** The page drawn: the queue, or the Start lines. Starts on the queue. */
+      page: 'queue' | 'lines'
     }
   }
 }

@@ -38,7 +38,8 @@ Read in this order, and nothing else until a task needs it:
 
 1. The `session-dispatch-managers-build-review:session-rules` skill.
    Follow its Never list, its rule on a refused call, its parking rules
-   and its clear boundary.
+   and its clear boundary. Before every save, read its
+   `references/save.md`.
 2. The owner's preferences file in root memory.
 3. Your own state file, its Current block only, from its branch and
    never from root's working branch: in root, `git fetch origin`, then
@@ -51,14 +52,13 @@ That is the whole list, and it keeps the start-up read budget of
 rest of the state file; root's list of projects; a project's planner
 state (Current block) and its project rules file; the owner's queues.
 
-A clear is this role's default: with this read list it costs about
-what a compact does. A prep gives the owner what to type for a clear,
-and for a compact only when the owner asks for one.
+The boundary is the skill's: a save, then a clear. A prep gives the owner
+what to type for the clear, and for a compact only when the owner asks
+for one.
 
 In the start-up turn run only the Next items the state file marks as
 always. Reading the weekly sweep's due date (§5) is always one of them.
-The wider round of issue and PR checks runs on the owner's
-ask.
+The wider round of issue and PR checks runs on the owner's ask.
 
 ## 2. Live sources
 
@@ -121,12 +121,15 @@ here. What only this role needs:
 - **The weekly sweep**, on the owner's standing word (tools #390, #396).
   Once a week, by a due date in your state file, measure read-only:
   each project's core files against the budgets in `session-rules`
-  ("Budgets and the self-heal"); each role's start-up baseline, from
-  its Saved line and from `tools/usage.py startup`, with the week's
-  trend; the file that grew most; and leftovers (loose branches,
-  worktrees, stale locks, state branches with no merged state PR); and
-  each set-up file root keeps a copy of (`RESTORE.md` names them)
-  against its source, ignoring line endings, by name only when they
+  (`references/save.md`, "Budgets and the self-heal", for state files, and
+  `references/code-review.md`, "The size of rule text"); each role's
+  start-up baseline, from its Saved line and from
+  `tools/usage.py startup`, with the week's trend; each role over the
+  ceiling of 90,000 tokens at its first reply, named; the file that grew
+  most; and leftovers (loose branches, worktrees, stale locks, state
+  branches with no merged state PR); and each set-up file root keeps a
+  copy of (`RESTORE.md` names them) against its source, ignoring line
+  endings, by name only when they
   differ (tools #217). Send the counts to the Tools planner, who posts them on tools #396
   and puts a baseline that rose two weeks running to the owner by
   button. A trim of rule text is a PR on the owner's word; a state file
@@ -179,23 +182,27 @@ here. What only this role needs:
 - Besides that branch, your scratchpad, your own queue (section 4) and
   the owner's Projects boards (section 8), you write nothing. Root memory is the one more
   exception, and only on the owner's button for that one fact.
+- The branch holds nothing but that folder. Root's working branch and
+  its history are not touched; they stay on the owner's word. The owner
+  sets up the branch and the allow rules by hand. This is a guard,
+  not a limit.
 - State-back: add a temporary worktree of that branch in the
   scratchpad, edit, commit, push, confirm the push, remove the
   worktree, then read `git worktree list` and tell the owner of a
   leftover. This is the role's own way, by the owner's choice: it needs
-  no checkout set up by hand, where `session-rules` gives a role with
-  no project a standing one. No PR is opened from this branch and it is
+  no checkout set up by hand. No PR is opened from this branch and it is
   never merged. Root's own checkout stays on its working branch for other
   sessions: never switch it and never commit there. Stage by path.
-  Commit and push only on the owner's word; a clear prep the owner asks
-  for includes its state-back.
+  A save at 300K and a clear prep commit and push this branch without
+  asking (`session-rules`). Every other commit and push is on the
+  owner's word.
 - The state file holds only what no other source holds. Its Current
   block has the sections `session-rules` names; findings sent and not
   yet ticketed stand under Waiting, and how each planner wants to be
   read stands under Peers. It holds pointers, never copies: a ticket number or a
   file path, not another session's state. Never queue contents, and
   never a secret.
-- At a prep, hand over as `session-rules` step 5 says. This role has
+- At a prep, hand over as step 5 of `references/save.md` says. This role has
   no standing checkout of its state branch, so in place of a file's
   path it gives root's full path on this machine, and the start line,
   each alone in a code block.
@@ -228,9 +235,9 @@ here. What only this role needs:
 - Write, edit or delete a file in any project repository, main checkout
   or worktree.
 - Open, edit, label, close or comment on an issue or a PR, also when
-  a board offers it; merge, push or
-  delete a branch, other than a push of your own state branch on the
-  owner's word.
+  a board offers it; merge, push or delete a branch, other than a push
+  of your own state branch at a save or a clear prep, or on the owner's
+  word.
 - Write a queue file, a settings file, a permission file or a
   `dispatch.json`.
 - Read `.env` or any other secret file, or show a secret's value.

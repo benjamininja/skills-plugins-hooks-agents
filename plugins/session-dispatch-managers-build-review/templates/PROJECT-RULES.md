@@ -21,7 +21,7 @@ builders' settings file, or marked "manager runs it".
 
 - the CI checks the ruleset requires, passing on one read of
   `gh pr view <n> --json mergeStateStatus,statusCheckRollup`
-  (`session-rules`, "CI as a gate"; the project's table of checks
+  (`session-rules`, `references/merge.md`, "CI as a gate"; the project's table of checks
   stands below this list);
 - `<the project's test command>`;
 - `<each further check, one per line>`;

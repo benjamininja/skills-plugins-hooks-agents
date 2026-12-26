@@ -1,6 +1,7 @@
 # A threat model for role sessions
 
-- Status: accepted
+- Status: accepted; revised 2026-12-24 (Revision 1 below: the owner's
+  `session-dispatch` word carries over a planner's reset)
 - Date: 2026-11-14
 - Scope: every project that runs the `session-dispatch-managers-build-review`
   plugin. The plugin's rule text (`session-rules`), its dispatch script and
@@ -222,3 +223,44 @@ is left.
 - Each project's code-review ruleset gains the line in "When the model
   is read again", by that ADR's own route: the manager drafts it and a
   builder lands it.
+
+## Revision 1 (2026-12-24): the `session-dispatch` word carries over a reset
+
+Tickets: tools #404 and #427. The rule is in `session-rules`, "The
+reset", with its conditions in `references/reset.md`.
+
+**What changes.** Until now every new conversation of a manager needed
+the owner's typed `session-dispatch` command before it could dispatch,
+merge or close out. The owner now resets only the planners, and each
+planner resets its managers. The word the owner typed once in a
+manager's chat holds across such a reset.
+
+**Read against the three classes.**
+
+- The word is still **approval**: the owner typed it in that chat.
+- That it was typed is read from the manager's own state file, which is
+  **record text**: a misled session could write it. This is a guard, not
+  a limit, like the word itself.
+- The start line a planner sends is **data**. It starts the role and
+  approves nothing.
+
+**What a misled planner could gain by it:** a manager at work again that
+the owner had armed before, with no word of the owner's that day. Most
+work still needs one: the go for a dispatch and the merge word keep
+their own conditions, and a new chat needs the owner's own command. Two
+things need no other word:
+
+- a dispatch at a tier that the project's rules file lets a manager
+  start by itself. The planner sets that tier and writes the brief;
+- the merge of a Green PR that the owner's word does not cover.
+
+So a misled planner could have a small ticket built and merged unseen
+that day. The same could happen before on any day the owner had typed
+the command. What bounds it: the tier's cap, the paths a project lets
+merge on Green (no gate, no rule text), CI, the code review and a
+revert.
+
+**Considered and rejected.** The owner types the command after every
+reset: one command per manager each time, and managers were started 55
+times in the four days to 2026-12-23. The skill made loadable by a
+session: any session could then arm itself, at any time.

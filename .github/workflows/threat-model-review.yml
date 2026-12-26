@@ -1,0 +1,54 @@
+name: threat-model-review
+
+# Every three months it opens one issue that reminds the owner to read the
+# threat model, ADR-0018, again. If an open issue by this workflow with the
+# same title is there, it opens none. No checkout: the body stands below.
+
+on:
+  schedule:
+    - cron: "23 13 1 1,4,7,10 *"   # 13:23 UTC on 1 Jan, Apr, Jul, Oct
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_TITLE: "Threat model: the three-monthly review (ADR-0018)"
+    steps:
+      - name: Open the review issue unless one is open
+        run: |
+          set -eu
+          gh issue list --state open --limit 1000 --json number,title,author > open.json
+          existing=$(jq -r --arg t "$ISSUE_TITLE" '[.[] | select(.author.login == "app/github-actions" and .title == $t)] | .[0].number // empty' open.json)
+          if [ -n "$existing" ]; then
+            echo "Review issue already open: #$existing"
+            exit 0
+          fi
+          cat > body.md <<EOF
+          Tier: none (owner-led)
+
+          This is the dated review of the threat model for role sessions, ADR-0018:
+          https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/adr/0018-threat-model-for-role-sessions.md
+
+          For each row of its asset table, the question is: is the limit still there,
+          is the planned limit built, and does the owner still accept what is left?
+
+          Read against it:
+
+          - [ ] each settings template and each profile template in the plugin's templates folder
+          - [ ] the dispatch script
+          - [ ] the permissions of the builders' App, once #191 has made one
+          - [ ] each asset row's limit
+          - [ ] what changed in Claude Code that alters how a permission rule or a hook matches
+
+          Who does it: the Tools planner reads and reports on this issue, and the owner decides.
+          An unfixed gap is not written here: it goes in a draft security advisory.
+
+          A workflow opened this issue: threat-model-review, run number ${GITHUB_RUN_NUMBER}.
+          EOF
+          gh issue create --title "$ISSUE_TITLE" --body-file body.md

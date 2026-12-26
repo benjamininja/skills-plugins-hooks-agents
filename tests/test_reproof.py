@@ -50,11 +50,10 @@ BASE = {
     "shared.txt": "base\n",
 }
 
-MERGED_TEST = (
+MERGED_SCRIPT = (
     "from pathlib import Path\n"
-    "def test_main_only():\n"
-    "    assert (Path(__file__).resolve().parent.parent / 'MAIN_ONLY.txt').exists()\n"
-)
+    "assert (Path(__file__).resolve().parent.parent / 'MAIN_ONLY.txt').exists()\n"
+) + BUILD_CATALOG.format("catalog\\n")
 
 
 def git(cwd, *args):
@@ -96,7 +95,7 @@ def scenario(tmp_path, pr_files=None, main_files=None, pr_remove=()):
     git(tmp_path, "clone", "-q", str(origin), str(clone))
 
     git(work, "checkout", "-q", "-b", "pr")
-    write(work, {"tests/test_merged.py": MERGED_TEST, **(pr_files or {})})
+    write(work, {"PR_ONLY.txt": "x\n", **(pr_files or {})})
     for name in pr_remove:
         (work / name).unlink()
     head = commit(work, "pr")
@@ -188,7 +187,7 @@ def test_green_run_exits_zero_and_changes_nothing_in_the_clone(tmp_path, export_
     code, out = reproof_run(clone, head, capsys)
     assert code == 0, out
     assert "RESULT: GREEN" in out
-    for step in ("fetch main", "fetch head", "merge", "export", "pytest",
+    for step in ("fetch main", "fetch head", "merge", "export",
                  "build_catalog", "catalog diff"):
         assert f"PASS  {step}" in out
     assert snapshot(clone) == before
@@ -201,10 +200,6 @@ def test_green_run_exits_zero_and_changes_nothing_in_the_clone(tmp_path, export_
 
 def test_the_timeout_is_an_hour():
     assert reproof.TIMEOUT == 3600
-
-
-def test_the_pytest_timeout_is_ninety_minutes():
-    assert reproof.PYTEST_TIMEOUT == 5400
 
 
 def spy_on_run(monkeypatch):
@@ -220,33 +215,29 @@ def spy_on_run(monkeypatch):
 
 
 def is_pytest(cmd):
-    return cmd[1:3] == ["-m", "pytest"]
+    # pytest as any word of the command: an argument, or the tail of a path to its script
+    return any(re.split(r"[\\/]", arg)[-1] in ("pytest", "pytest.exe", "py.test") for arg in cmd)
 
 
-def test_the_pytest_step_gets_its_own_cap_and_every_other_step_keeps_the_hour(
-    tmp_path, export_area, monkeypatch, capsys
-):
+def test_every_step_keeps_the_hour(tmp_path, export_area, monkeypatch, capsys):
     calls = spy_on_run(monkeypatch)
     clone, head, _ = scenario(tmp_path)
     code, out = reproof_run(clone, head, capsys)
     assert code == 0, out
-    pytest_calls = [t for cmd, t in calls if is_pytest(cmd)]
-    other_calls = [t for cmd, t in calls if not is_pytest(cmd)]
-    assert pytest_calls == [reproof.PYTEST_TIMEOUT]
-    assert other_calls
-    assert set(other_calls) == {reproof.TIMEOUT}
+    assert calls
+    assert {t for _, t in calls} == {reproof.TIMEOUT}
 
 
-def test_the_pytest_command_prints_the_durations_table(tmp_path, export_area, monkeypatch, capsys):
+def test_a_full_run_starts_no_pytest(tmp_path, export_area, monkeypatch, capsys):
+    stub_claude(monkeypatch, (0, "ok\n", ""))
     calls = spy_on_run(monkeypatch)
-    clone, head, _ = scenario(tmp_path)
+    clone, head, _ = scenario(tmp_path, pr_files=OWNER_QUEUE_FILE)
     code, out = reproof_run(clone, head, capsys)
     assert code == 0, out
-    pytest_cmds = [cmd for cmd, _ in calls if is_pytest(cmd)]
-    assert len(pytest_cmds) == 1
-    assert "--durations=25" in pytest_cmds[0]
-    assert "-q" in pytest_cmds[0]
-    assert "slowest 25 durations" in out
+    assert "PASS  plugin test" in out
+    assert any(cmd[0] == "claude" for cmd, _ in calls)
+    assert not [cmd for cmd, _ in calls if is_pytest(cmd)]
+    assert "PASS  pytest" not in out
 
 
 def test_a_timeout_names_the_cap_that_applied(monkeypatch):
@@ -255,7 +246,7 @@ def test_a_timeout_names_the_cap_that_applied(monkeypatch):
 
     monkeypatch.setattr(reproof.subprocess, "run", expire)
     assert reproof.run(["x"]) == (124, "", "timed out after 3600s")
-    assert reproof.run(["x"], timeout=reproof.PYTEST_TIMEOUT) == (124, "", "timed out after 5400s")
+    assert reproof.run(["x"], timeout=7200) == (124, "", "timed out after 7200s")
 
 
 @pytest.mark.parametrize("partial", [b"tests/a.py ..\ntests/b.py .\n", "tests/a.py ..\ntests/b.py .\n"])
@@ -276,7 +267,7 @@ def test_every_result_line_carries_its_elapsed_seconds(tmp_path, export_area, mo
     clone, head, _ = scenario(tmp_path)
     code, out = reproof_run(clone, head, capsys)
     assert code == 0, out
-    steps = ("fetch main", "fetch head", "merge", "export", "index", "pytest",
+    steps = ("fetch main", "fetch head", "merge", "export", "index",
              "build_catalog", "catalog diff")
     for step in steps:
         assert f"== {step}: PASS (2.5s)" in out
@@ -285,24 +276,23 @@ def test_every_result_line_carries_its_elapsed_seconds(tmp_path, export_area, mo
 
 def test_a_failing_step_also_carries_its_elapsed_seconds(tmp_path, export_area, capsys):
     clone, head, _ = scenario(
-        tmp_path, pr_files={"tests/test_fail.py": "def test_fail():\n    assert False\n"}
+        tmp_path, pr_files={"tools/build_catalog.py": "raise SystemExit(3)\n"}
     )
     code, out = reproof_run(clone, head, capsys)
     assert code == 1
-    assert re.search(r"== pytest: FAIL \(\d+\.\ds\)", out)
-    assert re.search(r"^FAIL  pytest \d+\.\ds$", out, re.MULTILINE)
+    assert re.search(r"== build_catalog: FAIL \(\d+\.\ds\)", out)
+    assert re.search(r"^FAIL  build_catalog \d+\.\ds$", out, re.MULTILINE)
 
 
-LS_FILES_TEST = (
+LS_FILES_SCRIPT = (
     "import subprocess\n"
-    "def test_export_has_an_index():\n"
-    "    out = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout\n"
-    "    assert 'shared.txt' in out.split()\n"
-)
+    "out = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout\n"
+    "assert 'shared.txt' in out.split()\n"
+) + BUILD_CATALOG.format("catalog\\n")
 
 
-def test_the_export_has_a_git_index_for_tests_that_list_files(tmp_path, export_area, capsys):
-    clone, head, _ = scenario(tmp_path, pr_files={"tests/test_ls_files.py": LS_FILES_TEST})
+def test_the_export_has_a_git_index_for_steps_that_list_files(tmp_path, export_area, capsys):
+    clone, head, _ = scenario(tmp_path, pr_files={"tools/build_catalog.py": LS_FILES_SCRIPT})
     before = snapshot(clone)
     code, out = reproof_run(clone, head, capsys)
     assert code == 0, out
@@ -312,16 +302,28 @@ def test_the_export_has_a_git_index_for_tests_that_list_files(tmp_path, export_a
     assert list(export_area.iterdir()) == []
 
 
-def test_failing_pytest_exits_nonzero_and_the_other_steps_still_run(tmp_path, export_area, capsys):
+def test_the_export_is_the_merged_tree(tmp_path, export_area, capsys):
+    # MAIN_ONLY.txt is on main only; the script asserts it is in the export.
+    clone, head, _ = scenario(tmp_path, pr_files={"tools/build_catalog.py": MERGED_SCRIPT})
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 0, out
+    assert "PASS  build_catalog" in out
+    assert list(export_area.iterdir()) == []
+
+
+def test_a_failing_step_exits_nonzero_and_the_later_steps_still_run(
+    tmp_path, export_area, monkeypatch, capsys
+):
+    stub_claude(monkeypatch, (0, "ok\n", ""))
     clone, head, _ = scenario(
-        tmp_path, pr_files={"tests/test_fail.py": "def test_fail():\n    assert False\n"}
+        tmp_path,
+        pr_files={"tools/build_catalog.py": "raise SystemExit(3)\n", **OWNER_QUEUE_FILE},
     )
     code, out = reproof_run(clone, head, capsys)
     assert code == 1
     assert "RESULT: NOT GREEN" in out
-    assert "FAIL  pytest" in out
-    assert "PASS  build_catalog" in out
-    assert "PASS  catalog diff" in out
+    assert "FAIL  build_catalog" in out
+    assert "PASS  plugin test" in out
     assert list(export_area.iterdir()) == []
 
 
@@ -331,7 +333,6 @@ def test_catalog_drift_exits_nonzero(tmp_path, export_area, capsys):
     )
     code, out = reproof_run(clone, head, capsys)
     assert code == 1
-    assert "PASS  pytest" in out
     assert "PASS  build_catalog" in out
     assert "FAIL  catalog diff" in out
     assert "+other" in out
@@ -355,7 +356,7 @@ def test_merge_conflict_exits_nonzero_before_the_export(tmp_path, export_area, c
     assert code == 1
     assert "FAIL  merge" in out
     assert "merge conflict" in out
-    assert "pytest" not in out.split("== summary")[1]
+    assert "build_catalog" not in out.split("== summary")[1]
     assert list(export_area.iterdir()) == []
 
 
@@ -642,7 +643,7 @@ def test_the_lock_is_released_when_a_step_times_out(tmp_path, export_area, lock_
     real = reproof.run
 
     def fake(cmd, cwd=None, timeout=reproof.TIMEOUT):
-        if cmd[1:3] == ["-m", "pytest"]:
+        if cmd[1:2] == ["tools/build_catalog.py"]:
             return 124, "", "timed out after 3600s"
         return real(cmd, cwd, timeout)
 
