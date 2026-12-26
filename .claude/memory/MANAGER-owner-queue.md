@@ -34,30 +34,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:20 UTC, by session f683b4d2-b902-4b82-ba8d-3d6b7feb7e67, named
-**tools-owner-queue-manager**. **Prepared** for a
-reset or a clear, at about 290K tokens; no background command runs. Compacts since the last clear: 0.
+2026-12-26, 14:32 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+**tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
-planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
+planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
 **Role in the mod:** held, given by the planner's sent start line (issues/443
-issuecomment-8093493573).
-Sizes: 108 lines, about 5800 bytes (budget 300 / 18,000).
+issuecomment-8095256268).
 
-`main` and both checkouts stand at `d899988` (PR #480, the lane rules, which this session
-has read); CI on that commit is green. PR #483 was pulled at about 13:28 UTC.
+`main` stands at `7309444` (PR #492, by the docs manager); both checkouts stood at `d899988`
+at 14:23 UTC.
 
 ### Next
 
 The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
-1. **#443, the live check of part two** (PR #483 is merged): at the next reset by the
-   planner, a manager whose process started after 13:28 UTC
-   today has its role. Next action
-   then: post it on #443 and close the ticket.
-2. **#343, PR #491** at `7593c04` (447 lines, so one review pass; CI passes there, read at
-   14:20 UTC). Next action: the code review at high effort, hygiene, `tools/reproof.py`,
-   then Ben's merge word by button. The merge does not wait for the rename probe.
-3. **After that merge:** one line to the general manager, which alone pulls and sweeps
+1. **#343, PR #491:** the review at `7593c04` found one blocking point, F1 (pull/491
+   issuecomment-8095308213). The builder has it and answers once. Next action: a fresh
+   reviewer re-checks F1 only, at the new head; hygiene and `tools/reproof.py` again; then
+   Ben's merge word by button. The merge does not wait for the rename probe. After the
+   merge, one ticket (`Tier: unset`) for the advisories worth later work: F2 and F3.
+2. **#443:** the live check of the role passed and is posted. Open for one line: a
+   `Session:` line re-keyed at a reset with an open queue entry. Look at the next reset,
+   then close.
+3. **After #491's merge:** one line to the general manager, which alone pulls and sweeps
    (`references/lanes.md`); then this manager closes out its own builder, but
    only once the probe under Waiting has run: its script lies in that builder's folder.
 4. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
@@ -74,8 +73,7 @@ The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 ### Waiting
 
 - On Ben: the Action "Run the rename probe for the queue command (#343)", `Session:`
-  f683b4d2-b902-4b82-ba8d-3d6b7feb7e67. Sent to the general manager for the queue at about
-  14:21 UTC; look that it stands there. When it is ticked: read `rename-probe.txt` beside
+  8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, in the queue, looked at 14:32 UTC. When it is ticked: read `rename-probe.txt` beside
   the script, post it on #343, and ask the planner whether a retry is needed (issues/343
   issuecomment-8095175952).
 - On the planner: the order of item 7; a tier for #485 (the general manager's files).
@@ -84,8 +82,8 @@ The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
 - **`t343-answer-guards`**, #343, medium, session
   d712c664-4c69-433b-afcf-3588547d7047, branch `worktree-t343-answer-guards`, base
-  `d899988`, `venv: no`, not heavy, no profile. PR #491. It has ended its
-  turn and waits. It alone writes `register.tsx`.
+  `d899988`, `venv: no`, not heavy, no profile. PR #491. It has the review
+  and answers F1. It alone writes `register.tsx`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
