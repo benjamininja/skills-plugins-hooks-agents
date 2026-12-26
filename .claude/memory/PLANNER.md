@@ -25,9 +25,9 @@ Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
 
 ### Next
 
-1. **PR #513, `human-led` in place of `owner-led`** (#366, version 0.9.33, after PR #509): the general manager starts its one
-   document review, the dynasty planner reads its workflow line, then Ben's word there. It closes #366. Findings are answered
-   here. PR #506 is merged (`e3e33fa`), and both planners have their line on it.
+1. **PR #513, `human-led` in place of `owner-led`** (#366, version 0.9.33): the document review is answered at
+   `e978ece` (pull/513 issuecomment-8098436200); it also lets a fresh builder start while the card is in In Review. Left: the
+   dynasty planner's word on the workflow line, then Ben's word in the general manager's chat. It closes #366. PR #506 is merged (`e3e33fa`), and both planners have their line on it.
    **The docs manager is on the clean-up of #487:** the lane labels are on all 68 open tickets; next the six cards in Ready,
    `held` by the checked list, the colors, `human-led`, and #508 with the change to `docs/work-standard.md`
    (issues/487 issuecomment-8098300810). From then on the planner keeps Ready.
@@ -44,8 +44,8 @@ Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
    the wind-down took, who was asked twice, what was lost.
 6. **#430** (human-led): the hold is lifted; plan it with Ben. **#401's second PR** (each session writes its own queue
    entries) is free to plan.
-7. **#191** (high): the plan stands in its body, six steps. Step 1 is #507, PR #509, before its merge word. The review's two
-   points are settled and in the body (issuecomment-8098170864). **After the merge the planner writes Ben's steps for step 2**
+7. **#191** (high): the plan stands in its body, six steps. Step 1 is done (PR #509, `5809699`). The review's two
+   points are settled and in the body (issuecomment-8098170864). **Now the planner writes Ben's steps for step 2**
    (the App, its key, the throwaway repository; the check that `hosts.yml` keeps its user is one) and runs the trial. Then the
    briefs of step 3.
 8. **#456, the inbox** (human-led): nothing before the count of 2027-01-04.
@@ -59,7 +59,7 @@ Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
 
 - **The git hook's file, one writer at a time** (#295 issuecomment-7257522316): #464 and #461 are merged. Next
   #295 (high, to be planned again; design: issuecomment-7257949311; one harmless call refused: issuecomment-8095171406), #200 (held, behind #295), #213, #215.
-- **The mod's file, one writer at a time:** the order is in the body of #407. #234 is on it now (PR #510), then #350, #185, #344,
+- **The mod's file, one writer at a time:** the order is in the body of #407. #234 is on it now (PR #510, a fresh builder, with items 1 to 3 of #512), then #350, #185, #344,
   #347; #226 last.
 - **#400** closes when a builder past 300,000 tokens got its alarm after PR #469's merge. Its one gap, a manager that a
   planner starts in a new session, was #496 (PR #505, merged): look whether it is live before the next such start.
@@ -77,10 +77,10 @@ Sizes: this block 174 lines / 13679 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** the four lines of Next, 9. In the managers' chats, soon: the merge words for PR #509, #513 and #510.
-- **On the general manager:** PR #509 (#507) and PR #513.
+- **On Ben:** the four lines of Next, 9. In the managers' chats, soon: the merge words for PR #513 and #510.
+- **On the general manager:** PR #513.
 - **On the dynasty planner:** its word on the workflow line of PR #513.
-- **On the queue manager:** PR #510 (#234); the wording question is answered (issues/234 issuecomment-8098022245). #443 stays open
+- **On the queue manager:** PR #510 (#234): Ben asked for one rare case first (issues/234 issuecomment-8098405929); it closes #512. #443 stays open
   for one line, a `Session:` line re-keyed at a reset.
 - **Running in the background of this chat:** nothing. No subagent.
 
