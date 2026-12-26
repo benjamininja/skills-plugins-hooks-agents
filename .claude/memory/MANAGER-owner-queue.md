@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:50 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+2026-12-26, 14:51 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
 **tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
@@ -62,10 +62,7 @@ The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-6. **#202 and #147:** in a quiet moment, look whether each still happens (a second
-   project's group drawn; a typed comment written before Submit). What does not happen any
-   more closes with that finding.
-7. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
+6. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
    on #405 stands (issues/262 issuecomment-8041200108).
 
 ### Waiting
@@ -115,6 +112,8 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, this manager, on the planner's order: #202 and #147 no longer happen and are
+  closed, each with its finding.
 - 2026-12-26, the planner: no retry in the queue command. A session that meets a refused
   rename puts one line on #494; the second one builds it (issues/343
   issuecomment-8095607580).
