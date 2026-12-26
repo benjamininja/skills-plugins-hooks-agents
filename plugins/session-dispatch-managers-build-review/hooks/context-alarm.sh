@@ -204,11 +204,9 @@ session_kind() {
   [[ -n "$data" ]] || return 1
   # One grep finds the lines that hold a marker (the first 20 of them); a line
   # is judged with each marker it holds. A grep that is missing or fails finds
-  # no role. -b puts each line's byte offset in front of it; a line that starts
-  # past HEAD_BYTES is not part of the head.
+  # no role. It reads the first HEAD_BYTES bytes only (head -c); a line the edge
+  # cuts is judged on the part that stands in the head.
   while IFS= read -r line; do
-    (( ${line%%:*} < HEAD_BYTES )) || break
-    line=${line#*:}
     for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
       [[ $line == *"$marker"* ]] || continue
       if role_line "$line" "$marker"; then
@@ -216,7 +214,7 @@ session_kind() {
         return 0
       fi
     done
-  done < <(grep -a -b -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER" -- "$TRANSCRIPT")
+  done < <(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER")
   if [[ $data == *'"agentSetting":"'"$BUILDER_AGENT"'"'* ]]; then
     KIND=builder
     return 0
@@ -267,9 +265,9 @@ read_size() {
 if [[ "$EVENT" == "SessionStart" ]]; then
   session_kind || exit 0
   if [[ "$KIND" == "builder" ]]; then
-    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win. Then save, tell your manager and end the turn (session-rules, A builder'"'"'s state)."}}'
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win. Then save, tell your manager and end the turn (session-rules, A builder'"'"'s state; read its references/builder.md first)."}}'
   else
-    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. If the owner did not ask for this compact it is a fault: save at once, note it in Saved and hand over for the clear (session-rules, A role session'"'"'s clear boundary)."}}'
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. If the owner did not ask for this compact it is a fault: save at once, note it in Saved and hand over for the clear (session-rules, A role session'"'"'s clear boundary; read its references/save.md first)."}}'
   fi
   exit 0
 fi
@@ -368,11 +366,11 @@ else
   HAS="it has not compacted since its last clear"
   (( COMPACTED )) && HAS="it has compacted since its last clear"
   if (( SIZE >= LATE )); then
-    TEXT="$P past $LATE, the size its clear should come before, and $HAS. Take no new work, and hand over now as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
+    TEXT="$P past $LATE, the size its clear should come before, and $HAS. Take no new work, and hand over now as session-rules says (A role session's clear boundary; read its references/save.md first). If the hand-over is already done, say so in one line."
   elif [[ "$LEVEL" == firm ]]; then
-    TEXT="$P past the firm limit of $FIRM, and $HAS. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
+    TEXT="$P past the firm limit of $FIRM, and $HAS. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary; read its references/save.md first). If the hand-over is already done, say so in one line."
   else
-    TEXT="$P past the limit of $LIMIT in session-rules, and $HAS. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
+    TEXT="$P past the limit of $LIMIT in session-rules, and $HAS. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary; read its references/save.md first): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
   fi
 fi
 
