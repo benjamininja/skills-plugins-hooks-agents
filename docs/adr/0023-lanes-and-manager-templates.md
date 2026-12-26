@@ -1,11 +1,12 @@
 # ADR-0023: Lanes: more than one builder manager in a project
 
 - Status: accepted (the owner, 2026-12-23: the design of the lanes on #398, the
-  plan of the shared text on #401)
+  plan of the shared text on #401), revised (Revision 1, 2026-12-26: a project
+  with no general manager)
 - Date: 2026-12-23, written down on 2026-12-26
 - Scope: `session-rules` (`references/lanes.md`, `references/merge.md`),
   `session-dispatch`, the planner, manager and project rules templates
-- Tickets: tools #398, #401, #407; it closes #232
+- Tickets: tools #398, #401, #407; it closes #232; Revision 1: #487
 
 ## Context
 
@@ -84,3 +85,19 @@ Two things were measured first (#401, 2026-12-23):
   repository's rules file.
 - Each project's planner writes its own lane table. This repository's table
   comes with this record.
+
+## Revision 1 (2026-12-26): a project with no general manager
+
+Where it differs from the text above, this section is current.
+
+- **The owner may also end the general lane.** Two of the three projects go
+  over to named managers with no general one (#487
+  issuecomment-8095511320). The lane table then gives the general lane's files
+  and its shared steps to other rows. This repository keeps its general
+  manager.
+- **What no row covers** goes to the docs manager first, by the owner's button
+  (#487 issuecomment-8096013073). It proposes a lane, with the text for it if
+  it is new. The planner decides, and a new lane also needs the owner's yes.
+  Where there is no docs manager the planner does all of it.
+- **Unchanged:** one role text for every manager, one owning lane for each file
+  that a row names, and the wait before a merge.

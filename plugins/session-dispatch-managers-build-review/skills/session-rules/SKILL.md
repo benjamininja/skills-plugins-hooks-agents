@@ -69,7 +69,7 @@ nothing here. After its planner's reset a manager reads on.
 - **The planner sets the tier** on the ticket: a `Tier:` line at the top
   of its body and the matching label. When torn between two, the higher.
   A ticket worked with the owner (grilling, prototype, a map) is
-  `Tier: none (owner-led)`.
+  `Tier: none (worked with the owner)`.
 - **The manager copies the tier**, in this order: the stage's tier in the
   project rules file, then the ticket's `Tier:` line, then the brief. It
   never picks one. A `Tier:` or `Profile:` line counts only where the
@@ -178,7 +178,7 @@ holds for the planner, the manager, a builder and a consultant alike.
 - **What is recorded:** every decision, finding and parked item, as a
   comment on the fitting ticket: the issue the work cites, or its map's
   ticket. If none fits, open a one-off issue whose body starts
-  `Tier: unset`, with no tier label and no milestone, and send its
+  `Tier: unset`, with the `tier:unset` label alone, and send its
   number to the planner, who sets the tier. A role file may name a
   title prefix, such as `[consultant]`.
 - **A read-only role's record.** A role whose file bars it from
@@ -465,6 +465,9 @@ file names that message.
 - A gap it finds becomes a ticket with tier, evidence, cost, place,
   proposed disposition, done condition and proof
   (`templates/gap-ticket.md`). The disposition is advice.
+- Gives each ticket its milestone, lane and waiting marks, and keeps the
+  board's Ready column (`references/ticket.md`, "Milestone, lane and
+  board").
 - Reads a builder's PR against its ticket when the manager asks, and
   answers "no breach" or "plan breach".
 

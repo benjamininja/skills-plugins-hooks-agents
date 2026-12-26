@@ -9,12 +9,16 @@ The decision is ADR-0023 of the central repository.
 
 **A quiet project has a planner and one general manager.** Another
 manager is opened for a reason, on the owner's button, and folds back
-into the general one when the reason is gone.
+into the general one when the reason is gone. **The owner may also end the
+general lane** (tools #487). The lane table then gives its files and shared
+steps to other rows, and "the general manager" below means the one a row
+names for it. What no row covers, the docs manager reads first and proposes
+a lane for, with its text if it is new. The planner decides, and does it all
+where there is no docs manager.
 
 - **A lane** is a set of files and tickets that one manager holds. The
   lane's label, `lane:<name>`, decides who takes a ticket.
-- **A lane template** is one row of the table below: a kind of lane
-  this system has met.
+- **A lane template** is one row of the table below.
 - **There is one manager role.** Every lane runs on the same role text.
   Only the row in the lane table differs, so a new lane needs no new
   role file, skill or reviewer.
@@ -23,7 +27,7 @@ into the general one when the reason is gone.
 
 | Template | Owns | What usually blocks it | How it proves work | Folds back |
 |---|---|---|---|---|
-| **general** | every file and label no other lane holds, `CLAUDE.md` included | the owner's go or merge word | the project's Green list | never |
+| **general** | every file and label no other lane holds, `CLAUDE.md` included | the owner's go or merge word | the project's Green list | only by the owner's button |
 | **app** | the app's folders and their tests | one browser or UI run at a time; two tickets in one file | the logic tests and the browser suite | nothing ready and nothing running |
 | **docs** | `docs/` without the decision records, and the READMEs | a page that waits for an app or data decision | the document checks, links, and the owner's read | after its heavy lift; the same test as app |
 | **etl** | notebooks, scripts, migrations, the data registries | one order for migrations; a script that many tickets share | the tests with a database, and a check of the counts | the same test as app |
@@ -44,7 +48,6 @@ manager.
 | Tickets share one file | one builder at a time | no |
 | Only one full test run fits on the machine | a faster proof | no |
 | Migrations reach the live database at a merge | one order across all lanes, held by one named manager | no |
-| Ready tickets wait for a date | nothing; the date | no |
 | No ticket has a brief | the planner writes briefs | no |
 | A manager's context fills | a clear; a manager only if it still fills within one wave | rarely |
 | Work waits for the owner's go or merge word | fewer asks; each manager is one more chat for the owner | no, it adds to it |
@@ -70,10 +73,9 @@ the planner shows:
 3. the memory available on the machine, against a floor of **7 GB**. In
    PowerShell:
    `(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB`
-   prints it in GB. Below the floor the question is not asked. The
-   floor is a first setting, until tools #379 has measured it;
-4. the cost: a manager has about 85,000 to 95,000 tokens in context at
-   its first reply, and pays a start-up again at every clear.
+   prints it in GB. Below the floor the question is not asked;
+4. the cost: a manager's start-up, about 85,000 to 95,000 tokens, at
+   every clear.
 
 On the owner's yes, in this order:
 
@@ -96,8 +98,8 @@ line adds "for the lane `<name>` only" and names its own state branch.
 
 **Tickets**
 
-- The planner sets the lane label with the tier. A ticket with no lane
-  label belongs to the general lane.
+- The planner sets the lane label with the tier, `lane:general` included.
+  A ticket with no lane label goes to the planner, and is not dispatched.
 - A manager dispatches, re-proves, merges and closes out only tickets
   with its own label. It leaves another manager's builders, branches
   and PRs alone.
@@ -160,8 +162,7 @@ commit its re-proof ran against:
 - if none is, the Green holds.
 
 This leaves the merged tree untested when no file meets, so such a
-project keeps an open ticket for CI. The read ends when CI runs on each
-push to its main branch.
+project keeps an open ticket for CI. The read ends when CI runs there.
 
 ## Folding a lane back
 
@@ -174,8 +175,8 @@ build lane is asked about when its parent ticket closes.
 lane's manager runs per wave, only the session ends: the row, the label
 and the state branch stay, and the next wave needs no new opening.
 
-On the owner's yes to end the lane, so that no **orphaned resource** (a label, branch,
-worktree or session that nobody holds) is left:
+On the owner's yes to end the lane, so that no label, branch,
+worktree or session is left that nobody holds:
 
 1. The manager pushes its state a last time. It has no builder alive or
    parked, no open PR and no open queue entry.
@@ -187,8 +188,3 @@ worktree or session that nobody holds) is left:
    them to the general manager in that manager's own chat.
 6. The planner takes the row out of the lane table in its next text PR,
    and archives the session on the owner's yes.
-
-## What the owner sees
-
-The planner keeps **one board** in its state file: per lane, what is in
-flight, what is next and what is held, with the reason.

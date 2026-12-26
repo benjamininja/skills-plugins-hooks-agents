@@ -56,8 +56,9 @@ the example settings files deny it.
    no SQL tool, for the planner and the manager (tools ADR-0019). Copy
    `PROJECT-RULES.md`, `NEEDS-OWNER.md`,
    `PLANNER.md` and `MANAGER.md` to `.claude/memory/`. Add
-   `.claude/memory/NEEDS-OWNER.md` to the project's `.gitignore`: the
-   queue is never committed. Fill in
+   `.claude/memory/NEEDS-OWNER.md` and `.claude/memory/NEEDS-OWNER.md.*.tmp`
+   to the project's `.gitignore`: neither the queue nor the copy that a
+   stopped write leaves is ever committed. Fill in
    `PROJECT-RULES.md`: the project's list of proofs ("Green"), its own
    "Never" lines, its stages.
 4. Write the builders' and the managers' settings files, starting from

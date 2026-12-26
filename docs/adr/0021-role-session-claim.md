@@ -67,7 +67,8 @@ failed re-key was a toast the session never read).
 - A role session is tracked from its start line in the desktop app, with no
   new step for the owner.
 - The match is loose by design: any first prompt of the start line's shape
-  claims the role. A message that only quotes a start line does not.
+  claims the role, a quoted start line at its very beginning too. A message
+  that quotes one further on does not.
 - A cleared session restarts only when the owner types its start line. A
   restart by the mod is a ticket of its own, with the routes that are left.
 
