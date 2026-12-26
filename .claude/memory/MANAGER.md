@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:22 UTC, by session
+2026-12-26, 17:37 UTC, by session
 fd6e3b53-e9bf-464e-840e-82b383a5de20, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work,
 not prepared. Compacts since the last clear: 0.
@@ -20,7 +20,7 @@ tickets under Next and the running builders were read live.
 
 Sizes of this block: 177 lines and about 10,300 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `5809699` (PR #509), and its test run is green. The
+`origin/main` and both checkouts are at `14ca22c` (PR #513). The
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -35,25 +35,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #513** (#366, session-rules 0.9.33): **Ben gave the merge word by button here on 2026-12-26, at
-   `e978ece`.** The notices to the two lane managers, both planners and dff-builder-manager are sent. The
-   merge waits for a green test run on `main`'s newest commit (PRs #510 and #514 merged just before it).
-   Then the pull of both checkouts (it brings in #510's owner-queue mod and #514 too), a line with both
-   heads to the same five, the closeout of the worktree `human-led`. It closes #366.
-2. **PR #516** (#511, low, builder t511-hook-snippet): **Ben gave the merge word by button here on
-   2026-12-26, at `1c5d37c`,** Green, no finding (pull/516 issuecomment-8099022900). It merges after #513,
-   when `main` is green again; then the pull and the closeout.
+1. **PR #516** (#511, low, builder t511-hook-snippet): **Ben gave the merge word by button here on
+   2026-12-26, at `1c5d37c`,** Green, no finding (pull/516 issuecomment-8099022900). It merges when
+   the test run of `main` at `14ca22c` is green; then the pull, a line to the two lane managers, the planner
+   and dff-builder-manager, the closeout with `claude rm`, and the branch sweep.
    **After it, the next dispatch** waits for the planner to put a card in Ready on board 4, or for Ben's
    go. First candidate: #447 (low, has a brief, still in Backlog). The start check is new since PR #506:
    read "Before a dispatch" of `session-dispatch` before the next one.
-3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+2. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-4. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+3. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
-5. **#400** closes when a builder past 300K has got its text: the fix is live since
+4. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469.
-6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+5. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -61,8 +57,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: one Action in the queue, "#191: make the trial repository, the App and its key", the planner's,
   with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
-- On the owner-queue manager: nothing. Its PR #510 is its own to merge; it sends a line before and after.
-- On the docs manager: nothing. Its PR #514 is its own to merge, the same way.
+- On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged and pulled, and
+  each closes out its own worktree (`t234-notes-heard`, `docs-508`).
 - The text of #363 is live with PR #490: the review runs through one
   Agent call, and a reviewer reads the ticket's body. The ticket is still open.
 
@@ -72,8 +68,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   `5809699` on Ben's go here, so outside the trial's count. PR #516, Green, with Ben's word.
 
 It is on `worktree-t511-hook-snippet`. No reviewer is running. The last sweep was after PR #509: none
-loose. The worktree `human-led` is the planner's, of PR #513; `t234-notes-heard` is the owner-queue
-lane's.
+loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
@@ -93,7 +88,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id a63a7fcd-2e8f-449e-aae4-2c552c97e409
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 5776fafa-db1f-4d17-b500-8151905bb604
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id f43df3d6-b44c-40d0-acfa-ba7efc642a34
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -117,6 +112,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #513 merged at `14ca22c`, on Ben's word by button here (pull/513
+  issuecomment-8099160680), its worktree closed out; #366 is closed.
 - 2026-12-26: the go for #511, "Start #511", in this chat (issues/511 issuecomment-8098820167).
 - 2026-12-26: PR #509 merged at `5809699`, on Ben's word by button here (pull/509
   issuecomment-8098408163), t507 closed out. Step 2 of #191 is next, by Ben's hand, on the planner's
