@@ -1566,6 +1566,23 @@ def test_remote_two_prs_sharing_a_head_by_two_logins_leaves_the_branch_out(proj,
         assert on_origin(proj, "feat-a")
 
 
+@pytest.mark.parametrize("extra", [{"state": "MERGED", "baseRefName": "release"},
+                                   {"state": "CLOSED"}], ids=["other-base", "closed"])
+def test_remote_other_logins_pr_of_the_name_in_another_base_or_closed_leaves_it_out(
+        proj, capsys, extra):
+    merged_loose(proj, "feat-a", 25)
+    mine = proj.prs
+    proj.set_prs([dict(x) for x in mine]
+                 + [{"number": 21, "headRefName": "feat-a", "headRefOid": "1" * 40,
+                     "author": {"login": "someone-else"}, **extra}])
+    push(proj, "feat-a")
+    for flag in ([], ["--apply"]):
+        code, out = run_closeout(capsys, proj.main, "--branches", *flag)
+        assert "remote branch feat-a" not in out.replace("count of", ""), out
+        assert OTHER_LINE + "1" in out and "someone-else" not in out
+        assert on_origin(proj, "feat-a")
+
+
 def test_remote_unreadable_login_leaves_the_branch_out(proj, capsys, monkeypatch):
     merged_loose(proj, "feat-a", 21)
     push(proj, "feat-a")

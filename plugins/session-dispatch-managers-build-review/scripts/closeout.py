@@ -43,7 +43,7 @@ Branches on origin, read live with `git ls-remote --heads origin`, get the same
 verdicts and their own count line, "count of remote branches". With --apply one is
 deleted, by `git push origin --delete <name>`, one line each, only when all hold:
 its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
-that only sits on the remote main branch is kept); every merged PR with its name or
+that only sits on the remote main branch is kept); every PR with its name or
 its tip as head was opened by the login gh is signed in as (a branch of another login
 is left out and counted on one line, with no name; a login or author that cannot be
 read leaves it out and the run exits 1); it has no open PR and is not the
@@ -988,11 +988,12 @@ def signed_in_login():
 
 
 def author_verdict(project, branch, tip, login):
-    """OWN, OTHER or UNREAD: whose branch it is. OWN only when every merged PR with this
-    branch's name as its head, or with this tip as its head, was opened by login."""
+    """OWN, OTHER or UNREAD: whose branch it is. OWN only when every PR (merged into the
+    main branch, merged into another base, or closed) with this branch's name as its
+    head, or with this tip as its head, was opened by login."""
     if login is None:
         return "UNREAD"
-    found = [p for p in project.prs or []
+    found = [p for p in (project.prs or []) + project.other_base + project.closed_prs
              if p.get("headRefName") == branch or p.get("headRefOid") == tip]
     if not found:
         return "UNREAD"
@@ -1009,7 +1010,7 @@ def author_verdict(project, branch, tip, login):
 def remote_mode(project, apply):
     """The origin half of --branches. A branch on origin goes only when all hold: its
     tip is the head of a PR merged into the main branch, or an ancestor of one; every
-    merged PR with its name or its tip as head was opened by the login gh is signed in
+    PR with its name or its tip as head was opened by the login gh is signed in
     as (another login's leaves it out; an unread login or author leaves it out and the
     run exits 1); it has no open PR; it is not the main branch and does not start with state/;
     no worktree holds a branch of its name; every read gave a clear answer. One push
