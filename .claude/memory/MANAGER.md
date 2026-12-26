@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 13:30 UTC, by session
+2026-12-26, about 13:35 UTC, by session
 84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
 for a clear,** at the 300K alarm. Compacts since the last clear: 0.
@@ -20,11 +20,16 @@ PRs, the running builders and `main` were read on GitHub.
 
 Sizes of this block: 146 lines and about 7,700 bytes (budget 300 / 18,000).
 
-`origin/main`, the main checkout and the live clone are at `dead05c` (PR #476).
-CI on `main` was running there: read it before the next merge. The hand-over is recorded (issues/228
+`origin/main` is at `129c7e4` (PR #483, merged by tools-owner-queue-manager, who
+pulls both checkouts and sends the new head: no merge or pull before that). CI on
+`main` was running there. The hand-over is recorded (issues/228
 issuecomment-7017901725).
 
 ### Next
+
+**A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
+the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
+the queue file, the pulls and every other ticket.
 
 **The owner-queue lane is another manager's** (#407): every ticket labelled
 `lane:owner-queue` belongs to **tools-owner-queue-manager**, and this manager
@@ -44,9 +49,8 @@ rule text comes with #401).
    there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
    the new head (how: issuecomment-8094114388), and Ben's word; the question tells him
    in general words that the hook now refuses more.
-3. **The Tools board (#357)** is written and read back (issues/357
-   issuecomment-8093728887). Left: a look at whether the Focus view has its columns by
-   Status, and the planner's Status for #482.
+3. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
+   issues/357 issuecomment-8093728887.
 4. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
    waits for the planner's plan.
 5. **#400** closes when a builder past 300K has got its text: the fix is live since
@@ -58,10 +62,7 @@ rule text comes with #401).
 
 ### Waiting
 
-- On Ben, in the queue: "Start the threat-model reminder twice by hand (#203)",
-  `Session:` 84da061b-4e05-41b7-877c-4a660a0b221f. His first run passed (run
-  51951567652) and opened #482; the second is still to come and must open nothing.
-  Then post both on #203 and close it.
+- On Ben: nothing; the queue is empty.
 - On the planner's text PRs, each read as not merged on 2026-12-25:
   - ADR-0020 line 206 still says that the closeout script never deletes a remote
     ref (F5 of PR #424's review);
@@ -93,6 +94,8 @@ is another one, and a clear renews it.
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`
+- tools-docs-manager (the docs lane, #487):
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -116,6 +119,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: #203 closed, both runs proven (issues/203 issuecomment-8094200797).
 - 2026-12-26: PR #476 merged at `dead05c`, on Ben's word by button here
   (pull/476 issuecomment-8094079595).
 - 2026-12-26: PR #478 merged at `33146f1`, on Ben's word by button here
