@@ -10,37 +10,39 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, 17:56 UTC, the prep at 300K.
+Last state-back: 2026-12-26, 18:01 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, 17:56 UTC, by session 1dee2b67-fa34-4d71-963f-dc8637719878 (app id
+2026-12-26, 18:01 UTC, by session 1dee2b67-fa34-4d71-963f-dc8637719878 (app id
 `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear during the
-day. Compacts since the last clear: 0. **Managers:** all three are at work; none was reset by this session, and none had
-said that it is prepared. Look at their state files.
-Sizes: this block 179 lines / 14352 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
+day. Compacts since the last clear: 0. **Managers:** the general manager was
+reset at 18:00 UTC. The docs manager is prepared at `d2537f9` and is reset only when it says that the review of PR #522 has
+ended. The owner-queue manager is at work.
+Sizes: this block 181 lines / 14674 bytes (budget 300 / 18,000); the read list about 46,700 bytes with it (preferences, `CLAUDE.md`, the
 project rules whole, this block; the queue file is outside).
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC. At this save the open PRs, the cards of the tickets under Next
 and the label `waits:planner` were read live.
 
 ### Next
 
-1. **#191, step 2** (high): **Ben's steps are written and given to him** (issues/191 issuecomment-8098605091), as an Action in
-   the Tools queue. He makes the repository `builder-token-trial` and its rule too: the sessions' login can't
-   (403, by #204). When he says that they are done: the trial by that comment's table, lines 1 to 7, with the script's own
-   `main(argv, deps)` and a list of projects of its own, so his list stays alone. Then he merges the second trial pull request.
-   Then step 3's briefs.
+1. **#191, step 2** (high): Ben is at his steps (the Action in the Tools queue; what is done and what is left:
+   issues/191, the planner's last comment of 2026-12-26). He pressed Bring to chat on it, so the entry ends with the button
+   that the mod asks for. When he says that the rest is done: read the rule of the trial repository (it has to hold `update`),
+   then the trial by the table of issuecomment-8098605091, lines 1 to 7, with the script's own `main(argv, deps)` and a list
+   of projects of its own. Then he merges the second trial pull request. Then step 3's briefs.
 2. **#295** (high): the brief is the body, with Ben's go in both chats (issuecomment-8099306492, issuecomment-8099397026). The builder's
    whole list of 92 inputs is the last part of section P (issuecomment-8099531583), so the general manager can start it.
    **Left for the planner:** when its builder is green, the count at the PR's head against `main`, over the real calls in the
    transcripts: fewer than 20 newly refused, and the hook's time not up by more than a tenth. It runs in parts side by side.
    Post counts only. Read the private note on PR 384 before any public text.
-3. **PR #521,** the planner's text PR (a kind at filing, the builders' push form, tickets with detail in an advisory): it waits for
-   the document review and Ben's merge word. Its worktree is on the branch `docs/kind-push-advisory`.
-4. **#382** (medium): its builder is at work since about 17:50 UTC, under the docs manager. When its PR is green the planner
-   reads it against `main`: each version and each carried-over rule once.
+3. **PR #521,** the planner's text PR (a kind at filing, the builders' push form, tickets with detail in an advisory): **the review has
+   three advisories for the planner to answer first** (pull/521 issuecomment-8099537518), then Ben's merge word. Its worktree is on the branch `docs/kind-push-advisory`.
+4. **#382** (medium): PR #522 is open and **waits for the planner's read** against `main`: each version and each carried-over
+   rule once (pull/522 issuecomment-8099612295). **#487:** Ben answered the seven ticket talks; six items are the planner's
+   (issues/487 issuecomment-8099370618).
 5. **#477** (low now): the brief is the body, in Ready for the general lane. After its merge and the pull, count one day's cut starts
    again and post the number there.
 6. **#472, the map:** left are which sessions have to be open, and whether a full machine slows the
