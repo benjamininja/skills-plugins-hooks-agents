@@ -43,7 +43,10 @@ Branches on origin, read live with `git ls-remote --heads origin`, get the same
 verdicts and their own count line, "count of remote branches". With --apply one is
 deleted, by `git push origin --delete <name>`, one line each, only when all hold:
 its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
-that only sits on the remote main branch is kept); it has no open PR and is not the
+that only sits on the remote main branch is kept); every PR with its name or
+its tip as head was opened by the login gh is signed in as (a branch of another login
+is left out and counted on one line, with no name; a login or author that cannot be
+read leaves it out and the run exits 1); it has no open PR and is not the
 base of one; it is not the
 main branch and does not start with `state/`; no worktree holds a branch of the
 same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
@@ -360,7 +363,7 @@ class Project:
             self.pr_note = "gh not found"
             return
         code, out, err = run([exe, "pr", "list", "--state", "all", "--limit", str(PR_LIMIT),
-                              "--json", "number,headRefName,headRefOid,state,baseRefName"],
+                              "--json", "number,headRefName,headRefOid,state,baseRefName,author"],
                              self.main)
         if code != 0:
             self.pr_note = "gh failed: " + (err.strip().splitlines() or ["exit %d" % code])[-1]
@@ -975,11 +978,43 @@ def worktree_branches(project):
     return {w["branch"] for w in parse_worktrees(out) if w["branch"]} if code == 0 else None
 
 
+def signed_in_login():
+    """The login gh is signed in as, or None when it cannot be read."""
+    exe = shutil.which("gh")
+    if exe is None:
+        return None
+    code, out, _ = run([exe, "api", "user", "--jq", ".login"], None)
+    return out.strip() or None if code == 0 else None
+
+
+def author_verdict(project, branch, tip, login):
+    """OWN, OTHER or UNREAD: whose branch it is. OWN only when every PR (merged into the
+    main branch, merged into another base, or closed) with this branch's name as its
+    head, or with this tip as its head, was opened by login."""
+    if login is None:
+        return "UNREAD"
+    found = [p for p in (project.prs or []) + project.other_base + project.closed_prs
+             if p.get("headRefName") == branch or p.get("headRefOid") == tip]
+    if not found:
+        return "UNREAD"
+    authors = []
+    for p in found:
+        a = p.get("author")
+        name = a.get("login") if isinstance(a, dict) else None
+        authors.append(name if isinstance(name, str) and name else None)
+    if any(x is not None and x != login for x in authors):
+        return "OTHER"
+    return "UNREAD" if None in authors else "OWN"
+
+
 def remote_mode(project, apply):
     """The origin half of --branches. A branch on origin goes only when all hold: its
-    tip is the head of a PR merged into the main branch, or an ancestor of one; it has
-    no open PR; it is not the main branch and does not start with state/; no worktree
-    holds a branch of its name; every read gave a clear answer. One push --delete each.
+    tip is the head of a PR merged into the main branch, or an ancestor of one; every
+    PR with its name or its tip as head was opened by the login gh is signed in
+    as (another login's leaves it out; an unread login or author leaves it out and the
+    run exits 1); it has no open PR; it is not the main branch and does not start with state/;
+    no worktree holds a branch of its name; every read gave a clear answer. One push
+    --delete each.
     """
     names, err = remote_branches(project)
     if names is None:
@@ -988,6 +1023,7 @@ def remote_mode(project, apply):
     held = worktree_branches(project)
     counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
     todo, code = [], 0
+    login, others = False, 0  # False: the login is not read yet
     unread = held is None
     if unread:
         print("note: git worktree list failed: no remote branch is deleted")
@@ -1006,6 +1042,17 @@ def remote_mode(project, apply):
             verdict, reason = KEEP_UNCHECKED, "its name starts with a hyphen"
         if verdict == SWEEP and unread:
             verdict, reason = KEEP_UNCHECKED, "git worktree list failed"
+        if verdict == SWEEP:
+            if login is False:
+                login = signed_in_login()
+            whose = author_verdict(project, b, tip, login)
+            if whose != "OWN":
+                # not shown to be the signed-in login's: left out, counted, never named;
+                # one that could not be read is a read that failed, so the run exits 1
+                others += 1
+                if whose == "UNREAD":
+                    code = 1
+                continue
         counts[verdict] += 1
         if verdict == SWEEP:
             todo.append((b, reason, tip))
@@ -1041,6 +1088,9 @@ def remote_mode(project, apply):
                     print(f"remote branch {b}: git push --delete failed: {line}")
                     code = 1
     print(remote_count_line(counts))
+    if others:
+        print("count of remote branches left out, not opened by the signed-in login: "
+              f"{others}" + (" (the login could not be read)" if login is None else ""))
     return code
 
 

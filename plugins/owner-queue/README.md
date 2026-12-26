@@ -507,6 +507,32 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.21.0 (#343, three guards for what the owner submitted)
+
+- **No write replaces an answer the pane has not shown.** On every try of a
+  Submit's write to a file, an entry whose `Answer:` line in the newest text
+  differs from the one the pane showed at the press is skipped, with the
+  one toast of "another answer was given to it in the meantime"; the other
+  entries of that Submit are written. The text the pane showed is the read it
+  held when Submit was pressed, so a timed read between the press and the
+  write cannot hide the difference. `Change answer` follows the same rule: it
+  removes the `Answer:` line it showed, and a different one stays, with a
+  toast that names the entry. A kept choice after a failed write keeps its
+  own rule (above).
+- **A failed send is tried again.** The message that says an answer, a
+  comment or a done mark in the chat of the session that raised it is stored
+  as sent before the prompt is submitted. If the submit fails, what that read
+  stored is put back, and only that, so the next read sends it once. The same
+  holds for the message Submit sends to the chat of the session that raised
+  the entries it wrote: if that send fails, the records it stored for those
+  entries are put back, and the next read says them. (An entry with no
+  `Session:` line has no record to put back.)
+- **The queue command never leaves half a file.** It writes a temporary file
+  in the queue file's folder and renames it over the queue file. If the write
+  or the rename fails, the old file stays whole, the temporary file is
+  removed, and the command prints `refused: the queue file was not changed:
+  <reason>` and exits 1.
+
 ### What is new in 0.20.0 (#443, part two)
 
 - **The app's own blocks.** A start line behind one or more leading
@@ -659,8 +685,11 @@ node plugins/owner-queue/hooks/queue-cli.ts <queue file> prune --keep "<text>"
   removed entry would differ, the open entries would not be as expected, or a
   line end would break, nothing is written. A queue with a code fence that is
   never closed is refused. The file is read again just before the write, and a
-  change in between stops the write. A refusal prints `refused: <why>` and
-  exits 1.
+  change in between stops the write. The write itself goes to a temporary file
+  in the same folder, which is then renamed over the queue file (0.21.0): a
+  failed write or rename leaves the old file whole and the temporary file
+  removed, and the refusal says the queue file was not changed. A refusal
+  prints `refused: <why>` and exits 1.
 
 ## Install (one shared copy, read at every launch)
 
