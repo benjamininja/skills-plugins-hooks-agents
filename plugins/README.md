@@ -50,6 +50,13 @@ planner, builder manager and builder, and blank templates for a new
 project. See its `README.md` and ADR-0013. Its skills live inside the
 plugin, so `CATALOG.md` and `vendor-skills.json` do not list them.
 
+## owner-queue
+
+A plugin of this repository: a Claude Code mod that shows, in a pane, the
+decisions and by-hand actions waiting on the owner, read from a project's
+`NEEDS-OWNER.md`. See its `README.md`. `CATALOG.md` lists it under
+"Plugins (authored here)", built from its `plugin.json`.
+
 ## Population status
 
 Empty otherwise as of the `skills` → `skills-plugins-hooks` restructure.

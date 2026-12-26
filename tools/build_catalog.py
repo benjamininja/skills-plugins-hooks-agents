@@ -6,6 +6,7 @@ Composes, without duplicating:
   - manifest.json                  -> membership + tags (the only data
                                       authored specifically for the catalog)
   - hooks/*/README.md              -> first paragraph as summary
+  - plugins/*/.claude-plugin/plugin.json -> name, first sentence of description
 
 Also validates that manifest.json membership matches the skills/ directory
 and that every tag is in manifest.json's _tag_taxonomy. Exits non-zero on
@@ -138,6 +139,13 @@ def main() -> int:
         (p["name"], f"[{p['repo']}](https://github.com/{p['repo']})", p.get("_comment", ""))
         for p in vendors["plugin_manifests_only"]
     ]
+    authored_plugin_rows = []
+    for pj in sorted((ROOT / "plugins").glob("*/.claude-plugin/plugin.json")):
+        meta = json.loads(pj.read_text(encoding="utf-8"))
+        authored_plugin_rows.append(
+            (meta.get("name", pj.parent.parent.name), md_escape(first_sentence(meta.get("description", ""))))
+        )
+    authored_plugin_rows.sort()
     hook_rows = [
         (h, md_escape(hook_summary(ROOT / "hooks" / h))) for h in manifest["hooks"]
     ]
@@ -151,15 +159,18 @@ def main() -> int:
         "> **Generated file — do not hand-edit.** Rebuild with",
         "> `python tools/build_catalog.py`. Descriptions come from each",
         "> skill's `SKILL.md` frontmatter, provenance from",
-        "> `vendor-skills.json`, membership + tags from `manifest.json`.",
+        "> `vendor-skills.json`, membership + tags from `manifest.json`, and",
+        "> authored plugins from each `plugins/*/.claude-plugin/plugin.json`.",
         "",
         "## What's in this repo",
         "",
         f"- **Skills** ({len(rows)} loadable: {counts['authored']} authored, "
         f"{counts['vendored']} vendored, {counts['forked']} forked) — one folder per skill under "
         "`skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.",
-        "- **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately "
-        "not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.",
+        f"- **Plugins authored here** ({len(authored_plugin_rows)}) — one folder per plugin under "
+        "`plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.",
+        f"- **Plugins** ({len(plugin_rows)}, manifest-only) — cataloged upstream bundles whose ~30 skills "
+        "are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.",
         f"- **Hooks** ({len(hook_rows)}, all installed on this machine) — deterministic event-triggered "
         "scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.",
         "- **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for "
@@ -182,6 +193,12 @@ def main() -> int:
         "|---|---|---|---|---|---|",
         *(f"| **{n}** | {s} | {d} | {inv} | {src} | {desc} |" for n, s, d, inv, src, desc in rows),
         "",
+        "## Plugins (authored here)",
+        "",
+        "| Plugin | Summary |",
+        "|---|---|",
+        *(f"| **{n}** | {s} |" for n, s in authored_plugin_rows),
+        "",
         "## Plugins (manifest-only)",
         "",
         "| Plugin | Upstream | Note |",
@@ -203,7 +220,8 @@ def main() -> int:
 
     OUT.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"Wrote {OUT.relative_to(ROOT)} ({len(rows)} skills, "
-          f"{len(plugin_rows)} plugins, {len(hook_rows)} hooks)")
+          f"{len(authored_plugin_rows)} authored plugins, "
+          f"{len(plugin_rows)} manifest-only plugins, {len(hook_rows)} hooks)")
     return 0
 
 

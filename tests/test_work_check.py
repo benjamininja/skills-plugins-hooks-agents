@@ -112,6 +112,38 @@ def test_no_tier_missing_two_and_differing():
     assert [l.split("\t")[1] for l in finds(out, "no-tier")] == ["#1", "#2", "#3"]
 
 
+def test_no_kind_sized_ticket_without_kind():
+    t = [ticket(n, labels=(f"tier:{s}",), body=f"Tier: {s}\n")
+         for n, s in enumerate(("haiku", "low", "medium", "high"), start=1)]
+    t.append(ticket(5, labels=("tier:low", "wayfinder:map")))
+    _, out, _ = run(t, [ms("M1", 5)])
+    assert [l.split("\t")[1] for l in finds(out, "no-kind")] == ["#1", "#2", "#3", "#4"]
+    assert finds(out, "no-kind")[0].split("\t")[2] == "no kind label"
+
+
+def test_no_kind_two_kinds():
+    t = [ticket(1, labels=("tier:low", "wayfinder:task", "wayfinder:research")),
+         ticket(2, labels=("tier:none", "wayfinder:map", "wayfinder:prototype")),
+         ticket(3, labels=("tier:low", "wayfinder:grilling"))]
+    _, out, _ = run(t, [ms("M1", 3)])
+    got = finds(out, "no-kind")
+    assert [l.split("\t")[1] for l in got] == ["#1", "#2"]
+    assert got[0].split("\t")[2] == "two kind labels"
+
+
+def test_no_kind_tier_none_is_not_a_finding():
+    t = [ticket(1, labels=("tier:none",), body="Tier: none\n")]
+    _, out, _ = run(t, [ms("M1", 1)])
+    assert finds(out, "no-kind") == []
+
+
+def test_no_kind_unset_or_no_tier_is_not_a_finding():
+    t = [ticket(1, labels=("tier:unset",), body="Tier: unset\n"), ticket(2, labels=())]
+    _, out, _ = run(t, [ms("M1", 2)])
+    assert finds(out, "no-kind") == []
+    assert "no-kind=0" in out[-1]
+
+
 def test_no_lane_only_with_flag():
     t = [ticket(1), ticket(2, labels=("tier:low", "lane:docs"))]
     _, out, _ = run(t, [ms("M1", 2)])
@@ -196,12 +228,12 @@ def test_large_upkeep_quarter():
 # ---- output, reading and failure ----
 
 def test_clean_repo_exit_zero_and_counts_with_zeros():
-    code, out, _ = run([ticket(1)], [ms("M1", 1)])
+    code, out, _ = run([ticket(1, labels=("tier:low", "wayfinder:task"))], [ms("M1", 1)])
     assert code == 0
     assert len(out) == 1
     last = out[-1]
     assert last.startswith("counts\t")
-    assert "no-milestone=0" in last and "large=0" in last
+    assert "no-milestone=0" in last and "large=0" in last and "no-kind=0" in last
     assert "no-lane" not in last and "not-free" not in last
 
 
