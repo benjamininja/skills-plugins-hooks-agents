@@ -8,11 +8,11 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 12:55 UTC, by session
-14742fd3-88b3-4500-a7e7-4545dc03959d, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
-for a clear,** on Ben's ask, at about 305K tokens. Compacts since the last clear:
-0. **Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
+2026-12-26, about 13:00 UTC, by session
+84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
+after a reset by tools-planner. Compacts since the last clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
 reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
