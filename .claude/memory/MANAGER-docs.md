@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 2026-12-26, 18:46 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
 start. **Prepared for the reset of the morning.** Compacts since the last clear: 0.
-This block: 89 lines, about 5,500 bytes; the read list about 16694 bytes.
+This block: 89 lines, about 5,500 bytes; the read list about 35368 bytes.
 **The accuracy pass** of the end of the day was made at that time: each item below was read on GitHub.
 Not checked: which columns the view By result shows, since no script can read them.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
