@@ -158,6 +158,46 @@ export function labelOf(file: string): string {
 }
 
 /**
+ * The `queues` setting as queue files with their names (#185). An item is a
+ * path, or `name = path`: the first equals sign parts the two, and only when
+ * what follows is an absolute path. A name is 1 to 24 letters, digits, spaces
+ * or hyphens; any other name is dropped and the path still counts. A name
+ * used twice, in any case, is dropped from both and `isClash` says so.
+ */
+export function queueSetting(value: unknown): {
+  files: { file: string; name?: string }[]
+  isClash: boolean
+} {
+  const list = typeof value === 'string' ? [value] : Array.isArray(value) ? value : []
+  const absolute = /^([A-Za-z]:)?\//
+  const files: { file: string; name?: string }[] = []
+  for (const item of list) {
+    if (typeof item !== 'string') continue
+    const text = item.trim()
+    const cut = text.indexOf('=')
+    const rest = cut > 0 ? slashed(text.slice(cut + 1).trim()) : ''
+    if (absolute.test(rest)) {
+      const name = text.slice(0, cut).trim()
+      files.push(/^[A-Za-z0-9 -]{1,24}$/.test(name) ? { file: rest, name } : { file: rest })
+      continue
+    }
+    const file = slashed(text)
+    if (absolute.test(file)) files.push({ file })
+  }
+  const counts = new Map<string, number>()
+  for (const { name } of files)
+    if (name !== undefined) counts.set(name.toLowerCase(), (counts.get(name.toLowerCase()) ?? 0) + 1)
+  const isClash = [...counts.values()].some(count => count > 1)
+
+  return {
+    files: files.map(({ file, name }) =>
+      name === undefined || (counts.get(name.toLowerCase()) ?? 0) > 1 ? { file } : { file, name },
+    ),
+    isClash,
+  }
+}
+
+/**
  * One line of the problems log: when, the queue file, the entry's title and
  * the kind of problem. No field value of the entry is in it.
  */
@@ -538,11 +578,13 @@ export function tick(text: string, item: OwnerItem): string {
 /** The whole queue as markdown, for a text answer. */
 export function toMarkdown(items: OwnerItem[]): string {
   const part = (kind: OwnerItem['kind'], heading: string, empty: string) => {
-    const mine = items.filter(item => item.kind === kind)
+    // What waits is numbered as the pane numbers it; answered entries follow, unnumbered.
+    const open = waiting(items, kind)
+    const mine = [...open, ...items.filter(item => item.kind === kind && !open.includes(item))]
     const lines = [`## ${heading} (${mine.length})`, '']
     if (mine.length === 0) lines.push(`_${empty}_`, '')
     mine.forEach((item, at) => {
-      lines.push(`**${at + 1}. ${item.title}**`, '')
+      lines.push(at < open.length ? `**${at + 1}. ${item.title}**` : `**${item.title}**`, '')
       for (const field of item.fields) {
         lines.push(`- **${field.label}:** ${field.value}`)
       }
