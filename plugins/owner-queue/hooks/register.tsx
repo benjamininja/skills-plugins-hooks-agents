@@ -22,22 +22,29 @@ import type { Committed } from './parse'
 import { guarded, why } from './queue-guard'
 import type { Kind, PrepRequest, SessionRecord } from './sessions'
 import {
+  CONTEXT_DUE,
   HEARTBEAT_MS,
+  IDLE_MS,
   KINDS,
   START_LINES,
   REQUESTS,
   SESSIONS,
   WHY,
+  cardName,
+  dueOf,
   fileName,
   instruction,
   isDown,
   isFresh,
+  isFreshOwn,
   isIdleDue,
   isUsed,
   kindOf,
   recordOf,
   seenOf,
   startLineOf,
+  thousands,
+  whyOf,
   wordOf,
 } from './sessions'
 import {
@@ -73,14 +80,14 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.17.0'
+const VERSION = '0.19.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
 const PROBLEMS = '.claude/owner-queue/problems.log'
 const PROBLEM_KIND = 'Options line: a key appears twice'
 const PROBLEM_KIND_FEW = 'Options line: fewer than two options'
-const EVERY_MS = 5000
+const EVERY_MS = 15000
 const ANSWERS = 'answers'
 const NOTES = 'notes'
 const LOGGED = 'logged'
@@ -132,6 +139,16 @@ const strokes = atom({ plugin: 'owner-queue', key: 'strokes' } as const, 0)
 const rosterRef = { plugin: 'owner-queue', key: 'roster' } as const
 const NO_ROSTER: OwnerRoster = { sessions: [], held: [] }
 const roster = atom(rosterRef, NO_ROSTER)
+/** The project filter (#229): `all`, or a queue file's path. The view starts on All and keeps its choice for the session. */
+const ALL = 'all'
+const filterRef = { plugin: 'owner-queue', key: 'filter' } as const
+const filter = atom(filterRef, ALL)
+/**
+ * The page drawn (#455): the queue, or the Start lines. It starts on the queue and
+ * is kept for the session, so a pane closed on Start lines opens there again.
+ */
+const pageRef = { plugin: 'owner-queue', key: 'page' } as const
+const page = atom(pageRef, 'queue' as 'queue' | 'lines')
 
 /**
  * This session's own record, when it was started with a tracked role. Only
@@ -2916,6 +2933,25 @@ async function enroll(
 }
 
 /**
+ * The title the app gave, read again at a prompt (#455). The app sets it a few
+ * milliseconds after `classic.SessionStart`, so a new process's start has none.
+ * The claim at `prompt.submit` runs before the settings event and keeps what it
+ * had; so the variable is set first, for a claim made here, and a session that
+ * holds a role whose record has another name has the record corrected and saved.
+ * A later rename changes the card the same way. With no title nothing changes.
+ */
+async function retitle($: EngineInterface, title: string | undefined): Promise<void> {
+  const one = title?.trim()
+  if (!one) return
+  titled = one
+  if (self === undefined || self.name === one || isClaiming) return
+  // A record of an id a `/clear` ended is claimed again with the title already set.
+  if (self.id !== (await me($))) return
+  self.name = one
+  await save($)
+}
+
+/**
  * Sends the prep instruction into this session's own chat, once it is idle.
  * `ran` is the request it answers, if any. A submit the host refuses takes
  * nothing: the record is put back, and the next read tries again.
@@ -2945,14 +2981,19 @@ async function prep(
 /**
  * The session's own triggers and the pane's request, checked while it is
  * idle: a request newer than the last one it took, the context limit, then
- * 45 minutes idle. A fresh start line stops all three.
+ * 45 minutes idle. A fresh start line stops all three; a moved one (used) stops
+ * only the idle trigger, as before.
  */
 async function tend($: EngineInterface): Promise<void> {
   if (self === undefined || self.state !== 'idle' || isQueued || isTending) return
   isTending = true
   try {
     const now = await stamp($)
-    const isLineFresh = isFresh(await startLineStat($, self.id), self)
+    const stat = await startLineStat($, self.id)
+    // The idle trigger keeps its own reading of fresh; a request and the due mark
+    // count a moved start line as no start line (F1 of PR #470's review).
+    const isLineFresh = isFresh(stat, self)
+    const isLineOwn = isFreshOwn(stat, self)
     let asked: PrepRequest | undefined
     try {
       asked = JSON.parse(await $.fs.read(requestPath($, self.id))) as PrepRequest
@@ -2960,8 +3001,9 @@ async function tend($: EngineInterface): Promise<void> {
       asked = undefined
     }
     if (typeof asked?.at === 'number' && asked.at > self.ran) {
-      if (!isLineFresh) {
-        await prep($, WHY.request(), now, asked.at)
+      if (!isLineOwn) {
+        // A file of 0.17.0 holds its time alone: End of Day's words (#455).
+        await prep($, whyOf(asked), now, asked.at)
 
         return
       }
@@ -3023,6 +3065,14 @@ async function roll(
     entries = []
   }
   const sessions: OwnerSession[] = []
+  const mine = await source($)
+  // The project a card is grouped under: the heading its queue is drawn with.
+  const groupOf = (file: string | undefined) =>
+    file === undefined
+      ? undefined
+      : sameFile(file, mine.file) && !mine.isMain
+        ? 'this project'
+        : labelOf(file)
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
     const text = await slurp($, `${folder}/${entry.name}`)
@@ -3031,11 +3081,24 @@ async function roll(
     const seen = seenOf(one, now)
     if (seen === undefined) continue
     const stat = await startLineStat($, one.id)
+    const group = groupOf(one.project)
+    // Times are kept to the minute and the due mark is worked out here, so the
+    // roster changes once a minute at most for each session's heartbeat (so several
+    // sessions give several redraws a minute) and once when a mark
+    // flips, never at every read (#455).
+    const due = dueOf(one, now, isFreshOwn(stat, one))
     sessions.push({
       id: one.id,
       role: one.role,
-      name: one.name,
+      name: cardName(one, group),
       seen,
+      ...(one.project === undefined ? {} : { project: one.project }),
+      ...(group === undefined ? {} : { group }),
+      // Zero is what a record holds before its first measurement or turn: not a value.
+      ...(one.tokens > 0 ? { tokens: one.tokens } : {}),
+      ...(one.turnEnd > 0 ? { turnEnd: dated(one.turnEnd) } : {}),
+      checkIn: dated(one.beat),
+      ...(due === undefined ? {} : { due }),
       ...(stat !== undefined && stat.size > 0
         ? {
             prompt: {
@@ -3048,7 +3111,15 @@ async function roll(
         : {}),
     })
   }
-  sessions.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
+  // Grouped by project, a record that names none last, then by name (#455).
+  sessions.sort(
+    (a, b) =>
+      Number(a.project === undefined) - Number(b.project === undefined) ||
+      (a.group ?? '').localeCompare(b.group ?? '') ||
+      (a.project ?? '').localeCompare(b.project ?? '') ||
+      a.name.localeCompare(b.name) ||
+      a.id.localeCompare(b.id),
+  )
   const held: OwnerHeld[] = []
   for (const one of sessions.filter(row => isDown(row.seen))) {
     const delivered = await kept<OwnerAnswers>($, `delivered:${one.id}`, {})
@@ -3091,7 +3162,7 @@ async function endOfDay($: EngineInterface): Promise<void> {
   let failed = 0
   for (const one of now.sessions) {
     if (isDown(one.seen)) down++
-    else if (one.prompt?.isFresh) fresh++
+    else if (one.prompt?.isFresh && !one.prompt.isUsed) fresh++
     else
       try {
         await $.fs.write(requestPath($, one.id), `${JSON.stringify({ at })}\n`)
@@ -3107,6 +3178,41 @@ async function endOfDay($: EngineInterface): Promise<void> {
       `${down} not running`,
       ...(failed > 0 ? [`${failed} could not be asked`] : []),
     ].join('; '),
+  )
+  await refresh($)
+}
+
+/**
+ * Prepare (#455): End of Day's request for one session, with a reason of its
+ * own. It asks for the prep for a clear, never a compact. A session with a fresh
+ * start line, or one that is not running, is sent nothing and the toast says why.
+ * The session's own mod takes the request at its next read, once its turn ended.
+ */
+async function prepareOne($: EngineInterface, id: string): Promise<void> {
+  const { value: now = NO_ROSTER } = await $.state.get(rosterRef)
+  const one = now.sessions.find(row => row.id === id)
+  if (one === undefined) return
+  if (isDown(one.seen)) {
+    $.ui.toast(`Prepare: ${one.name} is ${one.seen} and not running; nothing was sent`)
+
+    return
+  }
+  // A moved start line is used, not fresh: it is no start line this session wrote.
+  if (one.prompt?.isFresh && !one.prompt.isUsed) {
+    $.ui.toast(`Prepare: ${one.name} has a fresh start line; nothing was sent`)
+
+    return
+  }
+  const request: PrepRequest = { at: await stamp($), why: 'prepare' }
+  try {
+    await $.fs.write(requestPath($, id), `${JSON.stringify(request)}\n`)
+  } catch {
+    $.ui.toast(`Prepare: the request for ${one.name} could not be written`)
+
+    return
+  }
+  $.ui.toast(
+    `Prepare: asked ${one.name} to prepare for a clear; a busy session takes it after its turn`,
   )
   await refresh($)
 }
@@ -3363,6 +3469,8 @@ export const register: Register = (on, settings) => {
   // briefing stays first.
   on('classic.UserPromptSubmit', async ($, e, next) => {
     hear('classic.UserPromptSubmit', e.source, e.prompt)
+    // The title the app gave by now (#455), before a claim made here reads it.
+    await retitle($, e.session_title).catch(() => undefined)
     // A message that opens a session may reach the mod here first (#443): a
     // start line claims before the lines are read, so they go with this prompt.
     await firstOf($, e.prompt, true).catch(() => undefined)
@@ -3394,7 +3502,7 @@ export const register: Register = (on, settings) => {
   }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
-    const { Box, Text, Button, Input, Markdown, Link } = $.ui.resolve(e)
+    const { Box, Text, Button, Input, Markdown, Link, Select } = $.ui.resolve(e)
     const now = await read($, queue)
     const held = await read($, staged)
     const typed = await read($, comments)
@@ -3407,10 +3515,11 @@ export const register: Register = (on, settings) => {
     const opened = new Set(await read($, open))
     const lastRead = await read($, readAt)
     const tracked = await read($, roster)
-    const all = now.items.map(keyOf)
     const foreign = new Set(now.foreign ?? [])
     const brought = now.brought ?? {}
     const isAnswered = (item: OwnerItem) => answerOf(item) !== undefined
+    const view = await read($, page)
+    const picked = await read($, filter)
 
     const row = (item: OwnerItem, at: number) => {
       const id = keyOf(item)
@@ -3692,7 +3801,7 @@ export const register: Register = (on, settings) => {
                     <Box flexDirection="column">
                       <Text>
                         Writing in your text editor. Save the file there; what
-                        is saved shows below within 5 seconds.
+                        is saved shows below within {EVERY_MS / 1000} seconds.
                       </Text>
                       <Box flexDirection="row" gap={2} marginTop={1}>
                         <Button
@@ -3815,6 +3924,61 @@ export const register: Register = (on, settings) => {
     const answered = now.items.filter(isAnswered)
     const groups = now.queues ?? []
     const isMany = groups.length > 1
+    // The project filter (#229): All, or one queue. A choice that names no
+    // queue read now (a queue taken out of the setting) shows All.
+    const chosen =
+      isMany && groups.some(one => one.file === picked) ? picked : ALL
+    const isShown = (file: string | undefined) =>
+      chosen === ALL || (file !== undefined && sameFile(file, chosen))
+    const shownGroups = groups.filter(one => isShown(one.file))
+    const shownIds = new Set(
+      now.items.filter(item => isShown(item.queue)).map(keyOf),
+    )
+    const words = (n: number, one: string, many: string) =>
+      `${n} ${n === 1 ? one : many}`
+    const countsIn = (file?: string) =>
+      `${words(
+        decisions.filter(item => file === undefined || item.queue === file).length,
+        'decision',
+        'decisions',
+      )}, ${words(
+        actions.filter(item => file === undefined || item.queue === file).length,
+        'action',
+        'actions',
+      )}`
+    // An answer, a done mark or a comment staged on a project, shown or not.
+    const stagedIn = (file: string) =>
+      now.items.filter(
+        item =>
+          item.queue !== undefined &&
+          sameFile(item.queue, file) &&
+          (keyOf(item) in held || keyOf(item) in typed),
+      ).length
+    const filterRow = isMany && (
+      <Box flexDirection="column" marginBottom={1}>
+        <Select
+          key="project"
+          label="Project:"
+          value={chosen}
+          options={[
+            { value: ALL, label: `All (${countsIn()})` },
+            ...groups.map(one => ({
+              value: one.file,
+              label: `${one.label} (${countsIn(one.file)}${stagedIn(one.file) > 0 ? ', answer staged' : ''})`,
+            })),
+          ]}
+          onSelect={value => void update($, filter, () => value)}
+        />
+        <Text dimColor>
+          {`Open: ${groups
+            .map(
+              one =>
+                `${one.label} ${countsIn(one.file)}${stagedIn(one.file) > 0 ? ' (answer staged)' : ''}`,
+            )
+            .join('; ')}`}
+        </Text>
+      </Box>
+    )
     const shelves = (queue?: string) => {
       const here = (one: OwnerItem) => queue === undefined || one.queue === queue
 
@@ -3849,12 +4013,16 @@ export const register: Register = (on, settings) => {
       <Button key="end-of-day" label="End of Day" onPress={() => endOfDay($)} />
     )
 
-    // Each tracked session (#161): its state, its start line, and a copy
-    // button. Stopped and closed are drawn in red, each with its own word.
-    const startLines = tracked.sessions.length > 0 && (
+    // The Start lines page (#161, #455): each tracked session of the project the
+    // filter shows, grouped by project, as a card. Stopped and closed are drawn
+    // in red, each with its own word. Each time has its own label: the owner read
+    // the start line file's time as the session's check-in.
+    const cards = tracked.sessions.filter(one => isShown(one.project))
+    const startLines = (
       <Box flexDirection="column" marginBottom={1}>
-        <Text bold>Start lines ({tracked.sessions.length})</Text>
-        {tracked.sessions.map(one => {
+        <Text bold>Start lines ({cards.length})</Text>
+        {cards.length === 0 && <Text dimColor>No tracked session to show.</Text>}
+        {cards.map((one, at) => {
           const isOff = isDown(one.seen)
           const line = one.prompt
           const word =
@@ -3866,32 +4034,65 @@ export const register: Register = (on, settings) => {
                   ? 'fresh'
                   : 'stale'
           const isMissing = isOff && !line?.isFresh
+          const before = cards[at - 1]
+          const isFirst =
+            before === undefined ||
+            before.project !== one.project ||
+            before.group !== one.group
 
           return (
-            <Box flexDirection="column" paddingLeft={2}>
-              {isOff ? (
-                <Text color="red">{`${one.name} (${one.role}): ${wordOf(one.seen)}`}</Text>
-              ) : (
-                <Text>{`${one.name} (${one.role}): ${wordOf(one.seen)}`}</Text>
+            <Box flexDirection="column">
+              {isFirst && (
+                <Box marginTop={at === 0 ? 0 : 1}>
+                  <Text bold underline>
+                    {one.group ?? 'Project not recorded'}
+                  </Text>
+                </Box>
               )}
-              <Box paddingLeft={2} flexDirection="column">
-                {isMissing && (
-                  <Text color="red">{`no start line, ${one.seen}`}</Text>
-                )}
-                {line !== undefined ? (
-                  <Text dimColor>{`Start line ${line.at}: ${word}`}</Text>
+              <Box flexDirection="column" paddingLeft={2}>
+                {isOff ? (
+                  <Text color="red">{`${one.name} (${one.role}): ${wordOf(one.seen)}`}</Text>
                 ) : (
-                  !isMissing && <Text dimColor>No start line yet</Text>
+                  <Text>{`${one.name} (${one.role}): ${wordOf(one.seen)}`}</Text>
                 )}
-                {line !== undefined && (
-                  <Box flexDirection="row">
+                <Box paddingLeft={2} flexDirection="column">
+                  {isMissing && (
+                    <Text color="red">{`no start line, ${one.seen}`}</Text>
+                  )}
+                  <Text dimColor>
+                    {one.tokens === undefined
+                      ? 'Context: unknown'
+                      : `Context: ${thousands(one.tokens)} tokens`}
+                  </Text>
+                  <Text dimColor>{`Last turn ended: ${one.turnEnd ?? 'unknown'}`}</Text>
+                  <Text dimColor>{`Last check-in: ${one.checkIn}`}</Text>
+                  {line !== undefined ? (
+                    <Text dimColor>{`Start line file written ${line.at}: ${word}`}</Text>
+                  ) : (
+                    !isMissing && <Text dimColor>No start line yet</Text>
+                  )}
+                  {one.due !== undefined && (
+                    <Text color="yellow">
+                      {one.due === 'context'
+                        ? `Due to prepare: context ${thousands(CONTEXT_DUE)} tokens or more, and no fresh start line`
+                        : `Due to prepare: idle ${IDLE_MS / 60000} minutes or more, and no fresh start line`}
+                    </Text>
+                  )}
+                  <Box flexDirection="row" gap={2}>
+                    {line !== undefined && (
+                      <Button
+                        key={`start-line:${one.id}`}
+                        label="Copy start line"
+                        onPress={press => copyStartLine($, one, press.surface)}
+                      />
+                    )}
                     <Button
-                      key={`start-line:${one.id}`}
-                      label="Copy start line"
-                      onPress={press => copyStartLine($, one, press.surface)}
+                      key={`prepare:${one.id}`}
+                      label="Prepare"
+                      onPress={() => prepareOne($, one.id)}
                     />
                   </Box>
-                )}
+                </Box>
               </Box>
             </Box>
           )
@@ -3899,7 +4100,26 @@ export const register: Register = (on, settings) => {
       </Box>
     )
 
-    // What waits on a session that is not running, so none sits unseen.
+    // The two pages (#455): the queue, and Start lines. The first view is the queue;
+    // after that the pane keeps the page it was closed on.
+    const pageButtons = (
+      <Box flexDirection="row" gap={2}>
+        <Button
+          key="page:queue"
+          label={view === 'queue' ? '> Queue' : 'Queue'}
+          onPress={() => update($, page, () => 'queue')}
+        />
+        <Button
+          key="page:lines"
+          label={`${view === 'lines' ? '> ' : ''}Start lines (${tracked.sessions.length})`}
+          onPress={() => update($, page, () => 'lines')}
+        />
+      </Box>
+    )
+
+    // What waits on a session that is not running, so none sits unseen. It stands
+    // on the queue page only and ignores the project filter: an item held for a
+    // hidden project is listed too.
     const heldList = tracked.held.length > 0 && (
       <Box flexDirection="column" marginBottom={1}>
         <Text bold color="red">
@@ -3927,12 +4147,16 @@ export const register: Register = (on, settings) => {
           </Text>
         )}
         {!now.isLoaded && <Text dimColor>Reading the queue...</Text>}
+        {now.isLoaded && filterRow}
         {now.isLoaded && !now.hasFile && (
           <Box flexDirection="column">
-            <Text dimColor>No queue file at {now.file ?? FILE}.</Text>
+            {view === 'queue' && (
+              <Text dimColor>No queue file at {now.file ?? FILE}.</Text>
+            )}
             <Box flexDirection="row" gap={2}>
               <Button key="refresh" label="Refresh" onPress={() => reread($)} />
               {endButton}
+              {pageButtons}
             </Box>
           </Box>
         )}
@@ -3941,16 +4165,25 @@ export const register: Register = (on, settings) => {
             <Box flexDirection="row" gap={2} marginBottom={1}>
               <Button key="refresh" label="Refresh" onPress={() => reread($)} />
               {endButton}
-              <Button
-                key="expand-all"
-                label="Expand all"
-                onPress={() => update($, open, () => all)}
-              />
-              <Button
-                key="collapse-all"
-                label="Collapse all"
-                onPress={() => update($, open, () => [])}
-              />
+              {pageButtons}
+              {view === 'queue' && (
+                <Button
+                  key="expand-all"
+                  label="Expand all"
+                  onPress={() =>
+                    update($, open, list => [...new Set([...list, ...shownIds])])
+                  }
+                />
+              )}
+              {view === 'queue' && (
+                <Button
+                  key="collapse-all"
+                  label="Collapse all"
+                  onPress={() =>
+                    update($, open, list => list.filter(one => !shownIds.has(one)))
+                  }
+                />
+              )}
             </Box>
             {pending > 0 && (
               <Box flexDirection="row" gap={2} marginBottom={1}>
@@ -3973,9 +4206,10 @@ export const register: Register = (on, settings) => {
                 </Text>
               </Box>
             )}
-            {!isMany && shelves()}
-            {isMany &&
-              groups.map(queue => (
+            {view === 'queue' && !isMany && shelves()}
+            {view === 'queue' &&
+              isMany &&
+              shownGroups.map(queue => (
                 <Box flexDirection="column" marginBottom={1}>
                   <Text bold underline>
                     {queue.label}
@@ -3989,15 +4223,15 @@ export const register: Register = (on, settings) => {
               ))}
           </Box>
         )}
-        {heldList}
-        {startLines}
+        {view === 'queue' && heldList}
+        {view === 'lines' && startLines}
         <Text dimColor>
           Source:{' '}
           {groups.length > 0
             ? groups.map(one => one.file).join(', ')
             : (now.file ?? FILE)}
-          . Last read {lastRead || 'not yet'}; it is read again every 5
-          seconds. Press a row for its context.
+          . Last read {lastRead || 'not yet'}; it is read again every{' '}
+          {EVERY_MS / 1000} seconds. Press a row for its context.
         </Text>
         {groups
           .filter(one => one.hasFile && (one.file !== now.file || now.isMain))
