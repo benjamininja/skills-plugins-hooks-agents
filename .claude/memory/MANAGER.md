@@ -10,15 +10,15 @@ this file is state. History is git's.
 
 2026-12-26, about 13:30 UTC, by session
 84da061b-4e05-41b7-877c-4a660a0b221f, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
-after a reset by tools-planner. Compacts since the last clear: 0.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
+for a clear,** at the 300K alarm. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
 reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
 PRs, the running builders and `main` were read on GitHub.
 
-Sizes of this block: 148 lines and about 7,800 bytes (budget 300 / 18,000).
+Sizes of this block: 146 lines and about 7,700 bytes (budget 300 / 18,000).
 
 `origin/main`, the main checkout and the live clone are at `dead05c` (PR #476).
 CI on `main` was running there: read it before the next merge. The hand-over is recorded (issues/228
@@ -37,12 +37,13 @@ rule text comes with #401).
    document review has one blocking finding, F1, and `lanes.md` is over its budget
    (pull/480 issuecomment-8094037609). On the planner's answer: a fresh re-check of F1,
    the re-proof at the new head and Ben's word. Closeout: worktree `lanes-401`.
-2. **PR #484** (#464 and #461, medium) at `a59eddb`, label `waits:planner`: one
-   blocking finding, confirmed by a run (pull/484 issuecomment-8093957084). Its
-   detail and the two ways are at the end of the draft advisory that #464 names,
-   and nowhere in public. After the ruling: hand it to the builder by message, then
-   the answer round, a fresh re-check, the hook tests again at the new head, and
-   Ben's word. Hygiene passed at `a59eddb`.
+2. **PR #484** (#464 and #461, medium) at `a59eddb`: the planner ruled on F1 (pull/484
+   issuecomment-8094087276), and the builder has the ruling and is in its answer round.
+   The detail stands only in the draft advisory that #464 names. First, one run the
+   ruling asks of the manager: the lead in its last lines, with the result written
+   there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
+   the new head (how: issuecomment-8094114388), and Ben's word; the question tells him
+   in general words that the hook now refuses more.
 3. **The Tools board (#357)** is written and read back (issues/357
    issuecomment-8093728887). Left: a look at whether the Focus view has its columns by
    Status, and the planner's Status for #482.
@@ -70,8 +71,8 @@ rule text comes with #401).
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: idle,
-  waits for the ruling on PR #484.
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running,
+  the answer round of PR #484.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #476: none loose.
