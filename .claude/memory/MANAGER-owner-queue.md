@@ -34,46 +34,47 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:38 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
+2026-12-26, 17:43 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
 **tools-owner-queue-manager**, at its start; not prepared. No background command and no
 subagent runs. Compacts since the last clear: 0. The session stands in its state worktree,
 not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` and both checkouts stand at `14ca22c` (PR #513). The tests of `7ded68c` and `37965db`
-are green; those of `14ca22c` were queued. Worktrees by the closeout script: 1 merged and
+`main` and the main checkout stand at `f5ad685` (PR #516); its tests still ran. The live
+clone was at `14ca22c` when last reported. Worktrees by the closeout script: 1 merged and
 still there, 1 locked, 4 refused for another reason; none is this lane's builder's.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#350** (low) is next. Its card is in Backlog and its brief lacks three things, so it is
-   not dispatched. The ask is on the ticket, with `waits:planner` (issues/350
-   issuecomment-8099122835). When the planner has moved it to Ready, it goes under the second
-   trial of #300, with no go from Ben.
+1. **#350** (low) is dispatched ("In flight"). At its green report: the re-proof, the code
+   review, then Ben's merge word by button.
 2. **#234 and #512 are done** and closed out (PR #510).
-3. **#185, #344, #347** follow, all in Backlog and none held now. What of each still holds in
-   the code at `7ded68c` stands in the same comment on #350. #185's three questions are
-   answered (issues/185 issuecomment-6885472513), and its brief starts from PR #470's filter.
+3. **#185, then #344 and #347,** all in Backlog. The planner brings each body up to date when
+   its turn comes (issues/350 issuecomment-8099269363): ask when #350's PR has merged.
+   What of each still holds in the code is in issues/350 issuecomment-8099122835. #185's three
+   questions are answered (issues/185 issuecomment-6885472513).
 4. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the general manager: no merge here until its line that PR #516 has merged.
-- On the planner: #350's brief and its card in Ready (`waits:planner` on the ticket).
+- On the general manager, holding nothing yet: its line that PR #516 is done. No merge here
+  before it.
 - On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
   `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- No builder runs.
+- **`t350-accept`**, #350, tier low, no profile, base `f5ad685`: session
+  7112df82-37b7-4d13-9e64-16b3e99e6f76 (short id 7112df82), branch `worktree-t350-accept`.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
-word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
+**Second trial of #300** (to 2027-01-04): this manager dispatched three tickets without Ben's
+word, #374 (PR #413), #473 (PR #479) and #350. Nothing went wrong with the first two; #350 is
+in flight.
 
 ### Peers
 
