@@ -83,8 +83,8 @@ On the owner's yes, in this order:
    records the opening.
 3. The planner starts the manager's session with the lane's start line.
    It never starts a builder.
-4. The owner invokes `session-dispatch` in that session. An invocation
-   in another manager's session does not count for it.
+4. The owner invokes `session-dispatch` in that session. One in
+   another manager's session does not count.
 
 ## The rules while a lane is open
 
@@ -191,5 +191,4 @@ worktree or session that nobody holds) is left:
 ## What the owner sees
 
 The planner keeps **one board** in its state file: per lane, what is in
-flight, what is next and what is held, with the reason. It brings the
-board to each check-in.
+flight, what is next and what is held, with the reason.
