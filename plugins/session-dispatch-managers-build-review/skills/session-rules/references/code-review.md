@@ -85,7 +85,8 @@ packet, never the builder's reasoning.
 - **PR:** the full PR URL, never a bare number, which can resolve to
   another repo's issue.
 - **Head:** the PR's head commit sha.
-- **Ticket:** the full issue URL.
+- **Ticket:** the full issue URL, and the link of each comment that is
+  part of the brief. The reviewer reads the body and those, no other.
 - **Decision:** one sentence on the owner's decision the ticket serves,
   so the reviewer can tell a defect from a choice the owner made.
 - **Tier**, and the **kind** (full or document) and **effort** it sets.
@@ -99,8 +100,9 @@ packet, never the builder's reasoning.
   findings, the builder's answer to each and the new head.
 - **Returns:** the findings, as below. Nothing else is posted or written.
 - **Limits**, copied into every packet:
-  - read with `gh pr view` and `gh pr diff` on the PR URL, never with
-    `--comments`, so no pass reads another's findings; with
+  - read with `gh pr view`, `gh pr diff` and `gh issue view` on the
+    packet's URLs, never with `--comments`, so no pass reads another's
+    findings, and a linked comment with `gh api`; with
     `git -C <worktree>` for `show`, `log`, `grep`, `ls-tree` and `diff`;
     and with Read, Grep and Glob in the worktree;
   - the Skill tool loads only the ruleset skill the packet names, and
@@ -192,7 +194,4 @@ The manager writes down each reviewer run's tokens from the run's own
 report, on the PR's review comment. After the first ten two-pass PRs, and separately after
 the first ten role PRs reviewed, the planner posts the counts on tools
 #376 and asks the owner again: the high tier, the 600 lines and the
-Opus pin are first settings. A review lead session, one that only
-builds packets, starts reviewers and rules, is weighed again only on
-evidence: review traffic driving a manager's compacts in the ledger, or
-two managers of one project ruling differently.
+Opus pin are first settings.

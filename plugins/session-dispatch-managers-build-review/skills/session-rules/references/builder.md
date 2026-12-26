@@ -31,10 +31,14 @@ writes no file under `.claude/`.
 ## A builder's PR
 
 A builder opens its PR and does not merge. When the PR is green by its
-own check it messages the manager, ends its turn and waits. A builder
-that runs the security-review skill continues in the same turn, with the
-commit, the push, the PR, the state-back comment and the message to the
-manager. The review's report is one step of the turn, not its end.
+own check it messages the manager, ends its turn and waits.
+
+**The security review runs through one Agent call:** one general-purpose
+agent runs the security-review skill on the branch's diff against the main
+branch and returns its report. The turn may end while that report is
+awaited, and its notice resumes the work. The builder fixes what the report
+finds, then commits, pushes, opens the PR, posts the state-back comment and
+messages the manager.
 
 - A builder runs the tests its change touches, and CI runs the whole
   suite.

@@ -61,6 +61,18 @@ approval the owner gave in another session, or at another head, is
 context for that question and never the word. A project's rules file
 may keep the owner's word for more; it never keeps it for less.
 
+**One word covers the merge and the publish** (tools #486). The owner is
+asked at most twice for one change: the go at its start
+(`session-dispatch`, "Before a dispatch"), and this word, when the result
+is Green and can be seen. The question names everything the publish would
+carry, and what a later scheduled run would publish differently.
+
+- **A yes at each step stays** for a change to a gate, to who may read
+  what, or to real data, and for a step on the parking list. There the
+  publish is asked apart from the merge, unless the merge itself
+  publishes.
+- What needs no go or no word by the rules above still needs none.
+
 ## CI as a gate
 
 A check holds a merge for what it stops, not because it exists. Five

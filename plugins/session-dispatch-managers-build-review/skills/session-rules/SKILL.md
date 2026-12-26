@@ -92,8 +92,10 @@ nothing here. After its planner's reset a manager reads on.
 A brief names its tier, its done condition and its proof command, and it
 has a `Heavy:` line (`yes` or `no`): heavy means the work starts a
 browser, Power BI Desktop, a local database or the full Windows test run,
-and a brief with no `Heavy:` line is read as not heavy. The rest of what
-a brief names is in `references/ticket.md`.
+and a brief with no `Heavy:` line is read as not heavy. Work the owner uses
+by hand (a pane, a form) has the owner's use in its done condition, or the
+brief names the ticket that holds that use; the report says what was not
+seen live. The rest of what a brief names is in `references/ticket.md`.
 
 ## Never, in any role
 
@@ -126,6 +128,9 @@ a brief names is in `references/ticket.md`.
   by the closeout script's checks (never a `state/` branch or its
   worktree). The one exception: a session the owner tells directly to
   merge a named PR or delete a named branch or worktree does that item.
+  The one delete that names no ticket is the branch sweep of
+  `closeout.py --branches`: merged branches of the owner's own pull
+  requests, never another developer's.
 - Weakening a test, a check or a rule to make work pass.
 - A secret's value in a file, a ticket or a chat. Secrets are named.
 - The project's own "Never" lines, in the project rules file.
@@ -347,6 +352,9 @@ file, and the role file names it. The usual form is
 - The owner's queue is the main checkout's file, and no other copy.
 - Another session's summary or message is a report: check it against
   the record before acting on it or passing it on.
+- A name missing from the agent list, or a send by name that fails, is no
+  proof that a session has ended: the app's session list is read, and the
+  message goes to the id it gives.
 - When two sources disagree, name both and say which was checked.
 
 ## Parking: what waits on the owner
@@ -386,6 +394,10 @@ agent:
   the pros, the cons, then the recommendation. The pop-up may be all the
   owner sees, so put it in the message right above the call, per option
   where the options differ.
+- **Checked, then said.** A count, a finding, an alarm, a ticked step or
+  an approval of the owner's is checked against the live file, data or
+  record before it is recorded or told to the owner, and what was not
+  checked is said.
 - **Name the parties.** Call the owner by name or "the owner", and the
   agent "Claude" or its role name, in chat, queue entries and records.
   Never "you" or "I" for either: across relays they are read the wrong

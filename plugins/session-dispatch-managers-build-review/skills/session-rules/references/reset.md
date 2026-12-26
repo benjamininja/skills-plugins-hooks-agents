@@ -95,5 +95,8 @@ If the app refuses the clear, the manager stays prepared, and the lines to
 type stand in its own hand-over: the planner tells the owner so, with a
 link to that chat. If the clear went through and the start line did not
 arrive, the hand-over is gone with it. Then the planner gives the owner
-the lines itself, the start line with the stop text. A refusal is not
+the lines itself, the start line with the stop text. If the line arrived
+and the `owner-queue` mod refused it the role, because a running session
+holds it, the planner gives the owner the one line to type in that chat:
+`/owner role <kind> <state branch>`. A refusal is not
 worked around, and no other session is asked to make the clear.
