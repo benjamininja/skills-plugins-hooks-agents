@@ -458,9 +458,13 @@ another (#161, the planner's ruling).
   while the session is idle, so a busy session gets it right after its
   current turn:
   - it has been idle 45 minutes after a turn;
-  - the owner pressed End of Day.
+  - the owner pressed End of Day;
+  - the owner pressed Prepare on its card (0.18.0, below).
 
-  The mod sends no context trigger (#395, 0.14.0).
+  The mod sends no context trigger (#395, 0.14.0). A start line that a claim
+  moved is `used`, not fresh, until the session writes its own: it does not
+  stop a request (End of Day or Prepare), and the due mark ignores it. The
+  idle trigger still reads it as fresh, as before.
 - **Start lines**, a page of the pane (0.18.0; a section of the queue page
   before): one card per tracked session, with a name, its role and state,
   and `Copy start line`, which copies the file whole. The rest of the card
@@ -481,6 +485,18 @@ another (#161, the planner's ruling).
   says why. A request file of 0.17.0, which holds its time alone, is still
   read, as End of Day's. When a prep is sent by itself (the idle trigger)
   is unchanged.
+- **A claim's start line.** The claim moves the start line to the new id:
+  the new file gets the text, the old one is emptied, and the row says
+  `used` until the session writes a new one. An ended or cleared id's row
+  is no longer drawn.
+- **Held for a session that is not running.** When Submit sends an answer, a
+  Note or a done mark to a tracked session that is stopped or closed, the
+  toast names it and says the item is held. The pane lists every such item
+  under "Held for sessions not running", so none sits unseen. It is drawn on
+  the queue page, and it ignores the project filter, so an item for a hidden
+  project is listed too; the Start lines page does not draw it. A session with
+  no record, such as an untracked builder, cannot be judged: it gets no
+  held toast.
 
 ### What is new in 0.18.0 (#455, #229, and the first item of #443)
 
@@ -515,7 +531,9 @@ another (#161, the planner's ruling).
   all act on the entries shown. With one queue no filter is drawn. A
   filter that names a queue no longer read shows All.
 - **The pane's two pages.** `Queue` and `Start lines (n)`, as two buttons in
-  the top row. The pane opens on the queue.
+  the top row. A new session's pane opens on the queue; after that the pane
+  keeps the page it was closed on, so one closed on Start lines opens there
+  again.
 - **A Start lines card** shows the session's name, its role and state, and
   its project (the cards are grouped under it), then four values, each with
   its own label, since the start line file's time was read as the check-in:
@@ -524,7 +542,8 @@ another (#161, the planner's ruling).
   record does not have, such as the context before its first measure or a
   turn end before the first turn, is drawn as `unknown`, never as zero.
   Times are kept to the minute, so a heartbeat changes the roster at most
-  once a minute and the card is not redrawn at every read; no age
+  once a minute for each session (several sessions give several redraws a
+  minute) and the card is not redrawn at every read; no age
   ("5 minutes ago") is drawn.
 - **The due mark.** A running card carries `Due to prepare` when its context
   is 300,000 tokens or more, or its session has been idle 45 minutes after a
@@ -536,17 +555,6 @@ another (#161, the planner's ruling).
   labels and the state, not the layout); whether the app fills
   `session_title` at `classic.UserPromptSubmit`; and that a start line a
   planner sends in the tag alone claims in a live reset.
-- **A claim's start line.** The claim moves the start line to the new id:
-  the new file gets the text, the old one is emptied, and the row says
-  `used` until the session writes a new one. An ended or cleared id's row
-  is no longer drawn.
-- **Held for a session that is not running.** When Submit sends an answer, a
-  Note or a done mark to a tracked session that is stopped or closed, the
-  toast names it and says the item is held. The pane lists every such item
-  under "Held for sessions not running", so none sits unseen. A session with
-  no record, such as an untracked builder, cannot be judged: it gets no
-  held toast.
-
 ## File format it reads
 
 ```markdown

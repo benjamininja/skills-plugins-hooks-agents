@@ -197,6 +197,20 @@ export function isUsed(
 }
 
 /**
+ * A start line that answers a prep request and silences the due mark: fresh,
+ * and not a moved one the session has not written over. A claim leaves a moved
+ * line both fresh and used until that session's next turn (F1 of PR #470's
+ * review), and a used line is no start line this session wrote. The idle
+ * trigger keeps `isFresh` alone: when a prep is sent by itself is not changed.
+ */
+export function isFreshOwn(
+  prompt: { mtimeMs: number; size: number } | undefined,
+  one: Pick<SessionRecord, 'turnStart' | 'movedAt'>,
+): boolean {
+  return isFresh(prompt, one) && !isUsed(prompt, one)
+}
+
+/**
  * Each trigger sends once, until a new turn of work starts after it. The prep
  * turn the instruction itself started does not count (F1 of PR #197's review).
  */

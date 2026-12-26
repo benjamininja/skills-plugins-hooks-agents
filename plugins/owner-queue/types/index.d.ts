@@ -148,7 +148,8 @@ export type OwnerSession = {
   turnEnd?: string
   /**
    * The last check-in (the heartbeat), to the minute, so the roster changes at
-   * most once a minute for it and not at every read.
+   * most once a minute for each session and not at every read. Several sessions
+   * give several redraws a minute.
    */
   checkIn: string
   /** Why it is due to prepare, worked out at the read; a mark only, nothing is sent. */
@@ -158,8 +159,9 @@ export type OwnerSession = {
     path: string
     /** Its file time, as `YYYY-MM-DD HH:MM`. */
     at: string
+    /** Its file time is at or after the last turn start. A used line is fresh too until the next turn. */
     isFresh: boolean
-    /** Moved here by a `/clear` and not written over since. */
+    /** Moved here by a claim and not written over since: no start line this session wrote. */
     isUsed: boolean
   }
 }

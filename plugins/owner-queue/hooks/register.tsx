@@ -36,6 +36,7 @@ import {
   instruction,
   isDown,
   isFresh,
+  isFreshOwn,
   isIdleDue,
   isUsed,
   kindOf,
@@ -142,7 +143,10 @@ const roster = atom(rosterRef, NO_ROSTER)
 const ALL = 'all'
 const filterRef = { plugin: 'owner-queue', key: 'filter' } as const
 const filter = atom(filterRef, ALL)
-/** The page drawn (#455): the queue, or the Start lines. The pane opens on the queue. */
+/**
+ * The page drawn (#455): the queue, or the Start lines. It starts on the queue and
+ * is kept for the session, so a pane closed on Start lines opens there again.
+ */
 const pageRef = { plugin: 'owner-queue', key: 'page' } as const
 const page = atom(pageRef, 'queue' as 'queue' | 'lines')
 
@@ -2977,14 +2981,19 @@ async function prep(
 /**
  * The session's own triggers and the pane's request, checked while it is
  * idle: a request newer than the last one it took, the context limit, then
- * 45 minutes idle. A fresh start line stops all three.
+ * 45 minutes idle. A fresh start line stops all three; a moved one (used) stops
+ * only the idle trigger, as before.
  */
 async function tend($: EngineInterface): Promise<void> {
   if (self === undefined || self.state !== 'idle' || isQueued || isTending) return
   isTending = true
   try {
     const now = await stamp($)
-    const isLineFresh = isFresh(await startLineStat($, self.id), self)
+    const stat = await startLineStat($, self.id)
+    // The idle trigger keeps its own reading of fresh; a request and the due mark
+    // count a moved start line as no start line (F1 of PR #470's review).
+    const isLineFresh = isFresh(stat, self)
+    const isLineOwn = isFreshOwn(stat, self)
     let asked: PrepRequest | undefined
     try {
       asked = JSON.parse(await $.fs.read(requestPath($, self.id))) as PrepRequest
@@ -2992,7 +3001,7 @@ async function tend($: EngineInterface): Promise<void> {
       asked = undefined
     }
     if (typeof asked?.at === 'number' && asked.at > self.ran) {
-      if (!isLineFresh) {
+      if (!isLineOwn) {
         // A file of 0.17.0 holds its time alone: End of Day's words (#455).
         await prep($, whyOf(asked), now, asked.at)
 
@@ -3074,9 +3083,10 @@ async function roll(
     const stat = await startLineStat($, one.id)
     const group = groupOf(one.project)
     // Times are kept to the minute and the due mark is worked out here, so the
-    // roster changes once a minute at most for a heartbeat and once when a mark
+    // roster changes once a minute at most for each session's heartbeat (so several
+    // sessions give several redraws a minute) and once when a mark
     // flips, never at every read (#455).
-    const due = dueOf(one, now, isFresh(stat, one))
+    const due = dueOf(one, now, isFreshOwn(stat, one))
     sessions.push({
       id: one.id,
       role: one.role,
@@ -3152,7 +3162,7 @@ async function endOfDay($: EngineInterface): Promise<void> {
   let failed = 0
   for (const one of now.sessions) {
     if (isDown(one.seen)) down++
-    else if (one.prompt?.isFresh) fresh++
+    else if (one.prompt?.isFresh && !one.prompt.isUsed) fresh++
     else
       try {
         await $.fs.write(requestPath($, one.id), `${JSON.stringify({ at })}\n`)
@@ -3187,7 +3197,8 @@ async function prepareOne($: EngineInterface, id: string): Promise<void> {
 
     return
   }
-  if (one.prompt?.isFresh) {
+  // A moved start line is used, not fresh: it is no start line this session wrote.
+  if (one.prompt?.isFresh && !one.prompt.isUsed) {
     $.ui.toast(`Prepare: ${one.name} has a fresh start line; nothing was sent`)
 
     return
@@ -4089,7 +4100,8 @@ export const register: Register = (on, settings) => {
       </Box>
     )
 
-    // The two pages (#455): the queue, and Start lines. The pane opens on the queue.
+    // The two pages (#455): the queue, and Start lines. The first view is the queue;
+    // after that the pane keeps the page it was closed on.
     const pageButtons = (
       <Box flexDirection="row" gap={2}>
         <Button
@@ -4105,7 +4117,9 @@ export const register: Register = (on, settings) => {
       </Box>
     )
 
-    // What waits on a session that is not running, so none sits unseen.
+    // What waits on a session that is not running, so none sits unseen. It stands
+    // on the queue page only and ignores the project filter: an item held for a
+    // hidden project is listed too.
     const heldList = tracked.held.length > 0 && (
       <Box flexDirection="column" marginBottom={1}>
         <Text bold color="red">
