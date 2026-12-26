@@ -8,21 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 15:44 UTC, by session
-164a383d-bc48-40b5-9359-ec271a93cecd, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a
-clear,** at the 300K alarm. Compacts since the last clear: 0. **One run goes on:** the hook
-tests of PR #484; their result comes as a comment on that PR.
-**Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over a
-reset by the planner; after any other clear he types it again.
+2026-12-26, 16:05 UTC, by session
+77c5e81e-4b98-4e88-971a-1ef746089ce9, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Working.** Compacts
+since the last clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-26,** after the clear too; it carries
+over a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
 PRs, the tickets under Next and the running builders were read live.
 
-Sizes of this block: 167 lines and about 9,500 bytes (budget 300 / 18,000).
-
-`origin/main` and both checkouts are at `46ecd39` (PR #501). The tests on `main` were still
-running there: read them before the next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `46ecd39` (PR #501). Its test run 51969601480 hung in
+Windows shard 2 (normal: 4 minutes; its limit is 40, so 16:21 UTC). No merge before it is green;
+if it fails, the re-run is Ben's (an Action). The hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
 
@@ -36,22 +34,19 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #484** (#464 and #461, medium) at `9a8a995`: F1 is closed, CI and hygiene are green
-   (pull/484 issuecomment-8096886550). Left: the manager's hook tests, whose result is the PR's
-   last comment. If it is not there, run them again (how: issuecomment-8094114388; eight shards of
-   the main part and four of the baseline side by side, then `takes_little_time` alone). All green:
-   Ben's word by button. The question says in general words that the hook now refuses any shell
-   command with a non-standard space character, and that none was seen in 44 days. The inputs stay
-   in the draft advisory that #464 names, never in public. After the merge and the pull: the one
-   check that the ruling at the end of that advisory names, its result there.
-2. **PR #503** (#192's rest, medium) at `15364df`, with `main` taken in and version 0.9.29: read CI
-   at the head, then two review passes at once, full, effort high (832 lines); then hygiene,
-   Green and Ben's word (a settings template and rule text).
-3. **PR #505** (#496, low) at `dea53e4`, version 0.9.29 too: read CI at the head, then one review,
-   full, effort low; then hygiene, Green and Ben's word (a hook). Of #503 and #505 the second to
-   merge takes `main` in and 0.9.30, and is asked at the new head.
-4. **PR #506** (#366) at `3603d3e` is the planner's own rule text: one document review at effort
-   low before Ben's merge question (`code-review.md`), the sizes of rule text counted again.
+1. **PR #484** (#464 and #461, medium) is Green at `9a8a995` (issuecomment-8097096465) and **Ben gave
+   the merge word** for that head (issuecomment-8097213464). Left: `main` green, the merge, the pull
+   of both checkouts, closeout of t464, both heads to the managers that got the notice (owner-queue,
+   docs, dff-builder-manager, dff-etl, dff-app) and tools-planner. Then the one check that the ruling
+   at the end of the draft advisory of #464 names, its result there, never in public.
+2. **PR #506** (#366, the planner's own rule text) is Green at `3603d3e`, no blocking finding, six
+   advisory (issuecomment-8097096480). The planner was asked: as it is, or fix F2 and F1 first. Then
+   Ben's word at the head it names. It can merge before #503 and #505 and keeps 0.9.29.
+3. **PR #505** (#496, low) at `dea53e4`: F1 blocking, back with t496 (issuecomment-8097096466). After
+   its answer: a fresh reviewer re-checks F1 alone, then the ruling, Green and Ben's word (a hook).
+4. **PR #503** (#192's rest, medium) at `15364df`: F1 and F2 blocking, back with t192
+   (issuecomment-8097096515). After its answer: a fresh re-check of the two, the ruling, Green and
+   Ben's word. #505 and #503 each take `main` in and one version up after the merge before them.
 5. **The Tools board (#357)** is the docs lane's now; what is left of it stands in
    issues/357 issuecomment-8093728887.
 6. **#400** closes when a builder past 300K has got its text: the fix is live since
@@ -75,9 +70,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 - **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: idle, PR #484
   (about 185K tokens at 15:42 UTC).
 - **t192-lint-commands,** #192, session d38a6dda-6272-419f-99b0-bea96def95a6: PR #503, medium,
-  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here (about 198K tokens at 15:42 UTC).
+  dispatched 2026-12-26 from `d1d2b1b` on Ben's go here (about 198K tokens at 15:42 UTC); in its round.
 - **t496-role-alarm,** #496, session 81d57a7c-9a67-4271-b17b-1c68ac39dcda: PR #505, low,
-  dispatched 2026-12-26 from `5c8d6b5` without Ben's word (#300).
+  dispatched 2026-12-26 from `5c8d6b5` without Ben's word (#300); in its round.
 
 Each is on `worktree-<its name>`. No reviewer is running. The last sweep was after PR #501: none
 loose. The worktree `rules-366` is the planner's, of PR #506.
