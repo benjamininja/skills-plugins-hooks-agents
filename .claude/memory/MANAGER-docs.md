@@ -41,13 +41,11 @@ dispatch, a merge or a closeout does.
 
 1. **#487, the common standard for milestones and labels.** Ben answered the first
    round with research first, one standard for all three projects, dynasty's ways
-   included (issues/487 issuecomment-8094310808). Four read-only subagents run in this
-   chat: one per repository, one on the planning skills and GitHub's documentation.
-   Next action: check their main figures, then write one evidence summary, safe for a
-   public ticket.
-2. A blind read: a fresh subagent gets the evidence only, never the leanings on #487,
-   and proposes a standard. Then hold it against the leanings and bring Ben the
-   result by button.
+   included (issues/487 issuecomment-8094310808). The evidence is in and posted there
+   ("the evidence for the standard").
+2. A blind read runs in this chat: a fresh subagent proposes a standard from the
+   evidence only, never the leanings on #487. Next action: hold it against the
+   leanings, and bring Ben the result by button.
 3. Still to ask: the state labels beside the board's Status, one color per label
    family, GitHub's unused default labels, who keeps the standard.
 4. Then the planners of the other two projects comment on #487, before any label or
@@ -61,8 +59,8 @@ dispatch, a merge or a closeout does.
 
 ### In flight
 
-No builder. Subagents: the four of Next 1. If a clear came, look for their reports
-before starting them again.
+No builder. One subagent: the blind read of Next 2. If a clear came, look for its report
+before starting it again.
 
 ### Peers
 
