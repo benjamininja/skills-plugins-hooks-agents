@@ -53,6 +53,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: one Action in the queue, "#191: make the trial repository, the App and its key", the planner's,
   with the planner's own Session id (b78a3213-816d-4ae9-b121-8931325e48e7). Entered 2026-12-26.
+- On the planner: #447's card in Ready and four lines of its brief (issues/447 issuecomment-8099185705,
+  label `waits:planner`). The planner is cleared and answers that label first.
 - On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged and pulled, and
   each closes out its own worktree (`t234-notes-heard`, `docs-508`).
 
@@ -80,7 +82,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-owner-queue-manager (the lane, #407):
-  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id a63a7fcd-2e8f-449e-aae4-2c552c97e409
+  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 2b5c1d3c-7884-46b5-a63f-2a099aee88a1
 - tools-docs-manager (the docs lane, #487):
   `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id f43df3d6-b44c-40d0-acfa-ba7efc642a34
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
