@@ -8,15 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-25, about 16:05 UTC, by session
-1acb8949-e6ee-4311-b9a5-b8d06e027475, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
-for the end of Ben's day,** at about 305K tokens. Compacts since the last clear:
-0. **Ben typed `session-dispatch` in this chat on 2026-12-25,** after his clear
-at about 15:05 UTC. It carries over the planner's reset; after any other clear he
-types it again.
+2026-12-26, about 12:05 UTC, by session
+14742fd3-88b3-4500-a7e7-4545dc03959d, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
+after its planner's reset of 2026-12-26. Compacts since the last clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over the
+planner's reset; after any other clear he types it again.
 
-**The accuracy pass** (#427) was made at this save. Every issue, PR and comment
+**The accuracy pass** (#427) was made at the save of 2026-12-25. Every issue, PR and comment
 that this block and the Reference part name was read on GitHub, and every peer's
 id in the app's session list. Not checked: whether each line under Lessons still
 holds, since most have no record of their own.
@@ -37,9 +36,7 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
-1. **At the start,** push this file with the new queue id: dff-builder-manager
-   reads it from Saved. dff-planner, tools-planner and tools-owner-queue-manager
-   get it by message.
+1. Done 2026-12-26: the new queue id is pushed and sent.
 2. **PR #467 and PR #469: Ben's merge word,** one button for both. Both are Green
    with the re-proof posted: #467 at `51e8c74` (pull/467 issuecomment-8070454236),
    #469 at `4847b60` (pull/469 issuecomment-8070411931). They change the same
@@ -48,8 +45,9 @@ rule text comes with #401).
    #469 is a hook, so the pull notice goes to dff-etl-manager and dff-app-manager
    too.
 3. **#464** (medium, #461 rides along): its builder saved and ended at `b0d7bd1`
-   (issues/464 issuecomment-8070464834). **First the planner's ruling** on one
-   existing test (Waiting). Then a fresh builder, same name, with `-NoSetup`: the
+   (issues/464 issuecomment-8070464834). **The planner has ruled** on the one
+   existing test (issues/464 issuecomment-8092431954; the text is in the draft
+   advisory, for the prompt only). A fresh builder, same name, with `-NoSetup`: the
    baseline run, the security review, the PR. Then the review (full, high; two
    passes at 600 lines or more), the re-proof with the hook tests run by the
    manager, and Ben's word. No detail of the gap goes on GitHub; at the PR only
@@ -72,11 +70,9 @@ rule text comes with #401).
 ### Waiting
 
 - On Ben, in the queue: "Start the threat-model reminder twice by hand (#203)",
-  Session 1acb8949-e6ee-4311-b9a5-b8d06e027475. When it is ticked: read both runs,
+  Session 14742fd3-88b3-4500-a7e7-4545dc03959d. When it is ticked: read both runs,
   post them on #203 and close it. With no tick by 2027-01-01, 13:23 UTC, the
   schedule makes the first run.
-- On the planner: the ruling on #464's existing test, asked in the draft advisory,
-  section N, with the label `waits:planner` on the ticket (Next 3).
 - On the planner's text PRs, each read as not merged on 2026-12-25:
   - ADR-0020 line 206 still says that the closeout script never deletes a remote
     ref (F5 of PR #424's review);
