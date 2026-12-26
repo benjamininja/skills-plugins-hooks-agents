@@ -2216,7 +2216,7 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   }
   if (isClash && !isClashTold) {
     isClashTold = true
-    $.ui.toast('Two queues in the queues setting have the same name; both use their folder\'s name')
+    $.ui.toast('A name in the queues setting is used twice; both queues use their folder\'s name')
   }
   if (queues[0]?.hasFile === false && !isWarned) {
     isWarned = true

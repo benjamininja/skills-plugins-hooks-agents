@@ -183,17 +183,17 @@ test('queueSetting reads a path, a name and a path, and leaves anything else as 
 
 test(
   'the name stands in both texts of Bring to chat',
-  { options: { queues: [`dff = ${DYN}`] } },
+  { options: { queues: [`main = ${MINE}`] } },
   async ($, on) => {
     const { sent } = world(on, THREE())
     await $.command.run({ command: 'owner', args: 'role planner' })
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
     await ui.press({ key: 'expand-all' })
-    await ui.press({ key: `bring:${DYN}|decision:Their thing` })
+    await ui.press({ key: 'bring:decision:Own thing' })
     expect(sent).toHaveLength(1)
-    expect(sent[0]).toContain(', queue dff')
+    expect(sent[0]).toContain(', queue main')
     const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({ prompt: sent[0] })
-    expect(context.join('\n')).toContain('of the queue dff.')
+    expect(context.join('\n')).toContain('of the queue main.')
     await ui.unmount()
   },
 )
