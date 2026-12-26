@@ -27,13 +27,13 @@ and the label `waits:planner` were read live.
 
 ### Next
 
-1. **#191, step 2** (high): Ben is at his steps (the Action in the Tools queue; what is done and what is left:
-   issues/191, the planner's last comment of 2026-12-26). He pressed Bring to chat on it, so the entry ends with the button
-   that the mod asks for. When he says that the rest is done: read the rule of the trial repository (it has to hold `update`),
-   then the trial by the table of issuecomment-8098605091, lines 1 to 7, with the script's own `main(argv, deps)` and a list
-   of projects of its own. Then he merges the second trial pull request. Then step 3's briefs.
+1. **#191, step 2** (high): **Ben's steps are done** (issues/191, the planner's last comment of 2026-12-26: the rule, the stored key and
+   the deleted key file were checked). Now the trial by the table of issuecomment-8098605091, lines 1 to 7, with the script's
+   own `main(argv, deps)` and a list of projects of its own, so Ben's list stays alone. Line 1 also shows whether the App is
+   installed and has the right permissions. Then Ben merges the second trial pull request. Then step 3's briefs.
 2. **#295** (high): the brief is the body, with Ben's go in both chats (issuecomment-8099306492, issuecomment-8099397026). The builder's
-   whole list of 92 inputs is the last part of section P (issuecomment-8099531583), so the general manager can start it.
+   whole list of 92 inputs is the last part of section P (issuecomment-8099531583), and it is dispatched
+   (issuecomment-8099681326).
    **Left for the planner:** when its builder is green, the count at the PR's head against `main`, over the real calls in the
    transcripts: fewer than 20 newly refused, and the hook's time not up by more than a tenth. It runs in parts side by side.
    Post counts only. Read the private note on PR 384 before any public text.
@@ -75,8 +75,7 @@ and the label `waits:planner` were read live.
 
 ### Waiting
 
-- **On Ben:** the Action "#191: make the trial repository, the App and its key" (`Session:`
-  1dee2b67-fa34-4d71-963f-dc8637719878), in the Tools queue. A good result of its step 6 is the line "Stored the App's key and id".
+- **On Ben:** nothing from this session. His ticked #191 entry leaves the queue with the general manager's next edit.
 - **On the general manager:** the document review of PR #521 and its merge question; the start of #295; PR #520.
 - **On the owner-queue manager:** PR #519.
 - **On the docs manager:** the talks with Ben (issues/487 issuecomment-8098287701, part 3), and the closes of the other two
