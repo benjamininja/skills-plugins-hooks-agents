@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 18:35 UTC, by session
+2026-12-26, 18:46 UTC, by session
 bb6ed4a0-6bac-4277-9a22-03315957a556, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for the morning's reset,** at the
 end of the day (issues/427 issuecomment-8100272320) and past the 300K alarm. Compacts since the last clear: 0.
@@ -18,9 +18,8 @@ a reset by the planner; after any other clear he types it again.
 The accuracy pass (#427) was made at this save: every ticket and PR under Next, Waiting and In flight was read live,
 and the queue file is empty. Not checked: the Reference block, line by line.
 
-`origin/main` and both checkouts are at `49691ad` (PR #521); the run on `b91f3d2` before it is green, the one on
-`49691ad` was still going at this save: **read it first.** One background wait on that run may still end after this save.
-Sizes: this block 108 lines and 6,748 bytes (budget 300 / 18,000); the read list 33,604 bytes.
+`origin/main` and both checkouts are at `e534323` (PR #522), and its test run is green. No background run is going on.
+Sizes: this block 109 lines and 6,792 bytes (budget 300 / 18,000); the read list 33,648 bytes.
 
 ### Next
 
@@ -34,21 +33,23 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **#295** (high): builder t295-odd-syntax was told to go on to its green report, then to save. **Its inputs never go on
+1. **Two ready queue entries go into the queue first,** each whole in a comment, each with its raiser's own Session id: the
+   Decision on #185 (issues/185 issuecomment-8100382677) and the Decision on closing #487 (issues/487
+   issuecomment-8100487744). Check each raiser's id under Peers at that time.
+2. **#295** (high): builder t295-odd-syntax was told to go on to its green report, then to save. **Its inputs never go on
    GitHub** (section P of the second draft advisory; a copy is in its `builder-state` folder). First look for its report
    and its PR. At a green report the planner's count at the head comes first, then two review passes with no input in any
    comment, the hook tests by the manager, and Ben's word. The reviewers look at the look-back change and the escaped-space
    case, which the builder tells by message. No report: it is replaced as `session-dispatch` "Follow up" says.
-2. **The pull after PR #522** (the docs manager's, #382), if it merges in the evening: it sends a line, the pull is this manager's.
 3. **#526** (medium, step 3 of #191, `Review: two`): its brief is in the body, the card stands in Backlog. It needs Ben's go,
    by button here, and the card in Ready.
 4. **#477 and #53** (both low, cards in Ready): under the trial of #300, in the planner's order. **#54** (low) stands in Backlog.
 
 ### Waiting
 
-- On Ben: nothing in the queue. His go for #526 is not asked yet.
+- On Ben: nothing in the queue yet (Next 1). His go for #526 is not asked yet.
 - On the planner: nothing now; its count for #295 after the green report.
-- On the docs manager: its line after PR #522. On the owner-queue manager: nothing; t185-queue-names is its builder.
+- On the docs manager and the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
 
