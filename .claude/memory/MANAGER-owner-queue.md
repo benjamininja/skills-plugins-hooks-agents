@@ -34,46 +34,48 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:15 UTC, by session a63a7fcd-2e8f-449e-aae4-2c552c97e409, named
-**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0. The
-session stands in its state worktree, not in the main checkout.
+2026-12-26, 17:28 UTC, by session a63a7fcd-2e8f-449e-aae4-2c552c97e409, named
+**tools-owner-queue-manager**. **Prepared** for a clear, on Ben's word, at about 300K tokens;
+no background command and no subagent runs. Compacts since the last clear: 0. The session
+stands in its state worktree, not in the main checkout.
 **`session-dispatch`:** Ben typed it in this session on 2026-12-26.
 **Role in the mod:** held, by the start line Ben pasted.
 
-`main` stands at `5809699` (PR #509), and the main checkout with it. PR #506 changed the
-rules this role reads: a start check before each dispatch, and the card on board 4.
+`main` stands at `37965db` (PR #514), right after `7ded68c` (PR #510, this lane's); the tests
+of both were not read yet. Both checkouts stood at `5809699`; the pull is owed by the general
+manager, who was told. Sizes: 144 lines, about 8400 bytes (budget 300 / 18,000).
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body).
 
-1. **#438 is done:** merged (PR #504, `d90557b`), tests green, its builder closed out.
-2. **#234** (medium): PR #510 at `5cb1c1c` was Green, and Ben answered the merge question
-   with "Fix the rare case first". A fresh builder is at work ("In flight"). Next, at its
-   new head: one fresh review of the change since `5cb1c1c` (the two full passes are done),
-   `tools/reproof.py`, the hygiene hook, then the merge question again. After the merge:
-   both #234 and #512 closed, a line to the general manager, the closeout after its pull.
+1. **#234 and #512 are done** (PR #510, `7ded68c`, owner-queue 0.21.3). Left: read `main`'s
+   tests on that commit and on `37965db` (red is a revert PR and an Action for Ben); once the
+   general manager reports the pull, the closeout of `t234-notes-heard` ("In flight").
+2. **The next ticket is #350** (low, held), then **#185** (medium, not held), **#344** and
+   **#347** (held). Ask the planner which of them gets its brief and its hold off first; the
+   start check of `session-dispatch` (since PR #506) wants the card in Ready. #185's three
+   questions are answered (issues/185 issuecomment-6885472513), and its brief starts from
+   PR #470's filter.
 3. **#443:** the live check of the role passed and is posted. Open for one line: a
-   `Session:` line re-keyed at a reset with an open queue entry. The clear of 2026-12-26,
-   about 15:00 UTC, had no open entry, and neither has the next one. Look at a later one,
-   then close.
-4. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
-   are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
-   filter.
-5. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
+   `Session:` line re-keyed at a reset with an open queue entry. No clear of 2026-12-26 had
+   an open entry. Look at a later one, then close.
+4. **#226** last. **#262's half in the mod** (held): nothing of it is built until the record
    on #405 stands (issues/262 issuecomment-8041200108).
 
 ### Waiting
 
-- On the planner, the general manager and Ben: nothing. No entry of this session is in the
-  queue.
+- On Ben: nothing. No entry of this session is in the queue.
+- On the general manager: the pull of both checkouts after PR #510.
+- On the planner, holding nothing: one line in `builder.md`, that a builder pushes with
+  `git push -u origin <branch>` every time (issues/234 issuecomment-8098759257).
 
 ### In flight
 
-- **`t234-notes-heard`**, #234 with items 1, 2 and 3 of #512, PR #510: the second builder,
-  session ce4d54b1-3209-488c-bed0-a60b8681d6cd (short id ce4d54b1), dispatched 2026-12-26 at
-  about 17:12 UTC on branch `worktree-t234-notes-heard`. Its brief is the planner's list,
-  issues/234 issuecomment-8098405929. The first one (c110f3e8) ended at its save, stopped.
+- **`t234-notes-heard`**, #234 and #512, done, its PR merged; to be closed out after the pull:
+  session ce4d54b1-3209-488c-bed0-a60b8681d6cd (short id ce4d54b1), branch
+  `worktree-t234-notes-heard`. `claude stop`, the closeout script, then `claude rm`, and
+  `claude rm` for its first session too (c110f3e8, stopped).
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
@@ -96,6 +98,10 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
+- Of PR #510, live, in a process on mod 0.21.3: a comment with a Mark done on one entry
+  reaches the raising session once (pull/510 issuecomment-8098986901). R1 to R3 of the last
+  review stay on that PR (issuecomment-8098953636): the next ticket on these lines may
+  correct the two README sentences.
 - Of PR #470, live, in a process on mod 0.18.0 or later (issues/455 issuecomment-8070160653):
   a card shows its session's full name; how the filter and the cards look.
 - #411, live, in a chat on mod 0.17.0 or later (pull/458 issuecomment-8069465879): one
@@ -114,8 +120,10 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
-- 2026-12-26, Ben by button here: PR #510 is not merged at `5cb1c1c`; the rare case is fixed
-  first (pull/510 issuecomment-8098378355).
+- 2026-12-26, Ben by button here: PR #510 merged at `8bac927` as `7ded68c` (pull/510
+  issuecomment-8098986901), after the rare case was fixed first (issuecomment-8098378355).
+- 2026-12-26, Ben by button here: a builder's refused `git push origin <branch>` goes in the
+  allowed form, with `-u` (issues/234 issuecomment-8098759257).
 - 2026-12-26, the planner: a card stays in In Review when its PR goes back to a fresh
   builder; the text goes in PR #513 (issues/234 issuecomment-8098405929).
 - 2026-12-26, Ben by button here: the go for #234 (issues/234 issuecomment-8097520922).
