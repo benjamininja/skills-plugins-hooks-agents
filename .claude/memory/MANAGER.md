@@ -8,24 +8,22 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, about 12:05 UTC, by session
+2026-12-26, about 12:55 UTC, by session
 14742fd3-88b3-4500-a7e7-4545dc03959d, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,**
-after its planner's reset of 2026-12-26. Compacts since the last clear: 0.
-**Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over the
-planner's reset; after any other clear he types it again.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared
+for a clear,** on Ben's ask, at about 305K tokens. Compacts since the last clear:
+0. **Ben typed `session-dispatch` in this chat on 2026-12-25;** it carries over a
+reset by the planner; after any other clear he types it again.
 
-**The accuracy pass** (#427) was made at the save of 2026-12-25. Every issue, PR and comment
-that this block and the Reference part name was read on GitHub, and every peer's
-id in the app's session list. Not checked: whether each line under Lessons still
-holds, since most have no record of their own.
+The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open
+PRs, the running builders and `main` were read on GitHub.
 
-Sizes of this block: 148 lines and 7812 bytes (budget 300 / 18,000); with the
-preferences and `PROJECT-RULES.md`, the read list: 34278 bytes.
+Sizes of this block: 150 lines and 7957 bytes (budget 300 / 18,000).
 
-`origin/main`, the main checkout and the live clone are level at `9531dee`
-(PR #475). CI on `main` was still running there at this save: read it before the
-next merge. The hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and the main checkout are at `ee86f8a` (PR #479, merged by
+tools-owner-queue-manager, who pulls). CI on `main` was still running there: read
+it before the next merge. The hand-over is recorded (issues/228
+issuecomment-7017901725).
 
 ### Next
 
@@ -36,32 +34,34 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. A merge waits for CI on `main`'s newest commit (#407; the
 rule text comes with #401).
 
-1. Done 2026-12-26: the new queue id is pushed and sent.
-2. Done 2026-12-26: PR #467 and PR #469 are merged and closed out.
-3. **#464** (medium, #461 rides along): its builder saved and ended at `b0d7bd1`
-   (issues/464 issuecomment-8070464834). **The planner has ruled** on the one
-   existing test (issues/464 issuecomment-8092431954; the text is in the draft
-   advisory, for the prompt only). A fresh builder runs since 2026-12-26: the
-   baseline run, the security review, the PR. Then the review (full, high; two
-   passes at 600 lines or more), the re-proof with the hook tests run by the
-   manager, and Ben's word. No detail of the gap goes on GitHub; at the PR only
-   what the code does now.
-4. **#192:** PR #475 (checks 1, 2, 3 and 7) is merged and closed out. The rest,
-   checks 4, 5, 6 and 8 with advisory F7 (pull/475 issuecomment-8093169832), waits
-   for the planner's plan; no builder until then.
-5. **#471** (low), PR #478: round one of the review is posted at `89817fa`, with F1
-   and F2 blocking (pull/478 issuecomment-8093194864); its builder has it and takes
-   `main` in, version 0.9.22. After its answer: a fresh re-check of the two, one
-   real run of the script on this file, hygiene, the re-proof and Ben's word.
-   **PR #476** (the planner's rule text, #427) merges after it: the document review
-   is over, four advisories (pull/476 issuecomment-8093039827). Tell the planner when
-   #478 has merged; it then takes `main` in, and Ben's word is asked at that head.
-   **#460** (low, under the trial of #300) runs since 2026-12-26: review (full, low),
-   re-proof, Ben's word (a hook).
-6. **#400** closes when a builder past 300K has got its text: the fix is live since
+1. **At the start,** save this file with the new queue id. dff-builder-manager reads
+   it from Saved; dff-planner, tools-planner and tools-owner-queue-manager get it by
+   message.
+2. **PR #478** (#471, low) at `8a4fd6f`: CI green, merge state CLEAN, the builder's
+   answer is in (pull/478 issuecomment-8093234496). A fresh reviewer re-checks F1 and
+   F2 of round one (pull/478 issuecomment-8093194864); then one real run of the
+   script on this file, hygiene, the ruling table, the re-proof and Ben's word. Then
+   the pull and the closeout of `t471-state-refs`.
+3. **PR #476** (the planner's rule text, #427) after PR #478: the document review is
+   over, four advisories (pull/476 issuecomment-8093039827). Tell the planner that
+   #478 has merged; it takes `main` in, and Ben's word is asked at that head.
+4. **PR #480** (the planner's rule text, #401) at `2afe615`: its one document review
+   is not started. Then Ben's word.
+5. **PR of #460** (low, under the trial of #300) when its builder reports: review
+   (full, low), hygiene, re-proof, Ben's word (a hook).
+6. **PR of #464** (medium, #461 rides along) when its builder reports: review (full,
+   high; two passes at 600 lines or more), the hook tests run by the manager, and
+   Ben's word. No detail of the gap goes on GitHub: only what the code does now.
+7. **The Tools board (#357):** Ben asked on 2026-12-26 for it to be organized; his
+   words, the figures and the advice are in issues/357 issuecomment-8093357700. The planner
+   plans it with Ben, #366 with it (label `waits:planner`). This manager then runs
+   `tools/board.py` on board 4.
+8. **#192's rest** (checks 4, 5, 6 and 8, and F7 of pull/475 issuecomment-8093169832)
+   waits for the planner's plan.
+9. **#400** closes when a builder past 300K has got its text: the fix is live since
    PR #469. t464 was started before that pull and has the old hook, so this manager
    still reads its size and tells it past 300K to save and end.
-7. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+10. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -81,9 +81,12 @@ rule text comes with #401).
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running.
-- **t471-state-refs,** #471, session 977ae633-9c52-4c9e-bf3d-894224ca20e1: running.
-- **t460-alarm-text,** #460: started 2026-12-26; its id is in `claude agents --json`.
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running;
+  its last commit on GitHub is `b0d7bd1`.
+- **t471-state-refs,** #471, PR #478, session 977ae633-9c52-4c9e-bf3d-894224ca20e1:
+  done with round one, idle, kept until the merge.
+- **t460-alarm-text,** #460, session 5d0c583f-007e-4d91-bb77-5fbf989b3044: running;
+  its plan is on the ticket, no commit on GitHub yet.
 
 Each is on `worktree-<its name>`. No reviewer and no background command of this
 manager is running. The last sweep was after PR #475: none loose.
