@@ -1,4 +1,4 @@
-Tier: <haiku | low | medium | high | none (owner-led)>
+Tier: <haiku | low | medium | high | none (worked with the owner)>
 
 ## Evidence
 

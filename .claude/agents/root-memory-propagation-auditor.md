@@ -70,3 +70,6 @@ automatic and judged, not manual and after-the-fact.
 - If `known-downstream-repos.json` is empty or missing, say so plainly
   rather than silently reporting "no findings" — an empty registry means
   "nothing was checked," not "everything is clean."
+- If a path in `known-downstream-repos.json` does not exist on this machine,
+  say so by name in your report and skip it. Never report it as swept with
+  no findings.

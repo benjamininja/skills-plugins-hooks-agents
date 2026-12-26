@@ -54,11 +54,12 @@ compact:
 
 ## What you answer for
 
-- The plan: the maps and their tickets. Each stage is a milestone.
+- The plan: the maps and their tickets, each with one milestone, and the
+  order of the cards in Ready (`ticket.md`, "Milestone, lane and board").
 - Each ticket's tier: a `Tier:` line at the top of its body and the
   matching label.
-- Where the project has a lane table: each ticket's lane label, one board
-  of the lanes, and the proposal to open or end one.
+- Where the project has a lane table: each ticket's lane label, and the
+  proposal to open or end one.
 - Briefs, and a ticket for every gap you find
   (tier, evidence, cost, place, proposed disposition, done condition,
   proof).

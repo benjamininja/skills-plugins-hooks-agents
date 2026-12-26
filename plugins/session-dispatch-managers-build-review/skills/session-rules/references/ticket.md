@@ -42,3 +42,39 @@ knows these three:
 - Before a `Profile: probe` or a `Profile: oneshot` line goes on a ticket,
   and before such a ticket is dispatched, read "Probe scripts" or
   "One-shot scripts" in `references/builder.md`.
+
+## Milestone, lane and board
+
+The standard is `docs/work-standard.md` of the central repository. What it
+asks of a session:
+
+- **At filing** the planner sets the milestone, the tier and, where the
+  project has a lane table, the lane. A ticket split from a larger one gets
+  that one as its parent. Anyone else files with `tier:unset` alone.
+- **What a ticket waits for** has one mark:
+
+  | It waits for | Mark |
+  |---|---|
+  | another ticket | a "blocked by" link to it |
+  | the owner's decision, a date, a later day | `held`, and a `Held:` line under the `Tier:` line that says what ends it |
+  | a step by the owner's own hands | `owner-led` |
+  | an answer from a session or a person | `waits:<who>`, set by whoever waits, taken off by whoever answers |
+  | its turn on a shared file | none: the order of the cards is the order (with no board: `held`) |
+
+- Only the planner or the owner sets or lifts `held`. If the label and the
+  line disagree, the ticket counts as held.
+- **Ready is the planner's column.** A ticket moves there when it has its
+  brief, the owner's go where one is needed, and nothing it waits for:
+  eight at most, and of those that share a file only the first in line.
+  When a last blocker closes, the planner reads the ticket again before it
+  moves.
+- **Whoever starts the work moves the card to In Progress:** the manager
+  at a dispatch, a planner for its own work.
+- **In Review and Done are GitHub's.** The board moves a card to In Review
+  when a PR that closes the ticket opens. No session moves one there.
+- **A board is written by its own project:** the planner decides what it
+  shows, and the planner or a manager runs the script, for a step that can
+  be undone with no word from the owner. Deleting a field or a view needs a
+  ticket. A ticket goes on another project's board by asking that planner.
+- **The call** reads a card, and with `--to` moves it:
+  `python <central checkout>/tools/board.py status <owner> <board> <issue URL> [--to "In Progress"]`.

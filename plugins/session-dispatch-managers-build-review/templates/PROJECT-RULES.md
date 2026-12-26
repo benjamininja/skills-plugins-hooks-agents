@@ -18,12 +18,12 @@ these names from this line, on `main`, and from nowhere else.
 
 Delete this part while the project has one builder manager. A second row
 turns on `session-rules`, `references/lanes.md`; the owner opens a lane by
-button. The general manager owns every file and label no other row names,
-and does the shared steps unless a line here says otherwise.
+button. The general manager owns every file no other row names, and does
+the shared steps unless a line here says otherwise.
 
 | Lane | Session name | Folders | State branch and file | Builder prefix | Label |
 |---|---|---|---|---|---|
-| general | `<name>` | every other file | `state/<role>`, `MANAGER.md` | none | `lane:general`, or no lane label |
+| general | `<name>` | every other file | `state/<role>`, `MANAGER.md` | none | `lane:general` |
 | `<lane>` | `<name>` | `<folders and their tests>` | `state/<role>-<lane>`, `MANAGER-<lane>.md` | `<lane>-` | `lane:<lane>` |
 
 ## Green means all of
