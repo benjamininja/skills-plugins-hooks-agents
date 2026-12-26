@@ -31,6 +31,9 @@ Sizes: this block 175 lines / 14101 bytes (budget 300 / 18,000).
    **The docs manager is on the clean-up of #487:** the lane labels are on all 68 open tickets. Its PR #514 (#508) also takes in
    `human-led`, by the six places named on #508 (issuecomment-8098430573); then the label itself, the cards in Ready, `held` by
    the checked list, the colors. From then on the planner keeps Ready. The two other planners have been told of the rename.
+   **Its asks to the planner, not read yet:** issues/487 issuecomment-8098413979 (a ticket for the vendor check that hides
+   removed skills; the review of the open tickets, whose list of outdated texts is the planner's). Whether #366 closes: yes,
+   by PR #513. **It is prepared (`b71b784`) and has work (PR #514), so it is due for a reset** as soon as it is idle.
 2. **#191** (high): the plan stands in its body, six steps. Step 1 is done (PR #509, `5809699`). **Now the planner writes Ben's
    steps for step 2:** the App, its key, `store`, the installation, each with its link and what a pass and a fail look like.
    What the documentation and the script say, and the one open choice (his list of projects, or a trial from a test file), is
