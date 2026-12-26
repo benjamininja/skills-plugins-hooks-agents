@@ -298,6 +298,50 @@ def test_f8_the_output_names_the_repository_of_bare_numbers(monkeypatch, capsys,
     assert "own/repo" in out
 
 
+@pytest.mark.parametrize("text", ["owner/Repo issues/12", "owner/Repo pull/12",
+                                  "benjamininja/Python-PowerBI-DynastyFantasyFootball issues/368"])
+def test_f9_owner_and_repo_before_issues_name_that_repo(text):
+    o, r = text.split()[0].split("/")
+    assert list(refs(text)) == [(o, r, int(text.rsplit("/", 1)[1]))]
+
+
+def test_f9_output_shows_the_named_repo_not_this_one(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "repo", 368): node("Issue", "OPEN", None, "Wrong one"),
+                 ("bn", "Dyn-Repo", 368): node("Issue", "CLOSED", "2026-12-01T00:00:00Z",
+                                                "Right one")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "bn/Dyn-Repo issues/368", fake)
+    assert "Right one" in out and "Wrong one" not in out
+    assert "bn/Dyn-Repo#368" in out
+
+
+@pytest.mark.parametrize("text", ["GitHub issues/192", "follow-up issues/449",
+                                  "2026-12-26 pull/475", "v0.9.22 pull/467"])
+def test_f1_a_guessed_word_falls_back_to_this_repo_and_says_unsure(
+        monkeypatch, capsys, tmp_path, text):
+    n = int(text.rsplit("/", 1)[1])
+    fake = Fake({("own", "repo", n): node("Issue", "CLOSED", "2026-12-01T00:00:00Z", "Mine")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, text, fake)
+    line = [ln for ln in out.splitlines() if ln.startswith("#%d " % n)][0]
+    assert "closed 2026-12-01" in line and "Mine" in line
+    assert "unsure" in line and text.split()[0] in line
+    assert "not found" not in out
+
+
+def test_f1_a_stop_word_such_as_prs_is_never_a_guess():
+    assert list(refs("PRs pull/475")) == [("own", "repo", 475)]
+
+
+def test_f1_a_guessed_word_that_github_finds_is_used_and_said(monkeypatch, capsys, tmp_path):
+    fake = Fake({("own", "Other-Repo", 7): node("Issue", "OPEN", None, "There")})
+    rc, out = run_main(monkeypatch, capsys, tmp_path, "Other-Repo issues/7", fake)
+    line = [ln for ln in out.splitlines() if "Other-Repo" in ln][0]
+    assert "There" in line and "guess" in line
+
+
+def test_a_link_without_a_scheme():
+    assert list(refs("github.com/a/b/issues/5")) == [("a", "b", 5)]
+
+
 def test_dash_ref_is_refused(monkeypatch, capsys):
     fake = Fake()
     monkeypatch.setattr(sr, "run", fake)

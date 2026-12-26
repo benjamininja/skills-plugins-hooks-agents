@@ -6,12 +6,22 @@
 Python 3.8 or later, standard library only. It only reads: it changes no file, no
 ticket and no branch. `git` and `gh` are run by argument list, never through a shell.
 
-It finds `#123`, `issues/123`, `pull/123`, `Repo-Name issues/123`, `owner/repo#123` and
-full GitHub links. A bare number belongs to --repo, else to the `origin` remote. A repo
-named with no owner has the same owner as the bare numbers. A repo name written with a
-space (`Repo-Name issues/1`) counts only when it holds an uppercase letter, `-`, `_` or
-`.`; a plain lowercase word before `issues/` is read as text. What stands in a fenced code
-block is left out, and `issuecomment-...` is never read as a ticket.
+It finds `#123`, `issues/123`, `pull/123`, `owner/repo issues/123`, `Repo-Name issues/123`,
+`owner/repo#123` and full GitHub links (the scheme may be missing). A bare number belongs
+to --repo, else to the `origin` remote. What stands in a fenced code block is left out,
+and `issuecomment-...` is never read as a ticket.
+
+The repository of a ticket is never guessed in silence. `owner/repo issues/123` names that
+repository. A single word before `issues/` or `pull/` is one of three things:
+  - a stop word (`PRs`, `See`, `Done`), a bullet or a word ending in punctuation: not a
+    repository, the number is this repository's;
+  - a word that can be a repository name (an inner `-`, `_` or `.`, or mixed case, such as
+    `Repo-Name`, `GitHub`, `v0.9.22`): a guess, which has the same owner as the bare
+    numbers. GitHub is asked. If it has that ticket, it is used and the line says
+    `guessed`. If not, the number is read as this repository's and the line says `unsure`
+    with the word;
+  - any other plain word (`dynasty issues/884`): read as this repository's, and the line
+    says `unsure` with the word.
 
 It asks GitHub in GraphQL calls through `gh api graphql`, at most 100 numbers a call,
 and prints one line per ticket: closed or merged ones named under a Next or Waiting
@@ -32,8 +42,9 @@ BATCH = 100
 MAX_NUMBER = 2147483647  # GraphQL's Int; a larger number is `not found`, never asked
 TITLE_CUT = 60
 
-LINK = re.compile(r"https?://github\.com/([\w.-]+)/([\w.-]+)/(?:issues|pull)/(\d+)")
+LINK = re.compile(r"(?:https?://)?github\.com/([\w.-]+)/([\w.-]+)/(?:issues|pull)/(\d+)")
 OWNER_REPO_HASH = re.compile(r"(?<![\w./-])([\w.-]+)/([\w.-]+)#(\d+)\b")
+OWNER_REPO_PATH = re.compile(r"(?<![\w./-])([\w.-]+)/([\w.-]+)\s+(?:issues|pull)/(\d+)\b")
 PATH = re.compile(r"(?<![\w/-])(?:([\w.-]+)\s)?(?:issues|pull)/(\d+)\b")
 BARE = re.compile(r"(?<![\w&#])#(\d+)\b")
 HEADING = re.compile(r"^#{1,6}\s+(.*)$")
@@ -64,6 +75,8 @@ the to via waiting was with after""".split())
 def _repo_word_ok(word):
     """A word can be a repository name only when it starts with a letter or digit, does
     not end in punctuation, and holds an inner `-`, `_` or `.`, or is mixed case."""
+    if word.lower() in STOP_WORDS:
+        return False
     if not re.fullmatch(r"[A-Za-z0-9][\w.-]*[A-Za-z0-9_]", word):
         return False
     if re.search(r"[-_.]", word):
@@ -76,10 +89,12 @@ def _unsure_word(word):
     return bool(word) and word.isalpha() and word.lower() not in STOP_WORDS
 
 
-def extract_refs(text, owner, repo, notes=None):
+def extract_refs(text, owner, repo, notes=None, guesses=None):
     """{(owner, repo, number): [line numbers]} for every ticket the text names. `notes`,
     when given, gets {key: set of words} for a plain word that stood before `issues/n`
-    and was not read as a repository."""
+    and was not read as a repository. `guesses`, when given, gets {guessed key: this
+    repository's key} for a word that looks like a repository: the guessed key is in the
+    result, and the caller asks GitHub and falls back to the other key."""
     found = {}
     in_fence = False
     for no, line in enumerate(text.splitlines(), 1):
@@ -100,10 +115,15 @@ def extract_refs(text, owner, repo, notes=None):
         for m in list(OWNER_REPO_HASH.finditer(line)):
             add(m.group(1), m.group(2), m.group(3))
             line = _blank(line, m)
+        for m in list(OWNER_REPO_PATH.finditer(line)):
+            add(m.group(1), m.group(2), m.group(3))
+            line = _blank(line, m)
         for m in list(PATH.finditer(line)):
             word = m.group(1)
             if word and _repo_word_ok(word):
                 add(owner, word, m.group(2))
+                if guesses is not None:
+                    guesses[(owner, word, int(m.group(2)))] = (owner, repo, int(m.group(2)))
             else:
                 add(owner, repo, m.group(2))
                 if notes is not None and _unsure_word(word):
@@ -183,10 +203,12 @@ def origin_repo():
     return (m.group(1), m.group(2)) if m else None
 
 
-def describe(key, node, lines, home, words=()):
+def describe(key, node, lines, home, words=(), guessed=None):
     o, r, n = key
     name = "#%d" % n if (o, r) == home else "%s/%s#%d" % (o, r, n)
     where = "lines " + ",".join(str(x) for x in lines)
+    if guessed:
+        where += "  (repo word %s guessed as %s/%s)" % (guessed, o, guessed)
     if words:
         where += "  (repo word %s read as this repo, unsure)" % ",".join(sorted(words))
     if node is None:
@@ -267,15 +289,31 @@ def main(argv=None):
         print("cannot tell the repository: give --repo owner/name", file=sys.stderr)
         return 2
 
-    notes = {}
-    found = extract_refs(text, home[0], home[1], notes)
+    notes, guesses = {}, {}
+    found = extract_refs(text, home[0], home[1], notes, guesses)
     named = line_sections(text)
-    keys = sorted(found)
     try:
-        nodes = fetch(keys) if keys else {}
+        nodes = fetch(sorted(found)) if found else {}
+        guessed = {}
+        for gk, hk in guesses.items():
+            if gk not in found:
+                continue
+            if nodes.get(gk) is not None:
+                guessed[gk] = gk[1]
+                continue
+            lines = found.pop(gk)
+            nodes.pop(gk, None)
+            merged = found.setdefault(hk, [])
+            merged.extend(x for x in lines if x not in merged)
+            merged.sort()
+            notes.setdefault(hk, set()).add(gk[1])
+        missing = [k for k in found if k not in nodes]
+        if missing:
+            nodes.update(fetch(sorted(missing)))
     except RuntimeError as e:
         print("gh failed: %s" % e, file=sys.stderr)
         return 1
+    keys = sorted(found)
 
     def order(k):
         in_named = any(named.get(x) for x in found[k])
@@ -283,7 +321,7 @@ def main(argv=None):
 
     print("bare numbers read in %s/%s" % home)
     for k in sorted(keys, key=order):
-        print(describe(k, nodes.get(k), found[k], home, notes.get(k, ())))
+        print(describe(k, nodes.get(k), found[k], home, notes.get(k, ()), guessed.get(k)))
     print("%d tickets named" % len(keys))
     for line in sizes(text):
         print(line)
