@@ -32,35 +32,46 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, by session 138c2cfe-0bec-4884-84db-60b2bd92fdbe, the lane's first
-start. At work, not prepared. Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-26.
+2026-12-26, 14:32 UTC, by session 138c2cfe-0bec-4884-84db-60b2bd92fdbe, the lane's first
+start. **Prepared for its clear.** Compacts since the last clear: 0. It prepared late, past
+400,000 tokens and on Ben's ask: the size alarm did not know it as a role (issues/400
+issuecomment-8095418160). Until that is fixed, a session whose first message does not begin
+with its start line watches its own size.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; after a clear he types it again.
+**Accuracy pass:** made at this save against GitHub; not checked: the live boards' grouping.
+Sizes: 75 lines, 4201 bytes for this block (budget 300 / 18,000).
 
 ### Next
 
-1. **PR #492 is merged** (`7309444`, 2026-12-26): `docs/work-standard.md` is the standard now.
-   Left: once the general manager reports its pull, `closeout.py` for the worktree
-   `work-standard-487` (dry run, then `--apply`), and read CI on `main`'s new commit.
-2. After the Tools planner's text PR and the `state_refs.py` ticket: take `held` off the
-   tickets that only wait for a turn on a file, put `lane:general` on the 59 tickets with no
-   lane, set one color per label family. Until then no `held` comes off.
-3. Board 4: In review goes and a view by lane is made. The script can change neither a
-   column nor a grouping, so both are steps for Ben's hand: one queue entry for all three
-   boards once #366 has merged, sent ready to the general manager.
-4. The weekly check is a script ticket, not filed yet: the Tools planner's to size.
+1. **#487 stays open for the clean-up; the standard itself is done:** `docs/work-standard.md`,
+   PR #492, merged as `7309444`, tests on `main` green. Nothing to do on it until the Tools
+   planner's text PR (with #366) and the `state_refs.py` ticket are live. Next action at a
+   start: look whether they are, and whether a planner has asked something there.
+2. **Then the clean-up,** from the list in issues/487 issuecomment-8095418197: `held` off
+   where the list says so and the planner agrees, a lane label on every open ticket, the
+   standard's colors, `held` off the closed ones. **No `held` comes off before the text is live.**
+3. **Board 4, for Ben's hand,** when #366 has merged: In review goes, and a view by lane is made;
+   and a look that [By result](https://github.com/users/benjamininja/projects/4/views/11) is grouped by milestone. One queue entry with exact steps
+   for all boards that are due, sent ready to the general manager.
+4. **New tickets** keep to the seven milestones: at a start, `gh issue list --search "no:milestone"`.
+5. **#382** (held) and **#357** carry this lane's label too: the first waits for Ben's word or for
+   the planned updates, the second is the boards' record.
 
 ### Waiting
 
-- On Ben: nothing.
-- On the general manager: the pull after PR #492, asked by message.
-- On the Tools planner: its text PR and the script ticket; with them N3 of PR #492 (`waits:` read
-  before a dispatch).
-- On the dynasty and Dugout Standard planners: their own regroup, on Ben's yes (dynasty #884, Dugout
-  Standard's #230). Both were prepared for a clear when told.
+- On Ben: nothing, and no queue entry of this session.
+- On the Tools planner: its text PR, the `state_refs.py` ticket, a ticket with a tier for the weekly
+  check, and a rule to read `waits:planner` before a dispatch (issues/487
+  issuecomment-8095304669).
+- On the dynasty and Dugout Standard planners: their own regroup, on Ben's yes. Both were
+  prepared for a clear when told. The records:
+  `benjamininja/Python-PowerBI-DynastyFantasyFootball#884` (issuecomment-8095232565),
+  `benjamininja/Dugout-Standard-App#230` (the list) and `benjamininja/Dugout-Standard-App#226`
+  (what an assignee is).
 
 ### In flight
 
-No builder and no subagent.
+No builder, no subagent, no background command and no open PR.
 
 ### Peers
 
