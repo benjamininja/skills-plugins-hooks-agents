@@ -34,23 +34,25 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:44 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+2026-12-26, 14:50 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
 **tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
 **Role in the mod:** held, given by the planner's sent start line (issues/443
 issuecomment-8095256268).
 
-`main` stands at `c1f8316` (PR #491, mod 0.21.0); its tests are green.
-Both checkouts stand there too.
+`main` and both checkouts stand at `99ae7dd` (PR #489, session-dispatch 0.9.26), by the general
+manager; its tests are to be read before the next merge.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
-1. **#474** (low) is in flight. At its PR: the code review at low effort, hygiene,
-   `tools/reproof.py`; the planner measures the PR's head before the merge question; then
-   Ben's merge word by button.
+1. **#474** is parked for the planner (issues/474 issuecomment-8095781423): one ruling and a
+   new tier. After it: stop the old builder (`claude stop 7de57df5`), then a fresh one with
+   the same name and `-NoSetup`, going on from `e884544`. At its PR: the code review,
+   hygiene, `tools/reproof.py`; the planner measures the PR's head before the merge
+   question; then Ben's merge word by button.
 2. **#443:** the live check of the role passed and is posted. Open for one line: a
    `Session:` line re-keyed at a reset with an open queue entry. Look at the next reset,
    then close.
@@ -68,14 +70,14 @@ The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
 ### Waiting
 
-- On the planner: nothing.
+- On the planner: #474, label `waits:planner` (above).
 - On Ben: nothing. No entry of this session is in the queue.
 
 ### In flight
 
 - **`t474-light-read`**, #474, low, session 7de57df5-01fa-494b-aa61-e36cffd9fefb, branch
-  `worktree-t474-light-read`, base `c1f8316`, `venv: no`, not heavy, no profile. It alone
-  writes `register.tsx`. Dispatched at 14:42 UTC on Ben's recorded go.
+  `worktree-t474-light-read` at `e884544` (a WIP commit, no PR), `venv: no`, not heavy, no
+  profile. It reached its turn cap and has ended its turn; it is to be replaced.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
 word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
