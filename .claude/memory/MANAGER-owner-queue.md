@@ -44,11 +44,10 @@ Compacts since the last clear: 0. The session stands in its state worktree.
 **Accuracy pass:** made at this save, with `state_refs.py` and one read of each open item. Not
 checked: whether the live checks under "Reads and checks due" have been seen since.
 
-`main` stands at `49691ad` (PR #521, the general manager's); its tests still ran. The pull of
-both checkouts to it is the general manager's. It changes `session-rules` (`builder.md`,
-`ticket.md`) and `PROJECT-RULES.md`: read them new in the morning.
-Sizes: the Current block has 159 lines, 9653 bytes (budget 300 / 18,000); the read list about
-36509 bytes.
+`main` and both checkouts stand at `49691ad` (PR #521); its tests still ran when last read. It
+changed `session-rules` (`builder.md`, `ticket.md`) and `PROJECT-RULES.md`: read them new.
+Sizes: the Current block has 158 lines, 9587 bytes (budget 300 / 18,000); the read list about
+36443 bytes.
 
 ### Next
 
@@ -70,12 +69,12 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### Waiting
 
-- On Ben: the Decision `#185: how the security review of the project names reads the change`,
-  sent to the general manager for the queue on 2026-12-26, with this session's id
-  (issues/185 issuecomment-8100364452). Look first whether it stands in the file, and whether
-  the clear moved its `Session:` line.
-- On the general manager: its line that both checkouts are pulled to `49691ad`. No merge here
-  before `main` is green on its newest commit.
+- On Ben, **not in the queue file yet:** one Decision, how #185's security review reads the
+  change. The entry stands whole in issues/185 issuecomment-8100382677. First step of the morning: ask
+  it by button here if Ben is in the chat; else send it to the general manager after its
+  reset, with the new session id on its `Session:` line.
+- No merge here before `main` is green on its newest commit; PR #522 of the docs manager may
+  come first.
 - On the planner, holding nothing: a tier and a place for #527 (this manager's advice: before
   #344).
 
