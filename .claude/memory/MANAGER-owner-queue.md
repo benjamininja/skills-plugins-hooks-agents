@@ -34,8 +34,10 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 14:57 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
-**tools-owner-queue-manager**. Working, not prepared. Compacts since the last clear: 0.
+2026-12-26, 14:58 UTC, by session 8f8efc0d-70d1-4531-85fe-7d7020f3d1cc, named
+**tools-owner-queue-manager**. **Prepared** for a reset or a clear, at about 301K tokens; no
+background command runs. Compacts since the last clear: 0. The session stands in its state
+worktree, not in the main checkout.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and both of 2026-12-26 (same chat, same planner id).
 **Role in the mod:** held, given by the planner's sent start line (issues/443
@@ -43,12 +45,14 @@ issuecomment-8095256268).
 
 `main` and both checkouts stand at `99ae7dd` (PR #489, session-dispatch 0.9.26), by the general
 manager; its tests are green.
+Sizes: 121 lines, about 6500 bytes (budget 300 / 18,000).
 
 ### Next
 
 The order is the planner's of 2026-12-26 (issues/407 issuecomment-8095454487).
 
-1. **#474** (medium) is in flight again. At its PR: the code review at high effort, hygiene,
+1. **#474** (medium) is in flight again; its builder reports on the ticket or by message.
+   Look for its PR first (`gh pr list`). At its PR: the code review at high effort, hygiene,
    `tools/reproof.py`; when it is Green, tell the planner, who measures the PR's head
    before the merge question; then Ben's merge word by button.
 2. **#443:** the live check of the role passed and is posted. Open for one line: a
@@ -166,16 +170,21 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
   id, then dispatch with the same `-Name`. The script keeps the worktree and
   the branch as they are, and the new session takes over the stale lock
   (proven on PR #415, and on #455 with `-NoSetup`, 2026-12-25).
-- The mod's version stands in three places: `plugin.json`, `VERSION` in
-  `register.tsx`, and its assertion in `answer.test.ts`. A brief names all three:
+- The mod's version stands in five places: `plugin.json`, `VERSION` in `register.tsx`, the
+  README's change note, and the patterns in `answer.test.ts` and `queues.test.ts`. A brief
+  names all five:
   #443's first builder missed the third, and that test fails with no line given.
 - `pre-commit` is not on the shell's path: run
   `<main checkout>/.venv/Scripts/python.exe -m pre_commit run --from-ref
-  origin/main --to-ref HEAD` in a subshell in the builder's worktree.
+  origin/main --to-ref HEAD` in a subshell in the builder's worktree, or, from the state
+  worktree after a fetch, with `--to-ref origin/<the builder's branch>`.
 - A clean export for the plugin test: `git archive` of the head's
   `plugins/owner-queue` into the scratchpad, then `claude plugin test` on
   that folder. For the check that new tests fail on older code, put the old
   `register.tsx` into a second export (PR #415).
+- `closeout.py`, `dispatch.ps1` (with `-Project <main checkout>`) and `reproof.py` run from
+  the state worktree as they are. A whole plugin test run takes about 25 to 40 seconds; to
+  look into one test file, delete the other test files in a scratch export (about 10).
 - A message to a busy session is read only at its next step. PRs #446 and #440
   merged six seconds apart that way (pull/440 issuecomment-8043366299): when the
   general manager has a Green PR of its own in line, settle the order first.
