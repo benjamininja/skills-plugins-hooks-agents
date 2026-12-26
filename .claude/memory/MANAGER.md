@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 16:54 UTC, by session
+2026-12-26, 17:05 UTC, by session
 f7461f6e-5db9-460a-a9a6-2cbf5d08a9d5, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared.
 Compacts since the last clear: 0.
@@ -18,9 +18,9 @@ a reset by the planner; after any other clear he types it again.
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open PRs, the
 tickets under Next and the running builders were read live.
 
-Sizes of this block: 165 lines and about 9,200 bytes (budget 300 / 18,000).
+Sizes of this block: 166 lines and about 9,400 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `e3e33fa` (PR #506), and its test run is green. The
+`origin/main` and both checkouts are at `5809699` (PR #509), and its test run is green. The
 hand-over is recorded (issues/228 issuecomment-7017901725).
 
 ### Next
@@ -35,14 +35,15 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #509** (#507, step 1 of #191, medium, `Review: two`): F1, F2, F3 and N1 are closed
-   (issuecomment-8098006005). t507 takes `main` in and sets 0.9.32, asked on 2026-12-26. Then CI and
-   hygiene at the new head, Ben's word by button (a plugin), the merge, the pull, the closeout. Its two
-   points for the planner stand on issues/191 issuecomment-8098108705.
-2. **No new dispatch until the lane labels are set.** Since PR #506 a ticket with no lane label is not
-   dispatched, and `lane:general` did not exist at the merge. tools-docs-manager does it on #487 and
-   says when. Before the first dispatch then, read "Before a dispatch" of `session-dispatch` again:
-   the start check is new.
+1. **PR #513** (#366, the planner's own rule text, version 0.9.33) at `e978ece`: the document review
+   found nothing blocking (issuecomment-8098412753), and the change since `52141f7` is read, with no
+   finding. Hygiene and sizes pass. Next: CI at that head, the dynasty planner's read of the workflow
+   line on the PR, then Ben's word by button, the merge, the pull (rules changed: notices before and
+   after), the worktree `human-led`. The label `waits:planner` still stands on it. Anything for the
+   planner goes on the PR: that session is prepared for a clear.
+2. **The next dispatch** waits for the planner to put a card in Ready on board 4. Every open ticket has
+   its lane label since 2026-12-26 (`lane:general` on 52). Before the first dispatch, read "Before a
+   dispatch" of `session-dispatch` again: the start check is new since PR #506.
 3. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -64,11 +65,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### In flight
 
-- **t507-app-token,** #507, session 9a315f6f-ed82-4dc2-b0dc-4257fd99d9cf: PR #509 in its round, medium, `Review: two`,
-  dispatched 2026-12-26 from `46ecd39` on Ben's go here (issues/507 issuecomment-8097293756).
-
-It is on `worktree-t507-app-token`. No reviewer is running. The last sweep was after PR #506: none
-loose. `t234-notes-heard` is the owner-queue lane's.
+No builder of this lane is running, and no reviewer. The last sweep was after PR #509: none loose. The
+worktree `human-led` is the planner's, of PR #513; `t234-notes-heard` is the owner-queue lane's.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460 and
@@ -112,6 +110,9 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: PR #509 merged at `5809699`, on Ben's word by button here (pull/509
+  issuecomment-8098408163), t507 closed out. Step 2 of #191 is next, by Ben's hand, on the planner's
+  steps.
 - 2026-12-26: PR #506 merged at `e3e33fa`, on Ben's word by button here (pull/506
   issuecomment-8098189601), its worktree closed out; what is left of #366 stands there
   (issuecomment-8098193557).
