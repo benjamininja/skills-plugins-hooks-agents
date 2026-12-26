@@ -8,20 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:46 UTC, by session
+2026-12-26, 17:58 UTC, by session
 fd6e3b53-e9bf-464e-840e-82b383a5de20, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work,
-not prepared. Compacts since the last clear: 0.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
+the 300K alarm. Compacts since the last clear: 0. No run and no reviewer of this session is going on;
+the builders t447 and t517 work by themselves.
 **Ben typed `session-dispatch` in this chat on 2026-12-26, after the last clear;** it carries over
 a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25. At this save the open PRs, the
-tickets under Next and the running builders were read live.
+tickets under Next, the queue file and the running builders were read live.
 
-Sizes of this block: 177 lines and about 10,300 bytes (budget 300 / 18,000).
+Sizes of this block: 184 lines and about 11,200 bytes (budget 300 / 18,000).
 
-`origin/main` and both checkouts are at `f5ad685` (PR #516). The
-hand-over is recorded (issues/228 issuecomment-7017901725).
+`origin/main` and both checkouts are at `f5ad685` (PR #516), and its test run is green.
 
 ### Next
 
@@ -35,27 +35,29 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): reviewed at `aaf3f4c`, three
+1. **#295** (high): **the first dispatch of the next session.** Ben's go was given by button here on
+   2026-12-26 and stands (issues/295 issuecomment-8099397026); the planner's lists are in; the prompt and what
+   to watch are on the ticket (issuecomment-8099603809). The start check and the dry run once more, the apply as t295-odd-syntax,
+   the card, the dispatch line. Section P of the second draft advisory goes to it privately, copied by a
+   program and never typed, **never on GitHub**. At its green report the planner's count at the head comes
+   first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
+2. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): Green at `aaf3f4c`, reviewed, three
    advisories (pull/521 issuecomment-8099537518). It waits for the planner's push or its word that the text
-   stays. Then: read the change, CI, hygiene (no file in its scope), sizes, **Ben's word by button**, the
-   notices, the merge, the pull, the closeout of the worktree `kind-push-advisory`.
-   **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
-   issuecomment-8099537992). The builder was asked for one more push. Then the re-proof at the new head and
-   **Ben's word by button** (the script that reads Green), the merge, the pull, the closeout.
-2. **#295** (high): **Ben gave the go by button here on 2026-12-26** (issues/295 issuecomment-8099397026). The dispatch waits
-   for the planner to complete section P of the second draft advisory (the harmless inputs and the ones cited
-   earlier) and to take off `waits:planner`. Then: the dry run, the apply as t295-odd-syntax, the card, the
-   dispatch line, and section P to the builder **by message, never on GitHub**. The prompt tells it to send its
-   plan by message too, and to push only when the whole test file passes. At its green report the planner's
-   count at the head comes first, then two review passes, the hook tests by the manager, and Ben's word.
-3. **#517** (low): builder t517-no-kind is at work, see In flight. Its paths are all on the closed list, so its
-   PR merges on Green alone, after a full review, effort low.
-   **Then #518** (low, brief in its body, card in Ready), under the trial, when memory allows (floor 7,168 MB;
-   8,225 free before #517). It changes `plugins/README.md`, so its PR keeps Ben's word.
-4. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
+   stays. Then: read the change, CI, sizes (hygiene has no file in its scope), **Ben's word by button**, the
+   notices, the merge, the pull, a line with both heads, the closeout of the worktree `kind-push-advisory`.
+3. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
+   issuecomment-8099537992). The builder was asked for one more push and works on it. Then read the change, the
+   re-proof at the new head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
+   closeout.
+4. **#517** (low): builder t517-no-kind is at work. Its paths are all on the closed list, so its PR merges on
+   Green alone, after a full review, effort low.
+   **Then #518** (low, brief in its body, card in Ready), under the trial, when memory allows. It changes
+   `plugins/README.md`, so its PR keeps Ben's word. Its prompt gets the three reminders under "Dispatch, as
+   proven".
+5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
-5. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
+6. **#241's live check** (issues/241 issuecomment-7997138743): at the next edit of
    a root memory file by the Edit or Write tool in the live folder, read whether
    the hook's reminder printed, and note it on #241.
 
@@ -64,9 +66,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 - On Ben: two Actions in the queue, both entered 2026-12-26: "#191: make the trial repository, the App and
   its key" (the planner's) and "Show four more columns in the view By result (tools board)" (the docs
   manager's, #487). Each has its raiser's own Session id.
-- On the planner: the two lists for #295 (issues/295 issuecomment-8099397026, label `waits:planner`).
-- On the owner-queue manager and the docs manager: nothing. PRs #510 and #514 are merged,
-  pulled and closed out.
+- On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518).
+- On the owner-queue manager and the docs manager: nothing. PRs #519 and #522 are their own to merge; each
+  sends a line before and after, and the pull after it is this manager's.
 
 ### In flight
 
@@ -120,6 +122,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-26: the go for #295, by button here (issues/295 issuecomment-8099397026).
 - 2026-12-26: PR #516 merged at `f5ad685`, on Ben's word by button here (pull/516
   issuecomment-8099288362), t511 closed out; #511 is closed.
 - 2026-12-26: PR #513 merged at `14ca22c`, on Ben's word by button here (pull/513
@@ -210,6 +213,9 @@ dff-etl-manager and dff-app-manager too.
   the live clone's plugin folder: dry run, then `-Apply`, from
   PowerShell. Both #231 (medium) and #237 (low) started cleanly; setup
   makes the worktree's `.venv`.
+- Three reminders for a prompt, since both low builders of 2026-12-26 missed them: the plan as a comment on the
+  ticket before the first change; the security review on the whole diff, from a file where the review agent has
+  no shell; the push with `-u` and the branch named.
 - The dry run echoes the whole brief and every deny rule, about 4K tokens:
   print it down to `hold:`, and the setup lines, and leave the echo out.
 - Before the dry run, read each file and command of a brief against the
@@ -228,6 +234,8 @@ dff-etl-manager and dff-app-manager too.
   progress line on stderr becomes an error, and the script stops after
   the worktree add. Check the half-made worktree, remove it if clean,
   and run again without the redirect.
+- The git-guardrails hook reads a search pattern too: a grep for the push command, run from `main`, is refused.
+  Use the Grep tool.
 - The git-guardrails hook blocks a chained command that holds a push:
   one git command per call, and push with
   `git -C <worktree> push origin <branch>`.
