@@ -34,60 +34,57 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 12:28 UTC, by session 8eacdfb6-c35f-4160-8a2d-435e6d64bfcc, named
-**tools-owner-queue-manager**, after its planner's reset of that morning. At work, not
-prepared. Compacts since the last clear: 0.
+2026-12-26, 12:46 UTC, by session 8eacdfb6-c35f-4160-8a2d-435e6d64bfcc, named
+**tools-owner-queue-manager**. **Prepared** for a reset by its planner, before 300K tokens:
+item 1 needs that reset. Compacts since the last clear: 0. No background command runs.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-25; it carried over the
 planner's resets of 2026-12-25 and 2026-12-26 (same chat, same planner id).
-**Accuracy pass:** the last full one was at `3ec8ce3`; this save changed Saved, item 1,
-In flight and Peers only.
+**Role in the mod:** none seen in this session, whose process started at 12:00 UTC, before
+the pulls of today.
+Sizes: this block about 113 lines, 6073 bytes (budget 300 / 18,000).
 
-`main` and both checkouts stand at `76aaf59` (PR #470, mod 0.18.0); its CI on that commit
-was still running when read.
+`main` and both checkouts stand at `ee86f8a` (PR #479, mod 0.19.0; pulled at about 12:44
+UTC); CI on that commit was still running when read.
 
 ### Next
 
 The order is the one in #407's body, as the planner wrote it on 2026-12-26.
 
-1. **#473** (low, mod 0.19.0): the queue is read every 15 seconds, Ben's decision of
-   2026-12-26. Its builder runs. Next action, at its PR: one review pass at effort low
-   (two if it is 600 lines or more), CI, the hygiene hook, `tools/reproof.py`, Ben's merge
-   word (it changes `plugins/`), closeout and both pulls. Then the planner measures an idle
-   session (#472).
-2. **The live looks after PR #470,** under Reads and checks due. They need a process started
-   after the pull of 2026-12-26. One of them, a reset by the planner that gives this session
-   its role, opens item 3.
-3. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
-   planner's brief is issues/443 issuecomment-8069752827. Next action, once items 1 and 2
-   are done: read its line numbers again on `main`, fill in the version, dispatch a fresh
+1. **The live check of #443's role fix,** in the first turn after the planner's reset. Next
+   action: compare this process's `startedAt` (`claude agents --json`) with the pull above.
+   If it is newer, look whether the mod told this session its role with the sent start line,
+   and post the answer on #443. If it is older, the result proves nothing
+   (issues/443 issuecomment-8093316060). The other live looks stand under Reads and checks
+   due.
+2. **#443's part two** (medium, on Ben's go in issues/443 issuecomment-8043272632). The
+   planner's brief is issues/443 issuecomment-8069752827. Next action, once item 1
+   is done: read its line numbers again on `main`, fill in the version, dispatch a fresh
    builder. One builder at a time writes `register.tsx`.
-4. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
+3. **#343** (held): waits for Ben's one choice, which the planner asks him. Two leftovers of
    PR #415 are on it (issuecomment-8002569138). Next action: its brief, once the planner
    lifts the hold.
-5. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
+4. **#438 with #334 and #448,** one brief (all held), after #343. The rulings on #438 are in
    issues/438 issuecomment-8037457489. #334's `Held:` line names an older order.
-6. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
+5. **#350, #185, #344, #347,** in that order (all held but #185). #185's three questions
    are answered (issues/185 issuecomment-6885472513). Its brief starts from PR #470's
    filter.
-7. **#262's half in the mod** (held) stood before item 6. Nothing of it is built until the
+6. **#262's half in the mod** (held) stood before item 5. Nothing of it is built until the
    record on #405 stands; then it closes or gets a new scope (issues/262
    issuecomment-8041200108).
-8. Not ordered by the planner: #147, #202, #226, #234. #474 (the heavy read, held) is
+7. Not ordered by the planner: #147, #202, #226, #234. #474 (the heavy read, held) is
    planned with Ben first; its plan may take #344 and part of #334 along.
 
 ### Waiting
 
 - On Ben: no queue entry of this session, and no question open.
-- On the planner: Ben's choice for #343, and the order of item 8.
+- On the planner: Ben's choice for #343, and the order of item 7.
 
 ### In flight
 
-- `t473-read15` (#473, low, Sonnet, `venv: light`): session
-  2a5118f3-4ed3-402d-bdc9-d20256d33bdf, started 2026-12-26 from `76aaf59`, without Ben's
-  word, under the second trial of #300.
+- None: no builder runs and no PR of this lane is open.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched two tickets without Ben's
-word: #374, merged as PR #413, nothing went wrong; and #473, running.
+word, #374 (PR #413) and #473 (PR #479). Nothing went wrong with either.
 
 ### Peers
 
@@ -106,7 +103,7 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 ### Reads and checks due
 
-- Of PR #470, live, in a process on mod 0.18.0 (issues/455 issuecomment-8070160653): a card shows its
+- Of PR #470, live, in a process on mod 0.18.0 or later (issues/455 issuecomment-8070160653): a card shows its
   session's full name; how the filter and the cards look; a planner's reset gives the
   role.
 - #411, live, in a chat on mod 0.17.0 or later (pull/458 issuecomment-8069465879): one
@@ -125,6 +122,8 @@ the app on 2026-12-25 at 15:42 UTC; this session's own on 2026-12-26:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-26, Ben by button here: PR #479 merged at `b064133` as `ee86f8a` (pull/479
+  issuecomment-8093293566).
 - 2026-12-26, Ben by button here: PR #470 merged at `67a8f4e` as `76aaf59` (pull/470
   issuecomment-8092923754).
 - 2026-12-26, Ben in the planner's chat: the queue is read every 15 seconds, #473, right
@@ -178,9 +177,10 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
   not needed: the peers' ids stand above. Of the issues, `gh issue list --label
   lane:owner-queue` lists this lane's.
 - Which mod a session runs: compare its process's `startedAt` in
-  `claude agents --json` with the live clone's pull in `git reflog`. A `/clear`
-  keeps the process, and the process keeps the mod it loaded (issues/439
-  issuecomment-8044081643).
+  `claude agents --json` with the live clone's pull in `git reflog`. A process keeps
+  the mod it loaded. Whether a clear or a reset starts a new process differs: one of
+  2026-12-24 seemed to keep it (issues/439 issuecomment-8044081643), two of 2026-12-26
+  did not (issues/443 issuecomment-8093316060). Look each time.
 - A count over transcripts prints counts only. A listing of the mod's `sessions`
   folder is one row per session, and it is long.
 - A builder's pytest `--basetemp` never goes under its worktree: the drift tests
