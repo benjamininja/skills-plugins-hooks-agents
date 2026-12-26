@@ -17,9 +17,7 @@ a reset by the planner; after any other clear he types it again.
 
 The last accuracy pass (#427) was at the save of 2026-12-25.
 
-`origin/main` is at `9bc0745` (PR #519, the owner-queue lane's merge of 18:05 UTC); its test run was still going
-at 18:10 UTC. Both checkouts are at `f5ad685`: **the pull is owed,** with the notice first (the owner-queue mod
-changed, 0.22.0), once that run is green.
+`origin/main` and both checkouts are at `9bc0745` (PR #519, owner-queue 0.22.0), and its test run is green.
 
 ### Next
 
@@ -48,8 +46,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 4. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
    issuecomment-8099537992), all answered at `c412ce1`; the change is read and holds, hygiene skips with exit 0.
    Once its CI is green: the re-proof posted at that head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
-   closeout. **#518** (builder t518-catalog-plugins) is at work; its PR changes `plugins/README.md`, so it keeps
-   Ben's word too.
+   closeout. **PR #524** (#518, builder t518-catalog-plugins) is Green by CI at `021d8c4`, hygiene passes and its
+   review was started at 18:11 UTC; it changes `plugins/README.md`, so it keeps Ben's word too.
 5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -71,7 +69,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 - **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
   `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). No PR yet.
 - **t518-catalog-plugins,** #518, session 0ccc8bee-7a5f-4b02-a63d-333f985dbcef: low, dispatched 2026-12-26 from
-  `f5ad685` under the trial (issues/518 issuecomment-8099717273). No PR yet.
+  `f5ad685` under the trial (issues/518 issuecomment-8099717273). PR #524.
 - **t447-reproof-failure,** #447, session 46e4f530-d99a-4532-b7a8-dc9160c0a06a: low, dispatched 2026-12-26 from
   `f5ad685` under the trial (issues/447 issuecomment-8099348043). PR #520.
 - **t517-no-kind,** #517, session e7879c57-c04d-4963-ab85-55f6e320e03e: low, idle, its work done. PR #523.
@@ -97,7 +95,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 2b5c1d3c-7884-46b5-a63f-2a099aee88a1
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id f43df3d6-b44c-40d0-acfa-ba7efc642a34
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id bf05d669-cfa8-4590-ae25-24b642a563d7
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
