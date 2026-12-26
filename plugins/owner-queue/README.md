@@ -348,7 +348,12 @@ another (#161, the planner's ruling).
 - **A take-over that stopped.** A part that fails, a failed read included,
   is not counted as moved: the earlier record is not ended, and a line
   with the session's next prompt says what was not moved and to send its
-  id to the manager. The next claim tries again.
+  id to the manager. The next claim tries again. A session record that
+  cannot be read, because it is empty or cut or because the folder cannot be
+  listed, is named in that line (`the record of <id>`, or `the session
+  records`); the claim goes on with the records it has. A record's file is
+  removed by hand once its session is known to be gone, or the line comes
+  back at every claim.
 - **How the session is told (0.15.0, #439).** The mod hands the session
   four lines as `additionalContext` from its `classic.UserPromptSubmit`
   hook, the route Bring to chat's briefing takes, and not in the composed
@@ -506,6 +511,23 @@ another (#161, the planner's ruling).
   project is listed too; the Start lines page does not draw it. A session with
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
+
+### What is new in 0.21.2 (#438, a claim that cannot read a record says so)
+
+- **A claim that could not read every session record says that its
+  take-over stopped.** It names `the session records` when the folder is
+  there and cannot be listed, and `the record of <id>` for each record that
+  is empty or cut. Every claim, a typed start line and `/owner role` too,
+  reads again up to three times over a short wait when a read was not whole,
+  so a record that is being rewritten at that moment passes and nothing is
+  said. A whole read costs nothing more. The claim goes on with the records
+  it has, as before.
+- **A record with no state branch that was seen is always reported** (F14 of
+  #448), also when another record could not be read. Only a whole read
+  ends that line.
+- **Tests.** The edge cases of the re-key of `Session:` lines, lost with
+  `rekey.test.ts`, are back in `claim.test.ts`, each through a claim.
+  `rekeyed` itself is unchanged.
 
 ### What is new in 0.21.1 (#474, a lighter read)
 
@@ -802,7 +824,8 @@ only when none of the files exists.
   nothing is deleted, and no queue file is touched. With no match, or more
   than one, nothing moves and a toast names the old path, once per
   session. A session whose own queue file does not exist is told so once,
-  by a toast that names the path.
+  by a toast that names the path. A planner registration that stands alone
+  under the old path is not carried; the next planner start writes it anew.
 
 ### The problems log
 
