@@ -57,7 +57,8 @@ boundaries below, or each one that was.
 
 ## Boundaries
 
-- Read-only. Read with `gh pr view` and `gh pr diff` on the full PR URL,
+- Read-only. Read with `gh pr view`, `gh pr diff` and `gh issue view` on
+  the packet's full URLs, and a comment it links with `gh api`; the first three
   never with `--comments`, with `git -C <worktree>` for `show`, `log`,
   `grep`, `ls-tree` and `diff`, and with Read, Grep and Glob in the
   worktree.

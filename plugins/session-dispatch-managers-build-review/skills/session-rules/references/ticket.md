@@ -20,6 +20,10 @@ checkout's packages, so it can't prove a change to them. A brief has its
 `Heavy:` line, which `SKILL.md`, "A brief", explains. A brief holds no
 double quote. Template: `templates/brief.md` in this plugin.
 
+**A changed ticket ends its go.** When what the owner would see, or the
+done condition, changes after the owner's go, the planner who changes it
+says on the ticket that the go has ended, and the go is asked again.
+
 What the builder can do limits what a brief may ask, so whoever writes one
 knows these three:
 

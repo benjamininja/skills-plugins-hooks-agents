@@ -51,7 +51,9 @@ its title.
    entry carries `- Session: <id>`, naming the session that acts on the
    answer, so the answer goes to it; the queue CLI refuses an entry
    without one. A value the owner pastes goes in code marks, a
-   command the owner runs in a fenced block, and steps are numbered.
+   command the owner runs in a fenced block, and steps are numbered. When
+   a step must wait for a session, the entry stops there and goes on as a
+   second entry.
    - The queue's manager writes the main checkout's copy.
    - A builder never writes the queue. Its message to the manager
      holds the ready entry, and the manager writes it at once, with the
@@ -69,7 +71,7 @@ its title.
    end the turn.
 5. On the answer: record it where it belongs (ADR, ticket, state file),
    remove the entry in the same turn, and put the ticket back in the
-   queue. An action found done is removed at once. Before removing any
+   queue. An action is removed once a check shows it done. Before removing any
    entry, read it whole and record every `Note:` and `Answer:` line it
    holds. Remove entries with the owner-queue CLI, which refuses an
    entry that still holds a Note, never with a local script or by hand.
@@ -82,7 +84,9 @@ because the cleared session is not opened again. The `owner-queue` mod
 moves the entries by a claim (tools ADR-0021):
 
 - **The claim.** A role session holds its role by its kind, its project
-  and its state branch. Its start line claims it, or `/owner role`. After
+  and its state branch. Its start line claims it, or `/owner role`; one
+  that another session sends is refused while a running session holds the
+  role. After
   a `/clear` in the desktop app, where a new session starts at its first
   message, the start line is what claims; where the id changes inside one
   process, the mod claims again by itself at the first read. The
