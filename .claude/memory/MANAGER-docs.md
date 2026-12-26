@@ -32,44 +32,54 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 17:49 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
-start. A save during the day, not prepared for a clear. Compacts since the last clear: 0.
+2026-12-26, 18:00 UTC, by session f43df3d6-b44c-40d0-acfa-ba7efc642a34, the lane's fifth
+start. **Prepared for its clear,** at about 303,000 tokens. Compacts since the last clear: 0.
+This block: 104 lines, about 6700 bytes.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-One builder runs (In flight).
+At this save one subagent still ran: the document review of PR #522. Its result goes on the PR.
 
 ### Next
 
-1. **#382, the baseball guide:** its builder is at work. At its green report: send the Tools planner the
-   link for its read against `main` (issuecomment-8099387227), re-prove, and merge. One `.md` file under
-   `docs/`, so it merges on Green with no further word (`PROJECT-RULES.md`, "Merging on Green"). Then
-   closeout, and Ben gets the link to pass on to SpunkyLlama.
-2. **The columns of By result, on Ben's hand:** the steps for board 4 were given in this chat on
-   2026-12-26. Ask him once whether it is done; the other two boards are their docs managers'.
+1. **PR #522 (#382, the baseball guide), head `1e5c92a`.** In this order:
+   - the document review (`tools-code-review`, low effort, P10 and P2 only): its findings stand in a
+     comment on the PR. If none is there, start it again with a fresh packet;
+   - the Tools planner's read, asked in pull/522 issuecomment-8099612295 with `waits:planner`;
+   - fixes, if any, go to the builder in one message, with one advisory of this manager: step 2 of
+     "Catching up" says "owner merges", but a manager merges on the owner's word. The line on
+     `project-memory-template` can say that `1fe3df5` was read again on 2026-12-26;
+   - re-proof at the head. One `.md` file under `docs/`, so it merges on Green with no further word
+     (`PROJECT-RULES.md`, "Merging on Green"). One line to the other two managers before and after;
+   - closeout after the general manager's pull, then Ben gets the link for SpunkyLlama:
+     https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
+2. **The columns of By result on board 4:** Ben's hand step. When he says it is done, the queue entry
+   can leave: one line to the general manager.
 3. **`docs/work-standard.md`, with its next change:** one line that By result shows Title, Status,
    Labels, Milestone, Parent issue and Linked pull requests (issues/487 issuecomment-8099370618).
 4. **The other two projects:** `benjamininja/Python-PowerBI-DynastyFantasyFootball#884`: the kinds are
-   on, and its 79 `Replaced:` lines wait for Ben's yes there. `benjamininja/Dugout-Standard-App#230`:
-   steps 9 and 10 are being done. Read their last comments for the end of it.
+   on, and its 79 `Replaced:` lines wait for Ben's yes there; board 2 has no By result yet (its #918
+   issuecomment-8099440369). `benjamininja/Dugout-Standard-App#230`: steps 9 and 10 were being done.
+   Read their last comments for the end of it.
 5. **At a start:** `gh issue list --search "no:milestone"`, and a look for an open ticket with no
-   lane or no kind.
+   lane or no kind. None on 2026-12-26 without a milestone.
 6. #487 closes on Ben's word when 2 and 4 are done.
 
 ### Waiting
 
-- On Ben: the columns on board 4 (Next, 2). The queue entry "Show four more columns in the view By
-  result (tools board)" was sent ready to the general manager; `Session:` f43df3d6.
-- On the Tools planner (issues/487 issuecomment-8099370618): tiers and briefs for
-  #53 and #54; the steps of the trial on #426; the blocker links on #226; the size, kind, milestone and
-  lane of #515; a ticket for `vendor-check.yml`; the kind in `ticket.md` and in `tools/work_check.py`
+- On Ben: the queue entry "Show four more columns in the view By result (tools board)", `Session:`
+  f43df3d6-b44c-40d0-acfa-ba7efc642a34.
+- On the Tools planner: its read of PR #522 (Next, 1). And, by `waits:planner` on #487 (the list in
+  issuecomment-8099370618): tiers and briefs for #53 and #54; the steps of the trial on #426; the
+  blocker links on #226; a ticket for `vendor-check.yml`. The kind in `tools/work_check.py`
   (issuecomment-8098699503).
 - On the general manager: the next branch sweep, for `docs/work-standard-lanes-487` and
   `docs/work-standard-private-board-508` on origin, both merged.
 
 ### In flight
 
-- `t382-baseball-guide` (short id 3fb718a4), #382, medium, dispatched 2026-12-26 from `f5ad685`
-  (issuecomment-8099418204). Branch `worktree-t382-baseball-guide`. No PR yet.
+- `t382-baseball-guide` (short id 3fb718a4), #382, medium, branch `worktree-t382-baseball-guide`. Its
+  work is done and it is idle; it stays until PR #522 is merged, for fixes.
+- PR #522, head `1e5c92a`: green and `CLEAN`; waits for the review's result and the planner's read.
 
 ### Peers
 
