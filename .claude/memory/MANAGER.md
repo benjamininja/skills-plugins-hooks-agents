@@ -8,11 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 17:20 UTC, by session
-f7461f6e-5db9-460a-a9a6-2cbf5d08a9d5, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for a clear,** at
-the 300K alarm. Compacts since the last clear: 0. No run and no reviewer of this session is going on;
-the builder t511 works by itself.
+2026-12-26, 17:22 UTC, by session
+fd6e3b53-e9bf-464e-840e-82b383a5de20, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work,
+not prepared. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-26, after the last clear;** it carries over
 a reset by the planner; after any other clear he types it again.
 
@@ -36,17 +35,14 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #513** (#366, the planner's own rule text, version 0.9.33) is **Green at `e978ece`**
-   (issuecomment-8098596883), no finding open, and the dynasty planner has no objection to the workflow
-   line (issuecomment-8098795549). **First thing to do: ask Ben's word by button at that head.** For the
-   question: `human-led` in place of `owner-led`, the Assignee says who; `held` is for a decision made
-   elsewhere; a card in In Review passes the start check when a fresh builder takes over. Then notices to
-   the other managers and dff-builder-manager, the merge, the pull, a line after it, the closeout of the
-   worktree `human-led`. It closes #366.
-2. **#511** (low, on Ben's go here, issues/511 issuecomment-8098820167): builder t511-hook-snippet is at
-   work, see In flight. At its green PR: a full review, effort low (a hook's settings example is gate
-   text), the re-proof, Ben's word by button, the merge, the pull, the closeout. It touches no plugin, so
-   it has no version line in common with PR #513.
+1. **PR #513** (#366, session-rules 0.9.33): **Ben gave the merge word by button here on 2026-12-26, at
+   `e978ece`.** The notices to the two lane managers, both planners and dff-builder-manager are sent. The
+   merge waits for a green test run on `main`'s newest commit (PRs #510 and #514 merged just before it).
+   Then the pull of both checkouts (it brings in #510's owner-queue mod and #514 too), a line with both
+   heads to the same five, the closeout of the worktree `human-led`. It closes #366.
+2. **PR #516** (#511, low, builder t511-hook-snippet): **Ben gave the merge word by button here on
+   2026-12-26, at `1c5d37c`,** Green, no finding (pull/516 issuecomment-8099022900). It merges after #513,
+   when `main` is green again; then the pull and the closeout.
    **After it, the next dispatch** waits for the planner to put a card in Ready on board 4, or for Ben's
    go. First candidate: #447 (low, has a brief, still in Backlog). The start check is new since PR #506:
    read "Before a dispatch" of `session-dispatch` before the next one.
@@ -72,7 +68,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 ### In flight
 
 - **t511-hook-snippet,** #511, session 8719dd94-1871-43e0-ac02-42767dfcac92: low, dispatched 2026-12-26 from
-  `5809699` on Ben's go here, so outside the trial's count. No PR yet; its card is in In Progress.
+  `5809699` on Ben's go here, so outside the trial's count. PR #516, Green, with Ben's word.
 
 It is on `worktree-t511-hook-snippet`. No reviewer is running. The last sweep was after PR #509: none
 loose. The worktree `human-led` is the planner's, of PR #513; `t234-notes-heard` is the owner-queue
