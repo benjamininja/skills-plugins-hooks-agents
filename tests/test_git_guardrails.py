@@ -1686,26 +1686,64 @@ def with_space(command, char):
     "git\u2400reset --hard",
 ], ids=["before-the-option", "between-remote-and-main", "between-git-and-subcommand"])
 @pytest.mark.parametrize("char", [0xA0, 0x2003, 0x3000], ids=["U+00A0", "U+2003", "U+3000"])
-def test_a_unicode_space_between_words_does_not_hide_a_blocked_command(char, command, tool, locale, utf8_locale, on_feature):
+def test_a_command_with_a_unicode_space_is_blocked(char, command, tool, locale, utf8_locale, on_feature):
     result = run_bytes(shell_payload(with_space(command, char), tool), on_feature, locale)
     assert result.returncode == 2, result.stderr.decode(errors="replace")
-    assert b"BLOCKED" in result.stderr
-
-
-@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
-@pytest.mark.parametrize("char", UNICODE_SPACES, ids=UNICODE_SPACE_IDS)
-def test_each_unicode_space_of_the_list_separates_words(char, locale, utf8_locale, on_feature):
-    result = run_bytes(shell_payload(with_space("git reset\u2400--hard", char), "PowerShell"), on_feature, locale)
-    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert f"U+{char:04X}".encode() in result.stderr
 
 
 @pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
 @pytest.mark.parametrize("tool", TOOLS)
-@pytest.mark.parametrize("char", [0x2003], ids=["U+2003"])
-def test_a_commit_message_with_a_unicode_space_is_still_allowed(char, tool, locale, utf8_locale, on_feature):
-    command = with_space("git commit -m 'fix\u2400the text'", char)
-    result = run_bytes(shell_payload(command, tool), on_feature, locale)
-    assert result.returncode == 0, result.stderr.decode(errors="replace")
+@pytest.mark.parametrize("command", [
+    "git branch -D done-branch\u2400#x other-branch",
+    "git restore . ':!x\u2400--staged'",
+    "git push --push-option=a\u2400b origin",
+], ids=["branch-delete-comment", "restore-pathspec", "push-option"])
+def test_a_unicode_space_does_not_make_the_hook_judge_another_text(command, tool, locale, utf8_locale, on_main):
+    result = run_bytes(shell_payload(with_space(command, 0xA0), tool), on_main, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert b"U+00A0" in result.stderr
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("char", UNICODE_SPACES, ids=UNICODE_SPACE_IDS)
+def test_each_unicode_space_of_the_list_is_blocked(char, locale, utf8_locale, on_feature):
+    result = run_bytes(shell_payload(with_space("git reset\u2400--hard", char), "PowerShell"), on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert f"U+{char:04X}".encode() in result.stderr
+    assert b"plain space" in result.stderr
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "echo hi\u2400there",
+    "git commit -m 'fix\u2400the text'",
+], ids=["harmless", "commit-message"])
+@pytest.mark.parametrize("char", [0xA0, 0x2003], ids=["U+00A0", "U+2003"])
+def test_a_harmless_command_with_a_unicode_space_is_blocked_with_its_code_point(char, command, tool, locale, utf8_locale, on_feature):
+    result = run_bytes(shell_payload(with_space(command, char), tool), on_feature, locale)
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+    assert f"U+{char:04X}".encode() in result.stderr
+    assert b"git commit -F" in result.stderr
+
+
+# Near the list, and not on it: a command with these is judged as before.
+NOT_UNICODE_SPACES = {
+    "accent": "\u00e9", "em-dash": "\u2014", "emoji": "\U0001F600", "zero-width-space": "\u200b",
+    "ideographic-comma": "\u3001", "word-joiner": "\u2060",
+}
+
+
+@pytest.mark.parametrize("locale", LOCALES, ids=LOCALE_IDS)
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("char", NOT_UNICODE_SPACES.values(), ids=NOT_UNICODE_SPACES.keys())
+def test_a_command_with_a_character_that_is_no_listed_space_is_judged_as_before(char, tool, locale, utf8_locale, on_feature):
+    allowed = run_bytes(shell_payload(f"git commit -m 'fix {char} the text'".encode(), tool), on_feature, locale)
+    assert allowed.returncode == 0, allowed.stderr.decode(errors="replace")
+    blocked = run_bytes(shell_payload(f"git reset --hard {char}".encode(), tool), on_feature, locale)
+    assert blocked.returncode == 2, blocked.stderr.decode(errors="replace")
+    assert b"U+" not in blocked.stderr
 
 
 # --- #461: F14, the mapping of `grep -n`'s line numbers back to readings ------
