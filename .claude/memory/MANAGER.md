@@ -34,12 +34,13 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #484** (#464 and #461, medium) at `a59eddb`: the planner ruled on F1 (pull/484
-   issuecomment-8094087276), and the builder has the ruling and is in its answer round.
-   The detail stands only in the draft advisory that #464 names. The
-   manager's one run for the ruling is done and written there. On the builder's answer: a fresh re-check of F1, hygiene, the hook tests at
-   the new head (how: issuecomment-8094114388), and Ben's word; the question tells him
-   in general words that the hook now refuses more.
+1. **PR #484** (#464 and #461, medium) at `7ef6fa0`, label `waits:planner`: F1 is upheld
+   after the re-check (pull/484 issuecomment-8095287590). The detail stands only in the draft
+   advisory that #464 names, as a fourth question for the planner. On the ruling: the text
+   goes to the builder by message, never in public. Then the manager checks the change itself
+   by the inputs written there, runs hygiene and the hook tests at the new head (how:
+   issuecomment-8094114388), and asks Ben's word; the question tells him in general words
+   that the hook now refuses more.
 2. **PR #489** (#488, low): F1 is upheld after the re-check, and the PR is back with its
    builder for one small change (pull/489 issuecomment-8095148336). Then the manager reads
    that change itself against the trigger and its tests, reads Green, runs hygiene and asks
@@ -71,8 +72,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### In flight
 
-- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: running,
-  the answer round of PR #484.
+- **t464-hook-input,** #464, session 7f3a7ea3-f37e-496b-866f-3d757d8bc77d: idle,
+  waits for the ruling on PR #484.
 - **t488-sweep-author,** #488, session a6d13178-828c-47f9-b67d-fba90816dda9: running,
   dispatched 2026-12-26 from `129c7e4` without Ben's word (#300).
 
