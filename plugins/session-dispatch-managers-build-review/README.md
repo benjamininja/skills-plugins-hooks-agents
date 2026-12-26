@@ -19,6 +19,7 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin, taking only a merged PR the login `gh` is signed in as opened and counting the rest on one line. A dry run unless `--apply` is given. See [Closeout](#closeout). |
 | `scripts/save_state.py` | A role session's save in one call (#459): `save_state.py <state branch> <state file> [--check] [--start-line-from <file> [--pick N] --start-line-to <path>]`. Finds the `state/` branch's worktree, refuses when any other file is changed or staged there, counts the state file's Current block (to its Reference line) against 300 lines and 18,000 bytes as git commits it, fetches and stops when the remote head is not an ancestor of the local one, commits, pushes without force, reads the remote head back and, when asked, stores the start line whole so its file time moves (only a quote that begins `Act as the` and names this state branch). It also refuses a state file that is unmerged or holds conflict markers. `--check` stops after the count. It never writes the state file, never forces, never touches a branch outside `state/`. Exit 0 done, 1 a stop (the output says what is and is not saved), 2 refused. |
 | `scripts/state_refs.py` | Lists every issue and PR a state file names, with its live state (#471): `state_refs.py [--repo owner/name] <file>` or `--ref <git ref> <path>`. Reads `#n`, `issues/n`, `pull/n`, `owner/repo#n` and full links (not fenced blocks, not `issuecomment-`), asks GitHub through `gh api graphql` 100 numbers a call, prints closed or merged ones under Next or Waiting first, then other closed, then open, and ends with the size of the Current block and the Reference part. It only reads. Exit 0 done, 1 `gh` failed, 2 file or repository unreadable. |
+| `scripts/app_token.py` | Gets and renews the builders' one-hour GitHub token from the owner's GitHub App, and writes it into the project's `hosts.yml` (#507, step 1 of #191). Python's standard library alone. Nothing calls it yet. Five actions: `store`, `start`, `renew --due`, `renew <project>`, `status`. See [The builders' GitHub token](#the-builders-github-token). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
 | `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 300,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact, and gives a compact's keep text (what the compact must keep) to each. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
 | `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. `SKILL.md` is what every role reads at a start; the text for one step (a ticket, a save, a review, a merge, a queue entry, a reset, a second manager's lane, the end of the day and its morning) and a builder's own rules are in `references/`, each read right before its step, a builder's at its start. |
@@ -579,6 +580,73 @@ recorded on tools issue #83: `--allowedTools` adds to the `--settings`
 allow list under `dontAsk`; a settings-file deny beats an exact
 `--allowedTools` allow; a relative `Edit(builder-state/**)` passed by
 flag anchors at the working directory.
+
+## The builders' GitHub token
+
+`scripts/app_token.py` (#507, step 1 of #191) gets a GitHub token that
+lasts an hour, for one repository, from the owner's GitHub App, and keeps
+it fresh in a folder of the project's, so a builder does not act on GitHub
+with the owner's own login. It is standard-library Python and prints no key,
+JWT or token. **Nothing calls it yet:** `dispatch.ps1` and the timer come in
+later steps of #191, and the first real run is the owner's (step 2).
+
+| Action | Who runs it | What it does |
+|---|---|---|
+| `store <file.pem> --app-id <n>` | the owner, once | Puts the App's key (as its DER bytes) and the App's id in the Windows Credential Manager, reads both back and compares, and says the file can be deleted. It never deletes it. |
+| `start <project folder>` | `dispatch.ps1`, later | Marks the project in use for the next 12 hours, then renews it. |
+| `renew --due` | the owner's timer | For each project in use with under 40 minutes left: a new token. A project no longer in use gets the word `expired` in place of its token. |
+| `renew <project folder>` | a manager, when a builder lost its access | The same for one project, whatever time is left. |
+| `status` | anyone | One line per project: in use or not, minutes left, the last error in words. |
+
+**Where a project says it takes part.** The key `builderToken` in the
+project's `.claude/dispatch.json`, which the owner writes:
+
+```json
+{ "builderToken": { "repository": "owner/name", "folder": "C:/full/path/outside/every/repository" } }
+```
+
+The project's main checkout must also be on the owner's list of projects
+(see [The owner's list of projects](#the-owners-list-of-projects)); a listed
+project without `builderToken` is left out and counted. The script refuses a
+`folder` that is not a full path, that lies inside a git repository, that is
+`gh`'s own default config folder, that holds a `hosts.yml` whose user is not
+`x-access-token` (a login of the owner's, not this script's), or that another
+listed project names too. It does not read `GH_CONFIG_DIR`: the builders'
+settings point that variable at this very folder.
+
+**What it writes.** In `folder`: `hosts.yml` (what `gh` reads, with the user
+`x-access-token`), `app-token-state.json` (the in-use time, the token's
+expiry and the last error in words, never a value) and, while it runs,
+`app-token.lock`. `hosts.yml` never stands without a token line: the new text
+is written beside it and put in place in one step (tried again for about 5
+seconds when Windows refuses because `gh` has the old file open), and when a
+token can't be had the old file stays, or `expired` is written. One run at a
+time per folder: a second waits a few seconds, then ends with exit code 75;
+a lock older than 5 minutes is taken as a crashed run's. A project not in use
+always has `expired` in its `hosts.yml`, also when the file was missing.
+`renew <project>` on a project not in use makes no token and ends with 1: run
+`start`. A token may be about 520 characters (the form `ghs_<app id>_<JWT>`);
+the script assumes no length.
+
+**What the token may do.** It is made for the one repository and for contents,
+pull requests and issues write; checks, commit statuses and actions read;
+metadata read. Only `https://api.github.com` is called, no redirect is
+followed, each call has a 20-second timeout. An error is told by its status
+code and GitHub's `message` field, with anything that looks like a token, a
+JWT or a key taken out. Exit codes: 0 done, 1 a renewal failed, 2 refused,
+75 the lock is held.
+
+**What the owner does by hand, once** (the real run is step 2 of #191):
+
+1. Make the GitHub App and install it on the project's repository.
+2. Run `python scripts/app_token.py store <the .pem file> --app-id <n>`.
+3. Delete the key file when `store` says it can be deleted.
+4. Put `builderToken` in the project's `.claude/dispatch.json`.
+
+`tests/test_app_token.py` runs the script against a fake store and a fake
+GitHub, with a test key made in memory. Not proven by any test: the Windows
+Credential Manager calls of `store` and the real calls to GitHub's App
+endpoints.
 
 ## The context alarm
 
