@@ -1709,9 +1709,15 @@ GREP_BATCH_OUTPUTS = {
 @pytest.mark.parametrize("output", GREP_BATCH_OUTPUTS.values(), ids=GREP_BATCH_OUTPUTS.keys())
 def test_grep_output_that_is_no_line_number_falls_back_to_one_reading_at_a_time(output, tool, on_feature, tmp_path):
     # Only the one `grep -nE` that is asked of every reading at once is replaced.
-    body = f'grep() {{ if [[ "$1" == -nE ]]; then {output}; return 0; fi; command grep "$@"; }}\n'
-    command = "echo ok ; echo \u00e9 ; git reset --hard \u00e9".encode()
+    # It leaves a marker file, so the cases cannot pass without reaching it.
+    marker = tmp_path / "grep-was-called"
+    body = (f'grep() {{ if [[ "$1" == -nE ]]; then : > "{marker.as_posix()}"; {output}; return 0; fi; '
+            f'command grep "$@"; }}\n')
+    # The last reading with a byte above 127 is harmless: a number below 1 that
+    # the hook took as an index from the end would mark that one, not the reset.
+    command = "echo ok ; echo \u00e9 ; git reset --hard \u00e9 ; echo \u00e9".encode()
     result = run_with_function_file(shell_payload(command, tool), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for grep was not called"
     assert result.returncode == 2, result.stderr.decode(errors="replace")
     assert b"git reset --hard" in result.stderr
 
