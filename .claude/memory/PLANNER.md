@@ -10,42 +10,45 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-26, about 13:35 UTC, during work.
+Last state-back: 2026-12-26, about 13:50 UTC, the prep at 300K.
 
 ## Current
 
 ### Saved
 
-2026-12-26, about 13:35 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
-`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **At work, not prepared.** Compacts since the
-last clear: 0. **The general and the queue manager** were reset at about 12:52 UTC and are at work; the docs manager is new.
+2026-12-26, about 13:50 UTC, by session 05c6d261-8424-4765-9dd5-9ffc3e5c59c4 (app id
+`local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps). **Prepared** at about 310K tokens, for a clear
+during the day. Compacts since the last clear: 0. The general and the queue manager were reset at about 12:52 UTC, the
+docs manager started at about 13:25 UTC; all three are at work, so the next start resets one only if it says it is
+prepared.
 **Accuracy pass:** the last one is of 2026-12-25, 15:58 UTC; today the lines this session changed were checked.
 
 ### Next
 
-1. **#212 and #486 to Ben by button, when the dynasty planner has commented** (asked by message, 2026-12-26). The
-   critical review with the case against is posted on both: #212 issuecomment-8094103272 (eight lines and four
-   corrections, now the planner's own PR, since S4 changes a file under `.claude/`; A2 stays out for Ben to confirm);
-   #486 issuecomment-8094103688 (the planner now advises the smaller version: the go, then one word for merge and
-   publish together). Neither is approved. The PR comes after #476 and #480 have merged, with #488 (the sweep and
-   another login's branch, low) before it or beside it. Then PR B's wording, with #366, #390, #241 and #295's line.
-2. **#487, milestones and labels, is the docs manager's** (new lane, opened on Ben's word of 2026-12-26). The planner
-   comments on its draft standard. Its row goes into the lane table of PR #480 with the answer to the document
-   review. Board 4 is written and read back (#357 issuecomment-8093728887). To do there: name a Status for #482; #183,
-   #389 and #433 may be finished, check each before closing. **"Safety first" leads the Ready column** (Ben, by
-   button), so after the open PRs come #192's rest, #191 and #295.
+1. **#212 and #486 to Ben by button, when the dynasty planner has commented** (its three asks stand on its own ticket,
+   dynasty #884 issuecomment-8094122154, with `waits:planner`). The critical review with the case against is posted on
+   both: #212 issuecomment-8094103272 (eight lines and four corrections, now the planner's own PR, since S4 changes a
+   file under `.claude/`; A2 stays out for Ben to confirm); #486 issuecomment-8094103688 (the planner now advises the
+   smaller version: the go, then one word for merge and publish together). Neither is approved. The PR comes after
+   PR #480 has merged, with #488 (the sweep and another login's branch, low) before it or beside it. Then PR B's
+   wording, with #366, #390, #241 and #295's line.
+2. **#487, milestones and labels, is the docs manager's** (new lane, opened on Ben's word of 2026-12-26). Its check of
+   the figures is issuecomment-8094123711. The planner comments on its draft standard. Board 4 is written and read back
+   (#357 issuecomment-8093728887). To do: a Status and a milestone for #482 and #485; #183, #389 and #433 may be
+   finished, check each before closing. **"Safety first" leads the Ready column** (Ben, by button), so after the open
+   PRs come #192's rest, #191 and #295.
 3. **#472, a map** (label `wayfinder:map`, its tickets are sub-issues). #473 is merged (`ee86f8a`, mod 0.19.0, the
-   queue read every 15 seconds). **Due now:** measure an idle session again, by issuecomment-8092579474, post it on
+   queue read every 15 seconds). **Due now:** measure an idle session again, by issuecomment-8092579474 (a try on live managers on 2026-12-26 gave
+   nothing usable, they were at work: start test sessions with no prompt, as there), post it on
    #472; then plan #474 (the heavy read, medium, held) with Ben; then the three open points in the map's Not yet
    specified.
-4. **#427, the daily routine:** PR #476 holds `main` and version 0.9.24 at `e4545f2`. The tools manager reads the
-   change and asks Ben for his word; then its worktree goes. Tonight is the first trial of the evening: note on #427
-   how long the wind-down took, who was asked twice, what was lost.
-5. **#401's PR one is PR #480,** at `e1f5a07`, version 0.9.25, the Dugout planner's three points taken in; the document
-   review runs. Then: answer it, cut `lanes.md` under 10,000 bytes (250 over), add the docs lane's row (tools-docs-manager,
-   `docs/` without `docs/adr/` and the READMEs, `state/tools-docs-manager`, `MANAGER-docs.md`, `lane:docs`), and take
-   `main` in after PR #476 has merged. It closes #232; #430 follows it. **#401's second PR** (each session writes its
-   own queue entries) is free to plan.
+4. **#427, the daily routine:** PR #476 is merged (`dead05c`, 0.9.24). Its worktree `docs/daily-routine-427` goes by
+   the tools manager's closeout. Tonight is the first trial of the evening (`references/day.md`): note on #427 how long
+   the wind-down took, who was asked twice, what was lost.
+5. **#401's PR one is PR #480,** at `bc55b72`, version 0.9.25: the document review is answered, F1 to F8 and the docs
+   lane's row are in (pull/480 issuecomment-8094150895). It waits for the re-check of F1, then Ben's word in the tools
+   manager's chat. It closes #232; #430 follows it. **#401's second PR** (each session writes its own queue entries) is
+   free to plan.
 6. **#192, the rest:** its first PR #475 is merged (`9531dee`). To plan: checks 4, 5, 6 and 8, the path-form finding,
    and F7 of the re-check (pull/475 issuecomment-8093169832; how the host matches a compound allow is not checked).
    With it the builders' settings template (below, "Later"), which #475 has freed.
@@ -81,12 +84,14 @@ last clear: 0. **The general and the queue manager** were reset at about 12:52 U
 
 ### Waiting
 
-- **On Ben:** nothing in chat until the review of #212 and #486 is in. In the queue, from the tools manager: the two hand runs of #203.
-- **On the tools manager:** PR #476 (CI, then Ben's word); PR #480's document review; PR #484 (#464, #461): F1 is
-  ruled at the end of section N of the second draft advisory, with one lead there that the manager runs.
+- **On Ben:** the merge word for PR #480 and later PR #484, in the tools manager's chat; #487's questions and the
+  `session-dispatch` command, in the docs manager's chat. In the queue, from the tools manager: the two hand runs of #203.
+- **On the tools manager:** PR #480's re-check; PR #484 (#464, #461): F1 is ruled at the end of section N of the second
+  draft advisory, and its builder has the one answer round.
 - **On the queue manager:** the answer of #443's live check, then #443's part two.
-- **On the dynasty planner:** its comments on #212, #486 and PR #480. The Dugout Standard planner has given its own.
-- **Running in the background of this chat:** nothing.
+- **On the dynasty planner:** the three asks on dynasty #884: #212, #486, PR #480. The Dugout Standard planner has given
+  its own.
+- **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
 
