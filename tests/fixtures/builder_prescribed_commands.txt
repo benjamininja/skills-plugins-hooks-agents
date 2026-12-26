@@ -1,0 +1,24 @@
+# The commands that the rule texts prescribe to every builder (#192).
+# Read from references/builder.md of the session-rules skill, "Command forms a
+# builder's mode lets through" and "A builder's PR". 12 stands for a number and
+# docs/x.md for a file. The builders' template has to let each one through.
+git status
+git diff --merge-base origin/main
+git log --oneline
+git add -u
+git add plugins/x
+git commit -F builder-state/msg.md
+git push -u origin worktree-x
+git push
+git fetch origin
+git merge origin/main
+git restore --source origin/main -- docs/x.md
+gh issue view 12
+gh issue view 12 --comments
+gh pr view 12
+gh pr view 12 --comments
+gh pr checks 12 --watch
+gh pr create --title t --body-file builder-state/pr.md
+gh issue create --title t --body-file builder-state/i.md
+gh issue comment 12 --body-file builder-state/c.md
+gh pr comment 12 --body-file builder-state/c.md

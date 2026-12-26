@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Lint Claude Code permission rules in settings files (#192: checks 1, 2, 3, 7).
+"""Lint Claude Code permission rules in settings files (#192: checks 1 to 5 and 7,
+and the question `--commands`).
 
 Usage:
     settings_lint.py FILE [FILE ...]
     settings_lint.py [FILE ...] --profiles PROFILES --base BUILDERS_FILE
                      [--base-for NAME=FILE ...]
+    settings_lint.py FILE [FILE ...] --commands COMMANDS
 
 It reads `permissions.allow`, `permissions.deny` and `permissions.ask` of each
 settings file, and `allow` and `deny` of each profile of a profiles file. A key
@@ -16,6 +18,30 @@ One line per finding, six tab-separated fields:
 The covering field is `<list>: <rule>`. Exit 0 with no FAULT, 1 with one, 2 for
 a file it can't read or a wrong command line. Findings of the files it could
 read still print.
+
+`--commands COMMANDS` asks what the rules of the given files do with each Bash
+command of COMMANDS, one a line (an empty line, or one that starts with `#`, is
+skipped). The lists of the files are added together, as the host does, and the
+checks do not run. A command is split into parts at `&&`, `||`, `;`, `|`, `|&`
+and `&` outside quotes, and each part is judged; the answer of the command is
+that of its worst part. The answers, worst first:
+    REFUSED    a deny or an ask rule matches the part, or the whole line (a glob
+               in the rule's tool name counts: `*`, `Ba*`)
+    UNSURE     a redirection, a substitution, a quote that never closes, a
+               variable set in front, a wrapper word first (WRAPPERS, and `find`
+               with an action), or a match of a rule that holds an escaped
+               star, whose reading by the host is not documented
+    NO RULE    no allow rule matches, and the part is not read-only
+    RULE       an allow rule matches
+    READ-ONLY  needs no rule: ls cat echo pwd head tail grep find wc which diff
+               stat du cd (git's own read-only forms are not in the list: they
+               need a rule here)
+One line a command, four tab-separated fields: answer, command, the worst
+part, `<list>: <rule>` or `-`. Exit 0 when every command is RULE or READ-ONLY,
+1 when one is not, 2 for a file it can't read (no command is judged then, since
+a missing file could hold the deny). REFUSED is certain; RULE and READ-ONLY are
+not a promise, because the host has forms it does not document. PowerShell
+commands are not judged.
 
 The checks (the rules of the host are in the permissions page of the Claude
 Code documentation: deny, then ask, then allow, the first match decides):
@@ -31,6 +57,11 @@ Code documentation: deny, then ask, then allow, the first match decides):
    working twin (`Edit(path)`, `Read(path)` for Glob and Grep) is in the same
    list. An allow with a glob in the tool's name, unless it follows a literal
    `mcp__<server>__`: FAULT.
+4. star first: a Bash or PowerShell allow whose text starts with `*`: NOTE. Never
+   exit 1.
+5. left over: a rule of a settings file (not of a profile) that names a ticket
+   (`#` and digits), a worktree of a ticket (`t`, digits, `-`) or a path under
+   `builder-state/`: NOTE. Never exit 1.
 7. repeated: a profile's allow or deny that its base file already holds:
    FAULT. The base file is `--base-for NAME=FILE` when the profile names
    baseSettings, else `--base`.
@@ -47,9 +78,11 @@ PowerShell allow that holds a shell operator (`&&`, `||`, `;`, `|`, `&`, a
 newline), a redirection, a substitution, or that starts with `find` or an exec
 wrapper (`watch`, `setsid`, `ionice`, `flock` and a few more), is not reported
 against another allow: the host matches those by part, and never by a wildcard.
-A deny or an ask still covers such an allow, because it applies when any part
-matches. A file given only as `--base` or `--base-for` gets check 7 and no
-check 1, 2 or 3; give it as a file argument too to lint it.
+An allow that holds a shell operator, a redirection or a substitution is judged
+against nothing: a deny or an ask is matched against the whole text, and the host
+matches it by part. One that only starts with `find` or a wrapper is still covered
+by a deny or an ask. A file given only as `--base` or `--base-for` gets check 7
+and no check 1 to 5; give it as a file argument too to lint it.
 """
 
 import argparse
@@ -68,6 +101,17 @@ SHELL_MARKS = ("&&", "||", ";", "|", "&", "\n", "\r", ">", "<", "$(", "`")
 WRAPPERS = frozenset(("find", "watch", "setsid", "ionice", "flock", "nice", "nohup", "timeout",
                       "xargs", "env", "time", "stdbuf", "sudo", "doas"))
 MCP_PREFIX = re.compile(r"mcp__[^*]+?__")
+# Check 5: text that ties a rule to one job. A `t` counts only after a character that is no letter or digit.
+ONE_JOB = re.compile(r"#\d+|(?<![A-Za-z0-9])t\d+-|builder-state[/\\]")
+# --commands: words that need no rule inside the working folders, and the `find` actions that do
+READ_ONLY = frozenset(("ls", "cat", "echo", "pwd", "head", "tail", "grep", "find", "wc", "which",
+                       "diff", "stat", "du", "cd"))
+FIND_ACTIONS = frozenset(("-exec", "-execdir", "-ok", "-okdir", "-delete", "-fprint", "-fprint0",
+                          "-fprintf", "-fls"))
+ANSWERS = ("REFUSED", "UNSURE", "NO RULE", "RULE", "READ-ONLY")  # worst first
+VARIABLE_FIRST = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+LIMIT = ("REFUSED is certain; RULE and READ-ONLY are not a promise, "
+         "because the host has forms it does not document.")
 
 
 def clean(text):
@@ -205,6 +249,11 @@ def lint_lists(file, lists, prefix, out):
             dead = dead_form(name, rules, rule)
             if dead:
                 out.append(Finding(dead[0], file, prefix + name, 3, rule.raw, dead[1]))
+            if (name == "allow" and rule.tool in SHELLS and rule.spec is not None
+                    and rule.spec.startswith("*")):
+                out.append(Finding("NOTE", file, prefix + name, 4, rule.raw))
+            if not prefix and ONE_JOB.search(rule.raw):
+                out.append(Finding("NOTE", file, name, 5, rule.raw))
 
 
 def risky(rule):
@@ -215,16 +264,24 @@ def risky(rule):
     an exec wrapper or a `find` that runs or deletes. So a wide allow does not
     cover such a rule by its text, and the script reports no shadow.
     """
+    if has_operator(rule):
+        return True
     if rule.tool not in SHELLS or rule.spec is None:
         return False
-    if any(mark in rule.spec for mark in SHELL_MARKS):
-        return True
     word = re.match(r"[\w.-]+", rule.spec)
     return bool(word) and word.group(0).lower() in WRAPPERS
 
 
+def has_operator(rule):
+    """A Bash or PowerShell rule that holds a shell operator, a redirection or a substitution."""
+    return (rule.tool in SHELLS and rule.spec is not None
+            and any(mark in rule.spec for mark in SHELL_MARKS))
+
+
 def find_shadow(name, rules, j, kept):
     rule = rules[j]
+    if name == "allow" and has_operator(rule):
+        return None  # F7 of PR #475: the host matches such an allow by part, so no text match is a shadow
     for i, other in enumerate(rules):
         if i == j or not covers(other, rule):
             continue
@@ -308,14 +365,223 @@ def load_profiles(path):
     return result
 
 
+def split_command(line):
+    """Split a command line into parts at `&&`, `||`, `;`, `|`, `|&`, `&` and a newline outside quotes.
+
+    Returns [(part, redirects, substitutes)]. An operator inside quotes, after a backslash, inside
+    `$( )` or backticks, or the `&` of `2>&1` and `&>`, does not split. A `>` or `<` outside quotes
+    is a redirection; `$(` or a backtick outside single quotes is a substitution.
+    """
+    parts, cur = [], []
+    redirects = substitutes = False
+    quote, depth, tick = None, 0, False
+    i, n = 0, len(line)
+
+    def flush():
+        nonlocal cur, redirects, substitutes
+        text = "".join(cur).strip()
+        if text:
+            parts.append((text, redirects, substitutes))
+        cur, redirects, substitutes = [], False, False
+
+    while i < n:
+        ch = line[i]
+        if quote == "'":
+            cur.append(ch)
+            if ch == "'":
+                quote = None
+            i += 1
+        elif ch == "\\" and i + 1 < n:
+            cur.append(line[i:i + 2])
+            i += 2
+        elif quote == "$'":  # ANSI-C quoting: a backslash escapes the quote (handled above)
+            cur.append(ch)
+            if ch == "'":
+                quote = None
+            i += 1
+        elif quote == '"':
+            cur.append(ch)
+            if ch == '"':
+                quote = None
+            elif ch == "`" or line.startswith(("$(", "${"), i):
+                substitutes = True  # a `"` inside "${...}" ends the string here and not in Bash
+            i += 1
+        elif line.startswith("$'", i):
+            quote = "$'"
+            cur.append("$'")
+            i += 2
+        elif ch == "'" or ch == '"':
+            quote = ch
+            cur.append(ch)
+            i += 1
+        elif line.startswith("$$", i):  # the process id: its second `$` does not open `$'`
+            cur.append("$$")
+            i += 2
+        elif line.startswith("$(", i):
+            substitutes = True
+            depth += 1
+            cur.append("$(")
+            i += 2
+        elif ch == "`":
+            substitutes = True
+            tick = not tick
+            cur.append(ch)
+            i += 1
+        elif depth or tick:
+            if ch == ")" and depth:
+                depth -= 1
+            cur.append(ch)
+            i += 1
+        elif ch in "<>":
+            redirects = True
+            cur.append(ch)
+            i += 1
+        elif ch == "&" and ((i and line[i - 1] in "<>") or line.startswith("&>", i)):
+            redirects = True
+            cur.append(ch)
+            i += 1
+        elif line.startswith(("&&", "||", "|&"), i):
+            flush()
+            i += 2
+        elif ch in ";|&\n":
+            flush()
+            i += 1
+        else:
+            cur.append(ch)
+            i += 1
+    if quote:  # a quote never closed swallows the rest of the line: the parse is not to be trusted
+        substitutes = True
+    flush()
+    return parts
+
+
+def rule_matches(rule, text):
+    """True when an allow rule for Bash matches the text. A rule the script can't judge (`\\*`) matches nothing."""
+    if rule.tool != "Bash" or rule.unjudged:
+        return False
+    return rule.spec is None or shell_match(rule.spec, text)
+
+
+def deny_hit(rules, text):
+    """(answer, covering) when a deny or an ask rule reaches the text, else None.
+
+    A deny or an ask may carry a glob in the tool's name (`*`, `Ba*`): the host skips only an allow of
+    that form. A rule with `\\*` reads it as a literal star, and its host reading is not documented, so
+    its match is UNSURE and never REFUSED. A REFUSED later in the lists beats an earlier UNSURE.
+    """
+    unsure = None
+    for name in ("deny", "ask"):
+        for rule in rules[name]:
+            if rule.tool is None or not glob_match(rule.tool, "Bash"):
+                continue
+            spec = rule.spec
+            if spec is not None:
+                if PLACEHOLDER in spec:
+                    continue
+                if spec == "*":
+                    spec = None
+                elif spec.endswith(":*"):
+                    spec = spec[:-2] + " *"
+            if spec is None:
+                return "REFUSED", "%s: %s" % (name, rule.raw)
+            if "\\*" in spec:
+                if unsure is None and shell_match(spec.replace("\\*", PLACEHOLDER),
+                                                  text.replace("*", PLACEHOLDER)):
+                    unsure = ("UNSURE", "%s: %s" % (name, rule.raw))
+            elif shell_match(spec, text):
+                return "REFUSED", "%s: %s" % (name, rule.raw)
+    return unsure
+
+
+def judge_part(part, redirects, substitutes, rules):
+    """(answer, covering) of one part; `rules` is {'allow': [Rule], 'deny': [...], 'ask': [...]}."""
+    hit = deny_hit(rules, part)
+    if hit:
+        return hit
+    words = part.split()
+    first = words[0] if words else ""
+    if (redirects or substitutes or VARIABLE_FIRST.match(first)
+            or (first in WRAPPERS and first != "find")
+            or (first == "find" and FIND_ACTIONS.intersection(words))):
+        return "UNSURE", "-"
+    for rule in rules["allow"]:
+        # an allow that holds an operator never matches one part: the host matches such a rule by part
+        if rule_matches(rule, part) and not has_operator(rule):
+            return "RULE", "allow: %s" % rule.raw
+    if first in READ_ONLY:
+        return "READ-ONLY", "-"
+    return "NO RULE", "-"
+
+
+def judge_command(line, rules):
+    """(answer, part, covering) of a command: that of its worst part, the first one on a tie."""
+    parts = split_command(line)
+    judged = [(judge_part(text, redirects, substitutes, rules), text) for text, redirects, substitutes in parts]
+    hit = deny_hit(rules, line)  # the whole line, after the parts: a part's own answer wins a tie
+    if hit:
+        judged.append((hit, line))
+    if not judged:
+        return "NO RULE", line, "-"
+    (answer, covering), text = min(judged, key=lambda j: ANSWERS.index(j[0][0]))
+    return answer, text, covering
+
+
+def read_commands(path):
+    try:
+        with open(path, "rb") as fh:
+            text = fh.read().decode("utf-8-sig")
+    except OSError as exc:
+        raise Failure("%s: cannot read the file (%s)" % (clean(path), exc.strerror or "error"))
+    except UnicodeDecodeError:
+        raise Failure("%s: the file is not UTF-8 text" % clean(path))
+    lines = [ln.strip() for ln in text.split("\n")]
+    return [ln for ln in lines if ln and not ln.startswith("#")]
+
+
+def ask_commands(args):
+    """The `--commands` run. Returns the exit code."""
+    errors, rules = [], {name: [] for name in LISTS}
+    for path in args.files:
+        try:
+            lists = load_settings(path)
+        except Failure as exc:
+            errors.append(str(exc))
+            continue
+        for name in LISTS:
+            rules[name].extend(Rule(raw) for raw in lists[name])
+    try:
+        commands = read_commands(args.commands)
+    except Failure as exc:
+        errors.append(str(exc))
+        commands = []
+    if errors:  # a file that could not be read may hold the deny, so no command is judged
+        for error in errors:
+            print("settings_lint: " + error, file=sys.stderr)
+        return 2
+    code = 0
+    for line in commands:
+        answer, part, covering = judge_command(line, rules)
+        print("\t".join(clean(x) for x in (answer, line, part, covering)))
+        if answer not in ("RULE", "READ-ONLY"):
+            code = 1
+    print("settings_lint: " + LIMIT, file=sys.stderr)
+    return code
+
+
 def parse_args(argv):
     parser = argparse.ArgumentParser(prog="settings_lint.py", description="Lint Claude Code permission rules.")
     parser.add_argument("files", nargs="*", help="settings files")
+    parser.add_argument("--commands", help="a file of Bash commands, one a line: say what the rules do with each")
     parser.add_argument("--profiles", help="a builder profiles file")
     parser.add_argument("--base", help="the builders' settings file, the base of a profile with no baseSettings")
     parser.add_argument("--base-for", action="append", default=[], metavar="NAME=FILE",
                         help="the base file of a profile that names baseSettings")
     args = parser.parse_args(argv)
+    if args.commands is not None:
+        if not args.files:
+            parser.error("--commands needs a settings file")
+        if args.profiles or args.base or args.base_for:
+            parser.error("--commands does not take --profiles, --base or --base-for")
     if not args.files and not args.profiles:
         parser.error("give a settings file, or --profiles with --base")
     if args.profiles and not args.base:
@@ -338,6 +604,8 @@ def main(argv=None):
     for stream in (sys.stdout, sys.stderr):  # a rule the console codec can't hold is escaped, not a crash
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="backslashreplace")
+    if args.commands is not None:
+        return ask_commands(args)
     findings, errors = [], []
 
     for path in args.files:
