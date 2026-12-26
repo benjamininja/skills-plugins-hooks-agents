@@ -486,11 +486,13 @@ export function comment(
   text: string,
   isCarried = false,
   when?: string,
+  /** Carried by a done mark: the entry does not stay open. */
+  isDone = false,
 ): string {
   return [
     `Owner's comment, typed in the owner-queue pane${
       isCarried ? ' and carried to this session, which raised the entry' : ''
-    }. It is a comment, not an answer: the entry stays open.`,
+    }. It is a comment, not an answer${isDone ? '.' : ': the entry stays open.'}`,
     ...commented(item, text, when),
     `It is recorded as a Note line of this entry in NEEDS-OWNER.md, which no agent writes, edits or removes.`,
   ].join('\n')
@@ -653,8 +655,12 @@ export function shown(items: OwnerItem[], which = ''): string {
 export type Committed = {
   text: string
   answered: { item: OwnerItem; chosen: OwnerOption; line: string }[]
-  /** The comments written as Note lines: the typed text and the line written. */
-  noted: { item: OwnerItem; text: string; line: string }[]
+  /**
+   * The comments written as Note lines: the typed text and the line written.
+   * `when` is the time of a comment written by an earlier Submit; the report
+   * says that one, not the time of its own Submit.
+   */
+  noted: { item: OwnerItem; text: string; line: string; when?: string }[]
   done: OwnerItem[]
   /** The ids staged whose entry is no longer open in the file. */
   missing: string[]
@@ -782,11 +788,27 @@ export function carried(item: OwnerItem, given: string): string {
   ].join('\n')
 }
 
+/**
+ * What a done mark leaves for the raising session: the entry and when it was
+ * marked done, then each Note line of it that session has not heard, in the
+ * words of a carried comment. With no such line it is the plain mark.
+ */
+export function doneLine(item: OwnerItem, stamp: string, unheard: string[] = []): string {
+  return [
+    `${reference(item)}, marked done ${stamp}`,
+    ...unheard.map(line => {
+      const { text, when } = said(line)
+
+      return comment(item, text, true, when, true)
+    }),
+  ].join('\n')
+}
+
 /** The same, for entries of the raising session that were marked done. */
 export function carriedDone(names: string[]): string {
   return [
     'Marked done by the owner in the owner-queue pane, carried to this session, which raised them:',
-    ...names.map(name => `- ${name}`),
+    ...names.map(name => `- ${name.replaceAll('\n', '\n  ')}`),
   ].join('\n')
 }
 
@@ -799,11 +821,13 @@ export function report(done: Committed, when?: string): string {
     `Owner's Submit in the owner-queue pane${when ? `, ${when}` : ''}. ` +
       'An answer is recorded as the Answer line of its entry in NEEDS-OWNER.md. ' +
       'A comment is recorded as a Note line, which no agent writes, edits or removes; ' +
-      'it is not an answer, and its entry stays open.',
+      'it is not an answer, and its entry stays open unless it stands under Marked done below.',
     ...done.answered.map(({ item, chosen }) =>
       answered(item, chosen, when).join('\n'),
     ),
-    ...done.noted.map(({ item, text }) => commented(item, text, when).join('\n')),
+    ...done.noted.map(({ item, text, when: earlier }) =>
+      commented(item, text, earlier ?? when).join('\n'),
+    ),
     ...(done.done.length > 0
       ? [
           [

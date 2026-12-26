@@ -629,6 +629,34 @@ test('Submit to a closed tracked session says the item is held, and the pane lis
   await ui.unmount()
 })
 
+// #512 item 2: the list of held items counts a comment that a new title would hide.
+test('the held list of a session not running counts the comment on an entry given a new title, with the same words on a done entry', async ($, on) => {
+  const w = world(on)
+  const entry = (title: string) => `### [ ] ${title}\n- Session: planner-2\n`
+  const queue = (second: string) => `# NEEDS-OWNER\n\n## Actions\n\n${entry('Fire the first')}\n${entry(second)}`
+  w.files.set(QUEUE_PATH, { text: queue('Fire the second'), mtime: w.time.now() })
+  await enroll($)
+  w.other('planner-2', { role: 'central-planner', name: 'Tools planner', state: 'closed' })
+  await read($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'expand-all' })
+  for (const id of ['action:Fire the first', 'action:Fire the second']) {
+    await ui.press({ key: `post:${id}` })
+    await ui.input({ key: `text:${id}`, text: 'same words', kind: 'change' })
+    await ui.press({ key: `send:${id}` })
+  }
+  await ui.press({ key: 'done:action:Fire the first' })
+  await ui.press({ key: 'submit' })
+
+  w.files.set(QUEUE_PATH, {
+    text: (w.files.get(QUEUE_PATH)?.text ?? '').replace('Fire the second', 'Fire the 2nd'),
+    mtime: w.time.now(),
+  })
+  await ui.press({ key: 'refresh' })
+  expect(await ui.find({ text: /1 Note: .*Fire the 2nd/ })).toBeDefined()
+  await ui.unmount()
+})
+
 // ---- #455: the card names, the Start lines page, the due mark and Prepare ----
 
 const TOOLS = 'C:/work/tools/.claude/memory/NEEDS-OWNER.md'
