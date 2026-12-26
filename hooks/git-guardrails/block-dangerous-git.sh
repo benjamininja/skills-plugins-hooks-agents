@@ -76,7 +76,9 @@ PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([
 # A value for a global option: "quoted", 'quoted', or a bare word.
 VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
 # git's global options that can sit between `git` and the subcommand.
-GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path)"
+# Any other `--word` or `--word=value` counts too (#295), so an option the
+# hook does not know never hides the subcommand.
+GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path|--[[:alnum:]][[:alnum:]-]*(=${VAL})?)"
 
 # Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
 ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
@@ -716,6 +718,67 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
       s = r
     }
   }
+  odd(seg, 0); odd(seg, 1)
+}
+function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) {
+  s = seg
+  if (seg !~ /[`(){}<>$\[\]]/) return
+  gsub(/<<+/, "<", s)
+  if (mask) {
+    t = ""
+    while (match(s, /"[^"]*"|\047[^\047]*\047/)) {
+      w = substr(s, RSTART, RLENGTH); gsub(/[ \t]/, "_", w)
+      t = t substr(s, 1, RSTART - 1) w; s = substr(s, RSTART + RLENGTH)
+    }
+    s = t s
+  }
+  gsub(/\\[ \t]/, "_", s)
+  gsub(/[\042\047\\]/, "", s)
+  raw = s
+  gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>]+/, " \002 ", s)
+  gsub(/[`(){}<>$\[\]]/, " \001 ", s)
+  gsub(/,/, " ", s)
+  cnt = split(s, X, /[ \t]+/)
+  for (k = 1; k <= cnt; k++) {
+    v = tolower(X[k])
+    if (!index(VERBS, " " v " ") || v == "") continue
+    had = 0; red = 0
+    for (j = k - 1; j >= 1; j--) {
+      w = X[j]
+      if (w == "") continue
+      if (w == "\002") { red = 1; continue }
+      if (w == "\001") { had = 1; break }
+      if (substr(w, 1, 1) == "-") continue
+      if (j > 1 && index(VALOPT, " " X[j - 1] " ")) { j--; continue }
+      for (r = j - 1; r >= 1 && X[r] == ""; r--) ;
+      if ((r >= 1 && X[r] == "\001") || (red && norm(w) == "git")) had = 1
+      break
+    }
+    if (!had) continue
+    rest = ""
+    for (r = k + 1; r <= cnt; r++) if (X[r] !~ /^[\001\002]?$/) rest = rest " " X[r]
+    emit("", "git " v rest)
+  }
+  s = raw; gsub(/[0-9]*[<>]+&?[ \t]*[^ \t<>]+/, " ", s)
+  cnt = split(s, X, /[ \t]+/)
+  for (k = 1; k < cnt; k++) {
+    if (norm(X[k]) != "git") continue
+    for (j = k + 1; j <= cnt; j++) {
+      w = X[j]
+      if (w == "") continue
+      if (substr(w, 1, 1) != "-") break
+      if (index(VALOPT, " " w " ")) {
+        j++
+        w = X[j]; o = gsub(/[({]/, "&", w); c = gsub(/[)}]/, "&", w)
+        while (o > c && j < cnt) { j++; w = X[j]; o += gsub(/[({]/, "&", w); c += gsub(/[)}]/, "&", w) }
+      }
+    }
+    if (j > cnt || X[j] !~ /[`(){}$\[\]]/) continue
+    rest = ""
+    for (r = j; r <= cnt; r++) { w = X[r]; gsub(/[`(){}$\[\],]/, " ", w); rest = rest " " w }
+    t = split("push reset clean checkout restore branch switch", Y, " ")
+    for (r = 1; r <= t; r++) emit("", "git " Y[r] rest)
+  }
 }
 function toplevel(s,    i, c, q, depth, bt, start, L2) {
   nt = 0; q = ""; depth = 0; bt = 0; start = 1; L2 = length(s)
@@ -794,7 +857,7 @@ NR == 1 { print cwd_of($0); next }
 # One awk run does it all (#289): line 1 is the hook input with its line ends
 # flattened, for the cwd; line 2 the command; line 3, when it differs, the
 # joined command below.
-redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; }
+redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; REDIRECTED=${REDIRECTED//'<&'/'<'}; }
 # Bash removes a backslash-newline and joins the words around it. The command
 # reads it as a space; the joined text is read as well.
 if is_long "$INPUT"; then unescape_long "$RAW" ''; else unescape "$RAW" ''; fi

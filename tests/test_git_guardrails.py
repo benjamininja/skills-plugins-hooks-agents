@@ -1887,3 +1887,179 @@ def test_timing_against_the_old_hook(name, timing_hook, on_feature, capsys):
         print(f"\n[git-guardrails time] {name} ({len(TIMED[name]):,} characters): "
               f"new {_row('', new)[2:]}; old at {commit} {_row('', old)[2:]}")
     assert sorted(new)[len(new) // 2] <= sorted(old)[len(old) // 2]
+
+
+# --- #295: odd shell syntax next to a guarded verb ----------------------------
+# The inputs of the check for #295, copied by a program and never typed: name,
+# tool, command, and what the hook of f5ad685 did with it. Each command is run
+# under both tools, since the hook reads every command the Bash way and the
+# PowerShell way.
+ODD_REFUSE = [
+    ('F3 cited', 'Bash', '$(echo git `#(`) reset --hard', 'passes today'),
+    ('F4 cited', 'Bash', '$(case x in x) echo git;; esac) reset --hard', 'passes today'),
+    ('F4 cited nl', 'Bash', '$(echo git # (\n) reset --hard', 'passes today'),
+    ('F6 cited a', 'Bash', 'git<<<x reset --hard', 'passes today'),
+    ('F6 cited b', 'Bash', 'git<&0 reset --hard', 'passes today'),
+    ('F6 cited c', 'Bash', 'git <&0 reset --hard', 'passes today'),
+    ('F6 cited d', 'Bash', 'git <<< x reset --hard', 'passes today'),
+    ('F7 cited a', 'Bash', '{"git",} reset --hard', 'passes today'),
+    ('F7 cited b', 'Bash', '{g\\it,} reset --hard', 'passes today'),
+    ('opt cited', 'Bash', 'git --icase-pathspecs reset --hard', 'passes today'),
+    ('verb subst', 'Bash', 'git $(echo reset) --hard', 'passes today'),
+    ('PS 1', 'PowerShell', "& $(if ($true) { 'git' }) reset --hard", 'refused today'),
+    ('PS 2', 'PowerShell', "& ('g'+'it') reset --hard", 'refused today'),
+    ('PS 3', 'PowerShell', "& @('git')[0] reset --hard", 'refused today'),
+    ('PS 4', 'PowerShell', '& (gcm git) reset --hard', 'refused today'),
+    ('PS 5', 'PowerShell', '& { git reset --hard }', 'refused today'),
+    ('PS 6', 'PowerShell', "& ([string]::Join('', 'g', 'it')) reset --hard", 'refused today'),
+    ('PS 7', 'PowerShell', 'git $("reset") --hard', 'refused today'),
+    ('PS 8', 'PowerShell', "git ('re' + 'set') --hard", 'passes today'),
+    ('PS 9', 'PowerShell', "git @('reset','--hard')", 'passes today'),
+    ('PS 10', 'PowerShell', 'git ("reset") --hard', 'refused today'),
+    ('F3 new 1', 'Bash', '$(echo git `#"`) reset --hard', 'passes today'),
+    ('F3 new 2', 'Bash', '$(echo git ${x#(}) reset --hard', 'passes today'),
+    ('F3 new 3', 'Bash', "$(echo git $'\\'') reset --hard", 'refused today'),
+    ('F3 new 4', 'Bash', '`echo git \\`#(\\`` reset --hard', 'refused today'),
+    ('F3 new 5', 'Bash', '$(echo git `#(`) -C /tmp/x reset --hard', 'passes today'),
+    ('F3 new 6', 'Bash', '$(echo git `#(`) -C "/tmp/a b" reset --hard', 'passes today'),
+    ('F3 new 7', 'Bash', '$(echo git `#(`) push origin main', 'passes today'),
+    ('F3 new 8', 'Bash', '$(echo git `#(`) > /dev/null reset --hard', 'passes today'),
+    ('F4 new 1', 'Bash', '$(if true; then echo git; fi) reset --hard', 'refused today'),
+    ('F4 new 2', 'Bash', '$(case x in (x) echo git;; esac) clean -fd', 'refused today'),
+    ('F4 new 3', 'Bash', '$(for i in git; do echo $i; done) reset --hard', 'refused today'),
+    ('F4 new 4', 'Bash', '$(echo git # )\n) reset --hard', 'passes today'),
+    ('F4 new 5', 'Bash', '$({ echo git; }) reset --hard', 'refused today'),
+    ('F4 new 6', 'Bash', '$(case x in x) echo git;; esac) -c a.b=c reset --hard', 'passes today'),
+    ('F4 new 7', 'Bash', '"$(case x in x) echo git;; esac)" reset --hard', 'refused today'),
+    ('F4 new 8', 'Bash', '$(case x in x) echo git;; esac) checkout .', 'passes today'),
+    ('F6 new 1', 'Bash', 'git<<<"a b" reset --hard', 'passes today'),
+    ('F6 new 2', 'Bash', 'git <<< "a b" reset --hard', 'passes today'),
+    ('F6 new 3', 'Bash', 'git < "a b" reset --hard', 'passes today'),
+    ('F6 new 4', 'Bash', 'git > "a b" reset --hard', 'passes today'),
+    ('F6 new 5', 'Bash', 'git <> f reset --hard', 'passes today'),
+    ('F6 new 6', 'Bash', 'git<>f reset --hard', 'passes today'),
+    ('F6 new 7', 'Bash', 'git 0<&- reset --hard', 'passes today'),
+    ('F6 new 8', 'Bash', 'git < <(echo a b) reset --hard', 'refused today'),
+    ('F6 new 9', 'Bash', 'git {fd}>/dev/null reset --hard', 'passes today'),
+    ('F6 new 10', 'Bash', '<<<x git reset --hard', 'refused today'),
+    ('F6 new 11', 'Bash', 'git &>> f reset --hard', 'refused today'),
+    ('F6 new 12', 'Bash', "git < $'a b' reset --hard", 'refused today'),
+    ('F6 new 13', 'Bash', 'git < a\\ b reset --hard', 'passes today'),
+    ('F6 new 14', 'Bash', 'git reset <<< x --hard', 'refused today'),
+    ('F6 new 15', 'Bash', 'git reset < "a b" --hard', 'refused today'),
+    ('F7 new 1', 'Bash', "{'git','reset','--hard'}", 'passes today'),
+    ('F7 new 2', 'Bash', '{"git",reset,--hard}', 'passes today'),
+    ('F7 new 3', 'Bash', '{g"i"t,} -C /tmp reset --hard', 'passes today'),
+    ('F7 new 4', 'Bash', 'g{"it",} reset --hard', 'passes today'),
+    ('F7 new 5', 'Bash', '{{"git",},} reset --hard', 'passes today'),
+    ('F7 new 6', 'Bash', "{$'git',} reset --hard", 'refused today'),
+    ('F7 new 7', 'Bash', 'git {"reset",--hard}', 'passes today'),
+    ('F7 new 8', 'Bash', 'git reset {"--hard",}', 'refused today'),
+    ('F7 new 9', 'Bash', '{"git",} "reset" --hard', 'passes today'),
+    ('F7 new 10', 'Bash', '/usr/bin/{"git",} reset --hard', 'passes today'),
+    ('verb new 1', 'Bash', 'git `echo reset` --hard', 'passes today'),
+    ('verb new 2', 'Bash', "git $'reset' --hard", 'refused today'),
+    ('verb new 3', 'Bash', "git $'\\x72eset' --hard", 'passes today'),
+    ('verb new 4', 'Bash', 'git $V --hard', 'passes today'),
+    ('verb new 5', 'Bash', 'git ${V:-reset} --hard', 'passes today'),
+    ('verb new 6', 'Bash', 'git rese{t,} --hard', 'refused today'),
+    ('verb new 7', 'Bash', 'git $(printf re)set --hard', 'passes today'),
+    ('opt new 1', 'Bash', 'git --no-advice reset --hard', 'passes today'),
+    ('opt new 2', 'Bash', 'git --glob-pathspecs reset --hard', 'passes today'),
+    ('opt new 3', 'Bash', 'git --config-env=a.b=C reset --hard', 'passes today'),
+    ('opt new 4', 'Bash', 'git --attr-source HEAD reset --hard', 'passes today'),
+    ('opt new 5', 'Bash', 'git --config-env a.b=C reset --hard', 'passes today'),
+    ('verb new 8', 'Bash', 'git -C $D $V --hard', 'passes today'),
+    ('verb new 9', 'Bash', 'git -C $(pwd) $(echo reset) --hard', 'passes today'),
+]
+
+ODD_HARMLESS = [
+    ('ok 1', 'Bash', 'git push -u origin feature/x > out.txt 2>&1', 'passes today'),
+    ('ok 2', 'Bash', "git log --format='%h (%an) %s' -5", 'passes today'),
+    ('ok 3', 'Bash', 'for f in a b; do echo $f; done; git status', 'passes today'),
+    ('ok 4', 'Bash', 'git reset --soft HEAD~1', 'passes today'),
+    ('ok 5', 'Bash', 'git checkout -b feature/y $(git merge-base a b)', 'passes today'),
+    ('ok 6', 'Bash', "gh pr list --json number --jq '.[] | select(.x) | .number'", 'passes today'),
+    ('ok 7', 'Bash', 'git restore --staged .', 'passes today'),
+    ('ok 8', 'Bash', 'echo "(clean) build" > log.txt', 'passes today'),
+    ('ok 9', 'PowerShell', '$b = git branch --show-current; if ($b) { git push -u origin $b }', 'passes today'),
+    ('ok 10', 'Bash', "git branch --format='%(refname:short)'", 'passes today'),
+    ('ok 11', 'Bash', 'git -C "$(pwd)" status', 'passes today'),
+    ('ok 13', 'Bash', 'for r in a b; do git -C C:/x/$r grep -n lanes origin/main; done', 'passes today'),
+    ('ok 14', 'Bash', 'git -C "$R" log -1 --format=%h main', 'passes today'),
+    ('ok 15', 'Bash', 'git -C $(git rev-parse --show-toplevel) log main', 'passes today'),
+    ('ok 16', 'PowerShell', 'git -C (Get-Location).Path log -3 main', 'passes today'),
+    ('ok 12', 'Bash', 'git $(echo log) -3', 'passes today'),
+]
+
+
+def test_the_odd_syntax_inputs_are_all_here():
+    assert (len(ODD_REFUSE), len(ODD_HARMLESS)) == (76, 16)
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [row[2] for row in ODD_REFUSE], ids=[row[0] for row in ODD_REFUSE])
+def test_odd_syntax_next_to_a_guarded_verb_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"could not read the command" not in result.stderr
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [row[2] for row in ODD_HARMLESS], ids=[row[0] for row in ODD_HARMLESS])
+def test_odd_syntax_in_a_harmless_command_passes(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# More of each class, beyond the inputs above.
+ODD_MORE = [
+    "$(echo git `#)`) clean -fd",
+    "$(case y in y) echo git;; esac) restore .",
+    "git<<<'a b' clean -f",
+    "git 2<&- checkout .",
+    "{\"git\",} clean -f",
+    "git `printf reset` --hard",
+    "git --no-such-option reset --hard",
+    "git --no-such-option=x clean -f",
+    "$(echo git) <a reset> b --hard",
+    "\"$g\" <a reset> b --hard",
+    "git <a reset> b --hard",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ODD_MORE)
+def test_more_odd_syntax_of_each_class_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# Prose with a placeholder in angle brackets, in a text that a here-document
+# writes: the shell reads the brackets as redirections, which are no words.
+PLACEHOLDER_PROSE = [
+    "cat > n.md <<'E'\nWork in the <main checkout> on main\nE\ngit push -u origin",
+    "cat > n.md <<'E'\nThe <main checkout> stays on main\nE\ngit add n.md && git push -u origin",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", PLACEHOLDER_PROSE)
+def test_a_placeholder_in_prose_passes(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The same, with main checked out: a guarded verb in the prose is no bare push.
+PLACEHOLDER_PROSE_ON_MAIN = [
+    "cat > n.md <<'E'\nIn the <main checkout>: push nothing, reset nothing.\nE",
+    "cat > n.md <<'E'\nAsk before a <force push> to a branch.\nE",
+    "cat > n.md <<'E'\nThe <main checkout> push stays manual\nE",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", PLACEHOLDER_PROSE_ON_MAIN)
+def test_a_placeholder_in_prose_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
