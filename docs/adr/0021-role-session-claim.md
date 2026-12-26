@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read)
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revision 2: #443
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443
 
 ## Context
 
@@ -121,6 +121,9 @@ Revision 1 with a build; that a sent start line now claims in a live
 session is not yet seen, and is checked at the next reset by a planner
 (#443).
 
+*Revision 3 replaces this section's reads at four events, its recorder and
+its pending live check; the rest of the section stands.*
+
 **What changes.** The decision above reads the first prompt at
 `prompt.submit`. The engine's type file says that event is raised for
 another session's message (origin `peer`), yet a session whose **first**
@@ -128,8 +131,9 @@ prompt was a start line that its planner sent, at a reset (#427), held no
 role in the mod: no record, no role line, no re-keyed queue entries, in
 two live resets (mod 0.14.0 and 0.15.0). The same text typed in the same
 chat claimed at once. The mod was loaded, and the start-line reader gave
-the right kind and branch for the exact text, so the fault was where the
-mod reads, not what it reads.
+the right kind and branch for the text as the transcript's row held it.
+Which event or text the mod missed was not known then; Revision 3 says
+what was found.
 
 - **The first prompt's text is read at every event that carries it:**
   `session.receive` (a delivery, before it is queued), `prompt.submit`,
@@ -154,3 +158,67 @@ mod reads, not what it reads.
   next PR, which also sets the test of the order to the one seen.
 - **What was seen live** is on tools #443 and is written here when the
   recorder leaves. *Pending the live reset.*
+
+## Revision 3 (2026-12-26): one place to read, who may claim by a sent line, the app's blocks
+
+Ticket: tools #443, part two, mod 0.20.0. Where this section differs from
+the text above, this section is current. It replaces from Revision 2 the
+reads at four events, the recorder and the pending live check.
+
+**What was seen live.**
+
+- **The event was never the fault; the text was.** The engine hands the
+  mod a message from another session inside the `cross-session-message` tag
+  alone. The heading "Another Claude session sent a message:" is added only
+  when the transcript's row is written. The start-line reader matched the
+  heading first, so it found no start line in the tag alone. Mod 0.18.0
+  made the heading and the tag each optional (PR #470).
+- **The order of events** was recorded by the mod's recorder (0.16.0 and
+  0.17.0) over 94 sessions, with no text of a prompt kept. In all 94 the
+  first turn raised `prompt.submit` with the first text, before
+  `classic.UserPromptSubmit` and `turn.start`. Five sessions got a message
+  from another session at `session.receive`, and `prompt.submit` came next
+  in all five. A manager reset by its planner raises, in order:
+  `classic.SessionStart` (startup), `session.receive`, `prompt.submit`,
+  `classic.UserPromptSubmit`, `turn.start`.
+- **The live check passed on 2026-12-26,** on mod 0.19.0, which holds the
+  fix of 0.18.0: the process of a manager its planner reset had started after
+  the pull. The start line the planner sent gave the manager its record,
+  with the role and its state branch, within five seconds, and the events came
+  in the order above. The re-keying of queue entries was not shown, since
+  that manager had no open entry.
+- **A normal reset finds the role free.** At the planner's reset of
+  2026-12-25 the old session's record stood as `closed`, with its last
+  heartbeat 48 seconds before the start line came.
+
+**One place to read.** The claim is read at `prompt.submit` alone, as before
+Revision 2. The reads at `session.receive`, `classic.UserPromptSubmit` and
+`turn.start` leave, with the chain that ordered them, and so does the
+recorder (its events folder and its line in the plugin's `.gitignore`). What
+those hooks do besides stays: the role lines the session is told at
+`classic.UserPromptSubmit`, the card names, the claim again after a clear,
+and the record's turn times. The cost: if a later engine stops raising
+`prompt.submit` for a first message, no start line claims until the mod is
+changed; `/owner role` still does.
+
+**Who may claim by a sent line (F11, the owner's decision on #443, comment
+8067226317).** A start line whose origin kind at `prompt.submit` is `peer`
+claims only when the role is free: no record of the same kind, project and
+state branch runs by `seenOf` (`busy` or `idle`). A record that is
+undefined (`cleared`, `ended`), `closed` or `stopped` is free. When the claim
+is refused, no record is written and no queue entry, store record or start
+line moves. The mod says so in one line, with the chat's next prompt and as a
+toast, and the line names the `/owner role <kind> <state branch>` command
+that takes the role. A typed start line, an agent role and `/owner role` are
+not asked and work as before, so a running holder can still be taken over
+by the owner's own word. A refused start line uses up the first prompt, as
+any other first prompt does: a later message does not claim.
+
+**The app's own blocks.** The app puts blocks of its own in front of a first
+prompt: the note on linked sessions (`system-reminder`) and the view note
+(`artifact-view-context`). Five starts typed after 0.16.0 began with one,
+and none read as a start line. The reader now takes off one or more such
+leading blocks, each from its opening tag to its closing tag with only white
+space between, and then the peer frame as it was. A start line after any
+other words claims nothing, and neither does one inside a block, or behind a
+block that is not closed.
