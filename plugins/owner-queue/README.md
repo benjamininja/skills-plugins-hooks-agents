@@ -522,6 +522,17 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.22.0 (#350, Accept recommended on a closed Decision row)
+
+- **One button per closed Decision.** A closed row of a Decision that has no
+  answer, nothing staged, its options drawn and a Recommended line that names
+  one of them, shows `Accept recommended (<key>)`. A press stages that option
+  exactly as its own `Choose` button does, so Submit checks and writes it
+  unchanged; nothing is written before Submit. The row then reads `Chosen, not
+  submitted`, and the button is gone. The choice is changed or taken back in
+  the open entry. The option is the one marked `[recommended]` there. There is
+  no button for all entries at once.
+
 ### What is new in 0.21.3 (#234, a comment reaches its session with the done mark, and stays the owner's under a new title)
 
 - **The done mark carries the comments its session has not heard.** The

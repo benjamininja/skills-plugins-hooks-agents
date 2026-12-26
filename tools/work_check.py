@@ -13,6 +13,12 @@ milestone (milestone:NAME), what is wrong. Sorted by check. A last line,
 `counts`, gives the count of each check that ran, zero included. Exit 0
 whether or not something is found; exit 2 when it could not read.
 
+no-kind: an open ticket sized tier:haiku, low, medium or high with no kind
+label (wayfinder:task, research, grilling, prototype or map), or any open
+ticket with two or more. A ticket with tier:none and no kind is not a
+finding: a standing record has no kind, and the script cannot tell one from
+the rest. tier:unset and no tier are named by the checks `unset` and `no-tier`.
+
 A ticket's text is data: control characters are escaped before anything is
 printed, and nothing from a ticket is run.
 """
@@ -60,9 +66,12 @@ MILESTONE_QUERY = (
     "nodes { title issues(states: OPEN) { totalCount } } } } }"
 )
 
-ALWAYS = ["no-milestone", "no-tier", "unset", "held-text", "held-closed", "empty", "large"]
-CHECKS = ["no-milestone", "no-tier", "no-lane", "unset", "held-text", "held-closed",
+ALWAYS = ["no-milestone", "no-tier", "no-kind", "unset", "held-text", "held-closed", "empty", "large"]
+CHECKS = ["no-milestone", "no-tier", "no-kind", "no-lane", "unset", "held-text", "held-closed",
           "not-free", "ready-many", "empty", "large"]
+KINDS = ["wayfinder:task", "wayfinder:research", "wayfinder:grilling", "wayfinder:prototype",
+         "wayfinder:map"]
+SIZED = ["tier:haiku", "tier:low", "tier:medium", "tier:high"]
 
 TIER_RE = re.compile(r"^\W*Tier:\W*(\w+)", re.MULTILINE | re.IGNORECASE)
 HELD_RE = re.compile(r"^\W*Held:(.*)$", re.MULTILINE | re.IGNORECASE)
@@ -242,6 +251,11 @@ def analyze(data: dict, today: datetime.date, lanes: bool, board: list[tuple[int
             line = tier_line(t["body"])
             if line is not None and line != tiers[0][5:].lower():
                 found.append(("no-tier", ref, "the tier label differs from the Tier: line"))
+        kinds = [x for x in labels if x in KINDS]
+        if len(kinds) > 1:
+            found.append(("no-kind", ref, "two kind labels"))
+        elif not kinds and any(x in SIZED for x in labels):
+            found.append(("no-kind", ref, "no kind label"))
         if lanes and not any(x.startswith("lane:") for x in labels):
             found.append(("no-lane", ref, "no lane label"))
         if "tier:unset" in labels:
@@ -308,7 +322,10 @@ def sort_key(f: tuple[str, str, str]):
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
-    p = argparse.ArgumentParser(prog="work_check.py", description="List what drifted from the work standard.")
+    p = argparse.ArgumentParser(
+        prog="work_check.py", description="List what drifted from the work standard.",
+        epilog="no-kind does not list a tier:none ticket with no kind: a standing record has no "
+               "kind, and the script cannot tell one from the rest.")
     p.add_argument("repo", help="OWNER/REPO")
     p.add_argument("--lanes", action="store_true", help="also check for a lane: label")
     p.add_argument("--board", metavar="FILE", help="saved output of tools/board.py items")

@@ -82,7 +82,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.21.3'
+const VERSION = '0.22.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -3862,6 +3862,8 @@ export const register: Register = (on, settings) => {
       const mine = held[id]
       const choices =
         item.kind === 'decision' && given === undefined ? options(item) : []
+      // The option a closed row's Accept button stages (#350).
+      const accepted = choices.find(choice => choice.key === best)
       const broken =
         item.kind === 'decision' && given === undefined ? fault(item) : undefined
       // An open Decision with no options drawn is answered by typing (#392).
@@ -3977,6 +3979,18 @@ export const register: Register = (on, settings) => {
               <Text dimColor>{about}</Text>
             </Box>
           )}
+          {!isOpen &&
+            given === undefined &&
+            mine === undefined &&
+            accepted !== undefined && (
+              <Box paddingLeft={4}>
+                <Button
+                  key={`accept:${id}`}
+                  label={`Accept recommended (${accepted.key})`}
+                  onPress={() => stage($, item, accepted)}
+                />
+              </Box>
+            )}
           {isOpen && (
             <Box flexDirection="column" paddingLeft={4}>
               {parts.length === 0 && <Text dimColor>No context was given.</Text>}
