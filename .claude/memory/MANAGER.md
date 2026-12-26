@@ -39,15 +39,12 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    never go on GitHub.** Its plan is read and fits. One refused call, the run of
    its copy script, is parked for Ben (issues/295 issuecomment-8099809514): when it has run, tell the builder. At its green report the planner's count at the head comes
    first, then two review passes with no input in any comment, the hook tests by the manager, and Ben's word.
-3. **PR #521** (the planner's own rule text, session-dispatch plugin 0.9.34): Green at `aaf3f4c`, reviewed, three
-   advisories (pull/521 issuecomment-8099537518). It waits for the planner's push or its word that the text
-   stays. Then: read the change, CI, sizes (hygiene has no file in its scope), **Ben's word by button**, the
-   notices, the merge, the pull, a line with both heads, the closeout of the worktree `kind-push-advisory`.
-4. **PR #520** (#447, builder t447-reproof-failure): reviewed at `e49c243`, three advisories (pull/520
-   issuecomment-8099537992), all answered at `c412ce1`; the change is read and holds, hygiene skips with exit 0.
-   Once its CI is green: the re-proof posted at that head, **Ben's word by button** (the script that reads Green), the merge, the pull, the
-   closeout. **PR #524** (#518, builder t518-catalog-plugins) is Green by CI at `021d8c4`, hygiene passes and it is reviewed
-   (pull/524 issuecomment-8099885044, two advisories; the rest is #525). The builder makes one more push for F1. It changes `plugins/README.md`, so it keeps Ben's word too.
+3. **One merge question by button for three PRs,** once each is Green; none is asked yet. The changes are read and
+   hold, the reviews are over, hygiene and sizes are fine. Left for each: CI at the head, then the re-proof comment.
+   - **PR #520** (#447, builder t447-reproof-failure) at `c412ce1`: keeps the word as the script that reads Green.
+   - **PR #524** (#518, builder t518-catalog-plugins) at `3fc6363`: `plugins/README.md`. The rest of its review: #525.
+   - **PR #521** (the planner's own, session-dispatch plugin 0.9.34) at `a3cc916` (pull/521 issuecomment-8099876342):
+     rule text. Before its pull the notices, after it a line with both heads and the closeout of `kind-push-advisory`.
 5. **The check after PR #484** (merged at `61f8c2b`) is not settled: the session can't write the
    character it needs. The result and two ways on stand at the end of section N of the draft advisory
    that #464 names, for the planner. Never in public.
@@ -61,7 +58,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   auto mode blocked the merge call four times; no further try without his yes. One Action in the queue,
   "#295: run one copy script for the builder", on this session's id. Both earlier Actions of 2026-12-26 were done, checked by their raisers and removed (issues/191 issuecomment-8099710210,
   issues/487 issuecomment-8099641011).
-- On the planner: its answer on PR #521 (pull/521 issuecomment-8099537518), asked again by message at 18:02 UTC.
+- On the planner: the tier of #525.
 - On the owner-queue manager and the docs manager: nothing. PR #519 is merged, #522 is the docs manager's to merge; each
   sends a line before and after, and the pull after it is this manager's.
 
