@@ -126,7 +126,8 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
     opens a draft file in the system's text editor. What is saved there
     shows in the box within 15 seconds, and the send buttons stage it, as one
     line, on the same path as typed text. The draft files are in the mod's
-    own `drafts` folder, outside any repository; a staged or cancelled
+    own `drafts` folder, in the plugin's folder, inside the live clone and
+    gitignored; a staged or cancelled
     draft is emptied. `Copy path` gives the file's path where no editor
     could be opened.
   - `Send comment`, or Enter in the field (unless `Type an answer` opened
@@ -170,8 +171,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   reads the session's own copy and says so in bold. Other projects' queues
   the owner lists are read too (see "One queue per project, many in one
   pane").
-- `Refresh` reads the file now. It is also read every 15 seconds and after
-  each tool call.
+- `Refresh` reads the file now. It is also read every 15 seconds, and no
+  longer after each tool call (0.23.1, #344); only the final question's
+  answer in the main thread is read for at once.
 - The pane never opens by itself: `Show queue` or `/owner` opens it, and a new entry only updates the status line and shows a toast.
 - `/owner` opens the pane and prints the counts. `/owner show` prints every
   entry into the transcript, and `/owner show a2` or `/owner show d1` one
@@ -477,8 +479,8 @@ another (#161, the planner's ruling).
   fresh. Only a turn of work that starts after it re-arms a trigger; the
   prep turn the instruction starts does not, so a prep that ends with no
   start line (Esc, a denied write, a question back) is not sent again
-  until a turn of work has run. The instruction names no kind of
-  boundary. The session's own mod sends it into its own chat, and only
+  until a turn of work has run. The instruction asks for the prep
+  for a clear. The session's own mod sends it into its own chat, and only
   while the session is idle, so a busy session gets it right after its
   current turn:
   - it has been idle 45 minutes after a turn;
@@ -521,6 +523,13 @@ another (#161, the planner's ruling).
   project is listed too; the Start lines page does not draw it. A session with
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
+
+### What is new in 0.23.1 (#344, fewer reads)
+
+- **No read after each tool call.** The queue is read by the 15-second timer,
+  `Refresh`, Submit and the commands, and at once only after the final
+  question's answer in the main thread. A new entry shows in the chat of the
+  session that writes the queue within 15 seconds.
 
 ### What is new in 0.23.0 (#185, a name for each queue)
 
@@ -810,8 +819,8 @@ Name the folder in the `env` block of `~/.claude/settings.json`. Point it at
 the live clone of this repository, pinned to `main`, and not at a hand copy
 (ADR-0011, revision 2): `<live clone>\plugins\owner-queue`. A hand copy, such
 as one in `~/.claude/mods/owner-queue`, is never updated by a pull. An edit
-that is merged reaches a session after the owner pulls the clone and starts a
-new session.
+that is merged reaches a session after the project's builder manager pulls
+the clone, at closeout, and the session is started anew.
 
 ```json
 "env": {
@@ -845,12 +854,13 @@ sessions raise entries needs its own, started from
 
 The pane reads its own project's queue and, beside it, every queue the owner
 lists in the plugin's `queues` setting. A session in a project with no queue
-of its own, such as this repository's, shows the listed queues, is told its
-id, and receives an answer to an entry that names it. The mod stays hidden
-only when none of the files exists.
+of its own shows the listed queues, is told its id, and receives an answer
+to an entry that names it. (This repository has a queue of its own,
+ADR-0016.) The mod stays hidden only when none of the files exists.
 
 - **The setting.** It is the plugin's `userConfig` field `queues`: a list of
-  absolute paths, each to one `NEEDS-OWNER.md`. The owner sets it, in
+  items, each a path to one `NEEDS-OWNER.md` or `name = path` (below), with
+  an absolute path. The owner sets it, in
   `/config` as `owner-queue.queues` or in `~/.claude/settings.json`; no
   agent writes it. A path that is not absolute is ignored, and so is a
   path that names the session's own queue again. For example:
@@ -871,8 +881,8 @@ only when none of the files exists.
   place in the list of what waits, not an id.
 - **A name for a queue (0.23.0, #185).** An item of `queues` is a path, or a
   name and a path. The first equals sign parts the two, and only when what
-  follows is an absolute path. With no name, the queue has its folder's name
-  (the folder above `.claude`). The name stands in the heading, the filter,
+  follows is an absolute path. The name set for a queue counts; only where
+  none is set, the queue has its folder's name (the folder above `.claude`). The name stands in the heading, the filter,
   the Start lines groups, both texts of Bring to chat and the step texts. A
   name is 1 to 24 letters, digits, spaces or hyphens; any other name is
   dropped and the path still counts. A name used twice, in any case of

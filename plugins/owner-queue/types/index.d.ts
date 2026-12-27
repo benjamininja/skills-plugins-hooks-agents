@@ -33,7 +33,7 @@ export type OwnerOption = { key: string; text: string }
 export type OwnerQueueFile = {
   /** The path read: absolute for a main checkout and for every listed queue. */
   file: string
-  /** The repo folder name the group is headed with. */
+  /** The name the group is headed with: the one set for the queue, else its folder's. */
   label: string
   /** False when the file is missing or could not be read. */
   hasFile: boolean
