@@ -61,5 +61,5 @@ Upstream deleted the `fabric-authoring` and `fabric-operations` bundles, so
 their two manifests can no longer be updated and the check lists them as
 removed upstream. Both manifests, their `plugin_manifests_only[]` entries and
 their lines in `manifest.json` left this repo on 2026-12-27. Point 2 of the
-decision now holds for one bundle, `fabric-skills`, which stays and covers
-the two that went. The decision above is left as it was written.
+decision now holds for one bundle, `fabric-skills`, which stays and is
+largely a superset of the two that went. The decision above is left as it was written.

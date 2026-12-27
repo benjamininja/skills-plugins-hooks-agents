@@ -192,7 +192,7 @@ the personal `~/.claude/skills/`.
 | **teach** | Multi-session teaching workspace for any topic — not engineering-specific. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **writing-great-skills** | Reference for writing and editing skills well. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
-**Power BI / Microsoft Fabric** (from `powerbi-authoring`, one of four `skills-for-fabric` bundles — see `plugins/README.md` for why only this one is vendored, and only in part):
+**Power BI / Microsoft Fabric** (from `powerbi-authoring`, a `skills-for-fabric` bundle — see `plugins/README.md` for why only this one is vendored, and only in part):
 
 | Skill | Description | Source |
 |-------|-------------|--------|
@@ -378,7 +378,7 @@ To add a new vendored skill, copy its folder into `skills/` and add a matching e
 
 ## Roadmap
 
-`hooks/` holds four hooks (see `hooks/README.md`); `plugins/` holds two plugins written here and the manifest-only Fabric bundles (see `plugins/README.md`). Status:
+`hooks/` holds four hooks (see `hooks/README.md`); `plugins/` holds two plugins written here and the manifest-only Fabric bundle (see `plugins/README.md`). Status:
 
 - ~~**Vendor drift fix**: `grill-with-docs` had diverged from upstream.~~ **Done** — both dependencies (`grilling`, `domain-modeling`) vendored, `grill-with-docs` realigned to upstream's thin pointer.
 - ~~**Saturate `mattpocock/skills`**: evaluate the full `productivity`/`engineering` catalog.~~ **Done** — adopted the full idea→ship engineering flow (see Skills table above) using its local-markdown tracker mode. Skipped `research` (redundant with `deep-research`). Forked `code-review` → `two-axis-code-review` (see [ADR-0001](docs/adr/0001-vendor-cache-fork-pattern.md)) using the `vendor-cache/` pristine-mirror pattern documented above.

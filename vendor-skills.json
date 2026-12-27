@@ -12,7 +12,7 @@
       "known_local_edits": [
         {
           "file": "LICENSE.txt",
-          "reason": "added at vendoring — upstream's LICENSE lives at the plugin root, outside the vendored skill folder; copied in so attribution travels with the skill. Since #52 the skill lives in anthropics/claude-plugins-official, whose folder now holds its own LICENSE.txt (blob f433b1a) that differs from this copy; this copy stays",
+          "reason": "added at vendoring — upstream's LICENSE lives at the plugin root, outside the vendored skill folder; copied in so attribution travels with the skill. Since #52 the skill lives in anthropics/claude-plugins-official, whose folder now holds its own LICENSE.txt (blob f433b1a) that differs from this copy; this copy stays, so its note that the skill comes from anthropics/claude-code and that upstream's folder holds only SKILL.md is out of date, and its local_sha is unchanged",
           "local_sha": "cae5de2a8c69a0458f13473c0f030c2fc07612f6"
         }
       ]

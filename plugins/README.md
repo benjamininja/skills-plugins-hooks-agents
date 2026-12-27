@@ -14,7 +14,7 @@ KQL/Eventhouse, Eventstreams, Warehouse, Activator, migration tooling) are
 **not physically vendored** here, because none of it is used by any project in
 this repo today. The manifests of `fabric-authoring` and `fabric-operations`
 were dropped on 2026-12-27 (#52) after upstream deleted them; `fabric-skills`
-is the superset of the two.
+is largely a superset of the two.
 
 Another bundle, `powerbi-authoring`, is **no longer fully vendored**. Its
 four report skills were removed on 2026-12-26 (#54): nothing used them, and
