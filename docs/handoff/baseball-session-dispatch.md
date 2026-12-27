@@ -98,9 +98,9 @@ a planner's PR, which the manager merges on the owner's word; a first
 set-up is put in place by the owner. Each state file is changed by its own
 role, on that role's state branch.
 
-1. **Take the new plugin.** The project's builder manager, at closeout: pull
-   the live clone, run `tools/relink_live.ps1` dry first, then start a new
-   session (plugins load once, at launch). No repo file.
+1. **Take the new plugin.** The owner, on the machine, or a manager the
+   project's rules file names: pull the live clone, run `tools/relink_live.ps1`
+   dry first, then start a new session (plugins load once). No repo file.
 2. **Role files.** Diff the four files in `.claude/agents/` against the
    plugin's `templates/agents/`. The manager's start line now carries the
    stop text. Planner's PR; the manager merges it on the owner's word.
