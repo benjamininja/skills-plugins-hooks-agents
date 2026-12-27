@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 14:17 UTC, by session
+2026-12-27, 14:33 UTC, by session
 ea7afe0d-a62b-455f-8dba-639ab3100219, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,** not prepared: reset by the planner at
-about 14:03 UTC. Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm; the planner's reset
+of 14:03 UTC was the last clear. Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `83dfc38` (PR #543); its test run was still going at 14:17 UTC. No background run of this
-manager is going on.
+`origin/main` and both checkouts are at `83dfc38` (PR #543), and its test run is green. Ben's `.claude` folder is at `337ba57`.
+No background run of this manager is going on, and no reviewer. Sizes: this block 139 lines and 10,454 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -41,17 +41,26 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    folder, section P beside it.
 3. **PR #539** (#526, medium, `Review: two`): two passes at `fcec4ce`, one blocking finding, F1 (pull/539 issuecomment-8121885187). A
    fresh builder answers it. Then: a fresh reviewer re-checks F1 alone, hygiene, the re-proof, Ben's word, since `plugins/` changes.
-   F8 of that review goes to the planner with step 5 of #191, the `SKILL.md` part of F11 with step 4. Version 0.9.37.
-
-4. **#540** (low, brief ready by the planner's message of 2026-12-27): after PR #539 has merged, the start check, then the
+   F8 of that review goes to the planner with step 5 of #191, the `SKILL.md` part of F11 with step 4.
+4. **#201** (medium, `Profile: research`): Ben's go is given, "Write and start both" (issues/201 issuecomment-8122703522), and the
+   body is the brief. It waits for his Action in the queue, which makes `.claude/builder-profiles.json` and names it in
+   `.claude/dispatch.json`. Once it is ticked: read both files, the start check, the card (Ready is the planner's), the dry run with
+   `-Profile research -NoSetup`, the dispatch. It touches no file, so it runs beside the others.
+5. **#209** (low): the same go; the body is the brief, with the owner-queue manager's draft taken in (issues/209
+   issuecomment-8122719696). After PRs #539 and #544 have merged, and when `waits:planner` is off.
+6. **#540** (low, brief ready by the planner's message of 2026-12-27): after PR #539 has merged, the start check, then the
    dispatch under the trial of #300, without Ben's word.
+
+**Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
+"Draft body" and sets `waits:planner`. This manager drafts none now. The catalog tickets #51, #52, #55, #57 and #176 go to the
+docs lane with a PR of the planner's; until it merges nobody dispatches them (issues/401 issuecomment-8122655671).
 
 **One merge at a time,** and `main`'s run is green before the next.
 
 ### Waiting
 
-- On Ben: one Decision in the queue, "Merge the softer end of day into the rules (PR 544)",
-  `Session:` ea7afe0d-a62b-455f-8dba-639ab3100219. The token Action of #191 was ticked and is out; its test (line 3 of the try) is the planner's.
+- On Ben, both with `Session:` ea7afe0d-a62b-455f-8dba-639ab3100219: the Decision "Merge the softer end of day into the rules (PR
+  544)" and the Action "Let a research builder read three documentation sites (for #201)".
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -63,8 +72,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 - **t526-builder-token,** #526, session 83fd5b61-5171-4595-a319-25dc7375d249: medium, a fresh builder of 2026-12-27 on Ben's go
   (issues/526 issuecomment-8120856307), same worktree and branch; the dispatch line is issues/526 issuecomment-8121900879.
 
-No reviewer is running. The last sweep was after PR #538: none loose here, three merged branches on origin deleted.
-`closeout.py --list` at the save: 4 locked by a running session, 4 refused (the state branches), none left over.
+No reviewer is running. The last sweep was after PR #538; one is due after #542 and #543.
+`closeout.py --list` at the save: 3 locked by a running session, 1 open PR, 1 with no commit of its own, 4 refused (the state
+branches), none left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -110,6 +120,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's go for #201 and #209, by button here (issues/201 issuecomment-8122703522).
 - 2026-12-27: Ben's word for #543 and dotclaude's PR 29, by button in the pane (pull/543 issuecomment-8122409413); merged as
   `83dfc38` and `337ba57`, all three checkouts pulled. The worktree of the dotclaude branch is the planner's to remove.
 - 2026-12-27: Ben's word for #538, by button here (pull/538 issuecomment-8121972860); merged as `a23d996`, closed out.
