@@ -10,52 +10,51 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 17:35 UTC, before a clear.
+Last state-back: 2026-12-27, 17:56 UTC, in work.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 17:35 UTC, by session a09cf154-24a8-4f7d-b580-b8ec097fc777 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** after the 300K alarm (304,715 tokens). Ben started it at about 17:06 UTC. All three managers had started again just before, so nothing was reset. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 4).
-No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
+2026-12-27, 17:56 UTC, by session bfa349f8-849a-4200-a680-ccdccb0d87dc (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**In work, not prepared.** Ben started it at about 17:32 UTC. No manager was reset: the general manager had been reset just before, the docs manager was at work, the owner-queue manager has no work. Compacts since the last clear: 0.
+Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
 
 ### Next
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
-1. **What carries `waits:planner`:** **#407,** the owner-queue lane is empty (issuecomment-8126052356): Ben's button whether its manager ends now. **PR #529** (#295, high) is in its one builder round, for the 13 blocking findings and the third count. **The fourth count** is due when the PR carries the label again.
+1. **What carries `waits:planner`:** nothing at this save. **PR #529** (#295, high) is in its one builder round, for the 13 blocking findings and the third count. **The fourth count** is due when the PR carries the label again.
    The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
-2. **The security review: Ben chose "All of it"** (#482 issuecomment-8126093602). The detail and what happens to each part stand in the draft advisory GHSA-rmcm-hp7c-7x2x, section R and its last two paragraphs. **Nothing unfixed goes in public text.**
-   - **The planner's text pull request** is written, not opened: branch `planner/security-text` at `86ba996`, the tests it touches pass, every file is inside its budget. Next: `/security-review` on the diff from a session rooted here, open the PR (part of #482), send the general manager the link for the document review, then Ben's merge word. Its plugin version is 0.9.44, one after PR #570's: check it again at the merge.
-   - **#573** (low, general lane) is in Ready; the general manager has the message on it.
-   - **Ben's entry** "Security settings: one GitHub page, one line to paste, two files to copy" is in the queue. When he has done it: read the files, a dry run of `dispatch.ps1` with the profile `research`, and ask him what the GitHub page shows. His `settings.json` is tracked in dotclaude: offer the commit by branch and PR.
+2. **The security review: Ben chose "All of it"** (#482 issuecomment-8126093602). The detail and what happens to each part stand in the draft advisory GHSA-rmcm-hp7c-7x2x, section R and its last two paragraphs. **Nothing unfixed goes in public text.** Ben's settings are done and checked (#482 issuecomment-8126410272).
+   - **The planner's text pull request is open: PR #578**, branch `planner/security-text`, head `594da20`, version 0.9.44, #574's text with it. Next: the general manager's document review, the planner's one answer, then Ben's merge word in that manager's chat. #574 stays open until three builders' review agents have been read.
+   - **#573** (low) is PR #576, with the general manager.
    - **The next ticket on the guard hook,** after PR #529: three parts, as the advisory's last paragraph says.
    - Tell the dynasty planner, by message and not in public, that its own `reproof.py` wants the check of #573.
    - At the end: one line without a finding on #482, and the local memory notes on the review go.
-3. **#191, step 5, the switch:** Ben is not certain of it. The second look with its count and three ways is issuecomment-8125967697, and he has read the short form in this chat. **Ask him now by button:** the small switch (steps A to D, here only, for a week; the planner's advice), the whole switch, or not now. No Action goes into his queue before he has chosen. Then at a moment when no builder runs, best in the morning before the managers start theirs.
-4. **#426, the planner's restart by the pane:** #563 is merged (PR #568, `50e374d`, mod 0.24.0). Next is the live try, after Ben has opened the app again. Then the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. Before it: the four small findings (issues/563 issuecomment-8125928927), A1 and A2 first.
-5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
-6. **Cards:** at work are #567 (PR #569), #233 (PR #570), #295 (PR #529) and #432 (PR #575). In Ready: #573. #571 is merged (PR #572). After #432, in the docs lane one at a time: #547 (Ben's go, all 18; its card moves only when #567 has merged), #57, #176 (full audit).
-7. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
-8. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body. Look then too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
-9. **#430** (with Ben), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
-10. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477.
-11. **Ben's root `CLAUDE.md`, "Sync marker":** it points at the three tier templates that #431 has removed. One small dotclaude PR takes the item out, on Ben's word.
+3. **#233, what is left to the planner:** written and committed, not pushed: branch `planner/233-manager-rules` at `a68d9a0`, version 0.9.45 (F2 and F3 of PR #570, `PROJECT-RULES.md`, the manager's role file, ADR-0020 Revision 2). After PR #578 has merged: take `main` in, `/security-review`, open the PR (`Closes #233`).
+4. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282). **In a morning, before the managers start builders:** write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
+5. **#426, the planner's restart by the pane:** #563 is merged (PR #568, `50e374d`, mod 0.24.0). Next is the live try, after Ben has opened the app again. Then the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. Before it: the four small findings (issues/563 issuecomment-8125928927), A1 and A2 first.
+   **#407: the owner-queue lane ends when this live check and the one of #555 have passed** (Ben, issues/407 issuecomment-8126410291), without a new question: "Folding a lane back" in `lanes.md`.
+6. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
+7. **Cards:** at work are #295 (PR #529), #573 (PR #576), and by the planner #574 and #233. In Ready: #547 (Ben's go, all 18). After it, in the docs lane one at a time: #57, #176 (full audit).
+8. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
+9. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body. Look then too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
+10. **#430** (with Ben), **#515** (the restore guide, free since #432 is merged), **#456** and **#323:** nothing before the count of 2027-01-04.
+11. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477.
 
 **Later, each with its trigger**
 
 - **The git hook's file, one writer at a time:** #295, #200, #213. **The mod's file:** free. #200 is `held` until PR #529 is merged; its detail is in the second draft advisory, section Q.
-- **The planner's next text PR, after #233's builder PR:** the sentences on a manager's settings in `PROJECT-RULES.md`, the manager's role file and ADR-0020 (the end of #233's body).
 - **Section J of the second draft advisory** (from #379) is open.
 - **Actions to write later:** #235 step 11, after dynasty's prune and the Fabric clone check; #193's second ruleset, after #191; the account
   setting of #371 (issuecomment-7259107035).
 
 ### Waiting
 
-- **On Ben:** the entry "Security settings: one GitHub page, one line to paste, two files to copy", `Session: a09cf154-24a8-4f7d-b580-b8ec097fc777`; and, by button in the next first turn, #191 (item 3) and #407 (item 1).
-- **On the general manager:** PR #529; #573; #233 (PR #570); its one line to the dynasty planner about the pin (#557 is merged, `c27d2e0`; #410 closes when both have moved); the worktree of dotclaude's merged branch, which Ben has said yes to removing (pull/560 issuecomment-8124618353).
-- **On the owner-queue manager:** nothing. **On the docs manager:** #567 (PR #569), #432 (PR #575).
+- **On Ben:** nothing now. Coming later: the merge word for PR #578, and the morning's Action of item 4.
+- **On the general manager:** PR #578's document review; PR #529; #573 (PR #576); the ticked entry "Security settings" is its to take out of the queue; its one line to the dynasty planner about the pin (#557 is merged, `c27d2e0`; #410 closes when both have moved).
+- **On the owner-queue manager:** nothing. **On the docs manager:** #547.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359), and its pin of `check-in-hygiene`, sent at 16:24 UTC.
 - **Running beside this chat:** nothing.
 
@@ -90,6 +89,9 @@ across a clear; the other managers are in the app's session list.
 ### Decided since the last merged state PR
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
+
+- 2026-12-27, Ben by button here: the small switch for the builders' login (issues/191 issuecomment-8126410282); the pane's manager ends after the live checks (issues/407 issuecomment-8126410291); "Save and merge" for his settings and the sync marker, dotclaude PR 30 (`ff13fcf`).
+- 2026-12-27, the planner: #574 is `tier:none`, in the planner's own text PR (issues/574 issuecomment-8126364677); F2 and F3 of PR #570 go with what #233 left (issues/233 issuecomment-8126363546); #547 is in Ready (issues/547 issuecomment-8126670280).
 
 - 2026-12-27, Ben by button here: "All of it" for the security review (#482 issuecomment-8126093602). One app tool gets no deny rule, because it is in use (the advisory, section R).
 - 2026-12-27, Ben by button here: the login switch of #191 is looked at once more before he decides (issues/191 issuecomment-8125967697).
