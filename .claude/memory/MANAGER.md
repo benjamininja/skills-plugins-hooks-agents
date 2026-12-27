@@ -8,13 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 12:58 UTC, by session
+2026-12-27, 13:03 UTC, by session
 414fc4e1-563f-4968-a489-8d28b861a2b0, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e35ed8a` (PR #530), and its test run is green.
+`origin/main` and both checkouts are at `f5839d4` (PR #532; PR #531 of the owner-queue lane is under it). Its test run,
+52112035192, was still going at 13:03 UTC: read it first. Red: a revert PR and an Action.
 
 ### Next
 
@@ -28,35 +29,31 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #532** (#53, low, `t53-ask-matt`), head `601fc73`: the review is posted, no blocking finding (pull/532
-   issuecomment-8120815458); hygiene and the drift check are done; the planner's ruling is in (issues/53
-   issuecomment-8120788382). Left: CI's last shard, the re-proof on the PR, then Ben's word by button here, since a file under
-   `skills/` changes. After the merge: closeout, both pulls, `main`'s run.
-2. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
+1. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
    fresh builder narrows the reader. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    second count; then two review passes with no input in any comment, the hook tests by the manager, the re-proof, and Ben's
    word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
-3. **#526** (medium, step 3 of #191, `Review: two`; card in Ready): Ben's go stands on the ticket from the planner's chat
-   (issues/526 issuecomment-8120575737). The role file asks for it by button here too: asked in the queue. On his yes it is
-   dispatched by its body. **#54** (low) follows #53 and stands in Backlog.
+2. **#526** (medium, step 3 of #191, `Review: two`): its builder runs. At its green PR: two review passes at once at effort
+   high, the hygiene check, the re-proof, then Ben's word, since `plugins/` changes.
+3. **#54** (low) followed #53, which is merged. It stands in Backlog: it is dispatched once the planner has moved it to Ready.
 
 ### Waiting
 
-- On Ben: the Decision on #526's go, this manager's own, `Session:` 414fc4e1-563f-4968-a489-8d28b861a2b0.
-- On the owner-queue manager: nothing; t185-queue-names is its builder.
+- On Ben: nothing. The queue is empty.
+- On the owner-queue manager: nothing. PR #531 is merged and closed out; its new builder is t344-fewer-reads.
 
 ### In flight
 
 - **t295-odd-syntax,** #295, session d7dca859-99b7-4d21-abbc-5c4ea5a963d1: high, a fresh builder of 2026-12-27 on Ben's go
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
-- **t53-ask-matt,** #53, session 0411cd25-6bdd-4223-a3fc-86dba9f25f4d: low, dispatched 2026-12-27 from `e534323` under the
-  trial (issues/53 issuecomment-8120569508). PR #532, head `601fc73`.
+- **t526-builder-token,** #526, session 7ce4a2d3-6d26-4878-85ff-6eb382c4676d: medium, dispatched 2026-12-27 from `f5839d4`
+  on Ben's go by button here (issues/526 issuecomment-8120856307); the dispatch line is issues/526 issuecomment-8120902576.
 
-No reviewer is running. The last sweep was after PR #530: none loose.
+No reviewer is running. The last sweep was after PR #532: none loose here, two merged branches on origin deleted.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518 and #477, all merged, and #53, open. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477 and #53, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -98,6 +95,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's word for #532, by button here (pull/532 issuecomment-8120872680); merged as `f5839d4`, closed out. His go
+  for #526, by button here (issues/526 issuecomment-8120856307).
 - 2026-12-27: Ben's yes to the one-day trial of #426, in the planner's chat (issues/426 issuecomment-8120576168). Its one try
   failed, and Ben restarted the planner by hand (issues/426 issuecomment-8120781153).
 - 2026-12-27: Ben's word for #530, by button in the pane (pull/530 issuecomment-8120655642); merged as `e35ed8a`, closed out.
