@@ -10,56 +10,52 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 15:15 UTC, before a clear.
+Last state-back: 2026-12-27, 15:35 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 15:15 UTC, by session 0139c106-29ae-499a-b073-1e318ed7a8ec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** at the 300K alarm. This planner reset the general manager at 15:12 UTC, after its prep at `766939e`; Ben has cleared and started the owner-queue manager and the docs manager himself. Compacts since the last clear: 0. Ben types the two lines (item 4 says why).
-Sizes: this block 89 lines / 8,964 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
+2026-12-27, 15:35 UTC, by session e4e70160-41a5-4394-a55f-46e4d1df9ec6 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**At work, not prepared.** Ben started this session himself at 15:16 UTC. All three managers were on fresh starts by then, so none was reset. Compacts since the last clear: 0.
 
 ### Next
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
-1. **What carries `waits:planner`:**
-   - **#201:** the research is posted (its last comment, 15:02 UTC): four ways to run a builder, one recommendation per project. Read it against the ticket, rule on it, file what follows; which way is taken is Ben's, by button.
-   - **#545:** the docs manager's report of 15:02 UTC (issuecomment-8123286339): five draft bodies (#431, #376, #401, #405, #427) and the meta-analysis for #547 and #176. Check each, put it in the body, set the tier; for #547 and #176 ask Ben again.
-   - **PR #529** (#295, high): **the third count,** as soon as it carries the label. The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
-     (pull/529 issuecomment-8121844823). The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
-2. **#191, step 4, the rule text.** The plan of the text, place by place, and the one point Ben chooses first (who pushes a workflow file; the recommendation is the manager) are in issues/191 issuecomment-8123444462.
-   Ask him by button, then write the planner's own PR from a fresh branch. It takes along the four README sentences of #528 and the advisories of PR #544 and PR #546, all listed there. F7 of PR #544 is Ben's product choice.
-3. **#233, the managers' rules:** Ben asked for a critical pass before he chooses. Both halves are posted: this machine (issues/233 issuecomment-8123444491, no real breach in 549 sessions) and
-   other tools with independent sources (issuecomment-8123507005, a subagent's report). Open the sources the recommendation leans on, then ask Ben again. One detail is in local memory only (`managers-rules-233-private-note`).
-4. **#548, the pane's try** (for #426, Ben's button "Try the pane"): nothing blocks it. The design, the test mod and what a pass and a fail look like stand in its body. It needs two throwaway chats
+1. **What carries `waits:planner`:** nothing at 15:35 UTC. **PR #529** (#295, high) comes with **the third count,** as soon as it carries the label. The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
+   (pull/529 issuecomment-8121844823). The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
+2. **#191, step 4, the rule text: the planner's own PR, with nothing open.** The plan, place by place: issues/191 issuecomment-8123444462; Ben's choice, the manager pushes a workflow file: issuecomment-8123733697.
+   It also takes: the row for `re-proof` in the table of checks and the sentence on `BLOCKED` (issuecomment-8123587639, points 1 and 2 for the planner); the four README sentences of #528; F1 to F6 of PR #544; the sentence on the two lane gaps (PR #546, #401);
+   ADR-0018, rows 3, 5, 6 and 9 after #201 (issues/201 issuecomment-8123733282); the dated line in ADR-0015 with the count and Ben's answer, which closes #376. F7 of PR #544 is Ben's product choice, by button.
+   After its merge, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issuecomment-8123587639.
+3. **#233, the deny rules in the local settings files:** Ben pastes one block into three files; he has it in this chat, and it stands in local memory (`managers-rules-233-private-note`). Then read the three files back, make one harmless call that has to be refused, send the dynasty planner one line
+   (a run's waiting deployments are read with `gh run view`), and take the note away. The ticket is low now; Ready after #209 and #358. Still open at the next save: it goes into Ben's queue.
+4. **#431:** one session of its own, `local_f0c9e6b9-3714-4e1c-ad2a-2e5343ff682e`, works in `C:/source/Github/project-memory-template` and asks Ben for the merge word in its chat. After the merge: #557 to Ready, one line to the dynasty planner for its pin.
+5. **#548, the pane's try** (for #426, Ben's button "Try the pane"): nothing blocks it. The design, the test mod and what a pass and a fail look like stand in its body. It needs two throwaway chats
    that this planner starts itself, so that it can clear one. All pass: a ticket for the pane in the owner-queue lane. One fails: the one small session. Until then Ben types a planner's two lines.
-5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready, after #358. **#550,** the waiting line, is designed and `held` until then.
-6. **Cards:** #358 to Ready when #209 has merged; it holds four texts, one deny line and two fixture lines now. #51 after #52, then #547, #57 and #176, one at a time.
-7. **#359:** closes when Ben has done the queue's Action, the dynasty line stands, and a manager has seen a builder's own WebFetch call.
-8. **#376:** its counts have come (eleven two-pass PRs, at least twelve role PRs). Post the token counts, then Ben's button on the high tier, the 600 lines and the Opus pin.
-9. **#427:** live since PR #544 (`aa92fa6`). Look at how the next evening goes; the ticket needs a "Done when" (the docs manager's draft may hold it).
-10. **#430** (with Ben), **#401's second PR** (each session writes its own queue entries), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
+6. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready, after #358. **#550,** the waiting line, is designed and `held` until then.
+7. **Cards:** #358 to Ready when #209 has merged; it holds four texts, one deny line and two fixture lines now. In the docs lane one at a time: #51 after #52, then #432, #547 (Ben's go, all 18), #57, #176 (full audit). #555 after #226, in the owner-queue lane.
+8. **#359:** closes when Ben has done the queue's Action, the dynasty line stands, and a manager has seen a builder's own WebFetch call.
+9. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body.
+10. **#430** (with Ben), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
 11. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477.
 12. The worktree of dotclaude's merged branch `docs/planner-restarts-itself` goes (`git worktree list` in that repository); the branch itself stays.
 
 **Later, each with its trigger**
 
-- **The git hook's file, one writer at a time:** #295, #200, #213. **The mod's file:** #226, then the pane's ticket of item 4.
-- **#431 and #432** (dynasty's #1029 waits on #431): when it is settled who builds in `project-memory-template`, and from which checkout. Until then the
-  `check-in-hygiene` run at re-proof reads nothing (#410 issuecomment-8005265081).
+- **The git hook's file, one writer at a time:** #295, #200, #213. **The mod's file:** #226, #555, then the pane's ticket of item 5.
 - **Section J of the second draft advisory** (from #379) is open.
 - **Actions to write later:** #235 step 11, after dynasty's prune and the Fabric clone check; #193's second ruleset, after #191; the account
   setting of #371 (issuecomment-7259107035).
 
 ### Waiting
 
-- **On Ben:** the queue's Action "Give the builders their own web tool: one line in two settings files" (#359; `Session:` the general manager's). Nothing is open in this chat.
-- **On the general manager:** PR #529; the builder of #209; drafts on Ben's word (issues/401 issuecomment-8123445984): #191 step 5 now, and the try by hand of #201 after the planner's read of it.
-- **On the docs manager:** #55 and #52, both with a builder at work; the second PR of #52 changes a workflow file, which this planner reads before its merge. **On the owner-queue manager:** #226, in Ready on Ben's go.
+- **On Ben:** the queue's Action "Give the builders their own web tool: one line in two settings files" (#359; `Session:` the general manager's), and the block of item 3, given in this chat.
+- **On the general manager:** PR #529; PR #552 of #209.
+- **On the docs manager:** PR #553 (#55) and PR #554 (#52); the second PR of #52 changes a workflow file, which this planner reads before its merge. **On the owner-queue manager:** #226, at work.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359).
-- **Running in the background of this chat:** nothing. No subagent.
+- **Running beside this chat:** the session of item 4. No subagent.
 
 ### Peers
 
@@ -101,6 +97,10 @@ State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons
 - 2026-12-27, the planner: #192 is closed as done, its last sentence is in #358 (issues/192 issuecomment-8123183353); #226 has its brief, medium, and Ben's go.
 - 2026-12-27, the planner: #55, #57 and #358 are low, #52, #51, #547 and #176 medium (their bodies); #545 is `tier:none` in the docs lane (issuecomment-8122576707); #209 stays low (issuecomment-8122786364).
 - 2026-12-27, Ben by button in the docs manager's chat: the map #472 is closed (issues/472 issuecomment-8122471041).
+- 2026-12-27, Ben by button here: builders stay under his Windows account, #201 is closed (issues/201 issuecomment-8123733282); the manager pushes a workflow file (issues/191 issuecomment-8123733697).
+- 2026-12-27, Ben by button here: all 18 skill updates and the full audit (the bodies of #547 and #176); the three review settings stay (issues/376 issuecomment-8123734072).
+- 2026-12-27, Ben by button here: the never-rules go into the local settings files (the body of #233); one session writes #431's pull request (its body); one manager writes the queue, as today (the body of #401).
+- 2026-12-27, the planner: #432 is the skill alone, low, in the docs lane; the pin is #557, low, after #431; #555 is low; the five drafts of #545 are in the bodies (issues/545 issuecomment-8123734860).
 
 ## Reference
 
