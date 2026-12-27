@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 18:20 UTC, at the end of the day.
+Last state-back: 2026-12-27, 18:59 UTC, at the end of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 18:20 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
+2026-12-27, 18:59 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
 **Not prepared yet: it waits for the general manager, which saves before it.** Ben ended it at about 18:12 UTC, in this chat: phase down slowly, no new work, nothing rushed, nothing stale, nothing lost. Compacts since the last clear: 0.
 **Accuracy pass** made at this save: `state_refs.py`, then each item of this block against its record; the board against the tickets (`work_check.py`, no mark). Ben's typed words and button answers of the day, 116 entries in this project's chats, were read against the tickets: each topic he decided has its record. Not checked: the older lines under Decided beyond the state of their tickets, and dynasty's and Dugout's own chats, which their planners look through.
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
@@ -50,6 +50,8 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 12. **#359:** the line stands in all three projects. It closes when a manager has seen a builder's own WebFetch call.
 13. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477. The one real warning it gave, on the link of #432, is gone: Ben removed that link this evening.
 14. **#430** (with Ben), **#515** (the restore guide, free since #432 is merged), **#456** and **#323:** nothing before the count of 2027-01-04.
+
+15. **Ben's question on GitHub's minutes** (2026-12-27, evening) is answered: this repository is public, so its test runs are billed at nothing and take nothing from the plan's allowance. What is used up is Dugout's, and it stands on that project's ticket 320, with its planner. No ticket here: nothing is to be changed as long as this repository is public.
 
 **Later, each with its trigger**
 
