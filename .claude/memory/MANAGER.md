@@ -16,7 +16,8 @@ planner's reset. **Prepared,** at the 300K alarm (300,304 tokens). Compacts sinc
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `7d24a6c` (PR #576); its test run is green. Ben's `.claude` folder is at
-`337ba57`. No background run and no reviewer is going on. Size of this block: 157 lines / about 12446 bytes (budget 300 / 18,000).
+`337ba57`. No background run and no reviewer is going on. Size of this block: 159 lines / about 12460 bytes (budget 300 / 18,000).
+
 ### Next
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
@@ -49,7 +50,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count. Eight were read at 17:06 UTC: no web call yet.
+   the ticket. The builders of this repository and of dugout-standard-app count. Read again at 17:33 UTC, every builder transcript since then: no web call yet.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
@@ -78,6 +79,7 @@ issuecomment-8122889755).
   `dcf48e8`. Two commits and its open edits are not pushed, on purpose, until the whole hook test file passes. A turn it ends while
   a test part runs is no stop.
 - Not this manager's: t547-skill-updates (the docs lane) and t577-docs (the owner-queue lane).
+
 The last sweep was after PR #576; no branch and no worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
