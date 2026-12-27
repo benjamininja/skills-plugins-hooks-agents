@@ -34,19 +34,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 2026-12-27, 13:36 UTC, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh
 start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
-This block: 104 lines, about 6,767 bytes. Not a day's end, so no accuracy pass; the tickets and PRs
+This block: 104 lines, about 6,739 bytes. Not a day's end, so no accuracy pass; the tickets and PRs
 under Next and Waiting were read live at 13:33 UTC.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-**One run is left going:** the document review of PR #537 at `f559107`, a subagent of this session. Its
-end wakes this session, which posts the result on that PR and sends the planner one line. If no such
-comment stands there, start the review again (packet: effort low, `tools-code-review`, P10 and P2).
+No subagent and no background run is left. The builder of #533 makes one last small change (Next 1).
 
 ### Next
 
-1. **PR #537** (#533, medium), at `f559107`: all of Green is read and holds but the document review
-   (pull/537 issuecomment-8121539781). Then: rule its findings; read Green and `main` again; one line to
-   the other two managers; squash-merge, with no word of Ben (one path under `docs/`); one line after.
+1. **PR #537** (#533, medium): the document review found nothing blocking; its one advisory, step 1 of
+   Catching up, is being fixed by the builder, who writes the new head on the PR and sends no message.
+   All else of Green held at `f559107` (pull/537 issuecomment-8121539781 and the review's comment after it).
+   Then: read the changed line, CI and `main` at the new head; post the re-proof; one line to the other
+   two managers; squash-merge, with no word of Ben (one path under `docs/`); one line after.
    The general manager pulls, then close out `t533-baseball-guide`. **Then give Ben the link to pass on
    to SpunkyLlama:** https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
 2. **#528** (low), its card in Ready, free since #54 merged. It still has `waits:planner`: do three more
@@ -71,8 +71,8 @@ comment stands there, start the review again (packet: effort low, `tools-code-re
 ### In flight
 
 - **`t533-baseball-guide`,** #533, session 0dcffe4e-f360-4df8-b3ca-122d859174d0: medium, no profile,
-  dispatched 2026-12-27 from `f5839d4` on Ben's go (issues/533 issuecomment-8120985036), idle. Branch
-  `worktree-t533-baseball-guide`, PR #537, head `f559107`, at the gate of Next 1.
+  dispatched 2026-12-27 from `f5839d4` on Ben's go (issues/533 issuecomment-8120985036). Branch
+  `worktree-t533-baseball-guide`, PR #537, at the gate of Next 1.
 
 ### Peers
 
