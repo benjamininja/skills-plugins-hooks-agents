@@ -219,7 +219,9 @@ worktree on a `state/` branch is never removed.
    the owner. The same read is made earlier too, before the run's entry
    goes into the owner's queue and before the owner's answer is relayed
    (`session-rules`, `references/parking.md`, Relayed answers).
-2. `git pull --ff-only` on the main checkout.
+2. `git pull --ff-only` on the main checkout. If that checkout is not on
+   the main branch, run `git fetch origin` there instead and say so: the
+   closeout script reads the main branch from the remote.
 3. Right after the merge and the pull, with no separate word from the
    owner, run the closeout script for that builder (below): the dry run,
    then the same line with `--apply`. Name each other branch the builder
