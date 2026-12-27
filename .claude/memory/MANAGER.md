@@ -8,14 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 17:28 UTC, by session
+2026-12-27, 17:31 UTC, by session
 28335a76-aef6-404b-a45e-f2b04745e4e7, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:01 UTC by its planner's reset. At work, not
-prepared. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:01 UTC by its
+planner's reset. **Prepared,** at the 300K alarm (300,464 tokens). Compacts since the clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `dfb1b99` (PR #572, the docs lane's); its test run is green. Ben's `.claude` folder is at
-`337ba57`. No reviewer is running.
+`337ba57`. No background run and no reviewer is going on. Size of this block: 156 lines / about 12122 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -35,13 +36,14 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the answers, both heads); the hook tests by the manager at the new head, in CI's six shards side by side
    (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; at `567c94c` they passed, pull/529 issuecomment-8126023016); then the re-proof, and Ben's word. A class that cannot be closed is parked, and
    the design of 2026-11-29 goes back to Ben.
-2. **PR #570** (#233, low), reviewed at `75ee83c`: no blocking finding (pull/570 issuecomment-8126201397). Hygiene passed there, and
-   the ticket's refused call was shown in this chat. Its builder makes one README correction (F1). At the new head: read that
-   change, hygiene (the branch has the old pin, so the staged way), CI, the re-proof comment, and Ben's word. F2 and F3 are the
-   planner's, for its next text pull request.
+2. **PR #570** (#233, low), at `6464282`: the review, hygiene and the ticket's refused call are done and posted (pull/570
+   issuecomment-8126244331). Left: read the required checks and the merge state once, ask Ben's word by button here (files under
+   `plugins/`, a settings example), merge, pull, close out. The pull changes the plugin's README, a role template and a settings
+   example, no rule text. If `waits:planner` is still on #233 at the merge, open one ticket (`Tier: unset`) for F2 and F3
+   (issues/233 issuecomment-8126234366).
    **PR of #573** (low, `tools/reproof.py`): when its builder reports green, one review at effort low, one run of the changed
-   script on an open pull request of this repository from the builder's worktree, and Ben's word. The detail is private (the
-   draft advisory, part R2). Until it has merged, no re-proof of a pull request from outside this repository; none is open.
+   script on an open pull request of this repository from the builder's worktree, and Ben's word. The detail is private: read
+   the memory note on the re-proof script before any re-proof, until this has merged.
    **The planner's text PR** (`session-rules`, `PROJECT-RULES.md`; the version after 0.9.43) follows: one document review.
 3. **Step 5 of #191,** the switch (draft: issues/191 issuecomment-8123587639): PR #564 is in, so it waits until each manager here
    has started since.
@@ -63,9 +65,8 @@ issuecomment-8122889755).
 - On Ben: one entry of the planner, "Security settings: one GitHub page, one line to paste, two files to copy" (#482), Session
   a09cf154-24a8-4f7d-b580-b8ec097fc777. The planner takes the answer. The folder `builder-state/proposed` of the main checkout
   stays until he has done it.
-- On the planner: the card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
-  when it has moved. On the docs manager: the handoff guide that still names the template's tiers (F3, pull/566
-  issuecomment-8125310042), told the same day.
+- On the planner: F2 and F3 of PR #570, on #233 with `waits:planner`; it is prepared and waits for its restart. The card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
+  when it has moved.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -75,7 +76,7 @@ issuecomment-8122889755).
 - **t295-odd-syntax,** #295, session f0f5e57a-1d83-4d3d-98c4-3164473e93df: high, a fresh builder since 15:49 UTC on Ben's go
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`; at work on the reviews' list since 17:14 UTC.
 - **t233-manager-rules,** #233, session 1dad517f-b682-4bf1-a223-6c2acace9e71: low, since 16:47 UTC under the trial of #300, from
-  `eeb7d35`; at work on the last correction of PR #570.
+  `eeb7d35`; its last correction is pushed, and it watches CI.
 - **t573-reproof-check,** #573, session 52787c25-d4ba-4678-b86e-b52eb8de5d74, low, since about 17:26 UTC under the trial of #300, from
   `dfb1b99`.
 
@@ -207,6 +208,10 @@ dff-etl-manager and dff-app-manager too.
 
 ### Lessons
 
+- The hook tests at a head run before the review's list goes to the builder: it works in the same worktree, and an edit of the hook
+  would spoil the run (PR #529). In six shards side by side they took 12.5 minutes with the machine at 78 %.
+- A reviewer's trigger is ruled by giving it as text to the PR's hook and to `main`'s, through the test file's own `run_hook`. No
+  input is run. 60 inputs through both took half a minute (PR #529).
 - `gh issue view <n> --comments` prints the comments alone. A builder that makes only that call never sees the brief (PR #570), so a
   prompt names both calls, the one without the option first.
 
