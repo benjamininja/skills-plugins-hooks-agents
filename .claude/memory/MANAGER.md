@@ -8,15 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 16:28 UTC, by session
+2026-12-27, 16:31 UTC, by session
 60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. Compacts since the clear: 0.
-**Ben typed `session-dispatch` in this chat on 2026-12-27,** after the clear of about 15:53 UTC; it carries over a reset by
-the planner; after any other clear he types it again.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (301,805 tokens). Compacts
+since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over a reset by the planner; after any
+other clear he types it again.
 
-`origin/main` and both checkouts are at `9c624c4` (PR #559); its test run was going on at 16:24 UTC, and the owner-queue
-manager reads it. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer is going on. Size of this block: 155 lines / about 11927 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `9c624c4` (PR #559), and its test run is green. Ben's `.claude` folder is at `337ba57`.
+No background run and no reviewer is going on. Size of this block: 155 lines / about 12094 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -35,9 +34,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-2. **#358,** PR #561: the planner said yes to the seventh file (issues/358 issuecomment-8124754653), and the builder takes `main` in,
-   adds the line and sets 0.9.41 in one push. When it reports green: the full code review, the re-proof, and Ben's merge word.
-   No merge before `main`'s run at `9c624c4` is green.
+2. **#358,** PR #561: pushed at `76d6e37` with the seventh file (issues/358 issuecomment-8124754653); its CI was running at the save.
+   When its builder reports green: one full code review at effort low (it changes gate text), the hygiene check, the re-proof, and
+   Ben's merge word. The PR body has to say seven files and 0.9.41.
 3. **PR #564** (#562, the planner's own, at `2482376`): the document review is done, nothing blocking, three advisories (pull/564
    issuecomment-8125021605). After PR #561 is in: one message to the planner, which takes `main` in (0.9.42) and may fix them in the
    same push. Then the re-proof at the new head, and Ben's word. Step 5 of #191, the switch (draft: issues/191
@@ -64,9 +63,9 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: the Action "Change one line in the hook's settings file, so the check reads a whole pull request" (#557), session
-  60afc84d-ce7d-4663-ace9-a5f33dfc6fe8.
+  60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, open at the save. The other Action in the queue, "Bring in the renamed skill
+  writing-for-agents with one command" (#51), is the docs manager's, session 482d67d8-1765-45a3-8e21-5518c1381f22.
 - On the planner: the cards of #233 and #551; its push on PR #564 after PR #561.
-- On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -79,9 +78,12 @@ issuecomment-8122889755).
   (issues/358 issuecomment-8124402723), from `1eb3928`.
 - **t557-hook-pin,** #557, session e7a8e0db-a634-47e3-ab95-b4ece4cb3a94: low, since 16:26 UTC under the trial of #300, parked for
   Ben's hand (issues/557 issuecomment-8125016155).
-- PR #529 (#295) stands at `7b53129` until its builder pushes. PR #561 (#358) stands at `c7d0fd5`, red on Windows, until its builder pushes.
+- PR #529 (#295) stands at `7b53129` until its builder pushes. PR #561 (#358) stands at `76d6e37`. PR #564 (#562) stands at `2482376`,
+  green there, and waits for PR #561.
 
 No reviewer is running. The last sweep was after PR #560: its branch deleted here and on origin.
+`closeout.py --list` at the save: 4 locked by a running session (one of them the docs lane's, #51), 1 with an open PR (#564),
+4 refused (the state branches), none left over, no loose branch.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -101,7 +103,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 883bb57a-9496-4dc8-a192-8c1f8512c52e (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 9a505cbc-a522-4f7c-a108-585eeafc5739 (its message of 2026-12-27)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 482d67d8-1765-45a3-8e21-5518c1381f22 (its message of 2026-12-27)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -120,8 +122,6 @@ dff-etl-manager and dff-app-manager too.
 
 - 2027-01-04: the trial of #300 ends, and every dispatch keeps Ben's word
   again unless a PR on his answer says otherwise. The planner posts the count.
-- After a two-pass review: its tokens in a comment on #376 (so far:
-  issuecomment-8044603556 and issuecomment-8069760634).
 - At the next edit of a root memory file by the Edit or Write tool in the live folder: read whether the hook's
   reminder printed, and note it on #241, which is closed (issues/241 issuecomment-7997138743).
 
@@ -196,6 +196,10 @@ dff-etl-manager and dff-app-manager too.
   builder's mode refuses the write), no `pre-commit` proof line (the
   manager runs it) and no `git grep` (the Grep tool instead). Told to the
   planner on #237 and on #449.
+- Claude Code refuses a builder's edit of a file on its own protected list, whatever the allow rules say: `.pre-commit-config.yaml`,
+  `.mcp.json`, `.npmrc` and others (#557 issuecomment-8125016155). Such a line is Ben's hand, so check a brief's files for it.
+- A change to the shared deny rules of `templates/builders.settings.example.json` needs the same line in
+  `templates/research.settings.example.json`; a Windows-only test holds them together (issues/358 issuecomment-8124663785).
 - A brief for a change with new tests asks for the tests first, seen to
   fail, then the change (#443 issuecomment-8045874709).
 - A brief's `Ticket: this issue` line is given as the ticket number in
