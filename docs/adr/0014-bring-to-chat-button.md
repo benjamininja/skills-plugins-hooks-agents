@@ -1,6 +1,6 @@
 # The owner's questions on a queue entry go to its session's chat, else to the planner
 
-- Status: accepted
+- Status: accepted; revised 2026-12-25 (Revision 1 below: the final question's own header, and a sent request that outlives its entry)
 - Date: 2026-11-29; revised 2026-12-21, before its first merge (the
   button is Bring to chat), and 2026-12-23 (what the pane draws before a
   pickup)
@@ -124,3 +124,56 @@ on its answer, so it holds the entry's context.
   one; the prompt names the rule.
 - A move of the registration at a `/clear`, and tracking a planner for the
   prep triggers, are left to tools #351.
+
+## Revision 1 (2026-12-25): a second press, and a sent request that outlives its entry
+
+Ticket: tools #411 (F13, F20 and F21 of the review of PR #372, and F3 of the
+review of PR #423, and the review of PR #458; owner-queue 0.17.0; the
+planner's ruling of 2026-12-25 on that PR). The text above is history; these
+points are what is now current, and nothing else in this ADR changes.
+
+- **The final question has a header of its own: the place and the request's
+  mark.** The Decision's line that heads the final question with the entry's
+  place (`d2`, `a1`) is replaced. A place is one that entries take in turn:
+  when an entry closes, the next one takes it. So a header that is the place
+  alone cannot say which request an answer is for, and every rule that guessed
+  it from the order of events (the press number, the note of the prompt that
+  last reached the session, the note of a dropped request) was beaten by a
+  later order. Each press instead makes a mark for its request: three
+  characters of `a-z` and `0-9`, different from the mark of every request in
+  the store. It is kept in the stored request, so it holds through a reload
+  of the mod and a `/clear`. The prompt gives the whole header, the place, a
+  space and the mark (`d1 k3f`), and says to copy it exactly. A second press
+  makes a new request with a new mark.
+- **How an answer is matched.** The receiving copy stages an answer only when
+  a question's header, trimmed and in lower case, equals the header of an
+  open, sent request under that session's key. The checks after that (asked
+  alone, single-select, not refused, not closed by itself, the entry still
+  open, the options as quoted) are as before. Nothing is matched by the place
+  alone, even when one request is open. Two cases stage and spend nothing,
+  and the toast says why: a header of the form `d1 k3f` that matches no open
+  request (replaced by a second press, answered, moved to another session, or
+  its entry closed), and the place alone while a sent request holds it (the
+  mark was left out; the toast names each request that holds the place, by
+  title, with its own header, and the requests stay open). With no request
+  open for a place, a question headed with it is no concern of the mod. A
+  header that only nearly matches (`d1k3f`, `d1 k3`) is neither of those
+  forms: it stages nothing and gets no toast, and the request stays open for
+  the right header. The mod keeps no note of the prompts that reached the
+  session, and nothing here depends on when the engine raises the
+  prompt-submit event. It rests on one thing: the session copies the header as
+  told. A header the session cuts or changes is read by these rules, not
+  guessed.
+- **A request stored before marks (0.16.0) has none.** After the update a sent
+  one is matched by nothing and its late answer is toasted as the place alone
+  is; one not sent yet gets its mark as it is sent. A request moved at a claim
+  or at a planner's registration is sent again and gets a new mark.
+- **The owner sees** `d1 k3f` where the chip of the final question read `d1`.
+  The request line's words are unchanged.
+- **A request that was sent is dropped like one that was not.** The rule of
+  "A request is dropped only on reads that show its entry closed" applies to
+  a sent request too: its own queue file read in that refresh, and the entry
+  answered there, or absent there on two reads in a row. A later entry that
+  takes the same place is then brought as usual. An answer that still comes
+  for a request dropped this way carries a mark that no open request holds,
+  so it gets the toast that its request is no longer open.

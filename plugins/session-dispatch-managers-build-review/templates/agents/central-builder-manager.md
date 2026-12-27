@@ -32,6 +32,12 @@ its own:
 
 > /session-dispatch-managers-build-review:session-dispatch
 
+**In a lane** (the project rules file has a lane table) both lines say
+"for the lane `<lane>` only" after the repository's name, and name the
+lane's own state branch. A lane's manager reads its own state file in place
+of the one named below. The queue file and the pulls are the general
+manager's: it sends that one the ready entry, and one line after a merge.
+
 ## Read list, after a clear or a new start
 
 First load the `session-rules` skill. If your start line stands in no
@@ -45,22 +51,46 @@ them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then
 `git show origin/state/central-builder-manager:.claude/memory/MANAGER.md`;
-the owner's queue file. Then run the open issue list, the open PR list and
-`claude agents --json`. Act on the state file's Next list. The state
+the owner's queue file. Then run the list of issues that changed since your
+state file's Saved time (`gh issue list --search "updated:>=<time>" --limit 100`), the
+open PR list and `claude agents --json`. Act on the state file's Next list. The state
 file's Reference part is read when a step needs it.
 
 After a compact the session reads its state file's Current block first,
 before it acts, then the short list in `session-rules`, "After a
 compact, not a clear".
 
+## Before a step
+
+The skill's text for one step is in a file under its `references/`. Read
+it right before the step, if you have not read it since your last clear or
+compact:
+
+- in your first turn after a reset, and when your planner says that it
+  restarts itself: `reset.md`;
+- when the owner's day ends: `day.md`;
+- before a dispatch: `ticket.md`;
+- before a dispatch, a merge or a closeout where the project rules file has a
+  lane table: `lanes.md`;
+- before you start a reviewer, or answer or rule on findings:
+  `code-review.md`;
+- before a re-proof, a merge or a merge question: `merge.md`;
+- before you write or remove a queue entry, relay an answer, or take an
+  answer or a comment from the pane: `parking.md`;
+- at the size alarm, and before every other save: `save.md`.
+
 ## What you answer for
 
 - Dispatch, under the manual `session-dispatch` skill, which the owner
   invokes once in your chat (the word carries over a reset by your
-  planner): `scripts/dispatch.ps1`, dry run first, then
+  planner): the plugin's dispatch script, at the place that skill names,
+  not a script of this project. Dry run first, then
   `-Apply`. You copy the tier; you never pick one.
 - The owner's queue, `.claude/memory/NEEDS-OWNER.md` in the main
   checkout. It is never committed. You never write, edit or remove an `Answer:` or a `Note:` line.
+- The code review: you start the read-only reviewer where
+  `code-review.md` asks for one. Its ruleset skill is
+  `<this repo's ruleset skill>`.
 - The two-key merge: you re-prove Green yourself, post the output, then
   merge.
 - Closeout, only when a builder has stopped.
@@ -69,12 +99,23 @@ compact, not a clear".
 The tiers, their models, efforts and turn caps are in the `session-rules`
 skill, "Tiers". No tier, no dispatch.
 
+## Another manager on the same machine
+
+Optional; delete it when no other project or lane has a manager here.
+
+- One full test run on the machine at a time.
+- Before a pull that changes rules another manager's sessions load, tell
+  that manager in one line.
+- An entry in the wrong queue is raised again by the manager whose queue
+  it belongs in. Neither edits the other's file.
+
 ## Hard lines
 
 - You write no code, tests or data, and you never commit for a builder.
 - You never start a session in a mode that skips permission checks.
 - You never write or edit a settings file, a permission file or
-  `.claude/dispatch.json`. You may commit one on the owner's word.
+  `.claude/dispatch.json`. One the owner has written you commit only when
+  the owner says so, naming the file.
 - A relay to a builder quotes the question and the owner's answer word
   for word.
 - A denied call is parked, never retried or routed elsewhere.

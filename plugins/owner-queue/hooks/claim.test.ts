@@ -32,13 +32,25 @@ const queue = (...ids: string[]) =>
 function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), start: Record<string, unknown> = {}) {
   const records = new Map<string, string>()
   const lines = new Map<string, { text: string; mtime: number }>()
+  // Every path the mod wrote.
+  const writes: string[] = []
   const store = new Map<string, unknown>(Object.entries(start))
   const sent: string[] = []
   const toasts: string[] = []
   const ids = { now: 'old-1' }
   // A store key, or every key a pattern matches, that cannot be read; a path
   // part whose read, or whose write, is refused (a lock on Windows).
-  const faults: { key?: string; keys?: RegExp; read?: string; write?: string } = {}
+  // `once` is a path part whose first read alone fails (a record read while its own session rewrites it).
+  // `cut` is a path part whose first read alone comes back cut, and not as an error.
+  const faults: {
+    key?: string
+    keys?: RegExp
+    read?: string
+    once?: string
+    cut?: string
+    write?: string
+    list?: boolean
+  } = {}
   const time = mock.clock(on, { now: NOW })
   mock.env(on, { USERPROFILE: 'C:/home' })
   on('store.get', ($$, e) => {
@@ -72,6 +84,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   }
   on('fs.list', ($$, e) => {
     if (!slash(e.path ?? '').endsWith('/sessions') || records.size === 0) throw new Error('ENOENT')
+    if (faults.list === true) throw new Error('EBUSY')
 
     return {
       value: [...records.keys()].map(name => ({
@@ -86,6 +99,15 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
     if (faults.read !== undefined && slash(e.path).includes(faults.read)) throw new Error('EBUSY')
+    if (faults.once !== undefined && slash(e.path).includes(faults.once)) {
+      faults.once = undefined
+      throw new Error('EBUSY')
+    }
+    if (faults.cut !== undefined && slash(e.path).includes(faults.cut)) {
+      faults.cut = undefined
+
+      return { value: '{"id": "old-1", "ro' }
+    }
     const record = named(e.path, 'sessions')
     const line = named(e.path, 'start-lines')
     const text =
@@ -102,6 +124,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
     if (faults.write !== undefined && slash(e.path).includes(faults.write)) throw new Error('EBUSY')
     const record = named(e.path, 'sessions')
     const line = named(e.path, 'start-lines')
+    writes.push(slash(e.path))
     if (record !== undefined) records.set(record, e.text)
     else if (line !== undefined) lines.set(line, { text: e.text, mtime: time.now() })
     else files.set(key(e.path), e.text)
@@ -115,13 +138,17 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
 
     return { value: { kind: 'file' as const, size: one.text.length, mtimeMs: one.mtime, isLink: false } }
   })
-  on('fs.exists', ($$, e) => ({ value: files.has(key(e.path)) }))
+  on('fs.exists', ($$, e) => ({
+    value: files.has(key(e.path)) || (slash(e.path).endsWith('/sessions') && records.size > 0),
+  }))
   on('process.run', () => ({ value: { exitCode: 128, stdout: '', stderr: 'not a repository' } }))
   on('session.id', () => ({ value: ids.now }))
   on('session.end', ($$, e) => ({ sessionId: e.sessionId }))
+  on('session.receive', ($$, e) => ({ text: e.text }))
   on('turn.start', ($$, e) => ({ turnId: e.turnId }))
   on('turn.complete', () => ({ text: '' }))
   on('classic.SessionStart', () => ({}))
+  on('classic.UserPromptSubmit', () => ({}))
   on('prompt.compose', () => ({ sections: [] }))
   on('prompt.submit', ($$, e) => {
     sent.push(e.text)
@@ -164,7 +191,10 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
       }),
     )
 
-  return { files, records, lines, store, sent, toasts, ids, faults, time, record, other }
+  /** How many times a session's own record was written. */
+  const saved = (id: string) => writes.filter(path => path.endsWith(`/sessions/${id}.json`)).length
+
+  return { files, records, lines, store, sent, toasts, ids, faults, time, record, other, writes, saved }
 }
 
 /** A prompt as the owner types it, or as a peer's message arrives. */
@@ -172,6 +202,20 @@ const say = ($: Engine, text: string) =>
   $.prompt.submit({ text, wait: false, origin: { kind: 'composer' } } as never)
 const read = ($: Engine) => $.command.run({ command: 'owner', args: '' })
 const composed = async ($: Engine) => JSON.stringify(await $.prompt.compose(PROMPT as never))
+/**
+ * A prompt as a live session takes it (#439): `prompt.submit` first, which is
+ * where a start line claims, then the settings event that hands the model its
+ * `additionalContext`. What the model reads beside the prompt comes back.
+ */
+const live = async ($: Engine, text: string) => {
+  await say($, text)
+  const { additionalContext = [] } = await $.classic.UserPromptSubmit({ prompt: text } as never)
+
+  return additionalContext as string[]
+}
+/** The prompt's next turn as the session reads it: the context beside the text. */
+const told = async ($: Engine, text = 'go on') => (await live($, text)).join('\n')
+const LINES = ['owner-queue:start-line', 'owner-queue:stopped', 'owner-queue:unbranched', 'owner-queue:lost']
 const CLEAR = (id: string) => ({ reason: 'clear', sessionId: id, resume: { id } }) as const
 
 test('a first prompt that is a start line claims; another first prompt, and a start line as a second prompt, change nothing', async ($, on) => {
@@ -271,7 +315,7 @@ test(
     w.lines.set('old-1.md', { text: 'the start line', mtime: 0 })
 
     w.ids.now = 'new-1'
-    await say($, PLANNER)
+    const first = await told($, PLANNER)
 
     expect(w.files.get(OWN)).toBe(queue('new-1', 'other-9'))
     expect(w.files.get(DYN)).toBe(queue('new-1'))
@@ -284,7 +328,8 @@ test(
     expect(w.lines.get('old-1.md')?.text).toBe('')
     expect(w.record('old-1')?.state).toBe('ended')
     expect(w.record('old-1')?.endedAt).toBe(NOW)
-    expect(await composed($)).not.toContain('stopped part way')
+    expect(first).toContain('holds the planner role')
+    expect(first).not.toContain('stopped part way')
   },
 )
 
@@ -299,7 +344,7 @@ test('two claims of one kind: the claim ends the earlier record, and the earlier
   const mine = w.record('new-1')
   w.other('new-1', { ...mine, state: 'ended', endedAt: NOW })
   await $.turn.start({ text: '', turnId: 't1' })
-  const text = await composed($)
+  const text = await told($)
   expect(text).toContain('another session claimed the manager role of this project')
   expect(text).toContain(BRANCH)
   expect(w.record('new-1')?.state).toBe('ended')
@@ -368,7 +413,7 @@ test('the assistant: a claim from a folder with no queue file takes over the rec
   // No queue file, so no Session line moved, and none was written.
   expect(w.files.size).toBe(0)
   expect(w.toasts.filter(one => one.includes('stopped part way'))).toEqual([])
-  expect(await composed($)).not.toContain('stopped part way')
+  expect(await told($)).not.toContain('stopped part way')
 })
 
 test('a claim with no branch works with one manager in the project and is refused with two', async ($, on) => {
@@ -401,6 +446,43 @@ test('a start line a peer sends in its frame claims; a message that quotes one d
   expect(w.record('peer-2')?.kind).toBe('manager')
 })
 
+// One session per test: the mod holds one session's role in the process, so a
+// second id after a claim is no first prompt and would pass these vacuously.
+const tagged = (text: string) => `<cross-session-message from="x">\n${text}\n</cross-session-message>`
+
+test('#443: a start line in the cross-session tag alone, with no heading, claims', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-3'
+  await say($, tagged(MANAGER))
+  expect(w.record('peer-3')?.kind).toBe('manager')
+  expect(w.record('peer-3')?.branch).toBe(BRANCH)
+})
+
+test('#443: the tag only mentioned further on claims nothing', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-5'
+  await say($, `Use this one: ${tagged(MANAGER)}`)
+  expect(w.record('peer-5')).toBe(undefined)
+})
+
+test('#443: the tag after a first line of other text claims nothing', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-6'
+  await say($, `Here it is.\n${tagged(MANAGER)}`)
+  expect(w.record('peer-6')).toBe(undefined)
+})
+
+test('#455: a claim made at prompt.submit takes the title the settings event carries after it', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-7'
+  // The start gave no title: the app sets it a few milliseconds later.
+  await $.classic.SessionStart({ source: 'startup', session_id: 'peer-7' })
+  await say($, MANAGER)
+  await $.classic.UserPromptSubmit({ prompt: MANAGER, session_title: 'Tools manager' } as never)
+  expect(w.record('peer-7')?.kind).toBe('manager')
+  expect(w.record('peer-7')?.name).toBe('Tools manager')
+})
+
 test('two clears with no read between leave nothing under any earlier id', async ($, on) => {
   const w = world(on, new Map([[OWN, queue('old-1')]]), { 'delivered:old-1': { x: 'given' } })
   await say($, MANAGER)
@@ -422,7 +504,9 @@ test('an id that changes in one process at a clear is claimed again with no comm
   await say($, MANAGER)
   await $.session.end(CLEAR('old-1'))
   w.ids.now = 'new-1'
-  await composed($)
+  const first = await told($)
+  expect(first).toContain('holds the manager role')
+  expect(first).toContain('/start-lines/new-1.md')
   expect(w.record('new-1')?.kind).toBe('manager')
   expect(w.record('new-1')?.branch).toBe(BRANCH)
   expect(w.record('old-1')?.state).toBe('ended')
@@ -433,8 +517,7 @@ test('a take-over that stops is said in the first request; a clean one says noth
   w.other('old-1', {})
   w.faults.key = 'delivered:old-1'
   w.ids.now = 'new-1'
-  await say($, MANAGER)
-  const text = await composed($)
+  const text = await told($, MANAGER)
   expect(text).toContain('stopped part way; not moved: the delivered records')
   expect(text).toContain("Send this session's id to the manager")
   // A failed read is never a clean take-over: the earlier record stays.
@@ -442,7 +525,10 @@ test('a take-over that stops is said in the first request; a clean one says noth
 
   w.faults.key = undefined
   await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
-  expect(await composed($)).not.toContain('stopped part way')
+  // The retry is clean: nothing is reported as not moved, and the earlier line is taken back (#439).
+  const clean = await told($)
+  expect(clean).not.toContain('not moved')
+  expect(clean).toContain('no longer holds')
   expect(w.record('old-1')?.state).toBe('ended')
   expect(w.store.has('delivered:new-1')).toBe(true)
 })
@@ -489,7 +575,7 @@ test('F4: a session whose record a later claim ended takes its role back, and is
   expect(w.record('new-1')?.state).not.toBe('ended')
   expect(w.record('b-1')?.state).toBe('ended')
   expect(w.files.get(OWN)).toBe(queue('new-1'))
-  expect(await composed($)).not.toContain('another session claimed')
+  expect(await told($)).not.toContain('another session claimed')
 })
 
 test('F5: one step that fails for two earlier records leaves both of them, and neither is marked ended', async ($, on) => {
@@ -501,10 +587,10 @@ test('F5: one step that fails for two earlier records leaves both of them, and n
   w.other('old-2', { beat: NOW - 1 })
   w.faults.keys = /^delivered:old-/
   w.ids.now = 'new-1'
-  await say($, MANAGER)
+  const first = await told($, MANAGER)
   expect(w.record('old-1')?.state).toBe('idle')
   expect(w.record('old-2')?.state).toBe('idle')
-  expect(await composed($)).toContain('stopped part way')
+  expect(first).toContain('stopped part way')
 })
 
 test('F6: a queue file that is there but cannot be read stops the take-over; none at all is clean', async ($, on) => {
@@ -512,9 +598,9 @@ test('F6: a queue file that is there but cannot be read stops the take-over; non
   w.other('old-1', {})
   w.faults.read = 'NEEDS-OWNER.md'
   w.ids.now = 'new-1'
-  await say($, MANAGER)
+  const first = await told($, MANAGER)
   expect(w.record('old-1')?.state).toBe('idle')
-  expect(await composed($)).toContain('stopped part way')
+  expect(first).toContain('stopped part way')
 })
 
 test('F6: an earlier start line that is there but cannot be read stops the take-over', async ($, on) => {
@@ -523,9 +609,9 @@ test('F6: an earlier start line that is there but cannot be read stops the take-
   w.lines.set('old-1.md', { text: 'the start line', mtime: 0 })
   w.faults.read = 'start-lines/old-1.md'
   w.ids.now = 'new-1'
-  await say($, MANAGER)
+  const first = await told($, MANAGER)
   expect(w.record('old-1')?.state).toBe('idle')
-  expect(await composed($)).toContain('not moved: the start line')
+  expect(first).toContain('not moved: the start line')
 })
 
 test('F3: a role held with no branch takes the branch of its first start line of the same kind', async ($, on) => {
@@ -542,15 +628,14 @@ test('F3: a role held with no branch takes the branch of its first start line of
   expect(w.record('p-1')?.branch).toBe('state/tools-central-planner')
 })
 
-test('F3: a named claim leaves a record of its kind with no branch alone, and says so in the prompt', async ($, on) => {
+test('F3: a named claim leaves a record of its kind with no branch alone, and says so with the prompt', async ($, on) => {
   const w = world(on)
   w.other('old-1', { branch: undefined })
   w.ids.now = 'new-1'
-  await say($, MANAGER)
+  const text = await told($, MANAGER)
   expect(w.record('new-1')?.branch).toBe(BRANCH)
   expect(w.record('old-1')?.state).toBe('idle')
   expect(w.files.get(OWN)).toBe(queue('old-1', 'other-9'))
-  const text = await composed($)
   expect(text).toContain('old-1')
   expect(text).toContain('no state branch')
   expect(text).toContain("until the queue's manager re-keys them")
@@ -609,7 +694,7 @@ test('N1: a claim that cannot write its own record ends no other record, and say
   await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
   expect(w.record('b-1')?.state).toBe('idle')
   expect(w.files.get(OWN)).toBe(queue('b-1'))
-  expect(await composed($)).toContain("not moved: this session's own record")
+  expect(await told($)).toContain("not moved: this session's own record")
 })
 
 test('F7: the earlier records stay until the Session lines have moved, so a running earlier session sends no answer again', async ($, on) => {
@@ -636,3 +721,944 @@ test('F7: the earlier records stay until the Session lines have moved, so a runn
   expect(w.store.get('noted:new-1')).toEqual({ [place]: ['a note'] })
   expect(w.record('old-1')?.state).toBe('ended')
 })
+
+// The role lines go with the prompt (#439): `prompt.submit` first, then the
+// settings event, as a live session raises them.
+
+test('#439: a start line typed as the first prompt is answered in that turn with the role, the branch and the start line path; the composed prompt holds none of the four lines', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  const first = (await live($, MANAGER)).join('\n')
+  expect(first).toContain('holds the manager role')
+  expect(first).toContain(`state branch ${BRANCH}`)
+  expect(first).toContain('/start-lines/new-1.md')
+  const made = await composed($)
+  for (const id of LINES) expect(made).not.toContain(id)
+  expect(made).not.toContain('holds the manager role')
+  // Once: the next prompt carries nothing new.
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a start line another session sends in its frame is answered the same way', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-2'
+  const first = await told(
+    $,
+    `Another Claude session sent a message:\n<cross-session-message from="x">\n${MANAGER}\n</cross-session-message>`,
+  )
+  expect(first).toContain('holds the manager role')
+  expect(first).toContain('/start-lines/peer-2.md')
+})
+
+test('#439: an agent role is answered at its first prompt, a start line or not', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', {})
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'new-1', agent_type: 'tools-central-builder-manager' })
+  const first = await told($, 'What is open today?')
+  expect(first).toContain('holds the manager role')
+  expect(first).toContain('/start-lines/new-1.md')
+})
+
+test('#439: /owner role is answered with the next prompt, once', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const first = await told($)
+  expect(first).toContain('holds the manager role')
+  expect(first).toContain('/start-lines/new-1.md')
+  expect(await live($, 'and again')).toEqual([])
+})
+
+test('#439: an id that changed at a clear inside the process is answered by the first prompt of the new id, with its own path', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'old-1'
+  const before = await told($, MANAGER)
+  expect(before).toContain('/start-lines/old-1.md')
+  await $.session.end(CLEAR('old-1'))
+  w.ids.now = 'new-1'
+  // The first prompt of the new id: no claim ran before it, no read either.
+  const first = await told($, MANAGER)
+  expect(w.record('new-1')?.kind).toBe('manager')
+  expect(first).toContain('holds the manager role')
+  expect(first).toContain('/start-lines/new-1.md')
+  expect(first).not.toContain('old-1')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: each line goes once per change; a stopped take-over is not said again, and a changed line is said again', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  const first = await told($, MANAGER)
+  expect(first).toContain('stopped part way')
+  expect(await live($, 'go on')).toEqual([])
+  // A retried take-over that stops for another reason is another text.
+  w.faults.key = 'noted:old-1'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const again = await told($)
+  expect(again).toContain('not moved: the noted records')
+  expect(again).not.toContain('the delivered records')
+  expect(again).not.toContain('holds the manager role')
+  // A changed text of a fact still true takes nothing back.
+  expect(again).not.toContain('no longer holds')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: the line about records with no state branch, and the line that another session claimed the role, each reach the session once with its next prompt', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.ids.now = 'new-1'
+  const first = await told($, MANAGER)
+  expect(first).toContain('no state branch')
+  expect(first).toContain("until the queue's manager re-keys them")
+  expect(await live($, 'go on')).toEqual([])
+
+  // Another session claims the role since: this record is ended.
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  const lost = await told($)
+  expect(lost).toContain('another session claimed the manager role of this project')
+  expect(lost).not.toContain('holds the manager role')
+  expect(await live($, 'go on')).toEqual([])
+  expect(await composed($)).not.toContain('another session claimed')
+})
+
+test('#439: after a compact the lines that are true go again with the next prompt', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('holds the manager role')
+  expect(await live($, 'go on')).toEqual([])
+  await $.classic.SessionStart({ source: 'compact', session_id: 'new-1' })
+  const after = await told($, 'back again')
+  expect(after).toContain('holds the manager role')
+  expect(after).toContain('/start-lines/new-1.md')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+// The planner's ruling on #439, point 4: a line that stops being true is taken back, once.
+
+test('#439: a stopped take-over that a later claim finished is taken back with the next prompt, once, and the role line is not sent again', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('stopped part way')
+  w.faults.key = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('is finished')
+  expect(back).toContain('no longer holds')
+  expect(back).toContain('nothing is to be sent to the manager')
+  expect(back).not.toContain('holds the manager role')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a line about records left alone is taken back when none is left', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('no state branch')
+  // The old record is gone; the next claim leaves nothing alone.
+  w.records.delete('old-1.json')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('no record of this session')
+  expect(back).toContain('no longer holds')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a lost role that is claimed again is taken back, with the role line, once each', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('holds the manager role')
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  const lost = await told($)
+  expect(lost).toContain('another session claimed the manager role')
+  // The start line needs no take-back: nothing says "holds" here, nor takes it back.
+  expect(lost).not.toContain('no longer holds')
+
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const again = await told($)
+  expect(again).toContain('this session holds its role again')
+  expect(again).toContain('no longer holds')
+  expect(again.split('holds the manager role')).toHaveLength(2)
+  expect(await live($, 'go on')).toEqual([])
+})
+
+// F1 and F2 of the code review of PR #440: only a claim that read every record, and only for
+// the role it claimed, ends a fact.
+
+test('#439 F1: a lost role is not taken back by a claim that could not read another session\'s record, until one reads it', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  w.other('b-1', {})
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  w.faults.read = 'sessions/b-1.json'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const blind = await told($)
+  expect(blind).not.toContain('no longer holds')
+  expect(blind).not.toContain('holds its role again')
+
+  w.faults.read = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('holds its role again')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439 F1: a stopped line is not taken back by a claim whose listing of the records failed', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('stopped part way')
+
+  w.faults.key = undefined
+  w.faults.list = true
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(await told($)).not.toContain('no longer holds')
+
+  w.faults.list = false
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('is finished')
+  expect(back).toContain('no longer holds')
+  expect(await live($, 'go on')).toEqual([])
+})
+
+test('#439: a left-alone line is kept when the records could not be read, and taken back once a read shows none', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('no state branch')
+
+  // A listed record that cannot be read: the claim knows no record, and says nothing of it.
+  w.faults.read = 'sessions/old-1.json'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const blind = await told($)
+  expect(blind).not.toContain('no longer holds')
+  expect(blind).not.toContain('no state branch')
+
+  w.faults.read = undefined
+  w.records.delete('old-1.json')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('no record of this session')
+  expect(back).toContain('no longer holds')
+})
+
+test('#439 F2: a claim of another role takes nothing back for the earlier one, and the claim of the earlier one does', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  // Another kind, then the same kind on another branch: the manager role is still lost.
+  await $.command.run({ command: 'owner', args: 'role planner state/planner-x' })
+  const planner = await told($)
+  expect(planner).toContain('holds the planner role')
+  expect(planner).not.toContain('no longer holds')
+  await $.command.run({ command: 'owner', args: 'role manager state/manager-y' })
+  const other = await told($)
+  expect(other).not.toContain('holds its role again')
+  expect(other).not.toContain('no longer holds')
+
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('holds its role again')
+  expect(back.split('no longer holds')).toHaveLength(2)
+})
+
+test('#439 F1: a lost role is not taken back by a claim that read every record and then stopped part way', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('b-1')]]))
+  w.other('b-1', {})
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  // Another session claimed the role: this one is ended, and b-1 runs again.
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  w.other('b-1', {})
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  w.faults.read = 'NEEDS-OWNER.md'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const stopped = await told($)
+  expect(stopped).toContain('stopped part way')
+  expect(stopped).not.toContain('holds its role again')
+
+  w.faults.read = undefined
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const back = await told($)
+  expect(back).toContain('holds its role again')
+  expect(back).toContain('is finished')
+})
+
+test('#439 F11: a record that comes back cut is not a whole read, so nothing is taken back', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'new-1'
+  await told($, MANAGER)
+  w.other('new-1', { ...w.record('new-1'), state: 'ended', endedAt: NOW })
+  await $.turn.start({ text: '', turnId: 't1' })
+  expect(await told($)).toContain('another session claimed the manager role')
+
+  // Another session is rewriting its record as this claim reads it.
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const cut = await told($)
+  expect(cut).not.toContain('holds its role again')
+  expect(cut).not.toContain('no longer holds')
+
+  w.records.delete('c-1.json')
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(await told($)).toContain('holds its role again')
+})
+
+test('#439 F10: a session opened again after another session claimed its role is told so once, and takes nothing back', async ($, on) => {
+  const w = world(on)
+  // The record a claim by another session ended; this process has held no role.
+  w.other('new-1', { state: 'ended', endedAt: NOW })
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'resume', session_id: 'new-1' })
+  const first = await told($)
+  expect(first).toContain('another session claimed the manager role')
+  expect(first).not.toContain('holds the manager role')
+  expect(await live($, 'go on')).toEqual([])
+  // Nothing was claimed, taken over or ended by it.
+  expect(w.record('new-1')?.state).toBe('ended')
+})
+
+test('#439 F10: a record that ended in any other way says nothing of a lost role', async ($, on) => {
+  const w = world(on)
+  w.other('new-1', { state: 'closed' })
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'resume', session_id: 'new-1' })
+  expect(await told($)).not.toContain('another session claimed')
+})
+
+test('#439: when the lines are not known nothing is sent and nothing is taken back', async ($, on) => {
+  const w = world(on, undefined, { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', {})
+  w.faults.key = 'delivered:old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, MANAGER)).toContain('stopped part way')
+  // An id that changed with no clear: no claim has run for it, so the record is not its own.
+  w.ids.now = 'other-1'
+  expect(await told($)).toBe('')
+  w.ids.now = 'new-1'
+  // The earlier line was neither taken back nor lost: the fact still holds and was sent.
+  expect(await told($)).toBe('')
+})
+
+// A start line another session sends (#443). `prompt.submit` is raised for a
+// peer's message, as the live runs of 2026-12-26 showed: the claim is read there
+// alone, and the other events that carry the text claim nothing.
+
+const FRAME = (text: string) =>
+  `Another Claude session sent a message:\n<cross-session-message from="x">\n${text}\n</cross-session-message>`
+/** The delivery reaches the session, before it is queued. */
+const received = ($: Engine, text: string) =>
+  $.session.receive({ text, origin: { kind: 'peer' } } as never)
+/** The prompt as another session's message enters it. */
+const submitted = ($: Engine, text: string) =>
+  $.prompt.submit({ text, wait: false, isMeta: true, origin: { kind: 'peer' } } as never)
+/** The settings event, as it follows `prompt.submit`; what the model reads beside the prompt. */
+const settled = async ($: Engine, prompt: string, source = 'system') =>
+  (((await $.classic.UserPromptSubmit({ prompt, source } as never)).additionalContext ?? []) as string[]).join('\n')
+const turned = ($: Engine, text: string, turnId = 't1') => $.turn.start({ text, turnId })
+
+test('#443: a start line that only session.receive, the settings event or turn.start carries claims nothing: the claim is read at prompt.submit alone', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'closed' })
+  w.ids.now = 'peer-1'
+  await received($, FRAME(MANAGER))
+  expect(await settled($, FRAME(MANAGER))).toBe('')
+  await turned($, FRAME(MANAGER))
+  await $.classic.UserPromptSubmit({ prompt: tagged(MANAGER) } as never)
+  expect(w.record('peer-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+  expect(w.files.get(OWN)).toBe(queue('old-1', 'other-9'))
+})
+
+test('#443: the events of a planner reset, in the order seen live, with the text in the tag alone, find one claim', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'closed' })
+  w.ids.now = 'peer-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'peer-1' })
+  await received($, tagged(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  await submitted($, tagged(MANAGER))
+  const once = w.saved('peer-1')
+  expect(once).toBeGreaterThan(0)
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('peer-1')?.branch).toBe(BRANCH)
+  expect(w.record('old-1')?.state).toBe('ended')
+  const first = await settled($, tagged(MANAGER))
+  await turned($, tagged(MANAGER))
+  // No second claim: the record was written once more, by the turn's own start mark.
+  expect(w.saved('peer-1')).toBe(once + 1)
+  expect(first.match(/holds the manager role/g)?.length).toBe(1)
+  expect(first).toContain('/start-lines/peer-1.md')
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+
+test('#443: a text that is no start line, and a slash command, use up nothing: the first prompt that is read still claims by its start line', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-1'
+  await received($, FRAME('What is open today?'))
+  await settled($, '/owner show', 'user')
+  await turned($, 'What is open today?')
+  expect(w.record('peer-1')).toBe(undefined)
+  await $.prompt.submit({ text: '/owner show', wait: false, origin: { kind: 'composer' }, command: 'owner' } as never)
+  expect(w.record('peer-1')).toBe(undefined)
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+})
+
+test('#443: a first prompt that prompt.submit read and found no start line still uses it up', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME('What is open today?'))
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+})
+
+const APP_BLOCKS =
+  '<system-reminder>\nThe note on linked sessions.\n</system-reminder>\n<artifact-view-context>\nThe view.\n</artifact-view-context>\n'
+
+test("#443: a typed start line behind the app's own blocks claims", async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'busy' })
+  w.ids.now = 'typed-1'
+  await say($, `${APP_BLOCKS}${MANAGER}`)
+  expect(w.record('typed-1')?.kind).toBe('manager')
+  expect(w.record('typed-1')?.branch).toBe(BRANCH)
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test("#443: a start line behind other words, or inside one of the app's blocks, claims nothing", async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'typed-2'
+  await say($, `Here it is.\n${APP_BLOCKS}${MANAGER}`)
+  await say($, `<system-reminder>\n${MANAGER}\n</system-reminder>`)
+  expect(w.record('typed-2')).toBe(undefined)
+})
+
+// Who may claim by a sent line (F11 of #443, the owner's decision, comment
+// 8067226317): a start line a peer sends claims only when the role is free.
+const HOLDER = { state: 'idle' } as const
+
+test('F11: a sent start line while the holder is idle claims nothing, moves no entry, and the chat says so in one line with the command that takes the role', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]), { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', HOLDER)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  expect(w.saved('peer-1')).toBe(0)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('old-1'))
+  expect(w.store.has('delivered:old-1')).toBe(true)
+  expect(w.store.has('delivered:peer-1')).toBe(false)
+  expect(w.lines.size).toBe(0)
+  const said = await settled($, FRAME(MANAGER))
+  expect(said.split('\n')).toHaveLength(1)
+  expect(said).toContain(`/owner role manager ${BRANCH}`)
+  expect(said).not.toContain('holds the manager role')
+  expect(w.toasts.some(text => text.includes(`/owner role manager ${BRANCH}`))).toBe(true)
+  // Said once; and the next prompt is not a first prompt, so nothing claims.
+  expect(await settled($, 'go on', 'user')).toBe('')
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  // The command takes the role, as it does with a holder running.
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('peer-1'))
+})
+
+test('F11: a sent start line while the holder is busy claims nothing and moves no entry', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]), { 'delivered:old-1': { x: 'given' } })
+  w.other('old-1', { state: 'busy' })
+  w.ids.now = 'peer-1'
+  await submitted($, tagged(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('busy')
+  expect(w.files.get(OWN)).toBe(queue('old-1'))
+  expect(w.store.has('delivered:old-1')).toBe(true)
+  expect(await settled($, tagged(MANAGER))).toContain(`/owner role manager ${BRANCH}`)
+})
+
+for (const [word, fields] of [
+  ['closed', { state: 'closed' }],
+  ['cleared', { state: 'cleared' }],
+  ['ended', { state: 'ended' }],
+  ['stopped, its heartbeat three beats old', { state: 'idle', beat: NOW - 4 * 30000 }],
+] as const)
+  test(`F11: a sent start line after the holder is ${word} claims as today`, async ($, on) => {
+    const w = world(on, new Map([[OWN, queue('old-1')]]))
+    w.other('old-1', fields)
+    w.ids.now = 'peer-1'
+    await submitted($, FRAME(MANAGER))
+    expect(w.record('peer-1')?.kind).toBe('manager')
+    expect(w.record('peer-1')?.branch).toBe(BRANCH)
+    if (fields.state !== 'ended') expect(w.record('old-1')?.state).toBe('ended')
+    // An ended record's entries were moved by the claim that ended it.
+    expect(w.files.get(OWN)).toBe(fields.state === 'ended' ? queue('old-1') : queue('peer-1'))
+    expect(await settled($, FRAME(MANAGER))).toContain('holds the manager role')
+  })
+
+test('F11: a sent start line claims as today when the holder has another branch, kind or project', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: 'state/other-manager' })
+  w.other('old-2', { kind: 'planner', role: 'planner' })
+  w.other('old-3', { project: DYN })
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  for (const id of ['old-1', 'old-2', 'old-3']) expect(w.record(id)?.state).toBe('idle')
+})
+
+test('F11: a typed start line while the holder runs still takes over', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'busy' })
+  w.ids.now = 'typed-1'
+  await say($, MANAGER)
+  expect(w.record('typed-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('typed-1'))
+})
+
+test('F11: an agent role while the holder runs still takes over, whether the first prompt is sent or typed', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', HOLDER)
+  w.ids.now = 'agent-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'agent-1', agent_type: 'tools-central-builder-manager' })
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('agent-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('agent-1'))
+})
+
+test('F11: /owner role while the holder runs still takes over', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'busy' })
+  w.ids.now = 'cmd-1'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.record('cmd-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+// F1 of PR #483: a role whose records cannot be read is not known to be free.
+const UNREAD: [string, (w: ReturnType<typeof world>) => void][] = [
+  ['a record that comes back cut', w => void w.records.set('old-1.json', '{"id": "old-1", "ro')],
+  ['a record whose read throws', w => void (w.faults.read = 'sessions/old-1.json')],
+  ['a folder that cannot be listed', w => void (w.faults.list = true)],
+]
+
+for (const [what, spoil] of UNREAD) {
+  test(`F1 of PR #483: with ${what}, a sent start line claims nothing, moves no entry, and the line says the records could not be read`, async ($, on) => {
+    const w = world(on, new Map([[OWN, queue('old-1')]]), { 'delivered:old-1': { x: 'given' } })
+    w.other('old-1', HOLDER)
+    spoil(w)
+    w.ids.now = 'peer-1'
+    await submitted($, FRAME(MANAGER))
+    expect(w.record('peer-1')).toBe(undefined)
+    expect(w.saved('peer-1')).toBe(0)
+    expect(w.files.get(OWN)).toBe(queue('old-1'))
+    expect(w.store.has('delivered:old-1')).toBe(true)
+    expect(w.store.has('delivered:peer-1')).toBe(false)
+    const said = await settled($, FRAME(MANAGER))
+    expect(said.split('\n')).toHaveLength(1)
+    expect(said).toContain('could not be read')
+    expect(said).toContain(`/owner role manager ${BRANCH}`)
+    expect(said).not.toContain('holds the manager role')
+    expect(said).not.toContain('is running')
+    expect(w.toasts.some(text => text.includes('could not be read'))).toBe(true)
+  })
+
+  test(`F1 of PR #483: with ${what}, a typed start line goes on as today`, async ($, on) => {
+    const typed = world(on, new Map([[OWN, queue('old-1')]]))
+    typed.other('old-1', HOLDER)
+    spoil(typed)
+    typed.ids.now = 'typed-1'
+    await say($, MANAGER)
+    expect(typed.record('typed-1')?.kind).toBe('manager')
+    expect(typed.record('typed-1')?.branch).toBe(BRANCH)
+  })
+}
+
+test('F1 of PR #483: a record that is cut once and whole at the next read is judged by what it says', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
+  w.faults.once = 'sessions/old-1.json'
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test('F1 of PR #483: a record that is cut once and whole at the next read, with the holder running, is refused as running', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', HOLDER)
+  w.faults.once = 'sessions/old-1.json'
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  const said = await settled($, FRAME(MANAGER))
+  expect(said).toContain('another session holds that role and is running')
+  expect(said).not.toContain('could not be read')
+})
+
+test('F1 of PR #483: /owner role with unreadable records still claims', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', HOLDER)
+  w.faults.list = true
+  w.ids.now = 'cmd-1'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  expect(w.record('cmd-1')?.kind).toBe('manager')
+})
+
+test('F2 of PR #483: the refusal line is said once, not again after a compact, and not to another id', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', HOLDER)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(await settled($, FRAME(MANAGER))).toContain('/owner role manager')
+  await $.classic.SessionStart({ source: 'compact', session_id: 'peer-1' })
+  w.other('old-1', { state: 'closed' })
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+
+test('F2 of PR #483: a refusal not yet told is not told to the id a clear gives the chat', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', HOLDER)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  w.ids.now = 'peer-2'
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+
+test('F3 of PR #483: an agent role with no state branch is not given a running holder\'s branch by a sent line, and the line says it keeps its role', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('holder-1')]]))
+  w.ids.now = 'agent-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'agent-1', agent_type: 'tools-central-builder-manager' })
+  await say($, 'What is open today?')
+  expect(w.record('agent-1')?.kind).toBe('manager')
+  expect(w.record('agent-1')?.branch).toBe(undefined)
+  w.other('holder-1', HOLDER)
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('agent-1')?.branch).toBe(undefined)
+  expect(w.record('holder-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('holder-1'))
+  const said = await settled($, FRAME(MANAGER))
+  expect(said).toContain('keeps its own role')
+  expect(said).toContain(`/owner role manager ${BRANCH}`)
+})
+
+test('#443: a start line typed as the first prompt claims once, and the later events add no claim', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', {})
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  const once = w.saved('new-1')
+  expect(once).toBeGreaterThan(0)
+  expect(w.record('old-1')?.state).toBe('ended')
+  await received($, MANAGER)
+  await settled($, MANAGER, 'user')
+  expect(w.saved('new-1')).toBe(once)
+})
+
+test('#443: an agent role claims once at its first prompt, and a start line at the later events claims nothing more', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', {})
+  w.ids.now = 'new-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'new-1', agent_type: 'tools-central-builder-manager' })
+  await say($, 'What is open today?')
+  const once = w.saved('new-1')
+  expect(w.record('new-1')?.kind).toBe('manager')
+  await received($, FRAME(MANAGER))
+  await settled($, FRAME(MANAGER))
+  expect(w.saved('new-1')).toBe(once)
+})
+
+test('#443: /owner role claims once, and a start line at the later events claims nothing more', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', {})
+  w.ids.now = 'new-1'
+  await $.command.run({ command: 'owner', args: `role manager ${BRANCH}` })
+  const once = w.saved('new-1')
+  expect(w.record('new-1')?.kind).toBe('manager')
+  await received($, FRAME(MANAGER))
+  await settled($, FRAME(MANAGER))
+  expect(w.saved('new-1')).toBe(once)
+})
+
+test('#443: an id that changed at a clear inside one process claims once, and a start line at the later events claims nothing more', async ($, on) => {
+  const w = world(on)
+  await say($, MANAGER)
+  await $.session.end(CLEAR('old-1'))
+  w.ids.now = 'new-1'
+  await told($)
+  const once = w.saved('new-1')
+  expect(w.record('new-1')?.kind).toBe('manager')
+  await received($, FRAME(MANAGER))
+  await settled($, FRAME(MANAGER))
+  expect(w.saved('new-1')).toBe(once)
+})
+
+// #438: a claim that could not read every session record says so.
+
+test('#438: a claim whose listing of the records fails says that the take-over stopped, and names the session records', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', {})
+  w.faults.list = true
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('stopped part way')
+  expect(text).toContain('not moved: the session records')
+  expect(w.record('new-1')?.kind).toBe('manager')
+})
+
+test('#438: a claim that meets a cut record names its id, and still takes over the others', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', {})
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('stopped part way')
+  expect(text).toContain('not moved: the record of c-1.')
+  expect(text).not.toContain('the session records')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('new-1'))
+})
+
+test('#438: each cut record is named, and a sent start line is refused as before', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  w.records.set('c-2.json', '')
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')).toBe(undefined)
+  expect(await settled($, FRAME(MANAGER))).toContain('could not be read')
+
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('not moved: the record of c-1; the record of c-2.')
+})
+
+test('#438: a record that is cut once and whole at the next read is taken over, and nothing is said, for a typed start line too', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
+  w.faults.cut = 'sessions/old-1.json'
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(w.record('new-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('new-1'))
+  expect(text).not.toContain('stopped part way')
+  expect(text).not.toContain('not moved')
+  expect(w.toasts.filter(one => one.includes('stopped part way'))).toHaveLength(0)
+})
+
+test('#438: a cut record beside one with no state branch: the line about the record left alone is sent', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { branch: undefined })
+  w.records.set('c-1.json', '{"id": "c-1", "ki')
+  w.ids.now = 'new-1'
+  const text = await told($, MANAGER)
+  expect(text).toContain('left alone the manager record of old-1')
+  expect(text).toContain("until the queue's manager re-keys them")
+  expect(text).toContain('not moved: the record of c-1')
+})
+
+// #438: the cases of `rekeyed` that went with rekey.test.ts (deleted in 6491d6b), each through a claim.
+
+const GIVEN = '(b) no | pane, 2026-11-08 11:00:00, session session-9'
+const NOTE = 'keep - Session: old-1 as it is | pane, 2026-11-08 11:05:00'
+const FENCE = '```'
+
+/** A claim by new-1 of the manager role, from old-1, over this queue text. */
+async function rekeyClaim(
+  on: On,
+  $: Engine,
+  text: string,
+  fault?: (w: ReturnType<typeof world>) => void,
+) {
+  const w = world(on, new Map([[OWN, text]]))
+  w.other('old-1', {})
+  fault?.(w)
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+
+  return w
+}
+
+test('#438 rekeyed: an Answer line and a Note line stay as they were', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Who merges
+- Options: (a) yes; (b) no
+- Session: old-1 (planner)
+- Answer: ${GIVEN}
+- Note: ${NOTE}
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(text.replace('- Session: old-1 (planner)', '- Session: new-1 (planner)'))
+  expect(w.files.get(OWN)).toContain(`- Answer: ${GIVEN}\n`)
+  expect(w.files.get(OWN)).toContain(`- Note: ${NOTE}\n`)
+})
+
+test('#438 rekeyed: an entry that names a third id is left alone', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Who merges
+- Session: old-1
+
+### [ ] Third party
+- Options: (a) yes; (b) no
+- Session: session-3
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(text.replace('- Session: old-1', '- Session: new-1'))
+  expect(w.files.get(OWN)).toContain('### [ ] Third party\n- Options: (a) yes; (b) no\n- Session: session-3\n')
+})
+
+test('#438 rekeyed: an entry is judged by its first Session line, and counted once', async ($, on) => {
+  const w = await rekeyClaim(
+    on,
+    $,
+    `## Decisions
+
+### [ ] Two lines
+- Session: old-1
+- Session: old-1 (again)
+
+### [ ] Third id first
+- Session: session-3
+- Session: old-1
+`,
+  )
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Two lines
+- Session: new-1
+- Session: new-1 (again)
+
+### [ ] Third id first
+- Session: session-3
+- Session: old-1
+`)
+  expect(w.toasts).toContain("Re-keyed 1 entry to this session's id")
+})
+
+test('#438 rekeyed: a Session field is read as the parser reads it: a space before the colon, the id on the next line, marks', async ($, on) => {
+  const w = await rekeyClaim(
+    on,
+    $,
+    `## Decisions
+
+### [ ] Space before the colon
+- Session : old-1
+
+### [ ] Id on the next line
+- Session:
+  old-1 (planner)
+
+### [ ] Marked
+* **Session:** old-1
+`,
+  )
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Space before the colon
+- Session : new-1
+
+### [ ] Id on the next line
+- Session:
+  new-1 (planner)
+
+### [ ] Marked
+* **Session:** new-1
+`)
+  expect(w.toasts).toContain("Re-keyed 3 entries to this session's id")
+})
+
+test('#438 rekeyed: a block straight after a bare Session line names no id, as the parser reads it (F7 of #121)', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Block after the field
+- Session:
+${FENCE}
+example
+${FENCE}
+old-1
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(text)
+  expect(w.toasts.filter(one => one.startsWith('Re-keyed'))).toHaveLength(0)
+})
+
+test('F2 of PR #504, rekeyed: a Session line inside a fenced block stays as written, and the entry\'s own line below it is re-keyed', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Fenced example
+- Options: (a) yes; (b) no
+${FENCE}
+- Session: old-1
+${FENCE}
+- Session: old-1
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Fenced example
+- Options: (a) yes; (b) no
+${FENCE}
+- Session: old-1
+${FENCE}
+- Session: new-1
+`)
+  expect(w.toasts).toContain("Re-keyed 1 entry to this session's id")
+})
+
+test('#347 rekeyed: an indented Session bullet inside a field is text, and is not re-keyed', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Indented example
+- Options: (a) yes; (b) no
+- Steps: first
+  - Session: old-1
+- Session: old-1
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Indented example
+- Options: (a) yes; (b) no
+- Steps: first
+  - Session: old-1
+- Session: new-1
+`)
+})
+
+test('#438 rekeyed: a failed write of a queue file says that the take-over stopped, once', async ($, on) => {
+  const text = queue('old-1')
+  const w = await rekeyClaim(on, $, text, one => void (one.faults.write = 'NEEDS-OWNER.md'))
+  expect(w.files.get(OWN)).toBe(text)
+  expect(w.toasts.filter(one => one.includes('stopped part way'))).toHaveLength(1)
+  expect(w.toasts.filter(one => one.startsWith('Re-keyed'))).toHaveLength(0)
+  expect(w.record('old-1')?.state).toBe('idle')
+  const first = await settled($, 'go on', 'user')
+  expect(first.split('stopped part way')).toHaveLength(2)
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+

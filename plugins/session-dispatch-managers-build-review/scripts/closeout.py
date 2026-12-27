@@ -23,7 +23,8 @@ every other branch alone. A branch is deleted only when all of these hold:
 1. no worktree holds it, the main checkout included, by
    `git worktree list --porcelain` read in the same run (and read again
    right before the deletes);
-2. it is not the main branch (read from refs/remotes/origin/HEAD);
+2. it is not the main branch (read from refs/remotes/origin/HEAD) and does not
+   start with `state/`;
 3. it is merged, by the same test as a builder's branch below: its tip is the
    head of a PR merged into the main branch or an ancestor of one, or its tip
    is an ancestor of the remote main branch and so holds no commit of its
@@ -42,7 +43,10 @@ Branches on origin, read live with `git ls-remote --heads origin`, get the same
 verdicts and their own count line, "count of remote branches". With --apply one is
 deleted, by `git push origin --delete <name>`, one line each, only when all hold:
 its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
-that only sits on the remote main branch is kept); it has no open PR and is not the
+that only sits on the remote main branch is kept); every PR with its name or
+its tip as head was opened by the login gh is signed in as (a branch of another login
+is left out and counted on one line, with no name; a login or author that cannot be
+read leaves it out and the run exits 1); it has no open PR and is not the
 base of one; it is not the
 main branch and does not start with `state/`; no worktree holds a branch of the
 same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
@@ -56,6 +60,9 @@ whether or not anything was deleted.
 It acts only on a worktree that `git worktree list --porcelain` names and that
 sits directly under <main checkout>/.claude/worktrees. A worktree is removed
 only when all of these hold:
+
+- its branch does not start with `state/`: a role's state worktree is refused,
+  in --list and by name, and a `state/` branch named with --branch is kept;
 
 - its branch is merged: the tip is the head of a PR merged into the main
   branch (read from refs/remotes/origin/HEAD; a PR merged into any other base
@@ -356,7 +363,7 @@ class Project:
             self.pr_note = "gh not found"
             return
         code, out, err = run([exe, "pr", "list", "--state", "all", "--limit", str(PR_LIMIT),
-                              "--json", "number,headRefName,headRefOid,state,baseRefName"],
+                              "--json", "number,headRefName,headRefOid,state,baseRefName,author"],
                              self.main)
         if code != 0:
             self.pr_note = "gh failed: " + (err.strip().splitlines() or ["exit %d" % code])[-1]
@@ -593,6 +600,8 @@ def judge(project, wt):
     if wt["bare"]:
         v.reasons.append("a bare entry")
         return v
+    if (wt["branch"] or "").startswith("state/"):
+        v.reasons.append(f"state branch {wt['branch']}: a role's state worktree is never removed")
     tip = project.oid("refs/heads/" + wt["branch"]) if wt["branch"] else project.oid(wt["head"] or "")
     v.state, v.detail = project.merge_state(tip, wt["branch"])
     return v
@@ -665,6 +674,8 @@ def still_listed(project, path):
 
 def delete_branch(project, branch, worktrees):
     """Delete a local branch on the merged test. Returns (deleted, reason)."""
+    if branch.startswith("state/"):
+        return False, f"branch {branch} is a state branch: never deleted"
     if any(w["branch"] == branch for w in worktrees):
         return False, f"branch {branch} is checked out in a worktree"
     tip = project.oid("refs/heads/" + branch)
@@ -829,13 +840,14 @@ def branch_count_line(counts):
 
 
 def loose_branches(project):
-    """(names, error): local branches no worktree holds, the main branch left out."""
+    """(names, error): local branches no worktree holds, the main branch and state/ left out."""
     code, out, err = git(project.main, "for-each-ref", "--format=%(refname)", "refs/heads/")
     if code != 0:
         return None, "git for-each-ref failed: " + (err.strip() or "exit %d" % code)
     held = {w["branch"] for w in project.worktrees if w["branch"]}
     names = [line[len("refs/heads/"):] for line in out.split("\n") if line.startswith("refs/heads/")]
-    return [b for b in names if b and b not in held and b != project.main_branch], None
+    return [b for b in names if b and b not in held and b != project.main_branch
+            and not b.startswith("state/")], None
 
 
 def branch_verdict(project, branch, tip=None):
@@ -966,11 +978,43 @@ def worktree_branches(project):
     return {w["branch"] for w in parse_worktrees(out) if w["branch"]} if code == 0 else None
 
 
+def signed_in_login():
+    """The login gh is signed in as, or None when it cannot be read."""
+    exe = shutil.which("gh")
+    if exe is None:
+        return None
+    code, out, _ = run([exe, "api", "user", "--jq", ".login"], None)
+    return out.strip() or None if code == 0 else None
+
+
+def author_verdict(project, branch, tip, login):
+    """OWN, OTHER or UNREAD: whose branch it is. OWN only when every PR (merged into the
+    main branch, merged into another base, or closed) with this branch's name as its
+    head, or with this tip as its head, was opened by login."""
+    if login is None:
+        return "UNREAD"
+    found = [p for p in (project.prs or []) + project.other_base + project.closed_prs
+             if p.get("headRefName") == branch or p.get("headRefOid") == tip]
+    if not found:
+        return "UNREAD"
+    authors = []
+    for p in found:
+        a = p.get("author")
+        name = a.get("login") if isinstance(a, dict) else None
+        authors.append(name if isinstance(name, str) and name else None)
+    if any(x is not None and x != login for x in authors):
+        return "OTHER"
+    return "UNREAD" if None in authors else "OWN"
+
+
 def remote_mode(project, apply):
     """The origin half of --branches. A branch on origin goes only when all hold: its
-    tip is the head of a PR merged into the main branch, or an ancestor of one; it has
-    no open PR; it is not the main branch and does not start with state/; no worktree
-    holds a branch of its name; every read gave a clear answer. One push --delete each.
+    tip is the head of a PR merged into the main branch, or an ancestor of one; every
+    PR with its name or its tip as head was opened by the login gh is signed in
+    as (another login's leaves it out; an unread login or author leaves it out and the
+    run exits 1); it has no open PR; it is not the main branch and does not start with state/;
+    no worktree holds a branch of its name; every read gave a clear answer. One push
+    --delete each.
     """
     names, err = remote_branches(project)
     if names is None:
@@ -979,6 +1023,7 @@ def remote_mode(project, apply):
     held = worktree_branches(project)
     counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
     todo, code = [], 0
+    login, others = False, 0  # False: the login is not read yet
     unread = held is None
     if unread:
         print("note: git worktree list failed: no remote branch is deleted")
@@ -997,6 +1042,17 @@ def remote_mode(project, apply):
             verdict, reason = KEEP_UNCHECKED, "its name starts with a hyphen"
         if verdict == SWEEP and unread:
             verdict, reason = KEEP_UNCHECKED, "git worktree list failed"
+        if verdict == SWEEP:
+            if login is False:
+                login = signed_in_login()
+            whose = author_verdict(project, b, tip, login)
+            if whose != "OWN":
+                # not shown to be the signed-in login's: left out, counted, never named;
+                # one that could not be read is a read that failed, so the run exits 1
+                others += 1
+                if whose == "UNREAD":
+                    code = 1
+                continue
         counts[verdict] += 1
         if verdict == SWEEP:
             todo.append((b, reason, tip))
@@ -1032,6 +1088,9 @@ def remote_mode(project, apply):
                     print(f"remote branch {b}: git push --delete failed: {line}")
                     code = 1
     print(remote_count_line(counts))
+    if others:
+        print("count of remote branches left out, not opened by the signed-in login: "
+              f"{others}" + (" (the login could not be read)" if login is None else ""))
     return code
 
 
@@ -1102,6 +1161,8 @@ def builder_mode(project, name, branches, apply):
 
 def check_branch(project, branch, own):
     """Dry-run view of an extra branch."""
+    if branch.startswith("state/"):
+        return False, f"kept: branch {branch} is a state branch: never deleted"
     tip = project.oid("refs/heads/" + branch)
     if tip is None:
         return False, f"kept: branch {branch} not found"

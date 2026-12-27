@@ -10,7 +10,10 @@
 #      - a role session: a user message in the transcript starts with
 #        "Act as the", typed, sent as a message from another session, given as
 #        the argument of a typed command, or delivered inside a running turn
-#        (a queued message);
+#        (a queued message); or the FIRST user message of the session holds
+#        a line "Task:" followed at once by a line that begins "Act as the "
+#        (a session its planner opened with the app's own start; the agent
+#        record decides first, #496);
 #      - a builder: the transcript's agent record names BUILDER_AGENT.
 #      Any other session gets no output. Nor does an event that carries an
 #      agent_id (a subagent's own tool batch): it reads and writes no mark.
@@ -27,7 +30,7 @@
 #      output. The script never exits with another code.
 #   5. It only reads, apart from its own marks: no network call, no git call,
 #      and none of the transcript's text in its output.
-#   6. LIMIT, FIRM and STEP are the named constants below.
+#   6. LIMIT, FIRM, LATE and STEP are the named constants below.
 #
 # The events (hook_event_name on stdin):
 #   UserPromptSubmit  size >= LIMIT: context for Claude.
@@ -35,10 +38,14 @@
 #                     next model request, so a long turn is warned too. It
 #                     never clears a mark: a compact is seen at SessionStart.
 #   Stop              the same, when stop_hook_active is not true: a block
-#                     whose reason continues the turn once.
+#                     whose reason continues the turn once. It follows the
+#                     same marks and STEP as the other events.
 #   SessionStart      registered with the matcher compact (hooks.json): a
 #                     role is told to read its state file first, a builder
 #                     its ticket's last state-back and its branch's log.
+#   PreCompact        what the app's own compact keeps: one constant text per
+#                     kind of session, none for a compact typed with
+#                     instructions of its own.
 #
 # Speed: under Git Bash a process start costs about 0.15 s, so the common path
 # runs one program (tail, for the end of the transcript) and does the rest in
@@ -50,9 +57,9 @@
 # the head or a warning is about to be given. A field that stands after the
 # large one is found there; a field in neither place is no field.
 
-LIMIT=215000
-FIRM=250000
-LATE=275000
+LIMIT=300000
+FIRM=335000
+LATE=360000
 STEP=20000
 BUILDER_AGENT=stage-builder
 KEEP_ROLE="Keep: the role and its start line; the session id; the state file, its state branch and the last pushed commit; every decision the owner made here, in the owner's own words; each open question; what is waited on, with its ticket or PR number; each running background task by what it runs; the step in hand and its next action. Leave out file contents, command output and ticket text: they are in the repository and on GitHub."
@@ -147,7 +154,8 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 [[ -n "$TRANSCRIPT" && -f "$TRANSCRIPT" && -r "$TRANSCRIPT" ]] || exit 0
 
 # Rule 1: the kind of session. Sets KIND to "role", "builder", or '' (and
-# returns 1) for any other session. The role test comes first.
+# returns 1) for any other session. The role test comes first,
+# except the first-message form, which follows the builder test.
 #  - role: a user message that starts with "Act as the", typed, or sent by
 #    another session. A message from another session is stored with its own
 #    first line, "Another Claude session sent a message:", then a
@@ -163,8 +171,8 @@ TRANSCRIPT=${TRANSCRIPT//"$BS/"//}
 #  - builder: the agent record near the top names BUILDER_AGENT. A string of
 #    that shape inside a message arrives with its quotes escaped, so only a
 #    real record matches.
-# Each place a phrase occurs is checked with the whole of its line, and the
-# first 20 are enough.
+# Each line that holds a phrase is checked as a whole, and the first 20 such
+# lines are enough.
 PEER_MARKER='Another Claude session sent a message:'
 re_peer='Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
 QUEUE_LINE='{"type":"queue-operation","operation":"enqueue"'
@@ -192,30 +200,38 @@ role_line() {
   fi
 }
 session_kind() {
-  local data rest marker before after line_start line_end line n=0
+  local data marker line
   KIND=''
   # The start of the file is read by bash itself (a read at the end of the file
   # returns non-zero with the data already in place).
   IFS= read -r -N "$HEAD_BYTES" data <"$TRANSCRIPT"
   [[ -n "$data" ]] || return 1
-  for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
-    rest=$data
-    while [[ $rest == *"$marker"* ]] && (( n++ < 20 )); do
-      before=${rest%%"$marker"*}
-      after=${rest:${#before}+${#marker}}
-      line_start=${before%$'\n'*}
-      [[ $line_start == "$before" ]] || line_start=${before:${#line_start}+1}
-      line_end=${after%%$'\n'*}
-      line=$line_start$marker$line_end
+  # One grep finds the lines that hold a marker (the first 20 of them); a line
+  # is judged with each marker it holds. A grep that is missing or fails finds
+  # no role. It reads the first HEAD_BYTES bytes only (head -c); a line the edge
+  # cuts is judged on the part that stands in the head.
+  while IFS= read -r line; do
+    for marker in '"content":"Act as the ' '"text":"Act as the ' "$COMMAND_MARKER" "$PEER_MARKER"; do
+      [[ $line == *"$marker"* ]] || continue
       if role_line "$line" "$marker"; then
         KIND=role
         return 0
       fi
-      rest=$after
     done
-  done
+  done < <(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER")
   if [[ $data == *'"agentSetting":"'"$BUILDER_AGENT"'"'* ]]; then
     KIND=builder
+    return 0
+  fi
+  # A role its planner opened with the app's own start (#496): the FIRST user
+  # message holds a line "Task:" and, at once after it, a line that begins
+  # "Act as the ". Only after the builder test, and only that first message.
+  # One grep finds that first line (no copy of the rest of the head, which
+  # made the time grow with the message's length, #496 F1).
+  local first
+  first=$(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 1 -e '"type":"user"')
+  if [[ -n $first && $first != *tool_result* && ( $first == *'\nTask:\nAct as the '* || $first == *'"Task:\nAct as the '* ) ]]; then
+    KIND=role
     return 0
   fi
   return 1
@@ -264,9 +280,9 @@ read_size() {
 if [[ "$EVENT" == "SessionStart" ]]; then
   session_kind || exit 0
   if [[ "$KIND" == "builder" ]]; then
-    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win. Then save, tell your manager and end the turn (session-rules, A builder'"'"'s state)."}}'
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read your ticket last state-back comment and your branch log first, before any other step, and check the compact summary against them; where they disagree the ticket and the branch win. Then save, tell your manager and end the turn (session-rules, A builder'"'"'s state; read its references/builder.md first)."}}'
   else
-    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. If the owner did not ask for this compact it is a fault: save at once, note it in Saved and hand over for the clear (session-rules, A role session'"'"'s clear boundary)."}}'
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"context-alarm: this session was compacted. Read the state file Current block first, before any other step, and check the compact summary against it; where they disagree the file wins, and the owner is told. If the owner did not ask for this compact it is a fault: save at once, note it in Saved and hand over for the clear (session-rules, A role session'"'"'s clear boundary; read its references/save.md first)."}}'
   fi
   exit 0
 fi
@@ -328,12 +344,6 @@ session_kind || exit 0
 # program, and only now that a warning is about to be given.
 COMPACTED=0
 grep -qF -- '"subtype":"compact_boundary"' "$TRANSCRIPT" && COMPACTED=1
-# At Stop, a text that says to go on must not hold a finished session open: for
-# a session that has not compacted, the soft text comes once and then waits for
-# the firm one.
-if [[ "$EVENT" == "Stop" && "$LEVEL" == soft && "$COMPACTED" == 0 && "$MARK" =~ ^[0-9]+$ ]]; then
-  exit 0
-fi
 
 # A warning without a mark would repeat at every message, so a mark that cannot
 # be written means no warning.
@@ -371,11 +381,11 @@ else
   HAS="it has not compacted since its last clear"
   (( COMPACTED )) && HAS="it has compacted since its last clear"
   if (( SIZE >= LATE )); then
-    TEXT="$P past $LATE, the size its clear should come before, and $HAS. Take no new work, and hand over now as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
+    TEXT="$P past $LATE, the size its clear should come before, and $HAS. Take no new work, and hand over now as session-rules says (A role session's clear boundary; read its references/save.md first). If the hand-over is already done, say so in one line."
   elif [[ "$LEVEL" == firm ]]; then
-    TEXT="$P past the firm limit of $FIRM, and $HAS. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary). If the hand-over is already done, say so in one line."
+    TEXT="$P past the firm limit of $FIRM, and $HAS. Stop now: take no new work, save and hand over as session-rules says (A role session's clear boundary; read its references/save.md first). If the hand-over is already done, say so in one line."
   else
-    TEXT="$P past the limit of $LIMIT in session-rules, and $HAS. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
+    TEXT="$P past the limit of $LIMIT in session-rules, and $HAS. Finish the current step, take no new work, then prepare for a clear as session-rules says (A role session's clear boundary; read its references/save.md first): close the step, record, state-back, and hand over as it says there. If the prep is already done and handed over, say so in one line."
   fi
 fi
 

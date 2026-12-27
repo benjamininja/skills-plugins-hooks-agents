@@ -338,6 +338,37 @@ export function prune(
   return out
 }
 
+/** The three file operations `writeWhole` makes; the command line passes `node:fs`'s. */
+export type Disk = {
+  write: (path: string, text: string) => void
+  rename: (from: string, to: string) => void
+  remove: (path: string) => void
+}
+
+const reason = (error: unknown) => (error instanceof Error ? error.message : String(error))
+
+/**
+ * Replaces the file at `path` whole: the text goes to a temporary file in the
+ * same folder, which is then renamed over it. If the write or the rename
+ * fails, the old file is as it was, the temporary file is removed, and the
+ * error says the queue file was not changed.
+ */
+export function writeWhole(path: string, text: string, disk: Disk, id: string): void {
+  const temp = `${path}.${id}.tmp`
+  try {
+    disk.write(temp, text)
+    disk.rename(temp, path)
+  } catch (error) {
+    let left = ''
+    try {
+      disk.remove(temp)
+    } catch {
+      left = `; the temporary file ${temp} could not be removed`
+    }
+    throw new Error(`the queue file was not changed: ${reason(error)}${left}`)
+  }
+}
+
 export type Io = {
   read: (path: string) => string
   write: (path: string, text: string) => void

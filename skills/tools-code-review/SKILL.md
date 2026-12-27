@@ -37,7 +37,7 @@ templates, READMEs and `docs/`.
 - **A builder PR that changes gate text** (any file under `skills/`,
   `plugins/`, `hooks/`, `.claude/agents/`, `docs/adr/` or
   `.github/workflows/`, or `.claude/memory/PROJECT-RULES.md`: the gates
-  of `session-rules` "Merging on Green" and the paths that keep the
+  of `session-rules` (`references/merge.md`, "Merging on Green") and the paths that keep the
   owner's merge word in `PROJECT-RULES.md`): the full review, as code
   (ADR-0015, Revision 3).
 - **A builder PR that changes only other rule or skill text:** the
@@ -112,6 +112,10 @@ Two more, advisory:
   `python -m pytest -q tests` on Ubuntu and Windows, plus the
   `CATALOG.md` check. It does not run the mod tests, so the reviewer
   flags a mod change with no mod-test run.
+- **Threat model** (ADR-0018, "When the model is read again"): a PR that
+  changes a settings or profile template, `dispatch.ps1` or the builders'
+  App's permissions says which asset rows it touches and whether their
+  limit still stands. If it says nothing, that is an advisory finding.
 - **Links** (P7): ADR-0003, junctions are the default.
 
 ## 5. Updating this ruleset

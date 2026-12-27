@@ -11,8 +11,9 @@ It never commits for a builder.
 
 For its own PR and the planner's, the owner's approval of that PR is
 the gate. After it the manager merges on green (one CI read, squash),
-pulls, deletes that PR's branch once `git cherry` against the main
-branch shows nothing missing, and leaves the main checkout clean on the
+pulls, removes that PR's worktree and branch with `scripts/closeout.py`
+("Close out" in `references/dispatch.md`; a `state/` branch and its
+worktree are never removed), and leaves the main checkout clean on the
 main branch. A settings or permission file is never edited by an
 agent; one the owner has written is committed only when the owner says
 so, naming the file.

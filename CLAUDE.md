@@ -18,7 +18,8 @@ section.
     restructure/saturation program: what's shipped, what's next
   - [PROJECT-RULES.md](.claude/memory/PROJECT-RULES.md) — this
     repository's rules for role sessions and builders: what Green means,
-    its "Never" lines, closeout pulls. Every role session reads it.
+    its "Never" lines, closeout pulls. Every role session reads its own
+    parts of it; the file's head names them.
   - [PLANNER.md](.claude/memory/PLANNER.md) — the planner's state file:
     where the work stands. [PLAN.md](PLAN.md) only points to it.
 - **`C:\Users\benha\.claude\memory\` (global, cross-project)**:
@@ -65,7 +66,7 @@ the glossary for the skills catalog itself.
 ## Agents — when to run
 
 The agents in `.claude/agents/` are linked into `~/.claude/agents`, so they
-are available from any repo. There are eight. Five are session roles, or
+are available from any repo. There are nine. Six are session roles, or
 subagents a role starts by name, and nobody runs them by hand:
 
 - **`tools-central-builder-manager`** — the main-agent role of this
@@ -77,6 +78,9 @@ subagents a role starts by name, and nobody runs them by hand:
   re-proof.
 - **`supabase-consultant`** — the owner's Supabase consultant. A session
   the owner starts, never a subagent. It looks and changes nothing.
+- **`personal-assistant`** — the owner's assistant across all projects. A
+  session the owner starts, never a subagent. It reads every project and
+  writes its own state and, on the owner's button, a board.
 - **`supabase-router`** — the on-call subagent a planner or a manager
   starts to learn where a Supabase need goes
   ([ADR-0019](docs/adr/0019-on-call-subagents-for-niche-roles.md)).

@@ -17,7 +17,7 @@ SKILLS_DIR="$HOME/.claude/skills"
 broken=()
 
 for entry in "$SKILLS_DIR"/*; do
-  name=$(basename "$entry")
+  name="${entry##*/}"
   [[ "$name" == .* ]] && continue          # dotfiles/dirs (e.g. .claude)
   [[ "$name" == *.skill ]] && continue     # packaged .skill files, not folders
 

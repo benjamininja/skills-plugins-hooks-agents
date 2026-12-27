@@ -16,10 +16,13 @@ Windows only in 0.1.0: the script is Windows PowerShell 5.1.
 | `scripts/read-rows.ps1` | Prints `claude agents --json` for `dispatch.ps1`'s first read of the session rows, and only when given the config's `claude` command (a listed project). Found beside the script; nothing points it elsewhere. |
 | `scripts/read-memory.ps1` | Prints the machine's available memory, paging rate and commit share as one JSON line, for `dispatch.ps1`. Found beside the script; nothing points it elsewhere. |
 | `scripts/prepend_state.py` | Puts a block read from a file at the top of a state file, before its first `- **CURRENT STATE` line: `prepend_state.py <state in> <block file> <state out>`. |
-| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin. A dry run unless `--apply` is given. See [Closeout](#closeout). |
+| `scripts/closeout.py` | Closes out one builder: removes its worktree and branch when they hold nothing unmerged or uncommitted, and says why when it refuses. `--list` counts leftover worktrees and loose branches. `--branches` lists the local branches no worktree holds and, with `--apply`, deletes those of a merged PR, then the same for the branches on origin, taking only a merged PR the login `gh` is signed in as opened and counting the rest on one line. A dry run unless `--apply` is given. See [Closeout](#closeout). |
+| `scripts/save_state.py` | A role session's save in one call (#459): `save_state.py <state branch> <state file> [--check] [--start-line-from <file> [--pick N] --start-line-to <path>]`. Finds the `state/` branch's worktree, refuses when any other file is changed or staged there, counts the state file's Current block (to its Reference line) against 300 lines and 18,000 bytes as git commits it, fetches and stops when the remote head is not an ancestor of the local one, commits, pushes without force, reads the remote head back and, when asked, stores the start line whole so its file time moves (only a quote that begins `Act as the` and names this state branch). It also refuses a state file that is unmerged or holds conflict markers. `--check` stops after the count. It never writes the state file, never forces, never touches a branch outside `state/`. Exit 0 done, 1 a stop (the output says what is and is not saved), 2 refused. |
+| `scripts/state_refs.py` | Lists every issue and PR a state file names, with its live state (#471): `state_refs.py [--repo owner/name] <file>` or `--ref <git ref> <path>`. Reads `#n`, `issues/n`, `pull/n`, `owner/repo#n` and full links (not fenced blocks, not `issuecomment-`), asks GitHub through `gh api graphql` 100 numbers a call, prints closed or merged ones under Next or Waiting first, then other closed, then open, and ends with the size of the Current block and the Reference part. It only reads. Exit 0 done, 1 `gh` failed, 2 file or repository unreadable. |
+| `scripts/app_token.py` | Gets and renews the builders' one-hour GitHub token from the owner's GitHub App, and writes it into the project's `hosts.yml` (#507, step 1 of #191). Python's standard library alone. Nothing calls it yet. Five actions: `store`, `start`, `renew --due`, `renew <project>`, `status`. See [The builders' GitHub token](#the-builders-github-token). |
 | `scripts/resume_plain.ps1` | Resumes a stopped builder with a follow-up message and no other flag. The manager uses it for a follow-up when SendMessage cannot reach the builder. |
-| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 215,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
-| `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. |
+| `hooks/hooks.json`, `hooks/context-alarm.sh` | One command hook that tells a role session to prepare for a clear past 300,000 tokens, a builder to save its state and end its turn, and each to read its record first after a compact, and gives a compact's keep text (what the compact must keep) to each. Loaded with the plugin. See [The context alarm](#the-context-alarm). |
+| `skills/session-rules` | The rules every role keeps: tiers, briefs, the "Never" list, a denied call, parking, who may merge. Any session may load it. It starts nothing. `SKILL.md` is what every role reads at a start; the text for one step (a ticket, a save, a review, a merge, a queue entry, a reset, a second manager's lane, the end of the day and its morning) and a builder's own rules are in `references/`, each read right before its step, a builder's at its start. |
 | `skills/session-dispatch` | The manager's procedures that change things: dispatch, merging a builder's PR, closeout. Manual only (`disable-model-invocation: true`): the owner invokes it in a manager's session. |
 | `templates/` | Blank files for a new project: three role files and the code reviewer agent, the config, the queue file, the project rules file, two state files, three example settings files, an example profiles file, a brief and a gap ticket. |
 
@@ -54,8 +57,9 @@ the example settings files deny it.
    no SQL tool, for the planner and the manager (tools ADR-0019). Copy
    `PROJECT-RULES.md`, `NEEDS-OWNER.md`,
    `PLANNER.md` and `MANAGER.md` to `.claude/memory/`. Add
-   `.claude/memory/NEEDS-OWNER.md` to the project's `.gitignore`: the
-   queue is never committed. Fill in
+   `.claude/memory/NEEDS-OWNER.md` and `.claude/memory/NEEDS-OWNER.md.*.tmp`
+   to the project's `.gitignore`: neither the queue nor the copy that a
+   stopped write leaves is ever committed. Fill in
    `PROJECT-RULES.md`: the project's list of proofs ("Green"), its own
    "Never" lines, its stages.
 4. Write the builders' and the managers' settings files, starting from
@@ -81,6 +85,53 @@ the example settings files deny it.
    repositories with a fine-grained token, after a test. The central
    repository's `tools/token_check.py` runs that test; it writes only
    throwaway branches and PRs and cleans them up (tools #204).
+10. Optional: lint the real settings files for rules that repeat, shadow
+    each other or never match (tools #192, checks 1 to 5 and 7). The
+    central repository's `tools/settings_lint.py` reads the files and
+    writes nothing. It prints one line a finding, `FAULT` or `NOTE`, and
+    exits 1 on a `FAULT`, 2 on a file it can't read. Check 4 (an allow
+    that starts with `*`) and check 5 (a rule of a settings file, not of a
+    profile, left over from one ticket, worktree or `builder-state/` path)
+    are always a `NOTE`:
+
+    ```
+    python <central checkout>/tools/settings_lint.py <builders settings> <managers settings> --profiles <profiles file> --base <builders settings>
+    ```
+
+    A profile that names `baseSettings` also needs
+    `--base-for <profile>=<its base file>`. A file given only after
+    `--base` or `--base-for` is read for check 7 and gets no check 1, 2 or
+    3: name it among the files too, as the command shows for the builders'
+    file, to lint it. CI runs the linter on this
+    plugin's templates only; a real file is linted by this run, and its
+    output goes to the owner as text. The owner adds any allow rule for it.
+
+    The same script answers a question before a dispatch: what the rules
+    do with each command of a brief. Put the brief's Bash commands in a
+    file, one a line (an empty line or one that starts with `#` is
+    skipped), and run:
+
+    ```
+    python <central checkout>/tools/settings_lint.py <builders settings> --commands <file of commands>
+    ```
+
+    Several settings files are added together, as the host does. A command
+    is split at `&&`, `||`, `;`, `|`, `|&` and `&` outside quotes, and its
+    answer is that of its worst part, one line a command (answer, command,
+    the part, the rule): `REFUSED` (a deny or an ask rule matches), `UNSURE`
+    (a redirection, a substitution, a variable set in front, a wrapper such
+    as `timeout`, or `find` with an action), `NO RULE`, `RULE` (an allow
+    rule matches, named) or `READ-ONLY` (`ls`, `cat`, `echo`, `pwd`,
+    `head`, `tail`, `grep`, `find`, `wc`, `which`, `diff`, `stat`, `du`,
+    `cd`; git's own read-only forms are not in the list, so they need a
+    rule). Exit 0 when every command is `RULE` or `READ-ONLY`, 1 when one
+    is not, 2 for a file it can't read. `REFUSED` is certain; `RULE` and
+    `READ-ONLY` are not a promise, because the host has forms it does not
+    document. PowerShell commands are not judged, and no profile is read:
+    for a brief with a `Profile:` line the answer leaves out the profile's
+    own rules. The checks do not run
+    with `--commands`. A test runs the commands that the rule texts
+    prescribe to every builder against the builders' template.
 
 ## The config, `.claude/dispatch.json`
 
@@ -192,6 +243,9 @@ with an empty bypass list:
   to this branch". The first and the third must succeed.
 - **Where a push to any branch starts workflows,** skip the test push:
   the proof is the API read and the next normal run.
+
+The threat model is ADR-0018, and `threat-model-review.yml` opens an issue
+for its review every three months.
 
 ## The permission mode
 
@@ -322,6 +376,16 @@ any project on the owner's list (or this project) is marked heavy, and
 names it. A dispatch without `-Heavy` is never held by a heavy builder,
 only by the floor.
 
+- **Only a builder at work holds.** A heavy builder whose rows all say
+  `status: idle` does not hold the slot, whatever their `state` says (a
+  builder that has ended its turn with its own command still running is
+  `busy`, so it holds). One row of the worktree with another status
+  holds, so does a row with no status, an unknown status, and a dispatch
+  still in its setup. The printed `heavy:` line names a heavy builder
+  passed over for this reason. After a review round such a builder may
+  run its heavy work again while another has the slot, and a program an
+  idle builder left open still counts only through the memory floor.
+
 - **Where the mark is kept.** A file `dispatch-mark` in the worktree's
   own admin folder, `<main checkout>\.git\worktrees\<id>\`, of four
   lines: `heavy=yes` or `no`, the name, and the process id and start
@@ -428,13 +492,14 @@ the owner's word.
 `git ls-remote --heads origin`, and ends with `count of remote
 branches:`. With `--apply` it deletes one, by `git push origin --delete
 <name>`, only when its tip is the head of a PR merged into the main
-branch or an ancestor of one, it has no open PR and is not the base of one, it is not the main
+branch or an ancestor of one, every PR with its name or its tip as head was opened by the login `gh` is signed in as (another login's branch is left out and counted on one line, with no name; a login or author that cannot be read leaves it out and the run exits 1), it has no open PR and is not the base of one, it is not the main
 branch and does not start with `state/`, and no worktree holds a branch
-of its name. If a read fails, none is deleted. A builder's PR is merged
-with `gh pr merge <url> --squash --delete-branch`; a state PR without
-`--delete-branch`. The builder's worktree still holds the branch, so
-that command may exit non-zero because its local delete failed; read
-the PR, and if it is merged the sweep of origin takes the branch.
+of its name. If a read fails, none is deleted. Every PR is merged with
+`gh pr merge <url> --squash`, never with the delete flag: `gh` would
+remove the worktree before the script's checks. The script removes the
+worktree, and the sweep of origin deletes the branch. The script also
+refuses a worktree on a `state/` branch, and keeps a `state/` branch
+named with `--branch`.
 
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it
@@ -516,6 +581,73 @@ allow list under `dontAsk`; a settings-file deny beats an exact
 `--allowedTools` allow; a relative `Edit(builder-state/**)` passed by
 flag anchors at the working directory.
 
+## The builders' GitHub token
+
+`scripts/app_token.py` (#507, step 1 of #191) gets a GitHub token that
+lasts an hour, for one repository, from the owner's GitHub App, and keeps
+it fresh in a folder of the project's, so a builder does not act on GitHub
+with the owner's own login. It is standard-library Python and prints no key,
+JWT or token. **Nothing calls it yet:** `dispatch.ps1` and the timer come in
+later steps of #191, and the first real run is the owner's (step 2).
+
+| Action | Who runs it | What it does |
+|---|---|---|
+| `store <file.pem> --app-id <n>` | the owner, once | Puts the App's key (as its DER bytes) and the App's id in the Windows Credential Manager, reads both back and compares, and says the file can be deleted. It never deletes it. |
+| `start <project folder>` | `dispatch.ps1`, later | Marks the project in use for the next 12 hours, then renews it. |
+| `renew --due` | the owner's timer | For each project in use with under 40 minutes left: a new token. A project no longer in use gets the word `expired` in place of its token. |
+| `renew <project folder>` | a manager, when a builder lost its access | The same for one project, whatever time is left. |
+| `status` | anyone | One line per project: in use or not, minutes left, the last error in words. |
+
+**Where a project says it takes part.** The key `builderToken` in the
+project's `.claude/dispatch.json`, which the owner writes:
+
+```json
+{ "builderToken": { "repository": "owner/name", "folder": "C:/full/path/outside/every/repository" } }
+```
+
+The project's main checkout must also be on the owner's list of projects
+(see [The owner's list of projects](#the-owners-list-of-projects)); a listed
+project without `builderToken` is left out and counted. The script refuses a
+`folder` that is not a full path, that lies inside a git repository, that is
+`gh`'s own default config folder, that holds a `hosts.yml` whose user is not
+`x-access-token` (a login of the owner's, not this script's), or that another
+listed project names too. It does not read `GH_CONFIG_DIR`: the builders'
+settings point that variable at this very folder.
+
+**What it writes.** In `folder`: `hosts.yml` (what `gh` reads, with the user
+`x-access-token`), `app-token-state.json` (the in-use time, the token's
+expiry and the last error in words, never a value) and, while it runs,
+`app-token.lock`. `hosts.yml` never stands without a token line: the new text
+is written beside it and put in place in one step (tried again for about 5
+seconds when Windows refuses because `gh` has the old file open), and when a
+token can't be had the old file stays, or `expired` is written. One run at a
+time per folder: a second waits a few seconds, then ends with exit code 75;
+a lock older than 5 minutes is taken as a crashed run's. A project not in use
+always has `expired` in its `hosts.yml`, also when the file was missing.
+`renew <project>` on a project not in use makes no token and ends with 1: run
+`start`. A token may be about 520 characters (the form `ghs_<app id>_<JWT>`);
+the script assumes no length.
+
+**What the token may do.** It is made for the one repository and for contents,
+pull requests and issues write; checks, commit statuses and actions read;
+metadata read. Only `https://api.github.com` is called, no redirect is
+followed, each call has a 20-second timeout. An error is told by its status
+code and GitHub's `message` field, with anything that looks like a token, a
+JWT or a key taken out. Exit codes: 0 done, 1 a renewal failed, 2 refused,
+75 the lock is held.
+
+**What the owner does by hand, once** (the real run is step 2 of #191):
+
+1. Make the GitHub App and install it on the project's repository.
+2. Run `python scripts/app_token.py store <the .pem file> --app-id <n>`.
+3. Delete the key file when `store` says it can be deleted.
+4. Put `builderToken` in the project's `.claude/dispatch.json`.
+
+`tests/test_app_token.py` runs the script against a fake store and a fake
+GitHub, with a test key made in memory. Not proven by any test: the Windows
+Credential Manager calls of `store` and the real calls to GitHub's App
+endpoints.
+
 ## The context alarm
 
 `hooks/hooks.json` registers one script, `hooks/context-alarm.sh`, on five
@@ -525,21 +657,25 @@ bash, which Claude Code on Windows already needs (Git Bash).
 
 | Event | When | A role session is told | A builder is told |
 |---|---|---|---|
-| `UserPromptSubmit` | context at or past 215,000 tokens | the size, and whether it has compacted since its last clear. Finish the current step, take no new work, prepare for a clear as `session-rules` says ("A role session's clear boundary") | the size, and whether it has compacted. Finish this step, commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch |
+| `UserPromptSubmit` | context at or past 300,000 tokens | the size, and whether it has compacted since its last clear. Finish the current step, take no new work, prepare for a clear as `session-rules` says ("A role session's clear boundary") | the size, and whether it has compacted. Finish this step, commit, push, post your state on your ticket, tell your manager and end the turn; a fresh builder goes on from your branch |
 | `PostToolBatch` | the same, after every batch of tool calls and before the next model request, so a long turn is warned too | the same, as context for the next request | the same |
-| `Stop` | the same, and `stop_hook_active` is false | the same, as the reason to continue the turn once | the same |
+| `Stop` | the same, and `stop_hook_active` is false | the same, as the reason of a block, on the same marks and step as the other events | the same |
 | `PreCompact`, no matcher | before every compact, typed or automatic | what to keep: the role and its start line, the session id, the state file and last pushed commit, the owner's decisions in his own words, open questions, waits, background tasks, the step in hand. Printed as plain output, which the hooks page says becomes the compact's instructions. Nothing when the typed compact carries instructions of its own | what to keep: the ticket, branch, done condition and proof command, what is pushed, decisions and refused calls, the step in hand. Same rule for typed instructions |
 | `SessionStart`, matcher `compact` | always | read the state file's Current block first and check the summary against it; a compact the owner did not ask for is a fault: save, note it, and hand over for the clear | read your ticket's last state-back comment and your branch's log first; then save, tell your manager and end the turn |
 
-At 250,000 tokens each gets a firmer text, once: "stop now, save and hand
-over". From 275,000 (`LATE`) a role session is told that its clear should have
+At 335,000 tokens each gets a firmer text, once: "stop now, save and hand
+over". From 360,000 (`LATE`) a role session is told that its clear should have
 come before. The hand-over is the one `session-rules` names: a manager to its
 planner, which resets it, and every role session, a manager too, to the
 owner, with the lines to type. The firm text
 has a mark of its own, so the 20,000 step
-alone, which would give 235,000 and 255,000, does not decide when it comes.
-At `Stop`, a session that has not compacted gets the 215,000 text once and
-then waits for the firm one, so a finished session is not held open.
+alone, which would give 320,000 and 340,000, does not decide when it comes.
+`Stop` follows the same marks and the same 20,000 step as the other events. The
+text past 360,000 comes at the first event after the firm text at which the
+size is 360,000 or more and has grown 20,000 past the last mark, so it can come
+up to 20,000 later. A session whose first reading past 335,000 is already
+360,000 or more gets the text past 360,000 at once, and the firm text does not
+come.
 
 **Has it compacted?** Yes when its transcript holds a raw
 `"subtype":"compact_boundary"` record anywhere (a clear starts a new
@@ -554,12 +690,16 @@ tool result are escaped there and do not count.
   tag, then the text, with an origin of kind peer; a peer message that only
   quotes the words further down does not count), given as the argument of a
   typed command, or delivered inside a running turn (recorded as a queued
-  message, not a user message). A tool result that quotes the words does not
+  message, not a user message), or whose first user message holds a line
+  `Task:` and, at once after it, a line that begins `Act as the` (a session its
+  planner opened with the app's own start; the builder record decides before
+  this form, and a later message or a tool result with the pair does not
+  count). A tool result that quotes the words does not
   count. A builder is a session
   whose transcript's agent record (`agent-setting`) names `stage-builder`,
   the `agent` the config template names; the name is a constant at the top of
   the script, and a project that names another builder agent gets no builder
-  text until it is changed. The role test comes first. Any other session gets
+  text until it is changed. The role test comes first, except for the first-message form. Any other session gets
   no output, and neither does an event that carries an `agent_id` (a
   subagent's own tool batch): it reads and writes no mark. The worktree folder is not used: the planner's
   and the manager's state sessions and a subagent with worktree isolation sit
@@ -607,8 +747,8 @@ not documented: the hook reads the line fields `isSidechain`, `type`,
 another session and the wrapper text of such a message as the desktop app
 writes them today. A format change silences it, and it fails silent, not
 loud. **The automatic compact is the backstop**, at the `autoCompactWindow`
-the owner sets. At the time of writing that is 400,000 tokens for Opus 5.6 and
-300,000 for the other models, where the compacts seen came near 267,000. The
+the owner sets. It has to stand well above `LATE` for every model a session
+runs on, or the compact comes before the alarm. The
 hook also does not replace the `owner-queue` mod's idle trigger, End of Day or
 a stored start line, and it
 cannot type `/clear`. Its tests run on made-up transcripts under Git Bash;

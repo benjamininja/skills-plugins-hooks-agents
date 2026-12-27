@@ -97,7 +97,8 @@ export function parse(text: string): OwnerItem[] {
     if (!item) continue
     const body = line.trim()
     if (body === '') continue
-    const field = /^[-*]\s+\**([A-Za-z][A-Za-z ]{0,24}?)\**:\**\s*(.*)$/.exec(body)
+    // A field's bullet stands at the start of its line; an indented one is text (#347).
+    const field = /^[-*]\s+\**([A-Za-z][A-Za-z ]{0,24}?)\**:\**\s*(.*)$/.exec(line)
     if (field) {
       item.fields.push({ label: field[1].trim(), value: field[2].trim() })
       continue
@@ -155,6 +156,51 @@ export function labelOf(file: string): string {
   if (parts.length > 1) return parts[parts.length - 2]
 
   return parts[0] ?? 'this project'
+}
+
+/**
+ * The `queues` setting as queue files with their names (#185). An item is a
+ * path, or `name = path`: the first equals sign parts the two, and only when
+ * what follows is an absolute path. A name is 1 to 24 letters, digits, spaces
+ * or hyphens; any other name is dropped and the path still counts. A name
+ * used twice, in any case, is dropped from both and `isClash` says so.
+ */
+export function queueSetting(value: unknown): {
+  files: { file: string; name?: string }[]
+  isClash: boolean
+} {
+  const list = typeof value === 'string' ? [value] : Array.isArray(value) ? value : []
+  const absolute = /^([A-Za-z]:)?\//
+  const files: { file: string; name?: string }[] = []
+  for (const item of list) {
+    if (typeof item !== 'string') continue
+    const text = item.trim()
+    // A whole path comes first: no allowed name starts like one, so an equals sign inside it is part of it.
+    if (absolute.test(slashed(text))) {
+      files.push({ file: slashed(text) })
+      continue
+    }
+    const cut = text.indexOf('=')
+    const rest = cut > 0 ? slashed(text.slice(cut + 1).trim()) : ''
+    if (absolute.test(rest)) {
+      const name = text.slice(0, cut).trim()
+      files.push(/^[A-Za-z0-9 -]{1,24}$/.test(name) ? { file: rest, name } : { file: rest })
+      continue
+    }
+    const file = slashed(text)
+    if (absolute.test(file)) files.push({ file })
+  }
+  const counts = new Map<string, number>()
+  for (const { name } of files)
+    if (name !== undefined) counts.set(name.toLowerCase(), (counts.get(name.toLowerCase()) ?? 0) + 1)
+  const isClash = [...counts.values()].some(count => count > 1)
+
+  return {
+    files: files.map(({ file, name }) =>
+      name === undefined || (counts.get(name.toLowerCase()) ?? 0) > 1 ? { file } : { file, name },
+    ),
+    isClash,
+  }
 }
 
 /**
@@ -340,7 +386,7 @@ export function answerOf(item: OwnerItem): string | undefined {
   return pick(item, 'answer')
 }
 
-const ANSWER = /^\s*[-*]\s+\**Answer *\**:/i
+const ANSWER = /^[-*]\s+\**Answer *\**:/i
 
 /**
  * For each line, true when `parse()` reads it as the file's structure: false
@@ -408,9 +454,10 @@ export function unanswer(text: string, item: OwnerItem): string {
   const found = span(lines, item)
   if (!found) return text
   const [from, to] = found
+  const isRead = outsideFences(lines)
 
   return lines
-    .filter((line, at) => at <= from || at >= to || !ANSWER.test(line))
+    .filter((line, at) => at <= from || at >= to || !isRead[at] || !ANSWER.test(line))
     .join('\n')
 }
 
@@ -486,11 +533,13 @@ export function comment(
   text: string,
   isCarried = false,
   when?: string,
+  /** Carried by a done mark: the entry does not stay open. */
+  isDone = false,
 ): string {
   return [
     `Owner's comment, typed in the owner-queue pane${
       isCarried ? ' and carried to this session, which raised the entry' : ''
-    }. It is a comment, not an answer: the entry stays open.`,
+    }. It is a comment, not an answer${isDone ? '.' : ': the entry stays open.'}`,
     ...commented(item, text, when),
     `It is recorded as a Note line of this entry in NEEDS-OWNER.md, which no agent writes, edits or removes.`,
   ].join('\n')
@@ -536,11 +585,13 @@ export function tick(text: string, item: OwnerItem): string {
 /** The whole queue as markdown, for a text answer. */
 export function toMarkdown(items: OwnerItem[]): string {
   const part = (kind: OwnerItem['kind'], heading: string, empty: string) => {
-    const mine = items.filter(item => item.kind === kind)
+    // What waits is numbered as the pane numbers it; answered entries follow, unnumbered.
+    const open = waiting(items, kind)
+    const mine = [...open, ...items.filter(item => item.kind === kind && !open.includes(item))]
     const lines = [`## ${heading} (${mine.length})`, '']
     if (mine.length === 0) lines.push(`_${empty}_`, '')
     mine.forEach((item, at) => {
-      lines.push(`**${at + 1}. ${item.title}**`, '')
+      lines.push(at < open.length ? `**${at + 1}. ${item.title}**` : `**${item.title}**`, '')
       for (const field of item.fields) {
         lines.push(`- **${field.label}:** ${field.value}`)
       }
@@ -624,6 +675,77 @@ export function layout(item: OwnerItem, without: string[] = []): OwnerPart[] {
     })
 }
 
+/**
+ * Text with each `[text](address)` written `text (address)`, so a link shows
+ * where it leads. A code mark and a fenced block stay as written. A link
+ * form this does not know is made no link at all, so none reaches `Markdown`
+ * with an address the owner cannot see (#347).
+ */
+export function plainLinks(text: string): string {
+  // Code marks and fences are set aside first; a backslash keeps the next
+  // character from opening one.
+  const MARK = '\u0001'
+  const kept: string[] = []
+  const source = text.replaceAll(MARK, '')
+  let masked = ''
+  for (let at = 0; at < source.length; ) {
+    if (source[at] === '\\') {
+      masked += source.slice(at, at + 2)
+      at += 2
+      continue
+    }
+    if (source[at] === '`') {
+      let end = at
+      while (source[end] === '`') end++
+      const run = source.slice(at, end)
+      // A code mark closes only on a run of exactly its own length.
+      let close = -1
+      for (let from = end; from < source.length; ) {
+        const next = source.indexOf('`', from)
+        if (next < 0) break
+        let stop = next
+        while (source[stop] === '`') stop++
+        if (stop - next === run.length) {
+          close = next
+          break
+        }
+        from = stop
+      }
+      if (close >= 0) {
+        masked += `${MARK}${kept.length}${MARK}`
+        kept.push(source.slice(at, close + run.length))
+        at = close + run.length
+        continue
+      }
+      masked += run
+      at = end
+      continue
+    }
+    masked += source[at]
+    at++
+  }
+
+  return masked
+    .replace(
+      /\[((?:[^[\]\n]|\[[^[\]\n]*\])*)\]\(([^)\n]*)\)/g,
+      (_all, words: string, address: string) => `${words} (${address.trim()})`,
+    )
+    .replaceAll('](', '] (')
+    .replace(/\u0001(\d+)\u0001/g, (_all, n: string) => kept[Number(n)])
+}
+
+// Control characters but LF, CR and tab; zero-width and bidirectional ones (#347).
+const HIDDEN =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g
+
+/** The text for the clipboard without hidden characters, and whether any went. */
+export function cleanCopy(text: string): { text: string; isChanged: boolean } {
+  const kept = text.replace(HIDDEN, '')
+
+  return { text: kept, isChanged: kept !== text }
+}
+
 /** The items still waiting on the owner, as the pane numbers them. */
 export function waiting(items: OwnerItem[], kind: OwnerItem['kind']): OwnerItem[] {
   return items.filter(
@@ -653,8 +775,12 @@ export function shown(items: OwnerItem[], which = ''): string {
 export type Committed = {
   text: string
   answered: { item: OwnerItem; chosen: OwnerOption; line: string }[]
-  /** The comments written as Note lines: the typed text and the line written. */
-  noted: { item: OwnerItem; text: string; line: string }[]
+  /**
+   * The comments written as Note lines: the typed text and the line written.
+   * `when` is the time of a comment written by an earlier Submit; the report
+   * says that one, not the time of its own Submit.
+   */
+  noted: { item: OwnerItem; text: string; line: string; when?: string }[]
   done: OwnerItem[]
   /** The ids staged whose entry is no longer open in the file. */
   missing: string[]
@@ -782,11 +908,27 @@ export function carried(item: OwnerItem, given: string): string {
   ].join('\n')
 }
 
+/**
+ * What a done mark leaves for the raising session: the entry and when it was
+ * marked done, then each Note line of it that session has not heard, in the
+ * words of a carried comment. With no such line it is the plain mark.
+ */
+export function doneLine(item: OwnerItem, stamp: string, unheard: string[] = []): string {
+  return [
+    `${reference(item)}, marked done ${stamp}`,
+    ...unheard.map(line => {
+      const { text, when } = said(line)
+
+      return comment(item, text, true, when, true)
+    }),
+  ].join('\n')
+}
+
 /** The same, for entries of the raising session that were marked done. */
 export function carriedDone(names: string[]): string {
   return [
     'Marked done by the owner in the owner-queue pane, carried to this session, which raised them:',
-    ...names.map(name => `- ${name}`),
+    ...names.map(name => `- ${name.replaceAll('\n', '\n  ')}`),
   ].join('\n')
 }
 
@@ -799,11 +941,13 @@ export function report(done: Committed, when?: string): string {
     `Owner's Submit in the owner-queue pane${when ? `, ${when}` : ''}. ` +
       'An answer is recorded as the Answer line of its entry in NEEDS-OWNER.md. ' +
       'A comment is recorded as a Note line, which no agent writes, edits or removes; ' +
-      'it is not an answer, and its entry stays open.',
+      'it is not an answer, and its entry stays open unless it stands under Marked done below.',
     ...done.answered.map(({ item, chosen }) =>
       answered(item, chosen, when).join('\n'),
     ),
-    ...done.noted.map(({ item, text }) => commented(item, text, when).join('\n')),
+    ...done.noted.map(({ item, text, when: earlier }) =>
+      commented(item, text, earlier ?? when).join('\n'),
+    ),
     ...(done.done.length > 0
       ? [
           [

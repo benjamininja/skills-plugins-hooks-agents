@@ -87,8 +87,11 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    printed on the same `memory:` line and decide nothing. A dry run
    prints the line and a `hold:` line, and refuses nothing on memory.
 10. With `-Heavy` (the brief's `Heavy: yes`), the heavy hold: it refuses
-    when a live builder of a listed project is marked heavy, and names
-    it. The mark is a file in the builder's worktree admin folder, which
+    when a live builder of a listed project is marked heavy and at work,
+    and names it. A heavy builder whose rows all say `status: idle` holds
+    nothing, whatever their `state` is; the script names it as passed
+    over. A row with another status or none, and a dispatch still in its
+    setup, hold. The mark is a file in the builder's worktree admin folder, which
     the script writes and git removes with the worktree. With
     `-OverrideReason <text>` (the owner's word, for that dispatch only)
     both holds print the figures, `override` and the reason, and let the
@@ -121,8 +124,8 @@ message with a double quote, a leading hyphen or a trailing backslash,
 and prints `exit: <code>`). Never resume a builder that is still running, and never
 pass flags: either one starts a copy without the builder settings.
 The message holds no double quote.
-A builder that ended at its save at 215K, or when the owner ended the day
-(`session-rules`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
+A builder that ended at its save at 300K, or when the owner ended the day
+(`session-rules`, `references/builder.md`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
 that the row has left `claude agents --json`, and that its commits are
 pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
 `-Profile`, with `-Heavy` if its brief says so, and with `-NoSetup`: the
@@ -137,18 +140,22 @@ name.
 
 ## Close out, only when a builder has stopped
 
-Never while it is still running, and only for a builder this session
-dispatched.
+Never while it is still running. Two cases only: a builder this session
+dispatched, and the worktree of a planner's or a manager's own PR that
+this session merged on the owner's word, which that word covers. The
+second is the worktree `closeout.py <main checkout> --list` shows as
+`would remove (merged, PR #<n>)` for that PR; the script's checks
+decide, and a refusal goes to the owner's queue. The pull, the dry run,
+the same line with `--apply` and the branch sweep run for it as for a
+builder; `claude rm` does not, the role session goes on. A
+worktree on a `state/` branch is never removed.
 
 1. For each open PR of that builder: re-prove Green, post the output on
-   the PR, then squash-merge it with `gh pr merge <url> --squash
-   --delete-branch`, which also deletes its branch on GitHub. A state
-   PR is merged without `--delete-branch`: a `state/*` branch is kept.
-   The builder's worktree still holds the branch, so the command may
-   exit non-zero because its local delete failed: read the PR with
-   `gh pr view <url>`; if it is merged, go on, and the branch on origin
-   is left to the sweep of origin (below).
-   A PR that is not green is not merged; it is listed for the owner.
+   the PR, then squash-merge it with `gh pr merge <url> --squash`, never
+   with `--delete-branch`: `gh` would remove the worktree before the
+   script's checks. The script removes the worktree and the sweep of
+   origin (below) deletes the branch on GitHub; a `state/*` branch is
+   kept. A PR that is not green is not merged; it is listed for the owner.
    On a PR the repo's ruleset reviews, start the reviewer before the
    re-proof is posted, and run the one round (`session-rules`,
    `references/code-review.md`). On a PR in the two-pass class (a high
@@ -295,9 +302,10 @@ normally locked by git and counts as locked; an unlocked worktree just
 dispatched counts as "no commit of its own", so read that number
 against the builders running. A folder git does not know, or a git
 record whose folder is gone, is listed for the owner; pruning stays the
-manager's command. Closeout itself stays only for a builder this
-session dispatched: for the first cleanup, the owner names from the
-list the worktrees no manager dispatched.
+manager's command. Closeout itself stays for a builder this session
+dispatched and for the worktree of a planner's or a manager's own PR
+this session merged on the owner's word: for the first cleanup, the
+owner names from the list any other worktree.
 
 **The branch sweep** (`--branches`, #378) acts on loose branches: local
 branches that no worktree holds, the main checkout included. It prints

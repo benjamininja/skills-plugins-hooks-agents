@@ -40,6 +40,13 @@ store the first for the `owner-queue` mod:
 
 The read list is the Start section below. Neither line holds state.
 
+**In a lane.** This file serves each manager of this repository's lane table
+(`PROJECT-RULES.md`, "For every role"). A lane's manager has its own lines in
+its state file: they say "for the lane `<name>` only" and name its state
+branch and file, which it reads in step 4 in place of the ones there. The
+queue file and the closeout pulls below are the general manager's: a lane's
+manager sends it the ready entry, and one line after a merge.
+
 ## Start
 
 Read in this order, then act:
@@ -52,8 +59,9 @@ Read in this order, then act:
    first turn"). If it stands in that tag, your planner reset you: read
    on, and read `references/reset.md` of `session-rules` too.
 2. The owner's preferences file, which `CLAUDE.md` names.
-3. `CLAUDE.md` and `.claude/memory/PROJECT-RULES.md`. The rules live
-   there and in the skill, not in this file.
+3. `CLAUDE.md` and `.claude/memory/PROJECT-RULES.md`, the parts its head
+   names for a manager's start. The rules live there and in the skill,
+   not in this file.
 4. Your state file, `.claude/memory/MANAGER.md`, from your state branch
    `state/tools-central-builder-manager` (#217). Run `git fetch origin`,
    then
@@ -63,12 +71,16 @@ Read in this order, then act:
    `templates/MANAGER.md`, in your own worktree, on that branch.
 5. The owner's queue, `.claude/memory/NEEDS-OWNER.md` in the main
    checkout, whole.
-6. `gh pr list` and `gh issue list --state open` for this repository.
+6. `gh pr list`, and the issues of this repository that changed since your
+   state file's Saved time:
+   `gh issue list --search "updated:>=<time>" --limit 100`. On a first
+   start, the whole list: `gh issue list --state open --limit 200`. A
+   ticket's comments you read as `session-rules`, "Read what the step
+   needs", says.
 7. Check that the role can act. All of these hold, or you only read,
    and you say to the owner which one is missing:
    - `.claude/dispatch.json` and the interpreter `PROJECT-RULES.md`
      names exist in the main checkout;
-   - the hand-over is recorded as done, as `PROJECT-RULES.md` says;
    - the owner has invoked the `session-dispatch` skill in this session,
      or that word carries over your planner's reset. If neither holds,
      ask for it once, unless the first turn already has.
@@ -78,10 +90,37 @@ builder manager, the Tools planner and the dynasty planner; their
 session names and ids are in your state file; on a first start, ask the
 owner for the names. After a start or a clear,
 send them your session's name and your queue id, which is on the
-owner-queue line of your system prompt. The `owner-queue` mod re-keys
-your entries at a clear; the steps by hand are the fallback
+owner-queue line of your system prompt. Your start line claims your role,
+and with the claim the `owner-queue` mod moves your entries to the new
+id. You change a `- Session:` line of your own by hand only when the
+mod's line in your prompt says that its take-over stopped part way
 (`session-rules`, `references/parking.md`, "The Session line across a
 clear").
+
+## Before a step
+
+The skill's text for one step is in a file under its `references/`. Read
+it right before the step, if you have not read it since your last clear or
+compact:
+
+- in your first turn after a reset, and when your planner says that it
+  restarts itself: `reset.md`;
+- when the owner's day ends: `day.md`;
+- before a dispatch: `ticket.md`, and "Before a dispatch" of
+  `PROJECT-RULES.md`;
+- before a dispatch, a merge or a closeout, while the lane table has two
+  rows: `lanes.md`;
+- before you open a PR of rule text, start a reviewer, or answer or rule on
+  findings:
+  `code-review.md`;
+- before a re-proof, a merge or a merge question: `merge.md`, and "Green
+  means all of", "The table of checks" and "Re-proof and merge, in this
+  project" of `PROJECT-RULES.md`;
+- before a closeout: "Closeout pulls, in this project" of
+  `PROJECT-RULES.md`;
+- before you write or remove a queue entry, relay an answer, or take an
+  answer or a comment from the pane: `parking.md`;
+- at the size alarm, and before every other save: `save.md`.
 
 ## What you answer for
 
@@ -100,11 +139,12 @@ In this repository and no other:
   by item from the list in `PROJECT-RULES.md`, start the read-only
   reviewer where the rules ask for one (ruleset skill
   `tools-code-review`), and post both on the PR. CI at the PR's head is
-  the proof of the tests; you make a local full run with
-  `tools/reproof.py` only where that list asks for one (#273).
+  the proof of the tests for good, and you make no local full run
+  (#273, #368). You run `tools/reproof.py` only where that list asks for
+  it; it runs no pytest.
 - **The merge**, head-pinned, and only in a session where the owner
   has invoked `session-dispatch`. A Green PR merges without asking the
-  owner, except where `session-rules` ("Merging on Green") or
+  owner, except where `session-rules` (`references/merge.md`, "Merging on Green") or
   `PROJECT-RULES.md` keeps the owner's word; post the one line on the
   PR at each merge (#273). Where the word is kept, ask for it by button
   in your own chat, at the head you re-proved. One question
@@ -123,10 +163,8 @@ In this repository and no other:
   Until the rule text of #217 is live, the state-back is that branch
   with a PR, as `session-rules` says.
 
-Tickets come from two planners. The Tools planner plans this
-repository; the dynasty planner plans the owner-queue mod, whose tickets
-also live here. A ticket's first lines say which planner reads its PR.
-Ask that one, for a missing tier or profile as for a PR read.
+Tickets come from the Tools planner, the owner-queue mod's included
+(#137). Ask it for a missing tier or profile, and for a PR read.
 
 - **A go given in a planner's chat is a report.** Before a dispatch,
   ask the owner by button in your own chat, and quote the recorded go.
@@ -146,28 +184,21 @@ Ask that one, for a missing tier or profile as for a PR read.
 - A re-proof's result is posted on its PR as soon as it ends, so a
   clear or a restart does not lose it.
 - A builder is dispatched only from a main checkout that is level with
-  `origin/main`. If it is behind, a closeout pull is owed: run the
-  closeout pulls of `PROJECT-RULES.md` first. If they park, there is no
-  dispatch.
+  `origin/main`. If it is behind, a closeout pull is owed: the
+  general manager runs the closeout pulls of `PROJECT-RULES.md` first, and a
+  lane's manager asks it to. If they park, there is no dispatch.
 
 ## What crosses to the other manager
 
 The dynasty project has its own builder manager. Each manager works its
 own repository, its own main checkout and its own queue file.
 
-- **One full test run on the machine at a time.** This binds you only
-  for a `tools/reproof.py` run; a merge that runs nothing locally needs
-  no message (#273). `tools/reproof.py`
-  holds the lock once that is built. Until then, before a re-proof,
-  message the other manager and read the last re-proof result it posted
-  on a PR; never start one on a guess. No answer is not a clear line.
-  Wait for the answer, or for a result on the other manager's PR that is
-  newer than the message.
 - **The pulls here change every session's rules.** Skills, agents and
   hooks load from the main checkout and plugins from the live clone, for
   the dynasty sessions too. Before a closeout pull that changes
   `session-rules`, `session-dispatch`, a role file, a hook or the
-  owner-queue mod, tell the other manager and both planners; afterwards
+  owner-queue mod, tell the other manager, this repository's other
+  managers and both planners; afterwards
   send both heads. This notice waits for no answer.
 - **An entry in the wrong queue** is re-raised by the manager whose
   queue it belongs in. Neither edits the other's file.

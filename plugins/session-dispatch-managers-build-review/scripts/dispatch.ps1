@@ -49,6 +49,11 @@
        after step 5 and before the setup list, with its own process id; a
        worktree is live when a session row is in it or when that process
        still runs, so a second dispatch sees one that is still setting up.
+       A live heavy builder holds only while it is at work: a worktree
+       whose rows all say status idle holds nothing, whatever their state
+       is, and the printed line names the builder passed over. One row of
+       the worktree with any other status, a row with no status, and a
+       dispatch still in its setup hold it as before.
        Git deletes the mark with the worktree. A dispatch without -Heavy
        into a worktree where a heavy builder is live leaves its mark as it
        is. A dispatch without -Heavy is never held by a heavy builder.
@@ -572,6 +577,7 @@ foreach ($row in $liveRows) {
     }
 }
 $heavyLive = @()
+$heavyIdle = @()
 $markUnread = 0
 $starting = 0
 foreach ($entry in $tops.Values) {
@@ -582,7 +588,15 @@ foreach ($entry in $tops.Values) {
     if ($running -and $entry.Rows.Count -eq 0 -and (Get-Folder $entry.Root) -ieq $main) { $starting++ }
     if ($mark -and $mark.Heavy -and ($entry.Rows.Count -gt 0 -or $running)) {
         $who = if ($entry.Rows.Count -gt 0) { [string]$entry.Rows[0].name } else { $mark.Name }
-        $heavyLive += [pscustomobject]@{ Name = $who; Top = $entry.Top }
+        # A builder holds the slot only while it is at work: a worktree whose
+        # rows are all idle does not, whatever their state says. A row with no
+        # status or an unknown one, and a dispatch still in its setup, hold.
+        $atWork = $running -or @($entry.Rows | Where-Object { "$($_.status)" -ine 'idle' }).Count -gt 0
+        if ($atWork) {
+            $heavyLive += [pscustomobject]@{ Name = $who; Top = $entry.Top }
+        } else {
+            $heavyIdle += [pscustomobject]@{ Name = $who; Top = $entry.Top }
+        }
     }
 }
 $liveCount = $mine.Count + $starting
@@ -609,11 +623,18 @@ Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
 if ($Heavy) {
     if ($heavyLive.Count -gt 0) {
         Write-Output "heavy:     this dispatch is heavy (-Heavy); held by $($heavyLive[0].Name) in $($heavyLive[0].Top)"
+    } elseif ($heavyIdle.Count -gt 0) {
+        Write-Output "heavy:     this dispatch is heavy (-Heavy); no heavy builder of the $($roots.Count) project(s) read is at work"
     } else {
         Write-Output "heavy:     this dispatch is heavy (-Heavy); no live builder of the $($roots.Count) project(s) read is marked heavy"
     }
 } else {
     Write-Output 'heavy:     this dispatch is not heavy; only the floor can hold it'
+}
+if ($Heavy) {
+    foreach ($passed in $heavyIdle) {
+        Write-Output "heavy:     passed over: the builder $($passed.Name) ($($passed.Top)) is marked heavy and idle, so it holds no slot"
+    }
 }
 if ($markUnread -gt 0) {
     Write-Output "heavy:     $markUnread live builder(s) in a listed project had no readable .git file and count as not heavy"

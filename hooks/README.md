@@ -10,19 +10,17 @@ configured via `settings.json`) that belong to this central repo.
 (already Claude-Code-native — no format porting needed). A `PreToolUse` hook intercepting the Bash and PowerShell tools:
 `git push` is now **branch-aware** — blocked only when the target is
 `main`/`master`, feature-branch pushes are allowed (upstream blanket-blocks
-all push); `reset --hard`/`clean -f(d)`/`branch -D`/`checkout .`/`restore .`
-stay blanket-blocked, unchanged. No `jq` dependency (uses `sed`). See its
+all push); `reset --hard`/`clean -f(d)`/`checkout .`/`restore .`
+stay blanket-blocked, unchanged; a force branch delete (`branch -D`) passes
+only when the branch's pull request has merged. No `jq` dependency (bash's own matching, and `sed` for a long input). See its
 own README for the full adaptation rationale, the layered-defense caveat
-(only intercepts Claude Code's own Bash-tool git calls, not a direct
+(only intercepts Claude Code's own Bash- and PowerShell-tool git calls, not a direct
 terminal push or another machine), and install steps.
 
 ## `skill-catalog-health` — installed and active
 
 [`skill-catalog-health/`](skill-catalog-health/) is a `SessionStart` hook
-with two jobs: inject a compact routing index of every installed skill
-(surfacing router skills that are deliberately `disable-model-invocation:
-true` and would otherwise only get used if someone remembers `/ask-matt`
-exists), and flag any `~/.claude/skills/*` junction/symlink broken by a
+with one job: flag any `~/.claude/skills/*` junction/symlink broken by a
 renamed or moved source-repo folder — the exact failure mode that
 silently stranded every skill in this catalog for several weeks before
 this hook existed. See [ADR-0005](../docs/adr/0005-skill-routing-and-drift-detection.md)

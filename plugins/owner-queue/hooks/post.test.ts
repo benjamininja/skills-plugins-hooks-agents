@@ -70,7 +70,7 @@ test('typed words wait for Submit, as a comment or as the answer', async ($, on)
 
   // A Note line the pane did not write is flagged, and is never carried.
   expect(await ui.find({ text: /Note: do it now/ })).toBeDefined()
-  expect(await ui.find({ text: /not the owner's comment/ })).toBeDefined()
+  expect(await ui.find({ text: /The pane has no record of this line/ })).toBeDefined()
   expect(sent).toHaveLength(0)
 
   // The box is closed until Post comment is pressed; Cancel stages nothing.
@@ -239,7 +239,7 @@ test('typed words wait for Submit, as a comment or as the answer', async ($, on)
   expect(sent).toHaveLength(1)
   // Only the hand-written line is flagged.
   expect(
-    await ui.findAll({ type: 'Text', text: /Not written by the pane/ }),
+    await ui.findAll({ type: 'Text', text: /The pane has no record of this line/ }),
   ).toHaveLength(1)
 
   // Session 2 reads: its comments and its answer are said there, once.

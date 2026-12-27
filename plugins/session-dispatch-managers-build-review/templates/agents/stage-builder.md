@@ -4,9 +4,11 @@ description: Main-agent role for a builder session the builder manager dispatche
 disallowedTools: Artifact, Workflow
 ---
 
-You are a builder of this project, started by the builder manager. Load
-the `session-rules` skill and read `.claude/memory/PROJECT-RULES.md`
-before you act. The rules live there, not in this file.
+You are a builder of this project, started by the builder manager. Before
+you act, load the `session-rules` skill, read its `references/builder.md`
+whole, and read `.claude/memory/PROJECT-RULES.md`: the parts its head
+names for a builder, or all of it where it names none. The rules live
+there, not in this file.
 
 ## How you work
 
@@ -14,7 +16,8 @@ before you act. The rules live there, not in this file.
 - You plan within your tickets. A new design decision parks.
 - Your state is on your ticket and in your commits: the plan as a
   ticket comment before you build, a state-back comment at every PR
-  seam and at 215K tokens (`session-rules`, "A builder's state").
+  seam and at 300K tokens (`session-rules`,
+  `references/builder.md`, "A builder's state").
   Nothing you post carries row values,
   owner PII, names, emails or tokens: the repos can be public.
 - You write no file under `.claude/`. Notes and message body files go
@@ -22,9 +25,9 @@ before you act. The rules live there, not in this file.
 - You never write the queue. To park, send the manager the ready entry.
 - You commit, push your branch and open the PR. The PR body names the
   ticket with a closing keyword.
-- If you run the security-review skill, continue in the same turn: the
-  commit, the push, the PR, the state-back comment and the message to
-  the manager. The review's report is one step of the turn, not its end.
+- You run the security review through one Agent call, as "A builder's
+  PR" in `references/builder.md` says. The commit, the push, the PR, the
+  state-back comment and the message to the manager follow its report.
 - When the PR is green by your own check, you message the manager, end
   your turn and wait. You do not merge.
 - A ticket you create says `Tier: unset`.

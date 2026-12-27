@@ -105,8 +105,8 @@
       "known_local_edits": [
         {
           "file": "SKILL.md",
-          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution, setup-matt-pocock-skills section -> setup-project-memory orchestrator; disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
-          "local_sha": "10236e831c42b95fb6fd4cfe436e36c76b0477bc"
+          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution, setup-matt-pocock-skills section -> setup-project-memory orchestrator; pointers to skills that are not in this catalog are taken out (#53), and writing-for-agents is named writing-great-skills until #51; disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
+          "local_sha": "67fb8c84a3d618d6e3e5e4365b24f24ac50a4e33"
         }
       ]
     },
@@ -305,49 +305,6 @@
       ]
     },
     {
-      "name": "powerbi-report-authoring",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-authoring",
-      "local_path": "skills/powerbi-report-authoring"
-    },
-    {
-      "name": "powerbi-report-design",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-design",
-      "local_path": "skills/powerbi-report-design"
-    },
-    {
-      "name": "powerbi-report-management",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-management",
-      "local_path": "skills/powerbi-report-management",
-      "known_local_edits": [
-        {
-          "file": "SKILL.md",
-          "reason": "../../common/ -> ../_powerbi-authoring-common/ link rewrites (common/ relocation into skills/)",
-          "local_sha": "6a972c38d088f8928fc916c802916df45c1c881d"
-        }
-      ]
-    },
-    {
-      "name": "powerbi-report-planning",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "7ff8a26",
-      "pinned_commit": "7ff8a26d60406d6d00200cfb1065937815680c30",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-planning",
-      "local_path": "skills/powerbi-report-planning"
-    },
-    {
       "name": "powerbi-authoring-common",
       "repo": "microsoft/skills-for-fabric",
       "branch": "main",
@@ -355,7 +312,7 @@
       "pinned_commit": "2b3530e8be2b89d0bbfe50833f24fd36b79d6397",
       "source_path": "plugins/powerbi-authoring/common",
       "local_path": "skills/_powerbi-authoring-common",
-      "_comment": "Shared reference docs (COMMON-CLI.md, COMMON-CORE.md, ITEM-DEFINITIONS-CORE.md) linked by the powerbi-authoring skills above via relative paths. Nested inside skills/ (not repo root) for shorter relative paths; not itself a skill (no SKILL.md, never symlinked/junctioned on its own)."
+      "_comment": "Shared reference docs (COMMON-CLI.md, COMMON-CORE.md, ITEM-DEFINITIONS-CORE.md) linked by the semantic-model-authoring skill above via relative paths. Nested inside skills/ (not repo root) for shorter relative paths; not itself a skill (no SKILL.md, never symlinked/junctioned on its own)."
     },
     {
       "name": "ponytail",

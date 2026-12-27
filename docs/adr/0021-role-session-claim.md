@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443
 
 ## Context
 
@@ -67,6 +67,165 @@ failed re-key was a toast the session never read).
 - A role session is tracked from its start line in the desktop app, with no
   new step for the owner.
 - The match is loose by design: any first prompt of the start line's shape
-  claims the role. A message that only quotes a start line does not.
+  claims the role, a quoted start line at its very beginning too. A message
+  that quotes one further on does not.
 - A cleared session restarts only when the owner types its start line. A
   restart by the mod is a ticket of its own, with the routes that are left.
+
+## Revision 1 (2026-12-24): how the session is told
+
+Ticket: tools #439, mod 0.15.0. Where this section differs from the text
+above, this section is current.
+
+**What changes.** The text above says that a take-over that stops part
+way, and a lost role, are said "in the session's prompt", and the mod put
+the role line there too. A live session keeps the composed prompt of its
+first render, which it stored before the claim, so a session that claimed
+by its start line was never told that it holds the role.
+
+- **The session is told by `additionalContext`.** The role line, the
+  stopped take-over, the records left alone and the lost role are handed
+  over from the mod's `classic.UserPromptSubmit` hook, the route Bring to
+  chat uses, beside the prompt. The composed prompt keeps only the
+  session's own id. After a `/clear` that keeps the process, the new id's
+  claim runs first, at that prompt.
+- **A line goes when its text differs from what that session id was last
+  sent:** once per change. A new id has been sent nothing. A compaction
+  empties the list, so the lines that are true go again with the next
+  prompt.
+- **A line that stops being true is taken back, once.** A line handed over
+  with a prompt stays in the conversation, and three of the four ask the
+  session to do something. When a `stopped`, `unbranched` or `lost` line
+  was sent and is no longer true, a later prompt carries one line saying
+  that the earlier one no longer holds (the planner's ruling on #439). The
+  role line has none. A changed text of a fact still true is sent and takes
+  nothing back.
+- **Only a claim that finished ends a fact,** and only a fact about the
+  role it claimed (its kind and, for a line that names one, its branch).
+  A claim that could not read every session record whole, or stopped part
+  way, or was of another role, leaves the line as it was sent. A compaction
+  empties the list, so a fact that ended just before it is not taken back.
+- **A session opened again after another session claimed its role** finds
+  its own record `ended`. It is told so with its next prompt, once, as a
+  running session is; no claim, take-over or end mark changes, and it does
+  not take the role back by itself (the planner's ruling on #439, F10 of
+  PR #440).
+- **A start line that another session sends** (a manager's planner at a
+  reset, #427) does not claim live yet, so it is not told either; that is
+  #443. The decision above still names it as a way in.
+
+## Revision 2 (2026-12-24): where a start line is read
+
+Ticket: tools #443, mod 0.16.0. Where this section differs from the text
+above, this section is current. It answers the open item at the end of
+Revision 1 with a build; that a sent start line now claims in a live
+session is not yet seen, and is checked at the next reset by a planner
+(#443).
+
+*Revision 3 replaces this section's reads at four events, its recorder and
+its pending live check; the rest of the section stands.*
+
+**What changes.** The decision above reads the first prompt at
+`prompt.submit`. The engine's type file says that event is raised for
+another session's message (origin `peer`), yet a session whose **first**
+prompt was a start line that its planner sent, at a reset (#427), held no
+role in the mod: no record, no role line, no re-keyed queue entries, in
+two live resets (mod 0.14.0 and 0.15.0). The same text typed in the same
+chat claimed at once. The mod was loaded, and the start-line reader gave
+the right kind and branch for the text as the transcript's row held it.
+Which event or text the mod missed was not known then; Revision 3 says
+what was found.
+
+- **The first prompt's text is read at every event that carries it:**
+  `session.receive` (a delivery, before it is queued), `prompt.submit`,
+  the settings event `classic.UserPromptSubmit`, and `turn.start`.
+  Whichever comes first claims. The reads run one after the other, so a
+  later one never runs ahead of a claim still in flight, and returns at
+  once after it. A claim that one event made is not made again by another.
+- **`prompt.submit` keeps its rule:** any first prompt of a session with no
+  role is read there, and an agent role claims at it. **The other three
+  read a start line only**, so another first prompt, or a slash command
+  that reaches the settings event, does not use up the first prompt there.
+- **What a claim, a take-over and a take-back do is unchanged,** and so are
+  the lines the session is told (Revision 1). A claim made at
+  `classic.UserPromptSubmit` or before it tells the session in the turn the
+  message opens; one made at `turn.start` tells it with the next prompt.
+- **A recorder, for the live run.** Until the order of events a live
+  session raises for such a message is known, mod 0.16.0 writes, once per
+  session, `events/<id>.json` in its own data folder (gitignored): each
+  event the first prompt raised, in order, its time, its origin kind and
+  whether its text reads as a start line. **No text of a prompt is
+  recorded.** The recorder is a measuring tool: it leaves again in the
+  next PR, which also sets the test of the order to the one seen.
+- **What was seen live** is on tools #443 and is written here when the
+  recorder leaves. *Pending the live reset.*
+
+## Revision 3 (2026-12-26): one place to read, who may claim by a sent line, the app's blocks
+
+Ticket: tools #443, part two, mod 0.20.0. Where this section differs from
+the text above, this section is current. It replaces from Revision 2 the
+reads at four events, the recorder and the pending live check.
+
+**What was seen live.**
+
+- **The event was never the fault; the text was.** The engine hands the
+  mod a message from another session inside the `cross-session-message` tag
+  alone. The heading "Another Claude session sent a message:" is added only
+  when the transcript's row is written. The start-line reader matched the
+  heading first, so it found no start line in the tag alone. Mod 0.18.0
+  made the heading and the tag each optional (PR #470).
+- **The order of events** was recorded by the mod's recorder (0.16.0 and
+  0.17.0) over 94 sessions, with no text of a prompt kept. In all 94 the
+  first turn raised `prompt.submit` with the first text, before
+  `classic.UserPromptSubmit` and `turn.start`. Five sessions got a message
+  from another session at `session.receive`, and `prompt.submit` came next
+  in all five. A manager reset by its planner raises, in order:
+  `classic.SessionStart` (startup), `session.receive`, `prompt.submit`,
+  `classic.UserPromptSubmit`, `turn.start`.
+- **The live check passed on 2026-12-26,** on mod 0.19.0, which holds the
+  fix of 0.18.0: the process of a manager its planner reset had started after
+  the pull. The start line the planner sent gave the manager its record,
+  with the role and its state branch, within five seconds, and the events came
+  in the order above. The re-keying of queue entries was not shown, since
+  that manager had no open entry.
+- **A normal reset finds the role free.** At the planner's reset of
+  2026-12-25 the old session's record stood as `closed`, with its last
+  heartbeat 48 seconds before the start line came.
+
+**One place to read.** The claim is read at `prompt.submit` alone, as before
+Revision 2. The reads at `session.receive`, `classic.UserPromptSubmit` and
+`turn.start` leave, with the chain that ordered them, and so does the
+recorder (its events folder and its line in the plugin's `.gitignore`). What
+those hooks do besides stays: the role lines the session is told at
+`classic.UserPromptSubmit`, the card names, the claim again after a clear,
+and the record's turn times. The cost: if a later engine stops raising
+`prompt.submit` for a first message, no start line claims until the mod is
+changed; `/owner role` still does.
+
+**Who may claim by a sent line (F11, the owner's decision on #443, comment
+8067226317).** A start line whose origin kind at `prompt.submit` is `peer`
+claims only when the role is free: no record of the same kind, project and
+state branch runs by `seenOf` (`busy` or `idle`). A record that is
+undefined (`cleared`, `ended`), `closed` or `stopped` is free. When the claim
+is refused, no record is written and no queue entry, store record or start
+line moves. The mod says so in one line, with the chat's next prompt and as a
+toast, and the line names the `/owner role <kind> <state branch>` command
+that takes the role. A typed start line, an agent role and `/owner role` are
+not asked and work as before, so a running holder can still be taken over
+by the owner's own word. A refused start line uses up the first prompt, as
+any other first prompt does: a later message does not claim. A role whose
+session records cannot be read whole is not known to be free: the mod reads
+them again up to three times over a short wait, and if they are still not
+whole it refuses the sent line, with a line of its own that says the records
+could not be read. A session that holds a role with no state branch is not
+given a running holder's branch by a sent line, and the line says it keeps its
+own role. The refusal is said once, to the session it was made for.
+
+**The app's own blocks.** The app puts blocks of its own in front of a first
+prompt: the note on linked sessions (`system-reminder`) and the view note
+(`artifact-view-context`). Five starts typed after 0.16.0 began with one,
+and none read as a start line. The reader now takes off one or more such
+leading blocks, each from its opening tag to its closing tag with only white
+space between, and then the peer frame as it was. A start line after any
+other words claims nothing, and neither does one inside a block, or behind a
+block that is not closed.

@@ -157,8 +157,8 @@ Sessions are transient, so a finding left in chat is lost.
   evidence, not scope. Start it with "Consultant finding (evidence only;
   scope is the planner's call)."
 - **No fitting ticket:** open a one-off issue. Its title starts with
-  `[consultant]` and its body with `Tier: unset`. Give it no tier label and
-  no milestone. The planner sets the tier, the milestone and the wayfinder
+  `[consultant]` and its body with `Tier: unset`. Give it the `tier:unset`
+  label alone. The planner sets the tier, the milestone and the wayfinder
   link, or closes it as recorded.
 - **Always tell the planner.** After posting, send the link to the
   project's planner as well as the requester, so a builder's request never
