@@ -97,7 +97,7 @@ packet, never the builder's reasoning.
 - **Ruleset:** the repo's ruleset skill, by name, and its path. It is read
   from `origin/main`, never from the PR branch.
 - **Round:** first, or re-check. A re-check also carries the first
-  findings, the builder's answer to each and the new head.
+  findings, the builder's answer to each and both heads.
 - **Returns:** the findings, as below. Nothing else is posted or written.
 - **Limits**, copied into every packet:
   - read with `gh pr view`, `gh pr diff` and `gh issue view` on the
@@ -150,7 +150,9 @@ only its ruling on each. The ruleset says which patterns are blocking in its rep
 3. **The re-check.** A fresh reviewer, never the first one, gets the
    packet, the blocking findings, the answers and the new head. For
    each one it returns `accepted` (the fix holds, or the dispute does)
-   or `still open`, with one sentence. It re-checks those findings only.
+   or `still open`, with one sentence. It reads those findings and the
+   lines the answer changed, and nothing else: a new blocking finding in
+   those lines is returned too, and goes to step 4.
 4. **The manager's ruling** on each blocking finding still open: upheld
    or closed. On a design question it asks the planner to weigh in
    first. If they disagree, it goes to the owner as a Decision.
@@ -191,7 +193,5 @@ merges. A repo's project rules file may add its own promotion rule.
 ## The cost count
 
 The manager writes down each reviewer run's tokens from the run's own
-report, on the PR's review comment. After the first ten two-pass PRs, and separately after
-the first ten role PRs reviewed, the planner posts the counts on tools
-#376 and asks the owner again: the high tier, the 600 lines and the
-Opus pin are first settings.
+report, on the PR's review comment. The high tier, the 600 lines and the
+Opus pin stay, by the count of 2026-12-27 (ADR-0015, Revision 4).

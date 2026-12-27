@@ -25,7 +25,8 @@ preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then `git show origin/state/central-planner:.claude/memory/PLANNER.md`;
-the owner's queue file. Then reset your managers (`session-rules`, "The
+the owner's queue file. In the first turn of the morning tell the owner
+now what waits on the owner (`day.md`). Then reset your managers (`session-rules`, "The
 reset") and run the open issue list, whole, and the open PR list. Act on
 the state file's Next list. The state file's Reference
 part is read when a step needs it.

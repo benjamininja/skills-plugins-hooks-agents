@@ -174,7 +174,8 @@ Tickets come from the Tools planner, the owner-queue mod's included
 ## One line, one at a time
 
 - One merge at a time. A Green holds while the PR's head is unchanged
-  and its merge state is `CLEAN`; a merge of another PR does not make
+  and its merge state is `CLEAN`, or `BLOCKED` for the missing `re-proof`
+  mark alone (`references/merge.md`); a merge of another PR does not make
   it stale (#273).
 - Two PRs that meet in one file, by a conflict or not: the second to
   merge takes a merge of `main`, CI runs on the new head, and the merge

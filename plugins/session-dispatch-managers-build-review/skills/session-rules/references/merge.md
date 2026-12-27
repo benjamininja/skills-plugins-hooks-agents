@@ -76,6 +76,25 @@ carry, and what a later scheduled run would publish differently.
   "Never").
 - What needs no go or no word by the rules above still needs none.
 
+## The mark `re-proof`
+
+Only in a project whose ruleset asks for the check `re-proof` (tools #191).
+It is a commit status. The builders' App may not write one, so GitHub refuses
+that login a merge until a manager has set the mark.
+
+1. **Green, before the mark:** every other required check has passed, the PR
+   has no conflict, and the merge state is `BLOCKED` for the missing mark
+   alone.
+2. **Set last:** after the re-proof, the review, and the owner's word where
+   one is needed, right before the merge, on the head that was re-proved:
+   `gh api repos/<owner>/<repo>/statuses/<head sha> -f state=success -f context=re-proof -f description="Re-proved by the manager"`
+3. **Then the merge state is read again** (`UNKNOWN` is read once more after
+   a few seconds). `CLEAN`: merge. Anything else: the mark was not all that
+   was missing. Set it to `state=failure` by the same call, and stop.
+
+A new commit has no mark, and the steps start again. Only the session that
+merges sets it: no builder, no workflow, and nobody ahead of time.
+
 ## After the merge
 
 A merged PR leaves nothing loose (tools #366). Its title names its

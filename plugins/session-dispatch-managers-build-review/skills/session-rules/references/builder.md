@@ -18,9 +18,10 @@ writes no file under `.claude/`.
   then posts one comment on its ticket: what is done, what is next, what
   is open. The `context-alarm` hook of this plugin tells it the size.
 - **After its save at 300K it ends, and a fresh builder goes on** (the
-  owner, tools #405). Then, or when the owner ends the day, it tells its
-  manager and ends its turn. The manager starts a fresh builder on the
-  same branch, on the same go.
+  owner, tools #405). Then, or when its manager says at the end of the day
+  that it saves now, it tells its manager and ends its turn. The manager
+  starts a fresh builder on the same branch, on the same go: at once, or
+  after the end of a day in the morning.
 - A fresh builder reads its ticket's comments and its branch's log first.
   That is enough to resume. A builder that the app has compacted reads
   the same, then saves and ends.
@@ -51,6 +52,25 @@ comment and messages the manager.
 - In the one round of a code review the builder answers each blocking
   finding once (fixed at a commit, or disputed with a reason), in the form
   of `references/code-review.md`, "The round, once", step 2.
+
+## When GitHub refuses the login
+
+In a project whose `dispatch.json` has `builderToken`, a builder acts on
+GitHub as the owner's App for builders, with a token that is renewed while it
+works (tools #191).
+
+- **The token is dead** when `gh` answers HTTP 401, or `git` says `Invalid
+  username or token`. The builder makes no second try and runs no `gh auth`
+  command, and it neither reads nor changes the folder that `GH_CONFIG_DIR`
+  names. It tells its manager in one line and goes on with what needs no
+  GitHub. After the manager's word it makes the call once more.
+- **HTTP 403, `Resource not accessible by integration`,** is a denied call
+  (`SKILL.md`, "A denied call").
+- **A workflow file** (`.github/workflows/`) can't be pushed with that login.
+  The builder commits the change, does not push, and tells its manager, which
+  reads the commit and pushes the branch. Later pushes that leave the file
+  alone are the builder's again. Any push that GitHub refuses because of a
+  workflow file goes the same way.
 
 ## Command forms a builder's mode lets through
 
