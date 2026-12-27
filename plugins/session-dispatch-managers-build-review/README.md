@@ -64,8 +64,15 @@ the example settings files deny it.
    "Never" lines, its stages.
 4. Write the builders' and the managers' settings files, starting from
    the two `*.settings.example.json` files. Add the project's proof
-   commands to the builders' allow list. The managers' file needs an
-   allow rule for the script; the example has one. The builders'
+   commands to the builders' allow list. A desktop session does not load
+   the managers' file (tools #228, the trial), so its deny rules apply
+   only where the owner pastes them by hand into the project's local
+   settings file, `.claude/settings.local.json`; its allow rules count
+   only in a terminal start with the file named. A new manager session
+   shows that a deny rule applies by one harmless call that is refused,
+   such as `gh run rerun --help`, where `Bash(gh run rerun*)` stands.
+   The managers' file needs an allow rule for the script; the example
+   has one. The builders'
    example's `Stop` entry needs the `builder-stop-check` hook linked
    first, as `hooks/builder-stop-check/README.md` says; a project
    without the hook leaves the entry out.
@@ -78,7 +85,8 @@ the example settings files deny it.
    ticket and its commits.
 6. Keep deny rules for every settings file, for `.claude/dispatch.json`,
    for the profiles file and for the list of projects in both files, so
-   no session can change its own fence.
+   no session can change its own fence. For a manager's deny rules the
+   place that applies is the project's local settings file (step 4).
 7. Optional: write a profiles file and any base settings file it names,
    starting from `templates/builder-profiles.example.json` and
    `templates/research.settings.example.json`, and name the profiles
@@ -531,7 +539,10 @@ named with `--branch`.
 The script's own git calls are not seen by the git-guardrails hook,
 which judges tool calls only. The script is the guard, which is why it
 is one reviewed file under one allow rule that names the script, with a
-wildcard only for its arguments, in the managers' settings file. The full rules are in
+wildcard only for its arguments, in the managers' settings file. That
+file applies only in a terminal start with it named; in the desktop app
+the manager's deny rules stand in the project's local settings file and
+its "Never" lines hold also where no rule does. The full rules are in
 `skills/session-dispatch/references/dispatch.md`, "The closeout
 script", and the decision in ADR-0020 of the tools repository.
 
