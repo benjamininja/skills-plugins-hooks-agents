@@ -32,37 +32,38 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 13:00 UTC, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh
-start. Not prepared; idle until a ticket of the lane is Ready. Compacts since the last clear: 0.
+2026-12-27, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh start, right after
+the dispatch for #533. Not prepared; at work. Compacts since the last clear: 0.
 Not checked: which columns the view By result shows, since no script can read them.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-No subagent, no builder and no run of this session is left.
 
 ### Next
 
-1. **#528** (low, briefed by the planner on 2026-12-27, card in Backlog): the untrue sentences in the
-   READMEs and two lines of `docs/work-standard.md`. It waits for the merge of #54, which follows #53,
-   both the general lane's. When its card is Ready: the go, then the dispatch.
-2. **#533** (`tier:unset`): the update of the baseball guide, after #185 and #528, for SpunkyLlama
-   only (Ben, in its body). It waits for the planner's tier and brief.
+1. **#533** (medium): the builder is at work ("In flight"). When it reports its PR green: the planner's
+   read against `main`, the re-proof, and the merge. A merge waits for `main`'s green run and one line
+   to the other two managers, before and after.
+2. **#528** (low, briefed, card in Backlog): the untrue sentences in the READMEs and two lines of
+   `docs/work-standard.md`. It waits for the merge of #54, the general lane's. When its card is Ready:
+   the dispatch. After its merge: read the baseball guide against its changes once, since #533 went first.
 3. **At a start:** the work check on tools, in two steps: save the output of `tools/board.py items
    benjamininja 4 --limit 400` to a file, then `tools/work_check.py
    benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On the morning of 2026-12-27 it
-   was clean but for #527 and #528, not sorted yet, and the empty map #472.
+   was clean but for #527 and #528, not sorted then, and the empty map #472.
 
 ### Waiting
 
 - On Ben: nothing.
-- On the Tools planner: #533, and the two points in issues/487 issuecomment-8100475141 (the
-  map #472, the card of #401).
-- On the general manager: #53 and #54; and the next branch sweep on origin, for
+- On the Tools planner: the two points in issues/487 issuecomment-8100475141 (the map #472, the card
+  of #401).
+- On the general manager: #54; and the next branch sweep on origin, for
   `worktree-t382-baseball-guide`, merged.
-- On the owner-queue manager: #185, for #533.
 
 ### In flight
 
-- Nothing.
+- **`t533-baseball-guide`,** #533, session 0dcffe4e-f360-4df8-b3ca-122d859174d0: medium, no profile,
+  dispatched 2026-12-27 from `f5839d4` on Ben's go (issues/533 issuecomment-8120985036), branch
+  `worktree-t533-baseball-guide`. No PR yet.
 
 ### Peers
 
@@ -120,6 +121,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   (issues/487 issuecomment-8120193513).
 - 2026-12-27, Ben by button here: the handoff guide stays for SpunkyLlama only, and is updated once,
   after #185 merges (#533, its body).
+- 2026-12-27, Ben, typed here: "go ahead with the handoff guide now", so #533 goes before #528
+  (issues/533 issuecomment-8120985036).
 
 ## Reference
 
