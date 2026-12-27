@@ -88,4 +88,4 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **builder-stop-check** | A `Stop` hook for builder sessions only: it refuses a builder's stop once when the branch holds work that is not on GitHub (a commit not pushed, or no PR), and the second stop always passes. |
 | **git-guardrails** | A Claude-Code-native `PreToolUse` hook adapted from [mattpocock/skills](https://github.com/mattpocock/skills)' [`skills/misc/git-guardrails-claude-code`](https://github.com/mattpocock/skills/tree/main/skills/misc/git-gu… |
 | **root-memory-propagation** | A `PostToolUse` hook + companion subagent pair. |
-| **skill-catalog-health** | A `SessionStart` hook with two jobs, both driven by the same scan of `~/.claude/skills/` (see [ADR-0005](docs/adr/0005-skill-routing-and-drift-detection.md) for the full reasoning): |
+| **skill-catalog-health** | A `SessionStart` hook with one job, **drift detection** (see [ADR-0005](docs/adr/0005-skill-routing-and-drift-detection.md) for the full reasoning): it flags any `~/.claude/skills/*` junction/symlink whose target no lon… |
