@@ -2,7 +2,7 @@ name: vendor-check
 
 # Weekly look at upstream for every vendored skill. Read-only against this
 # repo: it never applies an update. When upstream has moved it opens (or
-# updates) one issue; applying is a deliberate step in a Claude Code session,
+# updates) one issue, for an update or for an entry removed upstream; applying is a deliberate step in a Claude Code session,
 # which then runs the vendor-sync-reapply and skill-safety-auditor agents
 # (see CLAUDE.md, "Agents — when to run").
 
@@ -28,20 +28,30 @@ jobs:
         with:
           python-version: "3.15"
       - name: Check upstream
+        # shell: bash turns pipefail on, so a crash of the check fails the run
+        # and the next step never reads a cut-short check.txt.
+        shell: bash
         run: python tools/update_vendor_skills.py --no-drift | tee check.txt
       - name: Open, update or close the tracking issue
         run: |
           existing=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
-          if grep -q "UPDATE available" check.txt; then
+          if grep -qE "UPDATE available|REMOVED upstream:" check.txt; then
             {
               echo "The weekly check found upstream changes for vendored skills."
               echo
-              echo "To apply: in a Claude Code session, run \`python tools/update_vendor_skills.py --apply <name>\` per skill,"
-              echo "then the \`vendor-sync-reapply\` agent for any \"Reapply ritual\" notice and the \`skill-safety-auditor\` agent"
-              echo "before committing (see CLAUDE.md, \"Agents — when to run\")."
-              echo
+              if grep -q "UPDATE available" check.txt; then
+                echo "To apply an update: in a Claude Code session, run \`python tools/update_vendor_skills.py --apply <name>\` per skill,"
+                echo "then the \`vendor-sync-reapply\` agent for any \"Reapply ritual\" notice and the \`skill-safety-auditor\` agent"
+                echo "before committing (see CLAUDE.md, \"Agents — when to run\")."
+                echo
+              fi
+              if grep -q "REMOVED upstream:" check.txt; then
+                echo "A row marked REMOVED upstream cannot be applied (\`--apply\` refuses it): upstream no longer has that path."
+                echo "Drop the entry, or point it to its new home."
+                echo
+              fi
               echo '```'
-              grep -E "UPDATE available|^skill|^-+$|^==" check.txt
+              grep -E "UPDATE available|REMOVED upstream:|^skill|^-+$|^==" check.txt
               echo '```'
               echo
               echo "_Updated by the vendor-check workflow, run ${GITHUB_RUN_ID}._"
@@ -51,6 +61,9 @@ jobs:
             else
               gh issue create --title "$ISSUE_TITLE" --body-file body.md
             fi
+          elif grep -q "error: HTTP" check.txt; then
+            # An entry could not be checked: that is not "up to date", so an open issue stays open.
+            echo "A row of the check has an HTTP error; the issue is left as it is."
           elif [ -n "$existing" ]; then
             gh issue close "$existing" --comment "Weekly check: everything is up to date."
           fi
