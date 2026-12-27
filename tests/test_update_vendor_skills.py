@@ -323,6 +323,28 @@ def test_apply_stops_on_item_of_another_type(world, monkeypatch, kind, level):
     assert_untouched(world, area)
 
 
+@pytest.mark.parametrize("url", [None, "missing"])
+@pytest.mark.parametrize("level", ["top", "nested"])
+def test_apply_stops_on_a_file_with_no_download_address(world, monkeypatch, url, level):
+    prepare_update(world)
+    area = stage_in(world, monkeypatch)
+    odd = {"type": "file", "name": "odd", "path": f"{SKILL_PATH}/odd"}
+    if url is None:
+        odd["download_url"] = None
+    good = file_item("skills/s/SKILL.md", "u:skill")
+    if level == "top":
+        world.contents[SKILL_PATH] = [good, odd]
+    else:
+        world.contents[SKILL_PATH] = [
+            good, {"type": "dir", "name": "sub", "path": SUB_PATH}]
+        world.contents[SUB_PATH] = [odd]
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update("s")
+    assert exc.value.code not in (0, None)
+    assert "'odd'" in str(exc.value.code)
+    assert_untouched(world, area)
+
+
 def test_download_tree_stops_on_a_path_outside_the_root(world, tmp_path):
     world.contents[SKILL_PATH] = [file_item("skills/s/SKILL.md", "u:skill")]
     world.blobs["u:skill"] = b"new"

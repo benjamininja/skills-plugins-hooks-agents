@@ -354,6 +354,9 @@ def check_tree_item(item: dict, dest: Path, root: Path) -> Path:
         sys.exit(f"upstream item {name!r} at {item.get('path')!r} has type "
                  f"{item.get('type')!r}, not file or dir: stopping; "
                  "nothing was applied.")
+    if item["type"] == "file" and not item.get("download_url"):
+        sys.exit(f"upstream file {name!r} at {item.get('path')!r} has no "
+                 "download address: stopping; nothing was applied.")
     target = dest / name
     if not target.resolve().is_relative_to(root.resolve()):
         sys.exit(f"upstream item {name!r} would be written outside the "
