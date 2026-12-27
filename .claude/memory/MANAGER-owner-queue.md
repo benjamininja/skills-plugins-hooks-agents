@@ -48,10 +48,10 @@ the skill's `SKILL.md` was read this morning.
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** (low: names only, no entry ids) is built and saved at `585e6e3`; the security review
-   and the PR are left. It waits for Ben's answer in the queue ("Waiting"). Then a fresh
-   builder on the same branch, on the same go: the review as Ben answers, the plugin test once
-   more, the PR. After its green report: the re-proof, the code review, Ben's merge word.
+1. **#185** (low: names only, no entry ids) is built and pushed at `585e6e3`; the security review
+   and the PR are left, and a fresh builder does both ("In flight"). After its green report: the
+   re-proof, the code review, Ben's merge word. If its review agent is refused again, that goes
+   back to Ben.
 2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
    closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
    setting to paste. Ben chooses the names; #185's body has the form.
@@ -64,23 +64,20 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### Waiting
 
-- On Ben: one Decision, "#185: how the security review of the project names reads the change",
-  `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. Sent to the general manager on the morning of
-  2026-12-27 for the queue file; look there that it has arrived. The text is in issues/185
-  issuecomment-8100382677.
+- Nothing on Ben. His answer on #185's security review is recorded (issues/185
+  issuecomment-8120563337); the general manager was asked to remove the entry.
 - No merge here before `main` is green on its newest commit.
 - On the planner, holding nothing: a tier and a place for #527 (this manager's advice: before
   #344).
 
 ### In flight
 
-- **`t185-queue-names`**, #185, tier low, no profile, the second builder on that branch, from
-  `7a2427e`: session 4604775b-9beb-4cc7-9150-cec9a403a782 (short id 4604775b), branch
-  `worktree-t185-queue-names`. The first (3c67a1cc) is stopped: `claude rm` for both at the
-  closeout. **Head `585e6e3`:** 389 of 389 by the builder's own run; the manager's run was at
-  `4b6702c`. Parked on a refused call of its review agent. **Ben let this
-  manager run the plugin test and send the failing lines, for #185 only:** a clean export of
-  the pushed branch, then the output without its `(pass)` lines.
+- **`t185-queue-names`**, #185, tier low, no profile, the third builder on that branch, from
+  `585e6e3`, dispatched 2026-12-27: session abe29a75-4334-43dd-84c0-a873c314ab1e (short id
+  abe29a75), branch `worktree-t185-queue-names`. The earlier two (3c67a1cc, 4604775b) have
+  ended: `claude rm` for all three at the closeout. The manager's plugin test at `585e6e3`: 389
+  of 389. **Ben let this manager run the plugin test and send the failing lines, for #185
+  only:** a clean export of the pushed branch, then the output without its `(pass)` lines.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched four tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519) and #185. Nothing went wrong with the
@@ -124,6 +121,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-27, Ben by button here: a new builder does #185's security review, with the plain form
+  of the read (issues/185 issuecomment-8120563337).
 - 2026-12-26, Ben by button here: the manager runs the plugin test for #185's builder and
   passes on the failing lines (issues/185 issuecomment-8100252155).
 - 2026-12-26, Ben by button here: PR #519 merged at `712bd5a` as `9bc0745` (pull/519
