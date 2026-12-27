@@ -10,15 +10,15 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 15:12 UTC, before a clear.
+Last state-back: 2026-12-27, 15:13 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 15:12 UTC, by session 0139c106-29ae-499a-b073-1e318ed7a8ec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+2026-12-27, 15:13 UTC, by session 0139c106-29ae-499a-b073-1e318ed7a8ec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 **Prepared,** at the 300K alarm. This planner reset the general manager at 15:12 UTC, after its prep at `766939e`; Ben has cleared and started the owner-queue manager himself, and the docs manager is at work. Compacts since the last clear: 0. Ben types the two lines (item 4 says why).
-Sizes: this block 89 lines / 9,073 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
+Sizes: this block 89 lines / 8,875 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
 
 ### Next
 
@@ -31,8 +31,8 @@ Sizes: this block 89 lines / 9,073 bytes (budget 300 / 18,000). Not a day's end,
      (pull/529 issuecomment-8121844823). The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
 2. **#191, step 4, the rule text.** The plan of the text, place by place, and the one point Ben chooses first (who pushes a workflow file; the recommendation is the manager) are in issues/191 issuecomment-8123444462.
    Ask him by button, then write the planner's own PR from a fresh branch. It takes along the four README sentences of #528 and the advisories of PR #544 and PR #546, all listed there. F7 of PR #544 is Ben's product choice.
-3. **#233, the managers' rules:** Ben asked for a critical pass before he chooses. The first half, the evidence from this machine, is posted (issues/233 issuecomment-8123444491): no real breach in 549 sessions. The second half is the research on
-   other tools' documentation (Waiting, below): check the sources it leans on, post it there, then ask Ben again. One detail is in local memory only (`managers-rules-233-private-note`).
+3. **#233, the managers' rules:** Ben asked for a critical pass before he chooses. Both halves are posted: this machine (issues/233 issuecomment-8123444491, no real breach in 549 sessions) and
+   other tools with independent sources (issuecomment-8123507005, a subagent's report). Open the sources the recommendation leans on, then ask Ben again. One detail is in local memory only (`managers-rules-233-private-note`).
 4. **#548, the pane's try** (for #426, Ben's button "Try the pane"): nothing blocks it. The design, the test mod and what a pass and a fail look like stand in its body. It needs two throwaway chats
    that this planner starts itself, so that it can clear one. All pass: a ticket for the pane in the owner-queue lane. One fails: the one small session. Until then Ben types a planner's two lines.
 5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready, after #358. **#550,** the waiting line, is designed and `held` until then.
@@ -59,7 +59,7 @@ Sizes: this block 89 lines / 9,073 bytes (budget 300 / 18,000). Not a day's end,
 - **On the general manager:** PR #529; the builder of #209; drafts on Ben's word (issues/401 issuecomment-8123445984): #191 step 5 now, and the try by hand of #201 after the planner's read of it.
 - **On the docs manager:** #55, then #52, both in Ready. **On the owner-queue manager:** #226, in Ready on Ben's go.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359).
-- **Running in the background of this chat:** one read-only research agent for #233, on how other coding tools and independent sources place such rules. Its report comes into this chat, also after a clear. If it never comes, start it again from item 3.
+- **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
 
