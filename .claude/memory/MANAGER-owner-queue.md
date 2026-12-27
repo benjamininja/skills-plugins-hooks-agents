@@ -34,20 +34,15 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:36 UTC, by session 2b5c1d3c-7884-46b5-a63f-2a099aee88a1, named
-**tools-owner-queue-manager**. **Prepared** for the morning's reset, past the 300K alarm, at
-Ben's soft end of day (issues/427 issuecomment-8100272320): no new builder, work in hand
-finishes. No background command and no subagent runs. The builder has saved and is idle ("In flight").
-Compacts since the last clear: 0. The session stands in its state worktree.
-**`session-dispatch`:** Ben typed it in this session on 2026-12-26.
-**Role in the mod:** held, by the start line Ben pasted.
-**Accuracy pass:** made at this save, with `state_refs.py` and one read of each open item. Not
-checked: whether the live checks under "Reads and checks due" have been seen since.
+2026-12-27, morning, by session 95b2bb19-2e4c-4e0d-a6db-f21310180d75, named
+**tools-owner-queue-manager**. **Working,** not prepared: started this morning by its planner's
+reset (the sender is the planner's app id under Peers). No background command and no subagent
+runs. Compacts since the last clear: 0. The session stands in its state worktree.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; it carries over the reset, and
+the skill's `SKILL.md` was read this morning.
+**Not checked:** whether the live checks under "Reads and checks due" have been seen since.
 
-`main` and both checkouts stand at `49691ad` (PR #521); its tests still ran when last read. It
-changed `session-rules` (`builder.md`, `ticket.md`) and `PROJECT-RULES.md`: read them new.
-Sizes: the Current block has 158 lines, 9587 bytes (budget 300 / 18,000); the read list about
-36443 bytes.
+`main` and the main checkout stand at `e534323` (PR #522); its tests are green.
 
 ### Next
 
@@ -69,12 +64,11 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### Waiting
 
-- On Ben, **not in the queue file yet:** one Decision, how #185's security review reads the
-  change. The entry stands whole in issues/185 issuecomment-8100382677. First step of the morning: ask
-  it by button here if Ben is in the chat; else send it to the general manager after its
-  reset, with the new session id on its `Session:` line.
-- No merge here before `main` is green on its newest commit; PR #522 of the docs manager may
-  come first.
+- On Ben: one Decision, "#185: how the security review of the project names reads the change",
+  `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. Sent to the general manager on the morning of
+  2026-12-27 for the queue file; look there that it has arrived. The text is in issues/185
+  issuecomment-8100382677.
+- No merge here before `main` is green on its newest commit.
 - On the planner, holding nothing: a tier and a place for #527 (this manager's advice: before
   #344).
 
