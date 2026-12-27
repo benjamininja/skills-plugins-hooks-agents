@@ -592,7 +592,7 @@ test('a claim moves the start line to the new id and marks it used; the earlier 
   await ui.unmount()
 })
 
-test('a clear sends nothing into the chat, even after a prep; the owner types the start line', async ($, on) => {
+test('a clear with no note of the planner sends nothing into the chat, even after a prep; the owner types the start line', async ($, on) => {
   const w = world(on)
   await enroll($)
   await start($, 't1')

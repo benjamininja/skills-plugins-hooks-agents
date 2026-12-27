@@ -54,7 +54,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── two-axis-code-review/                   # FORK of code-review: Standards+Spec review (see below)
 │   ├── wayfinder/                              # chart huge, foggy efforts as a shared ticket map
 │   ├── teach/                                  # multi-session teaching workspace for any topic
-│   ├── writing-great-skills/                   # reference for authoring skills well
+│   ├── writing-for-agents/                     # reference for writing documents agents read
 │   ├── microsoft-docs/                         # query official Microsoft Learn docs (MCP + CLI fallback)
 │   ├── semantic-model-authoring/                # DAX/TMDL/PBIP semantic model authoring
 │   └── _powerbi-authoring-common/              # NOT a skill (no SKILL.md) — shared reference docs
@@ -190,7 +190,7 @@ the personal `~/.claude/skills/`.
 | **setup-matt-pocock-skills** | Bootstrap: configures the issue tracker (GitHub/GitLab/local-markdown), triage labels, and domain doc layout the flow above assumes. Run once first. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **handoff** | Compact the current conversation into a handoff document for another agent to pick up. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **teach** | Multi-session teaching workspace for any topic — not engineering-specific. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **writing-great-skills** | Reference for writing and editing skills well. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| **writing-for-agents** | Reference for writing the documents agents consume: skills, `AGENTS.md`, the docs they point at. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 **Power BI / Microsoft Fabric** (from `powerbi-authoring`, a `skills-for-fabric` bundle — see `plugins/README.md` for why only this one is vendored, and only in part):
 
@@ -255,7 +255,7 @@ none of this is obvious in the moment — it's built for exactly that.
 |-------|-------------------|
 | **domain-modeling** | Terminology needs sharpening, or an ADR/`GLOSSARY.md` needs updating |
 | **codebase-design** | Talking about module depth, seams, or interfaces |
-| **writing-great-skills** | Authoring or editing a `SKILL.md` |
+| **writing-for-agents** | Authoring or editing a `SKILL.md`, `AGENTS.md` or `CLAUDE.md`, or a doc they point at |
 | **teach** | Building a multi-session teaching workspace on any topic |
 | **handoff** | Compacting the session into a doc for another agent to pick up |
 
@@ -325,7 +325,7 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | triage | `mattpocock/skills` | `skills/engineering/triage/` |
 | wayfinder | `mattpocock/skills` | `skills/engineering/wayfinder/` |
 | teach | `mattpocock/skills` | `skills/productivity/teach/` |
-| writing-great-skills | `mattpocock/skills` | `skills/productivity/writing-great-skills/` |
+| writing-for-agents | `mattpocock/skills` | `skills/productivity/writing-for-agents/` |
 | code-review *(pristine mirror — see `forks[]`)* | `mattpocock/skills` | `skills/engineering/code-review/` → `vendor-cache/code-review/` |
 | microsoft-docs | `microsoft/skills` | `.github/skills/microsoft-docs/` |
 | semantic-model-authoring | `microsoft/skills-for-fabric` | `plugins/powerbi-authoring/skills/semantic-model-authoring/` |
