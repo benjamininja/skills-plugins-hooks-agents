@@ -51,7 +51,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 
 ### Waiting
 
-- **On Ben:** his answer on the security list, asked in this chat (item 2). No entry of this session is in the queue. The merge word for PR #564 comes in the general manager's chat.
+- **On Ben:** his answer on the security list, asked in this chat (item 2). No entry of this session is in the queue.
 - **On the general manager:** PR #529; #233 (PR #570); its one line to the dynasty planner about the pin (#557 is merged, `c27d2e0`; #410 closes when both have moved); the worktree of dotclaude's merged branch, which Ben has said yes to removing (pull/560 issuecomment-8124618353).
 - **On the owner-queue manager:** #563. **On the docs manager:** #51 (PR #565), #567 (PR #569).
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359), and its pin of `check-in-hygiene`, sent at 16:24 UTC.
