@@ -18,7 +18,7 @@ Last state-back: 2026-12-27, 16:28 UTC, before a clear.
 
 2026-12-27, 16:28 UTC, by session 7a339199-e78e-4b82-93fe-f6e45722d99d (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 **Prepared,** after the 300K alarm (304,840 tokens). Ben started it at about 16:08 UTC. No manager was reset: none was prepared. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3, F7 of #562).
-**Three of four subagents run on** (item 2; the fourth has reported): a typed `/clear` leaves them running, the clear by tool would stop them.
+**No subagent and no background run is left:** all four reviewers of item 2 have reported.
 Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
 
 ### Next
@@ -27,7 +27,7 @@ Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py
 
 1. **What carries `waits:planner`:** nothing at 16:30 UTC. **PR #529** (#295, high) comes with **the third count,** as soon as it carries the label. The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
    (pull/529 issuecomment-8121844823). The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
-2. **The security review Ben asked for today** (the planner and the whole repository; #482 issuecomment-8124865078): four read-only subagents work on it since about 16:18 UTC, one area each: public exposure; CI, settings and supply chain; injection into the sessions; first-party code. Where their reports are, and how to go on, stands in local memory (`security-review-2026-12-27`).
+2. **The security review Ben asked for today** (the planner and the whole repository; #482 issuecomment-8124865078): four read-only reviewers have reported, one area each: public exposure; CI, settings and supply chain; injection into the sessions; first-party code. Where their reports are, and how to go on, stands in local memory (`security-review-2026-12-27`).
    Next action: check each finding, tell Ben in this chat, worst first, and put unfixed ones in a draft advisory. **Nothing unfixed goes in public text.**
 3. **#191:** step 4 is merged (PR #560, `e2a073e`). **PR #564** (#562, head `2482376`, CI running at the save: six corrections and the hold on a planner's own restart, Ben's go) is with the general manager for one document review, the re-proof and Ben's word, after PR #561. When #561 has merged: take `main` in, keep version 0.9.42.
    After it, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issues/191 issuecomment-8123587639; the general manager enters them as an Action on the planner's word.
@@ -54,7 +54,7 @@ Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py
 - **On the general manager:** PR #529; #358 (PR #561); PR #564; the worktree of dotclaude's merged branch, which Ben has said yes to removing (pull/560 issuecomment-8124618353).
 - **On the owner-queue manager:** #563. **On the docs manager:** #51.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359), and its pin of `check-in-hygiene`, sent at 16:24 UTC.
-- **Running beside this chat:** the four subagents of item 2, which read and report; no other background run.
+- **Running beside this chat:** nothing.
 
 ### Peers
 
