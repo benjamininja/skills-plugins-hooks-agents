@@ -41,7 +41,8 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 5. **The general lane:** PR #535 (#54) is open; then #528 goes to Ready for the docs lane, since both write `README.md`, and Ben gets the
    Action with the four links (#54's body, its end). Count one day's cut after #477's pull and post the number there.
    **The owner-queue lane:** PR #534 (#344, cut to one change and its texts) is open; then #347, whose body the planner brings up to date first.
-   **The docs lane:** #528; **#533** (medium, the baseball guide) is blocked by #528; the planner reads its PR.
+   **The docs lane:** #528; **#533** (medium, the baseball guide) is with its builder, before #528, on Ben's word (issues/533 issuecomment-8120985036);
+   the planner reads its PR against `main` when the docs manager sends the link.
 6. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last)
    and the morning after it (start line 12:17 UTC, two resets by 12:18, the brief to Ben only 12:43): how long, who was asked twice, what was lost, and whether `references/day.md` takes Ben's softer form (merges in
    hand go on). **#472, the map:** left are which sessions have to be open, and whether a full machine slows the work, or closing it, since
