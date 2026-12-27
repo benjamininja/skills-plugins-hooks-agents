@@ -15,7 +15,7 @@ The same in every project.
    touches, and CI runs the whole suite. A project's rules file lists
    what its CI does not run.
 2. **A Green holds** while the head is unchanged and the merge state is
-   clean. A merge of another PR does not make it stale and asks no
+   clean (or as "The mark `re-proof`" says). A merge of another PR does not make it stale and asks no
    re-run on any open PR. A PR that conflicts takes a merge of the main
    branch, and Green is read again at the new head.
 3. **The main branch is read, not waited for,** as line 3 of "CI as a
@@ -75,6 +75,28 @@ carry, and what a later scheduled run would publish differently.
   owner's own acts, also when the word names that publish (`SKILL.md`,
   "Never").
 - What needs no go or no word by the rules above still needs none.
+
+## The mark `re-proof`
+
+Only in a project whose ruleset asks for the check `re-proof` (tools #191).
+It is a commit status. The builders' App may not write one, so GitHub refuses
+that login a merge until a manager has set the mark.
+
+1. **Green, before the mark:** every other required check has passed, the PR
+   has no conflict, and the merge state is `BLOCKED` for the missing mark
+   alone.
+2. **Set last:** after the re-proof, the review, and the owner's word where
+   one is needed, right before the merge, on the head that was re-proved:
+   `gh api repos/<owner>/<repo>/statuses/<head sha> -f state=success -f context=re-proof -f description="Re-proved by the manager"`
+3. **Then the merge state is read again** (`UNKNOWN` is read once more after
+   a few seconds). `CLEAN`: merge. Anything else: the mark was not all that
+   was missing. Stop.
+4. **No merge, no mark:** when the merge does not follow, for whatever
+   reason, the mark is set to `state=failure` by the same call.
+
+A new commit has no mark, and the steps start again. Only the session that
+merges sets it: no builder, no workflow, and nobody ahead of time. The mark
+covers no path ("The owner's word stays for", above): it proves no test.
 
 ## After the merge
 

@@ -130,7 +130,7 @@ and Peers holds its app id.
    the cleared session as running for 90 seconds after its last sign, and
    refuses the role to a line that comes sooner.
 2. It looks once more right before the send: where a start line stands in
-   that chat already, it sends nothing. Otherwise it sends the planner's
+   that chat already, it sends nothing and is done. Otherwise it sends the planner's
    start line by the app id, word for word. Below it stands one line: that
    it is sent for the planner's own restart.
 3. When the third try was refused, the chat is not empty ten minutes after

@@ -90,8 +90,9 @@ All of these hold, or there is no dispatch:
 Read `references/dispatch.md` before the first dispatch of a session.
 
 1. Dry run, always first:
-   `scripts/dispatch.ps1 -Name <name> -Tier <tier> -PromptFile <file>`
-   (the script is two folders above this skill's base folder). Read
+   `scripts/dispatch.ps1 -Name <name> -Tier <tier> -Ticket <n> -PromptFile <file>`
+   (the script is two folders above this skill's base folder). A job in no
+   plan takes `-NoTicket '<reason>'` in place of `-Ticket`. Read
    every line it prints: the tier, the worktree, the base commit, the
    settings file, the profile, the deny rules, the start command.
    **When a brief has a `Base:` line other than `origin/main`**, add
@@ -156,5 +157,5 @@ with `--apply`. The script alone removes the worktree and deletes the
 branch, and only when they hold nothing unmerged or uncommitted.
 Anything it refuses is listed for the owner and left where it is.
 The branch sweep (`--branches`) takes merged branches of the owner's own
-pull requests. Nothing else is deleted: not another session's branch or worktree, a
+pull requests and the builders' App's. Nothing else is deleted: not another session's branch or worktree, a
 `state/` branch or its worktree, and nothing the owner has not named.

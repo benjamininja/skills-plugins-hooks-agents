@@ -3,8 +3,9 @@
 - Status: accepted; revised 2026-11-11 (Revision 1 below records the
   first live run), 2026-11-12 (Revision 2 drops the code-review fork)
   and 2026-12-21 (Revision 3 adds a second, cold pass for heavy work, a
-  document review, a bypass and a review of role PRs); the earlier text
-  is kept as history
+  document review, a bypass and a review of role PRs) and 2026-12-27
+  (Revision 4 keeps the first settings and widens the re-check); the
+  earlier text is kept as history
 - Date: 2026-11-09
 - Scope: `plugins/session-dispatch-managers-build-review/` (`session-rules`
   `references/code-review.md`, the close out in `dispatch.md`, the
@@ -295,3 +296,24 @@ after the first ten role PRs reviewed, the counts are posted on #376
 and Ben is asked again. The tier, the 600 lines and the Opus pin are
 first settings; the recount may move a light review to a cheaper model
 on Ben's word.
+
+## Revision 4 (2026-12-27): the first settings stay, and the re-check reads the new lines
+
+Ticket: tools #376, with the count and Ben's answer.
+
+**The count that Revision 3 asked for.** 11 PRs had two passes. The second
+pass costs about 100,000 tokens (median). In at least one of the 11, PR #475,
+one pass alone found a fault that blocks a merge; for two more the records do
+not say it in words. 18 PRs of a role's own rule text had a document review,
+at about 106,000 tokens each (median), and in 2 of them it found a fault that
+blocks.
+
+**Ben's answer, by button:** the three first settings stay: the high tier, the
+600 lines, and Opus for every review. The trial is over, and no further count
+is planned.
+
+**What changes:** a re-check also reads the lines that the answer round
+changed, and may return a new blocking finding there and nowhere else. The
+manager rules on it as on any finding still open. There is still no second
+round. The reason: in the Dugout Standard project a fix brought a new blocking
+fault of its own twice, as that project's planner reports on #376.

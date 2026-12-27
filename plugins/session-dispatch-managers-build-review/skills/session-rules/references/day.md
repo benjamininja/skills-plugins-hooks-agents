@@ -26,14 +26,15 @@ nothing, so a planner acts on it as it stands.
 3. **Each manager decides for each running builder:** it finishes its
    work, or it saves now. One that saves gets one message, finishes the
    step in hand and saves as `references/builder.md` says. An idle builder
-   that has pushed is not woken.
+   that has pushed is not woken, unless the review of its PR needs its
+   answer that evening.
 4. **Each manager** reads the main branch's CI once and notes each
    builder's branch and head under In flight. When its work in hand has
    finished or is saved, it does the prep with the accuracy pass. A run
    that must finish is named in Saved. Where a project has more than one
    manager, the one that writes the owner's queue prepares last, when its
-   planner says that the others have: so a question of the evening still
-   gets into the queue.
+   planner says that the others have and that step 5 is done: so a question
+   of the evening still gets into the queue.
 5. **The planner looks back.** It goes through what the owner typed and
    answered that day, and checks that every topic agreed on has an issue.
 6. **The planner's own prep comes last,** with the accuracy pass. Its

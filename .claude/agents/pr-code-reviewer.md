@@ -41,9 +41,11 @@ yourself (tools ADR-0015, Revision 2).
 ## Task, re-check
 
 You are a fresh reviewer. The packet also carries the first findings,
-the builder's answer to each and the new head. For each finding, read
-the fix commit or weigh the dispute, and return `accepted` or
-`still open` with one sentence. Re-check those findings only.
+the builder's answer to each, the first head and the new one. For each
+finding, read the fix commit or weigh the dispute, and return `accepted`
+or `still open` with one sentence. Read those findings and the lines
+between the two heads that the answer changed, and nothing else. A new
+blocking finding in those lines is returned too.
 
 ## Output
 
