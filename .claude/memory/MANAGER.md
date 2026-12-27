@@ -38,15 +38,17 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
 3. **#53:** its builder runs. At its PR: the review, `tools/update_vendor_skills.py` with no argument (no drift on `ask-matt`), the
    re-proof and Ben's word, since it changes a file under `skills/`.
-4. **#526** (medium, step 3 of #191, `Review: two`): the planner asks Ben for the go, not this manager. It is dispatched when
-   the go is on the ticket and the card is in Ready. **#54** (low) follows #53 and stands in Backlog.
+4. **#526** (medium, step 3 of #191, `Review: two`; card in Ready): Ben's go stands on the ticket from the planner's chat
+   (issues/526 issuecomment-8120575737). The role file asks for it by button here too: asked in the queue. On his yes it is
+   dispatched by its body. **#54** (low) follows #53 and stands in Backlog.
 
 ### Waiting
 
-- On Ben: the Decision on merging PR #530, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9.
-- On Ben: the Decision on how #185's security review reads the change, raised by the owner-queue manager, `Session:`
-  95b2bb19-2e4c-4e0d-a6db-f21310180d75.
-- On the planner: Ben's go for #526.
+- On Ben: the Decision on #526's go, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9. The one on PR #530 holds
+  his answer of 2026-12-27, 06:44 local, option (a), merge at `37bd8a8`; the pane has not said it in this chat yet.
+- On the owner-queue manager: #185's entry holds Ben's answer (a). It leaves the queue when that manager has recorded the line.
+- **The one-day trial of #426** (Ben's yes: issues/426 issuecomment-8120576168). When the planner sends "prepared, clearing myself
+  (trial of #426)", this manager does steps 4 to 6 of issues/426 issuecomment-8100152903. Nothing to do before that line.
 - On the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
