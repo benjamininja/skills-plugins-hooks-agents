@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: "3.15"
       - name: Check upstream
+        # shell: bash turns pipefail on, so a crash of the check fails the run
+        # and the next step never reads a cut-short check.txt.
+        shell: bash
         run: python tools/update_vendor_skills.py --no-drift | tee check.txt
       - name: Open, update or close the tracking issue
         run: |
@@ -58,6 +61,9 @@ jobs:
             else
               gh issue create --title "$ISSUE_TITLE" --body-file body.md
             fi
+          elif grep -q "error: HTTP" check.txt; then
+            # An entry could not be checked: that is not "up to date", so an open issue stays open.
+            echo "A row of the check has an HTTP error; the issue is left as it is."
           elif [ -n "$existing" ]; then
             gh issue close "$existing" --comment "Weekly check: everything is up to date."
           fi

@@ -41,7 +41,9 @@ HEADER = (
 )
 OK_ROW = "alpha-skill                                abc1234  abc1234  up to date\n"
 UPDATE_ROW = "beta-skill                                 abc1234  def5678  UPDATE available (2026-12-01)\n"
-GONE_ROW = "gamma-skill                                abc1234  abc1234  REMOVED upstream: skills/gamma-skill\n"
+# A removed entry has no latest commit, so that column is blank.
+GONE_ROW = "gamma-skill                                abc1234           REMOVED upstream: skills/gamma-skill\n"
+ERROR_ROW = "delta-skill                                abc1234           error: HTTP 404\n"
 MANIFESTS = "\n== plugin manifests (manifest-only bundles) ==\n"
 GONE_HEADING = (
     "\nREMOVED upstream (--apply refuses these; decide to drop the entry or "
@@ -51,9 +53,12 @@ APPLY_SENTENCE = "To apply an update"
 REMOVED_SENTENCE = "Drop the entry, or point it to its new home."
 
 
+def steps():
+    return yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]["check"]["steps"]
+
+
 def step_script():
-    steps = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]["check"]["steps"]
-    return next(s["run"] for s in steps if s.get("name") == STEP_NAME)
+    return next(s["run"] for s in steps() if s.get("name") == STEP_NAME)
 
 
 STUB_GH = """#!/bin/bash
@@ -82,7 +87,8 @@ def run_step(tmp_path, check_text, existing=""):
         "GITHUB_RUN_ID": "42",
         "EXISTING_ISSUE": existing,
     })
-    done = subprocess.run([BASH, "step.sh"], cwd=work, env=env, capture_output=True,
+    # GitHub runs a step's script with `bash -e`.
+    done = subprocess.run([BASH, "-e", "step.sh"], cwd=work, env=env, capture_output=True,
                           text=True, encoding="utf-8")
     assert done.returncode == 0, done.stderr
     body = work / "body.md"
@@ -143,6 +149,27 @@ def test_neither_closes_an_open_issue(tmp_path):
     assert len(writes(calls, "close")) == 1
     assert "issue close 7 " in calls[-1]
     assert not writes(calls, "create") and not writes(calls, "edit")
+
+
+def test_an_http_error_row_never_closes_an_open_issue(tmp_path):
+    body, calls = run_step(tmp_path, HEADER + OK_ROW + ERROR_ROW + MANIFESTS, existing="7")
+    assert body is None
+    assert not writes(calls, "close") and not writes(calls, "edit") and not writes(calls, "create")
+
+
+def test_an_http_error_row_beside_an_update_still_reports_the_update(tmp_path):
+    body, calls = run_step(tmp_path, HEADER + UPDATE_ROW + ERROR_ROW + MANIFESTS, existing="7")
+    assert len(writes(calls, "edit")) == 1
+    assert not writes(calls, "close")
+    assert "beta-skill" in body
+
+
+def test_the_check_step_runs_under_bash_so_a_crash_fails_the_run():
+    # `shell: bash` is `bash -eo pipefail`; without it `python ... | tee check.txt`
+    # passes when python crashes and the next step reads a cut-short file.
+    check = next(s for s in steps() if s.get("name") == "Check upstream")
+    assert check.get("shell") == "bash"
+    assert "| tee check.txt" in check["run"]
 
 
 def test_neither_and_no_open_issue_does_nothing(tmp_path):
