@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 15:51 UTC, by session
-0a8c6967-cac9-4245-8cc1-4b49440bb964, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (301,004 tokens at 15:51 UTC). The planner
-reset it at about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
-2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
+2026-12-27, 15:59 UTC, by session
+60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. Compacts since the clear: 0.
+**Ben typed `session-dispatch` in this chat on 2026-12-27,** after the clear of about 15:53 UTC; it carries over a reset by
+the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `1eb3928` (PR #552); its test run was going on at 15:52 UTC. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer is going on. Size of this block: 142 lines / about 10656 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `1eb3928` (PR #552); its test run is green. Ben's `.claude` folder is at `337ba57`.
+No background run and no reviewer is going on. Size of this block: 145 lines / about 10677 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -29,20 +29,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `1eb3928`** (PR #552): read it: green, or a revert and an Action. No merge by any manager before it is green.
-2. **PR #529** (#295, high): the third round is committed at `d22115a` and not pushed; a fresh builder finishes it (issues/295
+1. **PR #529** (#295, high): the third round is committed at `d22115a` and not pushed; a fresh builder finishes it (issues/295
    issuecomment-8124183408). **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **#233** (low, its body is the brief): after #358, which changes the same README and `plugin.json`. The block of deny rules is read
-   from the main checkout's `.claude/settings.local.json`, goes to the builder privately, and stays out of public text.
-4. **#358** (low; its body is the brief): under the trial of #300, once the planner has moved its card to Ready and taken
-   `waits:planner` off (asked there on 2026-12-27). Plugin version 0.9.40. Then #551, part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
-5. **Draft briefs, on Ben's word of 2026-12-27** (issues/401 issuecomment-8123445984). #191 step 5 is drafted
-   (issues/191 issuecomment-8123587639) and `waits:planner` is set. Left: after the planner's read of #201, the ticket for the try
-   by hand that its comparison names (issues/201 issuecomment-8123299773), as a comment that starts "Draft body", then
-   `waits:planner`. No text for #200 or #213 beyond what stands there: the planner writes those.
+2. **#358** (low): its builder is at work (In flight). When it reports green: the full code review, the re-proof, and Ben's merge
+   word. The planner's own PR for #191, step 4, changes four of the same files: the second to merge takes `main` in first and goes
+   one version higher, before Ben is asked (issues/358 issuecomment-8124341607).
+3. **The planner's PR for #191, step 4** (branch `docs/builder-login-rules`), once it is open: the review of rule text, the
+   re-proof, and Ben's word. The switch itself, step 5, is drafted (issues/191 issuecomment-8123587639); each queue entry for it
+   waits for the planner's word.
+4. **#233** (low, its body is the brief): after #358, which changes the same README and `plugin.json`. The block of deny rules is read
+   from the main checkout's `.claude/settings.local.json`, goes to the builder privately, and stays out of public text. The
+   manager shows its own refused call at re-proof (issues/233 issuecomment-8124002875).
+5. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 6. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
    the ticket. The builders of this repository and of dugout-standard-app count.
@@ -58,8 +59,7 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing in the queue.
-- On the planner: its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
-  #358 and #551.
+- On the planner: its PR for #191, step 4; the card of #551.
 - On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
@@ -69,14 +69,15 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, session f0f5e57a-1d83-4d3d-98c4-3164473e93df: high, a fresh builder since 15:49 UTC on Ben's go
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`.
+- **t358-setup-findings,** #358, session 20d98faa-48fe-443a-9222-29d27540c3b1: low, since about 15:57 UTC under the trial of #300
+  (issues/358 issuecomment-8124402723), from `1eb3928`.
+- PR #529 (#295) stands at `7b53129` until its builder pushes. PR #556 (#52) is the docs lane's.
 
-No reviewer is running. The last sweep was after PR #552: none loose here, three merged branches on origin deleted (#552's, #558's and #553's).
-`closeout.py --list` at the save: 2 locked by a running session, 1 with no commit of its own (the main
-checkout), 4 refused (the state branches), none left over.
+No reviewer is running. The last sweep was after PR #552.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54 and #540, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54 and #540, all merged, and #358, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -118,6 +119,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's "Stay as planned" on #201, in the planner's chat: builders stay under his Windows account, and the try by hand
+  is not prepared (issues/201 issuecomment-8123733282, the planner's record).
 - 2026-12-27: Ben's word for #552, by button in the pane; merged as `1eb3928`, closed out (the last comment on the PR).
 - 2026-12-27: Ben wants the managers to help with briefs (issues/401 issuecomment-8123445984).
 - 2026-12-27: #549 merged on Green alone as `36b08f7` (pull/549 issuecomment-8123397910), closed out; #201's builder closed out too.
