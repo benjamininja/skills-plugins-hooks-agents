@@ -42,6 +42,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    fresh builder answers it. Then: a fresh reviewer re-checks F1 alone, hygiene, the re-proof, Ben's word, since `plugins/` changes.
    F8 of that review goes to the planner with step 5 of #191, the `SKILL.md` part of F11 with step 4. Version 0.9.37.
 
+4. **#540** (low, brief ready by the planner's message of 2026-12-27): after PR #539 has merged, the start check, then the
+   dispatch under the trial of #300, without Ben's word.
+
 **One merge at a time,** and `main`'s run is green before the next.
 
 ### Waiting
@@ -229,6 +232,8 @@ dff-etl-manager and dff-app-manager too.
   file with the Write tool: a here-document in the command is read too.
 - A finding about deny rules goes to the planner; the rules live in
   Ben's settings files, which no session writes.
+- After a clear the app's guard takes this role's own `manager-state` worktree for another session's and refuses an edit
+  there: `EnterWorktree` with its path first, while no subagent runs. From then on use full paths for the main checkout.
 - A guard refuses the Write tool in another session's worktree, a builder's too. A private file for a builder is
   written by the builder itself, or goes to it by message; the copy of section P of 2026-12-26 went in by a shell copy.
 - Never `cd` (Bash) or `Set-Location` (PowerShell) into a builder
