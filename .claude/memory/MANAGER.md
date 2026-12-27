@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 17:04 UTC, by session
-b265ea5b-a343-462d-8238-3b888247d099, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (302,515 tokens). Compacts
-since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** after the clear; it carries over a reset by the
-planner; after any other clear he types it again.
+2026-12-27, 17:15 UTC, by session
+28335a76-aef6-404b-a45e-f2b04745e4e7, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:01 UTC by its planner's reset. At work, not
+prepared. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
+over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `c27d2e0` (PR #566); its test run was still going at this save. Ben's `.claude` folder is at
-`337ba57`. No background run and no reviewer is going on. Size of this block: 145 lines / about 11024 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `a167674` (PR #565, the docs lane's); its test run is green. Ben's `.claude` folder is at
+`337ba57`. No reviewer is running.
 
 ### Next
 
@@ -29,11 +29,12 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, high), at `567c94c`: green, and the third count is in (pull/529 issuecomment-8125652738). **No input goes on
-   GitHub.** Now, at this head: two review passes, cold, with no input in any comment, and the hook tests by the manager. The
-   reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it. Then the builder gets
-   one list: the blocking findings, and the one ordinary form that the count still found, whose detail is in the private advisory,
-   section P, 'the third count'. After its push set `waits:planner` again for the fourth count; then the re-proof, and Ben's word.
+1. **PR #529** (#295, high), at `567c94c`: both review passes are in, 13 blocking findings upheld (pull/529
+   issuecomment-8125917285), and the builder has the list and the inputs by message since 17:14 UTC. **No input goes on GitHub.**
+   When it reports green: set `waits:planner` for the fourth count; a fresh reviewer for the re-check (the blocking findings,
+   the answers, both heads); the hook tests by the manager at the new head, in CI's six shards side by side
+   (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`); then the re-proof, and Ben's word. A class that cannot be closed is parked, and
+   the design of 2026-11-29 goes back to Ben.
 2. **PR #570** (#233, low): went back at `b26860d` with three corrections, before any review (pull/570 issuecomment-8125660764). When
    its builder reports green: check the three against the body of #233; one full review at effort low; hygiene by range; the
    manager's own refused call, such as `gh run rerun --help` (issues/233 issuecomment-8124002875); and Ben's word.
@@ -42,7 +43,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count. Six were read at 16:33 UTC: no web call yet.
+   the ticket. The builders of this repository and of dugout-standard-app count. Eight were read at 17:06 UTC: no web call yet.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
@@ -54,7 +55,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing. The queue is empty.
+- On Ben: one entry of the docs manager, "Swap one skill link: writing-great-skills out, writing-for-agents in" (#51), Session
+  5fa199e9-8598-46ca-9ada-b1eff417014f. That manager takes the answer.
 - On the planner: the card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
   when it has moved. On the docs manager: the handoff guide that still names the template's tiers (F3, pull/566
   issuecomment-8125310042), told the same day.
@@ -65,11 +67,11 @@ issuecomment-8122889755).
 ### In flight
 
 - **t295-odd-syntax,** #295, session f0f5e57a-1d83-4d3d-98c4-3164473e93df: high, a fresh builder since 15:49 UTC on Ben's go
-  (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`; idle, it waits for the reviews' list.
+  (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`; at work on the reviews' list since 17:14 UTC.
 - **t233-manager-rules,** #233, session 1dad517f-b682-4bf1-a223-6c2acace9e71: low, since 16:47 UTC under the trial of #300, from
   `eeb7d35`; at work on the three corrections of PR #570.
 
-No reviewer is running. The last sweep was after PR #566; no branch and no worktree is left over.
+The last sweep was after PR #565; no branch and no worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -89,7 +91,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 482d67d8-1765-45a3-8e21-5518c1381f22 (its message of 2026-12-27)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 5fa199e9-8598-46ca-9ada-b1eff417014f (its message of 2026-12-27)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
