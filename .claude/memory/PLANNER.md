@@ -17,7 +17,7 @@ Last state-back: 2026-12-27, 19:07 UTC, at the end of the day.
 ### Saved
 
 2026-12-27, 19:07 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
-**Not prepared yet: it waits for the general manager, which saves before it.** Ben ended it at about 18:12 UTC, in this chat: phase down slowly, no new work, nothing rushed, nothing stale, nothing lost. Compacts since the last clear: 0.
+**Prepared, at the end of the day.** Ben ended it at about 18:12 UTC, in this chat: phase down slowly, no new work, nothing rushed, nothing stale, nothing lost. Compacts since the last clear: 0.
 **Accuracy pass** made at this save: `state_refs.py`, then each item of this block against its record; the board against the tickets (`work_check.py`, no mark). Ben's typed words and button answers of the day, 116 entries in this project's chats, were read against the tickets: each topic he decided has its record. Not checked: the older lines under Decided beyond the state of their tickets, and dynasty's and Dugout's own chats, which their planners look through.
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
 
@@ -26,8 +26,8 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 **The morning, in this order** (`references/day.md`)
 
 1. **Tell Ben what waits on him,** from Waiting below and the queue file, before any other step.
-2. **Reset the three managers;** all three are prepared and have work, and none has a run that must finish. First:
-   - **general manager:** its state is pushed at `8e5c7ef` with the accuracy pass, and it waits for the builder on PR #529. That builder's last commits are only in its worktree until its proof is done.
+2. **Reset the three managers;** all three are prepared and have work, and none has a run of its own that must finish. First:
+   - **general manager:** (`6ad6879`) #295 and PR #529 first. That builder was still at work when the manager saved, and a reset does not stop it: its report may have come late. Three commits (`752f03f`) stand only in its worktree until its last test part passes, and must not be lost.
    - **docs manager** (`3f65afd`): a fresh builder on #547. **Ben's 18 updates stand uncommitted in that builder's worktree,** 77 changed paths: nothing there is removed, restored or switched (issues/547 issuecomment-8127171056).
    - **owner-queue manager** (`21b9baf`): three README sentences on PR #579, its merge question, then the live check of #555.
 3. Then the lists, `waits:planner`, and the work below.
@@ -44,7 +44,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 7. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282). **Not on the first morning:** F2 of item 4 must be merged first. Then, in a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
 8. **#426, the planner's restart by the pane:** #563 is merged (PR #568, mod 0.24.0). **Next is the live try, and it needs no reopening of the app** (issues/407 issuecomment-8126960360): Ben's button first, since it ends in a clear of the planner's own chat, then at the first save at 300K. Then the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. The small findings are settled (issues/426 issuecomment-8126827670).
    **#407: the owner-queue lane ends when this check and the one of #555 have passed** (Ben, issues/407 issuecomment-8126410291), without a new question: "Folding a lane back" in `lanes.md`.
-9. **#427, the look at this evening and the morning.** The table and its three questions stand in the body. This evening, UTC: Ben's word 18:12, both other planners and the three managers told 18:13, docs prepared 18:17, owner-queue 18:18, general not yet. Look too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
+9. **#427, the look at this evening and the morning.** The table and its three questions stand in the body. This evening, UTC: Ben's word 18:12, both other planners and the three managers told 18:13, docs prepared 18:17, owner-queue 18:18, general 19:06. Look too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
 10. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
 11. **Cards:** at work are #295 (PR #529), #547 (docs lane), #577 (PR #579, owner-queue lane), and by the planner #574 and #233. In Ready: nothing. After #547, in the docs lane one at a time: #57, #176 (full audit).
 12. **#359:** the line stands in all three projects. It closes when a manager has seen a builder's own WebFetch call.
