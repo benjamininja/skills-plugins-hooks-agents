@@ -8,14 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 13:03 UTC, by session
+2026-12-27, 13:05 UTC, by session
 414fc4e1-563f-4968-a489-8d28b861a2b0, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `f5839d4` (PR #532; PR #531 of the owner-queue lane is under it). Its test run,
-52112035192, was still going at 13:03 UTC: read it first. Red: a revert PR and an Action.
+`origin/main` and both checkouts are at `f5839d4` (PR #532; PR #531 of the owner-queue lane is under it), and its test run is green.
 
 ### Next
 
@@ -35,11 +34,16 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
 2. **#526** (medium, step 3 of #191, `Review: two`): its builder runs. At its green PR: two review passes at once at effort
    high, the hygiene check, the re-proof, then Ben's word, since `plugins/` changes.
-3. **#54** (low) followed #53, which is merged. It stands in Backlog: it is dispatched once the planner has moved it to Ready.
+3. **#54** (low): its builder runs. At its green PR: the size decides one or two passes (four skill folders go, so probably past 600
+   lines), the hygiene check, `tools/update_vendor_skills.py` with no argument (no row for the four), the re-proof, then Ben's
+   word. After the merge and the pull: an Action for Ben with the four `rmdir` commands at the end of the ticket's body.
 
 ### Waiting
 
-- On Ben: nothing. The queue is empty.
+- On Ben: the Action "Two settings for the merge-guard try", the planner's (#191).
+- On Ben: the Action "Give each project its short name in the queue pane", the owner-queue manager's (#185). Ticked, and the three
+  names stand in his settings (checked). Step 7, opening the app again, is not done: that manager calls it. The entry leaves the
+  queue after it. Until then the open chats run the older mod, which by that entry leaves out a project whose line has a name.
 - On the owner-queue manager: nothing. PR #531 is merged and closed out; its new builder is t344-fewer-reads.
 
 ### In flight
@@ -48,12 +52,14 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
 - **t526-builder-token,** #526, session 7ce4a2d3-6d26-4878-85ff-6eb382c4676d: medium, dispatched 2026-12-27 from `f5839d4`
   on Ben's go by button here (issues/526 issuecomment-8120856307); the dispatch line is issues/526 issuecomment-8120902576.
+- **t54-drop-report-skills,** #54, session 8ba7df8f-7a98-4189-ae19-28a6aca7b90c: low, dispatched 2026-12-27 from `f5839d4`
+  under the trial (issues/54 issuecomment-8120990738). It changes README.md; the docs manager was told.
 
 No reviewer is running. The last sweep was after PR #532: none loose here, two merged branches on origin deleted.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477 and #53, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477 and #53, all merged, and #54, open. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
