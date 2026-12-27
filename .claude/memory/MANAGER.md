@@ -8,15 +8,17 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 18:15 UTC, by session
+2026-12-27, 18:25 UTC, by session
 a8cafc2e-6808-46e7-a76e-c9f9b3659157, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:06 UTC by its
-planner's reset. At work, not prepared. Compacts since the clear: 0.
-**Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
+planner's reset. **Ben has ended the day** (the planner's message). Not prepared yet: the builder of #295 is still at work.
+Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run was still going at 18:12 UTC and is read before
-the next merge. Ben's `.claude` folder is at `337ba57`. No background run and no reviewer is going on.
+`origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run is green. Ben's `.claude` folder is at `337ba57`.
+No background run and no reviewer of this manager is going on.
+**Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`. Not checked: whether the timing of
+#551 has a date.
 
 ### Next
 
@@ -30,13 +32,13 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **The second small text PR** (0.9.45) is the planner's to write: what #233 left, F2 and F3 of PR #570's review, and F1, F2, F3,
-   F5 and F6 of PR #578's (pull/578 issuecomment-8126933047). When it opens: one document review, the re-proof, Ben's word by
-   button here, and the notices before and after the pull. **#574** stays open for the next three builders' review agents: each
-   manager reads its own builders' transcripts, and says on the ticket whether the agent read the diff and named its files.
-2. **PR #529** (#295, high), at `567c94c`: 13 blocking findings upheld (pull/529 issuecomment-8125917285). A fresh builder has made
-   its edits for the last seven inputs and runs the whole hook test file since 17:56 UTC; it pushes when that passes, after a
-   security review. **No input goes on GitHub.**
+1. **The planner's text PR for #233** (0.9.45; branch `planner/233-manager-rules`, at `0895dc2`, not opened) comes after PR #579
+   of the owner-queue lane has merged and been pulled (issues/233 issuecomment-8127210337). When it opens: one document review,
+   the re-proof, Ben's word by button here, and the notices before and after the pull. **#574** stays open for the next three
+   builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
+   diff and named its files. That of #295 may be the first, if its prompt has the new wording.
+2. **PR #529** (#295, high), at `567c94c`: 13 blocking findings upheld (pull/529 issuecomment-8125917285). The answers to the last seven
+   inputs are written; where the builder stands is under In flight. **No input goes on GitHub.**
    When it reports green: set `waits:planner` for the fourth count; a fresh reviewer for the re-check (the blocking findings,
    the answers, both heads); the hook tests by the manager at the new head, in CI's six shards side by side
    (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; at `567c94c` they passed, pull/529 issuecomment-8126023016); then the re-proof, and
@@ -49,8 +51,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
    the ticket. The builders of this repository and of dugout-standard-app count. Read again at 18:08 UTC, every builder transcript since then: no web call yet.
 
-**Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
-"Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
+**Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
+"Draft body" and sets `waits:planner`. The open catalog tickets, #547, #57 and #176, belong to the
 docs lane since PR #546 merged (issues/401 issuecomment-8122655671). **Ben's order of the
 milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest (issues/401
 issuecomment-8122889755).
@@ -59,21 +61,22 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: two entries of the docs manager, both with Session 1d0ce45a-9b50-40ee-b01a-81deac62442b: "Run the 18 skill updates in the
-  builder's folder: one block" (#547) and "Remove the link to the skill that has left: one command" (#432). That manager checks
-  and records each; then this manager removes the entry.
-- On the planner: the card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
-  when it has moved.
-- On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
-  in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
-  a project whose line has a name.
+- On Ben: nothing; the queue is empty. The two entries of the docs manager are ticked, recorded (issues/547
+  issuecomment-8127171056, issues/432 issuecomment-8127171505) and out.
+- On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
+- On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
+  issuecomment-8120958554). A chat whose process started after 17:15 UTC on 2026-12-27 has the newest mod without it (issues/407
+  issuecomment-8126934782).
 
 ### In flight
 
-- **t295-odd-syntax,** #295, session 5f5ccc1f-8d8e-4123-9a4a-3f9f6a3a3bec: high, a fresh builder since 17:42 UTC on the go of
-  issues/295 issuecomment-8124224080 (the dispatch: issuecomment-8126514340), same worktree and branch, from the local commit
-  `dcf48e8`. Two commits and its open edits are not pushed, on purpose, until the whole hook test file passes. A turn it ends while
-  a test part runs is no stop.
+- **t295-odd-syntax,** #295, PR #529, session 5f5ccc1f-8d8e-4123-9a4a-3f9f6a3a3bec: high, a fresh builder since 17:42 UTC on
+  the go of issues/295 issuecomment-8124224080 (the dispatch: issuecomment-8126514340). Branch `worktree-t295-odd-syntax`: on
+  GitHub at `567c94c`, in the worktree at `dcf48e8`. **Not pushed, on purpose:** two commits (the tests; the reader's answers to
+  the review) and open edits in the hook, its README and ADR-0017. They must not be lost. Of the hook test file, parts 1 and 2
+  have ended, part 2 with 346 passed and none failed; part 3 was at 53 % at 18:21 UTC. Told at 18:14 UTC: if part 3 passes, it
+  makes its security review, pushes, answers the findings and ends; if not, it saves with a local commit and a state-back on
+  #295, by class only. The re-check and the planner's fourth count come in the morning.
 - Not this manager's: t547-skill-updates (the docs lane) and t577-docs (the owner-queue lane).
 
 The last sweep was after PR #578; no branch and no worktree is left over.
