@@ -32,34 +32,31 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:28 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
+2026-12-27, 15:40 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
 start. **At work, not prepared.** Compacts since the last clear: 0. A push between preps, no accuracy pass.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**One builder runs** (In flight). `main` stands at `8ab8f66` (PR #553), its tests green. Both checkouts
-are level with it. The general manager merges PR #552 on Ben's word; one merge at a time.
+**One builder runs** (In flight). `main` stands at `a87f015` (PR #554), its tests running at this save.
+Both checkouts are level with it. The general manager merges PR #552 on Ben's word; one merge at a time.
 Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: open PR 1, all else 0.
 
 ### Next
 
 1. **#52** (In flight). Read the two PRs first: what was posted after this save stands there.
-   - **PR #554, the entries:** two passes, no blocking finding (pull/554 issuecomment-8123685995); F1 to F3
-     fixed in passing at `316c155`. The vendor check on that head's tree is right: none of the four names,
-     `frontend-design` up to date with one known edit; upstream's commit and both blob ids match. Left: CI
-     green at that head, the re-proof on the PR, and the merge question to Ben by button, with the auditor's
-     table above it (issues/52 issuecomment-8123566034).
-   - **After its merge and the pull,** an entry in Ben's queue, by the general manager: the two links in his
-     skills folder, `everything-claude-code` and `resolving-merge-conflicts`.
-   - **PR #556, the weekly report:** the round is over, both blocking findings closed at `a8fe2ab`
-     (pull/556 issuecomment-8123799445). `waits:planner` stands on it for the Tools planner's read; the
-     dynasty planner is asked too. Then the re-proof and Ben's word.
+   - **PR #554, the entries:** merged as `a87f015` on Ben's word (pull/554 issuecomment-8123977039).
+   - **Ben's link step** is a ready entry, sent to the general manager. When he has ticked it: check that the
+     two links are gone (`tools/relink_live.ps1` without `-Apply` prunes nothing), then the entry leaves.
+   - **PR #556, the weekly report:** green and `CLEAN` at `a8fe2ab`, the review round over
+     (issuecomment-8123799445), the Tools planner's read "no breach" (issuecomment-8123938176). Left: the
+     dynasty planner's read, then the re-proof and Ben's word. At the merge its body gets `Closes #52`.
+   - **Then** the closeout of the builder with `--branch t52-weekly-report`.
    - Before a merge: one line to the other two managers, and `main`'s newest run green.
 2. **After #52, in this order** (issues/545 issuecomment-8123734860): **#51** (Ben's go: issues/52
    issuecomment-8122890170), **#432** (low, under the trial of #300), **#547** (new body, Ben's go for all 18),
    **#57**, **#176** (Ben keeps the full audit). Each changes `vendor-skills.json`, so one at a time. Read
    `references/ticket.md`, "Before a dispatch" of `PROJECT-RULES.md` and `references/dispatch.md` first.
-3. **Ben's link step** can be one run for #52, #51 and #432 if they merge close together:
-   `tools/relink_live.ps1 -Apply -Prune` (#432, "For the manager").
+3. **After #51 and #432** the links change again: `tools/relink_live.ps1 -Apply -Prune`, by Ben's hand, one
+   run for both if they merge close together (#432, "For the manager").
 4. **The planner's start line:** the planner said at about 15:05 UTC that it saves for a clear. When it asks,
    this manager sends its start line, also while prepared. The steps are "The sender" in
    `references/reset.md`.
@@ -76,8 +73,10 @@ Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: o
 
 ### Waiting
 
-- On Ben: nothing yet. The merge question for PR #554 comes first.
-- On the Tools planner and the dynasty planner: the read of PR #556. It holds only that merge.
+- On Ben: the entry "Remove two leftover skill links: one command", Session
+  9a505cbc-a522-4f7c-a108-585eeafc5739. It holds nothing.
+- On the dynasty planner: the read of PR #556, asked on its ticket (dynasty issues/884
+  issuecomment-8123819620, `waits:planner` there), since it waits for its reset. It holds only that merge.
 - On the general manager: nothing of this lane.
 
 ### In flight
@@ -157,6 +156,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   measured (issues/472 issuecomment-8122471041).
 - 2026-12-27, Ben by button here: "Both, PR 546 first" (issues/545 issuecomment-8122884460), and "Merge" for
   PR #546 at `16a18d4` (pull/546 issuecomment-8123164033).
+- 2026-12-27, Ben by button here: "Merge now" for PR #554 at `316c155` (pull/554 issuecomment-8123977039).
 
 ## Reference
 
