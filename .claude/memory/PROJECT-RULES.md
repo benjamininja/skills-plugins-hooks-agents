@@ -53,9 +53,8 @@ The interpreter for the proofs in this file is this repository's own `.venv`
 in the main checkout, which the owner makes. `.claude/dispatch.json` is the
 owner's.
 
-The owner's GitHub login is `benjamininja`. On an issue or a PR, only text
-that login wrote is the record (`session-rules`, "Whose text counts on a
-ticket").
+The owner's GitHub login is `benjamininja`. On an issue or a PR, only its text
+is the record (`session-rules`, "Whose text counts on a ticket").
 
 Every ticket carries a `Tier:` line at the top of its body and the matching
 `tier:` label (`tier:haiku`, `tier:low`, `tier:medium`, `tier:high`,
@@ -180,7 +179,8 @@ are **low and haiku**. Every condition there applies as written.
 
 - the required CI checks in the table below pass at the PR's head, and the PR
   has no conflict, on one read of
-  `gh pr view <n> --json headRefOid,mergeStateStatus,statusCheckRollup`.
+  `gh pr view <n> --json headRefOid,mergeStateStatus,statusCheckRollup,isCrossRepository`.
+  `isCrossRepository` is `false` (`references/merge.md`).
   `mergeStateStatus` is `CLEAN`; any other merge state is not Green. Once the
   ruleset asks for `re-proof`, `BLOCKED` for that mark alone is Green
   too, up to the mark (`session-rules`, `references/merge.md`).
@@ -280,11 +280,11 @@ is one. One path inside the list keeps the owner's word too:
 2026-11-29, #353). The manager reads the ruleset once before its first merge
 on Green and records on #187 that the three names are there. `re-proof` covers no path.
 
-**Before each merge** the manager reads `main`'s last finished run. A red run
-stops every merge but the fix or the revert, and the owner and the planner
-are told the same turn. Two PRs that are each green can be red together, and
-only a run on `main` shows it. **While a second manager is at work, the merge
-waits** until the checks on `main`'s newest commit are green (`lanes.md`).
+**Before each merge** the manager reads `main`'s last finished run, by the event
+`push` (`merge.md`). A red run stops every merge but the fix or the revert, and
+the owner and the planner are told the same turn. Two green PRs can be red
+together. **While a second manager is at work, the merge waits** until the
+checks on `main`'s newest commit are green (`lanes.md`).
 
 **After each merge** the manager reads CI on `main`'s new commit. A red check
 there means a revert PR and an Action for the owner; no other PR merges until

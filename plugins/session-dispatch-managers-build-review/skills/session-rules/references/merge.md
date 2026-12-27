@@ -54,7 +54,10 @@ exception below applied.
   secret or personal data: the three harms of line 2 of "CI as a gate";
 - a planner's or a manager's own PR, since those are rule or state
   text. The word for it is also the owner's approval of that PR: no
-  second question is asked in another chat.
+  second question is asked in another chat;
+- a PR from outside the repository (`isCrossRepository` is `true`). The
+  owner's word comes first there: before it no session checks such a PR
+  out, runs anything of it or re-proves it.
 
 The word is given for one head, in the manager's chat, by button. An
 approval the owner gave in another session, or at another head, is
@@ -120,10 +123,12 @@ lines, the same in every project:
    required when it is cheap; when it is costly it runs on the push to
    the main branch.
 3. **The main branch stays green.** Before a merge the manager reads
-   the last finished run on the main branch. If it is red, the fix or
-   the revert goes first. This gives every after-merge check a reader
-   and covers the merged tree. It is a read, never a wait, but for the
-   exception in merge point 3.
+   the last finished run on the main branch
+   (`gh run list --branch main --event push`, and `--event schedule` too
+   where the project's tests run on a timer; without the event the list
+   holds other runs too). If either is red, the fix or the revert goes first.
+   This gives every after-merge check a reader and covers the merged tree.
+   It is a read, never a wait, but for the exception in merge point 3.
 4. **A skip fails safe.** A check skips by `if:` and only for paths
    named as harmless; a path nobody listed runs it.
 5. **One table per project,** in its rules file: each check, what it
