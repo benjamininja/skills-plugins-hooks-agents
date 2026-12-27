@@ -39,7 +39,8 @@ LOAD_TIME_COMMAND = re.compile(r"!`|`{3}!")
 FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
 HIDDEN_CATEGORIES = {"Cf", "Co", "Cs", "Zl", "Zp"}
 # Invisible characters that stand in other categories.
-HIDDEN_CODEPOINTS = {0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x2800}
+HIDDEN_CODEPOINTS = {0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x2800,
+                     0x180B, 0x180C, 0x180D, 0x180F, 0x17B4, 0x17B5}
 HIDDEN_RANGES = (
     (0xFE00, 0xFE0F),      # variation selectors
     (0xE0100, 0xE01EF),    # variation selectors supplement
@@ -133,6 +134,7 @@ def test_an_ordinary_fence_is_not_a_load_time_command():
         "\ufe00", "\ufe0e", "\ufe0f", "\U000e0100", "\U000e01ef",
         "\u034f", "\u115f", "\u1160", "\u3164", "\uffa0", "\u2800",
         "\u2065", "\U000e0080",
+        "\u180b", "\u180c", "\u180d", "\u180f", "\u17b4", "\u17b5",
     ],
 )
 def test_hidden_unicode_is_caught(ch):
