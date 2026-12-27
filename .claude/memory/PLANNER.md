@@ -17,14 +17,14 @@ Last state-back: 2026-12-27, 17:03 UTC, before a clear.
 ### Saved
 
 2026-12-27, 17:03 UTC, by session a7142298-1cdc-488e-8826-673e32c4ca6f (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** after the 300K alarm (303,635 tokens). Ben started it at about 16:36 UTC. No manager was reset: Ben had restarted the general manager himself, and the other two were at work. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3).
+**Prepared,** after the 300K alarm (303,635 tokens). Ben started it at about 16:36 UTC. This planner reset the general manager at 17:02 UTC, after its own prep; the owner-queue manager started again after a clear; the docs manager was at work. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3).
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
 
 ### Next
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
-1. **What carries `waits:planner`:** nothing at 17:00 UTC. **PR #529** (#295, high): the third count, at `567c94c`, is posted (pull/529 issuecomment-8125652738): the time passes, 21 where fewer than 20 is the goal (18 on the second count's list), and one ordinary form is still refused with the folder on `main`. The two review passes start at this head, and one builder round answers them and the count. **The fourth count** is due when the PR carries the label again.
+1. **What carries `waits:planner`:** nothing at 17:00 UTC. **#571** (from the docs manager, `Tier: unset`) needs its tier, milestone and card. **PR #529** (#295, high): the third count, at `567c94c`, is posted (pull/529 issuecomment-8125652738): the time passes, 21 where fewer than 20 is the goal (18 on the second count's list), and one ordinary form is still refused with the folder on `main`. The two review passes start at this head, and one builder round answers them and the count. **The fourth count** is due when the PR carries the label again.
    The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
 2. **The security review Ben asked for today** (#482 issuecomment-8124865078): the four reports are checked against the code, and the detail is in the draft advisory GHSA-rmcm-hp7c-7x2x, section R (R1 to R14). **#567** is R1 and R5: PR #569 is open and green by its builder; #547 is blocked by it.
    **Ben has the list in this chat, worst first, and has not answered the question yet:** go for the rest, or only for the medium ones (R2, R3, R6). Ask it again by button in the first turn. **On his go:** a low ticket for R2 (general lane; until it has merged no pull request from outside is re-proved, told to the general manager); a planner's text PR for R3, R4, R13 and the field of R2 in the Green read; Actions for his settings (R6, and with the full go R7, R8, R9); with the full go R10 and R11 go into the next ticket of the guard hook after PR #529. R12 and R14 are his choice.
