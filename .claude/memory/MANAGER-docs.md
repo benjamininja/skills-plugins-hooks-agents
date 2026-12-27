@@ -32,26 +32,26 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 16:28 UTC, by session 482d67d8-1765-45a3-8e21-5518c1381f22, the lane's twelfth
+2026-12-27, 16:48 UTC, by session 482d67d8-1765-45a3-8e21-5518c1381f22, the lane's twelfth
 start. At work, not prepared: a save between preps. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries over a
 reset by the Tools planner, and after any other clear he types it again.
-**One builder runs:** #51. `main`, the main checkout and the live clone stand at `9c624c4` (PR #559); its
-tests on `main` were still running at this save.
+**Two builders run:** #51 and #567. `main`, the main checkout and the live clone stand at `eeb7d35` (PR #561),
+tests green.
 
 ### Next
 
-1. **#51, the rename** (medium): dispatched (issues/51 issuecomment-8125002690). The builder pushes the renames
-   and ends its turn. Then, in this order:
-   - read its commit; a queue Action or a button for Ben with the one update command, run in the builder's
-     worktree with the main checkout's interpreter: `tools/update_vendor_skills.py --apply writing-for-agents`;
-   - look at the result (three new files, a new pin, nothing else), then tell the builder to go on;
-   - at its green PR: the reviewer, the re-proof with the vendor check, and Ben's merge word with the
-     auditor's table.
-2. **Then, in this order** (issues/545 issuecomment-8123734860): **#432** (low, under the trial of #300; its card
-   is in Backlog, the planner moves it when #51 is merged),
-   **#547** (new body, Ben's go for all 18), **#57**, **#176** (Ben keeps the full audit). Each changes
-   `vendor-skills.json`, so one at a time.
+1. **#51, the rename** (medium), PR #565. Ben's update is done and checked (issues/51 issuecomment-8125060758);
+   reviewed, no blocking finding (pull/565 issuecomment-8125292637), two ADR sentences corrected in `d17ec81`.
+   Next: read the checks at that head, post the re-proof, ask Ben for the merge word by button with the auditor's
+   table (issues/51 issuecomment-8125100275; its 4 KB is too low, the two texts are 13.5 KB). After the merge: the
+   general manager's pull, the closeout, then the link in Ben's skills folder (item 3).
+2. **#567, two checks on what the vendor tool brings in** (low, trial of #300), dispatched beside #51. Its detail
+   is private: the draft advisory that the ticket names, section R, R1 and R5; no public text names an input. It
+   merges on Green alone, after a review.
+   **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (blocked by
+   #567, Ben's go for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit).
+   The planner moves each card to Ready when its turn comes.
 3. **After #51 and #432** the links in Ben's skills folder change: `tools/relink_live.ps1 -Apply -Prune`, by his
    hand, one run for both if they merge close together (#432, "For the manager"). The entry of #52 is the
    model: a dry run first, and the line he should see at the end.
@@ -70,19 +70,20 @@ tests on `main` were still running at this save.
 
 ### Waiting
 
-- On Ben: nothing yet. His one update for #51 comes when the builder stops.
-- On `main`'s tests at `9c624c4`: no merge before they are green (the owner-queue manager's ask).
+- On Ben: nothing yet. The merge word for PR #565 comes when its new head is green.
 - On PR #564: no other PR touches `docs/handoff/baseball-session-dispatch.md` until it is merged.
 
 ### In flight
 
-- `t51-writing-for-agents`, session 93ed6a4b-32cf-47d0-ad44-5a55ac834797, ticket #51, medium, base `9c624c4`.
-  No PR yet.
+- `t51-writing-for-agents`, session 93ed6a4b-32cf-47d0-ad44-5a55ac834797, ticket #51, medium. PR #565 at
+  `d17ec81`, its Windows tests running at this save.
+- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low, base `eeb7d35`. No PR yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
 - #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
 - #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
+- #567, 2026-12-27: running.
 
 ### Peers
 
