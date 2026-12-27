@@ -32,53 +32,48 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:42 UTC, by session fc410f24-34d9-4293-8122-50d4dbad2656, the lane's ninth
-start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
-This block: 121 lines, about 7,934 bytes. Not a day's end, so no accuracy pass.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries
-over a reset by the Tools planner, and after any other clear he types it again.
-No subagent is left. No background run is left. `main` stands at `076135b` (PR #541); its tests were
-still running at this save, and were green at `aa92fa6`.
+2026-12-27, 15:05 UTC, by session b2a1de92-17f8-4a71-8091-cdb8fa720e4d, the lane's tenth
+start (a reset by the Tools planner). **Not prepared: this session goes on** when the planner has set the
+labels of item 1. Compacts since the last clear: 0.
+This block: 118 lines, about 7,549 bytes. Not a day's end, so no accuracy pass.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
+Tools planner, and after any other clear he types it again.
+No subagent and no background run is left. `main` stands at `f9bda4e` (PR #546), its tests green; both
+checkouts are at that commit.
 
 ### Next
 
-1. **PR #546, the lane table** (Ben by button here, 2026-12-27: "Both, PR 546 first"; issues/545
-   issuecomment-8122884460). Reviewed with no blocking finding and re-proved at `16a18d4`
-   (pull/546 issuecomment-8122878629). Next, in order:
-   - read `references/merge.md` and `references/lanes.md`; read the PR's head, `CLEAN` and `main`'s newest
-     run again;
-   - **ask Ben by button for the merge word** at that head. It widens this lane, which is said above the
-     question, and the two advisories go to the planner's next text PR;
-   - one line to the general manager before the merge and one after it, for the pull; the post-merge read
-     of `main`'s tests; then the closeout of the worktree `catalog-lane` with `scripts/closeout.py`.
-2. **Five drafts for the planner:** #431, #376, #401, #405 and #427, in that order, each as a comment that
-   starts "Draft body". What the reading found stands in issues/545 issuecomment-8122884460: write from
-   there and open only what it links. Then `waits:planner` on #545 once.
-3. **The catalog tickets, once #546 has merged and the planner has set `lane:docs`:** #55 first (tier low,
-   under the trial of #300), then #52, #51, #547, #57, #176, one at a time where they touch
-   `vendor-skills.json`. Read `references/ticket.md` and "Before a dispatch" of `PROJECT-RULES.md` first.
-   The planner took the six drafts of this morning over on 2026-12-27.
-4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+1. **The catalog tickets, once the planner has set `lane:docs` on them** (asked with `waits:planner`,
+   issues/545 issuecomment-8123286339): #55 first (tier low, under the trial of #300), then #52 and #51
+   (Ben's go: issues/52 issuecomment-8122890170), one at a time, since they touch `vendor-skills.json`.
+   Ben's first two milestones go before them where they need the same machine time (issues/401
+   issuecomment-8122889755). Before the first dispatch read `references/ticket.md`, "Before a dispatch" of
+   `PROJECT-RULES.md` and `references/dispatch.md`.
+2. **#547 and #176 have no go yet.** The meta-analysis is posted (issues/547 issuecomment-8123198795). The
+   planner asks Ben; #57 comes after #547 only.
+3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - **#545 holds the first full read.** This lane's rows are done; the rest is item 2 and the planner's.
+   - **#545 holds the first full read.** This lane's part is done, the five drafts included; the rest is
+     the planner's.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
-     then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`.
+     then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
+     2026-12-27, 15:00 UTC: every count 0.
    - **The next full read:** when Ben asks, or once #545 is settled. Method: the marks by script, then
      read-only subagents over the texts, by milestone; it cost about 590,000 tokens for three.
-5. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
-   are "The sender" in `references/reset.md`, changed again by PR #544.
+4. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
+   are "The sender" in `references/reset.md`.
 
 ### Waiting
 
-- On Ben: the merge word for PR #546, not asked yet (item 1). Nothing in his queue from this lane.
-- On the Tools planner: nothing that holds this lane.
+- On Ben: nothing from this lane.
+- On the Tools planner: the labels of item 1, which hold every dispatch here; then the question to Ben of
+  item 2, and the check of the five drafts (all in issues/545 issuecomment-8123286339).
 - On the general manager: nothing of this lane.
 
 ### In flight
 
-- PR #546 at `16a18d4`, the planner's, taken by this manager: it waits for Ben's merge word.
-- No builder.
+- No PR and no builder. PR #546 merged as `f9bda4e` and is closed out.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -148,6 +143,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   "Correct, then merge" for the title of PR #537 (pull/537 issuecomment-8121750498).
 - 2026-12-27, Ben by button here: "Close the map" for #472, closed with the full-machine half not
   measured (issues/472 issuecomment-8122471041).
+- 2026-12-27, Ben by button here: "Both, PR 546 first" (issues/545 issuecomment-8122884460), and "Merge" for
+  PR #546 at `16a18d4` (pull/546 issuecomment-8123164033).
 
 ## Reference
 
@@ -173,3 +170,6 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - `gh project` and GraphQL on a board are refused with the usual token; `tools/board.py` is the route.
 - A chained command with a push that names no branch is refused by the git guard: commit
   and push in two calls, and name the branch.
+- Skill use is counted from the transcripts by the `Skill` call's id, and a typed command by its timestamp:
+  without that, copies made it 24 where 5 was right. Pool of four processes, 9 seconds.
+- `tools/update_vendor_skills.py` has no mark for a skipped update: it stays in the weekly report (#43).
