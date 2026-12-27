@@ -39,32 +39,31 @@ This file stands in for `MANAGER.md` in that read list.
 its own that a clear does not stop; no background command and no subagent. Compacts since the
 last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** PR #558 is open at `a256ad3`; #555 is open with `tier:unset`; the main
-checkout and the live clone stand at `8ab8f66`. Not checked: whether `main`'s run at `8ab8f66`
-ended green, and the live checks under "Reads and checks due".
+**Checked at this save:** PR #558 is open at `a256ad3`; #555 is open with `tier:low`; the main
+checkout and the live clone stand at `8ab8f66`. `main`'s run at `8ab8f66`
+ended green. Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body. All of it is done but #226.
+The order is #407's body. All of it is done but #226; #555 follows it.
 
 1. **#226**, tier medium: PR #558 went back to its builder once (pull/558
    issuecomment-8123786997: F1 to F12 and M1). When its answer is there and CI is green: read each
    corrected step against the code (no second reviewer: no finding was blocking), run
    `tools/reproof.py`, post the re-proof, then Ben's merge word by button.
-   When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a lane back").
+   #407 can close, and the lane end (`lanes.md`, "Folding a lane back"), after #555.
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 
-2. **#555**, filed on Ben's word on 2026-12-27: a note that comes before the start line leaves a
-   restarted chat without its role, and answers to its entries reach nobody. `Tier: unset`; its
-   place after #226 is asked on #407. Once it has a tier and stands in Ready, dispatch it: at low
-   under the trial of #300, above low on Ben's go. The lane stays open for it. Offer the planner
-   one line more for its brief: the wrong word "running" in the docstring of `claim()` (F2 of PR #558).
+2. **#555**, tier low, in this lane, blocked by #226: a note that comes before the start line
+   leaves a restarted chat without its role. When #226 is closed, the checkouts are pulled and its
+   card stands in Ready, dispatch it under the trial of #300, with the start check first. The lane
+   stays open for it. Offered to the planner as one line more for its brief: the wrong word
+   "running" in the docstring of `claim()` (F2 of PR #558).
 
 ### Waiting
 
-- On the planner: tier, milestone, lane and place of #555 (Next 2); it carries `waits:planner`.
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
