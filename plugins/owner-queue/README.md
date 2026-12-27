@@ -326,7 +326,9 @@ another (#161, the planner's ruling).
     the role's words, the branch from the name after `State branch:`, with
     or without code marks. Only the first prompt is read, at `prompt.submit`
     alone (0.20.0, #443: see "Where a start line is read"), and a slash
-    command is not one. A start line another session sent (origin kind
+    command is not one. A message another session sent, or a background
+    task's notice, that is no start line is not that first prompt (0.23.3,
+    #555): the next prompt is read. A start line another session sent (origin kind
     `peer`) claims only when the role is free, as "Who may claim by a sent
     line" says;
   - `/owner role <kind> [<state branch>]`. Any other word is refused, with
@@ -426,6 +428,11 @@ another (#161, the planner's ruling).
   mod is changed; `/owner role` still does. What the other hooks do besides
   stays: the settings event hands over the role lines and takes the card's
   title, and `turn.start` claims again after a clear and marks the turn.
+  **A prompt nobody typed uses no read up (0.23.3, #555).** When the origin
+  kind is `peer` or `task-notification`, the text is no start line and no
+  agent role waits for its first prompt, the next prompt is read as the first.
+  A text the owner types, or a refused start line, still uses it up, so a
+  start line pasted later in an ordinary chat takes no role from a running one.
 - **Who may claim by a sent line (0.20.0, #443, the owner's decision of
   F11).** A start line whose origin kind at `prompt.submit` is `peer` claims
   only when the role is free: no record of the same kind, project and state
@@ -524,6 +531,13 @@ another (#161, the planner's ruling).
   project is listed too; the Start lines page does not draw it. A session with
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
+
+### What is new in 0.23.3 (#555, a note before the start line)
+
+- **A note from another session, or a background task's notice, no longer uses
+  up the first read.** A chat that is cleared and started again gets its role
+  from the start line, also when such a note came first, and its queue entries
+  move to it. A typed text and a refused start line still use the read up.
 
 ### What is new in 0.23.2 (#347, the pane reads text as text)
 

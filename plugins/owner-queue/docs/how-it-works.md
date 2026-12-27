@@ -176,7 +176,8 @@ start line across the clear, and a new session must be able to take a role over.
 1. A role is its kind (`kindOf()`), its project (the queue file's path) and its state branch. A session holds one in
    the module variable `self`, a `SessionRecord` from `sessions.ts`. A claim comes from a start line that
    `firstPrompt()` reads (`startLineOf()`: text that begins "Act as the" and holds "state branch"), from an agent
-   role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
+   role's kind that `enroll()` held for the first prompt (a message another session sent, or a background task's
+   notice, that is no start line is not that prompt: `firstPrompt()` reads the next one), from `/owner role <kind> [<state branch>]`, or from
    `reclaim()` after a clear; each ends in `claim()`. `enroll()` itself never claims: on a resume or a compact it
    restores `self` from the session's record and saves it (a record that says `cleared` is left alone, and one that
    says `ended` becomes the `lost` line of step 10), and on any other start it only holds the kind.
