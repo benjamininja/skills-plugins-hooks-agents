@@ -32,12 +32,12 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 1. **PR #530** (#477, low): Green at `37bd8a8`, reviewed and re-proved (pull/530 issuecomment-8120380601). Ben's merge word is
    asked in the queue. On his yes: read Green and `main` again, tell the other managers and both planners (a hook changes),
    merge, pull both checkouts, close out t477-catalog-health; then the planner counts one day's cut starts.
-2. **PR #529** (#295, high): green by the builder's own check at `9963834`, not re-proved. **No input goes on GitHub.** In order: the
-   planner's count at the head (label `waits:planner`), then two review passes with no input in any comment, the hook tests by the
-   manager, the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
-   folder, which the builder was asked to write; if it is not there, ask the builder. Section P lies beside it.
-3. **#53** (low, card in Ready): dispatched under the trial of #300 when the planner has mended its brief (`waits:planner`,
-   issues/53 issuecomment-8120189030).
+2. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
+   fresh builder narrows the reader. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
+   second count; then two review passes with no input in any comment, the hook tests by the manager, the re-proof, and Ben's
+   word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
+3. **#53:** its builder runs. At its PR: the review, `tools/update_vendor_skills.py` with no argument (no drift on `ask-matt`), the
+   re-proof and Ben's word, since it changes a file under `skills/`.
 4. **#526** (medium, step 3 of #191, `Review: two`): the planner asks Ben for the go, not this manager. It is dispatched when
    the go is on the ticket and the card is in Ready. **#54** (low) follows #53 and stands in Backlog.
 
@@ -46,14 +46,15 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 - On Ben: the Decision on merging PR #530, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9.
 - On Ben: the Decision on how #185's security review reads the change, raised by the owner-queue manager, `Session:`
   95b2bb19-2e4c-4e0d-a6db-f21310180d75.
-- On the planner: its count for PR #529 at `9963834`, the brief of #53 (both `waits:planner`), Ben's go for #526.
+- On the planner: Ben's go for #526.
 - On the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
-  `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). Saved, idle (issues/295 issuecomment-8101269598). PR #529,
-  branch `worktree-t295-odd-syntax`, pushed head `9963834`.
+- **t295-odd-syntax,** #295, session d7dca859-99b7-4d21-abbc-5c4ea5a963d1: high, a fresh builder of 2026-12-27 on Ben's go
+  (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
+- **t53-ask-matt,** #53, session 0411cd25-6bdd-4223-a3fc-86dba9f25f4d: low, dispatched 2026-12-27 from `e534323` under the
+  trial (issues/53 issuecomment-8120569508).
 - **t477-catalog-health,** #477, session 02dc94f3-648c-4dd8-b784-19882679c37b: low, dispatched 2026-12-27 from
   `e534323` under the trial (issues/477 issuecomment-8120189027), idle: PR #530.
 
@@ -61,7 +62,7 @@ No reviewer is running. The last sweep was after PR #521: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447 and #518, all merged, and #477, running. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447 and #518, all merged, and #477 and #53, open. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
