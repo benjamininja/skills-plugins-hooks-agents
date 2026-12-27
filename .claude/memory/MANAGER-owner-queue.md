@@ -34,33 +34,32 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:39 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
-**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0. The
-session stands in its state worktree.
+2026-12-27, 14:43 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
+**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
-**Checked at this save:** `main` at `aa92fa6` (its tests still ran), PR #541's head and state, the
-builder's row. Not checked: whether the live checks under "Reads and checks due" have been seen.
+**Checked at this save:** PR #541 merged and #347 closed; the builder's session stopped. Not
+checked: `main`'s tests on `076135b` (they still ran), and whether the live checks under "Reads
+and checks due" have been seen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is the planner's of 2026-12-26 (#407's body). #234, #350, #185 and #344 are done and
-closed out.
+The order is #407's body. All of it is done but #226.
 
-1. **PR #541 (#347)** at `9dcc6a1`: F1's last case is closed (this manager ran it), the hygiene
-   hook passes and `tools/reproof.py` is `GREEN` on `main` at `aa92fa6`. Left: `pytest (windows)`
-   and `CLEAN` in one read, the proof as a comment on the PR, then Ben's merge word by button
-   here, at that head. Say what he sees: a link is drawn with its address, an indented bullet
-   stays text, a copy holds no hidden characters. Not seen live: how the app draws such a link.
-2. **The merge:** wait until the tests on `main`'s newest commit are green, one line to the other
-   two managers before it and after it. Then the general manager's pull, the closeout of
-   `t347-pane-text`, and `claude rm`.
-3. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in
-   the mod is built only if the count on #405
+1. **After the merge of PR #541 (#347)** as `076135b`: read `main`'s tests on that commit (red
+   there is a revert PR and an Action for Ben). When the general manager reports its pull, run
+   `closeout.py` for `t347-pane-text`, the dry run and then `--apply`, and
+   `claude rm 76701760` once it printed `removed`.
+2. **#226**, the last ticket: the planner's brief is asked (issues/226
+   issuecomment-8122879942, label `waits:planner`). It is medium, so Ben's go is asked by button
+   before the dispatch. When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a
+   lane back"). **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
+- On the general manager: the closeout pull with PR #541, asked on 2026-12-27.
+- On the planner: the brief of #226 (Next, item 2).
 - On the planner, holding nothing here: four draft bodies for the general lane, each with
   `waits:planner` (issues/401 issuecomment-8122576289): #209 (issuecomment-8122686186), #358
   (issuecomment-8122693041), #359 (issuecomment-8122715264, its test not run) and #233
@@ -74,9 +73,8 @@ closed out.
 
 ### In flight
 
-- **`t347-pane-text`**, #347, tier low, no profile, `-NoSetup`, session
-  76701760-e023-42cb-8d5f-efdf3961f977. Its PR #541 stands at `9dcc6a1`, F1's last case fixed;
-  it waits for the merge.
+- No builder runs and no PR of the lane is open. `t347-pane-text` (session 76701760) is stopped;
+  its worktree and branch wait for the closeout.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
@@ -101,6 +99,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
+- Of PR #541, live, in a process on mod 0.23.2: how the app draws a link of the form
+  `[text](address)`, now its text with the address behind it, and whether it can be pressed.
 - Of PR #531, live, in a process on mod 0.23.0: the pane heads the three queues `dff`, `tools`
   and `dugout`.
 - Of PR #519, live, in a process on mod 0.22.0: Ben's first press of `Accept
@@ -123,6 +123,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, Ben by button here: PR #541 merged at `9dcc6a1` as `076135b` (pull/541
+  issuecomment-8122871523).
 - 2026-12-27, the planner: way (a) on #347's parked test (issues/347 issuecomment-8121712917).
 - 2026-12-27, Ben in the planner's chat: everybody chips in on preparing, building stays by lane
   (issues/401 issuecomment-8122576289).
