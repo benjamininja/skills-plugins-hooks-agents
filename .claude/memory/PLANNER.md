@@ -31,7 +31,8 @@ No subagent and no background run is going on. Budget of this block: 300 lines /
    Two points are for Ben alone and stand in local memory (`security-review-2026-12-27`). At the end: one line without a finding on #482. **Nothing unfixed goes in public text.**
 3. **#191:** step 4 is merged (PR #560). **PR #564** (#562) stands at `2b32d71`: `main` with PR #561 is in and the advisories of both reviews are fixed (pull/564 issuecomment-8125284026). The general manager re-proves it when CI has finished and asks Ben's word.
    After it, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issues/191 issuecomment-8123587639; the general manager enters them as an Action on the planner's word.
-4. **#563, the pane sends a cleared planner its start line** (medium, owner-queue lane): in Ready since 16:27 UTC, #555 is merged (`9c624c4`). Ben's go in this chat is issuecomment-8124815235; the owner-queue manager asks it once more in its own chat. **When it is live,** the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried.
+4. **#563, the pane sends a cleared planner its start line** (owner-queue lane): PR #568 is open and in review. The planner's ruling is given: the design is accepted, with two corrections to ADR-0021, Revision 5 (issues/563 issuecomment-8125431394). If the review does not send the PR back, those two go into the text PR below, with one sentence more: a line that the pane sent is a start line only, and its sender's id proves nothing.
+   **When it is live,** the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried.
 5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
 6. **Cards:** #567 and #233 are in Ready; #51 (PR #565), #557 (PR #566) and #563 are at work. After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18; its card moves only on the planner's word after item 2), #57, #176 (full audit).
 7. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
@@ -87,6 +88,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-27, the planner: PR #568's open point is accepted, no change to the code (issues/563 issuecomment-8125431394).
 - 2026-12-27, the planner: #567 goes before #547 (its body); #233 takes one more allow rule (its body).
 - 2026-12-27, Ben, typed here: a security review of the planner and the whole repository, the research delegated (#482 issuecomment-8124865078).
 - 2026-12-27, Ben by button here: "Correct them" for #562 (issuecomment-8124815288) and "Go" for #563 (issuecomment-8124815235).
