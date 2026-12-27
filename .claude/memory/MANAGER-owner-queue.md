@@ -51,22 +51,22 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out, and Ben has set the
    names `dff`, `tools` and `dugout` (checked in the file, 2026-12-27).
-2. **#344** is merged: PR #534 as `53ab6c7`, 2026-12-27, the ticket closed. Left, in order:
-   `main`'s tests on `53ab6c7`; the general manager's pull; the closeout ("In flight").
+2. **#344** is merged: PR #534 as `53ab6c7`, 2026-12-27, the ticket closed, `main`'s tests green.
+   Left: the general manager's pull, then the closeout ("In flight").
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
    this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
    quotes: the dispatch script refuses a double quote.
-4. **#347** is next: in Backlog. The planner updates its body and moves its card; F1 to F3 of PR
-   #534's review may go in (issues/347 issuecomment-8121116136). What still holds in the code:
-   issues/350 issuecomment-8099122835. A medium ticket needs Ben's go.
-5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
+4. **#347** is next, right after that pull and closeout: tier low since 2026-12-27, its brief
+   stands, its card is in Ready, and the start check passed. No word of Ben is needed (#300);
+   the merge keeps it.
+5. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
-- On the general manager: the pull of `53ab6c7` on both checkouts, asked on 2026-12-27.
-- On the planner: #347's brief, asked on 2026-12-27.
+- On the general manager: the pull after PRs #535 and #536, with #534 in it. No merge here before
+  it is reported. It changes `parking.md` and `builder.md` of `session-rules`: read them new.
 - On Ben, holding nothing: he opens the app again, so that every chat runs mod 0.23.0. The mod
   before it leaves out an item `name = path`; each chat still shows its own project's queue.
   **This manager calls that restart** (role file, "An app restart"): at the end of the day, when
