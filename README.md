@@ -64,7 +64,9 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │       ├── COMMON-CORE.md
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/
-│   └── fabric-collection/                      # manifest-only: fabric-authoring/operations/skills (see plugins/README.md)
+│   ├── fabric-collection/                      # manifest-only: fabric-authoring/operations/skills (see plugins/README.md)
+│   ├── owner-queue/                            # live pane of the decisions and actions waiting on the owner
+│   └── session-dispatch-managers-build-review/ # dispatch builder sessions at the planned tier; rules and templates
 └── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active; builder-stop-check, registered by hand in builders' settings (see hooks/README.md)
 ```
 
