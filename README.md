@@ -33,7 +33,6 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── articulate/                             # the words in a product (ghaida/intent)
 │   ├── investigate/                            # plan and synthesize user research (ghaida/intent)
 │   ├── azure-resource-manager-playwright-dotnet/   # Azure Playwright Testing ARM SDK (.NET)
-│   ├── everything-claude-code/                 # Claude Code conventions reference
 │   ├── grill-me/                               # stress-test a plan via interview (no codebase)
 │   ├── grilling/                               # interview discipline, in rounds (grill-with-docs dependency)
 │   ├── domain-modeling/                        # GLOSSARY.md/ADR discipline (grill-with-docs dependency)
@@ -45,7 +44,6 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── implement/                              # build a spec/ticket via /tdd, closes with /two-axis-code-review
 │   ├── improve-codebase-architecture/          # scan for deepening opportunities, visual HTML report
 │   ├── prototype/                              # throwaway code to answer a design question
-│   ├── resolving-merge-conflicts/              # resolve an in-progress git merge/rebase conflict
 │   ├── setup-matt-pocock-skills/               # bootstrap: issue tracker, triage labels, doc layout
 │   ├── setup-project-memory/                   # full bootstrap: memory tier + setup-matt-pocock-skills + pre-commit/check-in-hygiene
 │   ├── subagent-audit/                         # structural audit: where a repo should delegate to subagents (vs hooks/skills)
@@ -64,7 +62,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │       ├── COMMON-CORE.md
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/
-│   ├── fabric-collection/                      # manifest-only: fabric-authoring/operations/skills (see plugins/README.md)
+│   ├── fabric-collection/                      # manifest-only: fabric-skills (see plugins/README.md)
 │   ├── owner-queue/                            # live pane of the decisions and actions waiting on the owner
 │   └── session-dispatch-managers-build-review/ # dispatch builder sessions at the planned tier; rules and templates
 └── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active; builder-stop-check, registered by hand in builders' settings (see hooks/README.md)
@@ -188,7 +186,6 @@ the personal `~/.claude/skills/`.
 | **improve-codebase-architecture** | Scan for deepening opportunities, present as a visual HTML report, grill through the chosen one. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **codebase-design** | Deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **prototype** | Small, throwaway program that answers one design question. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **resolving-merge-conflicts** | Resolve an in-progress git merge/rebase conflict. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **ask-matt** | Router: which skill or flow fits your situation, given everything above. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **setup-matt-pocock-skills** | Bootstrap: configures the issue tracker (GitHub/GitLab/local-markdown), triage labels, and domain doc layout the flow above assumes. Run once first. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **handoff** | Compact the current conversation into a handoff document for another agent to pick up. | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -206,9 +203,8 @@ the personal `~/.claude/skills/`.
 
 | Skill | Description | Source |
 |-------|-------------|--------|
-| **frontend-design** | Create distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. | [anthropics/claude-code](https://github.com/anthropics/claude-code) |
+| **frontend-design** | Create distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | **azure-resource-manager-playwright-dotnet** | Azure Resource Manager SDK for Microsoft Playwright Testing in .NET — management-plane ops (workspaces, quotas, name availability). | [microsoft/skills](https://github.com/microsoft/skills) |
-| **everything-claude-code** | Development conventions and patterns reference generated from the everything-claude-code project. | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 
 **App design** (from the `intent` plugin, [ghaida/intent](https://github.com/ghaida/intent), license CC0 1.0 — five of its 18 skills, for app work in Dugout Standard and dynasty first; each copy carries a local note, see `known_local_edits` in `vendor-skills.json`):
 
@@ -224,7 +220,7 @@ the personal `~/.claude/skills/`.
 - The other 13 skills of `intent` (`intent`, `blueprint`, `include`, `localize`, `measure`, `organize`, `philosopher`, `present`, `specify`, `storytelling`, `strategize`, `transpose`, `wireframe`), its six agents and its scripts — most overlap `wayfinder`, `grilling`, `prototype` and `frontend-design`, or serve stakeholder decks and markets this repo does not work in. The reading of all 18 is [on #388](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/388#issuecomment-7997192433); the blind trial of `investigate`, `organize` and `blueprint` is [here](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/388#issuecomment-7998016615).
 - Pocock's `research` skill (thin background-agent-reads-primary-sources tool) — the existing `deep-research` skill already covers this with more rigor (multi-source fan-out, adversarial claim verification).
 - `skills-for-fabric`'s `check-updates` skill — redundant with this repo's own `vendor-skills.json` / `tools/update_vendor_skills.py` mechanism.
-- `skills-for-fabric`'s `fabric-authoring`, `fabric-operations`, and `fabric-skills` bundles beyond their manifests — ~30 skills for Fabric workloads (Spark, Warehouse, KQL/Eventhouse, Eventstreams, Activator, migrations) unused by any project in this repo. See `plugins/README.md`.
+- `skills-for-fabric`'s `fabric-skills` bundle beyond its manifest — ~30 skills for Fabric workloads (Spark, Warehouse, KQL/Eventhouse, Eventstreams, Activator, migrations) unused by any project in this repo. See `plugins/README.md`.
 - `ponytail-review`/`ponytail-audit` (diff/repo-wide over-engineering scans) — overlap the existing `code-review` (reuse/simplification cleanups, `--fix`) and `simplify` skills. `ponytail-gain`/`ponytail-help` — low-value scoreboard/reference card.
 
 ---
@@ -270,7 +266,6 @@ none of this is obvious in the moment — it's built for exactly that.
 | **implement** | Building a ticket — drives `/tdd`, closes with `/two-axis-code-review` |
 | **tdd** | Writing tests — red-green-refactor, seam discipline |
 | **diagnosing-bugs** | Something's broken/throwing/slow and the cause isn't obvious |
-| **resolving-merge-conflicts** | An in-progress git merge/rebase has conflicts |
 | **two-axis-code-review** | Closing out a ticket-tracked change — Standards + Spec review |
 | **ponytail** | Every code-writing turn — YAGNI ladder, auto-active by design |
 | **ponytail-debt** | Periodically / end of session — harvest `shortcut:` markers |
@@ -301,7 +296,6 @@ skills; the report flow was removed 2026-12-26 (#54):
 | Skill | Why it's cross-cutting |
 |-------|------------------------|
 | **caveman** | Standing communication-style preference, not tied to any stage |
-| **everything-claude-code** | Reference doc for Claude Code conventions, consulted as needed |
 
 ---
 
@@ -311,9 +305,8 @@ Vendored skills are static copies of a single skill folder from each upstream re
 
 | Skill | Upstream repo | Source path within repo |
 |-------|---------------|-------------------------|
-| frontend-design | `anthropics/claude-code` | `plugins/frontend-design/skills/frontend-design/` |
+| frontend-design | `anthropics/claude-plugins-official` | `plugins/frontend-design/skills/frontend-design/` |
 | azure-resource-manager-playwright-dotnet | `microsoft/skills` | `.github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-playwright-dotnet/` |
-| everything-claude-code | `affaan-m/ECC` | `.claude/skills/everything-claude-code/` |
 | grill-me | `mattpocock/skills` | `skills/productivity/grill-me/` |
 | grilling | `mattpocock/skills` | `skills/productivity/grilling/` |
 | domain-modeling | `mattpocock/skills` | `skills/engineering/domain-modeling/` |
@@ -325,7 +318,6 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | implement | `mattpocock/skills` | `skills/engineering/implement/` |
 | improve-codebase-architecture | `mattpocock/skills` | `skills/engineering/improve-codebase-architecture/` |
 | prototype | `mattpocock/skills` | `skills/engineering/prototype/` |
-| resolving-merge-conflicts | `mattpocock/skills` | `skills/engineering/resolving-merge-conflicts/` |
 | setup-matt-pocock-skills | `mattpocock/skills` | `skills/engineering/setup-matt-pocock-skills/` |
 | tdd | `mattpocock/skills` | `skills/engineering/tdd/` |
 | to-spec | `mattpocock/skills` | `skills/engineering/to-spec/` |
@@ -348,7 +340,7 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | articulate | `ghaida/intent` (CC0 1.0) | `skills/articulate/` |
 | investigate | `ghaida/intent` (CC0 1.0) | `skills/investigate/` |
 
-Manifest-only entries (`fabric-authoring`, `fabric-operations`, `fabric-skills`) live under a separate `plugin_manifests_only[]` array in `vendor-skills.json` — see `plugins/README.md`.
+The manifest-only entry (`fabric-skills`) lives under a separate `plugin_manifests_only[]` array in `vendor-skills.json` — see `plugins/README.md`.
 
 ### Related (not a skill)
 
@@ -393,7 +385,7 @@ To add a new vendored skill, copy its folder into `skills/` and add a matching e
 - ~~**mattpocock/skills hooks check**~~ **Done** — no `hooks/` directory exists upstream; nothing left behind.
 - ~~**microsoft-docs skill**~~ **Done** — vendored for Microsoft research/planning scoping.
 - ~~**continual-learning hook review**~~ **Done, ported, then retired 2026-10-12** (see [ADR-0012](docs/adr/0012-retire-continual-learning.md)) — original evaluation: a real SQLite-backed learning-capture pattern, but built for GitHub Copilot CLI's hook format, not Claude Code's. Flagged as Goal 3 input (port, don't copy).
-- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); the four report skills were removed 2026-12-26 (#54) — unused, and upstream replaced them with one skill, `powerbi-report-cli`, which is not vendored, leaving `semantic-model-authoring` + `common/`; `fabric-authoring`/`fabric-operations`/`fabric-skills` kept manifest-only (~30 unused-workload skills, heavily overlapping each other) — see `plugins/README.md`.
+- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); the four report skills were removed 2026-12-26 (#54) — unused, and upstream replaced them with one skill, `powerbi-report-cli`, which is not vendored, leaving `semantic-model-authoring` + `common/`; `fabric-skills` kept manifest-only (~30 unused-workload skills); the manifests of `fabric-authoring` and `fabric-operations` were dropped on 2026-12-27 (#52) after upstream deleted them — see `plugins/README.md`.
 - ~~**ponytail evaluation**~~ **Done, and corrected a prior claim** — earlier research called ponytail "a direct competitor to caveman"; reading the actual upstream skill disproved that. Ponytail governs code generation (YAGNI ladder), caveman governs prose — they're designed to pair, not compete (ponytail's own SKILL.md says so). Vendored `ponytail` + `ponytail-debt`; skipped `ponytail-review`/`ponytail-audit` (redundant with `code-review`/`simplify`) and `ponytail-gain`/`ponytail-help` (low value). The `plugin.json`/`marketplace.json` reference-pattern goal is superseded by `skills-for-fabric`'s more mature real-world example, already captured above.
 
 **Goal 2 (saturate skills-plugins-hooks) is complete.** Remaining work moves to Goal 3:

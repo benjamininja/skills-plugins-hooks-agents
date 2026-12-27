@@ -8,9 +8,9 @@
 
 ## What's in this repo
 
-- **Skills** (40 loadable: 5 authored, 34 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
+- **Skills** (38 loadable: 5 authored, 32 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
 - **Plugins authored here** (2) — one folder per plugin under `plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.
-- **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
+- **Plugins** (1, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
 - **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.
 - **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for diffing. See ADR-0001.
 - **Agents** (9 here: personal-assistant, pr-code-reviewer, root-memory-propagation-auditor, skill-safety-auditor, stage-builder, supabase-consultant, supabase-router, tools-central-builder-manager, vendor-sync-reapply) — see each agent's own frontmatter `description`, and `docs/adr/` for the decision record behind it.
@@ -29,10 +29,9 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **diagnosing-bugs** | execute | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Diagnosis loop for hard bugs and performance regressions. |
 | **domain-modeling** | crystallize | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Build and sharpen a project's domain model. |
 | **evaluate** | execute | frontend | model | [ghaida/intent](https://github.com/ghaida/intent) | Structured UX evaluation that ranks specific issues by severity and states the change that fixes each. |
-| **everything-claude-code** | cross-cutting | reference | model | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Development conventions and patterns for everything-claude-code. |
 | **fantasy-football-python** | cross-cutting | dynasty | model | authored here | Expert Python Data Engineer and Fantasy Sports Architect for a 28-team, dual-conference dynasty fantasy football league. |
 | **fortify** | plan | frontend | model | [ghaida/intent](https://github.com/ghaida/intent) | Harden designs for real-world use by systematically identifying and designing for every condition outside the happy path. |
-| **frontend-design** | execute | frontend | model | [anthropics/claude-code](https://github.com/anthropics/claude-code) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. |
+| **frontend-design** | execute | frontend | model | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. |
 | **grill-me** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | A relentless interview to sharpen a plan or design. |
 | **grill-with-docs** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
 | **grilling** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Grill the user relentlessly about a plan, decision, or idea. |
@@ -46,7 +45,6 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **ponytail-debt** | execute | engineering-flow | model | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Harvest every shortcut: comment into one debt ledger, so deferrals get tracked instead of forgotten. |
 | **prototype** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Build a throwaway prototype to answer a design question. |
 | **read-the-damn-docs** | cross-cutting | engineering-flow | model | [BuilderIO/skills](https://github.com/BuilderIO/skills) | Use when implementing, integrating, upgrading, debugging, or answering anything involving third-party APIs, libraries, frameworks, CLIs, cloud services, model/provider SDKs, fast-moving product behavior, user requests f… |
-| **resolving-merge-conflicts** | execute | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Use when you need to resolve an in-progress git merge/rebase conflict. |
 | **semantic-model-authoring** | execute | powerbi-fabric | user | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Manages Power BI semantic models, including tables, columns, measures, relationships, field parameters, DAX, Import, DirectQuery and Direct Lake designs, sources, connections, permissions, refresh, and deployment. |
 | **setup-matt-pocock-skills** | plan | meta | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. |
 | **setup-project-memory** | plan | meta | user | authored here | Fully wire a brand-new (or partially-wired) project — memory scaffold, engineering-skills config, and pre-commit hooks — in one pass instead of three separate manual steps. |
@@ -73,9 +71,7 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 
 | Plugin | Upstream | Note |
 |---|---|---|
-| **fabric-authoring** | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Manifest only — the ~12 skills it references are not physically vendored (unused Fabric workloads: Spark, Warehouse, Eventhouse, Eventstream, Activator, medallion). |
-| **fabric-operations** | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Manifest only — see plugins/README.md. |
-| **fabric-skills** | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Manifest only — the full bundle (~30 skills), largely superset of fabric-authoring/fabric-operations. |
+| **fabric-skills** | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Manifest only — the full bundle (~30 skills; unused Fabric workloads: Spark, Warehouse, Eventhouse, Eventstream, Activator, medallion). |
 
 ## Hooks
 

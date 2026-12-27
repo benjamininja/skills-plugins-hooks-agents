@@ -13,7 +13,6 @@
     { "name": "diagnosing-bugs", "tags": ["execute", "engineering-flow"] },
     { "name": "domain-modeling", "tags": ["crystallize", "engineering-flow"] },
     { "name": "evaluate", "tags": ["execute", "frontend"] },
-    { "name": "everything-claude-code", "tags": ["cross-cutting", "reference"] },
     { "name": "fantasy-football-python", "tags": ["cross-cutting", "dynasty"] },
     { "name": "fortify", "tags": ["plan", "frontend"] },
     { "name": "frontend-design", "tags": ["execute", "frontend"] },
@@ -30,7 +29,6 @@
     { "name": "ponytail-debt", "tags": ["execute", "engineering-flow"] },
     { "name": "prototype", "tags": ["plan", "engineering-flow"] },
     { "name": "read-the-damn-docs", "tags": ["cross-cutting", "engineering-flow"] },
-    { "name": "resolving-merge-conflicts", "tags": ["execute", "engineering-flow"] },
     { "name": "semantic-model-authoring", "tags": ["execute", "powerbi-fabric"] },
     { "name": "setup-matt-pocock-skills", "tags": ["plan", "meta"] },
     { "name": "setup-project-memory", "tags": ["plan", "meta"] },
@@ -47,8 +45,6 @@
     { "name": "writing-great-skills", "tags": ["crystallize", "meta"] }
   ],
   "plugins": [
-    "fabric-collection/fabric-authoring (manifest-only)",
-    "fabric-collection/fabric-operations (manifest-only)",
     "fabric-collection/fabric-skills (manifest-only)"
   ],
   "hooks": [

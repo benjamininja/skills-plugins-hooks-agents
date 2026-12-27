@@ -3,16 +3,16 @@
   "skills": [
     {
       "name": "frontend-design",
-      "repo": "anthropics/claude-code",
+      "repo": "anthropics/claude-plugins-official",
       "branch": "main",
-      "pinned_ref": "dbdd79c",
-      "pinned_commit": "dbdd79cebfae5891f5b0fab6f7773ea520d289a7",
+      "pinned_ref": "44490cc",
+      "pinned_commit": "44490cccaf6d9f82fdeec9416fbf7c9bd72575dc",
       "source_path": "plugins/frontend-design/skills/frontend-design",
       "local_path": "skills/frontend-design",
       "known_local_edits": [
         {
           "file": "LICENSE.txt",
-          "reason": "added at vendoring — upstream's LICENSE lives at the plugin root, outside the vendored skill folder; copied in so attribution travels with the skill",
+          "reason": "added at vendoring — upstream's LICENSE lives at the plugin root, outside the vendored skill folder; copied in so attribution travels with the skill. Since #52 the skill lives in anthropics/claude-plugins-official, whose folder now holds its own LICENSE.txt (blob f433b1a) that differs from this copy; this copy stays",
           "local_sha": "cae5de2a8c69a0458f13473c0f030c2fc07612f6"
         }
       ]
@@ -25,15 +25,6 @@
       "pinned_commit": "073741f2fc5628b22e8a5f8b56fb3878c418ecb6",
       "source_path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-playwright-dotnet",
       "local_path": "skills/azure-resource-manager-playwright-dotnet"
-    },
-    {
-      "name": "everything-claude-code",
-      "repo": "affaan-m/ECC",
-      "branch": "main",
-      "pinned_ref": "40f1888",
-      "pinned_commit": "40f18885b19d06855c9a90c9d8e86c9a5c425689",
-      "source_path": ".claude/skills/everything-claude-code",
-      "local_path": "skills/everything-claude-code"
     },
     {
       "name": "grill-me",
@@ -161,15 +152,6 @@
       "pinned_commit": "321658273cb1d20b76026717d027d505790106d4",
       "source_path": "skills/engineering/prototype",
       "local_path": "skills/prototype"
-    },
-    {
-      "name": "resolving-merge-conflicts",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "81ddacb",
-      "pinned_commit": "81ddacb08b3878d07ac4fa2de60bd8a53bacba5b",
-      "source_path": "skills/engineering/resolving-merge-conflicts",
-      "local_path": "skills/resolving-merge-conflicts"
     },
     {
       "name": "setup-matt-pocock-skills",
@@ -445,26 +427,6 @@
   ],
   "plugin_manifests_only": [
     {
-      "name": "fabric-authoring",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/fabric-authoring/.github/plugin/plugin.json",
-      "local_path": "plugins/fabric-collection/fabric-authoring.plugin.json",
-      "_comment": "Manifest only — the ~12 skills it references are not physically vendored (unused Fabric workloads: Spark, Warehouse, Eventhouse, Eventstream, Activator, medallion). See plugins/README.md."
-    },
-    {
-      "name": "fabric-operations",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/fabric-operations/.github/plugin/plugin.json",
-      "local_path": "plugins/fabric-collection/fabric-operations.plugin.json",
-      "_comment": "Manifest only — see plugins/README.md."
-    },
-    {
       "name": "fabric-skills",
       "repo": "microsoft/skills-for-fabric",
       "branch": "main",
@@ -472,7 +434,7 @@
       "pinned_commit": "2e4e559428360f6d1355374a014adeb64366f2d5",
       "source_path": "plugins/fabric-skills/.github/plugin/plugin.json",
       "local_path": "plugins/fabric-collection/fabric-skills.plugin.json",
-      "_comment": "Manifest only — the full bundle (~30 skills), largely superset of fabric-authoring/fabric-operations. See plugins/README.md."
+      "_comment": "Manifest only — the full bundle (~30 skills; unused Fabric workloads: Spark, Warehouse, Eventhouse, Eventstream, Activator, medallion). See plugins/README.md."
     }
   ],
   "forks": [
