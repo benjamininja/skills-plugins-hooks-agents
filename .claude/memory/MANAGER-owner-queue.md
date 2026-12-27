@@ -34,27 +34,43 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 13:45 UTC, by session 292a30d8-dab0-4ca2-b25a-780e0dedf16c, named
-**tools-owner-queue-manager**. **At work,** not prepared: a short save after a dispatch.
+2026-12-27, 14:33 UTC, by session 292a30d8-dab0-4ca2-b25a-780e0dedf16c, named
+**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
+for its planner's reset. No background command and no subagent runs; one builder does ("In
+flight"). Compacts since the last clear: 0. The session stands in its state worktree.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
-**Checked at this save:** both checkouts at `cd723f3`, level with `origin/main`; the builder's
-row. Not checked: whether the live checks under "Reads and checks due" have been seen since.
-CI on `cd723f3` was still running when it was last read.
+**Checked at this save:** `main` at `83dfc38` with its tests green, PR #541's head and state, the
+builder's row. Not checked: whether the live checks under "Reads and checks due" have been seen.
+The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body). #234, #350, #185 and #344 are done and
 closed out.
 
-1. **#347** (low): wait for the builder `t347-pane-text` ("In flight"). When its PR is green: the
-   code review, `tools/reproof.py`, then Ben's word by button here, and the merge.
-2. After that merge: one line to the general manager, its pull, then the closeout.
+1. **PR #541 (#347):** read its newest comment and head. The review round is over (pull/541
+   issuecomment-8122692606): F2 is closed, F1 is upheld for one case, runs of backticks of
+   unequal length around a link. At the new head:
+   - check that case yourself, with no new reviewer: `plainLinks` of `parse.ts` in both
+     directions, and that nothing else changed since `cf0f29e`;
+   - `tools/reproof.py 541 <head>` from the live clone, CI and `CLEAN` in one read, and the
+     hygiene hook; post them on the PR;
+   - ask Ben for the merge word by button here, at that head. Say what he sees: a link is drawn
+     with its address, an indented bullet stays text, a copy holds no hidden characters. Not
+     seen live: how the app draws such a link.
+2. **The merge:** wait until the tests on `main`'s newest commit are green, one line to the other
+   two managers before it and after it. Then the general manager's pull, the closeout of
+   `t347-pane-text`, and `claude rm`.
 3. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in
    the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
+- On the planner, holding nothing here: four draft bodies for the general lane, each with
+  `waits:planner` (issues/401 issuecomment-8122576289): #209 (issuecomment-8122686186), #358
+  (issuecomment-8122693041), #359 (issuecomment-8122715264, its test not run) and #233
+  (issuecomment-8122716611).
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
@@ -65,12 +81,14 @@ closed out.
 ### In flight
 
 - **`t347-pane-text`**, #347, tier low, no profile, `-NoSetup`, session
-  76701760-e023-42cb-8d5f-efdf3961f977, base `cd723f3`, dispatched 2026-12-27 (issues/347
-  issuecomment-8121494688). Its proof goes through `grep`: read the counts, `0 fail`.
+  76701760-e023-42cb-8d5f-efdf3961f977, at work on F1's last case since this save. Its PR #541
+  stood at `cf0f29e`, `CLEAN` and green, re-proof `GREEN`; it waits for the new head. Its turn
+  cap is 30: if it has stopped short, a fresh one goes on with the same `-Name` ("Reference").
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
-#347 (at work). Nothing went wrong with the first five.
+#347 (PR #541). Nothing went wrong with the first five. On #347 a blocking finding was upheld:
+it counts as one that went wrong.
 
 ### Peers
 
@@ -112,6 +130,9 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, the planner: way (a) on #347's parked test (issues/347 issuecomment-8121712917).
+- 2026-12-27, Ben in the planner's chat: everybody chips in on preparing, building stays by lane
+  (issues/401 issuecomment-8122576289).
 - 2026-12-27, Ben by button here: PR #534 merged at `6314ce8` as `53ab6c7` (pull/534, the merge
   comment).
 - 2026-12-27, Ben by button here: PR #531 merged at `585e6e3` as `e20a34e` (pull/531, the merge
