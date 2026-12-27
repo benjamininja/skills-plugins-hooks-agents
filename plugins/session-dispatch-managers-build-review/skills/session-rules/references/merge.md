@@ -124,8 +124,9 @@ lines, the same in every project:
    the main branch.
 3. **The main branch stays green.** Before a merge the manager reads
    the last finished run on the main branch
-   (`gh run list --branch main --event push`; without the event the list
-   holds other runs too). If it is red, the fix or the revert goes first.
+   (`gh run list --branch main --event push`, and `--event schedule` too
+   where the project's tests run on a timer; without the event the list
+   holds other runs too). If either is red, the fix or the revert goes first.
    This gives every after-merge check a reader and covers the merged tree.
    It is a read, never a wait, but for the exception in merge point 3.
 4. **A skip fails safe.** A check skips by `if:` and only for paths
