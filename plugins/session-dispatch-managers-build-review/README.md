@@ -6,7 +6,8 @@ planner sets a tier on each ticket; the manager starts a builder at that
 tier with one script; the builder works in its own worktree and opens a
 PR, which the manager re-proves and merges.
 
-Windows only in 0.1.0: the script is Windows PowerShell 5.1.
+Made for Windows: the dispatch scripts are Windows PowerShell 5.1, and
+`app_token.py` keeps its key in the Windows Credential Manager.
 
 ## What is in it
 
@@ -82,8 +83,9 @@ the example settings files deny it.
    [Server-side rulesets](#server-side-rulesets).
 9. Optional: narrow the owner's own GitHub login to the project's
    repositories with a fine-grained token, after a test. The central
-   repository's `tools/token_check.py` runs that test; it writes only
-   throwaway branches and PRs and cleans them up (tools #204).
+   repository's `tools/token_check.py` runs that test; it writes only a
+   throwaway issue, label, commit, PR and two branches, and closes or
+   deletes them (tools #204).
 10. Optional: lint the real settings files for rules that repeat, shadow
     each other or never match (tools #192, checks 1 to 5 and 7). The
     central repository's `tools/settings_lint.py` reads the files and
@@ -492,8 +494,8 @@ folder. A second line follows it, `count of loose branches:`, read as
 `--branches` reads them. The manager runs it at every state-back.
 
 `--branches` lists each loose branch, a local branch that no worktree
-holds (the main checkout included) and that is not the main branch,
-with its verdict and a count line. With `--apply` it deletes each one
+holds (the main checkout included) and that is neither the main branch nor
+a `state/` branch, with its verdict and a count line. With `--apply` it deletes each one
 whose verdict is merged, by the same test as a builder's branch, with no
 open PR, and only when every read gave a clear answer: if `gh` fails or
 its PR list may be cut short at its limit, nothing is deleted and each
@@ -721,6 +723,14 @@ the ticket too: it only reads.
    git-credential`. `GH_CONFIG_DIR` steers `gh`, not `git push`: with another
    helper a builder's push goes out with the owner's stored login, and
    nothing in the dispatch checks it.
+6. Optional, where the repository has rulesets: add `re-proof` to the
+   required checks of the main branch, with its source left at any. GitHub
+   then refuses a builder's login a merge until a manager has set that mark
+   (`session-rules`, `references/merge.md`, "The mark `re-proof`"). First
+   check that no workflow has a job or a check named `re-proof`,
+   `statuses: write`, `checks: write` or `write-all`, that the repository's
+   default workflow permission is read, that auto-merge is off, and that
+   every manager of the project has started since that text went live.
 
 `tests/test_app_token.py` runs the script against a fake store and a fake
 GitHub, with a test key made in memory. Not proven by any test: the Windows
@@ -831,12 +841,13 @@ runs on, or the compact comes before the alarm. The
 hook also does not replace the `owner-queue` mod's idle trigger, End of Day or
 a stored start line, and it
 cannot type `/clear`. Its tests run on made-up transcripts under Git Bash;
-whether each of the three events reaches a desktop role session is checked by
+whether each of the five events reaches a desktop role session is checked by
 hand after the merge.
 
 **Speed.** Under Git Bash every external program costs about 0.15 s, so the
 script starts one (`tail -c`, which seeks to the end of the file) and does the
-rest with bash itself. On a made-up transcript of 15 MB the three events took
+rest with bash itself. On a made-up transcript of 15 MB the three events that were
+timed (`UserPromptSubmit`, `Stop` and `SessionStart`) took
 0.25 to 0.5 s here; `tests/test_context_alarm.py` prints the times.
 
 ## The owner's queue

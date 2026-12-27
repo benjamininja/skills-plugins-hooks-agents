@@ -159,6 +159,28 @@ apart by id: the builder's is the first 8 characters of the session id
 on the `started:` line, and the copy is the other row. Never stop by
 name.
 
+## When GitHub refuses a builder
+
+Only in a project whose `dispatch.json` has `builderToken`. What the builder
+does is in `references/builder.md` of `session-rules`, "When GitHub refuses
+the login".
+
+- **A dead token.** The manager runs `scripts/app_token.py status` with the
+  project's interpreter. In use: `scripts/app_token.py renew <main checkout>`.
+  Not in use, as it is when the project's last dispatch was more than 12
+  hours ago: `scripts/app_token.py start <main checkout>`. On `renewed` it
+  tells the builder to go on. Exit 75 means that another run holds the lock:
+  once more after a minute. Any other end is parked with the script's last
+  lines.
+- **A commit that changes a workflow file.** The manager reads every change
+  under `.github/workflows/` in `origin/main...<commit>` against the brief,
+  then pushes that commit and no later one, with its own login:
+  `git -C <worktree> push origin <commit>:refs/heads/<branch>`. It is not
+  pushed, and goes to the planner, when it changes a workflow file the brief
+  does not name, or when a workflow in it has a job or a check named
+  `re-proof`, `statuses: write`, `checks: write` or `write-all`: such a
+  workflow could set the mark (`session-rules`, `references/merge.md`).
+
 ## Close out, only when a builder has stopped
 
 Never while it is still running. Two cases only: a builder this session

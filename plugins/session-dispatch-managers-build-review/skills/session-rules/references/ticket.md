@@ -25,12 +25,15 @@ done condition, changes after the owner's go, the planner who changes it
 says on the ticket that the go has ended, and the go is asked again.
 
 What the builder can do limits what a brief may ask, so whoever writes one
-knows these three:
+knows these four:
 
 - each command in it has a form of "Command forms a builder's mode lets
   through" in `references/builder.md`;
 - a builder writes no file under `.claude/` (the same file, "A builder's
   state"), so a change there is no builder's work;
+- a brief that changes a file under `.github/workflows/` says so: where the
+  builders have a login of their own, the manager pushes that commit
+  (`references/builder.md`, "When GitHub refuses the login");
 - a `Review: two` line on the ticket asks for two review passes
   (`references/code-review.md`, "Two passes").
 

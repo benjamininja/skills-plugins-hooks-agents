@@ -46,6 +46,8 @@ runs on that one role file. The owner-queue lane ends with its parent, #407.
 **Preparing is shared, building goes by lane** (the owner, 2026-12-27, #401). At
 the planner's ask a manager drafts any lane's ticket, as a comment that starts
 `Draft body`, and sets `waits:planner`. The planner checks it and sets the tier.
+A ticket goes by its main file, whatever catalog file its work also writes. The
+review ruleset (`skills/tools-code-review/`) stays with the general lane.
 
 The interpreter for the proofs in this file is this repository's own `.venv`
 in the main checkout, which the owner makes. `.claude/dispatch.json` is the
@@ -114,12 +116,12 @@ start; the Current block of [PLANNER.md](PLANNER.md), down to its
 file this file names. It runs `git fetch origin` first and reads the state
 file with
 `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
-never from a worktree's copy. It then resets its managers (`session-rules`,
-"The reset"), runs `gh issue list --state open --limit 200` and `gh pr list`
-for this repository. What carries the label `waits:planner` comes first, then
-the Next list. A ticket's comments it reads
-as `session-rules`, "Read what the step needs", says. The Reference part, an
-ADR or a brief is read when a step needs it.
+never from a worktree's copy. In the first turn of the morning it now tells the
+owner what waits on the owner (`references/day.md`). It then resets its managers
+(`session-rules`, "The reset"), runs `gh issue list --state open --limit 200` and
+`gh pr list` here. What carries the label `waits:planner` comes first, then the
+Next list. `session-rules`, "Read what the step needs", says how it reads a
+ticket's comments. The Reference part, an ADR or a brief is read at its step.
 
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:
@@ -179,21 +181,18 @@ are **low and haiku**. Every condition there applies as written.
 - the required CI checks in the table below pass at the PR's head, and the PR
   has no conflict, on one read of
   `gh pr view <n> --json headRefOid,mergeStateStatus,statusCheckRollup`.
-  `mergeStateStatus` is `CLEAN`; any other merge state is not Green.
-  **Windows is part of Green on a PR again** (the owner's button of
-  2026-11-26, "Required, 6 shards", #187): the one check to read is
-  `pytest (windows)`, never a single shard. The Ubuntu job runs the whole
-  test suite, and Windows runs it again in six shards; those runs and the
-  `CATALOG.md` check are the proof (#273). A builder still runs the tests it
-  touched before it opens its PR. A builder with a venv also checks the
-  catalog: it runs `.venv/Scripts/python.exe tools/build_catalog.py`, with no
-  flag and never with the main checkout's interpreter, then
-  `git diff CATALOG.md`, and commits `CATALOG.md` when that diff is not
-  empty. A brief whose PR may change what the catalog lists says
-  `venv: light`, so a builder with no venv never has to fix the catalog (the
-  owner's buttons of 2026-11-29, #349). A PR that adds a Windows-only test
-  which reads a tracked `.md` file outside `tests/` says so in its body: the
-  `.md` skip of that check then has to narrow;
+  `mergeStateStatus` is `CLEAN`; any other merge state is not Green. Once the
+  ruleset asks for `re-proof`, `BLOCKED` for that missing mark alone is Green
+  too, up to the mark (`session-rules`, `references/merge.md`).
+  **Windows is part of Green on a PR** (the owner's button of 2026-11-26, #187):
+  the one check to read is `pytest (windows)`, never a single shard. The Ubuntu
+  and Windows runs of the whole suite and the `CATALOG.md` check are the proof
+  (#273). A builder still runs the tests it touched before it opens its PR. One
+  with a venv also checks the catalog: it runs
+  `.venv/Scripts/python.exe tools/build_catalog.py`, with no flag and never with
+  the main checkout's interpreter, then `git diff CATALOG.md`, and commits the
+  file when that diff is not empty. A brief whose PR may change what the catalog
+  lists says `venv: light` (the owner's buttons of 2026-11-29, #349);
 - the `check-in-hygiene` pre-commit hook passes on the commit;
 - after any change under `plugins/owner-queue/`:
   `claude plugin test plugins/owner-queue` passes on the merged tree
@@ -215,6 +214,7 @@ on 2026-11-26 (#187); the planner re-reads them at its sweep.
 | `pytest (ubuntu-latest)` | every test that is not Windows-only: the tools, the hooks' logic, the dispatch scripts, the ADR index, the plugin files | every PR, and each push to `main` | 1.4 min | yes |
 | `CATALOG.md is current` | the catalog matches the skills, plugins, hooks and agents in the tree | every PR, and each push to `main` | 0.1 min | yes |
 | `pytest (windows)` | the same suite on Windows, with the tests that run only there (about 56) and the hooks as this machine runs them; it stops a Windows-only fault before the merge, the kind a revert does not undo when a script has already deleted something | every PR except one whose changed paths all end in `.md` with none under `tests/`; each push to `main` | 4.8 min, six shards side by side | yes |
+| `re-proof`, a mark the manager sets, no workflow | a merge that no manager has re-proved: the builders' own login can't set it | every PR, from the day the owner adds it to the ruleset (#191, step 5) | one call | yes, from that day |
 | `vendor-check.yml` | news of upstream changes to vendored skills; it opens an issue and applies nothing | weekly, no PR | not measured | no |
 | `threat-model-review.yml` | the dated read of ADR-0018; it opens one issue and changes nothing | every three months, no PR | not measured | no |
 
@@ -226,7 +226,7 @@ on 2026-11-26 (#187); the planner re-reads them at its sweep.
 - **The `.md` skip holds for the tests as they are** (read on 2026-11-26): no
   Windows-only test reads a tracked `.md` file outside `tests/`. A
   Windows-only test that does is a reason to narrow the skip, and whoever
-  adds one says so on the PR.
+  adds one says so in the PR's body.
 - **The three harms of line 2, here.** This repository applies no migration
   and publishes no data. No check scans for a secret or personal data, so a
   PR that adds or changes a settings file, a credential file or an `.env`
@@ -278,7 +278,7 @@ the owner's word; a root file such as `vendor-skills.json` or `manifest.json`
 is one. One path inside the list keeps the owner's word too:
 `tools/reproof.py`, the script that reads Green (the owner's button of
 2026-11-29, #353). The manager reads the ruleset once before its first merge
-on Green and records on #187 that the three names are there.
+on Green and records on #187 that the three names are there. `re-proof` covers no path.
 
 **Before each merge** the manager reads `main`'s last finished run. A red run
 stops every merge but the fix or the revert, and the owner and the planner
