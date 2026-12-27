@@ -160,7 +160,10 @@ else in this ADR changes.
   entries in the three queues had an id, and no ticket told of a case
   where a number misled anyone. An id would also change how an entry is
   matched to the pane's records of its answers, where answers were lost
-  before (#234).
+  before (#234). With it falls the `Id:` that ADR-0014 names in the
+  request line ("one prompt in two parts"): the line holds the entry's
+  place and the queue's name. The mod still reads an `Id:` line, so no
+  agent writes one.
 - **So an entry is named by its title and its ticket's link.** Its number
   in the pane is a place in the list and shifts, as the first text says of
   the time before ids.

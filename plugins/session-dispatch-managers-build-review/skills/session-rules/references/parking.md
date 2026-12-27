@@ -29,8 +29,9 @@ repository folder's name. The format head is
 By its title, with its ticket's link. It has no id of its own (the owner,
 2026-12-26, tools #185; ADR-0016, Revision 1). The number that the pane
 shows, such as `d2`, is the entry's place in the list of what waits, and it
-changes when another entry comes or leaves. So no message, ticket or state
-file names an entry by its number.
+changes when another entry comes or leaves. So no message a session writes,
+and no ticket or state file, names an entry by its number. No agent writes
+an `Id:` line: the mod still reads one.
 
 ## The five steps
 
