@@ -17,7 +17,7 @@ Last state-back: 2026-12-27, 17:03 UTC, before a clear.
 ### Saved
 
 2026-12-27, 17:03 UTC, by session a7142298-1cdc-488e-8826-673e32c4ca6f (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** after the 300K alarm (303,635 tokens). Ben started it at about 16:36 UTC. This planner reset the general manager at 17:02 UTC, after its own prep; the owner-queue manager started again after a clear; the docs manager was at work. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3).
+**Prepared,** after the 300K alarm (303,635 tokens). Ben started it at about 16:36 UTC. This planner reset the general manager at 17:02 UTC, after its own prep; the owner-queue manager started again after a clear, and the docs manager at 17:06 UTC. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3).
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
 
 ### Next
@@ -34,7 +34,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 4. **#563, the pane sends a cleared planner its start line** (owner-queue lane): PR #568 is in its one review round with a fresh builder, which also takes the planner's two corrections to ADR-0021 (issues/563 issuecomment-8125431394).
    **When it is live,** the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
 5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
-6. **Cards:** at work are #567 (PR #569), #233 (PR #570), #51 (PR #565) and #563 (PR #568); nothing is in Ready. After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18; its card moves only when #567 has merged), #57, #176 (full audit).
+6. **Cards:** at work are #567 (PR #569), #233 (PR #570), and #563 (PR #568); #51 is merged (PR #565, `a167674`) and its closeout is next, so #432 can move to Ready after it; nothing is in Ready. After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18; its card moves only when #567 has merged), #57, #176 (full audit).
 7. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
 8. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body. Look then too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
 9. **#430** (with Ben), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
@@ -53,7 +53,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 
 - **On Ben:** his answer on the security list, asked in this chat (item 2). No entry of this session is in the queue.
 - **On the general manager:** PR #529; #233 (PR #570); its one line to the dynasty planner about the pin (#557 is merged, `c27d2e0`; #410 closes when both have moved); the worktree of dotclaude's merged branch, which Ben has said yes to removing (pull/560 issuecomment-8124618353).
-- **On the owner-queue manager:** #563. **On the docs manager:** #51 (PR #565), #567 (PR #569).
+- **On the owner-queue manager:** #563. **On the docs manager:** #567 (PR #569), the closeout of #51.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359), and its pin of `check-in-hygiene`, sent at 16:24 UTC.
 - **Running beside this chat:** nothing.
 
