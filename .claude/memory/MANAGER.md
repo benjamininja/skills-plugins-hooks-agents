@@ -41,9 +41,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 ### Waiting
 
 - On Ben: the Action "Two settings for the merge-guard try", the planner's (#191).
-- On Ben: the Action "Give each project its short name in the queue pane", the owner-queue manager's (#185). Ticked, and the three
-  names stand in his settings (checked). Step 7, opening the app again, is not done: that manager calls it. The entry leaves the
-  queue after it. Until then the open chats run the older mod, which by that entry leaves out a project whose line has a name.
+- On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
+  in the pane (issues/185 issuecomment-8120958554). Its Action is done and left the queue. Until then the open chats run the
+  older mod, which by its entry leaves out a project whose line has a name.
 - On the owner-queue manager: nothing. PR #531 is merged and closed out; its new builder is t344-fewer-reads.
 
 ### In flight
