@@ -10,18 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 13:17 UTC, at work.
+Last state-back: 2026-12-27, 13:30 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 13:17 UTC, by session 31132dbe-bf60-417a-b5e8-538f8d17ff20 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+2026-12-27, 13:30 UTC, by session 31132dbe-bf60-417a-b5e8-538f8d17ff20 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
 which a clear keeps). **At work, not prepared.** Compacts since the last clear: 0.
 Started at 13:10 UTC by the general manager's start line, the second try of #426; Ben typed nothing.
 The three managers were at work and not prepared at 13:12 UTC, so none was reset. No reset is due before one says it is prepared; **the first one is
 also the open check of #426:** does the app take a manager's clear from a planner that a session started? The result goes on #426.
-Sizes: this block 143 lines / 12,847 bytes (budget 300 / 18,000).
+Sizes: this block 146 lines / 13,308 bytes (budget 300 / 18,000).
 The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older ruling under Decided.
 
 ### Next
@@ -31,21 +31,23 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
    settings are saved** (here or by the queue entry): read the ruleset, run the five lines, post the results. If the try passes: the text of Green
    and the manager's call go into the PR of 4b, and the body's point "Open, before step 5" is rewritten. If it fails: the login's right goes back to
    read-only, and Ben gets the choice again. Then he deletes that repository. #526 (step 3) is with its builder.
-2. **#426, the second try worked** (issues/426 issuecomment-8121110454 and issuecomment-8121155494, with the count: 49 planner starts by hand on
-   2026-12-26). Ben is asked by button whether the way stays, for all three planners, for this one alone, or not at all. On a yes: his answer on
-   #426, the rule text into a PR of the planner (`session-rules`: "no session clears itself", who sends a start line, `references/reset.md` and
-   `references/save.md`, step 5), and one line to the other two planners.
+2. **#426: the self-restart stays, a standing rule for every project's planner** (Ben, 2026-12-27, issues/426 issuecomment-8121241937). The docs
+   manager sends the planner's start line, else the builder manager, else a session the planner picks. **PR #538** holds the rule text: a document
+   review, then, once PR #536 has merged, take `main` in on its branch `docs/planner-self-restart` (the version line conflicts: 0.9.36 stands), then
+   Ben's word in the general manager's chat. **At this planner's next save** the docs manager sends the line, by the steps in that PR's `reset.md`.
+   After the merge: one line to the dynasty and dugout planners (their role files get the same two lines), and the planner's PR in dotclaude for
+   `preferences.md`, "Ben clears the planners". Open: the first reset of a manager by a planner started this way, onto #426.
 3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the second count.** The first, at `9963834`, was 74 where fewer than 20 is the
    goal (pull/529 issuecomment-8120512968), so a fresh builder narrows the reader first, by section P, last part. The way to count stands in local memory
    (`count-scripts-for-295`): the PR's reader over all real calls, the checks repeated in Python, then the newly refused through both whole
    hooks. Post counts only. Then two review passes and Ben's word. After its merge tell the dynasty planner.
 4. **Rule-text PRs of the planner:** (a) **PR #536 is open at `cf6e17c`** (names only, no entry ids; #527; part 6 of #528): reviewed, its three
-   advisories fixed; left are CI and Ben's word in the general manager's chat. After its merge one line to the dynasty and dugout planners, for the
+   advisories fixed, CI green; left is Ben's word in the general manager's chat. After its merge one line to the dynasty and dugout planners, for the
    heads of their queue files; the general manager knows. Its worktree is that of the branch `docs/names-only-no-ids`; the closeout takes it. (b) step 4 of #191, with step 3: the App's text is data, what a builder does when GitHub refuses its token, who builds a
    workflow file, and the merge guard if it passes.
 5. **The general lane:** PR #535 (#54) is open; then #528 goes to Ready for the docs lane, since both write `README.md`, and Ben gets the
    Action with the four links (#54's body, its end). Count one day's cut after #477's pull and post the number there.
-   **The owner-queue lane:** PR #534 (#344, cut to one change and its texts) is open; then #347, whose body the planner brings up to date first.
+   **The owner-queue lane:** PR #534 (#344) is merged (`53ab6c7`); next is #347, whose body the planner brings up to date first.
    **The docs lane:** #528; **#533** (medium, the baseball guide) is with its builder, before #528, on Ben's word (issues/533 issuecomment-8120985036);
    **PR #537** is read against `main` at `44ccd74`, no breach (pull/537 issuecomment-8121159990); left are the docs manager's re-proof and merge.
 6. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last)
@@ -61,7 +63,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 - **The git hook's file, one writer at a time:** #295 first, then #200, #213. #295 takes the first half of #200; its body and tier are set
   again when #295's PR has merged.
-- **The mod's file, one writer at a time:** #344, #347, then #226, which is blocked by those. The planner brings each body up to
+- **The mod's file, one writer at a time:** #347, then #226, which is blocked by it. The planner brings each body up to
   date when its turn comes; #226 gets its tier and brief then.
 - **#359:** whether a builder's settings bind the `web-fetch` subagent; then the web line in the rules.
 - **#431 and #432** (dynasty's #1029 waits on #431): when it is settled who builds in `project-memory-template`, and from which checkout. Until then the
@@ -78,8 +80,8 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 ### Waiting
 
 - **On Ben:** the two settings of Next 1, by hand (the entry was open at 13:11 UTC): a queue Action, "Two settings for the merge-guard try: a right for the sessions' login, and a rule on
-  the throwaway repository", `Session:` 31132dbe-bf60-417a-b5e8-538f8d17ff20; the button of Next 2. The merge words for PRs #534, #535 and #536 are asked by their managers.
-- **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; the merge question of PR #536; #526.
+  the throwaway repository", `Session:` 31132dbe-bf60-417a-b5e8-538f8d17ff20. The merge words for PRs #535, #536 and later #538 are asked by the general manager.
+- **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; the merge question of PR #536; the document review of PR #538; #526.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -149,6 +151,7 @@ State PR #441 is merged (`500a008`, 2026-12-24). One line per topic; the reasons
   issuecomment-8099269434).
 - 2026-12-27, Ben by button: go for #526, the trial of #426; in the queue: merge PR #530, and #185's review by the plain form.
 - 2026-12-27, Ben by button here: "Try it" for the merge guard of #191; "One more try" for #426.
+- 2026-12-27, Ben by button here: the self-restart stays, and who sends the line (issues/426 issuecomment-8121241937).
 - 2026-12-27, the planner: `/deep-research` stays in `ask-matt` (issues/53 issuecomment-8120788382); #344 cut to one change, no queue read after each tool
   call, by a count of 26,897 calls on 2026-12-26 (its body).
 - 2026-12-27, the planner: #527 needs no script, a pipe into `grep` does it; #528 is low, after #54, and the README's credit table loses its pin
