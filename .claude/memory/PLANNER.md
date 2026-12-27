@@ -10,7 +10,7 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 12:47 UTC, the save at 300K.
+Last state-back: 2026-12-27, 12:52 UTC, before Ben's clear.
 
 ## Current
 
@@ -18,20 +18,19 @@ Last state-back: 2026-12-27, 12:47 UTC, the save at 300K.
 
 2026-12-27, 12:47 UTC, by session 972a3837-bb56-48bb-a29a-2cc6b2cefdb5 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
 which a clear keeps). **Prepared,** past the 300K alarm. Compacts since the last clear: 0.
-**This clear is the one-day trial of #426** (issuecomment-8120576168): the planner clears itself, and the general manager sends the start line.
+**Ben types this clear.** The trial of #426 stopped at its first try: the app refused the planner's clear of itself while a message was waiting
+(issues/426 issuecomment-8120678965).
 The three managers are at work and were not prepared at this save, so no reset is due before one says it is.
 Sizes: this block 136 lines / 11743 bytes (budget 300 / 18,000).
 The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older ruling under Decided.
 
 ### Next
 
-1. **#191, first of all, by button.** Ben sent a picture in this chat on 2026-12-27: the merge of
-   https://github.com/benjamininja/builder-token-trial/pull/2 reads as blocked unless he ticks the bypass box. The answer in the chat went with the clear,
-   so give it again, short: he did nothing wrong, the rule shows itself so to the owner, and the pull request stays open for one try. **Ask him:** may
-   Claude try the plain `gh pr merge 2 --squash` there, without `--admin`, as a manager would? If it is refused, step 5 of #191 needs another way
-   (issuecomment-8120647141 has the two to look at). #526 is not affected: it has Ben's go and the general manager dispatches it.
-2. **#426, the trial:** read what the general manager wrote there about this restart, and what Ben typed. It runs once; after it the rule is as before,
-   until Ben decides on the result.
+1. **#191.** The rule Restrict updates can't go on a real `main`: a manager's plain merge was refused under it (issues/191 issuecomment-8120712978).
+   Read whether Ben has merged https://github.com/benjamininja/builder-token-trial/pull/2 with the bypass box; then post line 8, and he can delete that
+   repository. **Then find the facts for step 5's other way** (the comment names two) before anything goes to Ben. #526 is not affected: it has his go.
+2. **#426:** the trial's first try failed. Read what the general manager wrote there, then ask Ben by button whether the steps get a second try at the end
+   of a later turn, or the trial ends here.
 3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the second count.** The first, at `9963834`, was 74 where fewer than 20 is the
    goal (pull/529 issuecomment-8120512968), so a fresh builder narrows the reader first, by section P, last part. The way to count stands in local memory
    (`count-scripts-for-295`): the PR's reader over all real calls, the checks repeated in Python, then the newly refused through both whole
@@ -74,7 +73,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 ### Waiting
 
-- **On Ben:** the button of Next 1. After #185's merge: an Action with the new text of his `queues` setting. No question was open at this save.
+- **On Ben:** the merge by hand of Next 1. After #185's merge: an Action with the new text of his `queues` setting. No question was open at this save.
 - **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; the dispatch of #526.
 - **Running in the background of this chat:** nothing. No subagent.
 
