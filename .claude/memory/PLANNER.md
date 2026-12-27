@@ -10,30 +10,30 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 16:28 UTC, before a clear.
+Last state-back: 2026-12-27, 16:55 UTC, a save between steps.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 16:28 UTC, by session 7a339199-e78e-4b82-93fe-f6e45722d99d (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** after the 300K alarm (304,840 tokens). Ben started it at about 16:08 UTC. No manager was reset: none was prepared. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3, F7 of #562).
-**No subagent and no background run is left:** all four reviewers of item 2 have reported.
-Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
+2026-12-27, 16:55 UTC, by session a7142298-1cdc-488e-8826-673e32c4ca6f (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**At work, not prepared.** Ben started it at about 16:36 UTC. No manager was reset: Ben had restarted the general manager himself, and the other two are at work. Compacts since the last clear: 0. After the next prep Ben types the two lines; no session sends them (item 3).
+No subagent and no background run is going on. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
 
 ### Next
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
-1. **What carries `waits:planner`:** nothing at 16:30 UTC. **PR #529** (#295, high) comes with **the third count,** as soon as it carries the label. The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
+1. **What carries `waits:planner`:** nothing at 16:45 UTC. **PR #529** (#295, high) comes with **the third count,** as soon as it carries the label (its builder pushed `567c94c`). The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
    (pull/529 issuecomment-8121844823). The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
-2. **The security review Ben asked for today** (the planner and the whole repository; #482 issuecomment-8124865078): four read-only reviewers have reported, one area each: public exposure; CI, settings and supply chain; injection into the sessions; first-party code. Where their reports are, and how to go on, stands in local memory (`security-review-2026-12-27`).
-   Next action: check each finding, tell Ben in this chat, worst first, and put unfixed ones in a draft advisory. **Nothing unfixed goes in public text.**
-3. **#191:** step 4 is merged (PR #560, `e2a073e`). **PR #564** (#562, head `2482376`, CI running at the save: six corrections and the hold on a planner's own restart, Ben's go) is with the general manager for one document review, the re-proof and Ben's word, after PR #561. When #561 has merged: take `main` in, keep version 0.9.42.
+2. **The security review Ben asked for today** (#482 issuecomment-8124865078): the four reports are checked against the code, and the detail is in the draft advisory GHSA-rmcm-hp7c-7x2x, section R (R1 to R14). **#567** (low, docs lane, Ready) is R1 and R5; #547 is blocked by it.
+   Ben got the list in this chat, worst first, with one question: go for the rest. **On his go:** a low ticket for R2 (general lane; until then no pull request from outside is re-proved, told to the general manager); a planner's text PR for R3, R4, R13 and the field of R2 in the Green read; Actions for his settings (R6, R7, R8, R9); R10 and R11 go into the next ticket of the guard hook after PR #529; R12 and R14 are his choice.
+   Two points are for Ben alone and stand in local memory (`security-review-2026-12-27`). At the end: one line without a finding on #482. **Nothing unfixed goes in public text.**
+3. **#191:** step 4 is merged (PR #560). **PR #564** (#562) stands at `2b32d71`: `main` with PR #561 is in and the advisories of both reviews are fixed (pull/564 issuecomment-8125284026). The general manager re-proves it when CI has finished and asks Ben's word.
    After it, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issues/191 issuecomment-8123587639; the general manager enters them as an Action on the planner's word.
 4. **#563, the pane sends a cleared planner its start line** (medium, owner-queue lane): in Ready since 16:27 UTC, #555 is merged (`9c624c4`). Ben's go in this chat is issuecomment-8124815235; the owner-queue manager asks it once more in its own chat. **When it is live,** the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried.
-5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready, after #358. **#550,** the waiting line, is designed and `held` until then.
-6. **Cards:** #51, #557 and #563 are in Ready. After #358: #233 (Ben's paste is done and checked, issuecomment-8124002875; its block is read from the main checkout's local settings file). After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18; its card moves only on the planner's word after item 2), #57, #176 (full audit).
+5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
+6. **Cards:** #567 and #233 are in Ready; #51 (PR #565), #557 (PR #566) and #563 are at work. After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18; its card moves only on the planner's word after item 2), #57, #176 (full audit).
 7. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
 8. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body. Look then too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
 9. **#430** (with Ben), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
@@ -50,9 +50,9 @@ Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py
 
 ### Waiting
 
-- **On Ben:** no entry of this session is in the queue. The merge word for PR #564 comes in the general manager's chat.
-- **On the general manager:** PR #529; #358 (PR #561); PR #564; the worktree of dotclaude's merged branch, which Ben has said yes to removing (pull/560 issuecomment-8124618353).
-- **On the owner-queue manager:** #563. **On the docs manager:** #51.
+- **On Ben:** his answer on the security list, asked in this chat. No entry of this session is in the queue. The merge word for PR #564 comes in the general manager's chat.
+- **On the general manager:** PR #529; PR #564; #557 (PR #566); #233; the worktree of dotclaude's merged branch, which Ben has said yes to removing (pull/560 issuecomment-8124618353).
+- **On the owner-queue manager:** #563. **On the docs manager:** #51 (PR #565), #567.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359), and its pin of `check-in-hygiene`, sent at 16:24 UTC.
 - **Running beside this chat:** nothing.
 
@@ -87,6 +87,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-27, the planner: #567 goes before #547 (its body); #233 takes one more allow rule (its body).
 - 2026-12-27, Ben, typed here: a security review of the planner and the whole repository, the research delegated (#482 issuecomment-8124865078).
 - 2026-12-27, Ben by button here: "Correct them" for #562 (issuecomment-8124815288) and "Go" for #563 (issuecomment-8124815235).
 - 2026-12-27, the planner: #358 adds its deny line to the research template too (issues/358 issuecomment-8124754653); #51 leaves a history line as it is (issues/51 issuecomment-8124949693); the page of #563 may grow to 330 lines (issuecomment-8124996156).
