@@ -34,23 +34,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:47 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
+2026-12-27, 14:48 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
 **tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
-**Checked at this save:** `main`'s tests are green on `076135b` (PR #541); the general manager's
-pull has not been made. Not checked: whether the live checks under "Reads and checks due" have
-been seen.
+**Checked at this save:** `main`'s tests are green on `076135b` (PR #541), both checkouts stand
+there, and `t347-pane-text` is closed out: worktree, branch and session are gone. Not checked:
+whether the live checks under "Reads and checks due" have been seen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
 The order is #407's body. All of it is done but #226.
 
-1. **The closeout of `t347-pane-text`** (PR #541, merged as `076135b`, `main` green): when the
-   general manager reports its pull, which is the first step of its next start (asked on the PR,
-   pull/541 issuecomment-8122893964), run `closeout.py` for it, the dry run and then `--apply`,
-   and `claude rm 76701760` once it printed `removed`.
-2. **#226**, the last ticket: the draft body is posted (issues/226 issuecomment-8122998625,
+1. **#226**, the last ticket: the draft body is posted (issues/226 issuecomment-8122998625,
    label `waits:planner`). It is medium, so Ben's go is asked by button before the dispatch.
    When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a lane back").
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
@@ -58,7 +54,6 @@ The order is #407's body. All of it is done but #226.
 
 ### Waiting
 
-- On the general manager: the closeout pull with PR #541, asked on 2026-12-27.
 - On the planner: its read of two drafts, both with `waits:planner`: #226 (above) and #192,
   where this manager advises to close it and give one sentence to #358 (issues/192
   issuecomment-8122966772). Of the four earlier drafts #358 and #209 are agreed; #359 and #233
@@ -72,8 +67,7 @@ The order is #407's body. All of it is done but #226.
 
 ### In flight
 
-- No builder runs and no PR of the lane is open. `t347-pane-text` (session 76701760) is stopped;
-  its worktree and branch wait for the closeout.
+- No builder runs, no PR of the lane is open, and no closeout is owed.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
