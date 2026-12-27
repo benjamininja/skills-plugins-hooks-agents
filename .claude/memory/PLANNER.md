@@ -10,40 +10,38 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 12:52 UTC, before Ben's clear.
+Last state-back: 2026-12-27, 13:10 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 12:47 UTC, by session 972a3837-bb56-48bb-a29a-2cc6b2cefdb5 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
-which a clear keeps). **Prepared,** past the 300K alarm. Compacts since the last clear: 0.
-**Ben types this clear.** The trial of #426 stopped at its first try: the app refused the planner's clear of itself while a message was waiting
-(issues/426 issuecomment-8120678965).
-The three managers are at work and were not prepared at this save, so no reset is due before one says it is.
-Sizes: this block 136 lines / 11743 bytes (budget 300 / 18,000).
+2026-12-27, 13:10 UTC, by session 8a7950c7-ae60-4de8-be94-3df64a7bb1a5 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+which a clear keeps). **At work, not prepared.** Compacts since the last clear: 0. Ben cleared this chat by hand and typed the
+start line, at 12:52 UTC. He restarted the general manager himself too, so no manager was reset.
 The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older ruling under Decided.
 
 ### Next
 
-1. **#191.** The rule Restrict updates can't go on a real `main`: a manager's plain merge was refused under it (issues/191 issuecomment-8120712978).
-   Read whether Ben has merged https://github.com/benjamininja/builder-token-trial/pull/2 with the bypass box; then post line 8, and he can delete that
-   repository. **Then find the facts for step 5's other way** (the comment names two) before anything goes to Ben. #526 is not affected: it has his go.
-2. **#426:** the trial's first try failed. Read what the general manager wrote there, then ask Ben by button whether the steps get a second try at the end
-   of a later turn, or the trial ends here.
+1. **#191, the merge guard for step 5.** Ben said yes to a try on the throwaway repository: a required mark, `re-proof`, that only his login can set
+   (issues/191 issuecomment-8120860215 has the five lines to try, issuecomment-8120944557 his answer and his two steps). **When he says the two
+   settings are saved** (here or by the queue entry): read the ruleset, run the five lines, post the results. If the try passes: the text of Green
+   and the manager's call go into the PR of 4b, and the body's point "Open, before step 5" is rewritten. If it fails: the login's right goes back to
+   read-only, and Ben gets the choice again. Then he deletes that repository. #526 (step 3) is with its builder.
+2. **#426, the second try,** at this planner's next save at 300K: the clear of itself is the last call of the turn; refused because a message waits,
+   it is asked again at the end of the next turn, three times at most (issues/426 issuecomment-8120944560). Then the result goes to Ben.
 3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the second count.** The first, at `9963834`, was 74 where fewer than 20 is the
    goal (pull/529 issuecomment-8120512968), so a fresh builder narrows the reader first, by section P, last part. The way to count stands in local memory
    (`count-scripts-for-295`): the PR's reader over all real calls, the checks repeated in Python, then the newly refused through both whole
    hooks. Post counts only. Then two review passes and Ben's word. After its merge tell the dynasty planner.
-4. **Rule-text PRs of the planner:** (a) names only, no entry ids (Ben, on #185): `references/parking.md` ("The Id line"), the template
-   `NEEDS-OWNER.md`, ADR-0016, and a line to each manager for the head of its live queue file; **with it #527's line** (the plugin test
-   through `grep`: `PROJECT-RULES.md`, "Green means all of", and `references/builder.md`) and part 6 of #528 (`CLAUDE.md`: nine agents, not
-   eight); (b) step 4 of #191, with step 3: the App's text is data, what a builder does when GitHub refuses its token, who builds a workflow file.
-5. **The general lane:** Ben chose to merge PR #530 (#477); after its merge and pull, count one day's cut starts again and post the number there.
-   PR #532 (#53) is open; **#54** (low) follows it, since both write `vendor-skills.json`: its card goes to Ready then.
-   **The owner-queue lane:** PR #531 (#185) is open; then #344, which the planner brings up to date first, with part 4 of #528.
-   **The docs lane:** #528 after #54, since both write `README.md`: its card goes to Ready then. **#533** (medium, the baseball guide) is blocked by
-   #185 and #528; the planner reads its PR. #487's closing is asked by the docs manager.
+4. **Rule-text PRs of the planner:** (a) **PR #536 is open** (names only, no entry ids; #527; part 6 of #528): CI, one document review by the
+   general manager, then Ben's word there. After its merge one line to the dynasty and dugout planners, for the heads of their queue files; the
+   general manager knows. (b) step 4 of #191, with step 3: the App's text is data, what a builder does when GitHub refuses its token, who builds a
+   workflow file, and the merge guard if it passes.
+5. **The general lane:** PR #535 (#54) is open; then #528 goes to Ready for the docs lane, since both write `README.md`, and Ben gets the
+   Action with the four links (#54's body, its end). Count one day's cut after #477's pull and post the number there.
+   **The owner-queue lane:** PR #534 (#344, cut to one change and its texts) is open; then #347, whose body the planner brings up to date first.
+   **The docs lane:** #528; **#533** (medium, the baseball guide) is blocked by #528; the planner reads its PR.
 6. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last)
    and the morning after it (start line 12:17 UTC, two resets by 12:18, the brief to Ben only 12:43): how long, who was asked twice, what was lost, and whether `references/day.md` takes Ben's softer form (merges in
    hand go on). **#472, the map:** left are which sessions have to be open, and whether a full machine slows the work, or closing it, since
@@ -57,7 +55,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 - **The git hook's file, one writer at a time:** #295 first, then #200, #213. #295 takes the first half of #200; its body and tier are set
   again when #295's PR has merged.
-- **The mod's file, one writer at a time:** #185, #344, #347, then #226, which is blocked by those three. The planner brings each body up to
+- **The mod's file, one writer at a time:** #344, #347, then #226, which is blocked by those. The planner brings each body up to
   date when its turn comes; #226 gets its tier and brief then.
 - **#359:** whether a builder's settings bind the `web-fetch` subagent; then the web line in the rules.
 - **#431 and #432** (dynasty's #1029 waits on #431): when it is settled who builds in `project-memory-template`, and from which checkout. Until then the
@@ -73,8 +71,9 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 ### Waiting
 
-- **On Ben:** the merge by hand of Next 1. After #185's merge: an Action with the new text of his `queues` setting. No question was open at this save.
-- **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; the dispatch of #526.
+- **On Ben:** the two settings of Next 1, by hand: a queue Action, "Two settings for the merge-guard try: a right for the sessions' login, and a rule on
+  the throwaway repository", `Session:` 8a7950c7-ae60-4de8-be94-3df64a7bb1a5. The merge words for PRs #534, #535 and #536 are asked by their managers.
+- **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; the review of PR #536; #526.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
@@ -143,6 +142,9 @@ State PR #441 is merged (`500a008`, 2026-12-24). One line per topic; the reasons
 - #447: a failed step prints all but the `(pass)` lines (issuecomment-8099269263); the catalog lists the plugins written here (issues/518
   issuecomment-8099269434).
 - 2026-12-27, Ben by button: go for #526, the trial of #426; in the queue: merge PR #530, and #185's review by the plain form.
+- 2026-12-27, Ben by button here: "Try it" for the merge guard of #191; "One more try" for #426.
+- 2026-12-27, the planner: `/deep-research` stays in `ask-matt` (issues/53 issuecomment-8120788382); #344 cut to one change, no queue read after each tool
+  call, by a count of 26,897 calls on 2026-12-26 (its body).
 - 2026-12-27, the planner: #527 needs no script, a pipe into `grep` does it; #528 is low, after #54, and the README's credit table loses its pin
   column; the proof of #53 and #54 is the touched tests alone (issues/53 issuecomment-8120189030).
 - 2026-12-26, evening: #53 and #54 are low, #525 is folded into #54, #226 is blocked by #185, #344 and #347 (issues/487 issuecomment-8100153419).
