@@ -36,12 +36,16 @@ own check it messages the manager, ends its turn and waits.
 
 **The security review runs through one Agent call:** one general-purpose
 agent runs the security-review skill on the builder's whole change and
-returns its report. The builder stages every file first (`git add`), and
-the prompt tells the agent to read `git diff --merge-base origin/main`,
-which shows staged and committed work alike. The turn may end while the
-report is awaited, and its notice resumes the work. The builder fixes what
-the report finds, then commits, pushes, opens the PR, posts the state-back
-comment and messages the manager.
+returns its report. The builder stages every file first (`git add`). The
+prompt tells the agent that it stands in the worktree already (no `cd`, no
+`git -C`), that each call is one command with no pipe and no chain, and
+that its first call is exactly `git diff --merge-base origin/main`, which
+shows staged and committed work alike. The report names the files of the
+diff it read: one that names none is no review, and the builder runs it
+again. The turn may end while the report is awaited, and its notice
+resumes the work. The builder fixes what the report finds, then commits,
+pushes, opens the PR, posts the state-back comment and messages the
+manager.
 
 - A builder runs the tests its change touches, and CI runs the whole
   suite.
@@ -93,12 +97,12 @@ allowed command, so use the plain form first:
   paths the brief names.** A rename that also changes the file is `git mv`
   first, then the edit at the new path. Where the project's builder
   settings have no allow rule for the one a step needs, that step parks.
-- **Read a ticket in two calls, one each:** `gh issue view <n>` for the
-  title, the body and its `author:`, then `gh issue view <n> --comments`
-  for the comments; the same with `gh pr view`. Piped, the `--comments`
-  form prints the comments only, and nothing on a ticket with none. Never
-  `gh api`. Each comment carries an `author:` line: read it (`SKILL.md`,
-  "Whose text counts on a ticket").
+- **Read a ticket in one call,** its body and every comment: the first
+  command under "Read what the step needs" in `SKILL.md`, with
+  `(., .comments[])` as the part before its first `| {at:`. For a PR it is
+  the same with `gh pr view`. Each text comes on a line of its own with its
+  author in `by` ("Whose text counts on a ticket"). Never `gh api`, and
+  never `--comments`: that form prints no body when it is piped.
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
 - **A test run that prints more than the output window shows** goes through

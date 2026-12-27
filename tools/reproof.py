@@ -17,15 +17,19 @@ Ubuntu and Windows, is the proof of the tests; this script runs no pytest.
      skips or moves it) before anything else; if another run holds it, start nothing,
      print who holds it and exit 75. The operating system frees the lock
      when its process ends, so a killed run never leaves a stale one.
-  1. fetch origin's main and the PR head into FETCH_HEAD, one at a time; the
-     head must equal the sha given
-  2. git merge-tree the head onto main (a conflict fails)
-  3. export the merged tree to a temp folder outside OneDrive
-  4. in the export: tools/build_catalog.py, and a check that
+  1. fetch origin's main into FETCH_HEAD
+  2. read the PR with gh pr view, by its number and in origin's repository;
+     it passes only when the PR comes from that repository (isCrossRepository
+     is false). Any other answer, unreadable output, a failing or missing gh
+     is a FAIL, and nothing of the PR is fetched, exported or run
+  3. fetch the PR head into FETCH_HEAD; the head must equal the sha given
+  4. git merge-tree the head onto main (a conflict fails)
+  5. export the merged tree to a temp folder outside OneDrive
+  6. in the export: tools/build_catalog.py, and a check that
      the build left CATALOG.md as committed
      then, only if the merge changes a path under plugins/owner-queue/:
      claude plugin test plugins/owner-queue
-  5. remove the export, print one summary, exit non-zero if any step failed
+  7. remove the export, print one summary, exit non-zero if any step failed
      (the printed text is also kept as result-<pr>-<head12>.txt beside the lock)
 
 The repository it runs in gains objects and FETCH_HEAD, never a ref, a branch
@@ -147,6 +151,36 @@ def fetch_sha(repo: Path, ref: str) -> tuple[str | None, str]:
     if code != 0 or not SHA_RE.fullmatch(sha):
         return None, tail(err, 5) or "FETCH_HEAD is not a commit"
     return sha, ""
+
+
+def check_same_repository(repo: Path, pr: str) -> tuple[bool, str]:
+    """Pass only when gh answers isCrossRepository exactly false (a JSON false)."""
+    code, out, _ = git(repo, "remote", "get-url", "origin")
+    url = out.strip()
+    if code != 0 or not url:
+        return False, "the URL of origin cannot be read"
+    code, out, err = run(
+        ["gh", "pr", "view", pr, "--json", "isCrossRepository", f"--repo={url}"], str(repo)
+    )
+    if code == 127:
+        return False, "gh is missing, so the pull request's origin is not checked"
+    if code != 0:
+        last = tail(err, 1)
+        return False, f"gh pr view exited {code}, so the pull request's origin is not checked" + (
+            f": {last}" if last else ""
+        )
+    try:
+        answer = json.loads(out)
+    except ValueError:
+        return False, "gh pr view printed output that is not JSON"
+    if not isinstance(answer, dict) or "isCrossRepository" not in answer:
+        return False, "gh pr view gave no isCrossRepository field"
+    value = answer["isCrossRepository"]
+    if value is True:
+        return False, f"PR {pr} comes from another repository (isCrossRepository is true)"
+    if value is not False:
+        return False, "isCrossRepository is not a boolean"
+    return True, ""
 
 
 def long_path_filter(member: tarfile.TarInfo, dest: str) -> tarfile.TarInfo | None:
@@ -348,6 +382,10 @@ def run_steps(pr: str, head: str, repo: Path) -> int:
 
     base, err = fetch_sha(repo, "refs/heads/main")
     if not record("fetch main", PASS if base else FAIL, f"main={base[:12]}" if base else err):
+        return finish()
+
+    ok, why = check_same_repository(repo, pr)
+    if not record("pr origin", PASS if ok else FAIL, "" if ok else why):
         return finish()
 
     fetched, err = fetch_sha(repo, f"refs/pull/{pr}/head")

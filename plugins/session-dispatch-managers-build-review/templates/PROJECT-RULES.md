@@ -32,7 +32,8 @@ The proofs a PR must pass, each a command a builder may run under the
 builders' settings file, or marked "manager runs it".
 
 - the CI checks the ruleset requires, passing on one read of
-  `gh pr view <n> --json mergeStateStatus,statusCheckRollup`
+  `gh pr view <n> --json mergeStateStatus,statusCheckRollup,isCrossRepository`,
+  the last one `false`
   (`session-rules`, `references/merge.md`, "CI as a gate"; the project's table of checks
   stands below this list);
 - `<the project's test command>`;

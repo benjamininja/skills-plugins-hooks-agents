@@ -132,6 +132,22 @@ def export_area(tmp_path, monkeypatch):
     return area
 
 
+@pytest.fixture(autouse=True)
+def gh_answer(monkeypatch):
+    """Replace gh: the suite needs no network. The test may change .result."""
+    answer = types.SimpleNamespace(result=(0, '{"isCrossRepository":false}\n', ""), calls=[])
+    real = reproof.run
+
+    def fake(cmd, cwd=None, timeout=reproof.TIMEOUT):
+        if cmd[0] == "gh":
+            answer.calls.append((cmd, cwd))
+            return answer.result
+        return real(cmd, cwd, timeout)
+
+    monkeypatch.setattr(reproof, "run", fake)
+    return answer
+
+
 def reproof_run(clone, head, capsys):
     code = reproof.main(["1", head], repo=clone)
     return code, capsys.readouterr().out
@@ -376,6 +392,101 @@ def test_an_unknown_pr_is_refused(tmp_path, export_area, capsys):
     assert code == 1
     assert "FAIL  fetch head" in out
     assert snapshot(clone) == before
+
+
+def test_the_pr_is_read_by_number_in_the_repository_of_origin(tmp_path, export_area, gh_answer, capsys):
+    clone, head, _ = scenario(tmp_path)
+    origin_url = git(clone, "remote", "get-url", "origin")
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 0, out
+    assert "PASS  pr origin" in out
+    assert [c for c, _ in gh_answer.calls] == [
+        ["gh", "pr", "view", "1", "--json", "isCrossRepository", f"--repo={origin_url}"]
+    ]
+    assert origin_url not in out
+
+
+REFUSED_ANSWERS = [
+    (0, '{"isCrossRepository":true}\n', ""),
+    (0, "{}\n", ""),
+    (0, '{"isCrossRepository":null}\n', ""),
+    (0, '{"isCrossRepository":"false"}\n', ""),
+    (0, '{"isCrossRepository":0}\n', ""),
+    (0, '{"isCrossRepository":[false]}\n', ""),
+    (0, "[false]\n", ""),
+    (0, "false\n", ""),
+    (0, "not json\n", ""),
+    (0, "", ""),
+    (0, '{"isCrossRepository":false', ""),
+    (1, '{"isCrossRepository":false}\n', "HTTP 404"),
+    (4, "", "authentication required"),
+    (124, "", "timed out after 3600s"),
+    (127, "", "[WinError 2] The system cannot find the file"),
+]
+
+
+@pytest.mark.parametrize("answer", REFUSED_ANSWERS)
+def test_any_other_answer_is_refused_before_anything_is_fetched(
+    answer, tmp_path, export_area, gh_answer, monkeypatch, capsys
+):
+    gh_answer.result = answer
+    claude_calls = stub_claude(monkeypatch, (0, "ok\n", ""))
+    clone, head, _ = scenario(tmp_path, pr_files=OWNER_QUEUE_FILE)
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "FAIL  pr origin" in out
+    assert "RESULT: NOT GREEN" in out
+    for step in ("fetch head", "merge", "export", "index", "build_catalog",
+                 "catalog diff", "plugin test"):
+        assert f"  {step} " not in out
+    assert claude_calls == []
+    assert list(export_area.iterdir()) == []
+    reason = out.split("== pr origin: FAIL", 1)[1].split("\n", 2)[1]
+    assert reason.strip()
+    with pytest.raises(subprocess.CalledProcessError):
+        git(clone, "cat-file", "-e", head + "^{commit}")
+
+
+def test_an_unreadable_origin_address_is_refused_before_gh_is_asked(
+    tmp_path, export_area, gh_answer, monkeypatch, capsys
+):
+    clone, head, _ = scenario(tmp_path)
+    real = reproof.git
+
+    def fake(repo, *args):
+        if args[:2] == ("remote", "get-url"):
+            return 2, "", "fatal: No such remote 'origin'"
+        return real(repo, *args)
+
+    monkeypatch.setattr(reproof, "git", fake)
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "FAIL  pr origin" in out
+    assert "the URL of origin cannot be read" in out
+    assert "fetch head" not in out.replace("== summary", "")
+    assert gh_answer.calls == []
+
+
+def test_a_failing_gh_gives_its_last_error_line_in_the_reason(
+    tmp_path, export_area, gh_answer, capsys
+):
+    gh_answer.result = (1, "", "warning: first\nHTTP 401: Bad credentials\n")
+    clone, head, _ = scenario(tmp_path)
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "FAIL  pr origin" in out
+    assert "gh pr view exited 1" in out
+    assert "HTTP 401: Bad credentials" in out
+    assert "warning: first" not in out
+
+
+def test_a_fetch_main_failure_asks_gh_nothing(tmp_path, export_area, gh_answer, capsys):
+    clone, head, _ = scenario(tmp_path)
+    git(clone, "remote", "set-url", "origin", str(tmp_path / "nowhere.git"))
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "FAIL  fetch main" in out
+    assert gh_answer.calls == []
 
 
 def test_a_path_past_260_characters_exports_and_is_removed(tmp_path, export_area, capsys):
