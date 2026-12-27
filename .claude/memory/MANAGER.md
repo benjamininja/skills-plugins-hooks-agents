@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 13:32 UTC, by session
+2026-12-27, 13:51 UTC, by session
 cf3c9415-868a-4471-9ec3-ceb924d1eed9, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,** not prepared. Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `cd723f3` (PR #536), and its test run is green.
+`origin/main` and both checkouts are at `50f26a4` (PR #537), and its test run is green.
 
 ### Next
 
@@ -28,28 +28,25 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `cd723f3`** is green; merges may go on.
-2. **PR #538** (the planner's rule text, #426, `docs/planner-self-restart`): one document review done at `776c48f`, no blocking
-   finding, seven advisories (pull/538 issuecomment-8121389944). The label `waits:planner` is on it: the planner takes `main` in
-   and fixes. When the label is off: read that change (no new review is due), hygiene, CI, the re-proof on the PR, then Ben's
-   word at the new head. After the merge: notice, both pulls, closeout of worktree `planner-self-restart`.
-3. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
-   fresh builder narrows the reader. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
-   second count; then two review passes with no input in any comment, the hook tests by the manager, the re-proof, and Ben's
-   word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
-4. **#526** (medium, step 3 of #191, `Review: two`): its builder runs. At its green PR: two review passes at once at effort
-   high, the hygiene check, the re-proof, then Ben's word, since `plugins/` changes.
-5. **Ben's Action on the four empty links** (#54): when he ticks it, check that the four are gone from the Claude skills
-   folder, note it on #54 and take the entry out.
+1. **PR #538** (the planner's rule text, #426, `docs/planner-self-restart`), head `a0615d7`: reviewed at `776c48f`, no blocking finding; the
+   seven advisories are fixed and that change was read here, no new review is due. Hygiene passes at the head, the sizes are in
+   budget. Left: CI at the head, the re-proof on the PR, then Ben's word at that head. After the merge: the notice before the pull,
+   since rule text changes; both pulls; closeout of worktree `planner-self-restart`.
+2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
+   builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
+   third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
+   the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
+   folder, section P beside it.
+3. **PR #539** (#526, medium, `Review: two`): two passes at `fcec4ce`, one blocking finding, F1 (pull/539 issuecomment-8121885187). A
+   fresh builder answers it. Then: a fresh reviewer re-checks F1 alone, hygiene, the re-proof, Ben's word, since `plugins/` changes.
+   F8 of that review goes to the planner with step 5 of #191, the `SKILL.md` part of F11 with step 4. Version 0.9.37, after #538.
 
-**One merge at a time,** and `main`'s run is green before the next. The docs manager has PR #537 ready.
+**One merge at a time,** and `main`'s run is green before the next.
 
 ### Waiting
 
-- On Ben: the Action "Remove the four empty Power BI skill links on this machine", this manager's own, `Session:`
-  cf3c9415-868a-4471-9ec3-ceb924d1eed9.
-- On Ben: the Action "One right is missing on the token this machine uses: Commit statuses" (#191), the planner's.
-- On the planner: PR #538, `waits:planner`.
+- On Ben: the Action "One right is missing on the token this machine uses: Commit statuses" (#191), the planner's. Ben ticked it on
+  2026-12-27; it leaves the queue when the planner's line 3 passes.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -58,8 +55,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - **t295-odd-syntax,** #295, session d7dca859-99b7-4d21-abbc-5c4ea5a963d1: high, a fresh builder of 2026-12-27 on Ben's go
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
-- **t526-builder-token,** #526, session 7ce4a2d3-6d26-4878-85ff-6eb382c4676d: medium, dispatched 2026-12-27 from `f5839d4`
-  on Ben's go by button here (issues/526 issuecomment-8120856307); the dispatch line is issues/526 issuecomment-8120902576.
+- **t526-builder-token,** #526, session 83fd5b61-5171-4595-a319-25dc7375d249: medium, a fresh builder of 2026-12-27 on Ben's go
+  (issues/526 issuecomment-8120856307), same worktree and branch; the dispatch line is issues/526 issuecomment-8121900879.
 
 No reviewer is running. The last sweep was after PR #536: none loose here, two merged branches on origin deleted.
 
