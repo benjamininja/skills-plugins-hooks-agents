@@ -55,9 +55,12 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
    closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
    setting to paste. Ben chooses the names; #185's body has the form.
-3. **#527** (`tier:unset`), if the planner places it before #344: builders can't read a failing
-   plugin test. It is mostly in `tools/`, so the general manager's lane may get it.
-4. **#344,** then **#347:** both in Backlog; the planner updates each body at its turn. What
+3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
+   this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
+   and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
+   quotes: the dispatch script refuses a double quote.
+4. **#344,** which takes part 4 of #528 with it (four sentences of the mod's README), then
+   **#347:** both in Backlog; the planner updates each body at its turn. What
    still holds in the code: issues/350 issuecomment-8099122835. Ask when #185 has merged.
 5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
@@ -67,8 +70,6 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 - Nothing on Ben. His answer on #185's security review is recorded (issues/185
   issuecomment-8120563337); the general manager was asked to remove the entry.
 - No merge here before `main` is green on its newest commit.
-- On the planner, holding nothing: a tier and a place for #527 (this manager's advice: before
-  #344).
 
 ### In flight
 
