@@ -13,7 +13,8 @@
       "Bash(.venv/Scripts/python.exe scripts/reproof.py *)",
       "Bash(.venv/Scripts/python.exe <plugin folder>/scripts/closeout.py *)",
       "Bash(python <central checkout>/tools/board.py status *)",
-      "Bash(gh api repos/<owner>/<repo>/statuses/* -f state=* -f context=re-proof *)",
+      "Bash(gh api repos/<owner>/<repo>/statuses/* -f state=success -f context=re-proof -f description=\"Re-proved by the manager\")",
+      "Bash(gh api repos/<owner>/<repo>/statuses/* -f state=failure -f context=re-proof -f description=\"Re-proved by the manager\")",
       "PowerShell(*session-dispatch-managers-build-review\\scripts\\dispatch.ps1 *)",
       "PowerShell(*claude.exe agents *)",
       "PowerShell(*claude.exe --resume *)",
@@ -67,7 +68,9 @@
       "PowerShell(gh api *dispatches*)",
       "PowerShell(gh secret set*)",
       "PowerShell(gh secret delete*)",
-      "PowerShell(git commit*--no-verify*)"
+      "PowerShell(git commit*--no-verify*)",
+      "PowerShell(gh pr merge*--admin*)",
+      "PowerShell(gh pr merge*--auto*)"
     ]
   }
 }

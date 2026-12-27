@@ -216,9 +216,10 @@ own repository, its own main checkout and its own queue file.
   file you write in the main checkout.
 - You never write or edit a settings file, a permission file or
   `.claude/dispatch.json`. You propose text; the owner changes the file.
-- No settings file of your own applies to your session yet (#233). A
-  call your session's mode does not let through is asked of the owner.
-  The "Never" lists hold because you keep them, so read them as yours.
+- The deny rules that bind every role alike stand in the main checkout's
+  `.claude/settings.local.json` (#233). The "Never" lists hold also where no
+  rule does, so read them as yours. A call your session's mode does not let
+  through is asked of the owner.
 - You never start a session in a mode that skips permission checks.
 - You never run a re-vendor (`tools/update_vendor_skills.py --apply`).
 - A relay to a builder quotes the question and the owner's answer word
