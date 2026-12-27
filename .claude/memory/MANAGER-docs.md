@@ -32,13 +32,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:30 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
+2026-12-27, 17:40 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
 start, after the Tools planner's reset. In work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 **Two builders stand:** see In flight. No subagent; one background wait on `main`'s run.
-`main` stands at `dfb1b99` (PR #572), its tests running at this save. The main checkout and the live clone stood at
-`50e374d` at the last word. Worktrees: five locked (two of this lane), four `state/` ones.
+`main`, the main checkout and the live clone stand at `dfb1b99` (PR #572); `main`'s tests ran at this save.
+Worktrees: five locked (two of this lane), four `state/` ones.
 
 ### Next
 
@@ -48,15 +48,12 @@ Tools planner, and after any other clear he types it again.
      `DerivedCoreProperties.txt`: none may be missed (six were at `f95ce45`). Read the diff since `f95ce45`;
    - then the re-proof and the merge on Green alone, with one line to the general manager and the owner-queue manager
      before it. No public text names an input, only its class. Then #547 is free of this blocker.
-2. **#51 is closed out** (issues/51 issuecomment-8125849558). Left: Ben's link step, sent to the general manager as
-   the Action "Swap one skill link: writing-great-skills out, writing-for-agents in". When Ben ticks it, check the
-   link, record it on #51 and have the entry removed.
+2. **#51 is done,** Ben's link step too (issues/51 issuecomment-8126110653).
    - **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (Ben's go
      for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit). The planner
      moves each card to Ready when its turn comes.
-   - **#432 is in Ready** and was checked on `main` at `50e374d`: the brief holds. The dry run would hold on memory
-     (6,344 MB, floor 7,168). Dry run again after the closeout of `t571-handoff-step`; name `t432-memory-skill`.
-   - **#571 is merged** (PR #572, `dfb1b99`, on Green): the closeout of its builder after the general manager's pull.
+   - **#432 is dispatched** (issues/432 issuecomment-8126110670). Its PR touches `skills/`, `docs/adr/`,
+     `vendor-skills.json` and `manifest.json`: a full review at `low`, and Ben's word by button at the merge.
 3. **The links in Ben's skills folder, again after #432,** by his hand:
    `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
    `-Apply`), then a queue Action with the full command and the summary line he should see.
@@ -75,17 +72,15 @@ Tools planner, and after any other clear he types it again.
 
 ### Waiting
 
-- On Ben: the Action "Swap one skill link: writing-great-skills out, writing-for-agents in", `Session:`
-  5fa199e9-8598-46ca-9ada-b1eff417014f. It stands in the queue file.
-- On the general manager: the sweep of `worktree-t51-writing-for-agents` on origin.
-- On the general manager: the pull of both checkouts for PR #572.
+- On Ben: nothing.
+- On the general manager: the ticked entry on the skill link out of the queue, and the sweep of
+  `worktree-t51-writing-for-agents` and `worktree-t571-handoff-step` on origin.
 
 ### In flight
 
 - `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569, N1 to
   fix.
-- `t571-handoff-step`, session f6615265-6a4b-4b18-916b-0f0b2dfea05c, ticket #571, low. Merged;
-  the closeout waits for the pull.
+- `t432-memory-skill`, session 54d16cb1-d80f-4235-9be0-82ecefe3b753, ticket #432, low, base `dfb1b99`.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -93,7 +88,8 @@ Tools planner, and after any other clear he types it again.
 - #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
 - #567, 2026-12-27: **counts as gone wrong:** three blocking findings, one of them upheld after the round
   (pull/569 issuecomment-8126066486). The tier held. Not merged yet.
-- #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding.
+- #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
+- #432, 2026-12-27: dispatched.
 
 ### Peers
 
