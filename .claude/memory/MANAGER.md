@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 15:39 UTC, by session
+2026-12-27, 15:46 UTC, by session
 0a8c6967-cac9-4245-8cc1-4b49440bb964, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. The planner reset it at
 about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `8ab8f66` (PR #553), its test run green. Ben's `.claude` folder is at `337ba57`.
+`origin/main` and both checkouts are at `a8bd7f5` (PR #558); its test run was going on at 15:46 UTC. Ben's `.claude` folder is at `337ba57`.
 No background run and no reviewer is going on. Budget of this block: 300 lines / 18,000 bytes.
 
 ### Next
@@ -45,9 +45,9 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    (issues/191 issuecomment-8123587639) and `waits:planner` is set. Left: after the planner's read of #201, the ticket for the try
    by hand that its comparison names (issues/201 issuecomment-8123299773), as a comment that starts "Draft body", then
    `waits:planner`. No text for #200 or #213 beyond what stands there: the planner writes those.
-6. **#359, Ben's Action in the queue:** once ticked, read the line in both files, run `tools/settings_lint.py` on each, say so on the
-   ticket, take the entry out. Then, in the transcript of the first builder that reads a page, look for its own WebFetch call and say
-   that on the ticket too (its done condition). The line was tried on copies: the lint gives the same notes with it as without.
+6. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
+   transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
+   the ticket. The builders of this repository and of dugout-standard-app count.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
@@ -59,9 +59,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: two entries in the queue, both with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old
-  state script goes away" (#209), and the Action "Give the builders their own web tool: one line in two settings files" (#359).
-- On the planner: the one refused call that checks Ben's paste (the last comment on #233); its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
+- On Ben, with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old state script goes away" (#209).
+  The docs manager's Action "Remove two leftover skill links: one command" (#52) stands there too, with its own id.
+- On the planner: its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
   #358 and #551.
 - On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
