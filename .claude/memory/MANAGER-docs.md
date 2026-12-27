@@ -32,45 +32,53 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:32 UTC, by session fc410f24-34d9-4293-8122-50d4dbad2656, the lane's ninth
-start. A save between preps: not prepared, at work. Compacts since the last clear: 0.
+2026-12-27, 14:42 UTC, by session fc410f24-34d9-4293-8122-50d4dbad2656, the lane's ninth
+start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
+This block: 121 lines, about 7,934 bytes. Not a day's end, so no accuracy pass.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries
 over a reset by the Tools planner, and after any other clear he types it again.
-No subagent is left. No background run is left. `main` is green at `83dfc38`.
+No subagent is left. No background run is left. `main` stands at `076135b` (PR #541); its tests were
+still running at this save, and were green at `aa92fa6`.
 
 ### Next
 
-1. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+1. **PR #546, the lane table** (Ben by button here, 2026-12-27: "Both, PR 546 first"; issues/545
+   issuecomment-8122884460). Reviewed with no blocking finding and re-proved at `16a18d4`
+   (pull/546 issuecomment-8122878629). Next, in order:
+   - read `references/merge.md` and `references/lanes.md`; read the PR's head, `CLEAN` and `main`'s newest
+     run again;
+   - **ask Ben by button for the merge word** at that head. It widens this lane, which is said above the
+     question, and the two advisories go to the planner's next text PR;
+   - one line to the general manager before the merge and one after it, for the pull; the post-merge read
+     of `main`'s tests; then the closeout of the worktree `catalog-lane` with `scripts/closeout.py`.
+2. **Five drafts for the planner:** #431, #376, #401, #405 and #427, in that order, each as a comment that
+   starts "Draft body". What the reading found stands in issues/545 issuecomment-8122884460: write from
+   there and open only what it links. Then `waits:planner` on #545 once.
+3. **The catalog tickets, once #546 has merged and the planner has set `lane:docs`:** #55 first (tier low,
+   under the trial of #300), then #52, #51, #547, #57, #176, one at a time where they touch
+   `vendor-skills.json`. Read `references/ticket.md` and "Before a dispatch" of `PROJECT-RULES.md` first.
+   The planner took the six drafts of this morning over on 2026-12-27.
+4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - **#545 holds the first full read** of the 38 open tickets: what is done, and what is the planner's.
-     The planner's terms: issuecomment-8122576707. This lane's rows are done: #403, #432 and #396 are
-     corrected, and the six drafts stand on #43, #51, #52, #55, #57 and #176, with their order and four
-     points for the planner in issuecomment-8122689540. It carries `waits:planner` for them.
-   - **When the planner has read them:** correct what it asks. Whether this lane also builds the catalog
-     tickets is Ben's to decide in the planner's chat (issues/401 issuecomment-8122576289); no dispatch
-     of one before that word and a lane table that says so.
-   - **Preparing is shared by milestone** (same comment): a manager posts a whole new body as a comment
-     that starts "Draft body", then sets `waits:planner`. It changes no tier and lifts no `held`.
+   - **#545 holds the first full read.** This lane's rows are done; the rest is item 2 and the planner's.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
-     then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On
-     2026-12-27, 14:17 UTC, it named #545 (no lane, no milestone) and #472, closed since.
+     then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`.
    - **The next full read:** when Ben asks, or once #545 is settled. Method: the marks by script, then
      read-only subagents over the texts, by milestone; it cost about 590,000 tokens for three.
-2. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
-   are "The sender" in `references/reset.md`, live since PR #538: two minutes more once the chat is
-   empty, and a look right before the send. On 2026-12-27 Ben had typed the line himself, so none was
-   sent (issues/426 issuecomment-8121958664).
+5. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
+   are "The sender" in `references/reset.md`, changed again by PR #544.
 
 ### Waiting
 
-- On Ben: nothing in his queue from this lane.
-- On the Tools planner: its read of the six drafts, label `waits:planner` on #545.
+- On Ben: the merge word for PR #546, not asked yet (item 1). Nothing in his queue from this lane.
+- On the Tools planner: nothing that holds this lane.
 - On the general manager: nothing of this lane.
 
 ### In flight
 
-Nothing. No builder, no open pull request of this lane, and no open ticket of this lane but #545.
+- PR #546 at `16a18d4`, the planner's, taken by this manager: it waits for Ben's merge word.
+- No builder.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
