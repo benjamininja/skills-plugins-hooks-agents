@@ -32,47 +32,45 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 13:36 UTC, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh
-start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
-This block: 104 lines, about 6,739 bytes. Not a day's end, so no accuracy pass; the tickets and PRs
-under Next and Waiting were read live at 13:33 UTC.
+2026-12-27, 13:58 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
+start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-No subagent and no background run is left. The builder of #533 makes one last small change (Next 1).
+No subagent is left. One background run waits for CI on `main` at `50f26a4`.
 
 ### Next
 
-1. **PR #537** (#533, medium): the document review found nothing blocking; its one advisory, step 1 of
-   Catching up, is being fixed by the builder, who writes the new head on the PR and sends no message.
-   All else of Green held at `f559107` (pull/537 issuecomment-8121539781 and the review's comment after it).
-   Then: read the changed line, CI and `main` at the new head; post the re-proof; one line to the other
-   two managers; squash-merge, with no word of Ben (one path under `docs/`); one line after.
-   The general manager pulls, then close out `t533-baseball-guide`. **Then give Ben the link to pass on
-   to SpunkyLlama:** https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
-2. **#528** (low), its card in Ready, free since #54 merged. It still has `waits:planner`: do three more
-   lines join the brief (issues/528 issuecomment-8121453270)? On the answer: the dispatch, under the trial
-   of #300, with one line on the ticket. After its merge: read the guide against its changes once.
-3. **PR #538** (the planner's) makes lines 322 and 330-331 of the guide untrue. Proposed in the same
-   comment: #537 merges first, then #538 changes those lines itself. No answer yet.
+1. **PR #537** is merged as `50f26a4`, and #533 is closed (pull/537 issuecomment-8121750498). Left:
+   read CI on `50f26a4`; the general manager's pull; then close out `t533-baseball-guide` (In flight).
+   **Then give Ben the link to pass on to SpunkyLlama:**
+   https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
+2. **#528** (low), its card in Ready, with `waits:planner`: may part 3 leave the brief? It changes the
+   session-dispatch README, which PR #539 (#526, general lane) changes too
+   (issues/528 issuecomment-8121756179). On a yes: the dispatch at once, `venv: light`, under the trial
+   of #300, with one line on the ticket. With no change: the whole ticket after PR #539 has merged.
+   After its merge: read the guide against its changes once.
+3. **PR #538** (the planner's) changes the guide's lines on who clears the planners itself, now that
+   #537 is merged (issues/528 issuecomment-8121651471). Nothing is left for this lane.
 4. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
    issues/426 issuecomment-8121241937). How it went on 2026-12-27, and how an empty chat shows:
    issues/426 issuecomment-8121515178.
 5. **At a start:** the work check on tools: save the output of `tools/board.py items benjamininja 4
    --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
-   --board <file>`.
+   --board <file>`. Run 2026-12-27, 13:52 UTC: #472 is a map with no open sub-issue (below), and #528
+   is in Ready while it waits.
 
 ### Waiting
 
 - On Ben: nothing from this lane.
-- On the Tools planner: Next 2 and 3; the two points in issues/487 issuecomment-8100475141 (the map
+- On the Tools planner: Next 2; the two points in issues/487 issuecomment-8100475141 (the map
   #472, the card of #401).
-- On the general manager: nothing before the merge of PR #537, then the pull.
+- On the general manager: the pull after PR #537.
 
 ### In flight
 
-- **`t533-baseball-guide`,** #533, session 0dcffe4e-f360-4df8-b3ca-122d859174d0: medium, no profile,
-  dispatched 2026-12-27 from `f5839d4` on Ben's go (issues/533 issuecomment-8120985036). Branch
-  `worktree-t533-baseball-guide`, PR #537, at the gate of Next 1.
+- **`t533-baseball-guide`,** #533, session 0dcffe4e-f360-4df8-b3ca-122d859174d0: medium, no profile.
+  Its PR #537 is merged and it is idle. Closed out after the pull: `claude stop 0dcffe4e`, then
+  `closeout.py`, dry run first.
 
 ### Peers
 
