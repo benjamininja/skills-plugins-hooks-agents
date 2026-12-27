@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 17:15 UTC, by session
+2026-12-27, 17:32 UTC, by session
 28335a76-aef6-404b-a45e-f2b04745e4e7, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:01 UTC by its planner's reset. At work, not
 prepared. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `a167674` (PR #565, the docs lane's); its test run is green. Ben's `.claude` folder is at
+`origin/main` and both checkouts are at `dfb1b99` (PR #572, the docs lane's); its test run is green. Ben's `.claude` folder is at
 `337ba57`. No reviewer is running.
 
 ### Next
@@ -33,11 +33,16 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    issuecomment-8125917285), and the builder has the list and the inputs by message since 17:14 UTC. **No input goes on GitHub.**
    When it reports green: set `waits:planner` for the fourth count; a fresh reviewer for the re-check (the blocking findings,
    the answers, both heads); the hook tests by the manager at the new head, in CI's six shards side by side
-   (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`); then the re-proof, and Ben's word. A class that cannot be closed is parked, and
+   (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; at `567c94c` they passed, pull/529 issuecomment-8126023016); then the re-proof, and Ben's word. A class that cannot be closed is parked, and
    the design of 2026-11-29 goes back to Ben.
-2. **PR #570** (#233, low): went back at `b26860d` with three corrections, before any review (pull/570 issuecomment-8125660764). When
-   its builder reports green: check the three against the body of #233; one full review at effort low; hygiene by range; the
-   manager's own refused call, such as `gh run rerun --help` (issues/233 issuecomment-8124002875); and Ben's word.
+2. **PR #570** (#233, low), reviewed at `75ee83c`: no blocking finding (pull/570 issuecomment-8126201397). Hygiene passed there, and
+   the ticket's refused call was shown in this chat. Its builder makes one README correction (F1). At the new head: read that
+   change, hygiene (the branch has the old pin, so the staged way), CI, the re-proof comment, and Ben's word. F2 and F3 are the
+   planner's, for its next text pull request.
+   **PR of #573** (low, `tools/reproof.py`): when its builder reports green, one review at effort low, one run of the changed
+   script on an open pull request of this repository from the builder's worktree, and Ben's word. The detail is private (the
+   draft advisory, part R2). Until it has merged, no re-proof of a pull request from outside this repository; none is open.
+   **The planner's text PR** (`session-rules`, `PROJECT-RULES.md`; the version after 0.9.43) follows: one document review.
 3. **Step 5 of #191,** the switch (draft: issues/191 issuecomment-8123587639): PR #564 is in, so it waits until each manager here
    has started since.
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
@@ -55,8 +60,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: one entry of the docs manager, "Swap one skill link: writing-great-skills out, writing-for-agents in" (#51), Session
-  5fa199e9-8598-46ca-9ada-b1eff417014f. That manager takes the answer.
+- On Ben: one entry of the planner, "Security settings: one GitHub page, one line to paste, two files to copy" (#482), Session
+  a09cf154-24a8-4f7d-b580-b8ec097fc777. The planner takes the answer. The folder `builder-state/proposed` of the main checkout
+  stays until he has done it.
 - On the planner: the card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
   when it has moved. On the docs manager: the handoff guide that still names the template's tiers (F3, pull/566
   issuecomment-8125310042), told the same day.
@@ -69,13 +75,15 @@ issuecomment-8122889755).
 - **t295-odd-syntax,** #295, session f0f5e57a-1d83-4d3d-98c4-3164473e93df: high, a fresh builder since 15:49 UTC on Ben's go
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`; at work on the reviews' list since 17:14 UTC.
 - **t233-manager-rules,** #233, session 1dad517f-b682-4bf1-a223-6c2acace9e71: low, since 16:47 UTC under the trial of #300, from
-  `eeb7d35`; at work on the three corrections of PR #570.
+  `eeb7d35`; at work on the last correction of PR #570.
+- **t573-reproof-check,** #573, session 52787c25-d4ba-4678-b86e-b52eb8de5d74, low, since 17:28 UTC under the trial of #300, from
+  `dfb1b99`.
 
 The last sweep was after PR #565; no branch and no worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358 and #557, all merged, and #233, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358 and #557, all merged, and #233 and #573, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
