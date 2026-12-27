@@ -745,25 +745,57 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
 #     bracket the verb stands in; inside a substitution they go on;
 #  3. after a literal git, a word at the verb place that holds a mark is tried
 #     as each guarded verb.
-function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q, pp, qq, dd, ok) {
-  s = seg
-  if (seg !~ /[`(){}<>$\[\]]/) return
-  gsub(/<<+/, "<", s)
-  if (mask) {
-    t = ""
-    while (match(s, /"[^"]*"|\047[^\047]*\047/)) {
-      w = substr(s, RSTART, RLENGTH); gsub(/[ \t;&|()]/, "_", w)
-      t = t substr(s, 1, RSTART - 1) w; s = substr(s, RSTART + RLENGTH)
+# The quotes and escapes of a segment taken away as the shell does, in one
+# scan. An escaped sign, and an empty quoted word, become a plain `_`; a
+# quoted `#` is no comment. With mask set, the blanks and signs of quoted
+# text are plain too, so a quoted text is one word.
+function unquote(s, mask,    i, c, d, q, w, out, L2, nx) {
+  out = ""; L2 = length(s); i = 1
+  while (i <= L2) {
+    c = substr(s, i, 1)
+    if (c == BS) {
+      d = substr(s, i + 1, 1); i += 2
+      out = out ((d == "" || index(" \t;&|()<>{}[]$`,#" SQ DQ BS, d)) ? "_" : d)
+      continue
     }
-    s = t s
+    if (c != SQ && c != DQ) { out = out c; i++; continue }
+    q = c; w = ""; i++
+    while (i <= L2 && (c = substr(s, i, 1)) != q) {
+      if (q == DQ && c == BS && index("$`" DQ BS, substr(s, i + 1, 1))) { w = w "_"; i += 2; continue }
+      if (c == "#") w = w BS "#"
+      else if (mask && index(" \t;&|()<>{}[]$`,", c)) w = w "_"
+      else w = w c
+      i++
+    }
+    i++; nx = substr(s, i, 1)
+    if (w == "" && (out == "" || out ~ /[ \t]$/) && (nx == "" || index(" \t;&|)", nx))) w = "_"
+    out = out w
   }
-  # an escaped space or tab joins two words into one, as in the shell
-  gsub(/\\[ \t]/, "_", s)
-  gsub(/[\042\047\\]/, "", s)
+  return out
+}
+# The value of an option that takes one is one word when it holds a variable
+# and no bracket, so a -C folder in a variable is kept: the option becomes
+# -C and the value _. A -C with a written-out folder stays as it is. Only an
+# option right after git, or after another option or its value, is an option
+# of git.
+function optvals(s,    t, w, pre, n, P) {
+  t = ""
+  while (match(s, /[ \t](-C|-c|--git-dir|--work-tree|--namespace)[ \t]+(\$\{[A-Za-z_][A-Za-z0-9_]*\}|[^ \t`(){}<>\[\]])+/)) {
+    w = substr(s, RSTART, RLENGTH); pre = t substr(s, 1, RSTART - 1); s = substr(s, RSTART + RLENGTH)
+    n = split(pre, P, /[ \t]+/)
+    while (n > 0 && P[n] == "") n--
+    if (!(n && (norm(P[n]) == "git" || P[n] ~ /^-/ || (n > 1 && P[n - 1] ~ /^-/)))) { t = pre w; continue }
+    if (!(w ~ /^[ \t]-C[ \t]/ && !index(w, "$"))) w = " -C _"
+    t = pre w
+  }
+  return t s
+}
+function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q, pp, qq, dd, ok, cd, dl, P) {
+  if (seg !~ /[`(){}<>$\[\]]/) return
+  s = unquote(seg, mask)
+  gsub(/<<+/, "<", s)
   raw = s
-  # the value of an option that takes one is one word when it holds a
-  # variable and no bracket, so a -C folder in a variable is kept
-  gsub(/[ \t](-C|-c|--git-dir|--work-tree|--namespace)[ \t]+(\$\{[A-Za-z_][A-Za-z0-9_]*\}|[^ \t`(){}<>\[\]])+/, " -C _", s)
+  s = optvals(s)
   # full stops that touch a closing bracket or backtick and end the word
   # become \003, so they are told from a full stop that is a word of its own
   t = ""
@@ -785,7 +817,10 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
   while (match(s, /[ \t]\{[ \t]/)) s = substr(s, 1, RSTART) "\013" substr(s, RSTART + 2)
   while (match(s, /[ \t]\}[ \t]/)) s = substr(s, 1, RSTART) "\014" substr(s, RSTART + 2)
   gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>]+/, " \002 ", s)
-  gsub(/[{}<>$\[\]]/, " \001 ", s)
+  # \016 is a dollar sign: a mark, and kept on the word after it in the
+  # arguments, so a name built at run time is never read as a plain one
+  gsub(/\$/, " \016 ", s)
+  gsub(/[{}<>\[\]]/, " \001 ", s)
   gsub(/,/, " ", s)
   cnt = split(s, X, /[ \t]+/)
   # A block only where a command starts: an opening one at the start, after
@@ -811,7 +846,7 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
   for (k = 1; k <= cnt; k++) {
     v = tolower(X[k])
     if (!index(VERBS, " " v " ") || v == "") continue
-    had = 0; red = 0; far = 0
+    had = 0; red = 0; far = 0; cd = ""
     for (j = k - 1; j >= 1; j--) {
       w = X[j]
       if (w == "") continue
@@ -819,22 +854,24 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
       # a verb right after an opening bracket or backtick is a command name
       if ((w == "\005" || w == "\010") && !far) break
       if (w == "\007") break
-      if (w == "\001" || w == "\005" || w == "\006" || w == "\010") { had = 1; break }
+      if (w == "\001" || w == "\005" || w == "\006" || w == "\010" || w == "\016") { had = 1; break }
       # full stops that touch the end of a substitution of plain words: that
       # word ends in a full stop, so it is no git and no verb; it is passed
       # over as an option is. Plain means no mark and no comment sign inside.
       # The readings above parse such a substitution as the shell does, and
       # try it as git right before a guarded verb or a dash word.
-      if (w == "\003" && j > 2 && X[j - 1] == "\006") {
-        for (m = j - 2; m >= 1 && X[m] !~ /^[\001\002\005\006\007\010]$/; m--)
+      if (w == "\003" && !red && j > 2 && X[j - 1] == "\006") {
+        for (m = j - 2; m >= 1 && X[m] !~ /^[\001\002\005\006\007\010\016]$/; m--)
           if (index(X[m], "#")) break
         if (m >= 1 && X[m] == "\010") { far = 1; j = m; continue }
       }
       far = 1
       if (substr(w, 1, 1) == "-") continue
-      if (j > 1 && index(VALOPT, " " X[j - 1] " ")) { j--; continue }
+      if (red && (norm(w) == "git" || w ~ /[*?]/)) { had = 1; break }
+      # the folder of a -C is kept, so a push is judged by its branch
+      if (j > 1 && index(VALOPT, " " X[j - 1] " ")) { if (X[j - 1] == "-C" && X[j] != "_") cd = " -C " X[j] cd; j--; continue }
       for (r = j - 1; r >= 1 && X[r] == ""; r--) ;
-      if ((r >= 1 && (X[r] == "\001" || X[r] == "\006" || X[r] == "\010")) || (red && norm(w) == "git")) had = 1
+      if ((r >= 1 && (X[r] == "\001" || X[r] == "\006" || X[r] == "\010" || X[r] == "\016")) || (red && (norm(w) == "git" || w ~ /[*?]/))) had = 1
       break
     }
     if (!had) continue
@@ -843,15 +880,16 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
     # substitution belong to the outer command too
     rest = ""
     c = ""; for (r = 1; r < k; r++) { if (X[r] == "\005") c = "p" c; else if (X[r] == "\010") c = "s" c; else if (X[r] == "\006") c = substr(c, 2) }
-    o = 0
+    o = 0; dl = ""
     for (r = k + 1; r <= cnt; r++) {
       if (X[r] == "\005" || X[r] == "\010") o++
       else if (X[r] == "\006") { if (o) o--; else if (substr(c, 1, 1) == "p") break; else c = substr(c, 2) }
       else if (X[r] == "\007") { if (!o) break }
       else if (X[r] == "\003") rest = rest " ."
-      else if (X[r] !~ /^[\001\002]?$/) rest = rest " " X[r]
+      else if (X[r] == "\016") dl = "$"
+      else if (X[r] !~ /^[\001\002]?$/) { rest = rest " " dl X[r]; dl = "" }
     }
-    emit(ODD, "git " v rest)
+    emit(ODD, "git" cd " " v rest)
   }
   # Whole words here, so a value such as -C $dir stays the value of its option.
   s = raw; gsub(/[0-9]*[<>]+&?[ \t]*[^ \t<>]+/, " ", s)
@@ -870,6 +908,9 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
       }
     }
     if (j > cnt || X[j] !~ /[`(){}$\[\]]/) continue
+    # a plain word that closing brackets end names its own text, which the
+    # other readings judge
+    if (X[j] ~ /^[A-Za-z0-9_.-]+[)`]+$/) continue
     rest = ""
     for (r = j; r <= cnt; r++) { w = X[r]; gsub(/[`(){}$\[\],]/, " ", w); rest = rest " " w }
     t = split(VERBS, Y, " ")
@@ -964,7 +1005,7 @@ reduce_pair() {
   while [[ "$s" == *"$1"* ]]; do
     piece=${s%%"$1"*}; s=${s#*"$1"}
     run=${piece##*[!\\]}
-    if (( ${#run} % 2 )); then out+=$piece$1; else out+=$piece$2; fi
+    if (( ${#run} % 2 )) || [[ "$piece" == *'`' ]]; then out+=$piece$1; else out+=$piece$2; fi
   done
   REDIRECTED=$out$s
 }
