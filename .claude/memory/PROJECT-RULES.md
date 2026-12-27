@@ -182,7 +182,7 @@ are **low and haiku**. Every condition there applies as written.
   has no conflict, on one read of
   `gh pr view <n> --json headRefOid,mergeStateStatus,statusCheckRollup`.
   `mergeStateStatus` is `CLEAN`; any other merge state is not Green. Once the
-  ruleset asks for `re-proof`, `BLOCKED` for that missing mark alone is Green
+  ruleset asks for `re-proof`, `BLOCKED` for that mark alone is Green
   too, up to the mark (`session-rules`, `references/merge.md`).
   **Windows is part of Green on a PR** (the owner's button of 2026-11-26, #187):
   the one check to read is `pytest (windows)`, never a single shard. The Ubuntu
@@ -254,11 +254,11 @@ interpreter named above. The script runs no pytest. Never a scratch script
 another run holds it: wait, then run it again. Whoever makes a full test run
 by hand waits for the lock's holder too.
 
-**A Green holds** while the PR's head is unchanged and its merge state is
-`CLEAN`. A merge of another PR does not make it stale, but the manager reads
-the PR's Green again, in one call, just before its own merge. A PR that
-conflicts, or that shares a file with a merge made since its CI ran, takes a
-merge of `main`; CI runs on the new head, and Green is read again there.
+**A Green holds** while the PR's head is unchanged and its merge state is one
+"Green means all of" names. A merge of another PR does not make it stale, but
+the manager reads the PR's Green again, in one call, just before its own merge.
+A PR that conflicts, or that shares a file with a merge made since its CI ran,
+takes a merge of `main`; CI runs on the new head, and Green is read again there.
 Where the owner's word is needed it is asked again at that head.
 
 **Merging on Green, in this project.** The manager merges a Green PR without
