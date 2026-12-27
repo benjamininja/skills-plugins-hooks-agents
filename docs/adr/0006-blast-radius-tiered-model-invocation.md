@@ -178,6 +178,8 @@ its application is corrected here.
 Ticket: tools #51. Upstream renamed `writing-great-skills` to
 `writing-for-agents`, and this repository's copy follows. The table of
 Revision 1 and the text above name the old skill, and stay as history. The
-new skill's trigger is wider (it covers any document an agent reads), so
-its rating under this rule is for `skill-safety-auditor` to judge afresh
-and is not carried over from the row for the old name.
+new skill's trigger is wider: "Use when creating or editing skills, or
+modifying AGENTS.md or CLAUDE.md". Its rating under this rule is not carried
+over from the row for the old name. `skill-safety-auditor` judged it on
+2026-12-27 (tools #51, issuecomment-8125100275): low impact, broad trigger,
+the model may start it, a judgment call.
