@@ -74,6 +74,23 @@ test('#344: ten tool calls that are not AskUserQuestion start no read; the timer
   expect(w.reads.queue).toBeGreaterThan(start)
 })
 
+test('#344: an AskUserQuestion in the main thread starts one read, and one of a subagent starts none', async ($, on) => {
+  const w = world(on)
+  on('tool.call', () => ({ result: {} }))
+  await $.session.start({ cwd: 'C:/work/here', source: 'startup' })
+  await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const questions = [{ question: 'Which?', header: 'Pick', options: [] }]
+
+  const start = w.reads.queue
+  await $.tool.call({ tool: 'AskUserQuestion', questions, agentId: 'sub-1' } as never)
+  await w.time.advance(1000)
+  expect(w.reads.queue).toBe(start)
+
+  await $.tool.call({ tool: 'AskUserQuestion', questions } as never)
+  await w.time.advance(1000)
+  expect(w.reads.queue).toBe(start + 1)
+})
+
 test('#473: the timer reads the queue every 15 seconds, not sooner', async ($, on) => {
   const w = world(on)
   await $.session.start({ cwd: 'C:/work/here', source: 'startup' })

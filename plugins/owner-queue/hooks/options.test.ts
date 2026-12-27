@@ -211,8 +211,6 @@ const TYPED = `# NEEDS-OWNER
 
 ### [ ] Empty options
 - Options:
-  - Option A: one
-  - Option B: two
 
 ### [ ] No options line
 - Context: asked in words
@@ -279,6 +277,29 @@ test('#392: the full-stop form shows its raw text and the note, and Type an answ
   expect(files.get(OWN)).toContain(
     '- Answer: (other) Accept A, and tell the builder | pane,',
   )
+
+  await ui.unmount()
+})
+
+const BULLETS = `# NEEDS-OWNER
+
+## Decisions
+
+### [ ] Bulleted options
+- Options:
+  - Option A: one
+  - Option B: two
+`
+
+test('#347: options written as indented bullets draw no option button, but show their text, the note and Type an answer', async ($, on) => {
+  const { ui } = await mountFew($, on, BULLETS)
+  const id = 'decision:Bulleted options'
+
+  expect(await ui.findAll({ type: 'Button', text: /^Choose \(/ })).toHaveLength(0)
+  expect(await ui.find({ text: /Option A: one/ })).toBeDefined()
+  expect(await ui.find({ text: /Option B: two/ })).toBeDefined()
+  expect(await ui.findAll({ type: 'Text', text: FEW_NOTE })).toHaveLength(1)
+  expect((await ui.find({ key: `type:${id}` }))?.text).toBe('Type an answer')
 
   await ui.unmount()
 })

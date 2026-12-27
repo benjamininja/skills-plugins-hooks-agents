@@ -1630,6 +1630,26 @@ ${FENCE}
   expect(w.toasts).toContain("Re-keyed 1 entry to this session's id")
 })
 
+test('#347 rekeyed: an indented Session bullet inside a field is text, and is not re-keyed', async ($, on) => {
+  const text = `## Decisions
+
+### [ ] Indented example
+- Options: (a) yes; (b) no
+- Steps: first
+  - Session: old-1
+- Session: old-1
+`
+  const w = await rekeyClaim(on, $, text)
+  expect(w.files.get(OWN)).toBe(`## Decisions
+
+### [ ] Indented example
+- Options: (a) yes; (b) no
+- Steps: first
+  - Session: old-1
+- Session: new-1
+`)
+})
+
 test('#438 rekeyed: a failed write of a queue file says that the take-over stopped, once', async ($, on) => {
   const text = queue('old-1')
   const w = await rekeyClaim(on, $, text, one => void (one.faults.write = 'NEEDS-OWNER.md'))

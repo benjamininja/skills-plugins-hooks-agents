@@ -97,7 +97,8 @@ export function parse(text: string): OwnerItem[] {
     if (!item) continue
     const body = line.trim()
     if (body === '') continue
-    const field = /^[-*]\s+\**([A-Za-z][A-Za-z ]{0,24}?)\**:\**\s*(.*)$/.exec(body)
+    // A field's bullet stands at the start of its line; an indented one is text (#347).
+    const field = /^[-*]\s+\**([A-Za-z][A-Za-z ]{0,24}?)\**:\**\s*(.*)$/.exec(line)
     if (field) {
       item.fields.push({ label: field[1].trim(), value: field[2].trim() })
       continue
@@ -385,7 +386,7 @@ export function answerOf(item: OwnerItem): string | undefined {
   return pick(item, 'answer')
 }
 
-const ANSWER = /^\s*[-*]\s+\**Answer *\**:/i
+const ANSWER = /^[-*]\s+\**Answer *\**:/i
 
 /**
  * For each line, true when `parse()` reads it as the file's structure: false
@@ -453,9 +454,10 @@ export function unanswer(text: string, item: OwnerItem): string {
   const found = span(lines, item)
   if (!found) return text
   const [from, to] = found
+  const isRead = outsideFences(lines)
 
   return lines
-    .filter((line, at) => at <= from || at >= to || !ANSWER.test(line))
+    .filter((line, at) => at <= from || at >= to || !isRead[at] || !ANSWER.test(line))
     .join('\n')
 }
 
@@ -671,6 +673,77 @@ export function layout(item: OwnerItem, without: string[] = []): OwnerPart[] {
         ...list.steps.map((text, n) => ({ ...part(text), step: n + 1 })),
       ]
     })
+}
+
+/**
+ * Text with each `[text](address)` written `text (address)`, so a link shows
+ * where it leads. A code mark and a fenced block stay as written. A link
+ * form this does not know is made no link at all, so none reaches `Markdown`
+ * with an address the owner cannot see (#347).
+ */
+export function plainLinks(text: string): string {
+  // Code marks and fences are set aside first; a backslash keeps the next
+  // character from opening one.
+  const MARK = '\u0001'
+  const kept: string[] = []
+  const source = text.replaceAll(MARK, '')
+  let masked = ''
+  for (let at = 0; at < source.length; ) {
+    if (source[at] === '\\') {
+      masked += source.slice(at, at + 2)
+      at += 2
+      continue
+    }
+    if (source[at] === '`') {
+      let end = at
+      while (source[end] === '`') end++
+      const run = source.slice(at, end)
+      // A code mark closes only on a run of exactly its own length.
+      let close = -1
+      for (let from = end; from < source.length; ) {
+        const next = source.indexOf('`', from)
+        if (next < 0) break
+        let stop = next
+        while (source[stop] === '`') stop++
+        if (stop - next === run.length) {
+          close = next
+          break
+        }
+        from = stop
+      }
+      if (close >= 0) {
+        masked += `${MARK}${kept.length}${MARK}`
+        kept.push(source.slice(at, close + run.length))
+        at = close + run.length
+        continue
+      }
+      masked += run
+      at = end
+      continue
+    }
+    masked += source[at]
+    at++
+  }
+
+  return masked
+    .replace(
+      /\[((?:[^[\]\n]|\[[^[\]\n]*\])*)\]\(([^)\n]*)\)/g,
+      (_all, words: string, address: string) => `${words} (${address.trim()})`,
+    )
+    .replaceAll('](', '] (')
+    .replace(/\u0001(\d+)\u0001/g, (_all, n: string) => kept[Number(n)])
+}
+
+// Control characters but LF, CR and tab; zero-width and bidirectional ones (#347).
+const HIDDEN =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g
+
+/** The text for the clipboard without hidden characters, and whether any went. */
+export function cleanCopy(text: string): { text: string; isChanged: boolean } {
+  const kept = text.replace(HIDDEN, '')
+
+  return { text: kept, isChanged: kept !== text }
 }
 
 /** The items still waiting on the owner, as the pane numbers them. */
