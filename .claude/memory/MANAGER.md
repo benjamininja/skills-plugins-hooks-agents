@@ -8,17 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 18:25 UTC, by session
+2026-12-27, 19:10 UTC, by session
 a8cafc2e-6808-46e7-a76e-c9f9b3659157, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:06 UTC by its
-planner's reset. **Ben has ended the day** (the planner's message). Not prepared yet: the builder of #295 is still at work.
-Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
+planner's reset. **Ben has ended the day** (the planner's message). **Prepared.** Compacts since
+the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run is green. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer of this manager is going on.
-**Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`. Not checked: whether the timing of
-#551 has a date.
+No background run and no reviewer of this manager is going on. The builder of #295 is still at work (In flight): a clear or a
+reset does not stop it. **Read #295 and PR #529 first:** its report may have come after this save.
+**Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
+again at 19:06 UTC: nothing moved. Not checked: whether the timing of #551 has a date. Size of this block: 161 lines / about 12935 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -37,8 +38,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the re-proof, Ben's word by button here, and the notices before and after the pull. **#574** stays open for the next three
    builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
    diff and named its files. That of #295 may be the first, if its prompt has the new wording.
-2. **PR #529** (#295, high), at `567c94c`: 13 blocking findings upheld (pull/529 issuecomment-8125917285). The answers to the last seven
-   inputs are written; where the builder stands is under In flight. **No input goes on GitHub.**
+2. **PR #529** (#295, high), at `567c94c`: 13 blocking findings upheld (pull/529 issuecomment-8125917285). The answers to all of
+   them are written; where the builder stands is under In flight. **No input goes on GitHub.**
    When it reports green: set `waits:planner` for the fourth count; a fresh reviewer for the re-check (the blocking findings,
    the answers, both heads); the hook tests by the manager at the new head, in CI's six shards side by side
    (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; at `567c94c` they passed, pull/529 issuecomment-8126023016); then the re-proof, and
@@ -72,11 +73,12 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529, session 5f5ccc1f-8d8e-4123-9a4a-3f9f6a3a3bec: high, a fresh builder since 17:42 UTC on
   the go of issues/295 issuecomment-8124224080 (the dispatch: issuecomment-8126514340). Branch `worktree-t295-odd-syntax`: on
-  GitHub at `567c94c`, in the worktree at `dcf48e8`. **Not pushed, on purpose:** two commits (the tests; the reader's answers to
-  the review) and open edits in the hook, its README and ADR-0017. They must not be lost. Of the hook test file, parts 1 and 2
-  have ended, part 2 with 346 passed and none failed; part 3 was at 53 % at 18:21 UTC. Told at 18:14 UTC: if part 3 passes, it
-  makes its security review, pushes, answers the findings and ends; if not, it saves with a local commit and a state-back on
-  #295, by class only. The re-check and the planner's fourth count come in the morning.
+  GitHub at `567c94c`, in the worktree at `752f03f` at 19:06 UTC. **Not pushed, on purpose:** three commits (the tests; the
+  reader's answers to the review; the last classes and the documents), with no open edit left. They must not be lost. The whole
+  hook test file passed before its security review (1,479 passed, 192 skipped). The review gave two low findings, both of the
+  ticket's own classes; both are fixed in `752f03f`. The file then runs again: parts 1 and 2 passed, part 3 was going at 18:59
+  UTC. If it passes, the builder pushes, answers the findings on the PR and ends; if not, it saves with a local commit and a
+  state-back on #295, by class only. The re-check and the planner's fourth count come in the morning.
 - Not this manager's: t547-skill-updates (the docs lane) and t577-docs (the owner-queue lane).
 
 The last sweep was after PR #578; no branch and no worktree is left over.
