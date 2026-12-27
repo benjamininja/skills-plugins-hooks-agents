@@ -1753,7 +1753,7 @@ def test_the_dry_run_with_a_key_makes_no_token_and_says_what_a_start_would_do(tp
     assert "a start would get one" in token and "app_token.py start" in token
     assert "GH_CONFIG_DIR" in out and "matches" in out
     assert "an apply run would be refused" in out and "-Ticket" in out and "-NoTicket" in out
-    assert "Python" in out
+    assert any(line.startswith("python:") and "runs app_token.py" in line for line in out.splitlines())
 
 
 # point 2: -Apply gets the token after the holds and before anything is made
