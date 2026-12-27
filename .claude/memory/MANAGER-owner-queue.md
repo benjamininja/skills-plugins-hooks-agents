@@ -34,25 +34,27 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 16:26 UTC, by session 883bb57a-9496-4dc8-a192-8c1f8512c52e, named
-**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
+2026-12-27, 16:35 UTC, by session 883bb57a-9496-4dc8-a192-8c1f8512c52e, named
+**tools-owner-queue-manager**. At work, not prepared. One builder. Compacts since the last
+clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** PR #559 is merged as `9c624c4`; `main`'s tests on it still ran. Not
-checked: the live checks under "Reads and checks due".
+**Checked at this save:** `main` and both checkouts stand at `9c624c4`, whose tests are green.
+Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body. All of it is built and merged, #555 last.
+The order is #407's body. All of it is merged but #563.
 
-1. **Close out `t555-first-prompt`** once the general manager says that both checkouts are pulled
-   to `9c624c4`, and read `main`'s tests on that commit first.
+1. **#563**, tier medium: the pane sends a cleared planner its start line. Its builder is at work.
+   When it reports its PR green: the code review (one pass, high; two from 600 lines on), the
+   re-proof, Ben's merge word, the closeout. The page `how-it-works.md` may grow to 330 lines.
 2. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
    throwaway chat gets a note, then a start line of a state branch no role uses. The result goes
-   on the ticket.
-3. **Tell the planner that the lane is empty** (`lanes.md`, "Folding a lane back"): it asks Ben
-   whether the lane ends, and #407 closes with it. **#262** is closed: its half in the mod is
-   built only if the count on #405 (2027-01-04) asks for it.
+   on the ticket. The live check of #563 is the planner's.
+3. **When #563 is closed out, tell the planner that the lane is empty** (`lanes.md`, "Folding a
+   lane back"): it asks Ben whether the lane ends, and #407 closes with it. **#262** is closed:
+   its half in the mod is built only if the count on #405 (2027-01-04) asks for it.
 
 ### Waiting
 
@@ -65,8 +67,8 @@ The order is #407's body. All of it is built and merged, #555 last.
 
 ### In flight
 
-- **`t555-first-prompt`**, #555, tier low, session 11708a58-15b5-4841-a284-7e303386f1b3: idle, its
-  PR #559 merged at `5503b6c` as `9c624c4`. Its closeout waits for the pull. No open PR.
+- **`t563-planner-restart`**, #563, tier medium, session 5007f0c1-e11d-4a2c-920a-95bb7bd089d9, from
+  `main` at `9c624c4`, `venv: light`, no profile (issues/563 issuecomment-8125072226). No PR yet.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
@@ -115,6 +117,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, Ben by button here: the go for #563, "Start now" (issues/563
+  issuecomment-8125072226).
 - 2026-12-27, Ben by button here: PR #559 merged at `5503b6c` as `9c624c4` (pull/559, the merge
   comment).
 - 2026-12-27, Ben by button here: PR #558 merged at `60ec7a5` as `a8bd7f5` (pull/558
