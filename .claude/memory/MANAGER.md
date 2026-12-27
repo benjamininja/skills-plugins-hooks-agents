@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 13:56 UTC, by session
+2026-12-27, 14:00 UTC, by session
 cf3c9415-868a-4471-9ec3-ceb924d1eed9, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,** not prepared. Compacts since the
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** past the 300K alarm. Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `a23d996` (PR #538). Its test run was still going at the save; a background
-wait of this session reads its end.
+`origin/main` and both checkouts are at `a23d996` (PR #538). Its test run was still going at the save. No background
+run of this manager is going on. Sizes: this block 118 lines and 8,227 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -29,7 +29,7 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `a23d996`:** green, or a revert and an Action. No merge by any manager before it is green.
+1. **`main`'s run at `a23d996`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
@@ -56,6 +56,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   (issues/526 issuecomment-8120856307), same worktree and branch; the dispatch line is issues/526 issuecomment-8121900879.
 
 No reviewer is running. The last sweep was after PR #538: none loose here, three merged branches on origin deleted.
+`closeout.py --list` at the save: 4 locked by a running session, 4 refused (the state branches), none left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -165,7 +166,10 @@ dff-etl-manager and dff-app-manager too.
 
 - To see that new tests ran in CI and were not skipped, compare the passed and skipped counts with `main`'s run:
   `gh api --allow-escape-sequences repos/{owner}/{repo}/actions/jobs/<id>/logs`.
-- A pane answer can stand in the queue file some minutes before the pane says it in this chat. The merge waits for the chat.
+- A pane answer can stand in the queue file some minutes before the pane says it in this chat. The merge waits for the chat. One given
+  right before a clear is said in the new session's chat, at the end of its first turn.
+- A Windows shard red on `test_the_real_reader_keeps_available_memory...` is the runner's, not the branch's (#540): a new
+  commit clears it.
 - Never pipe the dispatch script with `2>&1` in PowerShell 5.1: git's
   progress line on stderr becomes an error, and the script stops after
   the worktree add. Check the half-made worktree, remove it if clean,
