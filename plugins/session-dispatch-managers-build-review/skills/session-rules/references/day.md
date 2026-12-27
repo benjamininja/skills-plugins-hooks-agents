@@ -33,8 +33,9 @@ nothing, so a planner acts on it as it stands.
    have work, what each does first, and which stay closed.
 
 The owner types no clear in the evening. The prepared sessions wait, no
-planner restarts itself, and nothing is reset before the morning. If the owner takes work up again,
-the session the owner writes to goes on, and repeats its prep after it.
+planner restarts itself, and nothing is reset before the morning. If the
+owner takes work up again, the session the owner writes to goes on, and
+repeats its prep after it.
 
 ## Good morning
 
