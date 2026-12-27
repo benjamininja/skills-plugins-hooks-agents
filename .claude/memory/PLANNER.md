@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 18:19 UTC, at the end of the day.
+Last state-back: 2026-12-27, 18:20 UTC, at the end of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 18:19 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
+2026-12-27, 18:20 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
 **Not prepared yet: it waits for the general manager, which saves before it.** Ben ended it at about 18:12 UTC, in this chat: phase down slowly, no new work, nothing rushed, nothing stale, nothing lost. Compacts since the last clear: 0.
 **Accuracy pass** made at this save: `state_refs.py`, then each item of this block against its record; the board against the tickets (`work_check.py`, no mark). Ben's typed words and button answers of the day, 116 entries in this project's chats, were read against the tickets: each topic he decided has its record. Not checked: the older lines under Decided beyond the state of their tickets, and dynasty's and Dugout's own chats, which their planners look through.
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
@@ -27,7 +27,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 
 1. **Tell Ben what waits on him,** from Waiting below and the queue file, before any other step.
 2. **Reset the three managers;** all three are prepared and have work, and none has a run that must finish. First:
-   - **general manager:** at work at this save; its own Saved says where it stands.
+   - **general manager:** its state is pushed at `8e5c7ef` with the accuracy pass, and it waits for the last test part of the builder on PR #529. That builder's two commits and open edits are only in its worktree until the tests pass.
    - **docs manager** (`3f65afd`): a fresh builder on #547. **Ben's 18 updates stand uncommitted in that builder's worktree,** 77 changed paths: nothing there is removed, restored or switched (issues/547 issuecomment-8127171056).
    - **owner-queue manager** (`21b9baf`): three README sentences on PR #579, its merge question, then the live check of #555.
 3. Then the lists, `waits:planner`, and the work below.
@@ -47,7 +47,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 9. **#427, the look at this evening and the morning.** The table and its three questions stand in the body. This evening, UTC: Ben's word 18:12, both other planners and the three managers told 18:13, docs prepared 18:17, owner-queue 18:18, general not yet. Look too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
 10. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
 11. **Cards:** at work are #295 (PR #529), #547 (docs lane), #577 (PR #579, owner-queue lane), and by the planner #574 and #233. In Ready: nothing. After #547, in the docs lane one at a time: #57, #176 (full audit).
-12. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
+12. **#359:** the line stands in all three projects. It closes when a manager has seen a builder's own WebFetch call.
 13. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477. The one real warning it gave, on the link of #432, is gone: Ben removed that link this evening.
 14. **#430** (with Ben), **#515** (the restore guide, free since #432 is merged), **#456** and **#323:** nothing before the count of 2027-01-04.
 
@@ -63,7 +63,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 - **On Ben:** nothing now; the queue is empty. Coming in the morning: the merge word for PR #579, in the owner-queue manager's chat; the button on the live try (item 8); the point of item 6. Later: the audit table of #547, the merge words for PR #529 and for the pull request of #233, and the Action of item 7.
 - **On the general manager:** PR #529.
 - **On the owner-queue manager:** PR #579, the live check of #555. **On the docs manager:** #547.
-- **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359).
+- **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
 
 ### Peers
