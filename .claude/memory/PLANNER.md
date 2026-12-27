@@ -27,9 +27,10 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 1. **#191.** Step 2 passed (issuecomment-8100228544). Its line 8 waits for Ben's merge of
    https://github.com/benjamininja/builder-token-trial/pull/2 (open on 2026-12-27, 12:20 UTC): then post it, and he can delete that repository.
-   **#526** (step 3, medium, its body is the brief): Ben's go by button. On his yes the card goes to Ready and the general manager gets a line.
-2. **#426, by button:** the one-day trial with the changed step (issuecomment-8100152903): the planner clears itself and the general
-   manager sends its start line, since the app lets no manager clear a planner.
+   **#526** (step 3) has Ben's go (issues/526 issuecomment-8120575737), and the general manager dispatches it.
+2. **#426: Ben said yes to the one-day trial** (issuecomment-8120576168). It runs once, the first time this planner reaches 300K tokens: the whole
+   prep, no question open and nothing of its own running, then one line to the general manager, "prepared, clearing myself (trial of #426)",
+   then the clear on itself. The steps: issuecomment-8100152903.
 3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the second count.** The first, at `9963834`, was 74 where fewer than 20 is the
    goal (pull/529 issuecomment-8120512968), so a fresh builder narrows the reader first, by section P, last part. The way to count stands in local memory
    (`count-scripts-for-295`): the PR's reader over all real calls, the checks repeated in Python, then the newly refused through both whole
@@ -70,7 +71,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 ### Waiting
 
-- **On Ben:** pull request 2 of the trial (Next 1); the buttons of Next 1 and 2; in the queue, raised by the managers: the merge of PR #530 and the
+- **On Ben:** pull request 2 of the trial (Next 1); in the queue, raised by the managers: the merge of PR #530 and the
   Decision on #185. After #185: an Action with the new text of his `queues` setting.
 - **On the general manager:** a fresh builder for PR #529, then `waits:planner` there.
 - **Running in the background of this chat:** nothing. No subagent.
@@ -140,7 +141,8 @@ State PR #441 is merged (`500a008`, 2026-12-24). One line per topic; the reasons
   a push to `main`. The check after PR #484 is closed with no ticket (the draft advisory, end of N).
 - #447: a failed step prints all but the `(pass)` lines (issuecomment-8099269263); the catalog lists the plugins written here (issues/518
   issuecomment-8099269434).
-- 2026-12-27: #527 needs no script, a pipe into `grep` does it; #528 is low, after #54, and the README's credit table loses its pin
+- 2026-12-27, Ben by button: go for #526, the trial of #426.
+- 2026-12-27, the planner: #527 needs no script, a pipe into `grep` does it; #528 is low, after #54, and the README's credit table loses its pin
   column; the proof of #53 and #54 is the touched tests alone (issues/53 issuecomment-8120189030).
 - 2026-12-26, evening: #53 and #54 are low, #525 is folded into #54, #226 is blocked by #185, #344 and #347 (issues/487 issuecomment-8100153419).
 
