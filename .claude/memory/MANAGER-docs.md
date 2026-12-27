@@ -32,22 +32,25 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:22 UTC, by session fc410f24-34d9-4293-8122-50d4dbad2656, the lane's ninth
+2026-12-27, 14:32 UTC, by session fc410f24-34d9-4293-8122-50d4dbad2656, the lane's ninth
 start. A save between preps: not prepared, at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries
 over a reset by the Tools planner, and after any other clear he types it again.
-No subagent is left. No background run is left. `main` was last seen green at `3ff1f60`; the run of
-PR #543's merge was still going at this save.
+No subagent is left. No background run is left. `main` is green at `83dfc38`.
 
 ### Next
 
 1. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read** of the 38 open tickets: what is done, and what is the planner's.
-     It carries `waits:planner` for three asks (issues/545 issuecomment-8122478166): its marks, the rows
-     this lane takes, and a home for the recount of held heavy starts, due about 2027-01-09. Take the rows
-     the planner gives this lane; read each named place first, since those rows are a subagent's finding.
-     (#376's question to Ben is the planner's, after it has posted the counts.)
+     The planner's terms: issuecomment-8122576707. This lane's rows are done: #403, #432 and #396 are
+     corrected, and the six drafts stand on #43, #51, #52, #55, #57 and #176, with their order and four
+     points for the planner in issuecomment-8122689540. It carries `waits:planner` for them.
+   - **When the planner has read them:** correct what it asks. Whether this lane also builds the catalog
+     tickets is Ben's to decide in the planner's chat (issues/401 issuecomment-8122576289); no dispatch
+     of one before that word and a lane table that says so.
+   - **Preparing is shared by milestone** (same comment): a manager posts a whole new body as a comment
+     that starts "Draft body", then sets `waits:planner`. It changes no tier and lifts no `held`.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On
@@ -62,12 +65,12 @@ PR #543's merge was still going at this save.
 ### Waiting
 
 - On Ben: nothing in his queue from this lane.
-- On the Tools planner: the three asks on #545, label `waits:planner`.
+- On the Tools planner: its read of the six drafts, label `waits:planner` on #545.
 - On the general manager: nothing of this lane.
 
 ### In flight
 
-Nothing. No builder, no open pull request of this lane, and no open ticket but #545, which has no lane yet.
+Nothing. No builder, no open pull request of this lane, and no open ticket of this lane but #545.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
