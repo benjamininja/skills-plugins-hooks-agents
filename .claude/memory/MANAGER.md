@@ -14,7 +14,7 @@ ea7afe0d-a62b-455f-8dba-639ab3100219, named **tools-builder-manager** (app id
 about 14:03 UTC. Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `a23d996` (PR #538), and its test run is green. No background run of this
+`origin/main` and both checkouts are at `3ff1f60` (PR #542, the docs lane's), and its test run is green. No background run of this
 manager is going on.
 
 ### Next
@@ -33,6 +33,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    issuecomment-8122187008) and https://github.com/benjamininja/dotclaude/pull/29 at `5017ed0`. On his yes: read `main` and
    Green again, merge, pull the two checkouts and Ben's `.claude` folder, record it on both PRs, take the entry out, tell the
    planner. If a head has moved, ask again. The worktree of the dotclaude branch is the planner's to remove.
+   **PR #544,** the planner's rule text (the soft end of day, #427), at `2ae472f`: reviewed, no blocking finding (pull/544
+   issuecomment-8122362983). Once CI is green there: the re-proof comment, then its own Decision in the queue, "Merge the softer
+   end of day into the rules (PR 544)". Ben should have it before he ends the day. Before the pull: the notice to the other
+   managers and the planners, since `session-rules` changes. It takes plugin version 0.9.37; if it merges first, PR #539 takes 0.9.38.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
