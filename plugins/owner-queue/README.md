@@ -974,6 +974,8 @@ claude plugin validate plugins/owner-queue
 claude plugin test plugins/owner-queue
 ```
 
+How the mod works, part by part, is in [docs/how-it-works.md](docs/how-it-works.md).
+
 Every render bug the owner reports becomes a test fixture in
 `hooks/*.test.ts`, holding structure only, in the PR that fixes it.
 
