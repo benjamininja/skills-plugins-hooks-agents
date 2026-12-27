@@ -34,36 +34,35 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:29 UTC, by session d7583c08-90d4-4397-a132-f3900402e308, named
-**tools-owner-queue-manager**. Not prepared: at work. One builder runs (In flight), a session of
-its own that a clear does not stop; no background command and no subagent. Compacts since the
+2026-12-27, 15:45 UTC, by session d7583c08-90d4-4397-a132-f3900402e308, named
+**tools-owner-queue-manager**. Not prepared: at work. No builder runs; one background command
+watches `main`'s tests on `a8bd7f5`; no subagent. Compacts since the
 last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** PR #558 is open at `a256ad3`; #555 is open with `tier:low`; the main
-checkout and the live clone stand at `8ab8f66`. `main`'s run at `8ab8f66`
-ended green. Not checked: the live checks under "Reads and checks due".
+**Checked at this save:** PR #558 is merged as `a8bd7f5` and #226 closed; #555 is open, tier low,
+nothing blocks it, its card in Backlog; the main checkout and the live clone stood at `8ab8f66`,
+two merges behind. Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body. All of it is done but #226; #555 follows it.
+The order is #407's body. All of it is done; #555 follows it.
 
-1. **#226**, tier medium: PR #558 went back to its builder once (pull/558
-   issuecomment-8123786997: F1 to F12 and M1). When its answer is there and CI is green: read each
-   corrected step against the code (no second reviewer: no finding was blocking), run
-   `tools/reproof.py`, post the re-proof, then Ben's merge word by button.
-   #407 can close, and the lane end (`lanes.md`, "Folding a lane back"), after #555.
+1. **Close out `t226-how-it-works`** (#226, PR #558 merged as `a8bd7f5`) once the general manager
+   has sent the heads of its closeout pulls: stop its session, `closeout.py` dry run, then with
+   `--apply`, `claude rm`, then the branch sweep.
+2. **#555**, tier low: a note that comes before the start line leaves a restarted chat without its
+   role. When the planner has moved its card to Ready and taken `waits:planner` off, and the main
+   checkout is level with `origin/main`, dispatch it under the trial of #300, with the start check
+   first: `t555-first-prompt`, `-NoSetup` (`venv: no`), the brief is the ticket's body.
+   #407 can close, and the lane end (`lanes.md`, "Folding a lane back"), after it.
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 
-2. **#555**, tier low, in this lane, blocked by #226: a note that comes before the start line
-   leaves a restarted chat without its role. When #226 is closed, the checkouts are pulled and its
-   card stands in Ready, dispatch it under the trial of #300, with the start check first. The lane
-   stays open for it. Offered to the planner as one line more for its brief: the wrong word
-   "running" in the docstring of `claim()` (F2 of PR #558).
-
 ### Waiting
 
+- On the planner: the card of #555 to Ready (issues/555 issuecomment-8124137532).
+- On the general manager: the closeout pulls after `a8bd7f5`.
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
@@ -73,10 +72,8 @@ The order is #407's body. All of it is done but #226; #555 follows it.
 
 ### In flight
 
-- **`t226-how-it-works`**, #226, tier medium, light setup, from `36b08f7`: session
-  8494d289-a5ce-4f00-a689-130cf6de0bae, dispatched on 2026-12-27 (issues/226
-  issuecomment-8123525902). **PR #558**, head `a256ad3`, at the builder for the fixes; the gate
-  after that is the re-proof. It messages tools-owner-queue-manager by name when CI is green.
+- **`t226-how-it-works`**, #226: done and idle, at its 300K save, session
+  8494d289-a5ce-4f00-a689-130cf6de0bae, nothing parked. Its closeout is Next 1.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
@@ -125,6 +122,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, Ben by button here: PR #558 merged at `60ec7a5` as `a8bd7f5` (pull/558
+  issuecomment-8124127503).
 - 2026-12-27, Ben in this chat: "Draft it", the ticket for the lost answers (#555).
 - 2026-12-27, Ben by button here: the go for #226, "Start now" (issues/226
   issuecomment-8123224470).
