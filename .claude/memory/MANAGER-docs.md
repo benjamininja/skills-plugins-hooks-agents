@@ -32,29 +32,38 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 16:48 UTC, by session 482d67d8-1765-45a3-8e21-5518c1381f22, the lane's twelfth
-start. At work, not prepared: a save between preps. Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries over a
-reset by the Tools planner, and after any other clear he types it again.
-**Two builders run:** #51 and #567. `main`, the main checkout and the live clone stand at `eeb7d35` (PR #561),
-tests green.
+2026-12-27, 17:05 UTC, by session 482d67d8-1765-45a3-8e21-5518c1381f22, the lane's twelfth
+start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
+This block: 145 lines, about 10,154 bytes. Not a day's end, so no accuracy pass.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
+Tools planner, and after any other clear he types it again.
+**Two builders stand idle,** both done with their work: see In flight. No subagent or background run is left.
+`main` stands at `a167674` (PR #565), its tests running at this save. The main checkout and the live clone stand
+at `c27d2e0`, one merge behind. Worktrees: locked 5, refused for another reason 4, all else 0; no loose branch.
 
 ### Next
 
-1. **#51, the rename** (medium), PR #565. Ben's update is done and checked (issues/51 issuecomment-8125060758);
-   reviewed, no blocking finding (pull/565 issuecomment-8125292637), two ADR sentences corrected in `d17ec81`.
-   Next: read the checks at that head, post the re-proof, ask Ben for the merge word by button with the auditor's
-   table (issues/51 issuecomment-8125100275; its 4 KB is too low, the two texts are 13.5 KB). After the merge: the
-   general manager's pull, the closeout, then the link in Ben's skills folder (item 3).
-2. **#567, two checks on what the vendor tool brings in** (low, trial of #300), dispatched beside #51. Its detail
-   is private: the draft advisory that the ticket names, section R, R1 and R5; no public text names an input. It
-   merges on Green alone, after a review.
-   **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (blocked by
-   #567, Ben's go for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit).
-   The planner moves each card to Ready when its turn comes.
-3. **After #51 and #432** the links in Ben's skills folder change: `tools/relink_live.ps1 -Apply -Prune`, by his
-   hand, one run for both if they merge close together (#432, "For the manager"). The entry of #52 is the
-   model: a dry run first, and the line he should see at the end.
+1. **#567, PR #569** at `88c6a35`, green by its builder's check (issues/567 issuecomment-8125599061). Not reviewed
+   and not re-proved yet. First read `references/merge.md`, `references/code-review.md`, and "Green means all of"
+   and "Re-proof and merge" of `PROJECT-RULES.md`; all changed today.
+   - One full review pass at `low` (tier low). The packet repeats the ticket's rule: no public text names an
+     input, only its class; a finding that needs one comes to this chat, not to the PR. Its detail is R1 and R5 of
+     section R in the draft advisory that the ticket names; read those two parts alone.
+   - All its paths are under `tools/` and `tests/`: it merges on Green alone, when `main` is green, with one line
+     to the general manager before and after.
+   - Then #547 is free of this blocker.
+2. **#51, after the merge of PR #565** (`a167674`, on Ben's word):
+   - the general manager's pull of both checkouts (told in one line at the merge); then the closeout of
+     `t51-writing-for-agents`: `references/dispatch.md` first, dry run, `--apply`, then `claude rm`;
+   - then the link step of item 3 for `writing-for-agents`. Until then the old link points to nothing.
+   - **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (Ben's go
+     for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit). The planner
+     moves each card to Ready when its turn comes.
+   - **#571**, the outdated setup step in the handoff guide: with the planner for its tier; shares no file.
+3. **The links in Ben's skills folder,** by his hand, after #51 and again after #432:
+   `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
+   `-Apply -Prune`): for #51 it should show one link to make, `writing-for-agents`, and one to remove,
+   `writing-great-skills`. Then a queue Action with the full command and the line he should see at the end.
 4. **The planner's start line:** on hold since 2026-12-27 (#562, F7, PR #564): Ben types a planner's two lines
    until the pane sends them (#563). If the planner asks for it, the lines go to the queue as an Action.
 5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
@@ -70,20 +79,22 @@ tests green.
 
 ### Waiting
 
-- On Ben: nothing yet. The merge word for PR #565 comes when its new head is green.
-- On PR #564: no other PR touches `docs/handoff/baseball-session-dispatch.md` until it is merged.
+- On Ben: nothing yet. His link step for #51 comes after the pull.
+- On the general manager: the pull of both checkouts for PR #565.
+- On the Tools planner: the tier and the place of #571.
 
 ### In flight
 
-- `t51-writing-for-agents`, session 93ed6a4b-32cf-47d0-ad44-5a55ac834797, ticket #51, medium. PR #565 at
-  `d17ec81`, its Windows tests running at this save.
-- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low, base `eeb7d35`. No PR yet.
+- `t51-writing-for-agents`, session 93ed6a4b-32cf-47d0-ad44-5a55ac834797, ticket #51, medium. Merged as
+  `a167674`; closeout waits for the pull.
+- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569 at `88c6a35`,
+  `CLEAN`, all required checks passed; waits for the review and the re-proof.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
 - #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
 - #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
-- #567, 2026-12-27: running.
+- #567, 2026-12-27: PR #569 open and green; not reviewed yet.
 
 ### Peers
 
@@ -100,8 +111,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open and
-  list `writing-great-skills` as removed upstream, unless #51 has merged by then. Record it on #43.
+- 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
+  waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
@@ -159,6 +170,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-27, Ben by button in the planner's chat, by its report: "All 18, full audit" for #547 and #176
   (issues/545 issuecomment-8123734860).
 - 2026-12-27, Ben by button here: "Start, keep the line" for #51 (issues/51 issuecomment-8125002690).
+- 2026-12-27, Ben by button here: "Merge" for PR #565 at `d17ec81`; the model may start the new skill
+  (pull/565 issuecomment-8125532703).
 
 ## Reference
 
@@ -192,3 +205,4 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   read the tree by commit.
 - The vendor check on a PR's tree: `git archive <head>` into a scratch folder, then that copy's
   `tools/update_vendor_skills.py` with no argument, by the main checkout's interpreter.
+- `main`'s run is read with `gh run list --event push --commit <sha of origin/main>`.
