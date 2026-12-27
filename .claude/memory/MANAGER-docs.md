@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:05 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
+2026-12-27, 13:51 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
 start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
@@ -40,33 +40,33 @@ No subagent and no background run is left.
 
 ### Next
 
-1. **PR #537** is merged as `50f26a4`, #533 is closed, its builder is closed out, and Ben has the
-   link for SpunkyLlama. CI on `50f26a4` is green, all shards. Nothing is left.
-2. **#528** (low), its card in Ready, with `waits:planner`: may part 3 leave the brief? It changes the
-   session-dispatch README, which PR #539 (#526, general lane) changes too
-   (issues/528 issuecomment-8121756179). On a yes: the dispatch at once, `venv: light`, under the trial
-   of #300, with one line on the ticket. With no change: the whole ticket after PR #539 has merged.
-   After its merge: read the guide against its changes once.
-3. **PR #538** (the planner's) changes the guide's lines on who clears the planners itself, now that
-   #537 is merged (issues/528 issuecomment-8121651471). Nothing is left for this lane.
-4. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
+1. **#528** (low): the builder `t528-readme-fixes` works parts 1, 2, 5 and 7 (In flight). At its green
+   report: the document review (`code-review.md`), the re-proof, then **Ben's word by button at that
+   head**, since it changes `README.md`, `plugins/`, `hooks/` and `vendor-skills.json`. After the merge:
+   one line to the general manager for the pull, the closeout, and the baseball guide read against the
+   changes once. Part 3 is the planner's, after #526 (issues/528 issuecomment-8121869201).
+2. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
    issues/426 issuecomment-8121241937). How it went on 2026-12-27, and how an empty chat shows:
    issues/426 issuecomment-8121515178.
-5. **At a start:** the work check on tools: save the output of `tools/board.py items benjamininja 4
+3. **At a start:** the work check on tools: save the output of `tools/board.py items benjamininja 4
    --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
-   --board <file>`. Run 2026-12-27, 13:52 UTC: #472 is a map with no open sub-issue (below), and #528
-   is in Ready while it waits.
+   --board <file>`. Run 2026-12-27, about 13:45 UTC: only #472, a map with no open sub-issue (below).
 
 ### Waiting
 
 - On Ben: nothing from this lane.
-- On the Tools planner: Next 2; the two points in issues/487 issuecomment-8100475141 (the map
+- On the Tools planner: the two points in issues/487 issuecomment-8100475141 (the map
   #472, the card of #401).
 - On the general manager: nothing.
 
 ### In flight
 
-Nothing.
+- **`t528-readme-fixes`,** #528, session 7f365478-9662-4596-b60d-9ba38dc31683: low, no profile, not
+  heavy, `venv: light`, dispatched 2026-12-27 from `50f26a4`. Branch `worktree-t528-readme-fixes`.
+
+### Dispatched under the trial of #300 (to 2027-01-04)
+
+- #528, 2026-12-27: running.
 
 ### Peers
 
