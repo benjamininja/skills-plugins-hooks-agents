@@ -8,13 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 13:13 UTC, by session
+2026-12-27, 13:22 UTC, by session
 414fc4e1-563f-4968-a489-8d28b861a2b0, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). Compacts since the
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** past the 300K alarm. Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `f5839d4` (PR #532; PR #531 of the owner-queue lane is under it), and its test run is green.
+`origin/main` and both checkouts are at `f5839d4` (PR #532), and its test run is green. No background run of this manager is
+going on. Sizes: this block 123 lines and 8,694 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -28,29 +29,32 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
+1. **PR #535** (#54, low, `t54-drop-report-skills`), head `db5f91e`: **Green,** re-proof posted (pull/535 issuecomment-8121177182).
+   Ben's word is asked in the queue. On his yes: one line to the two other tools managers, the merge at that head, both pulls,
+   closeout, `main`'s run. Then an Action for Ben with the four `rmdir` commands at the end of #54's body.
+2. **PR #536** (the planner's rule text, #527), head `cf6e17c`: reviewed at `f095ced`, no blocking finding, and its three advisories
+   are fixed at the new head (pull/536 issuecomment-8121136277; the change was read here, no new review is due). Hygiene passes at
+   `cf6e17c`; `parking.md` is 184 lines and 9,695 bytes. Left: CI's Windows shards, the re-proof on the PR, then Ben's word at that
+   head. After the merge: the notice before the pull, since rule text changes; closeout of worktree `planner-names-only`; and in the
+   head of the tools queue file the text on `Id:` takes the template's new text.
+3. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
    fresh builder narrows the reader. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    second count; then two review passes with no input in any comment, the hook tests by the manager, the re-proof, and Ben's
    word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
-2. **#526** (medium, step 3 of #191, `Review: two`): its builder runs. At its green PR: two review passes at once at effort
+4. **#526** (medium, step 3 of #191, `Review: two`): its builder runs. At its green PR: two review passes at once at effort
    high, the hygiene check, the re-proof, then Ben's word, since `plugins/` changes.
-3. **PR #536** (the planner's own rule text, #527, head `f095ced`): the document review is posted, no blocking finding, three
-   advisories (pull/536 issuecomment-8121073736); hygiene passes, the budgets hold. The planner says whether it fixes them
-   first (`waits:planner` on the PR). Then, at the final head: CI, hygiene again if it moved, the re-proof, Ben's word by button
-   here. After the merge: the notice before the pull (rule text), closeout of worktree `planner-names-only`, and the line on
-   `Id:` in the head of the tools queue file takes the template's new text.
-4. **#54** (low): its builder runs. At its green PR: the size decides one or two passes (four skill folders go, so probably past 600
-   lines), the hygiene check, `tools/update_vendor_skills.py` with no argument (no row for the four), the re-proof, then Ben's
-   word. After the merge and the pull: an Action for Ben with the four `rmdir` commands at the end of the ticket's body.
+
+**One merge at a time,** and `main`'s run is green before the next. The owner-queue manager has PR #534 at the same point, and the
+docs manager has PR #537.
 
 ### Waiting
 
-- On Ben: the Action "Two settings for the merge-guard try", the planner's (#191).
-- On the planner: the answer on PR #536 (pull/536 issuecomment-8121104243).
+- On Ben: the Decision "Merge PR #535, the four unused Power BI report skills go?", this manager's own, `Session:`
+  414fc4e1-563f-4968-a489-8d28b861a2b0.
+- On Ben: the Decision "Merge PR #534, fewer reads of the queue files?", the owner-queue manager's.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
-  in the pane (issues/185 issuecomment-8120958554). Its Action is done and left the queue. Until then the open chats run the
-  older mod, which by its entry leaves out a project whose line has a name.
-- On the owner-queue manager: nothing. PR #531 is merged and closed out; its new builder is t344-fewer-reads.
+  in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
+  a project whose line has a name.
 
 ### In flight
 
@@ -59,7 +63,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 - **t526-builder-token,** #526, session 7ce4a2d3-6d26-4878-85ff-6eb382c4676d: medium, dispatched 2026-12-27 from `f5839d4`
   on Ben's go by button here (issues/526 issuecomment-8120856307); the dispatch line is issues/526 issuecomment-8120902576.
 - **t54-drop-report-skills,** #54, session 8ba7df8f-7a98-4189-ae19-28a6aca7b90c: low, dispatched 2026-12-27 from `f5839d4`
-  under the trial (issues/54 issuecomment-8120990738). It changes README.md; the docs manager was told.
+  under the trial (issues/54 issuecomment-8120990738). PR #535, head `db5f91e`, waits for Ben. The builder is idle.
 
 No reviewer is running. The last sweep was after PR #532: none loose here, two merged branches on origin deleted.
 
@@ -109,9 +113,8 @@ dff-etl-manager and dff-app-manager too.
 
 - 2026-12-27: Ben's word for #532, by button here (pull/532 issuecomment-8120872680); merged as `f5839d4`, closed out. His go
   for #526, by button here (issues/526 issuecomment-8120856307).
-- 2026-12-27: Ben's yes to the one-day trial of #426, in the planner's chat (issues/426 issuecomment-8120576168). Its one try
-  failed, and Ben restarted the planner by hand (issues/426 issuecomment-8120781153). His yes to a second try (issues/426
-  issuecomment-8120944560): it worked at 13:10 UTC, and he typed nothing.
+- 2026-12-27: Ben's yes to the trial of #426 and to a second try (issues/426 issuecomment-8120576168 and issuecomment-8120944560).
+  The second worked: the planner restarted at 13:10 UTC and Ben typed nothing (issues/426 issuecomment-8121110454).
 - 2026-12-27: Ben's word for #530, by button in the pane (pull/530 issuecomment-8120655642); merged as `e35ed8a`, closed out.
 - 2026-12-27: #487 is closed on Ben's button in the docs manager's chat (issues/487 issuecomment-8120193513, that manager's report).
 - 2026-12-26: Ben's soft end of day (issues/427 issuecomment-8100272320).
