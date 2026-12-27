@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 13:05 UTC, by session
+2026-12-27, 13:13 UTC, by session
 414fc4e1-563f-4968-a489-8d28b861a2b0, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
@@ -34,13 +34,19 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state` folder, section P beside it.
 2. **#526** (medium, step 3 of #191, `Review: two`): its builder runs. At its green PR: two review passes at once at effort
    high, the hygiene check, the re-proof, then Ben's word, since `plugins/` changes.
-3. **#54** (low): its builder runs. At its green PR: the size decides one or two passes (four skill folders go, so probably past 600
+3. **PR #536** (the planner's own rule text, #527, head `f095ced`): the document review is posted, no blocking finding, three
+   advisories (pull/536 issuecomment-8121073736); hygiene passes, the budgets hold. The planner says whether it fixes them
+   first (`waits:planner` on the PR). Then, at the final head: CI, hygiene again if it moved, the re-proof, Ben's word by button
+   here. After the merge: the notice before the pull (rule text), closeout of worktree `planner-names-only`, and the line on
+   `Id:` in the head of the tools queue file takes the template's new text.
+4. **#54** (low): its builder runs. At its green PR: the size decides one or two passes (four skill folders go, so probably past 600
    lines), the hygiene check, `tools/update_vendor_skills.py` with no argument (no row for the four), the re-proof, then Ben's
    word. After the merge and the pull: an Action for Ben with the four `rmdir` commands at the end of the ticket's body.
 
 ### Waiting
 
 - On Ben: the Action "Two settings for the merge-guard try", the planner's (#191).
+- On the planner: the answer on PR #536 (pull/536 issuecomment-8121104243).
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Its Action is done and left the queue. Until then the open chats run the
   older mod, which by its entry leaves out a project whose line has a name.
@@ -104,7 +110,8 @@ dff-etl-manager and dff-app-manager too.
 - 2026-12-27: Ben's word for #532, by button here (pull/532 issuecomment-8120872680); merged as `f5839d4`, closed out. His go
   for #526, by button here (issues/526 issuecomment-8120856307).
 - 2026-12-27: Ben's yes to the one-day trial of #426, in the planner's chat (issues/426 issuecomment-8120576168). Its one try
-  failed, and Ben restarted the planner by hand (issues/426 issuecomment-8120781153).
+  failed, and Ben restarted the planner by hand (issues/426 issuecomment-8120781153). His yes to a second try (issues/426
+  issuecomment-8120944560): it worked at 13:10 UTC, and he typed nothing.
 - 2026-12-27: Ben's word for #530, by button in the pane (pull/530 issuecomment-8120655642); merged as `e35ed8a`, closed out.
 - 2026-12-27: #487 is closed on Ben's button in the docs manager's chat (issues/487 issuecomment-8120193513, that manager's report).
 - 2026-12-26: Ben's soft end of day (issues/427 issuecomment-8100272320).
