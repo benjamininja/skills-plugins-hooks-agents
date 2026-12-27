@@ -522,6 +522,12 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.23.0 (#185, a name for each queue)
+
+- **`name = path` in the `queues` setting.** The name stands wherever the mod
+  names a queue, and the bare `/owner show` numbers what waits as the pane
+  does. See "One queue per project, many in one pane".
+
 ### What is new in 0.22.0 (#350, Accept recommended on a closed Decision row)
 
 - **One button per closed Decision.** A closed row of a Decision that has no
@@ -860,9 +866,28 @@ only when none of the files exists.
   ```
 
 - **Grouped by project.** With more than one queue the pane puts a heading
-  on each group, the queue's repo folder name (the folder above `.claude`),
-  and numbers entries across all groups, so `d2` is the same entry in the
-  pane and in `/owner show d2`.
+  on each group, the queue's name, and numbers entries across all groups, so
+  `d2` is the same entry in the pane and in `/owner show d2`. A number is a
+  place in the list of what waits, not an id.
+- **A name for a queue (0.23.0, #185).** An item of `queues` is a path, or a
+  name and a path. The first equals sign parts the two, and only when what
+  follows is an absolute path. With no name, the queue has its folder's name
+  (the folder above `.claude`). The name stands in the heading, the filter,
+  the Start lines groups, both texts of Bring to chat and the step texts. A
+  name is 1 to 24 letters, digits, spaces or hyphens; any other name is
+  dropped and the path still counts. A name used twice, in any case of
+  letters, is dropped from both, and one toast says so. The session's own
+  queue has its name when it is in the list too. For example:
+
+  ```json
+  "queues": [
+    "dff = C:/Users/you/path/to/dynasty/.claude/memory/NEEDS-OWNER.md",
+    "C:/Users/you/path/to/tools/.claude/memory/NEEDS-OWNER.md"
+  ]
+  ```
+
+  The bare `/owner show` numbers only what waits, as `/owner show d2` does;
+  answered entries come after, without a number.
 - **Written where it came from.** Submit, `Change answer` and `Mark done`
   write into the file the entry was read from. The pane's record of the lines
   it wrote is kept under the file's path plus the entry, so a line in one

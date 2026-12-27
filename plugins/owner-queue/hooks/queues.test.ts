@@ -158,7 +158,7 @@ test('#229: a pick narrows the queue to that project; Refresh, the version line,
   expect(await ui.find({ key: 'row:decision:Own thing' })).toBeDefined()
   expect(await ui.find({ key: `row:${DYN}|decision:Their thing` })).toBe(undefined)
   expect(await ui.find({ key: 'refresh' })).toBeDefined()
-  expect(await ui.find({ text: /owner-queue 0\.22\.0/ })).toBeDefined()
+  expect(await ui.find({ text: /owner-queue 0\.23\.0/ })).toBeDefined()
   expect(await ui.find({ text: /Reading this session's copy, not the main checkout's/ })).toBeDefined()
   // An answer staged on the project that is not shown: Submit counts it and the line marks it.
   expect(await ui.find({ key: 'submit' })).toBeDefined()

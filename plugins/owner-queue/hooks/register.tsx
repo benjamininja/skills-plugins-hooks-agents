@@ -62,6 +62,7 @@ import {
   hint,
   idOf,
   labelOf,
+  queueSetting,
   notesOf,
   options,
   OTHER,
@@ -82,7 +83,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.22.0'
+const VERSION = '0.23.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -201,14 +202,31 @@ let listed: string[] = []
 /** The session's own project's queue file, once `source` has found it. */
 let own: string | undefined
 
+/** The names the setting gives its queues, by lower-case path (#185). */
+let names = new Map<string, string>()
+
+/** True when the setting names two queues alike; one toast says so. */
+let isClash = false
+
+/** True once this session has said so. */
+let isClashTold = false
+
 /** The setting's value as a list of absolute paths; anything else is dropped. */
 function queuesOf(value: unknown): string[] {
-  const list = typeof value === 'string' ? [value] : Array.isArray(value) ? value : []
+  const read = queueSetting(value)
+  names = new Map(
+    read.files.flatMap(one =>
+      one.name === undefined ? [] : [[slashed(one.file).toLowerCase(), one.name] as const],
+    ),
+  )
+  isClash = read.isClash
 
-  return list
-    .filter((one): one is string => typeof one === 'string')
-    .map(one => slashed(one.trim()))
-    .filter(one => /^([A-Za-z]:)?\//.test(one))
+  return read.files.map(one => one.file)
+}
+
+/** The name a queue is called by: the one the setting gives it, else its folder's. */
+function nameOf(file: string): string {
+  return names.get(slashed(file).toLowerCase()) ?? labelOf(file)
 }
 
 /**
@@ -955,7 +973,7 @@ async function takeOver(
   await step('the Bring to chat requests', () => follow($, from, to))
   await step('the start line', () => moveStartLine($, from, to))
   for (const one of await every($))
-    await step(`the Session lines in ${labelOf(one.file)}`, async () => {
+    await step(`the Session lines in ${nameOf(one.file)}`, async () => {
       // One guarded write: a file that changed meanwhile is made again from its
       // newest text, so an Answer line a Submit just wrote is never written over.
       const done = await guarded($, one.file, text => {
@@ -1829,7 +1847,7 @@ function briefing(item: OwnerItem, place: string, header: string, penned: string
       : 'Its two options are labelled exactly "Mark done" and "Keep open".'
 
   return [
-    `owner-queue: the owner pressed Bring to chat on entry ${place} of the queue ${labelOf(item.queue ?? own ?? FILE)}. The request line above is the owner's; this block is the owner-queue mod's.`,
+    `owner-queue: the owner pressed Bring to chat on entry ${place} of the queue ${nameOf(item.queue ?? own ?? FILE)}. The request line above is the owner's; this block is the owner-queue mod's.`,
     '1. Read the entry\'s Note lines below and the comments on its ticket first.',
     '2. Work the entry through with the owner in AskUserQuestion pop-ups. Above each question put a short summary, the pros, the cons, then the recommendation.',
     `3. End on one final question, asked alone in its AskUserQuestion call and single-select, with the header "${header}", copied exactly: the place, a space and the request's own mark. ${final} Give no other question that header.`,
@@ -1936,7 +1954,7 @@ async function pickup(
         .find(field => field.label.toLowerCase() === 'id')
         ?.value.trim()
       const named = id !== undefined && /^[da]\d+$/i.test(id) ? `, entry ${id}` : ''
-      const text = `Bring to chat: ${spot}, queue ${labelOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
+      const text = `Bring to chat: ${spot}, queue ${nameOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
       const brief: Briefed = {
         briefing: briefing(item, spot, header, viaPlace(wrote, place) ?? []),
       }
@@ -2190,11 +2208,15 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
     const text = await slurp($, one.file)
     queues.push({
       file: one.file,
-      label: one.file === file && !isMain ? 'this project' : labelOf(one.file),
+      label: one.file === file && !isMain ? 'this project' : nameOf(one.file),
       hasFile: text !== undefined,
     })
     if (text !== undefined)
       items.push(...parse(text).map(item => ({ ...item, queue: one.file })))
+  }
+  if (isClash && !isClashTold) {
+    isClashTold = true
+    $.ui.toast('A name in the queues setting is used twice; both queues use their folder\'s name')
   }
   if (queues[0]?.hasFile === false && !isWarned) {
     isWarned = true
@@ -3405,7 +3427,7 @@ async function roll(
       ? undefined
       : sameFile(file, mine.file) && !mine.isMain
         ? 'this project'
-        : labelOf(file)
+        : nameOf(file)
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
     const listed = settled.get(entry.name)
@@ -3603,6 +3625,7 @@ export const register: Register = (on, settings) => {
   isTending = false
   isUnsaved = false
   isWarned = false
+  isClashTold = false
   unmoved.clear()
   gone.clear()
   isChecked = false
