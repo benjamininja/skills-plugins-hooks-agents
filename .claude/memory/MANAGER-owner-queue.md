@@ -35,7 +35,9 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-27, 15:00 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
-**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
+**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
+for its planner's reset. No builder, no background command and no subagent runs. Compacts since
+the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
 **Checked at this save:** #226 is open, not blocked and not held, its card stands in Backlog, and
 the dry run of its dispatch is clean; both checkouts stand at `f9bda4e`. Not checked: whether the
