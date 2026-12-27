@@ -38,7 +38,7 @@ This block: 109 lines, about 6,848 bytes. Not a day's end, so no accuracy pass; 
 Next was read live today.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-No subagent is left. One background run waits for the tests on `main` at `3ff1f60` (run 52120551742).
+No subagent is left. No background run is left. `main` is green at `3ff1f60`.
 
 ### Next
 
