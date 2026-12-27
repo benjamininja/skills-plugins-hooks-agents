@@ -8,14 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 13:30 UTC, by session
+2026-12-27, 13:32 UTC, by session
 cf3c9415-868a-4471-9ec3-ceb924d1eed9, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,** not prepared. Compacts since the
 last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `cd723f3` (PR #536). Its test run was still going at the save; a background
-wait of this session reads its end.
+`origin/main` and both checkouts are at `cd723f3` (PR #536), and its test run is green.
 
 ### Next
 
@@ -29,7 +28,7 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `cd723f3`:** green, or a revert and an Action. No merge by any manager before it is green.
+1. **`main`'s run at `cd723f3`** is green; merges may go on.
 2. **PR #538** (the planner's rule text, #426, `docs/planner-self-restart`): one document review done at `776c48f`, no blocking
    finding, seven advisories (pull/538 issuecomment-8121389944). The label `waits:planner` is on it: the planner takes `main` in
    and fixes. When the label is off: read that change (no new review is due), hygiene, CI, the re-proof on the PR, then Ben's
@@ -49,6 +48,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: the Action "Remove the four empty Power BI skill links on this machine", this manager's own, `Session:`
   cf3c9415-868a-4471-9ec3-ceb924d1eed9.
+- On Ben: the Action "One right is missing on the token this machine uses: Commit statuses" (#191), the planner's.
 - On the planner: PR #538, `waits:planner`.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
@@ -79,7 +79,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-owner-queue-manager (the lane, #407):
-  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 95b2bb19-2e4c-4e0d-a6db-f21310180d75 (read from the agent list)
+  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 292a30d8-dab0-4ca2-b25a-780e0dedf16c (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
   `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 4d5d389f-492f-439c-bcc1-57cfefe8e291 (read from the agent list)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
