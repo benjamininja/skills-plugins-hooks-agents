@@ -58,7 +58,7 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **triage** | plan | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. |
 | **two-axis-code-review** | execute | engineering-flow | model | forked from [mattpocock/skills](https://github.com/mattpocock/skills) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating is… |
 | **wayfinder** | plan | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
-| **writing-great-skills** | crystallize | meta | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable. |
+| **writing-for-agents** | crystallize | meta | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Writing documents for agents. |
 
 ## Plugins (authored here)
 
