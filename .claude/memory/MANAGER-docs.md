@@ -32,27 +32,26 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:13 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
-start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
-This block: 109 lines, about 6,848 bytes. Not a day's end, so no accuracy pass; every ticket under
-Next was read live today.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
-the Tools planner, and after any other clear he types it again.
-No subagent is left. No background run is left. `main` is green at `3ff1f60`.
+2026-12-27, 14:22 UTC, by session fc410f24-34d9-4293-8122-50d4dbad2656, the lane's ninth
+start. A save between preps: not prepared, at work. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries
+over a reset by the Tools planner, and after any other clear he types it again.
+No subagent is left. No background run is left. `main` was last seen green at `3ff1f60`; the run of
+PR #543's merge was still going at this save.
 
 ### Next
 
 1. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read** of the 38 open tickets: what is done, and what is the planner's.
-     It has `tier:unset` until the planner sets it. Take the rows the planner gives this lane; read each
-     named place first, since those rows are a subagent's finding.
-   - **Ask Ben by button:** the map #472, whose three parts are closed. Measure once more whether a full
-     processor slows the work, or close the map? It is the "For Ben" part of #545. (#376's question is
-     the planner's, after it has posted the counts.)
+     It carries `waits:planner` for three asks (issues/545 issuecomment-8122478166): its marks, the rows
+     this lane takes, and a home for the recount of held heavy starts, due about 2027-01-09. Take the rows
+     the planner gives this lane; read each named place first, since those rows are a subagent's finding.
+     (#376's question to Ben is the planner's, after it has posted the counts.)
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
-     --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
-     --board <file>`. On 2026-12-27 it named only #472, a map with no open part.
+     --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
+     then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On
+     2026-12-27, 14:17 UTC, it named #545 (no lane, no milestone) and #472, closed since.
    - **The next full read:** when Ben asks, or once #545 is settled. Method: the marks by script, then
      read-only subagents over the texts, by milestone; it cost about 590,000 tokens for three.
 2. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
@@ -63,8 +62,8 @@ No subagent is left. No background run is left. `main` is green at `3ff1f60`.
 ### Waiting
 
 - On Ben: nothing in his queue from this lane.
-- On the Tools planner: the tier of #545, and its rows.
-- On the general manager: nothing; both checkouts are at `3ff1f60`.
+- On the Tools planner: the three asks on #545, label `waits:planner`.
+- On the general manager: nothing of this lane.
 
 ### In flight
 
@@ -136,6 +135,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   within here. Not just the project view. I mean, everything within each of our milestones."
 - 2026-12-27, Ben by button here: "Merge" for PR #542 at `a3b98c3` (pull/542 issuecomment-8122260060), and
   "Correct, then merge" for the title of PR #537 (pull/537 issuecomment-8121750498).
+- 2026-12-27, Ben by button here: "Close the map" for #472, closed with the full-machine half not
+  measured (issues/472 issuecomment-8122471041).
 
 ## Reference
 
