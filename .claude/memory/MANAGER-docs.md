@@ -32,32 +32,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:10 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
+2026-12-27, 17:20 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
 start, after the Tools planner's reset. In work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**One builder stands idle,** done with its work: see In flight. No subagent or background run.
-`main`, the main checkout and the live clone stand at `a167674`; `main`'s tests on it still ran at this save.
-Worktrees: locked 4, refused for another reason 4, all else 0; no loose branch.
+**Two builders are at work:** see In flight. No subagent or background run.
+`main`, the main checkout and the live clone stand at `a167674`, its tests green.
+Worktrees: five locked (two of this lane), four `state/` ones.
 
 ### Next
 
-1. **#567, PR #569** at `88c6a35`, green by its builder's check (issues/567 issuecomment-8125599061). Not reviewed
-   and not re-proved yet. First read `references/merge.md`, `references/code-review.md`, and "Green means all of"
-   and "Re-proof and merge" of `PROJECT-RULES.md`; all changed today.
-   - One full review pass at `low` (tier low). The packet repeats the ticket's rule: no public text names an
-     input, only its class; a finding that needs one comes to this chat, not to the PR. Its detail is R1 and R5 of
-     section R in the draft advisory that the ticket names; read those two parts alone.
-   - All its paths are under `tools/` and `tests/`: it merges on Green alone, when `main` is green, with one line
-     to the general manager before and after.
-   - Then #547 is free of this blocker.
+1. **#567, PR #569:** reviewed at `88c6a35`, one pass at `low`: F1 and F2 blocking, F3 and F4 advisory
+   (pull/569 issuecomment-8125945125). The builder has them, with the private inputs, by message. When it answers:
+   - a fresh reviewer re-checks F1 and F2 at the new head (`references/code-review.md`, "The round, once"), then the
+     ruling, the re-proof, and the merge on Green alone (all paths under `tools/` and `tests/`), with one line to
+     the general manager before and after. No public text names an input, only its class;
+   - then #547 is free of this blocker.
 2. **#51 is closed out** (issues/51 issuecomment-8125849558). Left: Ben's link step, sent to the general manager as
    the Action "Swap one skill link: writing-great-skills out, writing-for-agents in". When Ben ticks it, check the
    link, record it on #51 and have the entry removed.
    - **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (Ben's go
      for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit). The planner
      moves each card to Ready when its turn comes.
-   - **#571**, the outdated setup step in the handoff guide: with the planner for its tier; shares no file.
+   - **#432** stood in Backlog at this save; its turn has come with #51's merge, and the planner was asked to move it.
 3. **The links in Ben's skills folder, again after #432,** by his hand:
    `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
    `-Apply`), then a queue Action with the full command and the summary line he should see.
@@ -77,20 +74,23 @@ Worktrees: locked 4, refused for another reason 4, all else 0; no loose branch.
 ### Waiting
 
 - On Ben: the Action "Swap one skill link: writing-great-skills out, writing-for-agents in", `Session:`
-  5fa199e9-8598-46ca-9ada-b1eff417014f. Sent to the general manager; not yet seen in the queue file.
-- On the general manager: that entry, and the sweep of `worktree-t51-writing-for-agents` on origin.
-- On the Tools planner: the tier and the place of #571.
+  5fa199e9-8598-46ca-9ada-b1eff417014f. It stands in the queue file.
+- On the general manager: the sweep of `worktree-t51-writing-for-agents` on origin.
+- On the Tools planner: #432 to Ready.
 
 ### In flight
 
-- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569 at `88c6a35`,
-  `CLEAN`, all required checks passed; waits for the review and the re-proof.
+- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569, in the one round
+  of its review.
+- `t571-handoff-step`, session f6615265-6a4b-4b18-916b-0f0b2dfea05c, ticket #571, low, base `a167674`. One file under
+  `docs/`: it merges on Green alone.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
 - #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
 - #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
-- #567, 2026-12-27: PR #569 open and green; not reviewed yet.
+- #567, 2026-12-27: PR #569, two blocking findings in its review, sent back once; not merged yet.
+- #571, 2026-12-27: dispatched (issues/571 issuecomment-8125928268).
 
 ### Peers
 
