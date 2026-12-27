@@ -34,31 +34,27 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 16:58 UTC, by session 883bb57a-9496-4dc8-a192-8c1f8512c52e, named
-**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
-for its reset. One builder is at work; no background command, no subagent. Compacts since the last
-clear: 0.
+2026-12-27, 17:16 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
+**tools-owner-queue-manager**. Not prepared: it is at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** `main` and both checkouts stand at `eeb7d35`, whose tests are green.
+**Checked at this save:** PR #568 is merged, #563 is closed, `main` is at `50e374d`.
 Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body. All of it is merged but #563.
+The order is #407's body. All of it is merged.
 
-1. **#563**, tier medium, PR #568: the pane sends a cleared planner its start line. A fresh builder
-   is on the one review round (pull/568 issuecomment-8125453282; F1 blocks). When it answers: a
-   fresh reviewer re-checks F1 and the lines the answer changed, both heads in its packet; then the
-   ruling, the re-proof, Ben's merge word, the closeout. **The merge question waits until the hold
-   of #562 (its F7) is on `main`,** and it names the point the planner accepted (issues/563
-   issuecomment-8125431394). F3 of the review stays open.
-2. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
+1. **The closeout of #563** (PR #568, merged as `50e374d`): read `main`'s run on that commit; once
+   the general manager has reported its pulls, stop `t563-planner-restart` (e070b418), run
+   `closeout.py`, dry run then `--apply`, then `claude rm`.
+2. **Then tell the planner that the lane is empty** (`lanes.md`, "Folding a lane back"): it asks
+   Ben whether the lane ends, and #407 closes with it. **#262** is closed: its half in the mod is
+   built only if the count on #405 (2027-01-04) asks for it.
+3. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
    throwaway chat gets a note, then a start line of a state branch no role uses. The result goes
-   on the ticket. The live check of #563 is the planner's.
-3. **When #563 is closed out, tell the planner that the lane is empty** (`lanes.md`, "Folding a
-   lane back"): it asks Ben whether the lane ends, and #407 closes with it. **#262** is closed:
-   its half in the mod is built only if the count on #405 (2027-01-04) asks for it.
+   on the ticket. The live check of #563 is the planner's, on #426 (issues/563
+   issuecomment-8125928927).
 
 ### Waiting
 
@@ -67,13 +63,13 @@ The order is #407's body. All of it is merged but #563.
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
   work, and after every role session has answered. Ben was told to wait for that word. No entry
   of this session is in the queue.
+- On the general manager: the pulls of both tools checkouts to `50e374d`.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- **`t563-planner-restart`**, #563, tier medium, the second builder of that name, session
-  e070b418-898f-4895-b738-f0302de04ab6; the first is stopped. PR #568 is open, reviewed at
-  `c07cf61`, and waits for the round's answer.
+- **`t563-planner-restart`**, #563, tier medium, session e070b418-898f-4895-b738-f0302de04ab6: its
+  work is merged and it is idle, not closed out yet. No open PR in this lane.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
@@ -122,6 +118,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, Ben by button here: PR #568 merged at `59f97dc` as `50e374d` (pull/568
+  issuecomment-8125929056).
 - 2026-12-27, the planner: the id in a planner's note is checked for its form only, and that is
   accepted (issues/563 issuecomment-8125431394).
 - 2026-12-27, Ben by button here: the go for #563, "Start now" (issues/563
