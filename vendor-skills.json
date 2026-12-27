@@ -305,49 +305,6 @@
       ]
     },
     {
-      "name": "powerbi-report-authoring",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-authoring",
-      "local_path": "skills/powerbi-report-authoring"
-    },
-    {
-      "name": "powerbi-report-design",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-design",
-      "local_path": "skills/powerbi-report-design"
-    },
-    {
-      "name": "powerbi-report-management",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "65cb0bc",
-      "pinned_commit": "65cb0bce057bcc6795f68ac1234fc68de463cea7",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-management",
-      "local_path": "skills/powerbi-report-management",
-      "known_local_edits": [
-        {
-          "file": "SKILL.md",
-          "reason": "../../common/ -> ../_powerbi-authoring-common/ link rewrites (common/ relocation into skills/)",
-          "local_sha": "6a972c38d088f8928fc916c802916df45c1c881d"
-        }
-      ]
-    },
-    {
-      "name": "powerbi-report-planning",
-      "repo": "microsoft/skills-for-fabric",
-      "branch": "main",
-      "pinned_ref": "7ff8a26",
-      "pinned_commit": "7ff8a26d60406d6d00200cfb1065937815680c30",
-      "source_path": "plugins/powerbi-authoring/skills/powerbi-report-planning",
-      "local_path": "skills/powerbi-report-planning"
-    },
-    {
       "name": "powerbi-authoring-common",
       "repo": "microsoft/skills-for-fabric",
       "branch": "main",

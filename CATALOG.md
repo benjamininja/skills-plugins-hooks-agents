@@ -8,7 +8,7 @@
 
 ## What's in this repo
 
-- **Skills** (44 loadable: 5 authored, 38 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
+- **Skills** (40 loadable: 5 authored, 34 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
 - **Plugins authored here** (2) — one folder per plugin under `plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.
 - **Plugins** (3, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
 - **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.
@@ -44,10 +44,6 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **microsoft-docs** | cross-cutting | powerbi-fabric | model | [microsoft/skills](https://github.com/microsoft/skills) | Understand Microsoft technologies by querying official documentation. |
 | **ponytail** | execute | engineering-flow | model | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Lazy senior dev mode for any coding task: the smallest change that fully solves it, and a reply a busy human understands in one read. |
 | **ponytail-debt** | execute | engineering-flow | model | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Harvest every shortcut: comment into one debt ledger, so deferrals get tracked instead of forgotten. |
-| **powerbi-report-authoring** | execute | powerbi-fabric | model | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Create and modify Power BI report files in PBIR/PBIP format using the `powerbi-report-author` and `powerbi-desktop` CLIs. |
-| **powerbi-report-design** | plan | powerbi-fabric | model | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Generate Power BI report visual design guidance before PBIR files are written. |
-| **powerbi-report-management** | execute | powerbi-fabric | model | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Manage Power BI report workspace items and PBIR definitions in Microsoft Fabric via `az rest` CLI against the Fabric REST API. |
-| **powerbi-report-planning** | plan | powerbi-fabric | model | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Build a guided requirements-to-implementation workflow for new Power BI reports and dashboards from semantic models, datasets, or PBIP projects. |
 | **prototype** | plan | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Build a throwaway prototype to answer a design question. |
 | **read-the-damn-docs** | cross-cutting | engineering-flow | model | [BuilderIO/skills](https://github.com/BuilderIO/skills) | Use when implementing, integrating, upgrading, debugging, or answering anything involving third-party APIs, libraries, frameworks, CLIs, cloud services, model/provider SDKs, fast-moving product behavior, user requests f… |
 | **resolving-merge-conflicts** | execute | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Use when you need to resolve an in-progress git merge/rebase conflict. |
