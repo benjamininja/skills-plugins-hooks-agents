@@ -44,7 +44,10 @@ verdicts and their own count line, "count of remote branches". With --apply one 
 deleted, by `git push origin --delete <name>`, one line each, only when all hold:
 its tip is the head of a PR merged into the main branch or an ancestor of one (a tip
 that only sits on the remote main branch is kept); every PR with its name or
-its tip as head was opened by the login gh is signed in as (a branch of another login
+its tip as head was opened by the login gh is signed in as, or by the builders' App
+named in builderToken.app of <main checkout>/.claude/dispatch.json (gh lists it as
+app/<name> with is_bot true, and both have to match; with no such key an App's PR is
+another's) (a branch of another login
 is left out and counted on one line, with no name; a login or author that cannot be
 read leaves it out and the run exits 1); it has no open PR and is not the
 base of one; it is not the
@@ -987,11 +990,35 @@ def signed_in_login():
     return out.strip() or None if code == 0 else None
 
 
-def author_verdict(project, branch, tip, login):
+APP_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
+
+
+def builder_app(main):
+    """The builders' App name from the main checkout's .claude/dispatch.json, key
+    builderToken.app, or None: no file, not JSON, no key or not a plain name all read as
+    no App, so the branch sweep works as it did before the key."""
+    try:
+        with open(os.path.join(main, ".claude", "dispatch.json"), encoding="utf-8-sig") as f:
+            config = json.load(f)
+    except (OSError, ValueError):
+        return None
+    token = config.get("builderToken") if isinstance(config, dict) else None
+    app = token.get("app") if isinstance(token, dict) else None
+    return app if isinstance(app, str) and APP_NAME.match(app) else None
+
+
+def is_app(author, app):
+    """The App's own author: gh lists it as app/<name> with is_bot true; both have to match."""
+    return (app is not None and isinstance(author, dict) and author.get("is_bot") is True
+            and author.get("login") == "app/" + app)
+
+
+def author_verdict(project, branch, tip, login, app=None):
     """OWN, OTHER or UNREAD: whose branch it is. OWN only when every PR (merged into the
     main branch, merged into another base, or closed) with this branch's name as its
-    head, or with this tip as its head, was opened by login."""
-    if login is None:
+    head, or with this tip as its head, was opened by login, or by the builders' App
+    named in builderToken.app of the project's dispatch.json."""
+    if login is None and app is None:
         return "UNREAD"
     found = [p for p in (project.prs or []) + project.other_base + project.closed_prs
              if p.get("headRefName") == branch or p.get("headRefOid") == tip]
@@ -1001,10 +1028,17 @@ def author_verdict(project, branch, tip, login):
     for p in found:
         a = p.get("author")
         name = a.get("login") if isinstance(a, dict) else None
-        authors.append(name if isinstance(name, str) and name else None)
-    if any(x is not None and x != login for x in authors):
+        name = name if isinstance(name, str) and name else None
+        authors.append((name, is_app(a, app)))
+    def mine(name, from_app):
+        return from_app or (login is not None and name == login)
+
+    # with the login unread, a user's PR cannot be told from another's: it is UNREAD
+    if login is not None and any(n is not None and not mine(n, a) for n, a in authors):
         return "OTHER"
-    return "UNREAD" if None in authors else "OWN"
+    if any(n is None or not mine(n, a) for n, a in authors):
+        return "UNREAD"
+    return "OWN"
 
 
 def remote_mode(project, apply):
@@ -1024,6 +1058,7 @@ def remote_mode(project, apply):
     counts = {k: 0 for k in BRANCH_ORDER + [LEFT_ALONE]}
     todo, code = [], 0
     login, others = False, 0  # False: the login is not read yet
+    app = builder_app(project.main)
     unread = held is None
     if unread:
         print("note: git worktree list failed: no remote branch is deleted")
@@ -1045,7 +1080,7 @@ def remote_mode(project, apply):
         if verdict == SWEEP:
             if login is False:
                 login = signed_in_login()
-            whose = author_verdict(project, b, tip, login)
+            whose = author_verdict(project, b, tip, login, app)
             if whose != "OWN":
                 # not shown to be the signed-in login's: left out, counted, never named;
                 # one that could not be read is a read that failed, so the run exits 1

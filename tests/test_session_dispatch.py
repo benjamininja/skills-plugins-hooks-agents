@@ -5,6 +5,7 @@ A real start needs the Claude CLI and a login, so it is proven by hand
 (docs/adr/0013). Windows only: the script is Windows PowerShell.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -1449,3 +1450,679 @@ def test_the_managers_template_has_one_reproof_and_one_closeout_rule_with_a_last
         named = [rule for rule in allow if script in rule]
         assert len(named) == 1, script
         assert named[0].count("*") == 1 and named[0].endswith(" *)"), named[0]
+
+
+# ---- the builders' own token and the ticket (#526, step 3 of #191) ----------------------
+#
+# These run -Apply, which the tests above cannot: the test copy of the script reads the
+# owner's list from a file beside itself, and the claude CLI, gh and app_token.py are fakes
+# beside it too. No test reaches GitHub, the credential store or a real dispatch.json.
+
+TOKEN = "ghs_" + "Ab1Cd2Ef3Gh4Ij5Kl6Mn7Op8" * 2
+JWT = "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjMifQ.c2lnbmF0dXJlYnl0ZXM"
+OWNER = "owner-login"
+FOLDER_NAME = "tokenfolder"
+LIST_LINE = "$listPath = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.claude\\dispatch-projects.json'"
+CLAUDE_CMD = (
+    '@echo off\r\necho %~1 %~2 >> "%~dp0claude.log"\r\n'
+    'if /i "%~1"=="agents" goto agents\r\nif /i "%~1"=="--bg" goto bg\r\nexit /b 0\r\n'
+    ':agents\r\nif exist "%~dp0started.txt" (type "%~dp0rows-started.json") else (echo [])\r\nexit /b 0\r\n'
+    ':bg\r\necho x> "%~dp0started.txt"\r\nexit /b 0\r\n'
+)
+GH_CMD = (
+    '@echo off\r\necho %* >> "%~dp0gh.log"\r\n'
+    'if exist "%~dp0gh-rc.txt" exit /b 1\r\ntype "%~dp0gh-answer.json"\r\nexit /b 0\r\n'
+)
+FAKE_APP_TOKEN = '''import json, os, sys
+here = os.path.dirname(os.path.abspath(__file__))
+cfg = json.load(open(os.path.join(here, "fake-token.json")))
+main = sys.argv[2] if len(sys.argv) > 2 else ""
+record = {"argv": sys.argv[1:],
+          "worktree": os.path.exists(os.path.join(main, ".claude", "worktrees", "fix-42")),
+          "admin": os.path.exists(os.path.join(main, ".git", "worktrees", "fix-42")),
+          "fetch_head": os.path.exists(os.path.join(main, ".git", "FETCH_HEAD")),
+          "claude_started": os.path.exists(os.path.join(here, "started.txt"))}
+with open(os.path.join(here, "app_token.calls"), "a") as handle:
+    handle.write(json.dumps(record) + "\\n")
+sys.stdout.write(cfg.get("stdout", ""))
+sys.stderr.write(cfg.get("stderr", ""))
+sys.exit(cfg.get("rc", 0))
+'''
+
+
+class Tp:
+    """A project ready for -Apply, with fakes for claude, gh and app_token.py."""
+
+
+def answer_json(login=OWNER, author=(OWNER, "User"), editor=None, body="Tier: medium\nProfile: none\n\nWork.\n"):
+    def actor(pair):
+        return None if pair is None else {"login": pair[0], "__typename": pair[1]}
+
+    issue = {"body": body, "author": actor(author), "editor": actor(editor)}
+    return {"data": {"viewer": {"login": login}, "repository": {"issue": issue}}}
+
+
+@pytest.fixture
+def tp(project, tmp_path_factory):
+    t = Tp()
+    t.project, t.main = project, project
+    t.scripts = stub_dir(project) / "scripts"
+    t.folder = tmp_path_factory.mktemp("home") / FOLDER_NAME
+    t.bin = tmp_path_factory.mktemp("bin")
+    # the test copy reads the owner's list from a file beside itself
+    copy = t.scripts / "dispatch.ps1"
+    text = copy.read_text(encoding="utf-8")
+    assert LIST_LINE in text
+    copy.write_text(text.replace(LIST_LINE, "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'"),
+                    encoding="utf-8")
+    (t.scripts / "dispatch-projects.json").write_text(json.dumps({"projects": [str(project)]}), encoding="utf-8")
+    (t.scripts / "claude.cmd").write_text(CLAUDE_CMD, encoding="ascii", newline="")
+    (t.scripts / "rows-started.json").write_text(json.dumps([{
+        "name": "fix-42", "cwd": str(project / ".claude" / "worktrees" / "fix-42"), "pid": 4242,
+        "status": "busy", "id": "fix-42aa", "sessionId": "00000000-aaaa",
+    }]), encoding="utf-8")
+    (t.scripts / "app_token.py").write_text(FAKE_APP_TOKEN, encoding="utf-8")
+    (t.scripts / "fake-token.json").write_text(json.dumps({"rc": 0}), encoding="utf-8")
+    (t.bin / "gh.cmd").write_text(GH_CMD, encoding="ascii", newline="")
+    (t.bin / "gh-answer.json").write_text(json.dumps(answer_json()), encoding="utf-8")
+    config = json.loads((project / ".claude" / "dispatch.json").read_text(encoding="utf-8"))
+    config["claude"] = str(t.scripts / "claude.cmd")
+    (project / ".claude" / "dispatch.json").write_text(json.dumps(config), encoding="utf-8")
+    # an origin with main, with no fetch needed to know it
+    sha = _origin_main(project)
+    origin = project.parent / (project.name + "-origin.git")
+    subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+    subprocess.run(["git", "-C", str(project), "remote", "add", "origin", str(origin)], check=True)
+    subprocess.run(["git", "-C", str(project), "push", "-q", "origin", f"{sha}:refs/heads/main"], check=True)
+    return t
+
+
+def token_config(t, app="builder-app", folder=None, repository="owner/repo", **extra):
+    path = t.main / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["builderToken"] = {"repository": repository, "folder": str(folder or t.folder), "app": app, **extra}
+    path.write_text(json.dumps(config), encoding="utf-8")
+
+
+def settings_env(t, value, name=".claude/builders.settings.json"):
+    path = t.main / name
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if value is None:
+        data.pop("env", None)
+    else:
+        data["env"] = {"GH_CONFIG_DIR": value}
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def keyed(t, **kw):
+    """The project has builderToken, and its settings file holds the matching env line."""
+    token_config(t, **kw)
+    settings_env(t, str(t.folder))
+
+
+def tdispatch(t, *args, no_python=False, path_only=None):
+    if no_python:
+        # the machine's own PATH without any folder that holds a Python or the py launcher
+        keep = [p for p in os.environ["PATH"].split(";")
+                if p and not any((Path(p) / n).exists() for n in ("python.exe", "python3.exe", "py.exe"))]
+        path = str(t.bin) + ";" + ";".join(keep)
+    else:
+        path = str(t.bin) + ";" + str(Path(sys.executable).parent) + ";" + os.environ["PATH"]
+    env = {**os.environ, "PATH": path}
+    done = subprocess.run(
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+         "-File", str(t.scripts / "dispatch.ps1"), "-Name", "fix-42", "-Project", str(t.main),
+         "-PromptFile", str(t.main / "brief.txt"), "-NoSetup", *args],
+        capture_output=True, text=True, timeout=180, env=env,
+    )
+    # whatever a fake printed, no token is ever in what the script shows
+    for secret in (TOKEN, JWT):
+        assert secret not in done.stdout and secret not in done.stderr
+    return done
+
+
+def calls(t, name):
+    path = t.scripts / name if name in ("claude.log", "app_token.calls") else t.bin / name
+    if not path.exists():
+        return []
+    return [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def token_calls(t):
+    return [json.loads(line) for line in calls(t, "app_token.calls")]
+
+
+def nothing_made(t):
+    assert not (t.main / ".claude" / "worktrees").exists()
+    assert not (t.main / ".git" / "worktrees").exists()
+    assert not (t.main / ".git" / "FETCH_HEAD").exists()
+    assert not [c for c in calls(t, "claude.log") if "--bg" in c]
+
+
+def refused(done, *needles):
+    assert done.returncode == 2, (done.stdout, done.stderr)
+    assert done.stderr.startswith("dispatch refused:"), done.stderr
+    flat = " ".join(done.stderr.split())
+    for needle in needles:
+        assert needle in flat, (needle, flat)
+
+
+def set_answer(t, data=None, raw=None, rc=False):
+    (t.bin / "gh-answer.json").write_text(raw if raw is not None else json.dumps(data), encoding="utf-8")
+    flag = t.bin / "gh-rc.txt"
+    if rc:
+        flag.write_text("1", encoding="ascii")
+    elif flag.exists():
+        flag.unlink()
+
+
+# a project with no builderToken is dispatched as before
+
+def test_no_key_a_dispatch_runs_the_same_calls_in_the_same_order(tp):
+    done = tdispatch(tp, "-Tier", "medium", "-Apply")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    # the same claude calls, in the same order: the start, then the look at the rows
+    got = [c.split()[0] for c in calls(tp, "claude.log")]
+    assert got == ["--bg", "agents"], got
+    assert (tp.main / ".claude" / "worktrees" / "fix-42").is_dir()
+    assert (tp.main / ".git" / "worktrees" / "fix-42" / "dispatch-mark").exists()
+    # nothing about a token, a ticket or gh
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+    assert "token" not in done.stdout.lower() and "ticket" not in done.stdout.lower()
+    lines = [line.split(":", 1)[0] for line in done.stdout.splitlines() if re.match(r"^[a-z]+:\s", line)]
+    assert lines == ["name", "tier", "main", "worktree", "base", "settings", "profile", "mode", "setup", "apply",
+                     "memory", "heavy", "base", "mark", "started", "watch"], lines
+
+
+def test_no_key_the_dry_run_prints_no_token_or_ticket_line(tp):
+    done = tdispatch(tp, "-Tier", "medium")
+
+    assert done.returncode == 0, done.stderr
+    assert "token" not in done.stdout.lower() and "ticket" not in done.stdout.lower()
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+
+
+def test_no_key_apply_without_a_ticket_is_not_refused(tp):
+    assert tdispatch(tp, "-Tier", "medium", "-Apply").returncode == 0
+
+
+def test_no_key_a_settings_file_with_the_env_line_is_refused(tp):
+    settings_env(tp, str(tp.folder))
+    for extra in ([], ["-Apply"]):
+        done = tdispatch(tp, "-Tier", "medium", *extra)
+        refused(done, "GH_CONFIG_DIR", "no builderToken")
+        nothing_made(tp)
+    assert token_calls(tp) == []
+
+
+# point 1: the settings file the session gets
+
+def test_the_settings_file_without_the_env_line_is_refused_in_both_modes(tp):
+    token_config(tp)
+    for extra in ([], ["-Apply", "-NoTicket", "test job"]):
+        done = tdispatch(tp, "-Tier", "medium", *extra)
+        refused(done, "GH_CONFIG_DIR", "owner's login")
+        nothing_made(tp)
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+
+
+@pytest.mark.parametrize("value", ["C:\\somewhere\\else", "", "relative\\folder", "C:\\tokenfolder-two"])
+def test_the_env_line_naming_another_folder_is_refused(tp, value):
+    token_config(tp)
+    settings_env(tp, value)
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job")
+
+    refused(done, "GH_CONFIG_DIR")
+    nothing_made(tp)
+    assert token_calls(tp) == []
+
+
+def test_the_env_line_that_is_not_text_is_refused(tp):
+    token_config(tp)
+    path = tp.main / ".claude" / "builders.settings.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["env"] = {"GH_CONFIG_DIR": 5}
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+    refused(tdispatch(tp, "-Tier", "medium"), "GH_CONFIG_DIR")
+
+
+@pytest.mark.parametrize("spell", [lambda p: p.replace("\\", "/"), lambda p: p + "\\", lambda p: p.upper(),
+                                   lambda p: p.replace("\\", "\\\\")])
+def test_the_same_folder_spelled_another_way_passes(tp, spell):
+    token_config(tp)
+    settings_env(tp, spell(str(tp.folder)))
+    done = tdispatch(tp, "-Tier", "medium")
+
+    assert done.returncode == 0, done.stderr
+    assert "GH_CONFIG_DIR" in done.stdout
+
+
+def test_a_folder_that_is_not_a_full_path_is_refused(tp):
+    token_config(tp, folder="relative\\folder")
+    settings_env(tp, "relative\\folder")
+
+    refused(tdispatch(tp, "-Tier", "medium"), "full path")
+
+
+@pytest.mark.parametrize("value", [None, "", 5, [], "text"], ids=["null", "empty", "number", "list", "string"])
+def test_a_builder_token_that_is_not_an_object_with_a_folder_is_refused(tp, value):
+    path = tp.main / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["builderToken"] = value
+    path.write_text(json.dumps(config), encoding="utf-8")
+
+    refused(tdispatch(tp, "-Tier", "medium"), "builderToken")
+    nothing_made(tp)
+
+
+def test_an_empty_builder_token_object_is_refused(tp):
+    path = tp.main / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["builderToken"] = {}
+    path.write_text(json.dumps(config), encoding="utf-8")
+
+    refused(tdispatch(tp, "-Tier", "medium"), "builderToken")
+
+
+def test_the_profiles_base_file_is_the_one_checked(tp):
+    keyed(tp)
+    write_base(tp.main, DENY)  # a base file with no env line
+    with_profiles(tp.main, {"research": {**RESEARCH, "baseSettings": ".claude/research.settings.json"}})
+    refused(tdispatch(tp, "-Tier", "medium", "-Profile", "research"), "GH_CONFIG_DIR")
+
+    settings_env(tp, str(tp.folder), name=".claude/research.settings.json")
+    done = tdispatch(tp, "-Tier", "medium", "-Profile", "research")
+    assert done.returncode == 0, done.stderr
+
+    # and the shared file's env line does not stand in for a base file without one
+    settings_env(tp, None, name=".claude/research.settings.json")
+    refused(tdispatch(tp, "-Tier", "medium", "-Profile", "research"), "GH_CONFIG_DIR")
+
+
+def test_the_dry_run_with_a_key_makes_no_token_and_says_what_a_start_would_do(tp):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium")
+
+    assert done.returncode == 0, done.stderr
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+    nothing_made(tp)
+    out = done.stdout
+    token = next(line for line in out.splitlines() if line.startswith("token:"))
+    assert "a start would get one" in token and "app_token.py start" in token
+    assert "GH_CONFIG_DIR" in out and "matches" in out
+    assert "an apply run would be refused" in out and "-Ticket" in out and "-NoTicket" in out
+    assert "Python" in out
+
+
+# point 2: -Apply gets the token after the holds and before anything is made
+
+def test_apply_starts_the_token_before_the_worktree_the_mark_and_the_session(tp):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "owner word, no plan")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    (call,) = token_calls(tp)
+    assert call["argv"][0] == "start" and len(call["argv"]) == 2
+    assert os.path.normcase(os.path.realpath(call["argv"][1])) == os.path.normcase(os.path.realpath(tp.main))
+    assert call == {**call, "worktree": False, "admin": False, "fetch_head": False, "claude_started": False}
+    assert (tp.main / ".claude" / "worktrees" / "fix-42").is_dir()
+    assert "no ticket: owner word, no plan" in done.stdout
+    assert "token:" in done.stdout
+
+
+@pytest.mark.parametrize("rc", [1, 2, 75])
+def test_a_token_start_that_fails_refuses_before_anything_is_made(tp, rc):
+    keyed(tp)
+    (tp.scripts / "fake-token.json").write_text(json.dumps({
+        "rc": rc, "stderr": "refused: the folder is gh's own config folder\n",
+        "stdout": f"{tp.main}: failed, GitHub refused the token request (HTTP 401): Bad credentials\n",
+    }), encoding="utf-8")
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job")
+
+    refused(done, "token", f"exit {rc}", "gh's own config folder")
+    nothing_made(tp)
+    assert len(token_calls(tp)) == 1
+
+
+@pytest.mark.parametrize("rc", [0, 1])
+def test_no_output_holds_a_token_even_when_the_fake_prints_one(tp, rc):
+    keyed(tp)
+    noisy = f"token {TOKEN}\nbearer {JWT}\nkey {'A' * 20}{'b' * 20}{'7' * 5}\n"
+    (tp.scripts / "fake-token.json").write_text(json.dumps({"rc": rc, "stdout": noisy, "stderr": noisy}),
+                                                encoding="utf-8")
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job")  # tdispatch checks both streams
+
+    assert ("started:" in done.stdout) == (rc == 0)
+    assert "A" * 20 + "b" * 20 not in done.stdout + done.stderr
+    assert (tp.main / ".claude" / "worktrees").exists() == (rc == 0)
+
+
+def test_the_token_start_runs_after_the_holds(tp):
+    keyed(tp)
+    set_memory(tp.main, availableMB=100)
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job")
+
+    refused(done, "memory hold")
+    assert token_calls(tp) == []
+    nothing_made(tp)
+
+
+def test_an_override_that_lets_a_hold_pass_still_gets_the_token_first(tp):
+    keyed(tp)
+    set_memory(tp.main, availableMB=100)
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job", "-OverrideReason", "owner word")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert len(token_calls(tp)) == 1 and token_calls(tp)[0]["worktree"] is False
+
+
+def test_apply_with_neither_ticket_nor_no_ticket_is_refused_before_anything(tp):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium", "-Apply")
+
+    refused(done, "-Ticket", "-NoTicket")
+    nothing_made(tp)
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+
+
+def test_ticket_and_no_ticket_together_are_refused(tp):
+    keyed(tp)
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "526", "-NoTicket", "x"), "-Ticket", "-NoTicket")
+    assert calls(tp, "gh.log") == []
+
+
+@pytest.mark.parametrize("reason", ["", "   "])
+def test_an_empty_no_ticket_reason_is_refused(tp, reason):
+    keyed(tp)
+    for extra in ([], ["-Apply"]):
+        refused(tdispatch(tp, "-Tier", "medium", "-NoTicket", reason, *extra), "-NoTicket is empty")
+    nothing_made(tp)
+
+
+def test_no_ticket_is_printed_in_a_dry_run_too(tp):
+    keyed(tp)
+    out = tdispatch(tp, "-Tier", "medium", "-NoTicket", "owner word, a job in no plan").stdout
+
+    assert "no ticket: owner word, a job in no plan" in out
+    assert "an apply run would be refused" not in out
+
+
+# Python
+
+def test_no_python_refuses_the_start_with_one_clear_line_and_makes_nothing(tp):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job", no_python=True)
+
+    refused(done, "Python 3.8 or later")
+    assert len(done.stderr.strip().splitlines()) == 1
+    nothing_made(tp)
+    assert token_calls(tp) == []
+
+
+def test_no_python_is_said_in_the_dry_run_and_does_not_refuse_it(tp):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium", no_python=True)
+
+    assert done.returncode == 0, done.stderr
+    assert "no Python 3.8 or later" in done.stdout and "would be refused" in done.stdout
+
+
+def test_no_python_matters_only_with_the_key(tp):
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", no_python=True)
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+
+
+# point B: the ticket
+
+def ticket_ok(tp, *args, **kw):
+    done = tdispatch(tp, "-Tier", "medium", *args)
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    return done
+
+
+def test_a_ticket_by_number_is_read_with_one_graphql_call(tp):
+    keyed(tp)
+    done = ticket_ok(tp, "-Ticket", "526")
+
+    (call,) = calls(tp, "gh.log")
+    assert call.startswith("api graphql")
+    assert "number=526" in call and "owner=owner" in call and "name=repo" in call
+    assert "viewer" in call and "author" in call and "editor" in call and "body" in call
+    assert "ticket:    #526" in done.stdout
+
+
+def test_a_ticket_by_full_url_is_read_the_same_way(tp):
+    keyed(tp)
+    ticket_ok(tp, "-Ticket", "https://github.com/owner/repo/issues/526")
+
+    (call,) = calls(tp, "gh.log")
+    assert "number=526" in call and "owner=owner" in call and "name=repo" in call
+
+
+def test_a_url_of_another_repository_is_refused_with_the_key(tp):
+    keyed(tp)
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "https://github.com/owner/other/issues/526"), "repository")
+    assert calls(tp, "gh.log") == []
+
+
+@pytest.mark.parametrize("value", ["", "abc", "0", "526abc", "5 6", "https://evil.example/owner/repo/issues/5",
+                                   "http://github.com/owner/repo/issues/5", "https://github.com/owner/repo/pull/5",
+                                   "https://github.com/owner/repo/issues/5/extra", "https://github.com/owner/issues/5",
+                                   "99999999999"])
+def test_a_ticket_that_is_not_a_number_or_an_issue_url_is_refused(tp, value):
+    keyed(tp)
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", value), "-Ticket")
+    assert calls(tp, "gh.log") == []
+
+
+def test_without_the_key_a_ticket_by_url_works_and_a_number_needs_the_origin(tp):
+    done = ticket_ok(tp, "-Ticket", "https://github.com/someone/project/issues/7")
+    (call,) = calls(tp, "gh.log")
+    assert "owner=someone" in call and "name=project" in call and "number=7" in call
+    assert token_calls(tp) == [] and "ticket:    #7" in done.stdout
+    # a number alone has no repository to name: the origin here is a local folder
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "7"), "repository")
+
+
+def test_without_the_key_a_number_takes_the_repository_of_the_origin(tp):
+    subprocess.run(["git", "-C", str(tp.main), "remote", "set-url", "origin", "https://github.com/me/mine.git"],
+                   check=True)
+    ticket_ok(tp, "-Ticket", "7")
+    (call,) = calls(tp, "gh.log")
+    assert "owner=me" in call and "name=mine" in call
+
+
+BAD_ANSWERS = {
+    "author-other-login": answer_json(author=("someone-else", "User")),
+    "editor-other-login": answer_json(editor=("someone-else", "User")),
+    "author-app-same-name": answer_json(author=(OWNER, "Bot")),
+    "editor-app-same-name": answer_json(editor=(OWNER, "Bot")),
+    "author-app-name-begins-with-login": answer_json(author=(OWNER + "-builder", "Bot")),
+    "editor-app-name-begins-with-login": answer_json(editor=(OWNER + "-builder", "Bot")),
+    "author-app-bracket-name": answer_json(author=(OWNER + "[bot]", "Bot")),
+    "author-organization": answer_json(author=(OWNER, "Organization")),
+    "author-mannequin": answer_json(author=(OWNER, "Mannequin")),
+    "editor-organization": answer_json(editor=(OWNER, "Organization")),
+    "author-longer-login": answer_json(author=(OWNER + "x", "User")),
+    "author-shorter-login": answer_json(author=(OWNER[:-1], "User")),
+    "author-null": answer_json(author=None),
+    "viewer-empty": answer_json(login=""),
+    "viewer-other-login": answer_json(login="someone-else"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(BAD_ANSWERS))
+def test_a_ticket_whose_author_or_last_editor_is_not_the_signed_in_user_is_refused(tp, name):
+    keyed(tp)
+    set_answer(tp, BAD_ANSWERS[name])
+    for extra in ([], ["-Apply"]):
+        done = tdispatch(tp, "-Tier", "medium", "-Ticket", "526", *extra)
+        refused(done, "ticket")
+        nothing_made(tp)
+    assert token_calls(tp) == []
+
+
+def test_a_ticket_refusal_names_which_of_the_two_failed(tp):
+    keyed(tp)
+    set_answer(tp, BAD_ANSWERS["author-other-login"])
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "526"), "author")
+    set_answer(tp, BAD_ANSWERS["editor-other-login"])
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "526"), "last editor")
+
+
+def test_a_refused_ticket_names_no_login(tp):
+    keyed(tp)
+    set_answer(tp, BAD_ANSWERS["author-other-login"])
+    done = tdispatch(tp, "-Tier", "medium", "-Ticket", "526")
+
+    assert "someone-else" not in done.stdout + done.stderr
+
+
+@pytest.mark.parametrize("raw", ["", "not json", "[]", "{}", '{"data": null}', '{"data": {"viewer": {"login": "x"}}}',
+                                 '{"data": {"viewer": {"login": "x"}, "repository": {"issue": null}}}',
+                                 '{"errors": [{"message": "x"}], "data": null}',
+                                 json.dumps({"data": {"viewer": {"login": OWNER},
+                                                      "repository": {"issue": {"author": {"login": OWNER,
+                                                                                          "__typename": "User"}}}}}),
+                                 json.dumps({"errors": [{"message": "partial"}],
+                                             **answer_json()})],
+                         ids=["empty", "text", "list", "object", "null-data", "no-repository", "no-issue", "errors",
+                              "no-body", "errors-with-data"])
+def test_an_answer_that_cannot_be_read_refuses_the_start(tp, raw):
+    keyed(tp)
+    set_answer(tp, raw=raw)
+    done = tdispatch(tp, "-Tier", "medium", "-Ticket", "526", "-Apply")
+
+    refused(done, "ticket", "could not be read")
+    nothing_made(tp)
+    assert token_calls(tp) == []
+
+
+def test_a_gh_that_fails_refuses_the_start(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(), rc=True)
+    done = tdispatch(tp, "-Tier", "medium", "-Ticket", "526", "-Apply")
+
+    refused(done, "ticket", "could not be read")
+    nothing_made(tp)
+
+
+def test_a_ticket_never_edited_passes(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(editor=None))
+    done = ticket_ok(tp, "-Ticket", "526", "-Apply")
+
+    assert (tp.main / ".claude" / "worktrees" / "fix-42").is_dir()
+    assert len(token_calls(tp)) == 1
+
+
+def test_a_ticket_edited_by_the_signed_in_user_passes(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(editor=(OWNER, "User")))
+    ticket_ok(tp, "-Ticket", "526")
+
+
+def test_the_ticket_is_checked_before_the_token_is_made(tp):
+    keyed(tp)
+    set_answer(tp, BAD_ANSWERS["editor-other-login"])
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "526", "-Apply"), "last editor")
+    assert token_calls(tp) == []
+
+
+def test_the_ticket_is_checked_without_the_key_too(tp):
+    set_answer(tp, BAD_ANSWERS["author-app-same-name"])
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "https://github.com/a/b/issues/3", "-Apply"), "author")
+    nothing_made(tp)
+
+
+def test_the_tier_and_profile_lines_of_the_ticket_are_printed(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(body="Tier: medium\nTier: low\nProfile: research\n\ntext\n"))
+    out = ticket_ok(tp, "-Ticket", "526").stdout
+
+    assert "Tier: medium" in out and "Profile: research" in out
+    differ = [line for line in out.splitlines() if "differs" in line]
+    assert len(differ) == 1 and "-Profile" in differ[0] and "-Tier" not in differ[0]
+
+
+def test_a_matching_tier_and_profile_print_no_difference_line(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(body="Tier: medium\nProfile: none\n"))
+    out = ticket_ok(tp, "-Ticket", "526").stdout
+
+    assert "differs" not in out and "Profile: none" in out
+
+
+def test_a_higher_tier_than_the_ticket_says_so_in_one_line_and_goes_on(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(body="Tier: low\nProfile: none\n"))
+    done = tdispatch(tp, "-Tier", "high", "-Ticket", "526", "-Apply")
+
+    assert done.returncode == 0, done.stderr
+    differ = [line for line in done.stdout.splitlines() if "differs" in line]
+    assert len(differ) == 1 and "-Tier high" in differ[0] and "low" in differ[0]
+
+
+def test_a_ticket_with_no_tier_line_is_said_and_goes_on(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(body="Just words.\n"))
+    out = ticket_ok(tp, "-Ticket", "526").stdout
+
+    assert "no Tier: line" in out and "no Profile: line" in out
+
+
+def test_the_body_text_is_not_printed(tp):
+    keyed(tp)
+    set_answer(tp, answer_json(body="Tier: medium\nProfile: none\n\nSECRET-PLAN-WORDS\n"))
+
+    assert "SECRET-PLAN-WORDS" not in ticket_ok(tp, "-Ticket", "526").stdout
+
+
+# the text of the script and its texts
+
+def test_the_token_start_is_one_call_after_the_holds_and_before_the_fetch():
+    text = SCRIPT.read_text(encoding="utf-8")
+    body = text.split("#>", 1)[1]
+    code = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith("#"))
+
+    assert code.count("Join-Path $PSScriptRoot 'app_token.py'") == 1
+    holds = code.index('Refuse "$($holds -join')
+    start = code.index("'start', $main")
+    assert holds < start < code.index("$fetchArgs = $fetch[1..") < code.index("& git @addArgs")
+    assert code.index("$before = @(") > start
+    # one start call, and its output is never written out as it is
+    assert code.count("'start', $main") == 1
+    assert "Write-Output $tokenOut" not in code and "Write-Host $tokenOut" not in code
+
+
+def test_the_help_text_names_the_new_parameters():
+    help_text = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[0]
+
+    for needle in ("-Ticket", "-NoTicket", "builderToken", "GH_CONFIG_DIR", "app_token.py"):
+        assert needle in help_text
+
+
+def test_the_template_has_the_optional_builder_token_note_and_no_live_key():
+    config = json.loads((PLUGIN / "templates" / "dispatch.json").read_text(encoding="utf-8"))
+    note = config["//builderToken"]
+
+    assert note.startswith("Optional.")
+    for needle in ("repository", "folder", "app", "GH_CONFIG_DIR", "owner/name"):
+        assert needle in note
+    assert "builderToken" not in config
+
+
+def test_the_readme_and_the_skill_text_name_the_ticket_and_the_key():
+    readme = " ".join((PLUGIN / "README.md").read_text(encoding="utf-8").split())
+    reference = " ".join((PLUGIN / "skills" / "session-dispatch" / "references" / "dispatch.md")
+                         .read_text(encoding="utf-8").split())
+
+    for needle in ("-Ticket", "-NoTicket", "builderToken", "GH_CONFIG_DIR", "builderToken.app"):
+        assert needle in readme, needle
+    for needle in ("-Ticket", "-NoTicket"):
+        assert needle in reference, needle
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert tuple(int(part) for part in manifest["version"].split(".")) >= (0, 9, 35)

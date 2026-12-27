@@ -146,6 +146,7 @@ the example settings files deny it.
 | `memoryFloors` | Optional. A list of numbers of MB, the floors of the memory hold, by the count of this project's live builders. Empty or missing: the one value `7168`, the same floor at every count; a longer list of the project's own still rises with each live builder. See [The memory hold](#the-memory-hold). The script reads it and never writes it. |
 | `readLine` | The first lines of every builder's prompt. No double quote. |
 | `tiers` | Optional overrides of the tier table: `model`, `effort`, `turnCap` per tier. |
+| `builderToken` | Optional. An object that gives each builder its own GitHub login, a GitHub App's one-hour token, in place of the owner's: `repository` (`owner/name`), `folder` (a full path outside every repository, where `scripts/app_token.py` keeps the `hosts.yml` that `gh` reads) and `app` (the App's name as GitHub shows it, which `closeout.py --branches` takes as the owner's own). With it, the builders' settings file holds `env.GH_CONFIG_DIR` with the same folder, and `dispatch.ps1 -Apply` gets the token first and needs `-Ticket` or `-NoTicket`. Without it nothing changes. The template has a note and no live key, because the scripts refuse an empty one. See [The builders' GitHub token](#the-builders-github-token). |
 
 A key that starts with `//` is a note and is not read.
 
@@ -278,6 +279,7 @@ the config's `tiers`.
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
              [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-Ticket <number or issue URL> | -NoTicket <reason>]
              [-Project <folder>] [-Apply]
 ```
 
@@ -310,6 +312,18 @@ The script refuses, with exit code 2 and one line that begins
   is empty or missing;
 - `-Base` is not `origin/<branch>`, or starts with a hyphen;
 - `-OverrideReason` is given empty (dry run or not);
+- `-Ticket` is given empty or as something other than an issue number or a
+  full issue URL, `-NoTicket` is given empty, or both are given;
+- `-Ticket` names an issue whose author or last editor is not the login `gh`
+  is signed in as (type `User`), whose answer cannot be read, or that is in
+  another repository than `builderToken.repository`;
+- the project has `builderToken` and: the settings file the session gets
+  has no `env.GH_CONFIG_DIR` or another folder than `builderToken.folder`;
+  `-Apply` has neither `-Ticket` nor `-NoTicket`; no Python 3.8 or later is
+  found; or `app_token.py start` exits with anything but 0 (see
+  [The builders' GitHub token](#the-builders-github-token));
+- the project has no `builderToken` and its settings file has
+  `env.GH_CONFIG_DIR`;
 - `-Apply` is given and the project is not on the owner's list;
 - `-Apply` is given and the first read of the session rows fails;
 - `-Apply` is given and the memory hold or the heavy hold stands, with no
@@ -492,7 +506,7 @@ the owner's word.
 `git ls-remote --heads origin`, and ends with `count of remote
 branches:`. With `--apply` it deletes one, by `git push origin --delete
 <name>`, only when its tip is the head of a PR merged into the main
-branch or an ancestor of one, every PR with its name or its tip as head was opened by the login `gh` is signed in as (another login's branch is left out and counted on one line, with no name; a login or author that cannot be read leaves it out and the run exits 1), it has no open PR and is not the base of one, it is not the main
+branch or an ancestor of one, every PR with its name or its tip as head was opened by the login `gh` is signed in as, or by the builders' App named in `builderToken.app` of the project's `dispatch.json` (`gh` lists it as `app/<name>` with `is_bot` true, and both have to match; with no such key an App's PR is another's; another login's branch is left out and counted on one line, with no name; a login or author that cannot be read leaves it out and the run exits 1), it has no open PR and is not the base of one, it is not the main
 branch and does not start with `state/`, and no worktree holds a branch
 of its name. If a read fails, none is deleted. Every PR is merged with
 `gh pr merge <url> --squash`, never with the delete flag: `gh` would
@@ -587,13 +601,13 @@ flag anchors at the working directory.
 lasts an hour, for one repository, from the owner's GitHub App, and keeps
 it fresh in a folder of the project's, so a builder does not act on GitHub
 with the owner's own login. It is standard-library Python and prints no key,
-JWT or token. **Nothing calls it yet:** `dispatch.ps1` and the timer come in
-later steps of #191, and the first real run is the owner's (step 2).
+JWT or token. `dispatch.ps1` calls its `start` action (below); the timer
+comes in a later step of #191, and the first live dispatch is step 5.
 
 | Action | Who runs it | What it does |
 |---|---|---|
 | `store <file.pem> --app-id <n>` | the owner, once | Puts the App's key (as its DER bytes) and the App's id in the Windows Credential Manager, reads both back and compares, and says the file can be deleted. It never deletes it. |
-| `start <project folder>` | `dispatch.ps1`, later | Marks the project in use for the next 12 hours, then renews it. |
+| `start <project folder>` | `dispatch.ps1 -Apply` | Marks the project in use for the next 12 hours, then renews it. |
 | `renew --due` | the owner's timer | For each project in use with under 40 minutes left: a new token. A project no longer in use gets the word `expired` in place of its token. |
 | `renew <project folder>` | a manager, when a builder lost its access | The same for one project, whatever time is left. |
 | `status` | anyone | One line per project: in use or not, minutes left, the last error in words. |
@@ -636,12 +650,57 @@ code and GitHub's `message` field, with anything that looks like a token, a
 JWT or a key taken out. Exit codes: 0 done, 1 a renewal failed, 2 refused,
 75 the lock is held.
 
+**What `dispatch.ps1` does with it** (#526, step 3 of #191), only in a
+project whose `dispatch.json` has `builderToken`; without the key nothing
+changes:
+
+1. The settings file the session will get (the builders' file, or the
+   profile's `baseSettings` file) has to hold `env.GH_CONFIG_DIR`, equal to
+   `builderToken.folder` as a path (slashes, a trailing slash and case do not
+   count). Missing or another folder is refused, in a dry run too: that
+   builder would act with the owner's login. The other way round is refused:
+   the `env` line in a project with no `builderToken`.
+2. With `-Apply`, after the memory and heavy holds and before the fetch, the
+   worktree, the mark and the session, it runs `app_token.py start <main
+   checkout>`. An exit code other than 0 refuses the start and shows the
+   script's last lines with anything that looks like a key, a JWT or a token
+   taken out; on exit 0 it shows none of the script's output. Nothing is
+   made then.
+3. A dry run makes no token. It prints that a start would get one, the
+   Python it found and whether the settings file matches.
+
+*Which Python.* The script tries `py -3`, `python` and `python3`, in that
+order, and takes the first that runs a one-line check for Python 3.8 or
+later. Nothing else is needed, because `app_token.py` is standard library
+only: it does not use a project's `.venv` (not every project has one, and the
+live clone has none) and no package. The Microsoft Store's `python.exe` stub
+fails the check and is passed over. When none passes, the start is refused
+with one line ("no Python 3.8 or later was found"), before anything is made;
+a dry run says the same and does not refuse.
+
+**The ticket.** `dispatch.ps1 -Ticket <number or full issue URL>` reads the
+issue's body, author and last editor, and the login `gh` is signed in as, in
+one GraphQL call. It refuses when the author, or the last editor (none means
+never edited), is not that login with the type `User`: an App's name can
+begin with the owner's login or equal it, so the whole login and the type
+are compared. An answer that cannot be read, a `gh` that fails, or an issue
+of another repository than `builderToken.repository` refuses the start. It
+prints the `Tier:` and `Profile:` lines it found, and one line where
+`-Tier` or `-Profile` differs from them (a stage can set a higher tier); the
+run goes on. `-NoTicket '<reason>'` is for a job in no plan and is printed
+as `-OverrideReason` is. With `builderToken`, `-Apply` with neither is
+refused. Without the key `-Ticket` works the same when it is given (a bare
+number then takes its repository from the `origin` remote). A dry run reads
+the ticket too: it only reads.
+
 **What the owner does by hand, once** (the real run is step 2 of #191):
 
 1. Make the GitHub App and install it on the project's repository.
 2. Run `python scripts/app_token.py store <the .pem file> --app-id <n>`.
 3. Delete the key file when `store` says it can be deleted.
-4. Put `builderToken` in the project's `.claude/dispatch.json`.
+4. Put `builderToken` in the project's `.claude/dispatch.json`, with
+   `repository`, `folder` and `app`, and `env.GH_CONFIG_DIR` (the same
+   folder) in the builders' settings file. The key switches the token on.
 
 `tests/test_app_token.py` runs the script against a fake store and a fake
 GitHub, with a test key made in memory. Not proven by any test: the Windows
