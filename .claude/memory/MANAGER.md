@@ -46,10 +46,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 - On Ben: the Decision on #526's go, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9.
 - On the planner: the ruling on `/deep-research` for #53 (issues/53 issuecomment-8120706889).
-- **The one-day trial of #426** (Ben's yes: issues/426 issuecomment-8120576168). When the planner sends "prepared, clearing myself
-  (trial of #426)", this manager does steps 4 to 6 of issues/426 issuecomment-8100152903. The first try of 2026-12-27
-  failed, the clear did not happen (issues/426 issuecomment-8120722942): no start line was sent and no Action is queued, since Ben was at
-  work in that chat. A new line of the planner starts steps 4 to 6 again.
+- On Ben: the Action "Restart the Tools planner by hand: two lines in its chat", this manager's own, `Session:`
+  e385360f-4506-4d2e-946c-9ed3b26f87c9. It is done once a new planner session has started: then it leaves the queue, and the time of the
+  clear and of the planner's first act go on #426 (step 6 of issues/426 issuecomment-8100152903). The trial's one try failed
+  (issues/426 issuecomment-8120722942).
 - On the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
