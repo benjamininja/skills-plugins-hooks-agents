@@ -2336,6 +2336,133 @@ ESCAPED_BACKSLASH_BEFORE_PAIR_REFUSED = [
 ]
 
 
+# The code review of PR #529 at 567c94c: inputs of the ticket's classes that
+# passed. Quoted or escaped text is text, never a mark (F1 to F4).
+REVIEW_QUOTED_TEXT_REFUSED = [
+    'git <<< "a\\" b" reset --hard',
+    '{"git",} -C "/tmp/a\\" b" reset --hard',
+    'git <<< "a\\"b c" reset --hard',
+    "git <<< 'a'\\''b c' reset --hard",
+    "eval \"git <<< 'a b' reset --hard\"",
+    'git <<< "x <" reset --hard',
+    'git -c "a.b=<" $V --hard',
+    '{"git",} clean -e "<" -fdx',
+    '$G <<< ">" reset --hard',
+    '$(case x in x) echo git;; esac) -c "a.b=<" reset --hard',
+    '{"git",} clean -e \\; -fdx',
+    '( {"git",} clean -e \\) -fdx )',
+    "git <<< a\\;b reset --hard",
+    "git <<< a\\(b reset --hard",
+    "$G </dev/null clean -e \\; -fdx",
+    "( $G </dev/null clean -e \\) -fdx )",
+    '{"git",clean,-e,\\;,-fdx}',
+    'git -C "" $V --hard',
+    '{"git",} -C "" reset --hard',
+    '{"git",} <<< "" reset --hard',
+    '$G -C "" reset --hard',
+    '$G <<< "" reset --hard',
+]
+
+# F5, F6, F7, F10, F11, F12: values, full stops, names and separators.
+REVIEW_OTHER_REFUSED = [
+    "git --git-dir=$(git rev-parse --git-dir) $V --hard",
+    "git -C `git rev-parse --show-toplevel` $V --hard",
+    "$(echo git -C /tmp/). <<< x reset --hard",
+    "$(cat f). </dev/null reset --hard",
+    "/usr/bin/gi? <<< x reset --hard",
+    "bash -c 'git <<< x reset --hard'",
+    "bash -c '$G <<< x reset --hard'",
+    'exec -c git <<< "a b" reset --hard',
+    "git reset $(case x in x) echo HEAD;; esac) --hard",
+    "git clean ${x:+;} -fdx",
+    "git reset $(echo HEAD # )\n) --hard",
+    "( $G </dev/null clean < $(echo x) -fdx )",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", REVIEW_QUOTED_TEXT_REFUSED + REVIEW_OTHER_REFUSED)
+def test_a_review_input_of_pr_529_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# F8: an odd reading keeps its folder option, so a push that names no branch
+# is judged by that folder's branch.
+@pytest.mark.parametrize("tool", TOOLS)
+def test_an_odd_push_is_judged_by_its_dash_C_folder(tool, on_feature, on_main):
+    result = run_hook(f"git <<<x -C {on_main.as_posix()} push", project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# F9: an odd reading of a forced delete keeps what the merged-PR check reads.
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ['git <<< x branch -D done "#wip"', "git <<< x branch -D $b"])
+def test_an_odd_force_delete_keeps_its_names(command, tool, on_feature, gh):
+    for name in ("done", "#wip", "b"):
+        git(on_feature, "branch", name)
+    set_pr(gh, "done", tip(on_feature, "done"))
+    set_pr(gh, "b", tip(on_feature, "b"))
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# F13: PowerShell's own escape character before a redirection sign.
+def test_a_powershell_escape_before_a_pair_blocks(on_feature):
+    result = run_hook("echo `<& git reset --hard", project_dir=on_feature, tool="PowerShell")
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# The planner's third count: a git call that ends a bracket after a separator
+# inside it, with the project folder on main.
+COUNT3_HARMLESS_ON_MAIN = [
+    "(cd a && git status)",
+    "x=$(cat a | git mktree)",
+    "x=$(cat a; git status)",
+    "x=`cat a | git mktree`",
+    "(git status)",
+    "x=$(git status)",
+    "(cd a && git status -s)",
+    "(cd a && git status; ls)",
+    "x=$(cat a | git mktree )",
+]
+COUNT3_REFUSED_ON_MAIN = [
+    "(cd a && git push)",
+    "x=$(cat a | git push)",
+    "(cd a && git $V)",
+]
+COUNT3_REFUSED = [
+    "(cd a && git checkout .)",
+    "(cd a && $G checkout .)",
+    "git $(true; echo checkout) .",
+    "git $(true && echo push) origin main",
+    "$(true; echo git) checkout .",
+    "(cd a; git $(echo checkout) .)",
+    "git `true; echo checkout` .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", COUNT3_HARMLESS_ON_MAIN)
+def test_a_git_call_that_ends_a_bracket_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", COUNT3_REFUSED_ON_MAIN)
+def test_a_guarded_call_that_ends_a_bracket_blocks_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", COUNT3_REFUSED)
+def test_a_guarded_call_inside_a_bracket_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
 @pytest.mark.parametrize("tool", TOOLS)
 @pytest.mark.parametrize("command", [
     "git --shallow-file x $(printf re)set --hard",
