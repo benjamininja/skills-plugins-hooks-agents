@@ -227,3 +227,131 @@ def test_apply_skill_still_re_vendors_and_re_pins(world):
     saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
     assert saved["skills"][0]["pinned_commit"] == NEW
     assert saved["plugin_manifests_only"][0]["pinned_commit"] == OLD
+
+
+# ------------------------------------------------ unsafe items in a download --
+
+BAD_NAMES = ["..", ".", "..\\evil", "../evil", "a/b", "a\\b", "C:evil", "C:\\evil"]
+SUB_PATH = "skills/s/sub"
+
+
+def stage_in(world, monkeypatch):
+    area = world.root / "stage-area"
+    area.mkdir()
+
+    def fake_mkdtemp(prefix=""):
+        d = area / (prefix + "x")
+        d.mkdir()
+        return str(d)
+
+    monkeypatch.setattr(tus.tempfile, "mkdtemp", fake_mkdtemp)
+    return area
+
+
+def prepare_update(world):
+    world.latest[SKILL_PATH] = NEW
+    world.trees[OLD] = [
+        {"path": "skills/s/SKILL.md", "type": "blob", "sha": tus.blob_sha(b"old")}
+    ]
+    world.blobs["u:skill"] = b"new"
+    world.blobs["u:deep"] = b"deep"
+
+
+def assert_untouched(world, area):
+    assert (world.root / "skills" / "s" / "SKILL.md").read_bytes() == b"old"
+    saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
+    assert saved["skills"][0]["pinned_commit"] == OLD
+    assert list(area.iterdir()) == []
+    assert not (world.root / "evil").exists()
+    assert not (world.root.parent / "evil").exists()
+    assert not (world.root / "skills" / "evil").exists()
+
+
+@pytest.mark.parametrize("bad", BAD_NAMES)
+@pytest.mark.parametrize("level", ["top", "nested"])
+def test_apply_stops_on_unsafe_file_name(world, monkeypatch, bad, level):
+    prepare_update(world)
+    area = stage_in(world, monkeypatch)
+    good = file_item("skills/s/SKILL.md", "u:skill")
+    evil = {"type": "file", "name": bad, "path": f"{SKILL_PATH}/x", "download_url": "u:skill"}
+    if level == "top":
+        world.contents[SKILL_PATH] = [good, evil]
+    else:
+        world.contents[SKILL_PATH] = [
+            good, {"type": "dir", "name": "sub", "path": SUB_PATH}]
+        world.contents[SUB_PATH] = [file_item(SUB_PATH + "/ok.md", "u:deep"), evil]
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update("s")
+    assert exc.value.code not in (0, None)
+    assert repr(bad) in str(exc.value.code)
+    assert_untouched(world, area)
+
+
+@pytest.mark.parametrize("bad", BAD_NAMES)
+def test_apply_stops_on_unsafe_dir_name(world, monkeypatch, bad):
+    prepare_update(world)
+    area = stage_in(world, monkeypatch)
+    world.contents[SKILL_PATH] = [
+        file_item("skills/s/SKILL.md", "u:skill"),
+        {"type": "dir", "name": bad, "path": SUB_PATH},
+    ]
+    world.contents[SUB_PATH] = [file_item(SUB_PATH + "/ok.md", "u:deep")]
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update("s")
+    assert exc.value.code not in (0, None)
+    assert repr(bad) in str(exc.value.code)
+    assert_untouched(world, area)
+
+
+@pytest.mark.parametrize("kind", ["symlink", "submodule", "other", None])
+@pytest.mark.parametrize("level", ["top", "nested"])
+def test_apply_stops_on_item_of_another_type(world, monkeypatch, kind, level):
+    prepare_update(world)
+    area = stage_in(world, monkeypatch)
+    odd = {"type": kind, "name": "odd", "path": f"{SKILL_PATH}/odd", "download_url": "u:skill"}
+    good = file_item("skills/s/SKILL.md", "u:skill")
+    if level == "top":
+        world.contents[SKILL_PATH] = [good, odd]
+    else:
+        world.contents[SKILL_PATH] = [
+            good, {"type": "dir", "name": "sub", "path": SUB_PATH}]
+        world.contents[SUB_PATH] = [odd]
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update("s")
+    assert exc.value.code not in (0, None)
+    assert "'odd'" in str(exc.value.code)
+    assert_untouched(world, area)
+
+
+def test_download_tree_stops_on_a_path_outside_the_root(world, tmp_path):
+    world.contents[SKILL_PATH] = [file_item("skills/s/SKILL.md", "u:skill")]
+    world.blobs["u:skill"] = b"new"
+    inside = tmp_path / "inside"
+    outside = tmp_path / "outside"
+    with pytest.raises(SystemExit) as exc:
+        tus.download_tree("o/r", SKILL_PATH, NEW, outside, root=inside)
+    assert "'SKILL.md'" in str(exc.value.code)
+    assert not outside.exists()
+
+
+def test_apply_ordinary_nested_folder_still_downloads(world, monkeypatch):
+    prepare_update(world)
+    stage_in(world, monkeypatch)
+    world.contents[SKILL_PATH] = [
+        file_item("skills/s/SKILL.md", "u:skill"),
+        {"type": "dir", "name": "sub", "path": SUB_PATH},
+    ]
+    world.contents[SUB_PATH] = [
+        file_item(SUB_PATH + "/deep.md", "u:deep"),
+        {"type": "dir", "name": "more", "path": SUB_PATH + "/more"},
+    ]
+    world.contents[SUB_PATH + "/more"] = [file_item(SUB_PATH + "/more/x.md", "u:deep")]
+
+    tus.apply_update("s")
+
+    base = world.root / "skills" / "s"
+    assert (base / "SKILL.md").read_bytes() == b"new"
+    assert (base / "sub" / "deep.md").read_bytes() == b"deep"
+    assert (base / "sub" / "more" / "x.md").read_bytes() == b"deep"
+    saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
+    assert saved["skills"][0]["pinned_commit"] == NEW

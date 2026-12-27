@@ -339,17 +339,42 @@ def check(with_drift: bool = True) -> None:
 
 # ---------------------------------------------------------------- apply ----
 
-def download_tree(repo: str, path: str, ref: str, dest: Path) -> int:
+def check_tree_item(item: dict, dest: Path, root: Path) -> Path:
+    """Stop the whole run on an upstream item that must not be written.
+
+    Returns the item's target path. Runs on every item at every level,
+    before the item is used.
+    """
+    name = item.get("name")
+    if (not isinstance(name, str) or name in ("", ".", "..")
+            or any(c in name for c in "/\\:")):
+        sys.exit(f"unsafe upstream item name {name!r} at {item.get('path')!r}: "
+                 "stopping; nothing was applied.")
+    if item.get("type") not in ("file", "dir"):
+        sys.exit(f"upstream item {name!r} at {item.get('path')!r} has type "
+                 f"{item.get('type')!r}, not file or dir: stopping; "
+                 "nothing was applied.")
+    target = dest / name
+    if not target.resolve().is_relative_to(root.resolve()):
+        sys.exit(f"upstream item {name!r} would be written outside the "
+                 "staging folder: stopping; nothing was applied.")
+    return target
+
+
+def download_tree(repo: str, path: str, ref: str, dest: Path,
+                  root: Path | None = None) -> int:
+    root = dest if root is None else root
     items = api(f"/repos/{repo}/contents/{path}", {"ref": ref})
     if isinstance(items, dict):
         items = [items]
     count = 0
     for item in items:
+        target = check_tree_item(item, dest, root)
         if item["type"] == "dir":
-            count += download_tree(repo, item["path"], ref, dest / item["name"])
-        elif item["type"] == "file":
+            count += download_tree(repo, item["path"], ref, target, root)
+        else:
             dest.mkdir(parents=True, exist_ok=True)
-            (dest / item["name"]).write_bytes(fetch_bytes(item["download_url"]))
+            target.write_bytes(fetch_bytes(item["download_url"]))
             count += 1
     return count
 
@@ -430,6 +455,9 @@ def apply_update(name: str) -> None:
         if e.code != 404:
             raise
         sys.exit(f"REMOVED upstream: {entry['source_path']}")
+    except SystemExit:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
     # Sync at FILE level — never delete or rename directories. On this
     # machine the skill folders are junction targets inside a OneDrive
     # sync root: renaming the folder would break ~/.claude/skills/
