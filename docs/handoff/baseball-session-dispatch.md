@@ -340,10 +340,11 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset];
   manager replaces its builders in the morning. The `session-dispatch` word
   carries over only as `reset.md` says. A prepared session points to the ticket.
 - **The daily routine** ([`day.md`][day]). At the owner's word that the day
-  is over nobody starts a builder or merges; each manager preps with an
-  accuracy pass (each item checked against its record), then the planner
-  looks back at what was agreed and preps last. In the morning the owner
-  clears each planner, which resets its managers and gives a short brief.
+  is over nobody starts new work, and work in hand may finish, its merges
+  too. Each manager preps with an accuracy pass (each item checked against
+  its record), then the planner looks back at what was agreed and preps last.
+  In the morning the owner clears each planner, which says first what waits on
+  the owner, then resets its managers and gives the rest of a short brief.
 
 **Merging** ([`merge.md`][merge]; [`SKILL.md`][sr], "Green, and the
 two-key merge")

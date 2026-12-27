@@ -120,7 +120,8 @@ and Peers holds its app id.
    and ends that turn with the clear again. After the third refusal it
    tells the sender so, and stops. This is the one refused call that is
    made again unchanged, and only where the app names a waiting message:
-   any other refusal is a denied call (`session-rules`).
+   any other refusal, one by the app's auto mode too, is a denied call
+   (`session-rules`), and the owner types the lines.
 
 **The sender**
 
@@ -128,8 +129,10 @@ and Peers holds its app id.
    minute, and then waits two minutes more. The `owner-queue` mod can count
    the cleared session as running for 90 seconds after its last sign, and
    refuses the role to a line that comes sooner.
-2. It sends the planner's start line by the app id, word for word. Below it
-   stands one line: that it is sent for the planner's own restart.
+2. It looks once more right before the send: where a start line stands in
+   that chat already, it sends nothing. Otherwise it sends the planner's
+   start line by the app id, word for word. Below it stands one line: that
+   it is sent for the planner's own restart.
 3. When the third try was refused, the chat is not empty ten minutes after
    the planner's line, or the planner does not start, it makes no second
    try. The two lines go in the owner's queue as an Action, through the
