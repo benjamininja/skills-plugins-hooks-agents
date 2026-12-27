@@ -36,12 +36,12 @@ This file stands in for `MANAGER.md` in that read list.
 start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-No subagent is left. One background run waits for CI on `main` at `50f26a4`.
+No subagent and no background run is left.
 
 ### Next
 
 1. **PR #537** is merged as `50f26a4`, #533 is closed, its builder is closed out, and Ben has the
-   link for SpunkyLlama. Left: read CI on `50f26a4` (run 52117378239).
+   link for SpunkyLlama. CI on `50f26a4` is green, all shards. Nothing is left.
 2. **#528** (low), its card in Ready, with `waits:planner`: may part 3 leave the brief? It changes the
    session-dispatch README, which PR #539 (#526, general lane) changes too
    (issues/528 issuecomment-8121756179). On a yes: the dispatch at once, `venv: light`, under the trial
