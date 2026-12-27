@@ -7,14 +7,16 @@ config shipped together) that belong to this central repo.
 
 `fabric-collection/*.plugin.json` are the upstream `.github/plugin/plugin.json`
 manifests from [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric)
-for `fabric-authoring`, `fabric-operations`, and `fabric-skills` — three of its
-four published bundles. These are **manifest-only**: the manifests are stored
-so we know what upstream offers and can pull the real content on demand, but
-the ~30 skill folders they reference (Spark, KQL/Eventhouse, Eventstreams,
-Warehouse, Activator, migration tooling) are **not physically vendored** here,
-because none of it is used by any project in this repo today.
+for `fabric-skills`, one of its published bundles. It is **manifest-only**: the
+manifest is stored so we know what upstream offers and can pull the real
+content on demand, but the ~30 skill folders it references (Spark,
+KQL/Eventhouse, Eventstreams, Warehouse, Activator, migration tooling) are
+**not physically vendored** here, because none of it is used by any project in
+this repo today. The manifests of `fabric-authoring` and `fabric-operations`
+were dropped on 2026-12-27 (#52) after upstream deleted them; `fabric-skills`
+is largely a superset of the two.
 
-The fourth bundle, `powerbi-authoring`, is **no longer fully vendored**. Its
+Another bundle, `powerbi-authoring`, is **no longer fully vendored**. Its
 four report skills were removed on 2026-12-26 (#54): nothing used them, and
 upstream replaced them with one skill, `powerbi-report-cli`, which is not
 vendored here. One skill, `semantic-model-authoring`, stays in `skills/`,

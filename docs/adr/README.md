@@ -9,7 +9,7 @@ merged ADR. A row is added in the same PR that adds the ADR
 | No. | Title | Status | Date | Revised or superseded by |
 |---|---|---|---|---|
 | [0001](0001-vendor-cache-fork-pattern.md) | Forked skills get a pristine mirror in `vendor-cache/` | accepted | 2026-07-11 | none |
-| [0002](0002-plugin-manifests-only.md) | Large unused plugin bundles get manifest-only cataloging | accepted | 2026-07-11 | none |
+| [0002](0002-plugin-manifests-only.md) | Large unused plugin bundles get manifest-only cataloging | accepted, revised | 2026-07-11 | Revision (2026-12-26, #54); Revision 2 (2026-12-27, #52) |
 | [0003](0003-junction-vs-symlink-fallback.md) | Directory junctions as the practical Windows install mechanism | accepted | 2026-07-11 | none |
 | [0004](0004-ci-over-local-pr-hook.md) | Server-side CI is the enforcement gate | accepted, revised | 2026-07-11 | Revision 1 (2026-11-25); Revision 2 (2026-11-26) |
 | [0005](0005-skill-routing-and-drift-detection.md) | Skill routing nudges, junction drift detection, bootstrap skill | accepted, partly superseded | 2026-07-12 | 0006 (for five router skills) |
