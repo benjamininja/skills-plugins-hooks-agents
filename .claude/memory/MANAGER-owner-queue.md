@@ -34,36 +34,35 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:43 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
+2026-12-27, 14:47 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
 **tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
-**Checked at this save:** PR #541 merged and #347 closed; the builder's session stopped. Not
-checked: `main`'s tests on `076135b` (they still ran), and whether the live checks under "Reads
-and checks due" have been seen.
+**Checked at this save:** `main`'s tests are green on `076135b` (PR #541); the general manager's
+pull has not been made. Not checked: whether the live checks under "Reads and checks due" have
+been seen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
 The order is #407's body. All of it is done but #226.
 
-1. **After the merge of PR #541 (#347)** as `076135b`: read `main`'s tests on that commit (red
-   there is a revert PR and an Action for Ben). When the general manager reports its pull, run
-   `closeout.py` for `t347-pane-text`, the dry run and then `--apply`, and
-   `claude rm 76701760` once it printed `removed`.
-2. **#226**, the last ticket: the planner's brief is asked (issues/226
-   issuecomment-8122879942, label `waits:planner`). It is medium, so Ben's go is asked by button
-   before the dispatch. When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a
-   lane back"). **#262** is closed: its half in the mod is built only if the count on #405
-   (2027-01-04) asks for it.
+1. **The closeout of `t347-pane-text`** (PR #541, merged as `076135b`, `main` green): when the
+   general manager reports its pull, which is the first step of its next start (asked on the PR,
+   pull/541 issuecomment-8122893964), run `closeout.py` for it, the dry run and then `--apply`,
+   and `claude rm 76701760` once it printed `removed`.
+2. **#226**, the last ticket: the draft body is posted (issues/226 issuecomment-8122998625,
+   label `waits:planner`). It is medium, so Ben's go is asked by button before the dispatch.
+   When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a lane back").
+   **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
+   for it.
 
 ### Waiting
 
 - On the general manager: the closeout pull with PR #541, asked on 2026-12-27.
-- On the planner: the brief of #226 (Next, item 2).
-- On the planner, holding nothing here: four draft bodies for the general lane, each with
-  `waits:planner` (issues/401 issuecomment-8122576289): #209 (issuecomment-8122686186), #358
-  (issuecomment-8122693041), #359 (issuecomment-8122715264, its test not run) and #233
-  (issuecomment-8122716611).
+- On the planner: its read of two drafts, both with `waits:planner`: #226 (above) and #192,
+  where this manager advises to close it and give one sentence to #358 (issues/192
+  issuecomment-8122966772). Of the four earlier drafts #358 and #209 are agreed; #359 and #233
+  stay with the planner (its message of 2026-12-27).
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
