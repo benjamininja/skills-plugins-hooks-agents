@@ -106,7 +106,7 @@
         {
           "file": "SKILL.md",
           "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution, setup-matt-pocock-skills section -> setup-project-memory orchestrator; pointers to skills that are not in this catalog are taken out (#53), and writing-for-agents is named writing-great-skills until #51; disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
-          "local_sha": "4fc61a2aaf33c3d545ba04e9b472c50f573a391d"
+          "local_sha": "67fb8c84a3d618d6e3e5e4365b24f24ac50a4e33"
         }
       ]
     },
