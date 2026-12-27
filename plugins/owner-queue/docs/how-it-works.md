@@ -282,6 +282,43 @@ owner must also be able to take an entry to a chat.
 
 Read at version 0.23.2, commit 36b08f7
 
+## Part 6: a planner that clears its own chat is sent its start line, once
+
+**The problem:** a cleared chat in the desktop app runs no mod before its first message, so its start line has to come
+from another open chat. The mod cannot tell a clear from a closed chat (the app reports a clear with a reason that
+leaves the record `closed`, and one record has stayed `busy`), so it never guesses: the planner says it with a note.
+
+1. A planner is told, by `restartSentence()` in its role line (Part 4, step 10), to write `restarts/<session id>.md`
+   after the app has said yes to its clear, holding the app's id of its chat (not the session id) and nothing else.
+   Only a planner's line has it. With no note nothing here happens.
+2. `refresh()` calls `judgedNotes()` at every read of every open chat, role or not. It lists `restarts/`, reads each
+   note, its record and every other record (`allRecords()`; `isWhole` says none was cut), and hands each to `restartOf()`.
+3. `restartOf()` answers `tidy` when the planner's record is `ended`, another record of the same kind, project and
+   branch runs (`seenOf()` says busy or idle), or this record runs again with a turn begun after the note. Otherwise,
+   for a card or a send, the note holds one id of the form `local_` and a UUID (`noteIdOf()`), is as new as the
+   record's last turn start (`isFresh()`), and `seenOf()` does not count the record as running (`cleared`, `closed`
+   and `stopped` pass). A note 5 minutes to 12 hours old is a card. One 1 to 30 minutes old is also a send when the
+   planner's own start line is fresh and `startLineOf()` reads the record's kind and branch from it.
+4. `restart()` runs where the read may prep (not in a `command.run` hook), with a guard (`isRestarting`). It removes
+   a `tidy` note, then its `.sent` file; a failed removal changes nothing. **It sends only at the 15-second clock's
+   read** (`isClock`), never at the read `session.start` awaits or a Refresh: the owner may be typing the start line
+   into that chat. And only when `isWhole`: a cut record could be the running one.
+5. **One sender.** For a note that `restartOf()` marks as a send, `sendRestart()` creates `restarts/<id>.sent` with
+   `$.fs.write` and `ifVersion: 0`. Only the chat for which that answers `isSet` goes on; every other open chat does
+   nothing. It then judges the note again from the records as they are (not whole: the marker goes, nothing is
+   sent, the next read tries again), and sends once: `$.session.send` to the id in the note, as a plain string (the
+   `{ sessionId }` form does not reach a cleared chat), with `restartText()`: the start-line file whole, so what
+   stands below the line in it goes too, and one line below it. There is no second send, whatever comes back; a
+   `false` answer is toasted. `isDelivered` says only that the message was queued, never that it was read.
+6. The new chat's first prompt is a start line another session sent: `firstPrompt()` and `claim()` give it the role
+   (Part 4), and the claim ends the old record, so the next `restartOf()` says `tidy`.
+7. **The card.** `refresh()` hands `restartCards()` the same judged notes, and `roll()` puts the result in the
+   roster. The pane draws each red card at its top, on both pages and whatever the project filter says, with the
+   planner's name, when its chat was cleared and `Copy start line`. It is read from the files alone, so it comes
+   when no chat sent, and goes when the role runs.
+8. The owner's own clear, a closed chat and a refused clear leave no note, so nothing is sent. With no other chat open
+   nobody sends, not the cleared chat to itself either. Read at version 0.24.0
+
 ## Not covered
 
 - The bodies of the test files under `hooks/`, and `types/index.d.ts`.
