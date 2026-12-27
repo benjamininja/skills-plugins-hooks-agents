@@ -93,12 +93,12 @@ allowed command, so use the plain form first:
   paths the brief names.** A rename that also changes the file is `git mv`
   first, then the edit at the new path. Where the project's builder
   settings have no allow rule for the one a step needs, that step parks.
-- **Read a ticket in two calls, one each:** `gh issue view <n>` for the
-  title, the body and its `author:`, then `gh issue view <n> --comments`
-  for the comments; the same with `gh pr view`. Piped, the `--comments`
-  form prints the comments only, and nothing on a ticket with none. Never
-  `gh api`. Each comment carries an `author:` line: read it (`SKILL.md`,
-  "Whose text counts on a ticket").
+- **Read a ticket in one call,** its body and every comment: the first
+  command under "Read what the step needs" in `SKILL.md`, with
+  `.comments[]` where that one has `.comments[-3:][]`. For a PR it is the
+  same with `gh pr view`. Each text comes on a line of its own with its
+  author in `by` ("Whose text counts on a ticket"). Never `gh api`, and
+  never `--comments`: that form prints no body when it is piped.
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
 - **A test run that prints more than the output window shows** goes through
