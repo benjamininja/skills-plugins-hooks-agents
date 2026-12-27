@@ -34,35 +34,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:52 UTC, by session d7583c08-90d4-4397-a132-f3900402e308, named
-**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
-for its reset. No builder, no background command, no subagent. Compacts since the last clear: 0.
+2026-12-27, 16:00 UTC, by session 883bb57a-9496-4dc8-a192-8c1f8512c52e, named
+**tools-owner-queue-manager**. At work, not prepared. One builder. Compacts since the last
+clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** `main` and, by the general manager's line, both checkouts stand at
-`1eb3928`, whose tests still ran; #555 is open, tier low, nothing blocks it, its card in Backlog
-with `waits:planner`. Not checked: the live checks under "Reads and checks due".
-Worktrees, by `closeout.py --list`: merged and still there 0; no commit of its own 1; unknown 0;
-open PR 0; locked 2; refused for another reason 4. None of them is a builder of this lane.
+**Checked at this save:** `main` and both checkouts stand at `1eb3928`, whose tests are green.
+Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body. All of it is done; #555 follows it.
+The order is #407's body. All of it is done but #555.
 
 1. **#555**, tier low: a note that comes before the start line leaves a restarted chat without its
-   role. When the planner has moved its card to Ready and taken `waits:planner` off, and the main
-   checkout is level with `origin/main`, dispatch it under the trial of #300, with the start check
-   first: `t555-first-prompt`, `-NoSetup` (`venv: no`), the brief is the ticket's body, which held
-   no double quote on 2026-12-27. It is the seventh dispatch of the trial.
-   #407 can close, and the lane end (`lanes.md`, "Folding a lane back"), after it.
+   role. Its builder is at work. When it reports its PR green: the code review, the re-proof, then
+   the merge question to Ben where `references/merge.md` keeps his word, then the closeout.
+2. **The live check of #555,** after Ben has opened the app again (the ticket's "Done when"): a
+   throwaway chat gets a note, then a start line of a state branch no role uses.
+3. #407 can close, and the lane end (`lanes.md`, "Folding a lane back"), after it.
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 
 ### Waiting
 
-- On the planner: the card of #555 to Ready (issues/555 issuecomment-8124137532).
-- The general manager is prepared too (its line of 2026-12-27): until its reset, a pull or a queue
-  entry this lane needs goes on the ticket.
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
@@ -72,12 +66,13 @@ The order is #407's body. All of it is done; #555 follows it.
 
 ### In flight
 
-No builder and no open PR. `t226-how-it-works` is closed out.
+- **`t555-first-prompt`**, #555, tier low, session 11708a58-15b5-4841-a284-7e303386f1b3, from
+  `main` at `1eb3928`, `-NoSetup`, no profile (issues/555 issuecomment-8124397349). No PR yet.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
-word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
-#347 (PR #541). Nothing went wrong with the first five. On #347 a blocking finding was upheld:
-it counts as one that went wrong.
+**Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
+#347 (PR #541) and #555 (at work). Nothing went wrong with the first five. On #347 a blocking
+finding was upheld: it counts as one that went wrong.
 
 ### Peers
 
