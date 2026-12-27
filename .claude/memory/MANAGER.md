@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 15:13 UTC, by session
-e5450f7d-89dc-499f-a334-7a874bb7e852, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (305,885 tokens at 15:08 UTC).
-Ben's clear of about 14:40 UTC was the last one. Compacts since then: 0. **Ben typed `session-dispatch` in this chat on
+2026-12-27, 15:19 UTC, by session
+0a8c6967-cac9-4245-8cc1-4b49440bb964, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. The planner reset it at
+about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `36b08f7` (PR #549); its test run was still going at 15:10 UTC. Ben's `.claude` folder is at `337ba57`.
-No background run of this manager is going on, and no reviewer. Sizes: this block 143 lines and 10,861 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `36b08f7` (PR #549), its test run green. Ben's `.claude` folder is at `337ba57`.
+No background run and no reviewer is going on. Budget of this block: 300 lines / 18,000 bytes.
 
 ### Next
 
@@ -29,20 +29,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `36b08f7`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
+1. **PR #552** (#209) is Green at `e59fe52`, its review over with no blocking finding (pull/552 issuecomment-8123615293). Ben's
+   merge word is asked in the queue. On it: read Green and `main` again, tell the two other managers in one line, merge, pull both
+   checkouts, close out `t209-retire-prepend`. The docs manager merges PR #553 (#55) in the meantime: wait for `main` to be green.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **#209** (low, one review pass): when its builder reports green, the review at effort low, the re-proof, Ben's word (`plugins/`).
-   At the re-proof `git grep -n prepend_state` finds nothing outside `.claude/memory/`.
+3. **Closeout pull after the docs manager's merge of PR #553,** once its line comes.
 4. **After #209 has merged, #358** (low; its body is the brief, checked by the planner): under the trial of #300, once its card stands
    in Ready. Then #551, part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
-5. **Draft briefs, on Ben's word of 2026-12-27** (issues/401 issuecomment-8123445984; none is begun): #191 step 5, the switch as a list
-   of Ben's steps with the check after each; and, after the planner's read of #201, the ticket for the try by hand that its comparison
-   names (issues/201 issuecomment-8123299773). A comment that starts "Draft body", then `waits:planner`. No text for #200 or #213
-   beyond what stands there: the planner writes those.
+5. **Draft briefs, on Ben's word of 2026-12-27** (issues/401 issuecomment-8123445984). #191 step 5 is drafted
+   (issues/191 issuecomment-8123587639) and `waits:planner` is set. Left: after the planner's read of #201, the ticket for the try
+   by hand that its comparison names (issues/201 issuecomment-8123299773), as a comment that starts "Draft body", then
+   `waits:planner`. No text for #200 or #213 beyond what stands there: the planner writes those.
 6. **#359, Ben's Action in the queue:** once ticked, read the line in both files, run `tools/settings_lint.py` on each, say so on the
    ticket, take the entry out. Then, in the transcript of the first builder that reads a page, look for its own WebFetch call and say
    that on the ticket too (its done condition). The line was tried on copies: the lint gives the same notes with it as without.
@@ -57,10 +58,10 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: one Action in the queue, "Give the builders their own web tool: one line in two settings files" (#359), `Session:`
-  e5450f7d-89dc-499f-a334-7a874bb7e852.
-- On the planner: its read of #201's comparison (`waits:planner` is set); the points for steps 4 and 5 of #191 (issues/191
-  issuecomment-8123092771); the cards of #358 and #551.
+- On Ben: two entries in the queue, both with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old
+  state script goes away" (#209), and the Action "Give the builders their own web tool: one line in two settings files" (#359).
+- On the planner: its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
+  #358 and #551.
 - On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
@@ -70,7 +71,7 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, session d7dca859-99b7-4d21-abbc-5c4ea5a963d1: high, a fresh builder of 2026-12-27 on Ben's go
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
-- **t209-retire-prepend,** #209, session 2de60953-eb14-438e-962b-4dca3c5ec02b: low, from `f9bda4e` (issues/209 issuecomment-8123188898).
+- **t209-retire-prepend,** #209, session 2de60953-eb14-438e-962b-4dca3c5ec02b: low, done and idle; PR #552 waits for Ben's word.
 
 No reviewer is running. The last sweep was after PR #549: none loose here, two merged branches on origin deleted (#546's and #540's).
 `closeout.py --list` at the save: 2 locked by a running session, 1 with no commit of its own (the main
@@ -94,7 +95,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 292a30d8-dab0-4ca2-b25a-780e0dedf16c (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 4d5d389f-492f-439c-bcc1-57cfefe8e291 (read from the agent list)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 9a505cbc-a522-4f7c-a108-585eeafc5739 (its message of 2026-12-27)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
