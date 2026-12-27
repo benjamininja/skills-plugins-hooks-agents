@@ -130,7 +130,11 @@ this is a behavior adaptation.
   command. An unknown git option of the form `--word` or `--word=value`
   right after git no longer hides the verb; a long flag after a later word
   that ends in git stays a flag of the subcommand. Input duplication (`<&`)
-  is dropped like output duplication.
+  is dropped like output duplication, and neither is dropped when an odd
+  number of backslashes comes before its sign: the sign is then a plain
+  word in Bash, and the `&` or `|` still ends the command. PowerShell has
+  no backslash escape, so the command is also read with every pair
+  dropped.
 - **Prose in a here-document can be refused.** The hook does not know that
   a here-document's lines are text, so a line of prose that names a guarded
   verb next to one of the marks can be read as a command. A placeholder in

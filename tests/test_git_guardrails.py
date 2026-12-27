@@ -2306,3 +2306,71 @@ def test_a_force_flag_after_a_branch_ending_in_git_is_checked(command, tool, rep
 def test_a_full_stop_after_a_substitution_that_prints_git_blocks(command, tool, on_feature):
     result = run_hook(command, project_dir=on_feature, tool=tool)
     assert result.returncode == 2, result.stderr.decode()
+
+
+# An escaped redirection sign before `&` or `|`: the sign is a plain word and
+# the `&` or `|` still ends the command.
+ESCAPED_SIGN_BEFORE_SEPARATOR_REFUSED = [
+    "echo \\<& git reset --hard",
+    ": \\<& git checkout .",
+    "x \\<& git clean -fdx",
+    "echo \\>& git reset --hard",
+    "echo \\>| git reset --hard",
+    "echo \\<&git restore .",
+    "echo x\\\\\\<& git reset --hard",
+]
+
+
+# Two backslashes before the sign: the first escapes the second, and the pair
+# is a real redirection, so it is reduced as before.
+ESCAPED_BACKSLASH_BEFORE_PAIR_REFUSED = [
+    "git -c a.b=x\\\\>&2 push --force origin main",
+    "git -c a.b=x\\\\&>f reset --hard",
+    "git -c a.b=x\\\\>|f reset --hard",
+    "git --git-dir=x\\\\<&0 reset --hard",
+    "git -c a.b=x\\\\\\\\>&2 clean -fdx",
+    # A backslash is no escape in PowerShell: the pair is read reduced too.
+    "git -c a.b=x\\>&1 push --force origin main",
+    "git -c a.b=x\\>&1 reset --hard",
+    "git --git-dir=x\\>&1 checkout .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "git --shallow-file x $(printf re)set --hard",
+    "git --shallow-file x `printf re`set --hard",
+])
+def test_a_shallow_file_value_does_not_hide_an_odd_verb(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ESCAPED_BACKSLASH_BEFORE_PAIR_REFUSED)
+def test_an_escaped_backslash_before_a_pair_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ESCAPED_SIGN_BEFORE_SEPARATOR_REFUSED)
+def test_an_escaped_sign_before_a_separator_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# Two more two-dash global options of git's own.
+MORE_GLOBAL_OPTIONS_REFUSED = [
+    "git --shallow-file x reset --hard",
+    "git --shallow-file=x reset --hard",
+    "env X=1 git --no-literal-pathspecs reset --hard",
+    "env X=1 git --shallow-file x checkout .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", MORE_GLOBAL_OPTIONS_REFUSED)
+def test_more_global_options_of_git_block(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()

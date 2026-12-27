@@ -98,7 +98,11 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   marks; a git name kept in a variable and run in a later call. A git
   option of the form `--word` or `--word=value` right after git no longer
   hides the verb; it is read so only there, never after a later word that
-  ends in git.
+  ends in git. Every two-dash global option of git's own is known by name
+  after a word before git too. A redirection sign after an odd number of
+  backslashes is a plain word in Bash, so the `&` or `|` beside it still
+  ends the command; since PowerShell has no backslash escape, the command
+  is also read with every such pair reduced.
   A git global option of one dash that the hook does not know still can
   (#200).
 - The cost: a line of prose in a here-document that names a guarded verb

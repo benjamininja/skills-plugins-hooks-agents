@@ -78,12 +78,12 @@ PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([
 # A value for a global option: "quoted", 'quoted', or a bare word.
 VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
 # git's global options that can sit between `git` and the subcommand.
-GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path)"
+GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source|--shallow-file)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path)"
 # The same, with any other `--word` or `--word=value` (#295), so an option the
 # hook does not know never hides the subcommand. Used only right after the git
 # that starts a reading: a guarded flag after a later word that ends in git
 # is never taken for an option of git's own.
-GLOBAL_OPT_ANY="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path|--[[:alnum:]][[:alnum:]-]*(=${VAL})?)"
+GLOBAL_OPT_ANY="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source|--shallow-file)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path|--[[:alnum:]][[:alnum:]-]*(=${VAL})?)"
 
 # Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
 ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
@@ -538,7 +538,7 @@ check_segment() {
 VIEWS_AWK='
 BEGIN { SQ = "\047"; DQ = "\042"; BS = "\\"; BT = "`"; US = "\037"; ODD = "\004"
         VERBS = " push reset clean checkout restore branch switch "
-        VALOPT = " -C -c --git-dir --work-tree --namespace --exec-path --super-prefix --config-env --attr-source "
+        VALOPT = " -C -c --git-dir --work-tree --namespace --exec-path --super-prefix --config-env --attr-source --shallow-file "
         LDQ1 = "\342\200\234"; LDQ2 = "\342\200\235"; LDQ3 = "\342\200\236"
         LSQ1 = "\342\200\230"; LSQ2 = "\342\200\231"; LSQ3 = "\342\200\232"; LSQ4 = "\342\200\233" }
 function flush() { if (cur != "") { n++; W[n] = cur; F[n] = flag } cur = ""; flag = 0 }
@@ -951,9 +951,24 @@ NR == 1 { print cwd_of($0); next }
 # one of the first kind is also read whole).
 #
 # One awk run does it all (#289): line 1 is the hook input with its line ends
-# flattened, for the cwd; line 2 the command; line 3, when it differs, the
+# flattened, for the cwd; line 2 the command; then, each when it differs, the
+# command with every redirection pair reduced, and the same two lines for the
 # joined command below.
-redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; REDIRECTED=${REDIRECTED//'<&'/'<'}; }
+# A sign after an odd run of backslashes is a plain word in Bash, so its `&`
+# or `|` stays a separator: only an unescaped pair is reduced. PowerShell has
+# no backslash escape, so REDIRECTED_ALL reduces every pair, and it is read too
+# when it differs.
+reduce_pair() {
+  local s=$REDIRECTED out='' piece run
+  REDIRECTED_ALL=${REDIRECTED_ALL//"$1"/"$2"}
+  while [[ "$s" == *"$1"* ]]; do
+    piece=${s%%"$1"*}; s=${s#*"$1"}
+    run=${piece##*[!\\]}
+    if (( ${#run} % 2 )); then out+=$piece$1; else out+=$piece$2; fi
+  done
+  REDIRECTED=$out$s
+}
+redirects() { REDIRECTED=$1 REDIRECTED_ALL=$1; reduce_pair '&>' '>'; reduce_pair '>&' '>'; reduce_pair '>|' '>'; reduce_pair '<&' '<'; }
 # Bash removes a backslash-newline and joins the words around it. The command
 # reads it as a space; the joined text is read as well.
 if is_long "$INPUT"; then unescape_long "$RAW" ''; else unescape "$RAW" ''; fi
@@ -962,9 +977,11 @@ COMMAND_JOINED=$UNESCAPED
 AWK_IN=${INPUT//[$'\n\t\r']/ }
 redirects "$COMMAND"
 AWK_IN+=$'\n'"$REDIRECTED"
+[[ "$REDIRECTED_ALL" != "$REDIRECTED" ]] && AWK_IN+=$'\n'"$REDIRECTED_ALL"
 if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
   redirects "$COMMAND_JOINED"
   AWK_IN+=$'\n'"$REDIRECTED"
+  [[ "$REDIRECTED_ALL" != "$REDIRECTED" ]] && AWK_IN+=$'\n'"$REDIRECTED_ALL"
 fi
 AWK_OUT=$(LC_ALL=C awk "$VIEWS_AWK" <<< "$AWK_IN") || block "the hook could not read the command (awk failed)"
 mapfile -t AWK_LINES <<< "$AWK_OUT"
@@ -982,7 +999,7 @@ done
 if [[ -z "$VIEWS" && -n "${COMMAND//[[:space:];&|]/}" ]]; then
   block "the hook could not read the command (no readings)"
 fi
-[[ "$COMMAND_JOINED" != "$COMMAND" ]] && VIEWS+=$'\n'"$MORE"
+[[ -n "$MORE" ]] && VIEWS+=$'\n'"$MORE"
 NOTES=() TEXTS=()
 while IFS=$'\x1f' read -r note view; do
   NOTES+=("$note")
