@@ -8,8 +8,9 @@ everything else is a helper that one of its hooks calls. What the owner sees and
 
 A function is cited as a code span that ends in `()`. `tests/test_owner_queue_docs.py` checks that each one still has
 a declaration in `hooks/`, that at least one is cited and that no line number stands here. It cannot see a function
-that keeps its name and changes what it does, so a step can go stale with the test green: whoever changes a function
-reads the steps that cite it.
+that keeps its name and changes what it does, and it searches all of `hooks/` as one text, so a cited function whose
+name another declaration also holds (today `save()`, `kindOf()`, `clean()`, `here()` and `part()`) can be renamed with
+the test green. A step can go stale that way: whoever changes a function reads the steps that cite it.
 
 ## Part 1: what loads, what each hook does, which files are read, how an entry is parsed
 
@@ -65,8 +66,8 @@ the right file, without any session handing it over.
 7. The command line is for a session that edits the queue, never for the owner's words. `hooks/queue-cli.ts` only
    reads and writes through `node:fs`; the work is `run()` in `hooks/queue-edit.ts`, with three commands: `add()`
    (one new open entry at the top of its section), `remove()` (one entry by title) and `prune()` (ticked Actions).
-   `add()` refuses a block with an Answer or Note line, with no `- Session:` line, or with an Options line that reads
-   to fewer than two options. `remove()` refuses an entry that holds an Answer or Note line, and `prune()` leaves such
+   `add()` refuses a block with an Answer or Note line, with no `- Session:` line, or, for a decision only, with an
+   Options line that reads to fewer than two options. `remove()` refuses an entry that holds an Answer or Note line, and `prune()` leaves such
    an Action in place, unless a flag says otherwise. `guard()` throws when an edit would change an Answer or Note
    line outside what was cut, leave the wrong number of open entries, or break a line end. `run()` writes nothing if
    the file changed while it worked, and `writeWhole()` writes a temporary file and renames it over the queue. See
@@ -83,22 +84,24 @@ Read at version 0.23.2, commit 36b08f7
 **The problem:** the pane must show the queue, what the owner has staged and the state of other sessions, and it must
 stay quick to redraw while the owner types.
 
-1. The `Pane` hook draws from the mod's state only and reads no file. It reads `queue`, `staged`, `comments`, `open`
-   (which rows are open), `writing` (which comment boxes are open), `strokes`, `readAt` (the time of the last read),
-   `roster` (the tracked sessions), and `page` and `filter`, which the pane keeps for the session. `refresh()` puts
-   the parsed queue into state, a press changes state, and the host redraws.
+1. The `Pane` hook reads no file. It draws from the mod's state: `queue`, `staged`, `comments`, `open` (which rows are
+   open), `writing` (which comment boxes are open), `strokes`, `readAt` (the time of the last read), `roster` (the
+   tracked sessions), and `page` and `filter`, which the pane keeps for the session. It also reads four module
+   variables, `changed`, `drafts`, `editing` and `answering`, which are not state; that is why `strokes` is bumped to
+   redraw. `refresh()` puts the parsed queue into state, a press changes state, and the host redraws.
 2. Three shelves, built by `shelves()` inside the hook: "Decisions for you" and "Actions by your hand" (`waiting()` in
    `parse.ts`: not yet answered), and "Answered, waiting for pickup". With more than one queue each gets its own
    heading and its own three shelves, and a Project selector filters them.
-3. Numbering, in `part()`: an entry's number is its place among all queues' waiting entries of its kind, not its place
-   in its own shelf, so `d2` is the same entry in the pane and in `/owner show d2`.
+3. Numbering, in `part()`: a waiting entry's number is its place among all queues' waiting entries of its kind, not its
+   place in its own shelf, so `d2` is the same entry in the pane and in `/owner show d2`. The answered shelf numbers
+   its entries among the answered ones.
 4. A collapsed row, in `row()`: a button with the number and the title; pressing it opens or closes it. Under it: the
    Answer if there is one; each Note; anything staged, in green; for an unanswered entry one line of its ticket and
    what it blocks (`hint()`); and for an unanswered decision with a recommended option and nothing staged, an Accept
    recommended button.
-5. The warnings on a row: an Answer that the pane has no record of shows "Not written by the pane", and so does a
-   Note. Their source is the `foreign` and `unpenned` lists that `refresh()` builds (Part 5, step 3). A row whose
-   options changed after the press says so (`changed`, Part 3).
+5. The warnings on a row: an Answer that the pane has no record of shows "Not written by the pane", and a Note that it
+   has no record of shows "The pane has no record of this line". Their source is the `foreign` and `unpenned` lists
+   that `refresh()` builds (Part 5, step 3). A row whose options changed after the press says so (`changed`, Part 3).
 6. An open row shows the entry's context from `layout()` in `parse.ts`: one part per field, and a field written
    `1. one 2. two` as one part per step (`steps()`). Text goes through `plainLinks()`, so a link shows as
    `text (address)` and the owner can see where it leads. Each code span (`spans()`) and each fenced block gets a Copy
@@ -108,8 +111,8 @@ stay quick to redraw while the owner types.
 8. The other buttons of an open row: Change answer (`reopen()`, which removes the Answer line and the pane's record of
    it, only if the Answer in the file is the one the pane showed), Copy name (`reference()`), Copy all (`detail()`),
    Post comment (`compose()`), Write in editor (`write()`), Mark done (`stage()`) and Bring to chat (Part 5).
-9. The comment box: what is typed is kept in `drafts`, a map in the mod's process, so a key press writes no state; the
-   `strokes` counter is bumped only to redraw. Write in editor puts the draft in a file in the mod's own `drafts`
+9. The comment box: what is typed is kept in `drafts`, a map in the mod's process, not in state. Each key press bumps
+   the `strokes` counter, which is state, only to redraw. Write in editor puts the draft in a file in the mod's own `drafts`
    folder and opens it with the system opener; `pull()` reads back what was saved at each `refresh()`. Send comment
    and Send as answer both call `stageText()` (Part 3).
 10. Around the shelves: the version, a warning when the file read is not the main checkout's, Refresh (`reread()`),
@@ -147,8 +150,8 @@ and what is written must be written once, whole, and told to the right session.
    an entry that already has an Answer which is not the one the pane showed at the press, and says so. The new text
    comes from `commit()` in `parse.ts`: per entry, the Note lines first (`note()`), then the Answer line (`answer()`)
    or the ticked box (`tick()`). A staged option that no longer fits the entry (`fits()`) is not written and is
-   reported as changed. An entry that is no longer open is reported as missing. Both lines end in the stamp: the
-   marks Part 5 tests for.
+   reported as changed. An entry that is no longer open is reported as missing. Both lines end in the stamp. Part 5
+   does not read the stamp: it compares the whole line with the record stored here.
 7. The file comes first and the records after it, so a refused write leaves no record behind. Once the file is
    written, `write1()` records its own marks (what this session has now been told), then the shared records: each
    Note line in the store key `notes`, a `done:` record for the raising session of each entry marked done that
@@ -171,22 +174,26 @@ a new id. A role session (planner, manager or assistant) must keep its role, its
 start line across the clear, and a new session must be able to take a role over.
 
 1. A role is its kind (`kindOf()`), its project (the queue file's path) and its state branch. A session holds one in
-   the module variable `self`, a `SessionRecord` from `sessions.ts`. It gets one at `enroll()` (an agent role's kind
-   is held for the first prompt), from a start line that `firstPrompt()` reads (`startLineOf()`: text that begins
-   "Act as the" and holds "state branch"), or from `/owner role <kind> [<state branch>]`. All end in `claim()`.
+   the module variable `self`, a `SessionRecord` from `sessions.ts`. A claim comes from a start line that
+   `firstPrompt()` reads (`startLineOf()`: text that begins "Act as the" and holds "state branch"), from an agent
+   role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
+   `reclaim()` after a clear; each ends in `claim()`. `enroll()` itself never claims: on a resume or a compact it
+   restores `self` from the session's record and saves it (a record that says `cleared` is left alone, and one that
+   says `ended` becomes the `lost` line of step 10), and on any other start it only holds the kind.
 2. The record: `save()` writes the session's own `sessions/<id>.json` in the mod's data folder, with state `busy`,
    `idle`, `closed`, `cleared` or `ended`. `beat()` rewrites it every `HEARTBEAT_MS`, and `seenOf()` reads a record
    not renewed for `MISSED_BEATS` (3) beats as stopped. Only this session writes its record, except that a later
-   claim of the same role marks it `ended`.
+   claim of the same role marks it `ended` and the `session.end` hook writes one more (step 8).
 3. The `session.end` hook: reason `clear` on this session's id sets the record to `cleared` and keeps `self` in the
    process; any other reason sets it to `closed` and drops `self`, so a resume into an older conversation is never
-   taken for a clear.
+   taken for a clear. An end for an id that is not `self`'s is step 8 for a clear, and drops `self` otherwise.
 4. `reclaim()` runs at `refresh()`, at `turn.start`, at `prompt.compose` and when role lines are due. If `self` is
    `cleared` and the session's id is new, it calls `claim()` with the kind, branch and role it held.
 5. `claim()` reads every record with `records()`, trying up to `SENT_READS` (3) times if one was cut by a write in
    progress. The earlier records are those with another id, the same kind, project and branch, not yet `ended`,
-   oldest first. With no branch named, a session that holds the kind keeps its own branch, else the one branch the
-   project's running records name; with more than one it claims nothing. A start line another session sent claims
+   oldest first. With no branch named, a session that holds the kind keeps its own branch, else the one state branch
+   that the project's records of that kind name, every record not yet `ended` counting (closed, cleared and stopped
+   ones too); with more than one branch it claims nothing. A start line another session sent claims
    only when the role is free: a running holder, or records that cannot be read whole, make `refuse()` leave
    everything as it was.
 6. For each earlier record `takeOver()` moves what was its to the new id: the `delivered:` and `noted:` records and the
@@ -204,11 +211,14 @@ start line across the clear, and a new session must be able to take a role over.
    `cleared` and `self` still holds A. Before any read, the new session B is cleared too. `session.end` then finds an
    id that is not `self`'s and a reason `clear`, and writes a record for B from the role `self` holds, `cleared`, with
    its own time. The next session C reclaims: `claim()` finds both A and B as earlier records and takes them over
-   oldest first, so every Session line naming A or B becomes C, and both records are marked `ended`. An entry raised
-   while B held the role is therefore moved too.
+   oldest first, so every Session line naming A or B becomes C, and both records are marked `ended`. B never held the
+   role in the mod, but any entry whose Session line names B is moved all the same.
 9. Where this stops: if the `session.end` hook cannot write B's record, a toast says so and entries naming B stay
    under B; a session that holds no tracked role (`self` is unset) has no record to take over, so nothing moves for
-   it; and a session ended by anything but a clear drops its role.
+   it. Step 8 also needs the mod to hear the clear as reason `clear` in the same process. A clear in the desktop app
+   can end the record as `closed` instead: `self` is dropped, no `reclaim()` runs, and the role comes back with the
+   next start line, whose `claim()` takes over every record of that kind, project and branch not yet `ended`. A chat
+   in between that never got the role left no record, so entries that name it stay under its id (ticket #555).
 10. A session whose role another session claims finds its record marked `ended` at its next `save()`, drops `self`,
     and is told once with its next prompt: `roleLines()` builds the lines and `dueLines()` sends each once per text
     and takes back one that is no longer true.
@@ -242,8 +252,10 @@ owner must also be able to take an entry to a chat.
    exactly what this run marked, so it is said once. Submit in the raising session says its own entries there, and
    `write1()` marks them delivered in the same step, so `deliver()` does not say them twice. These three records,
    keyed by session id, are the ones `takeOver()` moves (Part 4, step 6).
-5. A session that is not running cannot be told. `roll()` lists, for each such session, what waits for it (an Answer,
-   Notes, done marks), and the pane draws the list. It is told when it runs again and reads the queue.
+5. A session that is not running cannot be told. `roll()` lists, for each session with a role record that reads as
+   stopped or closed, what waits for it (an Answer, Notes, done marks), and the pane draws the list. A session that
+   never held a role, or whose record is `ended` or `cleared`, is not in it. A listed session is told when it runs
+   again and reads the queue.
 6. Bring to chat: the button calls `bringToChat()`. A request goes into the store under `bring:<id>`, where the id is
    the session its Session line names, unless the roster draws that session as not running (`isDown()`); then it goes
    under the planner registered for the queue (`plannerOf()`), or under `held` when none is. An entry has one request,
@@ -255,14 +267,17 @@ owner must also be able to take an entry to a chat.
    `outgoing` and go as extra context at `classic.UserPromptSubmit`, so they are never taken for the owner's words.
    The briefing tells the session to work the entry through with the owner and to end on one final question whose
    header is the place and the mark.
-8. A request is dropped only when its own queue file was read in this refresh and its entry is answered there, or is
-   absent on two reads in a row, since a read during an in-place rewrite can be empty. `bringsOf()` gives each row its
-   status: Brought to chat, Waiting for its session, Sent to the planner or Waiting for the planner.
+8. `pickup()` drops a request only when its own queue file was read in this refresh and its entry is answered there, or
+   is absent on two reads in a row, since a read during an in-place rewrite can be empty. `settle()` (step 9) also
+   spends a request. `bringsOf()` gives each row its status: Brought to chat, Waiting for its session, Sent to the
+   planner or Waiting for the planner.
 9. `settle()` runs after an `AskUserQuestion` call. A question headed with a sent request's place and mark is the final
-   one. Its answer is staged as a press would stage it, through `put()`: Mark done on an action, a typed answer as
-   `OTHER`, a label as the option whose key it starts with, if that option's text is as the prompt quoted it. Anything
-   else stages nothing and a toast says why. A label picked for a decision whose prompt had no options leaves the
-   request open. Nothing is written until the owner presses Submit.
+   one, and its request is spent whether or not anything is staged, except when a label is picked for a decision whose
+   prompt had no options: that request stays open. What is staged is staged as a press would stage it. On a decision,
+   `put()` takes a typed answer as `OTHER`, or a label as the option whose key it starts with, if that option's text is
+   as the prompt quoted it. On an action, Mark done goes through `put()`, Keep open stages nothing, and any other typed
+   text is staged as a comment. Anything else stages nothing and a toast says why. Nothing is written until the owner
+   presses Submit.
 
 Read at version 0.23.2, commit 36b08f7
 

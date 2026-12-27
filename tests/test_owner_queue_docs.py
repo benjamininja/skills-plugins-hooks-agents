@@ -16,9 +16,15 @@ It searches the text and imports nothing, so a function that is not exported,
 or one declared inside another (the pane's `shelves`, `part` and `row`), is
 found all the same.
 
-What it does not catch: a function that keeps its name and changes what it
-does. The document can then say something false and this test stays green. The
-steps of the document are read against the code at re-proof, and again by
+What it does not catch:
+
+* a function that keeps its name and changes what it does. The document can
+  then say something false and this test stays green;
+* a rename of a cited function whose name another declaration under hooks/
+  also holds, since all of hooks/ is searched as one text. Today that is
+  `save`, `kindOf`, `clean`, `here` and `part`.
+
+The steps of the document are read against the code at re-proof, and again by
 whoever changes a function a step cites.
 
 Standard library and pytest only.
