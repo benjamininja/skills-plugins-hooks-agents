@@ -49,8 +49,8 @@ when last read.
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out. Only Ben's Action is
-   left ("Waiting").
+1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out, and Ben has set the
+   names `dff`, `tools` and `dugout` (checked in the file, 2026-12-27).
 2. **#344** (low) is with its builder ("In flight"). After its green report: the re-proof, the
    code review, Ben's merge word, the general manager's pull, the closeout.
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
@@ -64,10 +64,9 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### Waiting
 
-- On Ben: one Action, "Give each project its short name in the queue pane" (#185), `Session:`
-  95b2bb19-2e4c-4e0d-a6db-f21310180d75, sent to the general manager on 2026-12-27; look that it
-  has arrived. He edits the `queues` setting and opens the app again at the end of a day. The
-  mod before 0.23.0 leaves out an item `name = path`.
+- On Ben, holding nothing: he opens the app again at the end of a day, so that every chat runs
+  mod 0.23.0. The mod before it leaves out an item `name = path`. The Action is ticked, and the
+  general manager was asked to remove it.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
@@ -98,6 +97,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
+- Of PR #531, live, in a process on mod 0.23.0: the pane heads the three queues `dff`, `tools`
+  and `dugout`.
 - Of PR #519, live, in a process on mod 0.22.0: Ben's first press of `Accept
   recommended` on a closed Decision row.
 - Of PR #510, live, in a process on mod 0.21.3: a comment with a Mark done on one entry
