@@ -42,8 +42,8 @@ runs. Compacts since the last clear: 0. The session stands in its state worktree
 the skill's `SKILL.md` was read this morning.
 **Not checked:** whether the live checks under "Reads and checks due" have been seen since.
 
-`main`, the main checkout and the live clone stand at `f5839d4` (PR #532); its tests still ran
-when last read.
+`main`, the main checkout and the live clone stand at `f5839d4` (PR #532), its tests
+green.
 
 ### Next
 
@@ -64,9 +64,11 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### Waiting
 
-- On Ben, holding nothing: he opens the app again at the end of a day, so that every chat runs
-  mod 0.23.0. The mod before it leaves out an item `name = path`. The Action is ticked, and the
-  general manager was asked to remove it.
+- On Ben, holding nothing: he opens the app again, so that every chat runs mod 0.23.0. The mod
+  before it leaves out an item `name = path`; each chat still shows its own project's queue.
+  **This manager calls that restart** (role file, "An app restart"): at the end of the day, when
+  no builder is at work, and after every role session has answered. The Action (#185) is ticked;
+  the general manager keeps the entry until the restart is done.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
