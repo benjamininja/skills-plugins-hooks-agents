@@ -334,11 +334,11 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset];
   (`/clear`, the state file's path, the start line, and a manager's
   `session-dispatch` command last). No compact is planned; an automatic one
   is a fault to be noted. Then it takes no new work until reset or cleared.
-- **Each session resets the ones under it.** The owner clears the planners;
-  a planner resets each manager that is prepared and has work; a manager
-  replaces its builders in the morning. The owner's `session-dispatch` word
-  carries over a reset only on the conditions of `reset.md`. A prepared
-  session answers a wake-up in one line and asks for the matter on a ticket.
+- **Each session resets the ones under it.** In the morning the owner clears
+  the planners; during the day a planner clears itself, and a session it names
+  sends its start line. A planner resets each prepared manager that has work; a
+  manager replaces its builders in the morning. The `session-dispatch` word
+  carries over only as `reset.md` says. A prepared session points to the ticket.
 - **The daily routine** ([`day.md`][day]). At the owner's word that the day
   is over nobody starts a builder or merges; each manager preps with an
   accuracy pass (each item checked against its record), then the planner
