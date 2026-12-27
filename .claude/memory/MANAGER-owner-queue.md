@@ -72,7 +72,8 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 - On Ben: the merge word for PR #531 at `585e6e3`, asked in this chat on 2026-12-27 and sent
   to the general manager as a Decision, "Merge PR #531, short project names in the queue
   pane?", `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. One answer closes both.
-- On the general manager: the new heads after PR #530 (`e35ed8a`). No merge here before them.
+- On the general manager, which prepares for a reset: queue entries and pulls wait for its next
+  start. The entry for PR #531 stands whole on #185 (last comment of 2026-12-27).
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
