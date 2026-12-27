@@ -69,6 +69,10 @@ the example settings files deny it.
    example's `Stop` entry needs the `builder-stop-check` hook linked
    first, as `hooks/builder-stop-check/README.md` says; a project
    without the hook leaves the entry out.
+   A project whose sessions can reach a database server adds that whole
+   server to the builders' deny list, one line, `mcp__<server>`: its
+   tools are then offered neither to a builder nor to a subagent it
+   starts (seen live on 2026-11-23, tools #247).
 5. Add the line `builder-state/` to the project's `.gitignore`. A
    builder keeps its working notes there; its lasting state is its
    ticket and its commits.
@@ -133,6 +137,11 @@ the example settings files deny it.
     own rules. The checks do not run
     with `--commands`. A test runs the commands that the rule texts
     prescribe to every builder against the builders' template.
+11. Before the project's first dispatch, run `claude` once in its main
+    checkout and accept the trust prompt. Trust given in the desktop app
+    did not count for the command line when this was seen (tools #358).
+    Without it the first dispatch is refused after its worktree is made.
+    The same dispatch, run again, takes that worktree over as it stands.
 
 ## The config, `.claude/dispatch.json`
 

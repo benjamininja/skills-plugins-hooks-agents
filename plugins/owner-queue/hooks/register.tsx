@@ -85,7 +85,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.23.2'
+const VERSION = '0.23.3'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -1011,8 +1011,8 @@ async function isThere($: EngineInterface, file: string): Promise<boolean> {
 /**
  * A claim of a role (#351): this session holds `kind` in its project, by the
  * state branch named, or with none named by the one branch the project's
- * running records of that kind name (with more, nothing is claimed). Every
- * earlier record of the same kind, project and branch that no claim has
+ * records of that kind name that no claim has marked `ended` (with more,
+ * nothing is claimed). Every earlier record of the same kind, project and branch that no claim has
  * ended is taken over, oldest first, then marked ended. A take-over that
  * stops leaves its record as it is and says what it did not move. A claim by
  * a start line another session sent (`isSent`) is refused while a session of
@@ -1357,7 +1357,8 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * loop and only that one, while it holds no role: a start line claims its kind
  * and branch. An agent role's kind is claimed here too, with the start line's
  * branch, or with none named when the prompt is no start line. A slash command
- * is not a prompt here. A start line whose origin kind is `peer` (a message
+ * is not a prompt here. A message another session sent, or a background task's
+ * notice, that is no start line uses the read up no more (#555); a typed text does. A start line whose origin kind is `peer` (a message
  * another session sent) claims only when the role is free (F11 of #443); a
  * typed one, an agent role and `/owner role` are not asked.
  */
@@ -1377,8 +1378,18 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
   }
   const id = await me($)
   if (id === undefined || firstRead === id) return
-  firstRead = id
   const line = startLineOf(text)
+  // A prompt nobody typed (a message another session sent, the notice of a
+  // background task) that is no start line uses no read up (#555): the start
+  // line of a restarted chat can come after one. A typed text still does, so a
+  // start line pasted later in an ordinary chat takes no role.
+  if (
+    pending === undefined &&
+    line === undefined &&
+    (origin === 'peer' || origin === 'task-notification')
+  )
+    return
+  firstRead = id
   const kind = pending?.kind ?? line?.kind
   if (kind === undefined) return
   await claim(

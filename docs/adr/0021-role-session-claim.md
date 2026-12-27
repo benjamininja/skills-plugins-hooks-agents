@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks)
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555
 
 ## Context
 
@@ -229,3 +229,29 @@ leading blocks, each from its opening tag to its closing tag with only white
 space between, and then the peer frame as it was. A start line after any
 other words claims nothing, and neither does one inside a block, or behind a
 block that is not closed.
+
+## Revision 4 (2026-12-27): a prompt nobody typed uses no read up
+
+Ticket: tools #555. This section replaces one rule of Revisions 2 and 3: that
+any first prompt that is no start line uses the read up.
+
+**Why.** A chat that is cleared and started again can get a message from
+another session before its start line. Under the old rule that message used
+the read up, the chat got no role, and its queue entries stayed under the id
+of the chat before it. It happened once that is known (a planner restarted,
+a manager's note came 46 seconds before the start line).
+
+**What changes.** At `prompt.submit`, a prompt whose origin kind is `peer`
+or `task-notification` (the notice of a background task, which can outlive a
+clear), that is no start line, while no agent role waits for its first
+prompt, leaves the read as it was: the next prompt is read.
+
+**What stays.** A text the owner types uses the read up, so a start line
+pasted later in an ordinary chat takes no role from a running one. A start
+line another session sends claims only when the role is free, and a refused
+one uses the read up (F11). An agent role claims at its first prompt,
+whatever it is.
+
+**Not built.** Reading every prompt until one claims: a start line pasted
+into any chat, to ask about it, would take the role from the session that
+holds it.

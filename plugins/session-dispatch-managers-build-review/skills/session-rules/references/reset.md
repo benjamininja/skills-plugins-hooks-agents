@@ -43,8 +43,7 @@ the manager reads no further here and ends its turn with one line
 A manager's start line stands in its role file, or in its state file
 when it has no role file of its own. The clear tool is for the owner's
 ask: a planner's own start line asks for the resets. The owner types that
-line, or has ruled that a session sends it ("A planner's own restart",
-below).
+line while a planner's own restart is on hold (below).
 
 Two things stop a reset, and both are looked for first:
 
@@ -98,8 +97,8 @@ whose PR only waits for a review or for the merge word is not started.
 (tools #563): a planner does its whole prep and stays prepared, and the owner
 types the two lines. No planner clears itself, and no session sends a
 planner's start line: one that is asked for it puts the two lines in the
-owner's queue as an Action. The rest of this part is the rule from the day the
-hold ends.
+owner's queue as an Action. The rest of this part is the rule as it stood before
+the hold; the text that ends the hold rewrites who sends the line.
 
 The owner's rule of 2026-12-27 (tools #426), for the planner of every
 project. At its save at 300K during the day, a planner clears its own chat,

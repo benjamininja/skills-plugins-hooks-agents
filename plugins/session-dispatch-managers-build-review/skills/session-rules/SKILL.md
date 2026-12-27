@@ -240,9 +240,9 @@ No compact is planned.
   queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
-whether it has compacted since its last clear; Saved says so too. Only a
-planner clears itself, in its own restart (below), and no session clears
-another one except in a reset.
+whether it has compacted since its last clear; Saved says so too. No
+session clears itself while a planner's own restart is on hold (below), and
+none clears another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
 #427). The owner resets the planners in the morning. A planner's own

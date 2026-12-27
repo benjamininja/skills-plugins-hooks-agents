@@ -219,7 +219,9 @@ worktree on a `state/` branch is never removed.
    the owner. The same read is made earlier too, before the run's entry
    goes into the owner's queue and before the owner's answer is relayed
    (`session-rules`, `references/parking.md`, Relayed answers).
-2. `git pull --ff-only` on the main checkout.
+2. `git pull --ff-only` on the main checkout. If that checkout is not on
+   the main branch, run `git fetch origin` there instead and say so: the
+   closeout script reads the main branch from the remote.
 3. Right after the merge and the pull, with no separate word from the
    owner, run the closeout script for that builder (below): the dry run,
    then the same line with `--apply`. Name each other branch the builder
@@ -320,7 +322,7 @@ reason. One `gh pr list --state all` call gives the merged and the open
 PRs; if `gh` fails, nothing is removed. A merged PR head that is not local is
 `unknown`, with the fetch to run (`git -C <main checkout> fetch origin
 pull/<n>/head`); run it, then the script again. The main branch is read
-from `refs/remotes/origin/HEAD`, so the pull of step 2 comes first.
+from `refs/remotes/origin/HEAD`, so the pull or the fetch of step 2 comes first.
 
 Exit codes: 0 done (or, in a dry run, would be); 1 something refused or
 unknown; 2 the run itself refused; 3 a removal or the in-use check did

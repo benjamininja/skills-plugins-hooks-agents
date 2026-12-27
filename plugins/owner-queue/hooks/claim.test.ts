@@ -1123,12 +1123,66 @@ test('#443: a text that is no start line, and a slash command, use up nothing: t
   expect(w.record('peer-1')?.kind).toBe('manager')
 })
 
-test('#443: a first prompt that prompt.submit read and found no start line still uses it up', async ($, on) => {
-  const w = world(on)
+// A prompt nobody typed uses no read up (#555): a note from another session, or
+// the notice of a background task, that is no start line leaves the next prompt
+// to be read.
+const notice = ($: Engine, text: string) =>
+  $.prompt.submit({ text, wait: false, isMeta: true, origin: { kind: 'task-notification' } } as never)
+
+test('#555: a note from another session that is no start line leaves the read, so a start line another session sends claims and moves the entries', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'closed' })
   w.ids.now = 'peer-1'
   await submitted($, FRAME('What is open today?'))
+  expect(w.record('peer-1')).toBe(undefined)
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('peer-1')?.branch).toBe(BRANCH)
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('peer-1'))
+})
+
+test('#555: a note from another session, then a start line the owner types, claims', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'closed' })
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME('What is open today?'))
+  await say($, MANAGER)
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test('#555: the notice of a background task, then a start line, claims', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'closed' })
+  w.ids.now = 'peer-1'
+  await notice($, '<task-notification>\nA task ended.\n</task-notification>')
+  expect(w.record('peer-1')).toBe(undefined)
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test('#555: two notes, then a start line, claim', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'closed' })
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME('What is open today?'))
+  await notice($, '<task-notification>\nA task ended.\n</task-notification>')
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+})
+
+test('#555: a refused start line uses the read up: a second one claims nothing', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', HOLDER)
+  w.ids.now = 'peer-1'
+  await submitted($, FRAME(MANAGER))
   await submitted($, FRAME(MANAGER))
   expect(w.record('peer-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('idle')
+  expect(w.files.get(OWN)).toBe(queue('old-1'))
 })
 
 const APP_BLOCKS =
@@ -1245,6 +1299,14 @@ test('F11: an agent role while the holder runs still takes over, whether the fir
   expect(w.record('agent-1')?.kind).toBe('manager')
   expect(w.record('old-1')?.state).toBe('ended')
   expect(w.files.get(OWN)).toBe(queue('agent-1'))
+})
+
+test('#555: an agent role whose first prompt is a note from another session that is no start line claims at that note', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'agent-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'agent-1', agent_type: 'tools-central-builder-manager' })
+  await submitted($, FRAME('What is open today?'))
+  expect(w.record('agent-1')?.kind).toBe('manager')
 })
 
 test('F11: /owner role while the holder runs still takes over', async ($, on) => {
