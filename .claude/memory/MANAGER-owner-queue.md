@@ -34,35 +34,22 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 13:27 UTC, by session 95b2bb19-2e4c-4e0d-a6db-f21310180d75, named
-**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
-for its planner's reset. No background command, no subagent and no builder of this lane runs.
-Compacts since the last clear: 0. The session stands in its state worktree.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; it carried over the planner's
-reset of 2026-12-27.
-**Checked at this save:** `state_refs.py`, and one read of each open item. Not checked: whether
-the live checks under "Reads and checks due" have been seen since.
-
-`main` stands at `bb80381` (PR #535); PR #536 merges next. The main checkout and the live clone
-stood at `f5839d4`. The Current block has 143 lines, about 8500 bytes (budget 300 / 18,000).
+2026-12-27, 13:45 UTC, by session 292a30d8-dab0-4ca2-b25a-780e0dedf16c, named
+**tools-owner-queue-manager**. **At work,** not prepared: a short save after a dispatch.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
+**Checked at this save:** both checkouts at `cd723f3`, level with `origin/main`; the builder's
+row. Not checked: whether the live checks under "Reads and checks due" have been seen since.
+CI on `cd723f3` was still running when it was last read.
 
 ### Next
 
-The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
+The order is the planner's of 2026-12-26 (#407's body). #234, #350, #185 and #344 are done and
+closed out.
 
-1. **The pull.** Look whether both checkouts hold `53ab6c7` (PR #534) and are level with
-   `origin/main`. The general manager pulls after PR #536 and sends the heads; no merge here
-   before that. It changes `parking.md` and `builder.md` of `session-rules`.
-2. **The closeout of `t344-fewer-reads`,** right after the pull ("In flight").
-3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
-   this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
-   and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
-   quotes: the dispatch script refuses a double quote.
-4. **#347** (low), right after the closeout: dispatch `t347-pane-text` with `-NoSetup`, no
-   profile, not heavy. The brief is the ticket's body, and the builder's notes are issues/347
-   issuecomment-8121415495; the prompt file names both. The start check passed on 2026-12-27
-   (open, not blocked, not held, Ready). No word of Ben is needed (#300); the merge keeps it.
-5. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in
+1. **#347** (low): wait for the builder `t347-pane-text` ("In flight"). When its PR is green: the
+   code review, `tools/reproof.py`, then Ben's word by button here, and the merge.
+2. After that merge: one line to the general manager, its pull, then the closeout.
+3. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in
    the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
@@ -77,12 +64,13 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### In flight
 
-- **`t344-fewer-reads`**, #344, tier low, merged, session 4d44503b stopped. Its worktree and
-  branch stand. After the pull: `closeout.py`, the dry run, then `--apply`, then `claude rm`.
+- **`t347-pane-text`**, #347, tier low, no profile, `-NoSetup`, session
+  76701760-e023-42cb-8d5f-efdf3961f977, base `cd723f3`, dispatched 2026-12-27 (issues/347
+  issuecomment-8121494688). Its proof goes through `grep`: read the counts, `0 fail`.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched five tickets without Ben's
-word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531) and #344 (PR #534).
-Nothing went wrong with the five.
+**Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
+#347 (at work). Nothing went wrong with the first five.
 
 ### Peers
 
