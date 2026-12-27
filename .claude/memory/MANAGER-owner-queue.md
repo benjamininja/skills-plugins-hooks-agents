@@ -34,31 +34,36 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:04 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
-**tools-owner-queue-manager**. **At work, not prepared:** Ben cleared and started it himself. No
-builder, no background command and no subagent runs. Compacts since the last clear: 0.
+2026-12-27, 15:14 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
+**tools-owner-queue-manager**. **At work, not prepared:** Ben cleared and started it himself. One
+builder runs (In flight); no background command and no subagent. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, again after that clear.
-**Checked at this save:** #226 is open, not blocked and not held, its card stands in Backlog, and
-the dry run of its dispatch is clean; both checkouts stand at `f9bda4e`. Not checked: whether the
-live checks under "Reads and checks due" have been seen.
+**Checked at this save:** the builder of #226 is in the list of running sessions; the main
+checkout stands at `36b08f7`. Not checked: whether the live checks under "Reads and checks due"
+have been seen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
 The order is #407's body. All of it is done but #226.
 
-1. **#226**, the last ticket, tier medium: Ben's go is given (issues/226
-   issuecomment-8123224470). Dispatch it once its card stands in Ready, the planner's step: name
-   `t226-how-it-works`, `-Ticket 226`, light setup, the brief is the ticket's body up to
-   `For the manager`. Then the card goes to In Progress, and the dispatch line on the ticket.
+1. **#226**, the last ticket, tier medium: dispatched (In flight). When its PR is green: the code
+   review if `code-review.md` asks for one, the re-proof with three steps of each part read against
+   the code (the ticket's Proof), then Ben's merge word by button.
    When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a lane back").
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 
+2. **The first prompt that hides a start line:** a chat whose first message is another session's
+   note gets no role, and its queue entries keep the old id (issues/426 issuecomment-8123391653).
+   It has no ticket. Ben is asked by button here whether this manager drafts one; on his yes, a
+   ticket with `tier:unset` alone, then one line to the planner. The lane then stays open for it.
+
 ### Waiting
 
-- On the planner: #226's card to Ready and its label `waits:planner` off, asked on 2026-12-27 at
-  15:03 UTC.
+- On the planner, holding nothing here: the draft of #432, asked by the general manager
+  (issues/432 issuecomment-8123499674, label `waits:planner`).
+- On Ben: the button of Next 2.
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
@@ -68,7 +73,9 @@ The order is #407's body. All of it is done but #226.
 
 ### In flight
 
-- No builder runs, no PR of the lane is open, and no closeout is owed.
+- **`t226-how-it-works`**, #226, tier medium, light setup, from `36b08f7`: session
+  8494d289-a5ce-4f00-a689-130cf6de0bae, dispatched on 2026-12-27 (issues/226
+  issuecomment-8123525902). No PR yet.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
