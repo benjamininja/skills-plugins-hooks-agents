@@ -80,7 +80,15 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   word: the hook looks past it for the word before the verb, and a literal
   git found there counts. After a literal git, a word at the verb's place
   that holds a mark is tried as each guarded verb. These readings are added
-  to the others, as the decision above says. Ben chose this smaller way
+  to the others, as the decision above says. They were narrowed after the
+  count of real calls on PR #529, so that no ordinary command is newly
+  refused: a global option's value that holds a variable and no bracket is
+  one word; a verb right after an opening bracket or backtick, and a word
+  right after a plain opening bracket, are command names; separators end
+  the search and the arguments; a plain bracket ends the arguments where it
+  closes, a substitution does not; and a full stop right after a
+  substitution of plain words is passed over, since the other readings
+  parse that case. Ben chose this smaller way
   over a list of all syntax that the reader parses (#295, 2026-12-26).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the

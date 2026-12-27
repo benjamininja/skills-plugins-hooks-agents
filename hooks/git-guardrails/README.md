@@ -111,7 +111,17 @@ this is a behavior adaptation.
   its target counts as one mark but no word: the hook looks past it for the
   word before the verb, and a literal git found there counts too. And after
   a literal git, a word at the verb's place that holds a mark is tried as
-  each guarded verb. Such a block says that the command was read as git
+  each guarded verb. These readings stay narrow, so that ordinary commands
+  are not refused: the value of a global option such as `-C` stays one word
+  when it holds a variable and no bracket, so a push into a folder named by
+  a variable is judged by that folder's branch; a verb right after an
+  opening bracket or backtick is a command's own name; a plain word right
+  after a plain opening bracket is a command of its own; the search for the
+  word before the verb stops at a command separator; the arguments end at a
+  separator outside brackets, and at the bracket that closes a plain
+  bracket around the verb, but go on past the end of a substitution; and a
+  full stop right after a substitution of plain words is passed over, as
+  the other readings judge that case. Such a block says that the command was read as git
   because of shell syntax next to a guarded verb, and asks for the plain
   command. An unknown git option of the form `--word` or `--word=value` no
   longer hides the verb, and input duplication (`<&`) is dropped like

@@ -2063,3 +2063,108 @@ PLACEHOLDER_PROSE_ON_MAIN = [
 def test_a_placeholder_in_prose_passes_with_main_checked_out(command, tool, on_main):
     result = run_hook(command, project_dir=on_main, tool=tool)
     assert result.returncode == 0, result.stderr.decode()
+
+
+# The further inputs of the second check for #295 (the planner's count at
+# 9963834): the reader of that head refused each, and a narrower one has to too.
+ODD_REFUSE_2 = [
+    "$G $(echo push) origin main",
+    "$G `echo push` origin main",
+    "$(which git) checkout .",
+    "`which git` checkout .",
+    "( $G checkout . )",
+    "( $G checkout \")\" . )",
+    "$G checkout \";\" .",
+    "echo '`'; $G checkout .",
+    "echo '`'; `which git` checkout .",
+    "$(printf git) -C $P checkout .",
+    "$G -C $P checkout .",
+    "$G $(:)checkout .",
+    "(exec $G checkout .)",
+    "$(echo $G) checkout .",
+    "( `which git` checkout . )",
+    "echo \")\"; ( $G checkout . )",
+    "f() { $G checkout . ; }",
+    "$G -c $X=1 checkout .",
+    "(command $G checkout .)",
+    "(g=git; $g checkout .)",
+    "$G $(echo reset) --hard",
+    "$G \"$(echo reset)\" --hard",
+    "$(echo git) $(echo reset) --hard",
+    "\"$(which git)\" checkout -- .",
+    "$G checkout $(echo .)",
+    "( $G checkout $(echo .) )",
+    "$G checkout -- `echo .`",
+    "bash -c \"$G checkout .\"",
+    "bash -c \"(cd x; $G checkout .)\"",
+    "$G checkout -q ';' .",
+    "$G -C \"$P\" checkout .",
+    "$G -C \"$(pwd)\" checkout .",
+    "`which git` -C $P push origin main",
+    "(cd x && $G push origin main)",
+]
+
+
+def test_the_second_odd_syntax_inputs_are_all_here():
+    assert len(ODD_REFUSE_2) == 34
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ODD_REFUSE_2)
+def test_odd_syntax_of_the_second_check_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"could not read the command" not in result.stderr
+
+
+# A push with -C and the folder in a variable, as role sessions push their
+# state: the -C folder decides, not the project folder, which is on main here.
+DASH_C_VARIABLE_PUSHES = [
+    'git -C "$P" push -q',
+    'git -C $P push -q',
+    'git -C "$P/st" push -q; echo "exit $?"',
+    'git -C "$p\\st" push -q',
+    'git -C $env:USERPROFILE\\x push -q',
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DASH_C_VARIABLE_PUSHES)
+def test_a_push_with_dash_C_in_a_variable_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# Prose with a full stop right after a closing backtick, before a guarded verb.
+DOT_AFTER_BACKTICK_PROSE_ON_MAIN = [
+    "cat > n.md <<'E'\nIt's `x`. Push it to `main`.\nE",
+    "cat > n.md <<'E'\nIt's `make`. Push to `main`, never.\nE",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_BACKTICK_PROSE_ON_MAIN)
+def test_a_full_stop_after_a_backtick_in_prose_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The same full stop where the substitution is no plain text, or where the
+# word before it could be git: still refused.
+DOT_AFTER_SUBSTITUTION_REFUSED = [
+    "$(echo git -C /tmp/ `#(`). reset --hard",
+    "`echo git -C /tmp/`. reset --hard",
+    "$G `true`. reset --hard",
+    "$G -C `echo /tmp/`. reset --hard",
+    "$G -C $(echo /tmp/). checkout .",
+    "$(cat f). reset --hard",
+    "`cat f`. checkout .",
+    "$(echo gi; echo t). reset --hard",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_SUBSTITUTION_REFUSED)
+def test_a_full_stop_after_a_substitution_that_could_be_git_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()

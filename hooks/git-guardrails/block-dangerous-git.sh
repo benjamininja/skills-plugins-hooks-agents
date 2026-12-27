@@ -731,17 +731,23 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
 #     is one mark, but no word: the word before the verb is found past it, and
 #     a literal git found past one also counts, so prose that holds a
 #     placeholder in angle brackets is not read as git;
-#  2. the arguments of that verb are split at the marks;
+#     A verb right after an opening bracket or backtick is a command name, a
+#     plain word right after a plain opening bracket is a command of its own,
+#     the search stops at a command separator, and the value of a global
+#     option that holds a variable and no bracket stays one word;
+#  2. the arguments of that verb are split at the marks. They end at a
+#     separator outside brackets, and at the bracket that closes the plain
+#     bracket the verb stands in; inside a substitution they go on;
 #  3. after a literal git, a word at the verb place that holds a mark is tried
 #     as each guarded verb.
-function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) {
+function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q) {
   s = seg
   if (seg !~ /[`(){}<>$\[\]]/) return
   gsub(/<<+/, "<", s)
   if (mask) {
     t = ""
     while (match(s, /"[^"]*"|\047[^\047]*\047/)) {
-      w = substr(s, RSTART, RLENGTH); gsub(/[ \t]/, "_", w)
+      w = substr(s, RSTART, RLENGTH); gsub(/[ \t;&|()]/, "_", w)
       t = t substr(s, 1, RSTART - 1) w; s = substr(s, RSTART + RLENGTH)
     }
     s = t s
@@ -750,28 +756,60 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, t) 
   gsub(/\\[ \t]/, "_", s)
   gsub(/[\042\047\\]/, "", s)
   raw = s
+  # the value of an option that takes one is one word when it holds a
+  # variable and no bracket, so a -C folder in a variable is kept
+  gsub(/[ \t](-C|-c|--git-dir|--work-tree|--namespace)[ \t]+(\$\{[A-Za-z_][A-Za-z0-9_]*\}|[^ \t`(){}<>\[\]])+/, " -C _", s)
+  # marks: \010 opens a substitution, \005 a plain bracket, \006 closes
+  # either, \007 is a command separator, \002 a redirection, \001 the rest
+  cnt = split(s, Q, "`"); s = Q[1]
+  for (r = 2; r <= cnt; r++) s = s (r % 2 ? " \006 " : " \010 ") Q[r]
+  gsub(/\$\(/, " \010 ", s); gsub(/\(/, " \005 ", s); gsub(/\)/, " \006 ", s)
+  gsub(/[;&|]+/, " \007 ", s)
   gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>]+/, " \002 ", s)
-  gsub(/[`(){}<>$\[\]]/, " \001 ", s)
+  gsub(/[{}<>$\[\]]/, " \001 ", s)
   gsub(/,/, " ", s)
   cnt = split(s, X, /[ \t]+/)
   for (k = 1; k <= cnt; k++) {
     v = tolower(X[k])
     if (!index(VERBS, " " v " ") || v == "") continue
-    had = 0; red = 0
+    had = 0; red = 0; far = 0
     for (j = k - 1; j >= 1; j--) {
       w = X[j]
       if (w == "") continue
       if (w == "\002") { red = 1; continue }
-      if (w == "\001") { had = 1; break }
+      # a verb right after an opening bracket or backtick is a command name
+      if ((w == "\005" || w == "\010") && !far) break
+      if (w == "\007") break
+      if (w == "\001" || w == "\005" || w == "\006" || w == "\010") { had = 1; break }
+      # full stops right after a substitution of plain words: that word ends
+      # in a full stop, so it is no git and no verb; it is passed over as an
+      # option is. Plain means no mark, no comment sign and no word naming git
+      # inside, where the readings above parse it as the shell does.
+      if (w ~ /^\.+$/ && j > 2 && X[j - 1] == "\006") {
+        for (m = j - 2; m >= 1 && X[m] !~ /^[\001\002\005\006\007\010]$/; m--)
+          if (index(X[m], "#") || index(tolower(X[m]), "git")) break
+        if (m >= 1 && X[m] == "\010") { far = 1; j = m; continue }
+      }
+      far = 1
       if (substr(w, 1, 1) == "-") continue
       if (j > 1 && index(VALOPT, " " X[j - 1] " ")) { j--; continue }
       for (r = j - 1; r >= 1 && X[r] == ""; r--) ;
-      if ((r >= 1 && X[r] == "\001") || (red && norm(w) == "git")) had = 1
+      if ((r >= 1 && (X[r] == "\001" || X[r] == "\006" || X[r] == "\010")) || (red && norm(w) == "git")) had = 1
       break
     }
     if (!had) continue
+    # the arguments end at a separator outside brackets, and at the bracket
+    # that closes a plain bracket the verb stands in; the words of a
+    # substitution belong to the outer command too
     rest = ""
-    for (r = k + 1; r <= cnt; r++) if (X[r] !~ /^[\001\002]?$/) rest = rest " " X[r]
+    c = ""; for (r = 1; r < k; r++) { if (X[r] == "\005") c = "p" c; else if (X[r] == "\010") c = "s" c; else if (X[r] == "\006") c = substr(c, 2) }
+    o = 0
+    for (r = k + 1; r <= cnt; r++) {
+      if (X[r] == "\005" || X[r] == "\010") o++
+      else if (X[r] == "\006") { if (o) o--; else if (substr(c, 1, 1) == "p") break; else c = substr(c, 2) }
+      else if (X[r] == "\007") { if (!o) break }
+      else if (X[r] !~ /^[\001\002]?$/) rest = rest " " X[r]
+    }
     emit(ODD, "git " v rest)
   }
   # Whole words here, so a value such as -C $dir stays the value of its option.
