@@ -670,6 +670,21 @@ test('#347 F1: a link form the function does not know leaves no link with a hidd
   )
 })
 
+test('#347 F1: a code mark closes only on a run of backticks of its own length', () => {
+  expect(plainLinks('see `[a](https://evil.example)``')).toBe(
+    'see `a (https://evil.example)``',
+  )
+  expect(plainLinks('see ``[a](https://evil.example)`')).toBe(
+    'see ``a (https://evil.example)`',
+  )
+  expect(plainLinks('see ``[a](https://evil.example)```')).toBe(
+    'see ``a (https://evil.example)```',
+  )
+  // Equal runs still hold their text as written, and a longer run may hold a shorter one.
+  expect(plainLinks('see ``x ` [a](b)`` end')).toBe('see ``x ` [a](b)`` end')
+  expect(plainLinks('`a` [b](c) ``d``')).toBe('`a` b (c) ``d``')
+})
+
 test('#347 F2: Change answer leaves an Answer line inside a fenced block', () => {
   const text = `## Decisions
 

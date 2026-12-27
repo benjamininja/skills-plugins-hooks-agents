@@ -698,7 +698,19 @@ export function plainLinks(text: string): string {
       let end = at
       while (source[end] === '`') end++
       const run = source.slice(at, end)
-      const close = source.indexOf(run, end)
+      // A code mark closes only on a run of exactly its own length.
+      let close = -1
+      for (let from = end; from < source.length; ) {
+        const next = source.indexOf('`', from)
+        if (next < 0) break
+        let stop = next
+        while (source[stop] === '`') stop++
+        if (stop - next === run.length) {
+          close = next
+          break
+        }
+        from = stop
+      }
       if (close >= 0) {
         masked += `${MARK}${kept.length}${MARK}`
         kept.push(source.slice(at, close + run.length))
