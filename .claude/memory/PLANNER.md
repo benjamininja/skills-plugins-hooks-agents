@@ -10,48 +10,42 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 13:45 UTC, at work.
+Last state-back: 2026-12-27, 13:55 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 13:45 UTC, by session dcaced22-a875-48c0-a8dc-74c9f4d9663c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
-which a clear keeps). **At work,** not prepared. Compacts since the last clear: 0.
-Started at 13:31 UTC by tools-docs-manager's line, after this planner had cleared itself (#426). **The `owner-queue` mod refused it the role:** the record of
-the cleared session still counted as running (issues/426 issuecomment-8121651472). Ben has the line to type in the closing message of 13:45:
-`/owner role planner state/tools-central-planner`. Not checked: whether he has typed it.
-**At the next restart** tools-docs-manager sends the line, by "A planner's own restart" in PR #538's `reset.md`: it waits two minutes after the chat is empty.
-No manager was prepared at this start, so none was reset.
-Sizes: this block 151 lines / 13,473 bytes (budget 300 / 18,000).
+2026-12-27, 13:55 UTC, by session dcaced22-a875-48c0-a8dc-74c9f4d9663c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+which a clear keeps). **Prepared,** at the 300K alarm, 20 minutes after its start. Compacts since the last clear: 0.
+**This planner clears itself as its turn ends, and tools-docs-manager (Peers) sends the start line** (#426 issuecomment-8121241937; the steps are
+in PR #538's `reset.md`). A start line that Ben typed means that it failed: say so on #426.
+**The role:** the `owner-queue` mod never gave this session the planner role (issues/426 issuecomment-8121651472). The record in the way is older than 90
+seconds now, so the next start line takes the role by itself (issuecomment-8121889727). If the hook says no again, that comment is wrong: say so there.
+Sizes: this block 144 lines / 13,079 bytes (budget 300 / 18,000).
 The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older ruling under Decided.
 
 ### Next
 
-1. **#191, the merge guard for step 5: the try on the throwaway repository.** Lines 1 and 2 came out as wanted; line 3 was refused, since the
-   sessions' token lacks Commit statuses: write (issues/191, the comment of 2026-12-27, 13:30 UTC; the five lines are in issuecomment-8120860215).
-   **When Ben marks the Action done:** set the mark `re-proof` with his login on pull request 2 of `benjamininja/builder-token-trial`, a new commit
-   by the App, the mark again, a plain `gh pr merge 2 --squash`; post the results. If it passes: the text of Green and the manager's call go into
-   the PR of 4b, and the body's point "Open, before step 5" is rewritten. If it fails: the login's right goes back to read-only, and Ben gets the
-   choice again. Then he deletes that repository. #526 (step 3) is with its builder.
-2. **PR #538** (#426, the planner's own restart, `docs/planner-self-restart`, worktree `planner-self-restart`) is at `eeac88b`: `main` at `cd723f3` is in, F1 to F7 are
-   answered, and the sender now waits two minutes (pull/538 issuecomment-8121651473). **Left, when PR #537 has merged** (the docs manager sends one line): take `main` in, change the
-   guide's lines on who clears the planners (`docs/handoff/baseball-session-dispatch.md`, the part "Saving, the clear and the reset" and the morning step), bring the PR's body up to
-   date (sizes, order), push, take `waits:planner` off. Then the general manager reads the change and asks Ben's word at that head.
+1. **#191, the merge guard for step 5: the try can go on, first thing.** Ben marked the Action for the token's right (Commit statuses: write) as done; not checked, line 3 shows it.
+   Lines 1 and 2 came out as wanted (issues/191 issuecomment-8121437304); the five lines are in issuecomment-8120860215. **Left:** set the mark `re-proof` with Ben's login on pull
+   request 2 of `benjamininja/builder-token-trial` (head `9954d19`, `BLOCKED` at 13:51 UTC), a new commit by the App (its token by `scripts/app_token.py` of the session-dispatch plugin, for
+   that one repository, in memory, revoked after), the mark again, a plain `gh pr merge 2 --squash`; post the results. If it passes: the text of Green and the manager's call go into
+   the PR of item 4, and the body's point "Open, before step 5" is rewritten. If it fails: the login's right goes back to read-only, and Ben gets the
+   choice again. Then he deletes that repository. #526 (step 3) is PR #539.
+2. **PR #538** (#426, the planner's own restart, worktree `planner-self-restart`) is complete at `a0615d7`, `waits:planner` off (pull/538 issuecomment-8121869184). The general
+   manager reads the change, re-proves and asks Ben's word.
    After the merge, **one message each** to the dynasty and dugout planners: their role files get the same two lines, and the heads of their queue files follow PR #536
    (an entry is named by its title, no `Id:` line). Then the planner's PR in dotclaude for `preferences.md`, "Ben clears the planners".
    Open: the first reset of a manager by a planner started this way, onto #426.
-3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the second count.** The first, at `9963834`, was 74 where fewer than 20 is the
-   goal (pull/529 issuecomment-8120512968), so a fresh builder narrows the reader first, by section P, last part. The way to count stands in local memory
-   (`count-scripts-for-295`): the PR's reader over all real calls, the checks repeated in Python, then the newly refused through both whole
-   hooks. Post counts only. Then two review passes and Ben's word. After its merge tell the dynasty planner.
+3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the third count.** The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary
+   command refused with the folder on `main` (pull/529 issuecomment-8121844823); the time and the 34 inputs pass. The builder's part stands at the end of section P. The way to
+   count stands in local memory (`count-scripts-for-295`). Post counts only. Then two review passes and Ben's word. After its merge tell the dynasty planner.
 4. **Rule text of the planner, step 4 of #191,** with step 3: the App's text is data, what a builder does when GitHub refuses its token, who builds a
-   workflow file, and the merge guard if it passes.
-5. **The general lane:** PR #535 (#54) is merged (`bb80381`); Ben's Action with the four links stands in the queue. Count one day's cut after #477's pull and post the number there.
-   **The owner-queue lane:** #347 (low, findings 11, 13 and 14) was being dispatched at 13:31 UTC. After its merge #226 gets its
-   body, tier and brief.
-   **The docs lane:** PR #537 (#533, the baseball guide) is in its last round and merges on Green. **#528** is briefed, with part 7, and free to dispatch
-   (issues/528 issuecomment-8121651471).
+   workflow file, and the merge guard if it passes. It takes the four README sentences of #528's part 3 along (issues/191 issuecomment-8121868596). It waits for PR #539.
+5. **The general lane:** PR #539 (#526) is open, before its two reviews. Count one day's cut after #477's pull and post the number there.
+   **The owner-queue lane:** #347 (low) builds on; its park is ruled, way (a) (issues/347 issuecomment-8121712917). After its merge #226 gets its body, tier and brief.
+   **The docs lane:** PR #537 is merged (`50f26a4`) and #533 closed out. **#528** is free to dispatch without part 3 (issues/528 issuecomment-8121869201).
 6. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last)
    and the morning after it (start line 12:17 UTC, two resets by 12:18, the brief to Ben only 12:43): how long, who was asked twice, what was lost, and whether `references/day.md` takes Ben's softer form (merges in
    hand go on). **#472, the map:** left are which sessions have to be open, and whether a full machine slows the work, or closing it, since
@@ -81,9 +75,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 ### Waiting
 
-- **On Ben:** the `/owner role` line in this chat (Saved). A queue Action, "One right is missing on the token this machine uses: Commit statuses",
-  read in the file at 13:32 UTC; the general manager was asked to put dcaced22-a875-48c0-a8dc-74c9f4d9663c in its `Session:` line. The four links of #54 stand in the queue.
-- **On the docs manager:** one line when PR #537 has merged.
+- **On Ben:** nothing from this planner. The merge word for PR #538 is asked by the general manager. The token Action is ticked and still in the queue file; the general manager takes it out.
 - **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; #526.
 - **Running in the background of this chat:** nothing. No subagent.
 
@@ -161,7 +153,8 @@ State PR #441 is merged (`500a008`, 2026-12-24). One line per topic; the reasons
 - 2026-12-27, the planner: #527 needs no script, a pipe into `grep` does it; #528 is low, after #54, and the README's credit table loses its pin
   column; the proof of #53 and #54 is the touched tests alone (issues/53 issuecomment-8120189030).
 - 2026-12-26, evening: #53 and #54 are low, #525 is folded into #54, #226 is blocked by #185, #344 and #347 (issues/487 issuecomment-8100153419).
-- 2026-12-27, the planner: #528 takes three more rows, and PR #538 changes the guide's lines after PR #537 (issues/528 issuecomment-8121651471).
+- 2026-12-27, the planner: #528 takes three more rows and loses part 3 (issues/528 issuecomment-8121869201); #347's test entry becomes really empty (issues/347
+  issuecomment-8121712917); PR #529 goes back once more (pull/529 issuecomment-8121844823).
 
 ## Reference
 
