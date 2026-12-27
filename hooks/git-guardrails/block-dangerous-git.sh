@@ -78,9 +78,12 @@ PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([
 # A value for a global option: "quoted", 'quoted', or a bare word.
 VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
 # git's global options that can sit between `git` and the subcommand.
-# Any other `--word` or `--word=value` counts too (#295), so an option the
-# hook does not know never hides the subcommand.
-GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path|--[[:alnum:]][[:alnum:]-]*(=${VAL})?)"
+GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path)"
+# The same, with any other `--word` or `--word=value` (#295), so an option the
+# hook does not know never hides the subcommand. Used only right after the git
+# that starts a reading: a guarded flag after a later word that ends in git
+# is never taken for an option of git's own.
+GLOBAL_OPT_ANY="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path|--[[:alnum:]][[:alnum:]-]*(=${VAL})?)"
 
 # Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
 ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
@@ -733,6 +736,8 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
 #     placeholder in angle brackets is not read as git;
 #     A verb right after an opening bracket or backtick is a command name, a
 #     plain word right after a plain opening bracket is a command of its own,
+#     a curly bracket that stands alone where a command starts is a block,
+#     as a round one is,
 #     the search stops at a command separator, and the value of a global
 #     option that holds a variable and no bracket stays one word;
 #  2. the arguments of that verb are split at the marks. They end at a
@@ -740,7 +745,7 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
 #     bracket the verb stands in; inside a substitution they go on;
 #  3. after a literal git, a word at the verb place that holds a mark is tried
 #     as each guarded verb.
-function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q) {
+function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q, pp, qq, dd, ok) {
   s = seg
   if (seg !~ /[`(){}<>$\[\]]/) return
   gsub(/<<+/, "<", s)
@@ -759,16 +764,50 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
   # the value of an option that takes one is one word when it holds a
   # variable and no bracket, so a -C folder in a variable is kept
   gsub(/[ \t](-C|-c|--git-dir|--work-tree|--namespace)[ \t]+(\$\{[A-Za-z_][A-Za-z0-9_]*\}|[^ \t`(){}<>\[\]])+/, " -C _", s)
+  # full stops that touch a closing bracket or backtick and end the word
+  # become \003, so they are told from a full stop that is a word of its own
+  t = ""
+  while (match(s, /[)`]\.+/)) {
+    r = substr(s, RSTART + RLENGTH, 1)
+    t = t substr(s, 1, RSTART) ((r == "" || r == " " || r == "\t") ? "\003" : substr(s, RSTART + 1, RLENGTH - 1))
+    s = substr(s, RSTART + RLENGTH)
+  }
+  s = t s
   # marks: \010 opens a substitution, \005 a plain bracket, \006 closes
   # either, \007 is a command separator, \002 a redirection, \001 the rest
   cnt = split(s, Q, "`"); s = Q[1]
   for (r = 2; r <= cnt; r++) s = s (r % 2 ? " \006 " : " \010 ") Q[r]
   gsub(/\$\(/, " \010 ", s); gsub(/\(/, " \005 ", s); gsub(/\)/, " \006 ", s)
   gsub(/[;&|]+/, " \007 ", s)
+  # a curly bracket that stands alone (\013, \014 for now) may open or close
+  # a block; one that touches a word or follows a dollar sign stays odd
+  s = " " s " "
+  while (match(s, /[ \t]\{[ \t]/)) s = substr(s, 1, RSTART) "\013" substr(s, RSTART + 2)
+  while (match(s, /[ \t]\}[ \t]/)) s = substr(s, 1, RSTART) "\014" substr(s, RSTART + 2)
   gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>]+/, " \002 ", s)
   gsub(/[{}<>$\[\]]/, " \001 ", s)
   gsub(/,/, " ", s)
   cnt = split(s, X, /[ \t]+/)
+  # A block only where a command starts: an opening one at the start, after
+  # a separator, after an opening bracket, or after the round bracket that
+  # closes a plain one (a condition); a closing one after a separator. In any
+  # other place it is a word of a command, and odd syntax.
+  for (k = 1; k <= cnt; k++) {
+    if (X[k] != "\013" && X[k] != "\014") continue
+    for (pp = k - 1; pp >= 1 && X[pp] == ""; pp--) ;
+    qq = (pp < 1) ? "" : X[pp]
+    if (X[k] == "\014") { X[k] = (qq == "\007") ? "\006" : "\001"; continue }
+    ok = (pp < 1 || qq == "\007" || qq == "\005" || qq == "\010")
+    if (qq == "\006") {
+      dd = 0
+      for (m = pp; m >= 1; m--) {
+        if (X[m] == "\006") dd++
+        else if (X[m] == "\005" || X[m] == "\010") { if (--dd == 0) break }
+      }
+      ok = (m >= 1 && X[m] == "\005")
+    }
+    X[k] = ok ? "\005" : "\001"
+  }
   for (k = 1; k <= cnt; k++) {
     v = tolower(X[k])
     if (!index(VERBS, " " v " ") || v == "") continue
@@ -781,13 +820,14 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
       if ((w == "\005" || w == "\010") && !far) break
       if (w == "\007") break
       if (w == "\001" || w == "\005" || w == "\006" || w == "\010") { had = 1; break }
-      # full stops right after a substitution of plain words: that word ends
-      # in a full stop, so it is no git and no verb; it is passed over as an
-      # option is. Plain means no mark, no comment sign and no word naming git
-      # inside, where the readings above parse it as the shell does.
-      if (w ~ /^\.+$/ && j > 2 && X[j - 1] == "\006") {
+      # full stops that touch the end of a substitution of plain words: that
+      # word ends in a full stop, so it is no git and no verb; it is passed
+      # over as an option is. Plain means no mark and no comment sign inside.
+      # The readings above parse such a substitution as the shell does, and
+      # try it as git right before a guarded verb or a dash word.
+      if (w == "\003" && j > 2 && X[j - 1] == "\006") {
         for (m = j - 2; m >= 1 && X[m] !~ /^[\001\002\005\006\007\010]$/; m--)
-          if (index(X[m], "#") || index(tolower(X[m]), "git")) break
+          if (index(X[m], "#")) break
         if (m >= 1 && X[m] == "\010") { far = 1; j = m; continue }
       }
       far = 1
@@ -808,6 +848,7 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
       if (X[r] == "\005" || X[r] == "\010") o++
       else if (X[r] == "\006") { if (o) o--; else if (substr(c, 1, 1) == "p") break; else c = substr(c, 2) }
       else if (X[r] == "\007") { if (!o) break }
+      else if (X[r] == "\003") rest = rest " ."
       else if (X[r] !~ /^[\001\002]?$/) rest = rest " " X[r]
     }
     emit(ODD, "git " v rest)
@@ -995,7 +1036,8 @@ if [[ -n "$ANY_GIT" ]]; then
     | sed -E -e "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/" -e 't q' -e 'z' \
       -e ':q' -e 's/^"(.*)"$/\1/' -e "s/^'(.*)'\$/\1/")
   PRE_OUT=$(printf '%s\n' "${TEXTS[@]}" \
-    | sed -E -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
+    | sed -E -e "s/^([[:space:]]*)git(\.exe)?(${GLOBAL_OPT_ANY})+[[:space:]]+/\1git /" \
+      -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
       -e 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
   mapfile -t CDIRS <<< "$CDIR_OUT"
   mapfile -t PRES <<< "$PRE_OUT"

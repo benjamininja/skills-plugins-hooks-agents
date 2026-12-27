@@ -116,16 +116,21 @@ this is a behavior adaptation.
   when it holds a variable and no bracket, so a push into a folder named by
   a variable is judged by that folder's branch; a verb right after an
   opening bracket or backtick is a command's own name; a plain word right
-  after a plain opening bracket is a command of its own; the search for the
+  after a plain opening bracket is a command of its own; a curly bracket
+  that stands alone, with blanks around it, where a command starts, opens
+  or closes a block as a round bracket does, while one that touches a word,
+  follows a `$` or stands among a command's arguments stays odd syntax; the search for the
   word before the verb stops at a command separator; the arguments end at a
   separator outside brackets, and at the bracket that closes a plain
   bracket around the verb, but go on past the end of a substitution; and a
-  full stop right after a substitution of plain words is passed over, as
-  the other readings judge that case. Such a block says that the command was read as git
+  full stop that touches the end of a substitution of plain words is passed
+  over, as the other readings judge that case (a full stop that stands as
+  a word of its own is not). Such a block says that the command was read as git
   because of shell syntax next to a guarded verb, and asks for the plain
-  command. An unknown git option of the form `--word` or `--word=value` no
-  longer hides the verb, and input duplication (`<&`) is dropped like
-  output duplication.
+  command. An unknown git option of the form `--word` or `--word=value`
+  right after git no longer hides the verb; a long flag after a later word
+  that ends in git stays a flag of the subcommand. Input duplication (`<&`)
+  is dropped like output duplication.
 - **Prose in a here-document can be refused.** The hook does not know that
   a here-document's lines are text, so a line of prose that names a guarded
   verb next to one of the marks can be read as a command. A placeholder in

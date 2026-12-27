@@ -2168,3 +2168,141 @@ DOT_AFTER_SUBSTITUTION_REFUSED = [
 def test_a_full_stop_after_a_substitution_that_could_be_git_blocks(command, tool, on_feature):
     result = run_hook(command, project_dir=on_feature, tool=tool)
     assert result.returncode == 2, result.stderr.decode()
+
+
+# A push of a folder on a feature branch, with -C, inside a plain block in
+# curly brackets, while the project folder is on main: {W} is that folder,
+# written out in full or relative to the project folder.
+BLOCK_PUSHES = [
+    ("PowerShell", "git add x; if ($?) {{ git -C {W} push -q }}"),
+    ("PowerShell", "git add x; if ($?) {{ git -C {W} push -q; git -C {W} log --oneline -1 }}"),
+    ("PowerShell", 'if ($?) {{ git -C "{W}" push -q }}'),
+    ("PowerShell", "git -C {W} commit -q -m x; if ($?) {{ git -C {W} push }}"),
+    ("Bash", "{{ git -C {W} push -q; }}"),
+]
+
+
+@pytest.mark.parametrize("relative", [False, True], ids=["full", "relative"])
+@pytest.mark.parametrize("tool,command", BLOCK_PUSHES)
+def test_a_push_with_dash_C_in_a_curly_block_passes_with_main_checked_out(tool, command, relative, on_main, worktree_on_feature):
+    where = f"../{worktree_on_feature.name}" if relative else worktree_on_feature.as_posix()
+    result = run_hook(command.format(W=where), project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# Beside it, refused: a block whose command could be git, a bare push from a
+# block in a project folder on main, a push that names main, and curly
+# brackets that touch a word or follow a dollar sign.
+BLOCK_REFUSED = [
+    ("Bash", "{{ $G checkout . ; }}", "feature"),
+    ("PowerShell", "if ($?) {{ & $G checkout . }}", "feature"),
+    ("PowerShell", "if ($?) {{ git checkout . }}", "feature"),
+    ("Bash", "{{ git push -q; }}", "main"),
+    ("PowerShell", "if ($?) {{ git -C {W} push origin main }}", "main"),
+    ("Bash", "${{G}} checkout .", "feature"),
+    ("Bash", "$G {{checkout,.}}", "feature"),
+]
+
+
+@pytest.mark.parametrize("tool,command,project", BLOCK_REFUSED)
+def test_a_curly_block_that_could_hide_git_blocks(tool, command, project, on_main, on_feature, worktree_on_feature):
+    folder = on_main if project == "main" else on_feature
+    result = run_hook(command.format(W=worktree_on_feature.as_posix()), project_dir=folder, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# A full stop right after a backtick that quotes a git command, in prose.
+DOT_AFTER_GIT_IN_BACKTICKS_PROSE_ON_MAIN = [
+    "cat > n.md <<'E'\nIt's `git fetch`. Push it to `main`.\nE",
+    "cat > n.md <<'E'\nIt's `git status`. Push to `main`, never.\nE",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_GIT_IN_BACKTICKS_PROSE_ON_MAIN)
+def test_a_full_stop_after_a_quoted_git_command_in_prose_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The same full stop, where the substitution prints git and its options.
+DOT_AFTER_GIT_SUBSTITUTION_REFUSED = [
+    "`echo git -C /tmp/`. --no-pager reset --hard",
+    "$(echo git -C /tmp/). checkout .",
+    "$(echo git --namespace=x). clean -fd",
+    "`printf 'git -C /tmp/'`. restore .",
+    # a full stop that is a word of its own: the value of the option printed
+    "$(echo git -C) . reset --hard",
+    "$(echo git -C) . checkout .",
+    "$(echo git --work-tree) . clean -fd",
+    "$(echo git -C) .. reset --hard",
+    "$(printf 'git -C') . restore .",
+    "`echo git -C` . reset --hard",
+]
+
+
+# A word that ends in git, then a long guarded flag: the flag is no option of
+# git's own, so it stays.
+GIT_SUFFIX_THEN_GUARDED_FLAG = [
+    "git clean -d -e .git --force -q",
+    "git reset :/git --hard -q",
+    "git restore --staged -s :/git --worktree .",
+    "git clean -d -e git --force -q",
+    "git reset /usr/bin/git --hard -q",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", GIT_SUFFIX_THEN_GUARDED_FLAG)
+def test_a_guarded_flag_after_a_word_ending_in_git_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# A lone curly bracket that is no block: an argument, or an option's value.
+CURLY_AS_A_WORD_REFUSED = [
+    "( $(echo git) 2>/dev/null clean -e } -fdx )",
+    "{ $(echo git) 2>/dev/null clean -e } -fdx; }",
+    "( $(echo git) 2>/dev/null push -o } origin main )",
+    "( $(echo git) 2>/dev/null reset -q } --hard )",
+    "$G -C { reset --hard",
+    "$G -C { checkout .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", CURLY_AS_A_WORD_REFUSED)
+def test_a_curly_bracket_that_is_a_word_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# git's own global flags of two dashes, after a word before git.
+PREFIXED_GLOBAL_FLAGS_REFUSED = [
+    "env X=1 git --no-advice reset --hard",
+    "X=1 git --glob-pathspecs checkout .",
+    "command git --noglob-pathspecs clean -fd",
+    "nice git --icase-pathspecs restore .",
+    "time git --no-lazy-fetch reset --hard",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", PREFIXED_GLOBAL_FLAGS_REFUSED)
+def test_a_global_flag_after_a_prefix_word_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ["git branch -d old-git --force other", "git branch -d git --force other"])
+def test_a_force_flag_after_a_branch_ending_in_git_is_checked(command, tool, repo_with_branch):
+    result = run_hook(command, project_dir=repo_with_branch, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_GIT_SUBSTITUTION_REFUSED)
+def test_a_full_stop_after_a_substitution_that_prints_git_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()

@@ -84,16 +84,21 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   count of real calls on PR #529, so that no ordinary command is newly
   refused: a global option's value that holds a variable and no bracket is
   one word; a verb right after an opening bracket or backtick, and a word
-  right after a plain opening bracket, are command names; separators end
+  right after a plain opening bracket, are command names; a curly bracket
+  that stands alone where a command starts is a block, as a round one is,
+  and one that touches a word, follows a dollar sign or stands among a
+  command's arguments stays odd syntax; separators end
   the search and the arguments; a plain bracket ends the arguments where it
-  closes, a substitution does not; and a full stop right after a
-  substitution of plain words is passed over, since the other readings
+  closes, a substitution does not; and a full stop that touches the end of
+  a substitution of plain words is passed over, since the other readings
   parse that case. Ben chose this smaller way
   over a list of all syntax that the reader parses (#295, 2026-12-26).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
   marks; a git name kept in a variable and run in a later call. A git
-  option of the form `--word` or `--word=value` no longer hides the verb.
+  option of the form `--word` or `--word=value` right after git no longer
+  hides the verb; it is read so only there, never after a later word that
+  ends in git.
   A git global option of one dash that the hook does not know still can
   (#200).
 - The cost: a line of prose in a here-document that names a guarded verb
