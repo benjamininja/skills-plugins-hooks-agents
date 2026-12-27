@@ -34,11 +34,10 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:00 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
-**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
-for its planner's reset. No builder, no background command and no subagent runs. Compacts since
-the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
+2026-12-27, 15:04 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
+**tools-owner-queue-manager**. **At work, not prepared:** Ben cleared and started it himself. No
+builder, no background command and no subagent runs. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, again after that clear.
 **Checked at this save:** #226 is open, not blocked and not held, its card stands in Backlog, and
 the dry run of its dispatch is clean; both checkouts stand at `f9bda4e`. Not checked: whether the
 live checks under "Reads and checks due" have been seen.
@@ -58,7 +57,8 @@ The order is #407's body. All of it is done but #226.
 
 ### Waiting
 
-- On the planner: #226's card to Ready, asked on 2026-12-27.
+- On the planner: #226's card to Ready and its label `waits:planner` off, asked on 2026-12-27 at
+  15:03 UTC.
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
