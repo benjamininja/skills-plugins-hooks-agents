@@ -34,12 +34,11 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:33 UTC, by session 292a30d8-dab0-4ca2-b25a-780e0dedf16c, named
-**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
-for its planner's reset. No background command and no subagent runs; one builder does ("In
-flight"). Compacts since the last clear: 0. The session stands in its state worktree.
+2026-12-27, 14:39 UTC, by session 56a58fa7-1bc5-4c91-abf7-8993396b50da, named
+**tools-owner-queue-manager**. At work, not prepared. Compacts since the last clear: 0. The
+session stands in its state worktree.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
-**Checked at this save:** `main` at `83dfc38` with its tests green, PR #541's head and state, the
+**Checked at this save:** `main` at `aa92fa6` (its tests still ran), PR #541's head and state, the
 builder's row. Not checked: whether the live checks under "Reads and checks due" have been seen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
@@ -48,16 +47,11 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 The order is the planner's of 2026-12-26 (#407's body). #234, #350, #185 and #344 are done and
 closed out.
 
-1. **PR #541 (#347):** read its newest comment and head. The review round is over (pull/541
-   issuecomment-8122692606): F2 is closed, F1 is upheld for one case, runs of backticks of
-   unequal length around a link. At the new head:
-   - check that case yourself, with no new reviewer: `plainLinks` of `parse.ts` in both
-     directions, and that nothing else changed since `cf0f29e`;
-   - `tools/reproof.py 541 <head>` from the live clone, CI and `CLEAN` in one read, and the
-     hygiene hook; post them on the PR;
-   - ask Ben for the merge word by button here, at that head. Say what he sees: a link is drawn
-     with its address, an indented bullet stays text, a copy holds no hidden characters. Not
-     seen live: how the app draws such a link.
+1. **PR #541 (#347)** at `9dcc6a1`: F1's last case is closed (this manager ran it), the hygiene
+   hook passes and `tools/reproof.py` is `GREEN` on `main` at `aa92fa6`. Left: `pytest (windows)`
+   and `CLEAN` in one read, the proof as a comment on the PR, then Ben's merge word by button
+   here, at that head. Say what he sees: a link is drawn with its address, an indented bullet
+   stays text, a copy holds no hidden characters. Not seen live: how the app draws such a link.
 2. **The merge:** wait until the tests on `main`'s newest commit are green, one line to the other
    two managers before it and after it. Then the general manager's pull, the closeout of
    `t347-pane-text`, and `claude rm`.
@@ -81,9 +75,8 @@ closed out.
 ### In flight
 
 - **`t347-pane-text`**, #347, tier low, no profile, `-NoSetup`, session
-  76701760-e023-42cb-8d5f-efdf3961f977, at work on F1's last case since this save. Its PR #541
-  stood at `cf0f29e`, `CLEAN` and green, re-proof `GREEN`; it waits for the new head. Its turn
-  cap is 30: if it has stopped short, a fresh one goes on with the same `-Name` ("Reference").
+  76701760-e023-42cb-8d5f-efdf3961f977. Its PR #541 stands at `9dcc6a1`, F1's last case fixed;
+  it waits for the merge.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
