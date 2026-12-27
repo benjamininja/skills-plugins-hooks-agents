@@ -32,19 +32,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 13:54 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
+2026-12-27, 14:00 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
 start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-No subagent and no background run is left.
+One subagent is at work: the reviewer of PR #542 (Next 1).
 
 ### Next
 
-1. **#528** (low): the builder `t528-readme-fixes` works parts 1, 2, 5 and 7 (In flight). At its green
-   report: the document review (`code-review.md`), the re-proof, then **Ben's word by button at that
-   head**, since it changes `README.md`, `plugins/`, `hooks/` and `vendor-skills.json`. After the merge:
-   one line to the general manager for the pull, the closeout, and the baseball guide read against the
-   changes once. Part 3 is the planner's, after #526 (issues/528 issuecomment-8121869201).
+1. **#528** (low): PR #542 is open and green by its builder at `e6d8bb1`. The code review (full, low,
+   one pass) runs since 2026-12-27; look for its report before it is started again. This manager's own
+   read found every row true and nothing else changed. Then: post the review and the re-proof on the PR,
+   and ask **Ben's word by button at that head**, since it changes `README.md`, `plugins/`, `hooks/` and
+   `vendor-skills.json`. After the merge: one line to the general manager for the pull, and the closeout.
+   The builder reported to the general manager by mistake: say so in the next message to it.
+   Part 3 is the planner's, after #526 (issues/528 issuecomment-8121869201).
 2. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
    issues/426 issuecomment-8121241937). How it went on 2026-12-27, and how an empty chat shows:
    issues/426 issuecomment-8121515178. At the fourth restart, 13:53 UTC, Ben typed the start line
