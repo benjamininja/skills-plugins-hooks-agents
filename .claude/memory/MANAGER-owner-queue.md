@@ -34,13 +34,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:17 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
-**tools-owner-queue-manager**. **At work, not prepared:** Ben cleared and started it himself. One
-builder runs (In flight); no background command and no subagent. Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, again after that clear.
-**Checked at this save:** the builder of #226 is in the list of running sessions; the main
-checkout stands at `36b08f7`. Not checked: whether the live checks under "Reads and checks due"
-have been seen.
+2026-12-27, 15:19 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
+**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
+for its reset. One builder runs on (In flight), a session of its own that a clear does not stop;
+no background command and no subagent. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27.
+**Checked at this save:** #226 is open and its builder at work, its plan posted, no PR yet; #555
+is open with `tier:unset`; `main` and both checkouts stand at `36b08f7`, its tests green. Not
+checked: whether the live checks under "Reads and checks due" have been seen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -49,7 +50,9 @@ The order is #407's body. All of it is done but #226.
 
 1. **#226**, the last ticket, tier medium: dispatched (In flight). When its PR is green: the code
    review if `code-review.md` asks for one, the re-proof with three steps of each part read against
-   the code (the ticket's Proof), then Ben's merge word by button.
+   the code (the ticket's Proof), then Ben's merge word by button. Among those steps: part 4's
+   answer on two clears. The plan says that `session.end` writes a `cleared` record for the middle
+   id; read whether that holds for a chat that never got a role (#555).
    When it closes, #407 can close and the lane ends (`lanes.md`, "Folding a lane back").
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
@@ -61,21 +64,22 @@ The order is #407's body. All of it is done but #226.
 
 ### Waiting
 
-- On the planner, holding nothing here: the draft of #432, asked by the general manager
-  (issues/432 issuecomment-8123499674, label `waits:planner`).
 - On the planner: tier, milestone, lane and place of #555 (Next 2).
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
   work, and after every role session has answered. Ben was told to wait for that word. No entry
   of this session is in the queue.
-- No merge here before `main` is green on its newest commit.
+- No merge here before `main` is green on its newest commit. The docs manager said on 2026-12-27
+  that it merges PR #553 now: read `main` again, and its line after the merge.
 
 ### In flight
 
 - **`t226-how-it-works`**, #226, tier medium, light setup, from `36b08f7`: session
   8494d289-a5ce-4f00-a689-130cf6de0bae, dispatched on 2026-12-27 (issues/226
-  issuecomment-8123525902). No PR yet.
+  issuecomment-8123525902), plan in issuecomment-8123556900. No PR yet. It messages this chat at
+  its end; a message that came around the clear may be lost, so look at the ticket and
+  `gh pr list` first.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
