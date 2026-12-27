@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 13:55 UTC, before a clear.
+Last state-back: 2026-12-27, 13:50 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 13:55 UTC, by session dcaced22-a875-48c0-a8dc-74c9f4d9663c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+2026-12-27, 13:50 UTC, by session dcaced22-a875-48c0-a8dc-74c9f4d9663c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
 which a clear keeps). **Prepared,** at the 300K alarm, 20 minutes after its start. Compacts since the last clear: 0.
 **This planner clears itself as its turn ends, and tools-docs-manager (Peers) sends the start line** (#426 issuecomment-8121241937; the steps are
 in PR #538's `reset.md`). A start line that Ben typed means that it failed: say so on #426.
