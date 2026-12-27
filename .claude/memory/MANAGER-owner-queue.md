@@ -42,16 +42,17 @@ runs. Compacts since the last clear: 0. The session stands in its state worktree
 the skill's `SKILL.md` was read this morning.
 **Not checked:** whether the live checks under "Reads and checks due" have been seen since.
 
-`main` and the main checkout stand at `e534323` (PR #522); its tests are green.
+`main`, the main checkout and the live clone stand at `e35ed8a` (PR #530); its tests still ran
+when last read.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** (low: names only, no entry ids) is built and pushed at `585e6e3`; the security review
-   and the PR are left, and a fresh builder does both ("In flight"). After its green report: the
-   re-proof, the code review, Ben's merge word. If its review agent is refused again, that goes
-   back to Ben.
+1. **#185** (low: names only, no entry ids): **PR #531 is Green at `585e6e3`,** re-proved and
+   reviewed, no blocking finding (pull/531 issuecomment-8120731686). It waits for Ben's merge
+   word ("Waiting"), then for the general manager's new heads and green tests on `main`'s newest
+   commit.
 2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
    closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
    setting to paste. Ben chooses the names; #185's body has the form.
@@ -60,15 +61,18 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
    quotes: the dispatch script refuses a double quote.
 4. **#344,** which takes part 4 of #528 with it (four sentences of the mod's README), then
-   **#347:** both in Backlog; the planner updates each body at its turn. What
+   **#347:** both in Backlog; the planner updates each body at its turn. #344 may also take F1 to F3 of PR
+   #531's review (issues/344 issuecomment-8120732171). What
    still holds in the code: issues/350 issuecomment-8099122835. Ask when #185 has merged.
 5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
-- Nothing on Ben. His answer on #185's security review is recorded (issues/185
-  issuecomment-8120563337); the general manager was asked to remove the entry.
+- On Ben: the merge word for PR #531 at `585e6e3`, asked in this chat on 2026-12-27 and sent
+  to the general manager as a Decision, "Merge PR #531, short project names in the queue
+  pane?", `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. One answer closes both.
+- On the general manager: the new heads after PR #530 (`e35ed8a`). No merge here before them.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
@@ -76,7 +80,7 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 - **`t185-queue-names`**, #185, tier low, no profile, the third builder on that branch, from
   `585e6e3`, dispatched 2026-12-27: session abe29a75-4334-43dd-84c0-a873c314ab1e (short id
   abe29a75), branch `worktree-t185-queue-names`. The earlier two (3c67a1cc, 4604775b) have
-  ended: `claude rm` for all three at the closeout. The manager's plugin test at `585e6e3`: 389
+  ended, and the third has reported and is idle: `claude rm` for all three at the closeout. The manager's plugin test at `585e6e3`: 389
   of 389. **Ben let this manager run the plugin test and send the failing lines, for #185
   only:** a clean export of the pushed branch, then the output without its `(pass)` lines.
 
