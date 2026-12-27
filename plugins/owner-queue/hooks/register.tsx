@@ -83,7 +83,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.23.0'
+const VERSION = '0.23.1'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -1949,7 +1949,7 @@ async function pickup(
       const spot = sentOne?.place ?? ''
       const header = (sentOne === undefined ? undefined : headerOf(sentOne)) ?? spot
       // The owner's words hold no agent-written text: the place, the queue's
-      // folder name and the entry's Id when it has the CLI's form (F1 of #372).
+      // name (the one set for it, else its folder's) and the entry's Id when it has the CLI's form (F1 of #372).
       const id = item.fields
         .find(field => field.label.toLowerCase() === 'id')
         ?.value.trim()
@@ -2941,7 +2941,8 @@ async function submitOnce($: EngineInterface): Promise<void> {
 
 /**
  * The draft file of each entry being written in the owner's text editor, by
- * item id. The files are in the mod's own folder, outside any repository.
+ * item id. The files are in the mod's own `drafts` folder, in the plugin's
+ * folder inside the live clone, and gitignored.
  */
 const editing = new Map<string, string>()
 
@@ -3846,11 +3847,13 @@ export const register: Register = (on, settings) => {
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
     // A fault here must not reach the hook's catch, which would run the call again.
-    if (e.tool === 'AskUserQuestion' && e.agentId === undefined)
+    // Only a final answer may have just been staged; the timer reads for every other call.
+    if (e.tool === 'AskUserQuestion' && e.agentId === undefined) {
       await settle($, e.questions as Asked[], ran).catch(() =>
         $.ui.toast('Bring to chat: the final answer could not be read; nothing was staged'),
       )
-    void refresh($)
+      void refresh($)
+    }
 
     return ran
   }).catch(($, e, next) => next(e))

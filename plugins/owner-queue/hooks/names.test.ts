@@ -29,7 +29,14 @@ const PANE = {
 const options = (found: { props: Record<string, unknown> } | undefined) =>
   (found?.props.options ?? []) as { value: string; label?: string }[]
 
-function world(on: On, files: Map<string, string>, mine = MINE, store = new Map<string, unknown>()) {
+function world(
+  on: On,
+  files: Map<string, string>,
+  mine = MINE,
+  store = new Map<string, unknown>(),
+  records = new Map<string, string>(),
+  locked = '',
+) {
   const toasts: string[] = []
   const sent: string[] = []
   on('store.get', ($$, e) => ({ value: store.get(e.key) }))
@@ -46,19 +53,47 @@ function world(on: On, files: Map<string, string>, mine = MINE, store = new Map<
   on('store.keys', () => ({ value: [...store.keys()] }))
   on('clock.now', () => ({ value: Date.UTC(2026, 11, 26, 12, 0, 0) }))
   on('env.get', () => ({ value: 'C:/home' }))
+  // A session record by its file name, in the mod's own `sessions` folder.
+  const recordOf = (path: string) => {
+    const at = path.lastIndexOf('/sessions/')
+
+    return at < 0 ? undefined : path.slice(at + 10)
+  }
+  on('fs.list', ($$, e) => {
+    if (!e.path.replaceAll('\\', '/').endsWith('/sessions') || records.size === 0) throw new Error('ENOENT')
+
+    return {
+      value: [...records.keys()].map(name => ({ name, kind: 'file' as const, size: 1, mtimeMs: 0, isLink: false })),
+    }
+  })
   on('fs.read', ($$, e) => {
     if (e.path.endsWith('.git')) throw new Error('a folder')
-    const text = files.get(e.path.replaceAll('\\', '/'))
+    const path = e.path.replaceAll('\\', '/')
+    const record = recordOf(path)
+    const text = record === undefined ? files.get(path) : records.get(record)
     if (text === undefined) throw new Error('missing')
 
     return { value: text }
   })
   on('fs.write', ($$, e) => {
-    files.set(e.path.replaceAll('\\', '/'), e.text)
+    const path = e.path.replaceAll('\\', '/')
+    if (path === locked) throw new Error('EBUSY')
+    const record = recordOf(path)
+    if (record === undefined) files.set(path, e.text)
+    else records.set(record, e.text)
 
     return { value: undefined }
   })
-  on('fs.exists', ($$, e) => ({ value: files.has(e.path.replaceAll('\\', '/')) }))
+  on('fs.exists', ($$, e) => {
+    const path = e.path.replaceAll('\\', '/')
+
+    return { value: files.has(path) || (path.endsWith('/sessions') && records.size > 0) }
+  })
+  on('session.receive', ($$, e) => ({ text: e.text }))
+  on('turn.start', ($$, e) => ({ turnId: e.turnId }))
+  on('turn.complete', () => ({ text: '' }))
+  on('classic.SessionStart', () => ({}))
+  on('prompt.compose', () => ({ sections: [] }))
   on('process.run', () => ({
     value: {
       exitCode: 0,
@@ -195,6 +230,57 @@ test(
     const { additionalContext: context = [] } = await $.classic.UserPromptSubmit({ prompt: sent[0] })
     expect(context.join('\n')).toContain('of the queue main.')
     await ui.unmount()
+  },
+)
+
+test(
+  'the link to a queue file in the pane carries the set name',
+  { options: { queues: [`dff = ${DYN}`] } },
+  async ($, on) => {
+    world(on, THREE())
+    await $.command.run({ command: 'owner', args: '' })
+    const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+    expect(await ui.find({ text: /Open the dff queue file/ })).toBeDefined()
+    await ui.unmount()
+  },
+)
+
+test(
+  'the step text of a take-over that stopped carries the set name',
+  { options: { queues: [`dff = ${DYN}`] } },
+  async ($, on) => {
+    const records = new Map<string, string>()
+    const files = new Map([
+      [MINE, FILE('Own thing')],
+      [DYN, `${FILE('Their thing')}- Session: old-1 (manager)\n`],
+    ])
+    const base = world(on, files, MINE, new Map(), records, DYN)
+    records.set(
+      'old-1.json',
+      JSON.stringify({
+        id: 'old-1',
+        role: 'manager',
+        kind: 'manager',
+        project: MINE,
+        branch: 'state/tools-central-builder-manager',
+        name: 'old-1',
+        state: 'idle',
+        turnStart: 0,
+        turnEnd: 0,
+        workStart: 0,
+        tokens: 0,
+        beat: Date.UTC(2026, 11, 26, 12, 0, 0),
+        ran: 0,
+        sent: {},
+      }),
+    )
+    const text =
+      "Act as the builder manager of `benjamininja/skills-plugins-hooks-agents`. Load the session-rules skill and follow the role's read list. State branch: `state/tools-central-builder-manager`. Act on the state file's Next list."
+    await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' } } as never)
+    const { additionalContext = [] } = await $.classic.UserPromptSubmit({ prompt: text } as never)
+    const told = (additionalContext as string[]).join('\n') + base.toasts.join('\n')
+    expect(told).toContain('stopped part way')
+    expect(told).toContain('not moved: the Session lines in dff')
   },
 )
 
