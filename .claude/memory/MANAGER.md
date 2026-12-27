@@ -29,8 +29,7 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **The Decision on #185** (issues/185 issuecomment-8100382677) goes into the queue when the owner-queue manager sends
-   its line, or it asks Ben in its own chat. The one on #487 is in the queue since 2026-12-27.
+1. **The Decisions on #185 and #487** are in the queue since 2026-12-27; their raisers take the answers.
 2. **PR #529** (#295, high): green by the builder's own check at `9963834`, not re-proved. **No input goes on GitHub.** In order: the
    planner's count at the head (label `waits:planner`), then two review passes with no input in any comment, the hook tests by the
    manager, the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
@@ -44,8 +43,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 ### Waiting
 
 - On Ben: the Decision on closing #487, raised by the docs manager, `Session:` 4d5d389f-492f-439c-bcc1-57cfefe8e291.
+- On Ben: the Decision on how #185's security review reads the change, raised by the owner-queue manager, `Session:`
+  95b2bb19-2e4c-4e0d-a6db-f21310180d75.
 - On the planner: its count for PR #529 at `9963834`, the brief of #53 (both `waits:planner`), Ben's go for #526.
-- On the owner-queue manager: its line on #185's entry; t185-queue-names is its builder.
+- On the owner-queue manager: nothing; t185-queue-names is its builder.
 
 ### In flight
 
