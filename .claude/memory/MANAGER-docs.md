@@ -32,14 +32,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:05 UTC, by session 482d67d8-1765-45a3-8e21-5518c1381f22, the lane's twelfth
-start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
-This block: 145 lines, about 10,154 bytes. Not a day's end, so no accuracy pass.
+2026-12-27, 17:10 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
+start, after the Tools planner's reset. In work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**Two builders stand idle,** both done with their work: see In flight. No subagent or background run is left.
-`main` stands at `a167674` (PR #565), its tests running at this save. The main checkout and the live clone stand
-at `c27d2e0`, one merge behind. Worktrees: locked 5, refused for another reason 4, all else 0; no loose branch.
+**One builder stands idle,** done with its work: see In flight. No subagent or background run.
+`main`, the main checkout and the live clone stand at `a167674`; `main`'s tests on it still ran at this save.
+Worktrees: locked 4, refused for another reason 4, all else 0; no loose branch.
 
 ### Next
 
@@ -52,18 +51,16 @@ at `c27d2e0`, one merge behind. Worktrees: locked 5, refused for another reason 
    - All its paths are under `tools/` and `tests/`: it merges on Green alone, when `main` is green, with one line
      to the general manager before and after.
    - Then #547 is free of this blocker.
-2. **#51, after the merge of PR #565** (`a167674`, on Ben's word):
-   - the general manager's pull of both checkouts (told in one line at the merge); then the closeout of
-     `t51-writing-for-agents`: `references/dispatch.md` first, dry run, `--apply`, then `claude rm`;
-   - then the link step of item 3 for `writing-for-agents`. Until then the old link points to nothing.
+2. **#51 is closed out** (issues/51 issuecomment-8125849558). Left: Ben's link step, sent to the general manager as
+   the Action "Swap one skill link: writing-great-skills out, writing-for-agents in". When Ben ticks it, check the
+   link, record it on #51 and have the entry removed.
    - **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (Ben's go
      for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit). The planner
      moves each card to Ready when its turn comes.
    - **#571**, the outdated setup step in the handoff guide: with the planner for its tier; shares no file.
-3. **The links in Ben's skills folder,** by his hand, after #51 and again after #432:
+3. **The links in Ben's skills folder, again after #432,** by his hand:
    `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
-   `-Apply -Prune`): for #51 it should show one link to make, `writing-for-agents`, and one to remove,
-   `writing-great-skills`. Then a queue Action with the full command and the line he should see at the end.
+   `-Apply`), then a queue Action with the full command and the summary line he should see.
 4. **The planner's start line:** on hold since 2026-12-27 (#562, F7, PR #564): Ben types a planner's two lines
    until the pane sends them (#563). If the planner asks for it, the lines go to the queue as an Action.
 5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
@@ -79,14 +76,13 @@ at `c27d2e0`, one merge behind. Worktrees: locked 5, refused for another reason 
 
 ### Waiting
 
-- On Ben: nothing yet. His link step for #51 comes after the pull.
-- On the general manager: the pull of both checkouts for PR #565.
+- On Ben: the Action "Swap one skill link: writing-great-skills out, writing-for-agents in", `Session:`
+  5fa199e9-8598-46ca-9ada-b1eff417014f. Sent to the general manager; not yet seen in the queue file.
+- On the general manager: that entry, and the sweep of `worktree-t51-writing-for-agents` on origin.
 - On the Tools planner: the tier and the place of #571.
 
 ### In flight
 
-- `t51-writing-for-agents`, session 93ed6a4b-32cf-47d0-ad44-5a55ac834797, ticket #51, medium. Merged as
-  `a167674`; closeout waits for the pull.
 - `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569 at `88c6a35`,
   `CLEAN`, all required checks passed; waits for the review and the re-proof.
 
