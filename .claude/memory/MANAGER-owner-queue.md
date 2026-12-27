@@ -42,20 +42,20 @@ runs. Compacts since the last clear: 0. The session stands in its state worktree
 the skill's `SKILL.md` was read this morning.
 **Not checked:** whether the live checks under "Reads and checks due" have been seen since.
 
-`main`, the main checkout and the live clone stand at `e35ed8a` (PR #530); its tests still ran
-when last read.
+`main` stands at `e20a34e` (PR #531), its tests still ran when last read. The main checkout and
+the live clone stand at `e35ed8a`.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** (low: names only, no entry ids): **PR #531 is Green at `585e6e3`,** re-proved and
-   reviewed, no blocking finding (pull/531 issuecomment-8120731686). It waits for Ben's merge
-   word ("Waiting"), then for the general manager's new heads and green tests on `main`'s newest
-   commit.
-2. **After #185's merge:** a line to the general manager for the pull, `main`'s tests, the
-   closeout, and an Action for Ben, sent to the general manager, with the whole new `queues`
-   setting to paste. Ben chooses the names; #185's body has the form.
+1. **#185** is merged: PR #531 as `e20a34e`, 2026-12-27, the ticket closed. Left, in order
+   (pull/531, the merge comment): `main`'s tests on `e20a34e`; the general manager's pull; the
+   closeout of the builder ("In flight").
+2. **Then an Action for Ben** with the whole new `queues` setting to paste, three items now: the
+   dynasty, the tools and the dugout-standard-app queues. **Only after the pull:** the mod
+   before 0.23.0 drops an item `name = path`, and that queue would leave the pane. A process
+   keeps the mod it loaded, so the steps say to restart the app. Ben chooses the names.
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
    this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
@@ -69,25 +69,20 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### Waiting
 
-- On Ben: the merge word for PR #531 at `585e6e3`, asked in this chat on 2026-12-27 and sent
-  to the general manager as a Decision, "Merge PR #531, short project names in the queue
-  pane?", `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. One answer closes both.
-- On the general manager, which prepares for a reset: queue entries and pulls wait for its next
-  start. The entry for PR #531 stands whole on #185 (last comment of 2026-12-27).
+- Nothing on Ben yet.
+- On the general manager, reset around now: the pull of `e20a34e` on both checkouts, asked on
+  2026-12-27, and the new heads.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- **`t185-queue-names`**, #185, tier low, no profile, the third builder on that branch, from
-  `585e6e3`, dispatched 2026-12-27: session abe29a75-4334-43dd-84c0-a873c314ab1e (short id
-  abe29a75), branch `worktree-t185-queue-names`. The earlier two (3c67a1cc, 4604775b) have
-  ended, and the third has reported and is idle: `claude rm` for all three at the closeout. The manager's plugin test at `585e6e3`: 389
-  of 389. **Ben let this manager run the plugin test and send the failing lines, for #185
-  only:** a clean export of the pushed branch, then the output without its `(pass)` lines.
+- **`t185-queue-names`**, #185, tier low, merged, all three sessions stopped: abe29a75,
+  4604775b, 3c67a1cc. Its worktree and branch stand. After the pull: `closeout.py`, the dry run,
+  then `--apply`, then `claude rm` for the three.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched four tickets without Ben's
-word, #374 (PR #413), #473 (PR #479), #350 (PR #519) and #185. Nothing went wrong with the
-first three; #185 is in flight.
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519) and #185 (PR #531). Nothing went wrong
+with the four.
 
 ### Peers
 
@@ -127,6 +122,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-27, Ben by button here: PR #531 merged at `585e6e3` as `e20a34e` (pull/531, the merge
+  comment).
 - 2026-12-27, Ben by button here: a new builder does #185's security review, with the plain form
   of the read (issues/185 issuecomment-8120563337).
 - 2026-12-26, Ben by button here: the manager runs the plugin test for #185's builder and
