@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 17:32 UTC, by session
+2026-12-27, 17:28 UTC, by session
 28335a76-aef6-404b-a45e-f2b04745e4e7, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:01 UTC by its planner's reset. At work, not
 prepared. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
@@ -76,7 +76,7 @@ issuecomment-8122889755).
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`; at work on the reviews' list since 17:14 UTC.
 - **t233-manager-rules,** #233, session 1dad517f-b682-4bf1-a223-6c2acace9e71: low, since 16:47 UTC under the trial of #300, from
   `eeb7d35`; at work on the last correction of PR #570.
-- **t573-reproof-check,** #573, session 52787c25-d4ba-4678-b86e-b52eb8de5d74, low, since 17:28 UTC under the trial of #300, from
+- **t573-reproof-check,** #573, session 52787c25-d4ba-4678-b86e-b52eb8de5d74, low, since about 17:26 UTC under the trial of #300, from
   `dfb1b99`.
 
 The last sweep was after PR #565; no branch and no worktree is left over.
