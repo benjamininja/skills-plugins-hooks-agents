@@ -42,8 +42,8 @@ runs. Compacts since the last clear: 0. The session stands in its state worktree
 the skill's `SKILL.md` was read this morning.
 **Not checked:** whether the live checks under "Reads and checks due" have been seen since.
 
-`main`, the main checkout and the live clone stand at `f5839d4` (PR #532), its tests
-green.
+`main` stands at `53ab6c7` (PR #534), its tests still ran when last read. The main checkout and
+the live clone stand at `f5839d4`.
 
 ### Next
 
@@ -51,24 +51,22 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out, and Ben has set the
    names `dff`, `tools` and `dugout` (checked in the file, 2026-12-27).
-2. **#344** (low): **PR #534 is Green at `6314ce8`,** re-proved and reviewed, no blocking finding
-   (pull/534 issuecomment-8121115609). It waits for Ben's merge word ("Waiting"). Then the merge
-   on a green `main`, the general manager's pull, the closeout.
+2. **#344** is merged: PR #534 as `53ab6c7`, 2026-12-27, the ticket closed. Left, in order:
+   `main`'s tests on `53ab6c7`; the general manager's pull; the closeout ("In flight").
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
    this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
    quotes: the dispatch script refuses a double quote.
-4. **#347** after #344's merge: in Backlog; the planner updates its body at its turn. What
-   still holds in the code: issues/350 issuecomment-8099122835. It may also
-   take F1 to F3 of PR #534's review (issues/347 issuecomment-8121116136).
+4. **#347** is next: in Backlog. The planner updates its body and moves its card; F1 to F3 of PR
+   #534's review may go in (issues/347 issuecomment-8121116136). What still holds in the code:
+   issues/350 issuecomment-8099122835. A medium ticket needs Ben's go.
 5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
-- On Ben: the merge word for PR #534 at `6314ce8`, asked in this chat on 2026-12-27 and sent to
-  the general manager as a Decision, "Merge PR #534, fewer reads of the queue files?",
-  `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. One answer closes both.
+- On the general manager: the pull of `53ab6c7` on both checkouts, asked on 2026-12-27.
+- On the planner: #347's brief, asked on 2026-12-27.
 - On Ben, holding nothing: he opens the app again, so that every chat runs mod 0.23.0. The mod
   before it leaves out an item `name = path`; each chat still shows its own project's queue.
   **This manager calls that restart** (role file, "An app restart"): at the end of the day, when
@@ -78,13 +76,12 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 ### In flight
 
-- **`t344-fewer-reads`**, #344, tier low, no profile, no word of Ben asked (#300), dispatched
-  2026-12-27 from `f5839d4`: session 4d44503b-4500-445d-bb8e-059f5e216800 (short id 4d44503b),
-  branch `worktree-t344-fewer-reads`. It has reported and is idle; PR #534.
+- **`t344-fewer-reads`**, #344, tier low, merged, session 4d44503b stopped. Its worktree and
+  branch stand. After the pull: `closeout.py`, the dry run, then `--apply`, then `claude rm`.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched five tickets without Ben's
-word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531) and #344. Nothing went
-wrong with the first four; #344 is in flight.
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531) and #344 (PR #534).
+Nothing went wrong with the five.
 
 ### Peers
 
@@ -126,6 +123,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
 
+- 2026-12-27, Ben by button here: PR #534 merged at `6314ce8` as `53ab6c7` (pull/534, the merge
+  comment).
 - 2026-12-27, Ben by button here: PR #531 merged at `585e6e3` as `e20a34e` (pull/531, the merge
   comment).
 - 2026-12-27, Ben by button here: a new builder does #185's security review, with the plain form
