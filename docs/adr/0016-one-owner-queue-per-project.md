@@ -1,6 +1,7 @@
 # One owner queue per project, untracked, routed by the ticket's repo
 
-- Status: accepted
+- Status: accepted; revised 2026-12-27 (Revision 1 below: a queue has a
+  name, an entry has no id, and the session's own project comes first)
 - Date: 2026-11-14 (brought up to date on 2026-11-23, before it merged:
   the writer of this repository's queue, point 4)
 - Scope: `plugins/session-dispatch-managers-build-review/` (`session-rules`
@@ -141,3 +142,36 @@ Recorded with the owner, not built now.
   the mod says an answer in its chat. A session that does not load the
   mod is never told. So an entry must then name a session that loads
   it, the planner, which relays to the manager.
+
+## Revision 1 (2026-12-27): names, no entry ids, the own project first
+
+Ticket: tools #185 (the owner's answers of 2026-11-15 and 2026-12-26;
+owner-queue 0.23.0, PR #531). The text above is history. These points
+replace point 5 of the decision and the consequence about ids; nothing
+else in this ADR changes.
+
+- **The name is built.** An item of the owner's `queues` list is a path,
+  or a name and a path. The name stands wherever the pane or a message of
+  the mod names the queue. A path with no name is shown under its
+  repository folder's name.
+- **An entry has no id.** The owner chose "Names only (Recommended)" on
+  2026-12-26. It replaces his answer "Id written in the file" of
+  2026-11-14, which was never built. On the day he chose, none of the six
+  entries in the three queues had an id, and no ticket told of a case
+  where a number misled anyone. An id would also change how an entry is
+  matched to the pane's records of its answers, where answers were lost
+  before (#234). With it falls the `Id:` that ADR-0014 names in the
+  request line ("one prompt in two parts"): the line holds the entry's
+  place and the queue's name. The mod still reads an `Id:` line, so no
+  agent writes one.
+- **So an entry is named by its title and its ticket's link.** Its number
+  in the pane is a place in the list and shifts, as the first text says of
+  the time before ids.
+- **The session's own project is on top,** then the owner's list in its
+  order. His words of 2026-11-15 on #185 replace "the same in every
+  session" for the first group. The numbers follow the groups, so the same
+  number can mean another entry in another project's session: one more
+  reason to name an entry by its title.
+
+**It comes back** if a case is known where an entry was taken for another
+one, by its title or by its number.

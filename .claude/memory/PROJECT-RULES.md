@@ -196,9 +196,9 @@ condition there applies as written.
   `.md` skip of that check then has to narrow;
 - the `check-in-hygiene` pre-commit hook passes on the commit;
 - after any change under `plugins/owner-queue/`:
-  `claude plugin test plugins/owner-queue` passes on the merged tree.
-  `tools/reproof.py` runs it as its `plugin test` step whenever the merge
-  touches that folder (#133); a missing `claude` is a FAIL;
+  `claude plugin test plugins/owner-queue` passes on the merged tree
+  (`tools/reproof.py`, its `plugin test` step, #133; a missing `claude` is a
+  FAIL). A builder pipes it through `grep` (`references/builder.md`, #527);
 - on a PR the code review covers: no blocking finding the manager upheld is
   still open (`session-rules`, `references/code-review.md`). Manager runs it.
   The ruleset skill is `tools-code-review`, read from `origin/main` (#136).

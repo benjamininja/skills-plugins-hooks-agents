@@ -59,12 +59,8 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── writing-great-skills/                   # reference for authoring skills well
 │   ├── microsoft-docs/                         # query official Microsoft Learn docs (MCP + CLI fallback)
 │   ├── semantic-model-authoring/                # DAX/TMDL/PBIP semantic model authoring
-│   ├── powerbi-report-authoring/               # PBIR/PBIP report file mechanics
-│   ├── powerbi-report-design/                  # report archetypes, layout, theming, accessibility
-│   ├── powerbi-report-management/              # Fabric report item CRUD via REST API
-│   ├── powerbi-report-planning/                # requirements, page plan, approval gate
 │   └── _powerbi-authoring-common/              # NOT a skill (no SKILL.md) — shared reference docs
-│       ├── COMMON-CLI.md                       #   for the powerbi-authoring family above
+│       ├── COMMON-CLI.md                       #   for the powerbi-authoring skill above
 │       ├── COMMON-CORE.md
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/
@@ -140,7 +136,8 @@ the personal `~/.claude/skills/`.
 > For a single-page, always-current recap of everything in this repo
 > (skills with stage/domain tags, plugins, hooks, sources), see
 > [CATALOG.md](CATALOG.md) — generated from `SKILL.md` frontmatter,
-> `vendor-skills.json`, and `manifest.json` by `tools/build_catalog.py`,
+> `vendor-skills.json`, `manifest.json`, and the plugins' own
+> `plugins/*/.claude-plugin/plugin.json` files by `tools/build_catalog.py`,
 > which also fails on membership/tag drift. The tables below remain the
 > narrative view.
 
@@ -195,15 +192,11 @@ the personal `~/.claude/skills/`.
 | **teach** | Multi-session teaching workspace for any topic — not engineering-specific. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **writing-great-skills** | Reference for writing and editing skills well. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
-**Power BI / Microsoft Fabric** (from `powerbi-authoring`, one of four `skills-for-fabric` bundles — see `plugins/README.md` for why only this one is fully vendored):
+**Power BI / Microsoft Fabric** (from `powerbi-authoring`, one of four `skills-for-fabric` bundles — see `plugins/README.md` for why only this one is vendored, and only in part):
 
 | Skill | Description | Source |
 |-------|-------------|--------|
 | **semantic-model-authoring** | DAX/TMDL/PBIP semantic model authoring — modeling guidelines, naming conventions, DAX perf patterns, Direct Lake. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-planning** | Requirements, page plan, approval gate — first step of the report flow. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-design** | Archetype routing, layout, theme, accessibility. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-authoring** | PBIR/PBIP file mechanics, Desktop reload/screenshot. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-management** | Fabric report item CRUD via REST API. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
 | **microsoft-docs** | Query official Microsoft Learn documentation (Azure, .NET, Fabric, Power Platform, etc.) via MCP, with a CLI fallback. | [microsoft/skills](https://github.com/microsoft/skills) |
 
 **Other:**
@@ -279,15 +272,11 @@ none of this is obvious in the moment — it's built for exactly that.
 | **ponytail** | Every code-writing turn — YAGNI ladder, auto-active by design |
 | **ponytail-debt** | Periodically / end of session — harvest `ponytail:` shortcut markers |
 
-**Domain: Power BI / Microsoft Fabric** — its own internal
-Plan→Design→Author→Manage pipeline, not the general one above:
+**Domain: Power BI / Microsoft Fabric** — the model layer and research
+skills; the report flow was removed 2026-12-26 (#54):
 
 | Skill | Domain stage |
 |-------|--------------|
-| **powerbi-report-planning** | Plan — requirements, page plan, approval gate |
-| **powerbi-report-design** | Design — archetype, layout, theme, accessibility |
-| **powerbi-report-authoring** | Author — PBIR/PBIP file mechanics |
-| **powerbi-report-management** | Manage — Fabric REST API item CRUD |
 | **semantic-model-authoring** | Author (model layer) — DAX/TMDL, Direct Lake |
 | **microsoft-docs** | Any stage — "how does X work" research, not Power BI-specific |
 | **azure-resource-manager-playwright-dotnet** | Execute-equivalent — Azure Playwright Testing management-plane ops |
@@ -345,10 +334,6 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | code-review *(pristine mirror — see `forks[]`)* | `mattpocock/skills` | `391a270` | `skills/engineering/code-review/` → `vendor-cache/code-review/` |
 | microsoft-docs | `microsoft/skills` | `c33193b` | `.github/skills/microsoft-docs/` |
 | semantic-model-authoring | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/semantic-model-authoring/` |
-| powerbi-report-authoring | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-authoring/` |
-| powerbi-report-design | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-design/` |
-| powerbi-report-management | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-management/` |
-| powerbi-report-planning | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-planning/` |
 | powerbi-authoring-common *(→ `skills/_powerbi-authoring-common/`)* | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/common/` |
 | ponytail | `DietrichGebert/ponytail` | `14a0d79` | `.openclaw/skills/ponytail/` |
 | ponytail-debt | `DietrichGebert/ponytail` | `14a0d79` | `.openclaw/skills/ponytail-debt/` |
@@ -405,14 +390,14 @@ To add a new vendored skill, copy its folder into `skills/` and add a matching e
 - ~~**mattpocock/skills hooks check**~~ **Done** — no `hooks/` directory exists upstream; nothing left behind.
 - ~~**microsoft-docs skill**~~ **Done** — vendored for Microsoft research/planning scoping.
 - ~~**continual-learning hook review**~~ **Done, ported, then retired 2026-10-12** (see [ADR-0012](docs/adr/0012-retire-continual-learning.md)) — original evaluation: a real SQLite-backed learning-capture pattern, but built for GitHub Copilot CLI's hook format, not Claude Code's. Flagged as Goal 3 input (port, don't copy).
-- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` fully vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); `fabric-authoring`/`fabric-operations`/`fabric-skills` kept manifest-only (~30 unused-workload skills, heavily overlapping each other) — see `plugins/README.md`.
+- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); the four report skills were removed 2026-12-26 (#54) — unused, and upstream replaced them with one skill, `powerbi-report-cli`, which is not vendored, leaving `semantic-model-authoring` + `common/`; `fabric-authoring`/`fabric-operations`/`fabric-skills` kept manifest-only (~30 unused-workload skills, heavily overlapping each other) — see `plugins/README.md`.
 - ~~**ponytail evaluation**~~ **Done, and corrected a prior claim** — earlier research called ponytail "a direct competitor to caveman"; reading the actual upstream skill disproved that. Ponytail governs code generation (YAGNI ladder), caveman governs prose — they're designed to pair, not compete (ponytail's own SKILL.md says so). Vendored `ponytail` + `ponytail-debt`; skipped `ponytail-review`/`ponytail-audit` (redundant with `code-review`/`simplify`) and `ponytail-gain`/`ponytail-help` (low value). The `plugin.json`/`marketplace.json` reference-pattern goal is superseded by `skills-for-fabric`'s more mature real-world example, already captured above.
 
 **Goal 2 (saturate skills-plugins-hooks) is complete.** Remaining work moves to Goal 3:
 
 - ~~**`update-vendor-skills.ipynb` rework**~~ **Done** (2026-07-12) — replaced by `tools/update_vendor_skills.py`: local-drift detection (blob-SHA compare against the pinned upstream tree), `forks[]` awareness (hand-merge-due flagging, `--apply` refuses fork names), and `plugin_manifests_only[]` staleness checks. First real run surfaced that all 34 vendored paths have upstream updates available and 6 skills carry *deliberate but unrecorded* local edits (fork-rename pointers, `common/` path rewrites, an added LICENSE) — recording policy for known-intentional drift is an open design question.
 - **`project-memory-template`**: synthesize a reusable project memory-architecture template from `Python-PowerBI-DynastyFantasyFootball`, informed by the engineering flow now vendored above and the `continual-learning` hook pattern.
-- **Regression-testing standard** (raised 2026-07-11, no Pocock skill covers this directly): `Python-PowerBI-DynastyFantasyFootball` has no regression-testing discipline today. Building blocks exist — `tdd` (test discipline), `diagnosing-bugs` (regression-test-on-every-fix), `powerbi-report-authoring/references/screenshot-review.md` (seed for dashboard visual-regression) — but need synthesis into a Python-flavored standard (pytest + `pre-commit` + `check_sources.py`, which that repo's own `PLAN.md` already lists as a deferred pre-commit item) as part of `project-memory-template`, then retrofitted into the Dynasty repo. Especially load-bearing once dashboarding work starts there.
+- **Regression-testing standard** (raised 2026-07-11, no Pocock skill covers this directly): `Python-PowerBI-DynastyFantasyFootball` has no regression-testing discipline today. Building blocks exist — `tdd` (test discipline), `diagnosing-bugs` (regression-test-on-every-fix), upstream's report-authoring screenshot review (seed for dashboard visual-regression; since removed from this repo, #54) — but need synthesis into a Python-flavored standard (pytest + `pre-commit` + `check_sources.py`, which that repo's own `PLAN.md` already lists as a deferred pre-commit item) as part of `project-memory-template`, then retrofitted into the Dynasty repo. Especially load-bearing once dashboarding work starts there.
 - ~~**Git guardrail — never push directly to `main`**~~ **Done** (raised 2026-07-11, shipped 2026-07-12): `git-guardrails` — adapted from `mattpocock/skills/misc/git-guardrails-claude-code`, branch-aware (blocks only `main`/`master` targets, allows feature branches) — is built, merged, and active on this machine via `~/.claude/settings.json`'s global `PreToolUse` hooks. See `hooks/README.md` for the full writeup and the layered-defense caveat (a Claude Code hook alone doesn't stop a direct terminal push or a different machine).
 - **Enforcement**: hooks/subagents that scan repo structure on check-in for compliance with the agreed template, and flag any skill/plugin/hook checked in from a non-central source.
 - **Live-vs-central drift detection** (raised 2026-07-11): the distribution verification pass found `~/.claude/skills/` holding real (non-symlinked) copies of `caveman`, `grill-me`, `grill-with-docs`, `fantasy-football-python` that had silently diverged from this repo's copies in both directions (`fantasy-football-python`'s live copy was more current than central; `grill-with-docs`'s live copy was stale). A future hook/subagent should diff live `~/.claude/skills/<name>/` against `skills-plugins-hooks/skills/<name>/` on some cadence (check-in, or a scheduled check) and flag divergence before it's silently overwritten in either direction.
