@@ -10,12 +10,12 @@ this file is state. History is git's.
 
 2026-12-27, 15:51 UTC, by session
 0a8c6967-cac9-4245-8cc1-4b49440bb964, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. The planner reset it at
-about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (301,004 tokens at 15:51 UTC). The planner
+reset it at about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `1eb3928` (PR #552); its test run was going on at 15:52 UTC. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer is going on. Budget of this block: 300 lines / 18,000 bytes.
+No background run and no reviewer is going on. Size of this block: 142 lines / about 10656 bytes (budget 300 / 18,000).
 
 ### Next
 
