@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 16:31 UTC, by session
-60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (301,805 tokens). Compacts
-since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over a reset by the planner; after any
-other clear he types it again.
+2026-12-27, 16:45 UTC, by session
+b265ea5b-a343-462d-8238-3b888247d099, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, a save between steps. Compacts
+since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** after the clear; it carries over a reset by the
+planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `9c624c4` (PR #559), and its test run is green. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer is going on. Size of this block: 155 lines / about 12094 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `eeb7d35` (PR #561); its test run was still going at this save. Ben's `.claude` folder is at
+`337ba57`. Size of this block: 150 lines / about 11282 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -29,28 +29,27 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, high): the third round is committed at `d22115a` and not pushed; a fresh builder finishes it (issues/295
-   issuecomment-8124183408). **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
+1. **PR #529** (#295, high): the third round is pushed at `567c94c`; CI was running at the save. **No input goes on GitHub.** When
+   its builder reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-2. **#358,** PR #561: pushed at `76d6e37` with the seventh file (issues/358 issuecomment-8124754653); its CI was running at the save.
-   When its builder reports green: one full code review at effort low (it changes gate text), the hygiene check, the re-proof, and
-   Ben's merge word. The PR body has to say seven files and 0.9.41.
-3. **PR #564** (#562, the planner's own, at `2482376`): the document review is done, nothing blocking, three advisories (pull/564
-   issuecomment-8125021605). After PR #561 is in: one message to the planner, which takes `main` in (0.9.42) and may fix them in the
-   same push. Then the re-proof at the new head, and Ben's word. Step 5 of #191, the switch (draft: issues/191
+2. **PR #566** (#557, low), at `48685fd`: the review and the ticket's proofs are done, nothing blocking (pull/566
+   issuecomment-8125310042). Left: `pytest (windows)`, `main` green, the re-proof, and Ben's word (a root file). At the merge, in the
+   notices: dff-planner about its own pin (#410); the planner about F2; the docs manager about F3, the handoff guide that still names
+   the template's tiers.
+3. **PR #564** (#562, the planner's own): its document review was at `2482376`, nothing blocking (pull/564
+   issuecomment-8125021605). The planner has pushed `2b32d71`, with `main` in. Read what that push changed since the review, then the
+   re-proof at the new head, and Ben's word. Step 5 of #191, the switch (draft: issues/191
    issuecomment-8123587639), waits until it is in and each manager here has started since.
-   **#557** (low): Claude Code protects `.pre-commit-config.yaml`, so Ben changes the one line by hand (the queue's Action). After
-   his tick: check the diff in the builder's worktree, one message to the builder. At re-proof the manager runs the hook over the
-   PR's range, over all files, and over a planted fault in a scratch copy; then one line to dff-planner about its own pin (#410).
-4. **#233** (low, its body is the brief): after #358, which changes the same README and `plugin.json`. The block of deny rules is read
+4. **#233** (low, its body is the brief): #358 is in. It waits for its card in Ready and for the planner's yes or no to an allow
+   line for `git fetch origin` (F2, pull/561 issuecomment-8125203266). PR #564 changes `plugin.json` too: that one first. The block of deny rules is read
    from the main checkout's `.claude/settings.local.json`, goes to the builder privately, and stays out of public text. The
    manager shows its own refused call at re-proof (issues/233 issuecomment-8124002875).
 5. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 6. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count.
+   the ticket. The builders of this repository and of dugout-standard-app count. Six were read at 16:33 UTC: no web call yet.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
@@ -62,10 +61,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: the Action "Change one line in the hook's settings file, so the check reads a whole pull request" (#557), session
-  60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, open at the save. The other Action in the queue, "Bring in the renamed skill
-  writing-for-agents with one command" (#51), is the docs manager's, session 482d67d8-1765-45a3-8e21-5518c1381f22.
-- On the planner: the cards of #233 and #551; its push on PR #564 after PR #561.
+- On Ben: nothing. The queue is empty.
+- On the planner: the cards of #233 and #551; the `git fetch` line for #233.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -74,20 +71,16 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, session f0f5e57a-1d83-4d3d-98c4-3164473e93df: high, a fresh builder since 15:49 UTC on Ben's go
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`.
-- **t358-setup-findings,** #358, session 20d98faa-48fe-443a-9222-29d27540c3b1: low, since about 15:57 UTC under the trial of #300
-  (issues/358 issuecomment-8124402723), from `1eb3928`.
-- **t557-hook-pin,** #557, session e7a8e0db-a634-47e3-ab95-b4ece4cb3a94: low, since 16:26 UTC under the trial of #300, parked for
-  Ben's hand (issues/557 issuecomment-8125016155).
-- PR #529 (#295) stands at `7b53129` until its builder pushes. PR #561 (#358) stands at `76d6e37`. PR #564 (#562) stands at `2482376`,
-  green there, and waits for PR #561.
+- **t557-hook-pin,** #557, session e7a8e0db-a634-47e3-ab95-b4ece4cb3a94: low, since 16:26 UTC under the trial of #300; PR #566 is
+  open, and it waits for CI.
+- PR #529 (#295) stands at `567c94c`, PR #566 (#557) at `48685fd`, PR #564 (#562) at `2b32d71`. CI was running on all three.
 
-No reviewer is running. The last sweep was after PR #560: its branch deleted here and on origin.
-`closeout.py --list` at the save: 4 locked by a running session (one of them the docs lane's, #51), 1 with an open PR (#564),
-4 refused (the state branches), none left over, no loose branch.
+No reviewer is running. The last sweep was after PR #561: four merged branches
+deleted on origin, none loose here.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54 and #540, all merged, and #358 and #557, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540 and #358, all merged, and #557, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -127,6 +120,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's word for #561, by button here (pull/561 issuecomment-8125221522); merged as `eeb7d35`, closed out.
+- 2026-12-27: Ben changed the pin line of #557 by hand (issues/557 issuecomment-8125162727).
 - 2026-12-27: Ben's word for #560, by button here, and his yes to remove the worktree of dotclaude's merged PR 29 (pull/560
   issuecomment-8124618353); merged as `e2a073e`, closed out; that worktree is gone, its branch stays.
 - 2026-12-27: Ben's "Stay as planned" on #201, in the planner's chat: builders stay under his Windows account, and the try by hand
@@ -247,10 +242,10 @@ dff-etl-manager and dff-app-manager too.
 - Before `git worktree remove` on Windows, scan the worktree for
   reparse points: git follows a junction and deletes what it points
   to (#250 Part 1).
-- Hygiene at re-proof: the hook reads staged changes only (#410). In a
-  temporary detached worktree of the head: `git reset --soft <merge base>`,
-  run `pre_commit run check-in-hygiene`, `git reset --soft <head>`, remove
-  the worktree.
+- Hygiene at re-proof: a branch that holds PR #566 takes a range, `pre_commit run check-in-hygiene --from-ref <merge base>
+  --to-ref <head>`, in a temporary detached worktree. A branch cut before it has the old pin, where a range run passes and reads
+  nothing: there `git reset --soft <merge base>`, the hook, `git reset --soft <head>`. `--all-files` proves nothing at either pin;
+  every file is the range from the first commit, `a90b925`. The worktree is removed after.
 - A check over a diff's numbers sees only what changed. List as well what
   should have changed and did not, and what should have stayed (F2 and F3 of
   PR #452's review).
