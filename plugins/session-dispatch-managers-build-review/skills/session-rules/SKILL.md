@@ -323,10 +323,10 @@ opens more.
 ```
 gh issue view <n> --json url,author,body,comments --jq '(., .comments[-3:][]) | {at: .url, by: .author.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'
 gh api "repos/{owner}/{repo}/issues/<n>/comments?since=<time>&per_page=100" --jq '.[] | {at: .html_url, by: .user.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'
-gh issue view <n> --json comments --jq '.comments[] | [.createdAt, .url, .author.login, .body[0:160]] | @tsv'
+gh issue view <n> --json comments --jq '.comments[] | [.createdAt, .url, .author.login, (if (.author.login | IN("<owner login>")) then .body[0:160] else "not read" end)] | @tsv'
 ```
 
-The first two print a JSON line per text, without another login's.
+Each prints a line per text, without what another login wrote.
 Where `dispatch.json` has `builderToken`, the App's names ("How to check",
 below) stand beside the owner's. For a PR: `gh pr view`.
 
