@@ -34,44 +34,45 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, morning, by session 95b2bb19-2e4c-4e0d-a6db-f21310180d75, named
-**tools-owner-queue-manager**. **Working,** not prepared: started this morning by its planner's
-reset (the sender is the planner's app id under Peers). No background command and no subagent
-runs. Compacts since the last clear: 0. The session stands in its state worktree.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; it carries over the reset, and
-the skill's `SKILL.md` was read this morning.
-**Not checked:** whether the live checks under "Reads and checks due" have been seen since.
+2026-12-27, 13:27 UTC, by session 95b2bb19-2e4c-4e0d-a6db-f21310180d75, named
+**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
+for its planner's reset. No background command, no subagent and no builder of this lane runs.
+Compacts since the last clear: 0. The session stands in its state worktree.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; it carried over the planner's
+reset of 2026-12-27.
+**Checked at this save:** `state_refs.py`, and one read of each open item. Not checked: whether
+the live checks under "Reads and checks due" have been seen since.
 
-`main` stands at `53ab6c7` (PR #534), its tests still ran when last read. The main checkout and
-the live clone stand at `f5839d4`.
+`main` stands at `bb80381` (PR #535); PR #536 merges next. The main checkout and the live clone
+stood at `f5839d4`. The Current block has 143 lines, about 8500 bytes (budget 300 / 18,000).
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out, and Ben has set the
-   names `dff`, `tools` and `dugout` (checked in the file, 2026-12-27).
-2. **#344** is merged: PR #534 as `53ab6c7`, 2026-12-27, the ticket closed, `main`'s tests green.
-   Left: the general manager's pull, then the closeout ("In flight").
+1. **The pull.** Look whether both checkouts hold `53ab6c7` (PR #534) and are level with
+   `origin/main`. The general manager pulls after PR #536 and sends the heads; no merge here
+   before that. It changes `parking.md` and `builder.md` of `session-rules`.
+2. **The closeout of `t344-fewer-reads`,** right after the pull ("In flight").
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
    this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
    quotes: the dispatch script refuses a double quote.
-4. **#347** is next, right after that pull and closeout: tier low since 2026-12-27, its brief
-   stands, its card is in Ready, and the start check passed. No word of Ben is needed (#300);
-   the merge keeps it.
-5. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in the mod is built only if the count on #405
+4. **#347** (low), right after the closeout: dispatch `t347-pane-text` with `-NoSetup`, no
+   profile, not heavy. The brief is the ticket's body, and the builder's notes are issues/347
+   issuecomment-8121415495; the prompt file names both. The start check passed on 2026-12-27
+   (open, not blocked, not held, Ready). No word of Ben is needed (#300); the merge keeps it.
+5. **#226** last; the planner briefs it when #347 has merged. **#262** is closed: its half in
+   the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
-- On the general manager: the pull after PRs #535 and #536, with #534 in it. No merge here before
-  it is reported. It changes `parking.md` and `builder.md` of `session-rules`: read them new.
-- On Ben, holding nothing: he opens the app again, so that every chat runs mod 0.23.0. The mod
-  before it leaves out an item `name = path`; each chat still shows its own project's queue.
-  **This manager calls that restart** (role file, "An app restart"): at the end of the day, when
-  no builder is at work, and after every role session has answered. The Action (#185) is ticked;
-  the general manager keeps the entry until the restart is done.
+- On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
+  the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
+  that restart** (role file, "An app restart"): at the end of the day, when no builder is at
+  work, and after every role session has answered. Ben was told to wait for that word. No entry
+  of this session is in the queue.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
@@ -121,7 +122,7 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Decided since the last merged state PR
 
-The older lines are on their tickets; the last full list is at `7b3933f` of this branch.
+The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
 - 2026-12-27, Ben by button here: PR #534 merged at `6314ce8` as `53ab6c7` (pull/534, the merge
   comment).
@@ -172,20 +173,6 @@ The older lines are on their tickets; the last full list is at `7b3933f` of this
   issuecomment-8092923754).
 - 2026-12-26, Ben in the planner's chat: the queue is read every 15 seconds, #473, right
   after PR #470 (#407's body).
-- 2026-12-25, Ben by button here: PR #458 merged at `c8993a0` as `cb69a32` (pull/458
-  issuecomment-8069484404).
-- 2026-12-25, the planner: #229, #455 and the card names are one brief (issues/455
-  issuecomment-8067690809, issuecomment-8067884588).
-- 2026-12-25, Ben by button in the planner's chat: #443's role fix goes in the pane PR
-  (issues/443 issuecomment-8068908711).
-- 2026-12-25, Ben by button in the planner's chat: a sent start line gives a role only when
-  the role is free (issues/443 issuecomment-8067226317).
-- 2026-12-25, Ben by button here: #229 and #455 right after #411 (issues/407
-  issuecomment-8067181641), and #411 before #443's live run (issuecomment-8066855403).
-- 2026-12-24, Ben by button here: PR #450 merged at `0fdfa10` as `28391c8` (pull/450
-  issuecomment-8046563944).
-- 2026-12-24, Ben in the pane: no new rule on `git restore`; a brief asks for the new
-  tests first, seen to fail (issues/443 issuecomment-8045874709).
 
 ## Reference
 
