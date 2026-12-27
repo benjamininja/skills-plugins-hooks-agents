@@ -2,7 +2,8 @@
 
 - Status: accepted; revised 2026-11-14 (Revision 1 below corrects the
   rule: it rates impact and trigger breadth); Revision 2, 2026-11-23,
-  corrects the state of #50
+  corrects the state of #50; Revision 3, 2026-12-27, gives the new name
+  of `writing-great-skills`
 - Date: 2026-07-17
 - Scope: `skills/grill-me/SKILL.md`, `skills/grill-with-docs/SKILL.md`,
   `skills/teach/SKILL.md`, `skills/writing-great-skills/SKILL.md`,
@@ -171,3 +172,14 @@ restores the flag on `teach` and `grill-with-docs`", reads as done. It is
 not: #50 is still open, so as of this date the flag is not yet restored on
 those two skills. The rule in Revision 1 is unchanged; only the state of
 its application is corrected here.
+
+## Revision 3 (2026-12-27): `writing-great-skills` is `writing-for-agents`
+
+Ticket: tools #51. Upstream renamed `writing-great-skills` to
+`writing-for-agents`, and this repository's copy follows. The table of
+Revision 1 and the text above name the old skill, and stay as history. The
+new skill's trigger is wider: "Use when creating or editing skills, or
+modifying AGENTS.md or CLAUDE.md". Its rating under this rule is not carried
+over from the row for the old name. `skill-safety-auditor` judged it on
+2026-12-27 (tools #51, issuecomment-8125100275): low impact, broad trigger,
+the model may start it, a judgment call.

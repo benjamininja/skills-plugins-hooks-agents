@@ -96,8 +96,8 @@
       "known_local_edits": [
         {
           "file": "SKILL.md",
-          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution, setup-matt-pocock-skills section -> setup-project-memory orchestrator; pointers to skills that are not in this catalog are taken out (#53), and writing-for-agents is named writing-great-skills until #51; disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
-          "local_sha": "67fb8c84a3d618d6e3e5e4365b24f24ac50a4e33"
+          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution, setup-matt-pocock-skills section -> setup-project-memory orchestrator; pointers to skills that are not in this catalog are taken out (#53); disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
+          "local_sha": "84a9555cfbe089fa9fba6643c8b85ccd6e916974"
         }
       ]
     },
@@ -231,20 +231,13 @@
       ]
     },
     {
-      "name": "writing-great-skills",
+      "name": "writing-for-agents",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "af6d692",
-      "pinned_commit": "af6d6922c3e2b5288eef155346cbe319e4ed3bd0",
-      "source_path": "skills/productivity/writing-great-skills",
-      "local_path": "skills/writing-great-skills",
-      "known_local_edits": [
-        {
-          "file": "SKILL.md",
-          "reason": "disable-model-invocation removed: promoted to model-invocable per ADR-0006 (low-blast-radius tier of domain/planning routing).",
-          "local_sha": "b414b583c0af961480fc41bdfc7824a0633ddfff"
-        }
-      ]
+      "pinned_ref": "3216582",
+      "pinned_commit": "321658273cb1d20b76026717d027d505790106d4",
+      "source_path": "skills/productivity/writing-for-agents",
+      "local_path": "skills/writing-for-agents"
     },
     {
       "name": "code-review",
