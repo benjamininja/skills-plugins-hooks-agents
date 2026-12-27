@@ -47,9 +47,9 @@ No subagent and no background run is left.
    changes once. Part 3 is the planner's, after #526 (issues/528 issuecomment-8121869201).
 2. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
    issues/426 issuecomment-8121241937). How it went on 2026-12-27, and how an empty chat shows:
-   issues/426 issuecomment-8121515178. At the third restart, 13:53 UTC, the start line was in the chat
-   before this manager sent it, so it sent none: look at the chat right before the send. The record is
-   the newest comment by the docs manager on #426.
+   issues/426 issuecomment-8121515178. At the fourth restart, 13:53 UTC, Ben typed the start line
+   before this manager sent it, so it sent none: look at the chat right before the send. The record:
+   issues/426 issuecomment-8121958664.
 3. **At a start:** the work check on tools: save the output of `tools/board.py items benjamininja 4
    --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
    --board <file>`. Run 2026-12-27, about 13:45 UTC: only #472, a map with no open sub-issue (below).
