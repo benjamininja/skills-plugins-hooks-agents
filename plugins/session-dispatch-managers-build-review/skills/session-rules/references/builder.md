@@ -36,12 +36,16 @@ own check it messages the manager, ends its turn and waits.
 
 **The security review runs through one Agent call:** one general-purpose
 agent runs the security-review skill on the builder's whole change and
-returns its report. The builder stages every file first (`git add`), and
-the prompt tells the agent to read `git diff --merge-base origin/main`,
-which shows staged and committed work alike. The turn may end while the
-report is awaited, and its notice resumes the work. The builder fixes what
-the report finds, then commits, pushes, opens the PR, posts the state-back
-comment and messages the manager.
+returns its report. The builder stages every file first (`git add`). The
+prompt tells the agent that it stands in the worktree already (no `cd`, no
+`git -C`), that each call is one command with no pipe and no chain, and
+that its first call is exactly `git diff --merge-base origin/main`, which
+shows staged and committed work alike. The report names the files of the
+diff it read: one that names none is no review, and the builder runs it
+again. The turn may end while the report is awaited, and its notice
+resumes the work. The builder fixes what the report finds, then commits,
+pushes, opens the PR, posts the state-back comment and messages the
+manager.
 
 - A builder runs the tests its change touches, and CI runs the whole
   suite.
