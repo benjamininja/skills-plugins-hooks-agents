@@ -21,6 +21,8 @@ export const IDLE_MS = 45 * 60 * 1000
 export const SESSIONS = 'sessions'
 export const REQUESTS = 'requests'
 export const START_LINES = 'start-lines'
+/** A planner's note that its own clear is done (#563): `restarts/<id>.md`, and `<id>.sent` beside it. */
+export const RESTARTS = 'restarts'
 
 export type Trigger = 'idle'
 
@@ -324,6 +326,92 @@ export function dueOf(
     return 'idle'
 
   return undefined
+}
+
+/** A note is acted on from this age: the app needs a moment to empty the chat. */
+export const NOTE_MIN_MS = 60000
+
+/** A note older than this means nothing for a send. */
+export const NOTE_MAX_MS = 30 * 60000
+
+/** The red card comes when a note is older than this and the role still has no running session. */
+export const CARD_AFTER_MS = 5 * 60000
+
+/** The red card goes when a note is this old, whatever happened. */
+export const CARD_UNTIL_MS = 12 * 60 * 60000
+
+/** The app's id of a chat: `local_` and a UUID, and nothing else. */
+const APP_ID = /^local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** The id a planner's note holds, or undefined when the note holds anything but one such id. */
+export function noteIdOf(text: string): string | undefined {
+  const one = text.trim()
+
+  return APP_ID.test(one) ? one : undefined
+}
+
+/** The line below the start line the pane sends; the one thing it adds. */
+export const SENT_LINE = "Sent by the owner-queue pane for this planner's own restart."
+
+/** What the pane sends into a cleared planner's chat: its start line, word for word, and one line. */
+export function restartText(startLine: string): string {
+  return `${startLine.trimEnd()}\n\n${SENT_LINE}`
+}
+
+/** What a planner's note, read with its record and the files around it, comes to. */
+export type Restart = {
+  /** The chat's app id, as the note holds it: where the line is sent. */
+  to: string
+  /** When the note was written. */
+  since: number
+  /** The red card is drawn: the note is 5 minutes to 12 hours old, and the role has no running session. */
+  isCard: boolean
+  /** The pane may send now: 1 to 30 minutes old, and the planner's own fresh start line is there. */
+  isSend: boolean
+}
+
+/**
+ * Judges a planner's note (#563). The note's file is named for the session it
+ * belongs to, so `record` is that session's. `isOtherRunning` says that another
+ * record of the same kind, project and branch counts as running. `tidy` is the
+ * role running again: the record was ended by a claim, or another session of
+ * the role runs. Otherwise a note comes to a card, a send, both, or nothing.
+ * Every condition is judged here, so a model's note alone sends nothing: its
+ * id must be of one form, it must be as new as the last turn, the record must
+ * be a planner's that is not running, and the start line must be this
+ * planner's own and fresh. The id in the note is the app's id of the chat,
+ * which the mod cannot read and the record does not hold, so it is checked for
+ * its form alone (ADR-0021, Revision 5, "What is accepted").
+ */
+export function restartOf(args: {
+  note: { text: string; mtimeMs: number }
+  record: SessionRecord
+  isOtherRunning: boolean
+  line: { text: string; mtimeMs: number; size: number } | undefined
+  now: number
+}): Restart | 'tidy' | undefined {
+  const { note, record, line, now } = args
+  if (record.kind !== 'planner') return undefined
+  if (record.state === 'ended' || args.isOtherRunning) return 'tidy'
+  const to = noteIdOf(note.text)
+  if (to === undefined) return undefined
+  // A message came after the note: the app dropped the clear, and a new turn began.
+  if (!isFresh({ mtimeMs: note.mtimeMs, size: note.text.length }, record)) return undefined
+  // A clear that did not happen leaves a running session. `cleared` is no running one.
+  const seen = seenOf(record, now)
+  if (seen !== undefined && !isDown(seen)) return undefined
+  const age = now - note.mtimeMs
+  const isCard = age > CARD_AFTER_MS && age < CARD_UNTIL_MS
+  const read = line === undefined ? undefined : startLineOf(line.text)
+  const isSend =
+    age >= NOTE_MIN_MS &&
+    age <= NOTE_MAX_MS &&
+    isFresh(line, record) &&
+    read?.kind === record.kind &&
+    read.branch === record.branch
+  if (!isCard && !isSend) return undefined
+
+  return { to, since: note.mtimeMs, isCard, isSend }
 }
 
 /** The word the pane draws for a session's state. */

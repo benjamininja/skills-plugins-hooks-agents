@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up)
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up; Revision 5, 2026-12-27: the pane sends a cleared planner its start line, on the planner's own note)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555; Revision 5: #563 (parent #426)
 
 ## Context
 
@@ -50,6 +50,9 @@ failed re-key was a toast the session never read).
   at its first message, so no route the mod has could send it there (the
   planner's ruling on #351, 2026-12-23).
 
+*Revision 5 changes this bullet: the pane sends one start line into a
+just-cleared chat, a planner's own, and only on that planner's own note.*
+
 ## Not built, and why
 
 - **A boundary file written at the prep** (the ticket's first candidate): a
@@ -70,7 +73,8 @@ failed re-key was a toast the session never read).
   claims the role, a quoted start line at its very beginning too. A message
   that quotes one further on does not.
 - A cleared session restarts only when the owner types its start line. A
-  restart by the mod is a ticket of its own, with the routes that are left.
+  restart by the mod is a ticket of its own, with the routes that are left
+  (*Revision 5 builds it for a planner that clears its own chat*).
 
 ## Revision 1 (2026-12-24): how the session is told
 
@@ -255,3 +259,79 @@ whatever it is.
 **Not built.** Reading every prompt until one claims: a start line pasted
 into any chat, to ask about it, would take the role from the session that
 holds it.
+
+## Revision 5 (2026-12-27): the pane sends a cleared planner its start line, on the planner's own note
+
+Ticket: tools #563 (parent #426), mod 0.24.0. This section replaces one
+statement of the Decision and of Revision 3: that the mod sends nothing into
+a just-cleared chat. The owner chose it by button on #426 ("Try the pane"),
+after asking a manager to send the line failed on 2026-12-27: a session that
+is busy, or has a question to the owner open, does not get the request. The
+mod runs on a timer beside the model, so it does not wait for a turn.
+
+**What was found.** `$.session.send({ to, text })` with the app's own id of
+the chat as a plain string starts a cleared chat, also from a timer; the form
+`{ sessionId }` does not reach one. A cleared chat in the desktop app runs no
+mod before its first message, so the line has to come from another open chat.
+`$.fs.write(path, text, { ifVersion: 0 })` creates a file for one caller alone
+across the open chats. `session.send` answers `isDelivered: true` when the
+message is queued, never that it was read.
+
+**Why a note, and why it does not guess.** The mod can't tell a clear from a
+closed chat: the app reports a clear with a reason that leaves the record
+`closed`, and one record even stayed `busy`. So the mod does not infer a
+clear. The planner says it: after the app has said yes to its clear of its
+own chat, it writes `restarts/<session id>.md` with its app id and nothing
+else. Its role line (the sentence only a planner's line carries) names the path
+and says when. A manager, an assistant, the owner's own clear, a chat that is
+closed, the evening and a clear the app refuses leave no note, so nothing is
+sent for them.
+
+**Who may send.** Every open chat's pane, whether it holds a role or not, reads
+`restarts/` at its read. A note is acted on when all of these hold: it holds one
+id of the form `local_` and a UUID, and nothing else; it is 1 to 30 minutes old;
+it is as new as the record's last turn start (a message before the clear makes
+the app drop the clear, and the note then counts no more); the record is a
+planner's, is not `ended`, and does not count as running by `seenOf` (so a
+closed, a cleared and a stopped record pass, a `busy` one with a heartbeat more
+than 90 seconds old too); no other record of the same kind, project and branch
+counts as running; and the planner's own start line is fresh and names the
+record's kind and branch. **One sender:** the chat that creates
+`restarts/<id>.sent` with `ifVersion: 0` sends, after reading the records once
+more. **What is sent,** once: the start line, word for word, and one line
+below it, `Sent by the owner-queue pane for this planner's own restart.` There
+is no second send, whatever comes back. The new chat claims as any start line
+another session sent does, only while the role is free (F11 of Revision 3).
+
+**The word to the owner.** Every pane shows a red card when a note is more than
+5 minutes and less than 12 hours old, the note's form, newness, the record and
+the other records hold as above, and the role still has no running session. It
+names the planner, says since when its chat has been empty, and has Copy start
+line. It is read from the files alone, so it also comes when no chat sent, or
+the chat that sent was closed. **Tidying:** the pane that sees the role running
+again removes the note and the `.sent` file; a failed removal changes
+nothing, since the note is too old after 30 minutes for a send and after 12
+hours for a card.
+
+**What is accepted.** The note is written by a model, so its id is only checked
+for its form. The app's id of a chat is not the session id the records carry,
+and the mod cannot read it, so the id in the note cannot be tied to the
+planner's record (the security review of this change found it, and it is parked
+for the planner: a design question). A note that names another chat's id
+would send the planner's own start line there, as a message in that chat. A chat that already holds a role
+claims nothing from it, and any chat is refused the role while it runs. Only a
+planner's own fresh start line is ever sent, and the sender has no other text
+to send. A send that needs more than the start line
+and its one line, any way to send for another role than a planner, or a
+condition of the list the code cannot read, is not built and goes back to the
+planner.
+
+**Not built.** A guess from the record alone (a clear is not told from a
+closed chat); a second send after a failed one (the card is the owner's word
+instead); a send for a manager or an assistant (a planner resets its managers,
+and the owner clears the planners in the morning).
+
+**The rule text** that tells a planner to clear itself and write the note is
+not in this revision. `session-rules` and the planner's template come in their
+own pull request once this mod runs live; until then no planner writes a note,
+so nothing is sent.

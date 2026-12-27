@@ -307,8 +307,10 @@ line: the committed constant from its role file, the same at every
 boundary. The mod measures and prompts that prep, and stores the start
 line; the
 session's model never counts for itself. Each tracked session's own copy of
-the mod does the measuring and pulls its instructions. No session pushes to
-another (#161, the planner's ruling).
+the mod does the measuring and pulls its instructions. No session pushes
+another one a prep (#161, the planner's ruling). The one thing the pane sends
+into another chat, since 0.24.0, is a cleared planner's own start line, on that
+planner's own note (below, "A planner's own restart").
 
 - **Tracked sessions** (0.14.0, ADR-0021). A role is known by its kind,
   its project and its state branch. The kinds are `planner`, `manager` and
@@ -409,8 +411,10 @@ another (#161, the planner's ruling).
   stopped part way included, leaves the line as it was sent. A taken-back line leaves the sent list, so it goes again if its
   fact returns (the planner's ruling on #439).
 - **The start line after a clear.** The mod sends nothing into a
-  just-cleared chat: after a clear the start line is typed by the owner,
-  or sent by a manager's planner at a reset (#427). Both claim, and the live
+  just-cleared chat on its own guess: after a clear the start line is typed by
+  the owner, or sent by a manager's planner at a reset (#427), or, since
+  0.24.0, by the pane for a planner that wrote its own note (below, "A
+  planner's own restart"). All three claim, and the live
   check of 2026-12-26 saw a sent one give a manager its record, with its
   role and state branch, within five seconds (mod 0.19.0).
 - **Where a start line is read (0.20.0, #443).** At `prompt.submit` alone,
@@ -451,9 +455,9 @@ another (#161, the planner's ruling).
   is not given a running holder's branch by a sent line either, and the line
   says it keeps its own role. The refusal line is said once, to the session
   it was made for.
-- **The store.** Three folders in the mod's own data folder, beside
+- **The store.** Four folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
-  The plugin's `.gitignore` names all three, so they are never committed:
+  The plugin's `.gitignore` names all four, so they are never committed:
   - `sessions/<id>.json`: each tracked session's own record. Only that
     session writes it, except that a later claim marks it `ended`. It holds
     its role and name, its kind, project and branch, its state (`busy` at a
@@ -466,10 +470,19 @@ another (#161, the planner's ruling).
     and `"why": "prepare"`).
   - `start-lines/<id>.md`: the session's start line, and nothing else.
     Only the session writes it, whole, in the last step of its prep.
+  - `restarts/<id>.md` and `restarts/<id>.sent` (0.24.0): a planner's note
+    that its own clear is done, with its app id and nothing else, and the
+    marker of the one chat that sent for it. Only a planner writes the note;
+    only the pane writes and removes the marker.
 
-  The records are files, not keys in the mod's `$.store`, because `$.store`
-  is one JSON file with no compare-and-set: two sessions writing it at the
-  same moment could lose a write.
+  The records are files, not keys in the mod's `$.store`, which they were
+  made for when `$.store` was one JSON file with no compare-and-set: two
+  sessions writing it at the same moment could lose a write. The engine has
+  `ifVersion` now, on `$.store`, `$.fs.write` and `$.fs.remove`, and 0.24.0
+  uses it for one thing only: the `.sent` marker, created with `ifVersion: 0`
+  so that one chat alone sends. `$.fs.remove` takes the note and the marker
+  away when the role runs again. The records and the start lines stay as
+  they were: emptied on a claim, never removed.
 - **What the pane shows of a session.** A fresh heartbeat means running,
   busy or idle as the record says. `closed` means closed. A heartbeat three
   beats stale with no `closed` means stopped. Stopped and closed are drawn in
@@ -531,6 +544,48 @@ another (#161, the planner's ruling).
   project is listed too; the Start lines page does not draw it. A session with
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
+- **A planner's own restart (0.24.0, #563).** The mod cannot tell a `/clear`
+  from a closed chat (the app reports a clear with a reason that leaves the
+  record `closed`), and a cleared chat runs no mod before its first message,
+  so another open chat has to send the start line. The mod does not guess:
+  a planner's role line tells it to write `restarts/<session id>.md`, with the
+  app's own id of its chat (`local_` and a UUID, the id a clear keeps; it is
+  not the session id) and nothing else, after the app has said yes to its
+  clear of its own chat.
+  Only a planner's line carries that sentence. Every open chat's pane, role
+  or not, reads `restarts/` at its 15-second read and acts on a note only
+  when all of these hold: the note holds one id of the form `local_` and a
+  UUID; it is 1 to 30 minutes old; it is as new as the record's last turn
+  start (a message before the clear makes the app drop it); the record is a
+  planner's, is not `ended` and does not count as running (closed, cleared
+  and stopped records, and a `busy` one with a heartbeat more than 90 seconds
+  old, all pass); no other record of the same kind, project and branch runs;
+  and the planner's own start line is fresh and names the record's kind and
+  branch. The chat that creates `restarts/<id>.sent` with `ifVersion: 0`
+  sends, once, after reading the records again: the start line word for word,
+  and below it `Sent by the owner-queue pane for this planner's own restart.`
+  There is no second send, whatever comes back (`isDelivered` says only that
+  the message was queued). The new chat takes the role as any sent start line
+  does. When the role runs again, the pane that sees it removes the note and
+  the marker; a failed removal changes nothing.
+- **The red card of a restart that did not take (0.24.0).** In every pane,
+  at the top of both pages and whatever the project filter says, a card
+  names a planner whose note is 5 minutes to 12 hours old, whose chat has
+  been empty since the note was written, and whose role still has no running
+  session, with `Copy start line`. It is read from the files alone, so it
+  also comes when no chat sent, or the chat that sent was closed, and it goes
+  when the role runs. Held back: the owner's own clear, a chat that the owner
+  or the app closes, the evening, and a clear the app refuses leave no note,
+  so nothing is sent for them. With no other chat open nobody sends.
+
+### What is new in 0.24.0 (#563, the pane sends a cleared planner its start line)
+
+- **A cleared planner starts again by itself,** one to two minutes after its
+  own clear, when it wrote its note; if it does not, every pane shows a red
+  card with the start line to copy after 5 minutes. A manager, an assistant or
+  a chat with no note is sent nothing.
+- **A planner's role line gains one sentence** about the note. The rule text
+  that tells a planner to write it comes with its own pull request.
 
 ### What is new in 0.23.3 (#555, a note before the start line)
 
