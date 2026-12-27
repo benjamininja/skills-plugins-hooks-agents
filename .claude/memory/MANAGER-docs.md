@@ -32,30 +32,31 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 16:18 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
-start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
-This block: 128 lines, about 8,562 bytes. Not a day's end, so no accuracy pass.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
-Tools planner, and after any other clear he types it again.
-**No builder runs,** and no subagent or background run is left. `main` stands at `3176f99` (PR #556), its
-tests running at this save. The main checkout and the live clone stand at `e2a073e`, one merge behind.
-Worktrees: locked 3, refused for another reason 4, all else 0; no loose branch.
+2026-12-27, 16:28 UTC, by session 482d67d8-1765-45a3-8e21-5518c1381f22, the lane's twelfth
+start. At work, not prepared: a save between preps. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, at this start; that word carries over a
+reset by the Tools planner, and after any other clear he types it again.
+**One builder runs:** #51. `main`, the main checkout and the live clone stand at `9c624c4` (PR #559); its
+tests on `main` were still running at this save.
 
 ### Next
 
-1. **#51, the rename** (medium), on Ben's go (issues/52 issuecomment-8122890170); nothing blocks it since #52
-   closed. Before the dispatch: `main` green at its newest commit, and the closeout pull for PR #556 done by the
-   general manager (asked in issues/52 issuecomment-8124793088; it was prepared at 300K too). Read
-   `references/ticket.md`, `references/lanes.md`, "Before a dispatch" of `PROJECT-RULES.md` and
-   `references/dispatch.md` first. New since PR #560: the dispatch takes `-Ticket <n>`.
-2. **Then, in this order** (issues/545 issuecomment-8123734860): **#432** (low, under the trial of #300),
+1. **#51, the rename** (medium): dispatched (issues/51 issuecomment-8125002690). The builder pushes the renames
+   and ends its turn. Then, in this order:
+   - read its commit; a queue Action or a button for Ben with the one update command, run in the builder's
+     worktree with the main checkout's interpreter: `tools/update_vendor_skills.py --apply writing-for-agents`;
+   - look at the result (three new files, a new pin, nothing else), then tell the builder to go on;
+   - at its green PR: the reviewer, the re-proof with the vendor check, and Ben's merge word with the
+     auditor's table.
+2. **Then, in this order** (issues/545 issuecomment-8123734860): **#432** (low, under the trial of #300; its card
+   is in Backlog, the planner moves it when #51 is merged),
    **#547** (new body, Ben's go for all 18), **#57**, **#176** (Ben keeps the full audit). Each changes
    `vendor-skills.json`, so one at a time.
 3. **After #51 and #432** the links in Ben's skills folder change: `tools/relink_live.ps1 -Apply -Prune`, by his
    hand, one run for both if they merge close together (#432, "For the manager"). The entry of #52 is the
    model: a dry run first, and the line he should see at the end.
-4. **The planner's start line:** when the Tools planner restarts itself it asks for it, also while this
-   manager is prepared. The steps are "The sender" in `references/reset.md`.
+4. **The planner's start line:** on hold since 2026-12-27 (#562, F7, PR #564): Ben types a planner's two lines
+   until the pane sends them (#563). If the planner asks for it, the lines go to the queue as an Action.
 5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
@@ -63,19 +64,20 @@ Worktrees: locked 3, refused for another reason 4, all else 0; no loose branch.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-27, 15:16 UTC: one mark, #201 of the general lane, in In Progress with `waits:planner`.
+     2026-12-27, 16:25 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: nothing from this lane.
-- On the general manager: the closeout pull for PR #556, which #51 waits for.
-- On the planners: nothing.
+- On Ben: nothing yet. His one update for #51 comes when the builder stops.
+- On `main`'s tests at `9c624c4`: no merge before they are green (the owner-queue manager's ask).
+- On PR #564: no other PR touches `docs/handoff/baseball-session-dispatch.md` until it is merged.
 
 ### In flight
 
-- Nothing. No builder and no open PR of this lane.
+- `t51-writing-for-agents`, session 93ed6a4b-32cf-47d0-ad44-5a55ac834797, ticket #51, medium, base `9c624c4`.
+  No PR yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -155,6 +157,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   (pull/556 issuecomment-8124792372).
 - 2026-12-27, Ben by button in the planner's chat, by its report: "All 18, full audit" for #547 and #176
   (issues/545 issuecomment-8123734860).
+- 2026-12-27, Ben by button here: "Start, keep the line" for #51 (issues/51 issuecomment-8125002690).
 
 ## Reference
 
