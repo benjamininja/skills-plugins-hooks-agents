@@ -32,37 +32,41 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:57 UTC, by session 1d0ce45a-9b50-40ee-b01a-81deac62442b, the lane's fourteenth
-start. A save between preps: **not prepared,** at work. Compacts since the last clear: 0.
+2026-12-27, 18:16 UTC, by session 1d0ce45a-9b50-40ee-b01a-81deac62442b, the lane's fourteenth start.
+**Prepared, at the end of the day** (Ben's word, by the planner's message). Compacts since the last clear: 0.
+**Accuracy pass** made at this time: `state_refs.py`, then each item under Next, Waiting and In flight against its
+record on GitHub. Not checked: the older lines under Decided, beyond the state of the tickets they name.
+This block: 149 lines, about 10772 bytes. The read list: about 52813 bytes, the queue file's 14,019 included.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-One builder of this lane runs, `t547-skill-updates`: see In flight. No subagent.
-`main`, the main checkout and the live clone stand at `a0d9e03` (PR #575), its tests green. The general manager
-merges PR #576 next.
+One builder stands idle with work left, `t547-skill-updates`: see In flight. No subagent or background run is left.
+`main`, the main checkout and the live clone stand at `e8bd51c` (PR #578, new `session-rules` text). `main`'s tests
+there: ended green.
 Worktrees: locked 3 (one of this lane), refused for another reason 5 (four `state/` ones and the planner's
 `planner-security-text`), all else 0; no loose branch.
 
 ### Next
 
-1. **#547, builder `t547-skill-updates`** (medium, dispatched on Ben's go in the body; issues/547
-   issuecomment-8126755124). In this order:
-   - the builder posts its plan and stands still;
-   - Ben runs the 18 updates by the queue entry. When it is ticked: read `git status` in the worktree and the 18 new
-     pins in `vendor-skills.json`, then tell the builder to go on (its brief calls it Turn 2);
-   - the builder posts the audit tables on the ticket and sends a ready Decision for Ben: to the queue;
-   - the PR: likely 600 lines or more, so two review passes at `high`. At the re-proof, also the check with no
-     argument on a copy of the head's tree: no `UPDATE available` for the 18 names;
-   - Ben's word at the head: `skills/`, `plugins/` and `vendor-skills.json` change. After it, one line to the
+1. **#547: a fresh builder goes on with it, in the morning** (medium; Ben's go in the body holds). Ben has run the 18
+   updates and all are in (issues/547 issuecomment-8127171056).
+   - **The updates are not committed.** They stand only in the worktree `t547-skill-updates`, 77 changed paths on
+     `a0d9e03`: nothing there is removed, restored or switched.
+   - Replace the builder (`reset.md`, "Builders"; `dispatch.md`, "Follow up"): the same name, tier and ticket, with
+     `-NoSetup`. Its brief: the ticket's body, the plan (issuecomment-8126793700) and the comment above, from the
+     plan's "After Ben's run" on. Two things that text must keep: the six records the check calls stale are put back,
+     but for `semantic-model-rest-api.md`; and the bless command goes by `.venv/Scripts/python.exe`, since the text of
+     the agent `vendor-sync-reapply` names a form that is refused.
+   - Then the builder posts the audit tables on the ticket and sends a ready Decision for Ben: to the queue.
+   - The PR: likely 600 lines or more, so two review passes at `high`. At the re-proof, also the check with no
+     argument on a copy of the head's tree: no `UPDATE available` for the 18 names.
+   - Ben's word at the head: `skills/`, `plugins/` and `vendor-skills.json` change. After the merge, one line to the
      dynasty planner (the Power BI texts were rewritten).
 2. **Then, one at a time** (issues/545 issuecomment-8123734860), each when its card is in Ready: **#57**, **#176**
-   (Ben keeps the full audit).
-3. **The link step of #432, by Ben's hand:** the ready Action went to the general manager on 2026-12-27, about 17:47 UTC.
-   When Ben has run it: the folder `setup-project-memory` is gone from his skills folder and the summary line says
-   43 correct and 1 pruned. Record it on #432; the entry can leave the queue.
-4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+   (Ben keeps the full audit; a folder the auditor read in #547 is not read twice).
+3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
@@ -75,13 +79,14 @@ Worktrees: locked 3 (one of this lane), refused for another reason 5 (four `stat
 
 ### Waiting
 
-- On Ben, two Actions, both with `Session:` 1d0ce45a-9b50-40ee-b01a-81deac62442b: "Remove the link to the skill that
-  has left: one command" (#432), in the queue; and "Run the 18 skill updates in the builder's folder: one block"
-  (#547), sent to the general manager.
+- On Ben: nothing. He ran both Actions of 2026-12-27 and ticked them (issues/547 issuecomment-8127171056, issues/432
+  issuecomment-8127171505). Both are recorded with their comments, so the general manager can take them out.
 
 ### In flight
 
-- `t547-skill-updates`, session f1ad644d-b961-48e8-9bb4-f652682578d7, ticket #547, medium, base `a0d9e03`.
+- `t547-skill-updates`, session f1ad644d-b961-48e8-9bb4-f652682578d7, ticket #547, medium, branch
+  `worktree-t547-skill-updates` at `a0d9e03`, no commit of its own and no PR. Its plan is posted; it was not woken
+  after Ben's run.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -107,6 +112,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
+- At #547's PR: did the security-review agent read the diff? It is the first of the three builders that #574 still
+  waits for (issues/574 issuecomment-8126364677). Record it there.
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
@@ -204,5 +211,5 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   `tools/update_vendor_skills.py` with no argument, by the main checkout's interpreter.
 - `main`'s run is read with `gh run list --event push --commit <sha of origin/main>`.
 - An idle builder still holds its worktree's lock: `claude stop <short id>` first, then the closeout's dry run.
-- A builder's security-review agent gets its diff when its prompt says: no `cd`, no `git -C`, one command per call, the
-  first one exactly `git diff --merge-base origin/main` (#574). Until #574 lands, put this in each brief.
+- A builder's security-review agent gets its diff only by the prompt that `references/builder.md` gives since
+  PR #578; a brief need not repeat it.
