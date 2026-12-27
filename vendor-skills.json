@@ -312,7 +312,7 @@
       "pinned_commit": "2b3530e8be2b89d0bbfe50833f24fd36b79d6397",
       "source_path": "plugins/powerbi-authoring/common",
       "local_path": "skills/_powerbi-authoring-common",
-      "_comment": "Shared reference docs (COMMON-CLI.md, COMMON-CORE.md, ITEM-DEFINITIONS-CORE.md) linked by the powerbi-authoring skills above via relative paths. Nested inside skills/ (not repo root) for shorter relative paths; not itself a skill (no SKILL.md, never symlinked/junctioned on its own)."
+      "_comment": "Shared reference docs (COMMON-CLI.md, COMMON-CORE.md, ITEM-DEFINITIONS-CORE.md) linked by the semantic-model-authoring skill above via relative paths. Nested inside skills/ (not repo root) for shorter relative paths; not itself a skill (no SKILL.md, never symlinked/junctioned on its own)."
     },
     {
       "name": "ponytail",

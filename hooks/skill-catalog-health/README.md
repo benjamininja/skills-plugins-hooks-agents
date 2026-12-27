@@ -26,7 +26,7 @@ on Windows each start is slow, and the hook's limit is 5 seconds.
    replace it. Claude Code runs every entry in the array; their outputs
    concatenate into context.
 
-No `sqlite3`/`jq` dependency — pure `bash`/`awk`.
+No `sqlite3`/`jq` dependency — pure `bash`.
 
 ## Disable
 
