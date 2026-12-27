@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 14:00 UTC, by session
-cf3c9415-868a-4471-9ec3-ceb924d1eed9, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** past the 300K alarm. Compacts since the
-last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over
-a reset by the planner; after any other clear he types it again.
+2026-12-27, 14:15 UTC, by session
+ea7afe0d-a62b-455f-8dba-639ab3100219, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,** not prepared: reset by the planner at
+about 14:03 UTC. Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
+over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `a23d996` (PR #538). Its test run was still going at the save. No background
-run of this manager is going on. Sizes: this block 118 lines and 8,227 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `a23d996` (PR #538), and its test run is green. No background run of this
+manager is going on.
 
 ### Next
 
@@ -29,7 +29,10 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `a23d996`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
+1. **The planner's two PRs, on Ben's answer in the queue:** the state PR #543 at `142ff68` (Green, pull/543
+   issuecomment-8122187008) and https://github.com/benjamininja/dotclaude/pull/29 at `5017ed0`. On his yes: read `main` and
+   Green again, merge, pull the two checkouts and Ben's `.claude` folder, record it on both PRs, take the entry out, tell the
+   planner. If a head has moved, ask again. The worktree of the dotclaude branch is the planner's to remove.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
@@ -43,7 +46,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: nothing in the queue. The token Action of #191 was ticked and is out; its test (line 3 of the try) is the planner's.
+- On Ben: one Decision in the queue, "Merge the Tools planner's two PRs: its state file and one sentence in the preferences",
+  `Session:` ea7afe0d-a62b-455f-8dba-639ab3100219. The token Action of #191 was ticked and is out; its test (line 3 of the try) is the planner's.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
