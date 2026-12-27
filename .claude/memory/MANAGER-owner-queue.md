@@ -34,24 +34,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:45 UTC, by session d7583c08-90d4-4397-a132-f3900402e308, named
-**tools-owner-queue-manager**. Not prepared: at work. No builder runs; one background command
-watches `main`'s tests on `a8bd7f5`; no subagent. Compacts since the
+2026-12-27, 15:49 UTC, by session d7583c08-90d4-4397-a132-f3900402e308, named
+**tools-owner-queue-manager**. Not prepared: at work. No builder, no background command and no
+subagent. Compacts since the
 last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** PR #558 is merged as `a8bd7f5` and #226 closed; #555 is open, tier low,
-nothing blocks it, its card in Backlog; the main checkout and the live clone stood at `8ab8f66`,
-two merges behind. Not checked: the live checks under "Reads and checks due".
+**Checked at this save:** `main` was green at `a8bd7f5`; the general manager merged PR #552 after
+it (`1eb3928`), its tests and pulls not yet read; #555 is open, tier low, nothing blocks it, its
+card in Backlog. Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
 The order is #407's body. All of it is done; #555 follows it.
 
-1. **Close out `t226-how-it-works`** (#226, PR #558 merged as `a8bd7f5`) once the general manager
-   has sent the heads of its closeout pulls: stop its session, `closeout.py` dry run, then with
-   `--apply`, `claude rm`, then the branch sweep.
-2. **#555**, tier low: a note that comes before the start line leaves a restarted chat without its
+1. **#555**, tier low: a note that comes before the start line leaves a restarted chat without its
    role. When the planner has moved its card to Ready and taken `waits:planner` off, and the main
    checkout is level with `origin/main`, dispatch it under the trial of #300, with the start check
    first: `t555-first-prompt`, `-NoSetup` (`venv: no`), the brief is the ticket's body.
@@ -62,7 +59,7 @@ The order is #407's body. All of it is done; #555 follows it.
 ### Waiting
 
 - On the planner: the card of #555 to Ready (issues/555 issuecomment-8124137532).
-- On the general manager: the closeout pulls after `a8bd7f5`.
+- On the general manager: the pulls after PR #552 (`1eb3928`), before #555 is dispatched.
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
@@ -72,8 +69,7 @@ The order is #407's body. All of it is done; #555 follows it.
 
 ### In flight
 
-- **`t226-how-it-works`**, #226: done and idle, at its 300K save, session
-  8494d289-a5ce-4f00-a689-130cf6de0bae, nothing parked. Its closeout is Next 1.
+No builder and no open PR. `t226-how-it-works` is closed out.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched six tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534) and
@@ -197,6 +193,8 @@ The older lines are on their tickets; the last full list is at `8272b38` of this
   in the main checkout before `EnterWorktree`.
 - A command that must run inside a builder's worktree goes in a subshell,
   `( cd <worktree> && ... )`. A plain `cd` moves the whole session there.
+- A background command holds the folder it was started in. One started while this session stood in
+  a builder's worktree made `closeout.py` say `in use` (2026-12-27). Start them from elsewhere.
 - The lane's files: `plugins/owner-queue/` and its tests. Every other
   file is the general manager's.
 - A fresh builder on an open PR's branch: stop the old session by its short
