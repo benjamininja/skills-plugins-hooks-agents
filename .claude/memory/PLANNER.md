@@ -46,7 +46,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
    **The docs lane:** #528 after #54, since both write `README.md`: its card goes to Ready then. **#533** (medium, the baseball guide) is blocked by
    #185 and #528; the planner reads its PR. #487's closing is asked by the docs manager.
 6. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last)
-   and the morning after it (start line about 12:00 UTC, two resets by 12:16, the brief to Ben only about 12:57): how long, who was asked twice, what was lost, and whether `references/day.md` takes Ben's softer form (merges in
+   and the morning after it (start line 12:17 UTC, two resets by 12:18, the brief to Ben only 12:43): how long, who was asked twice, what was lost, and whether `references/day.md` takes Ben's softer form (merges in
    hand go on). **#472, the map:** left are which sessions have to be open, and whether a full machine slows the work, or closing it, since
    every ticket under it is closed (issues/487 issuecomment-8100475141, which also asks whether #401's card belongs in In Progress); about
    2027-01-09 count again against issues/493 issuecomment-8095933989.
