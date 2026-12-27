@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:22 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
+2026-12-27, about 17:50 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
 **tools-owner-queue-manager**. Not prepared; it has no work in hand. Compacts since the last
 clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
@@ -45,11 +45,14 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body. All of it is merged and closed out: **the lane is empty.**
+The order is #407's body, corrected on 2026-12-27. All of it is merged and closed out. **The lane
+ends when both live checks have passed** (Ben's answer, issues/407 issuecomment-8126410291); then
+`lanes.md`, "Folding a lane back", runs with no new question. Until then this manager takes a fix
+that a check, or A1 and A2 of PR #568, asks for.
 
-1. **#407:** the planner has been told and asks Ben whether the lane ends (issues/407
-   issuecomment-8126052356, label `waits:planner`). On his yes, step 1 of `lanes.md`, "Folding a
-   lane back", is this manager's. On a no, the planner gives the next order.
+1. **The documents of the mod have errors to correct** (issues/407 issuecomment-8126586065, 14
+   rows, text only). Ben is asked in this chat whether they are corrected before the lane ends. On
+   his yes: the ticket's text goes to the planner for its tier and place.
 2. **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 3. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
@@ -64,7 +67,7 @@ The order is #407's body. All of it is merged and closed out: **the lane is empt
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
   work, and after every role session has answered. Ben was told to wait for that word. No entry
   of this session is in the queue.
-- On the planner: #407, the question to Ben whether the lane ends.
+- On Ben, in this chat: whether the documents are corrected before the lane ends.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
@@ -118,6 +121,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, Ben by button in the planner's chat: the lane ends "After live checks" (issues/407
+  issuecomment-8126410291).
 - 2026-12-27, Ben by button here: PR #568 merged at `59f97dc` as `50e374d` (pull/568
   issuecomment-8125929056).
 - 2026-12-27, the planner: the id in a planner's note is checked for its form only, and that is
