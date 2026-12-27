@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 16:24 UTC, by session
+2026-12-27, 16:28 UTC, by session
 60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. Compacts since the clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-27,** after the clear of about 15:53 UTC; it carries over a reset by
@@ -16,7 +16,7 @@ the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `9c624c4` (PR #559); its test run was going on at 16:24 UTC, and the owner-queue
 manager reads it. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer is going on. Size of this block: 147 lines / about 10931 bytes (budget 300 / 18,000).
+No background run and no reviewer is going on. Size of this block: 155 lines / about 11927 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -38,8 +38,13 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 2. **#358,** PR #561: the planner said yes to the seventh file (issues/358 issuecomment-8124754653), and the builder takes `main` in,
    adds the line and sets 0.9.41 in one push. When it reports green: the full code review, the re-proof, and Ben's merge word.
    No merge before `main`'s run at `9c624c4` is green.
-3. **#562** (six advisories of PR #560's review, `Tier: unset`): the planner sets its tier; five of them come before step 5 of #191,
-   the switch, whose draft is issues/191 issuecomment-8123587639.
+3. **PR #564** (#562, the planner's own, at `2482376`): the document review is done, nothing blocking, three advisories (pull/564
+   issuecomment-8125021605). After PR #561 is in: one message to the planner, which takes `main` in (0.9.42) and may fix them in the
+   same push. Then the re-proof at the new head, and Ben's word. Step 5 of #191, the switch (draft: issues/191
+   issuecomment-8123587639), waits until it is in and each manager here has started since.
+   **#557** (low): Claude Code protects `.pre-commit-config.yaml`, so Ben changes the one line by hand (the queue's Action). After
+   his tick: check the diff in the builder's worktree, one message to the builder. At re-proof the manager runs the hook over the
+   PR's range, over all files, and over a planted fault in a scratch copy; then one line to dff-planner about its own pin (#410).
 4. **#233** (low, its body is the brief): after #358, which changes the same README and `plugin.json`. The block of deny rules is read
    from the main checkout's `.claude/settings.local.json`, goes to the builder privately, and stays out of public text. The
    manager shows its own refused call at re-proof (issues/233 issuecomment-8124002875).
@@ -58,8 +63,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing in the queue.
-- On the planner: the tier of #562; the cards of #233 and #551.
+- On Ben: the Action "Change one line in the hook's settings file, so the check reads a whole pull request" (#557), session
+  60afc84d-ce7d-4663-ace9-a5f33dfc6fe8.
+- On the planner: the cards of #233 and #551; its push on PR #564 after PR #561.
 - On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
@@ -71,13 +77,15 @@ issuecomment-8122889755).
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`.
 - **t358-setup-findings,** #358, session 20d98faa-48fe-443a-9222-29d27540c3b1: low, since about 15:57 UTC under the trial of #300
   (issues/358 issuecomment-8124402723), from `1eb3928`.
+- **t557-hook-pin,** #557, session e7a8e0db-a634-47e3-ab95-b4ece4cb3a94: low, since 16:26 UTC under the trial of #300, parked for
+  Ben's hand (issues/557 issuecomment-8125016155).
 - PR #529 (#295) stands at `7b53129` until its builder pushes. PR #561 (#358) stands at `c7d0fd5`, red on Windows, until its builder pushes.
 
 No reviewer is running. The last sweep was after PR #560: its branch deleted here and on origin.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54 and #540, all merged, and #358, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54 and #540, all merged, and #358 and #557, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
