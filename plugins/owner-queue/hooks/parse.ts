@@ -97,7 +97,8 @@ export function parse(text: string): OwnerItem[] {
     if (!item) continue
     const body = line.trim()
     if (body === '') continue
-    const field = /^[-*]\s+\**([A-Za-z][A-Za-z ]{0,24}?)\**:\**\s*(.*)$/.exec(body)
+    // A field's bullet stands at the start of its line; an indented one is text (#347).
+    const field = /^[-*]\s+\**([A-Za-z][A-Za-z ]{0,24}?)\**:\**\s*(.*)$/.exec(line)
     if (field) {
       item.fields.push({ label: field[1].trim(), value: field[2].trim() })
       continue
@@ -385,7 +386,7 @@ export function answerOf(item: OwnerItem): string | undefined {
   return pick(item, 'answer')
 }
 
-const ANSWER = /^\s*[-*]\s+\**Answer *\**:/i
+const ANSWER = /^[-*]\s+\**Answer *\**:/i
 
 /**
  * For each line, true when `parse()` reads it as the file's structure: false
@@ -671,6 +672,31 @@ export function layout(item: OwnerItem, without: string[] = []): OwnerPart[] {
         ...list.steps.map((text, n) => ({ ...part(text), step: n + 1 })),
       ]
     })
+}
+
+/**
+ * Text with each `[text](address)` written `text (address)`, so a link shows
+ * where it leads. A code mark and a fenced block stay as written (#347).
+ */
+export function plainLinks(text: string): string {
+  return text
+    .split(/(```[\s\S]*?```|`[^`\n]*`)/)
+    .map((piece, at) =>
+      at % 2 === 1 ? piece : piece.replace(/\[([^\]\n]*)\]\(([^)\s]*)\)/g, '$1 ($2)'),
+    )
+    .join('')
+}
+
+// Control characters but LF, CR and tab; zero-width and bidirectional ones (#347).
+const HIDDEN =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g
+
+/** The text for the clipboard without hidden characters, and whether any went. */
+export function cleanCopy(text: string): { text: string; isChanged: boolean } {
+  const kept = text.replace(HIDDEN, '')
+
+  return { text: kept, isChanged: kept !== text }
 }
 
 /** The items still waiting on the owner, as the pane numbers them. */

@@ -5,6 +5,7 @@ import {
   answerOf,
   carried,
   clean,
+  cleanCopy,
   codes,
   comment,
   commit,
@@ -19,6 +20,7 @@ import {
   notesOf,
   options,
   parse,
+  plainLinks,
   problemLine,
   recommended,
   reference,
@@ -602,6 +604,54 @@ test('an Answer with a space before the colon is removed by Change answer', () =
   const changed = answer(written, first, '(b) y')
   expect(answerOf(parse(changed)[0])).toBe('(b) y')
   expect(changed.match(/- Answer/g)?.length).toBe(1)
+})
+
+const INDENTED = `## Decisions
+
+### [ ] Who merges
+- Options: (a) yes; (b) no
+- Steps: do this first
+  - Session: other-9
+  - Answer: (a) yes | pane, 2026-12-27 10:00:00, session s1
+  - Options: (a) x; (b) y
+- Session: mine-1
+`
+
+test('#347: an indented bullet inside a field is text of that field, never a field', () => {
+  const [item] = parse(INDENTED)
+  const labels = item.fields.map(field => field.label)
+
+  expect(labels).toEqual(['Options', 'Steps', 'Session'])
+  expect(item.fields[1].value).toContain('- Session: other-9')
+  expect(item.fields[1].value).toContain('- Answer: (a) yes')
+  expect(answerOf(item)).toBe(undefined)
+  expect(options(item).map(one => one.text)).toEqual(['yes', 'no'])
+})
+
+test('#347: Change answer leaves an indented Answer line where it is', () => {
+  const [item] = parse(INDENTED)
+
+  expect(unanswer(INDENTED, item)).toBe(INDENTED)
+})
+
+test('#347: a link is drawn with its address, and code marks stay as written', () => {
+  expect(plainLinks('see [the docs](https://example.com/a) now')).toBe(
+    'see the docs (https://example.com/a) now',
+  )
+  expect(plainLinks('[a](x) and [b](y)')).toBe('a (x) and b (y)')
+  expect(plainLinks('run `echo [a](b)` here')).toBe('run `echo [a](b)` here')
+  expect(plainLinks('x `[a](b)` and [c](d)')).toBe('x `[a](b)` and c (d)')
+  expect(plainLinks('```\n[a](b)\n```\n[c](d)')).toBe('```\n[a](b)\n```\nc (d)')
+  expect(plainLinks('no link here')).toBe('no link here')
+})
+
+test('#347: a copied text holds no hidden character, and the report says so', () => {
+  const hidden =
+    '\u0000\u0007\u001b\u007f\u0085\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a\u202e\u2066\u2069'
+  const kept = 'a\tb\r\nc'
+
+  expect(cleanCopy(`ls${hidden} -la`)).toEqual({ text: 'ls -la', isChanged: true })
+  expect(cleanCopy(kept)).toEqual({ text: kept, isChanged: false })
 })
 
 test('an answered Action leaves the count of open decisions', () => {

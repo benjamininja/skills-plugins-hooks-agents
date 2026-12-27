@@ -185,7 +185,7 @@ test('presses are staged, and Submit writes them and sends one message', async (
   expect(toasts.at(-1)).toBe(
     'Queue read: Owner: 1 decision, 1 action, 1 answered',
   )
-  expect(await ui.find({ text: /owner-queue 0\.23\.1/ })).toBeDefined()
+  expect(await ui.find({ text: /owner-queue 0\.23\.2/ })).toBeDefined()
 
   await ui.unmount()
 })
@@ -315,6 +315,49 @@ test('a pressed option whose text changed gets no Answer line; white space alone
   expect(await ui.find({ text: /Its options changed after the press/ })).toBe(
     undefined,
   )
+
+  await ui.unmount()
+})
+
+test('#347: a link in an entry is drawn with its address', async ($, on) => {
+  const box = rig(on)
+  box.file = `## Actions
+
+### [ ] Open the page
+- Steps: read [the docs](https://example.com/real) and \`[a](b)\`
+`
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'row:action:Open the page' })
+  expect(await ui.find({ text: /the docs \(https:\/\/example\.com\/real\)/ })).toBeDefined()
+  expect(await ui.find({ text: /`\[a\]\(b\)`/ })).toBeDefined()
+
+  await ui.unmount()
+})
+
+test('#347: a copied code holds no hidden character, and the toast says so', async ($, on) => {
+  const box = rig(on)
+  const copied: string[] = []
+  on('ui.copy', ($$, e) => {
+    copied.push(e.text)
+
+    return { value: { isCopied: true } }
+  })
+  box.file = `## Actions
+
+### [ ] Run it
+- Steps: run \`ls\u200b -la\u202e\`, then \`pwd\`
+`
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const task = 'action:Run it'
+  await ui.press({ key: `row:${task}` })
+  await ui.press({ key: `code:${task}:0` })
+  expect(copied).toEqual(['ls -la'])
+  expect(box.toasts.at(-1)).toBe('Copied: ls -la, without hidden characters')
+  await ui.press({ key: `code:${task}:1` })
+  expect(copied.at(-1)).toBe('pwd')
+  expect(box.toasts.at(-1)).toBe('Copied: pwd')
 
   await ui.unmount()
 })

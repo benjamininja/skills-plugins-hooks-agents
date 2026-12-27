@@ -53,6 +53,7 @@ import {
   carriedDone,
   doneLine,
   clean,
+  cleanCopy,
   comment,
   commit,
   detail,
@@ -67,6 +68,7 @@ import {
   options,
   OTHER,
   parse,
+  plainLinks,
   problemLine,
   recommended,
   reference,
@@ -83,7 +85,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.23.1'
+const VERSION = '0.23.2'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -756,7 +758,7 @@ function rekeyed(
       return raw
     }
     if (!hasEntry || line.trim() === '') return raw
-    const field = /^(\s*[-*]\s+\**)([A-Za-z][A-Za-z ]{0,24}?)(\**:\**\s*)(.*)$/.exec(
+    const field = /^([-*]\s+\**)([A-Za-z][A-Za-z ]{0,24}?)(\**:\**\s*)(.*)$/.exec(
       line,
     )
     if (field) {
@@ -3127,8 +3129,15 @@ async function copy(
   what: string,
   surface: RenderSurface,
 ): Promise<void> {
-  const { isCopied } = await $.ui.copy({ text, surface })
-  $.ui.toast(isCopied ? `Copied: ${what}` : 'Could not copy here')
+  const whole = cleanCopy(text)
+  const { isCopied } = await $.ui.copy({ text: whole.text, surface })
+  $.ui.toast(
+    !isCopied
+      ? 'Could not copy here'
+      : whole.isChanged
+        ? `Copied: ${cleanCopy(what).text}, without hidden characters`
+        : `Copied: ${what}`,
+  )
 }
 
 /**
@@ -4032,8 +4041,8 @@ export const register: Register = (on, settings) => {
                     <Markdown
                       text={
                         part.step === undefined
-                          ? `**${part.label}:** ${part.text}`
-                          : `**${part.step}.** ${part.text}`
+                          ? `**${part.label}:** ${plainLinks(part.text)}`
+                          : `**${part.step}.** ${plainLinks(part.text)}`
                       }
                     />
                     {part.codes.length > 0 && (

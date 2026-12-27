@@ -172,8 +172,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   the owner lists are read too (see "One queue per project, many in one
   pane").
 - `Refresh` reads the file now. It is also read every 15 seconds, and no
-  longer after each tool call (0.23.1, #344); only the final question's
-  answer in the main thread is read for at once.
+  longer after each tool call (0.23.1, #344); only an `AskUserQuestion` in
+  the main thread is followed by a read at once, each one, not the final
+  question alone.
 - The pane never opens by itself: `Show queue` or `/owner` opens it, and a new entry only updates the status line and shows a toast.
 - `/owner` opens the pane and prints the counts. `/owner show` prints every
   entry into the transcript, and `/owner show a2` or `/owner show d1` one
@@ -524,11 +525,27 @@ another (#161, the planner's ruling).
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
 
+### What is new in 0.23.2 (#347, the pane reads text as text)
+
+- **An indented bullet inside a field is text.** A field starts only where its
+  bullet stands at the start of the line. An indented `- Session:` or
+  `- Answer:` is part of the field above it, for the parser, for Change
+  answer and for the new id a `/clear` gives.
+- **A link shows its address.** `[text](address)` is drawn as
+  `text (address)`. Text in code marks and fenced blocks is not changed.
+- **A copy holds no hidden character.** Control characters (but line feed,
+  carriage return and tab), zero-width and bidirectional ones are taken out
+  of what goes to the clipboard, and the toast says `Copied: <what>, without
+  hidden characters` when any was.
+- **Left from PR #534:** two README lines made exact, and a test that an
+  `AskUserQuestion` in the main thread starts one read and one of a subagent
+  none.
+
 ### What is new in 0.23.1 (#344, fewer reads)
 
 - **No read after each tool call.** The queue is read by the 15-second timer,
-  `Refresh`, Submit and the commands, and at once only after the final
-  question's answer in the main thread. A new entry shows in the chat of the
+  `Refresh`, Submit and the commands, and at once only after an
+  `AskUserQuestion` in the main thread, every one of them. A new entry shows in the chat of the
   session that writes the queue within 15 seconds.
 
 ### What is new in 0.23.0 (#185, a name for each queue)
@@ -862,8 +879,9 @@ ADR-0016.) The mod stays hidden only when none of the files exists.
   items, each a path to one `NEEDS-OWNER.md` or `name = path` (below), with
   an absolute path. The owner sets it, in
   `/config` as `owner-queue.queues` or in `~/.claude/settings.json`; no
-  agent writes it. A path that is not absolute is ignored, and so is a
-  path that names the session's own queue again. For example:
+  agent writes it. A path that is not absolute is ignored. A path that
+  names the session's own queue again adds no second queue, but its name
+  counts. For example:
 
   ```json
   "pluginConfigs": {
