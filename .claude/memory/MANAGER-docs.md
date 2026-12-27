@@ -36,16 +36,15 @@ This file stands in for `MANAGER.md` in that read list.
 start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-One subagent is at work: the reviewer of PR #542 (Next 1).
+No subagent and no background run is left.
 
 ### Next
 
-1. **#528** (low): PR #542 is open and green by its builder at `e6d8bb1`. The code review (full, low,
-   one pass) runs since 2026-12-27; look for its report before it is started again. This manager's own
-   read found every row true and nothing else changed. Then: post the review and the re-proof on the PR,
+1. **#528** (low): PR #542, green at `e6d8bb1`. The code review is over: no blocking finding
+   (pull/542 issuecomment-8122098659). The builder adds two lines to the README tree (F2) and reports; this
+   manager reads them, with CI, at the new head; no new review. Then: post the re-proof on the PR,
    and ask **Ben's word by button at that head**, since it changes `README.md`, `plugins/`, `hooks/` and
    `vendor-skills.json`. After the merge: one line to the general manager for the pull, and the closeout.
-   The builder reported to the general manager by mistake: say so in the next message to it.
    Part 3 is the planner's, after #526 (issues/528 issuecomment-8121869201).
 2. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
    issues/426 issuecomment-8121241937). How it went on 2026-12-27, and how an empty chat shows:
