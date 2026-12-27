@@ -173,5 +173,7 @@ else in this ADR changes.
   number can mean another entry in another project's session: one more
   reason to name an entry by its title.
 
+- **The queue is read every 15 seconds** since #473.
+
 **It comes back** if a case is known where an entry was taken for another
 one, by its title or by its number.

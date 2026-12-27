@@ -330,7 +330,9 @@ planner's record. The security review of this change found it, and the planner
 accepted it on the ticket (tools #563, issuecomment-8125431394); it is no
 longer a parked question. A note that names another chat's id would send the
 planner's own start-line file there, as a message in that chat. A chat that
-already holds a role claims nothing from it, and any chat is refused the role
+already holds a role claims nothing from it, if that role has a state branch
+(a role with none takes the branch of a later start line of its kind;
+`firstPrompt()` in `hooks/register.tsx`), and any chat is refused the role
 while it runs. Only a planner's own fresh start line file is ever sent, but it
 is sent whole: what stands below the line in it goes too, besides the one fixed
 line of the pane. The message arrives with the id of the chat that sent it, not
