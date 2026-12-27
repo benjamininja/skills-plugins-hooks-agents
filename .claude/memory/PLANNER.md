@@ -10,14 +10,14 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 14:43 UTC, before a clear.
+Last state-back: 2026-12-27, 14:46 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 14:43 UTC, by session a5abafa0-a97f-45ec-9b25-ea6097b4035d (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** near the 300K alarm, about 35 minutes after its start. Compacts since the last clear: 0. Ben types the two lines (item 3 says why).
+2026-12-27, 14:46 UTC, by session a5abafa0-a97f-45ec-9b25-ea6097b4035d (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**Prepared,** at the 300K alarm. This planner reset the docs manager at 14:46 UTC, after its prep; the other two managers Ben has started again himself. Compacts since the last clear: 0. Ben types the two lines (item 3 says why).
 Sizes: this block 90 lines / 8,121 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
 
 ### Next
@@ -36,11 +36,11 @@ Sizes: this block 90 lines / 8,121 bytes (budget 300 / 18,000). Not a day's end,
    - **#359** (issuecomment-8122715264): agreed in substance. It needs Ben's go and a second profile in the file that the queue's Action for #201 makes: ask the general manager to put both in one hand step.
    - **#233** (issuecomment-8122716611): first find out whether a builder loads the main checkout's local settings file. Then Ben chooses the home by button; the draft recommends A.
    - **#192**, then **#226:** asked of the owner-queue manager today.
-5. **PR #546** (the docs lane takes the skills catalog, head `16a18d4`): with the general manager for the review, the re-proof and Ben's word. **At its merge:** `lane:docs` in place of
+5. **PR #546** (the docs lane takes the skills catalog, head `16a18d4`): with the docs manager, on Ben's button there. Reviewed and re-proved (pull/546 issuecomment-8122878629); it asks Ben for the merge word. Its two advisories go with item 2. **At its merge:** `lane:docs` in place of
    `lane:general` on #43, #51, #52, #55, #57, #176 and #547, and #55 and #52 to Ready. #52 and #51 have Ben's go; #55 and #57 are low.
 6. **#547 and #176 wait for a quick meta-analysis** by the docs manager (issues/547 issuecomment-8122891017). Then ask Ben again. The vendor tickets go one at a time: #52, #51, #547, #57, #176.
 7. **When PR #539 has merged:** #209, #540, then #358 to Ready, in that order; they share the version line.
-8. **#376:** its counts have come (eleven two-pass PRs, at least twelve role PRs). Post the token counts, then Ben's button on the high tier, the 600 lines and the Opus pin.
+8. **#376:** its counts have come (eleven two-pass PRs, at least twelve role PRs); the docs manager drafts its body. Post the token counts, then Ben's button on the high tier, the 600 lines and the Opus pin.
 9. **#545,** the rows left for the planner: a body is rewritten when its turn comes. #323 and #456 have their `held` marks.
 10. **#427:** live since PR #544 (`aa92fa6`). Look at how the next evening goes; the ticket needs a "Done when".
 11. **#430** (with Ben), **#401's second PR** (each session writes its own queue entries), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
@@ -60,8 +60,8 @@ Sizes: this block 90 lines / 8,121 bytes (budget 300 / 18,000). Not a day's end,
 ### Waiting
 
 - **On Ben:** the queue's Action "Let a research builder read three documentation sites (for #201)" (`Session:` the general manager's). Nothing is open in this chat.
-- **On the general manager:** PR #529, PR #539, PR #546, the pull after PR #541.
-- **On the docs manager:** the meta-analysis on #547. **On the owner-queue manager:** the drafts of #192 and #226.
+- **On the general manager:** PR #529, PR #539.
+- **On the docs manager:** PR #546, the meta-analysis on #547, then draft bodies for #427, #405, #431, #376 and #401 (issues/545 issuecomment-8122932425); leave these five to it. **On the owner-queue manager:** the drafts of #192 and #226.
 - **Running in the background of this chat:** nothing. No subagent.
 
 ### Peers
