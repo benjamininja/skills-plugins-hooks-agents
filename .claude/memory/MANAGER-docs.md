@@ -32,39 +32,40 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:26 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
+2026-12-27, 15:28 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
 start. **At work, not prepared.** Compacts since the last clear: 0. A push between preps, no accuracy pass.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**One builder runs** (In flight). `main` stands at `8ab8f66` (PR #553), its tests still running at this
-save. Both checkouts are level with it.
+**One builder runs** (In flight). `main` stands at `8ab8f66` (PR #553), its tests green. Both checkouts
+are level with it. The general manager merges PR #552 on Ben's word; one merge at a time.
 Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: open PR 1, all else 0.
 
 ### Next
 
 1. **#52** (In flight). Read the two PRs first: what was posted after this save stands there.
-   - **PR #554, the entries:** two passes, no blocking finding (pull/554 issuecomment-8123685995). The
-     builder was asked to fix F1 to F3 in passing, so the head changes. Then: CI at the new head, the
-     vendor check on the tree of that head (`git archive` into a scratch folder, the tool run there with no
-     argument), the re-proof, and the merge question to Ben by button, with the auditor's table above it
-     (issues/52 issuecomment-8123566034). At `48ee86c` the vendor check was right: none of the four names,
-     `frontend-design` up to date with one known edit. Upstream's commit and both blob ids were read and match.
+   - **PR #554, the entries:** two passes, no blocking finding (pull/554 issuecomment-8123685995); F1 to F3
+     fixed in passing at `316c155`. The vendor check on that head's tree is right: none of the four names,
+     `frontend-design` up to date with one known edit; upstream's commit and both blob ids match. Left: CI
+     green at that head, the re-proof on the PR, and the merge question to Ben by button, with the auditor's
+     table above it (issues/52 issuecomment-8123566034).
    - **After its merge and the pull,** an entry in Ben's queue, by the general manager: the two links in his
      skills folder, `everything-claude-code` and `resolving-merge-conflicts`.
-   - **PR #556, the weekly report:** two blocking findings, F1 and F2 (pull/556 issuecomment-8123677175). The
-     builder answers once, a fresh reviewer re-checks those two, this manager rules. Then the Tools planner
-     and the dynasty planner read it, since it changes a workflow file, and Ben's word is asked.
+   - **PR #556, the weekly report:** the round is over, both blocking findings closed at `a8fe2ab`
+     (pull/556 issuecomment-8123799445). `waits:planner` stands on it for the Tools planner's read; the
+     dynasty planner is asked too. Then the re-proof and Ben's word.
    - Before a merge: one line to the other two managers, and `main`'s newest run green.
-2. **#51 after #52,** on the same go (issues/52 issuecomment-8122890170). Read `references/ticket.md`,
-   "Before a dispatch" of `PROJECT-RULES.md` and `references/dispatch.md` first.
-3. **#547 and #176 have no go yet.** The meta-analysis is posted (issues/547 issuecomment-8123198795). The
-   planner asks Ben; #57 comes after #547 only.
+2. **After #52, in this order** (issues/545 issuecomment-8123734860): **#51** (Ben's go: issues/52
+   issuecomment-8122890170), **#432** (low, under the trial of #300), **#547** (new body, Ben's go for all 18),
+   **#57**, **#176** (Ben keeps the full audit). Each changes `vendor-skills.json`, so one at a time. Read
+   `references/ticket.md`, "Before a dispatch" of `PROJECT-RULES.md` and `references/dispatch.md` first.
+3. **Ben's link step** can be one run for #52, #51 and #432 if they merge close together:
+   `tools/relink_live.ps1 -Apply -Prune` (#432, "For the manager").
 4. **The planner's start line:** the planner said at about 15:05 UTC that it saves for a clear. When it asks,
    this manager sends its start line, also while prepared. The steps are "The sender" in
    `references/reset.md`.
 5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - **#545 holds the first full read.** This lane's part is done, the five drafts included; the rest is
+   - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
@@ -76,8 +77,7 @@ Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: o
 ### Waiting
 
 - On Ben: nothing yet. The merge question for PR #554 comes first.
-- On the Tools planner: the question to Ben on #547 and #176, and the check of the five drafts
-  (issues/545 issuecomment-8123286339). Neither holds a builder.
+- On the Tools planner and the dynasty planner: the read of PR #556. It holds only that merge.
 - On the general manager: nothing of this lane.
 
 ### In flight
