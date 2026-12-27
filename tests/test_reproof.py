@@ -447,12 +447,37 @@ def test_any_other_answer_is_refused_before_anything_is_fetched(
         git(clone, "cat-file", "-e", head + "^{commit}")
 
 
-def test_a_failing_origin_lookup_is_refused(tmp_path, export_area, capsys):
+def test_an_unreadable_origin_address_is_refused_before_gh_is_asked(
+    tmp_path, export_area, gh_answer, monkeypatch, capsys
+):
     clone, head, _ = scenario(tmp_path)
-    git(clone, "remote", "remove", "origin")
+    real = reproof.git
+
+    def fake(repo, *args):
+        if args[:2] == ("remote", "get-url"):
+            return 2, "", "fatal: No such remote 'origin'"
+        return real(repo, *args)
+
+    monkeypatch.setattr(reproof, "git", fake)
     code, out = reproof_run(clone, head, capsys)
     assert code == 1
-    assert "FAIL" in out
+    assert "FAIL  pr origin" in out
+    assert "the URL of origin cannot be read" in out
+    assert "fetch head" not in out.replace("== summary", "")
+    assert gh_answer.calls == []
+
+
+def test_a_failing_gh_gives_its_last_error_line_in_the_reason(
+    tmp_path, export_area, gh_answer, capsys
+):
+    gh_answer.result = (1, "", "warning: first\nHTTP 401: Bad credentials\n")
+    clone, head, _ = scenario(tmp_path)
+    code, out = reproof_run(clone, head, capsys)
+    assert code == 1
+    assert "FAIL  pr origin" in out
+    assert "gh pr view exited 1" in out
+    assert "HTTP 401: Bad credentials" in out
+    assert "warning: first" not in out
 
 
 def test_a_fetch_main_failure_asks_gh_nothing(tmp_path, export_area, gh_answer, capsys):

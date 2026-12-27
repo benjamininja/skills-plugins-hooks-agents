@@ -159,13 +159,16 @@ def check_same_repository(repo: Path, pr: str) -> tuple[bool, str]:
     url = out.strip()
     if code != 0 or not url:
         return False, "the URL of origin cannot be read"
-    code, out, _ = run(
+    code, out, err = run(
         ["gh", "pr", "view", pr, "--json", "isCrossRepository", f"--repo={url}"], str(repo)
     )
     if code == 127:
         return False, "gh is missing, so the pull request's origin is not checked"
     if code != 0:
-        return False, f"gh pr view exited {code}, so the pull request's origin is not checked"
+        last = tail(err, 1)
+        return False, f"gh pr view exited {code}, so the pull request's origin is not checked" + (
+            f": {last}" if last else ""
+        )
     try:
         answer = json.loads(out)
     except ValueError:
