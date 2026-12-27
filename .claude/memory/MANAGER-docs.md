@@ -32,8 +32,8 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 12:25 UTC, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh
-start. Not prepared; the session stands idle with no work left. Compacts since the last clear: 0.
+2026-12-27, 13:00 UTC, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh
+start. Not prepared; idle until a ticket of the lane is Ready. Compacts since the last clear: 0.
 Not checked: which columns the view By result shows, since no script can read them.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
@@ -41,21 +41,24 @@ No subagent, no builder and no run of this session is left.
 
 ### Next
 
-1. **#528,** the untrue sentences in the READMEs and the two missing lines of `docs/work-standard.md`:
-   `tier:unset`, it waits for the planner's tier, brief, milestone and lane. Parts 1, 2, 3 and 5 are
-   this lane's, and it takes turns with #54 on `README.md`. With a tier: ask Ben for the go here.
-2. **At a start:** the work check on tools, in two steps: save the output of `tools/board.py items
+1. **#528** (low, briefed by the planner on 2026-12-27, card in Backlog): the untrue sentences in the
+   READMEs and two lines of `docs/work-standard.md`. It waits for the merge of #54, which follows #53,
+   both the general lane's. When its card is Ready: the go, then the dispatch.
+2. **#533** (`tier:unset`): the update of the baseball guide, after #185 and #528, for SpunkyLlama
+   only (Ben, in its body). It waits for the planner's tier and brief.
+3. **At a start:** the work check on tools, in two steps: save the output of `tools/board.py items
    benjamininja 4 --limit 400` to a file, then `tools/work_check.py
-   benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On 2026-12-27 it was clean but
-   for #527 and #528, both the planner's to sort, and the empty map #472.
+   benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On the morning of 2026-12-27 it
+   was clean but for #527 and #528, not sorted yet, and the empty map #472.
 
 ### Waiting
 
 - On Ben: nothing.
-- On the Tools planner: #528, and the two points for it in issues/487 issuecomment-8100475141 (the
+- On the Tools planner: #533, and the two points in issues/487 issuecomment-8100475141 (the
   map #472, the card of #401).
-- On the general manager: the next branch sweep on origin, for `worktree-t382-baseball-guide`, merged;
-  and the queue entry "Close #487 ..." out of the queue, since Ben answered it here.
+- On the general manager: #53 and #54; and the next branch sweep on origin, for
+  `worktree-t382-baseball-guide`, merged.
+- On the owner-queue manager: #185, for #533.
 
 ### In flight
 
@@ -115,6 +118,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   everything up to date (issues/427 issuecomment-8100272320).
 - 2026-12-27, Ben by button here: "Close it now". #487 is closed, and #528 holds the rest
   (issues/487 issuecomment-8120193513).
+- 2026-12-27, Ben by button here: the handoff guide stays for SpunkyLlama only, and is updated once,
+  after #185 merges (#533, its body).
 
 ## Reference
 
