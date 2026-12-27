@@ -374,8 +374,9 @@ export type Restart = {
  * Judges a planner's note (#563). The note's file is named for the session it
  * belongs to, so `record` is that session's. `isOtherRunning` says that another
  * record of the same kind, project and branch counts as running. `tidy` is the
- * role running again: the record was ended by a claim, or another session of
- * the role runs. Otherwise a note comes to a card, a send, both, or nothing.
+ * role running again: the record was ended by a claim, another session of the
+ * role runs, or this session runs again under its id with a turn that began
+ * after the note (the old conversation resumed). Otherwise a note comes to a card, a send, both, or nothing.
  * Every condition is judged here, so a model's note alone sends nothing: its
  * id must be of one form, it must be as new as the last turn, the record must
  * be a planner's that is not running, and the start line must be this
@@ -393,12 +394,16 @@ export function restartOf(args: {
   const { note, record, line, now } = args
   if (record.kind !== 'planner') return undefined
   if (record.state === 'ended' || args.isOtherRunning) return 'tidy'
+  const seen = seenOf(record, now)
+  // A message came after the note: the app dropped the clear, and a new turn began.
+  // When that session runs now under the same id (the old conversation resumed), the
+  // note is old and done with: it is tidied, so that its next own clear starts clean.
+  // A fresh note of a session that runs is left alone: its clear has not come yet.
+  if (!isFresh({ mtimeMs: note.mtimeMs, size: note.text.length }, record))
+    return seen === 'busy' || seen === 'idle' ? 'tidy' : undefined
   const to = noteIdOf(note.text)
   if (to === undefined) return undefined
-  // A message came after the note: the app dropped the clear, and a new turn began.
-  if (!isFresh({ mtimeMs: note.mtimeMs, size: note.text.length }, record)) return undefined
   // A clear that did not happen leaves a running session. `cleared` is no running one.
-  const seen = seenOf(record, now)
   if (seen !== undefined && !isDown(seen)) return undefined
   const age = now - note.mtimeMs
   const isCard = age > CARD_AFTER_MS && age < CARD_UNTIL_MS

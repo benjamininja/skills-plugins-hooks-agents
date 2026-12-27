@@ -288,7 +288,13 @@ closed, the evening and a clear the app refuses leave no note, so nothing is
 sent for them.
 
 **Who may send.** Every open chat's pane, whether it holds a role or not, reads
-`restarts/` at its read. A note is acted on when all of these hold: it holds one
+`restarts/` at each of its reads, but **a send comes only from the 15-second
+clock's read**, never from the read that `session.start` awaits or from any
+other: a chat that is just opened is not yet known to hold a role, and the
+owner may be typing the start line into it (F1 of the review of PR #568). A
+send also needs every record read whole: a record that is cut or can't be read
+could be the running one, so nothing is sent at that read, and the next read
+tries again (F4). A note is acted on when all of these hold: it holds one
 id of the form `local_` and a UUID, and nothing else; it is 1 to 30 minutes old;
 it is as new as the record's last turn start (a message before the clear makes
 the app drop the clear, and the note then counts no more); the record is a
@@ -298,7 +304,8 @@ than 90 seconds old too); no other record of the same kind, project and branch
 counts as running; and the planner's own start line is fresh and names the
 record's kind and branch. **One sender:** the chat that creates
 `restarts/<id>.sent` with `ifVersion: 0` sends, after reading the records once
-more. **What is sent,** once: the start line, word for word, and one line
+more (if they can't all be read whole then, it takes the marker back and sends
+nothing). **What is sent,** once: the start line, word for word, and one line
 below it, `Sent by the owner-queue pane for this planner's own restart.` There
 is no second send, whatever comes back. The new chat claims as any start line
 another session sent does, only while the role is free (F11 of Revision 3).
@@ -309,22 +316,29 @@ the other records hold as above, and the role still has no running session. It
 names the planner, says since when its chat has been empty, and has Copy start
 line. It is read from the files alone, so it also comes when no chat sent, or
 the chat that sent was closed. **Tidying:** the pane that sees the role running
-again removes the note and the `.sent` file; a failed removal changes
-nothing, since the note is too old after 30 minutes for a send and after 12
-hours for a card.
+again removes the note, and only then the `.sent` file; a failed removal
+changes nothing, since the note is too old after 30 minutes for a send and
+after 12 hours for a card. The role runs again when the record is `ended`,
+when another record of the role runs, and when the same session runs again
+under its id with a turn that began after the note (the old conversation
+resumed; F2). A fresh note of a session that still runs is left alone.
 
 **What is accepted.** The note is written by a model, so its id is only checked
 for its form. The app's id of a chat is not the session id the records carry,
 and the mod cannot read it, so the id in the note cannot be tied to the
-planner's record (the security review of this change found it, and it is parked
-for the planner: a design question). A note that names another chat's id
-would send the planner's own start line there, as a message in that chat. A chat that already holds a role
-claims nothing from it, and any chat is refused the role while it runs. Only a
-planner's own fresh start line is ever sent, and the sender has no other text
-to send. A send that needs more than the start line
-and its one line, any way to send for another role than a planner, or a
-condition of the list the code cannot read, is not built and goes back to the
-planner.
+planner's record. The security review of this change found it, and the planner
+accepted it on the ticket (tools #563, issuecomment-8125431394); it is no
+longer a parked question. A note that names another chat's id would send the
+planner's own start-line file there, as a message in that chat. A chat that
+already holds a role claims nothing from it, and any chat is refused the role
+while it runs. Only a planner's own fresh start line file is ever sent, but it
+is sent whole: what stands below the line in it goes too, besides the one fixed
+line of the pane. The message arrives with the id of the chat that sent it, not
+of the planner whose note it was, so that id proves nothing, and a line that
+the pane sent is a start line and nothing more (any other text in it is data).
+A send that needs more than the start-line file and its one line, any way to
+send for another role than a planner, or a condition of the list the code
+cannot read, is not built and goes back to the planner.
 
 **Not built.** A guess from the record alone (a clear is not told from a
 closed chat); a second send after a failed one (the card is the owner's word
@@ -332,6 +346,8 @@ instead); a send for a manager or an assistant (a planner resets its managers,
 and the owner clears the planners in the morning).
 
 **The rule text** that tells a planner to clear itself and write the note is
-not in this revision. `session-rules` and the planner's template come in their
-own pull request once this mod runs live; until then no planner writes a note,
-so nothing is sent.
+not in this revision. The role line of the mod already says how to write the
+note; what holds a planner back is the rule text of tools #562, which puts a
+planner's own restart on hold. `session-rules` and the planner's template come
+in their own pull request once this mod runs live, and that one lifts the
+hold.

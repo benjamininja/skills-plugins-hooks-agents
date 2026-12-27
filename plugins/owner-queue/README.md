@@ -478,9 +478,10 @@ planner's own note (below, "A planner's own restart").
   The records are files, not keys in the mod's `$.store`, which they were
   made for when `$.store` was one JSON file with no compare-and-set: two
   sessions writing it at the same moment could lose a write. The engine has
-  `ifVersion` now, on `$.store`, `$.fs.write` and `$.fs.remove`, and 0.24.0
-  uses it for one thing only: the `.sent` marker, created with `ifVersion: 0`
-  so that one chat alone sends. `$.fs.remove` takes the note and the marker
+  `ifVersion` now, on `$.store`, `$.fs.write` and `$.fs.remove`. The guarded
+  write to a queue file (0.13.2, above) has used it since then, and 0.24.0
+  uses it for the `.sent` marker too, created with `ifVersion: 0` so that one
+  chat alone sends. `$.fs.remove` takes the note and the marker
   away when the role runs again. The records and the start lines stay as
   they were: emptied on a claim, never removed.
 - **What the pane shows of a session.** A fresh heartbeat means running,
@@ -553,8 +554,11 @@ planner's own note (below, "A planner's own restart").
   not the session id) and nothing else, after the app has said yes to its
   clear of its own chat.
   Only a planner's line carries that sentence. Every open chat's pane, role
-  or not, reads `restarts/` at its 15-second read and acts on a note only
-  when all of these hold: the note holds one id of the form `local_` and a
+  or not, reads `restarts/` at each of its reads and tidies there; it sends
+  only at its 15-second clock's read, never at the read its start awaits, at
+  a Refresh or at any other (a chat that is opened is not yet known to hold a
+  role, and the owner may be typing the start line into it). It acts on a
+  note only when all of these hold: the note holds one id of the form `local_` and a
   UUID; it is 1 to 30 minutes old; it is as new as the record's last turn
   start (a message before the clear makes the app drop it); the record is a
   planner's, is not `ended` and does not count as running (closed, cleared
@@ -564,10 +568,15 @@ planner's own note (below, "A planner's own restart").
   branch. The chat that creates `restarts/<id>.sent` with `ifVersion: 0`
   sends, once, after reading the records again: the start line word for word,
   and below it `Sent by the owner-queue pane for this planner's own restart.`
+  The start-line file goes whole, so what stands below the line in it goes too.
   There is no second send, whatever comes back (`isDelivered` says only that
-  the message was queued). The new chat takes the role as any sent start line
-  does. When the role runs again, the pane that sees it removes the note and
-  the marker; a failed removal changes nothing.
+  the message was queued). If a record can't be read whole, at that read or at
+  the second one right before the send, nothing is sent and no marker stays;
+  the next read tries again. The new chat takes the role as any sent start line
+  does. When the role runs again (another session of the role runs, the record
+  is ended, or the same session runs again with a turn that began after the
+  note), the pane that sees it removes the note first and then the marker; a
+  failed removal changes nothing.
 - **The red card of a restart that did not take (0.24.0).** In every pane,
   at the top of both pages and whatever the project filter says, a card
   names a planner whose note is 5 minutes to 12 hours old, whose chat has
@@ -576,7 +585,8 @@ planner's own note (below, "A planner's own restart").
   also comes when no chat sent, or the chat that sent was closed, and it goes
   when the role runs. Held back: the owner's own clear, a chat that the owner
   or the app closes, the evening, and a clear the app refuses leave no note,
-  so nothing is sent for them. With no other chat open nobody sends.
+  so nothing is sent for them. With no other chat open nobody sends, not even
+  the cleared chat itself when the owner types the start line into it.
 
 ### What is new in 0.24.0 (#563, the pane sends a cleared planner its start line)
 
@@ -584,8 +594,10 @@ planner's own note (below, "A planner's own restart").
   own clear, when it wrote its note; if it does not, every pane shows a red
   card with the start line to copy after 5 minutes. A manager, an assistant or
   a chat with no note is sent nothing.
-- **A planner's role line gains one sentence** about the note. The rule text
-  that tells a planner to write it comes with its own pull request.
+- **A planner's role line gains one sentence** about the note, and it already
+  says how to write it. What holds a planner back is the rule text of #562,
+  which puts a planner's own restart on hold until a text pull request lifts
+  it.
 
 ### What is new in 0.23.3 (#555, a note before the start line)
 

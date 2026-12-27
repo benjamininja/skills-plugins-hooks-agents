@@ -2224,8 +2224,14 @@ let isWarned = false
  * Re-reads every queue file; redraws and toasts on a change. The owner opens
  * the pane. `canPrep` is false inside a `command.run` hook, where a submitted
  * prompt would wait on the hook itself; the next read takes the triggers.
+ * `isClock` is true for the 15-second clock's read alone, the only one that may
+ * send a planner its start line (#563): not the read `session.start` awaits.
  */
-async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> {
+async function refresh(
+  $: EngineInterface,
+  canPrep = true,
+  isClock = false,
+): Promise<OwnerQueue> {
   await reclaim($)
   const sources = await every($)
   const { file, isMain } = sources[0]
@@ -2295,9 +2301,13 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   await log($, items)
   await deliver($, items, answered, wrote, raw)
   // A planner's own restart (#563): the notes are judged from the files, and
-  // this chat sends for one only where it may, out of a `command.run` hook.
-  const judged = await judgedNotes($, await stamp($)).catch(() => ({ noted: [] as Noted[], names: [] as string[] }))
-  if (canPrep) await restart($, judged)
+  // this chat sends for one only at the clock's read, out of a `command.run` hook.
+  const judged: Judged = await judgedNotes($, await stamp($)).catch(() => ({
+    noted: [],
+    names: [],
+    isWhole: false,
+  }))
+  if (canPrep) await restart($, judged, isClock)
   await roll($, items, answered, wrote, raw, await restartCards($, judged))
   if (canPrep) await tend($)
   await $.state.set(readAtRef, (await clock($)).time)
@@ -3440,6 +3450,12 @@ function forgetSettled(): void {
   settledAt = undefined
 }
 
+/**
+ * The notes of `restarts/`, judged. `isWhole` is false when a record could not
+ * be read whole: then the role can look free when that is not known, and nothing is sent.
+ */
+type Judged = { noted: Noted[]; names: string[]; isWhole: boolean }
+
 /** A planner's note, judged: where it stands in `restarts/`, and what it comes to. */
 type Noted = {
   /** The file name without its ending: the session id as a file name. */
@@ -3450,24 +3466,32 @@ type Noted = {
   verdict: ReturnType<typeof restartOf>
 }
 
-/** Every record in the sessions folder that can be read whole; a cut or missing one is skipped, and no claim state is touched. */
-async function allRecords($: EngineInterface): Promise<SessionRecord[]> {
+/**
+ * Every record in the sessions folder that can be read whole. A cut or unreadable
+ * one is skipped and no claim state is touched, but `isWhole` says so: the role can
+ * look free when that is not known, so a read that is not whole sends nothing.
+ */
+async function allRecords(
+  $: EngineInterface,
+): Promise<{ records: SessionRecord[]; isWhole: boolean }> {
   const folder = `${dataDir($)}/${SESSIONS}`
   let entries: { name: string; kind: string }[] = []
   try {
     entries = [...(await $.fs.list(folder))]
   } catch {
-    return []
+    return { records: [], isWhole: false }
   }
-  const out: SessionRecord[] = []
+  const records: SessionRecord[] = []
+  let isWhole = true
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
     const text = await slurp($, `${folder}/${entry.name}`)
     const one = text === undefined ? undefined : recordOf(text)
-    if (one !== undefined) out.push(one)
+    if (one === undefined) isWhole = false
+    else records.push(one)
   }
 
-  return out
+  return { records, isWhole }
 }
 
 /**
@@ -3476,19 +3500,19 @@ async function allRecords($: EngineInterface): Promise<SessionRecord[]> {
  * alone, so every pane reads the same, whether any chat sent or not. No folder,
  * or no note, costs one listing.
  */
-async function judgedNotes($: EngineInterface, now: number): Promise<{ noted: Noted[]; names: string[] }> {
+async function judgedNotes($: EngineInterface, now: number): Promise<Judged> {
   let entries: { name: string; kind: string; mtimeMs: number }[] = []
   try {
     entries = [...(await $.fs.list(`${dataDir($)}/${RESTARTS}`))]
   } catch {
-    return { noted: [], names: [] }
+    return { noted: [], names: [], isWhole: true }
   }
   const names = entries.map(one => one.name)
   const files = entries.filter(
     one => one.kind === 'file' && /^[A-Za-z0-9_-]+\.md$/.test(one.name),
   )
-  if (files.length === 0) return { noted: [], names }
-  const all = await allRecords($)
+  if (files.length === 0) return { noted: [], names, isWhole: true }
+  const { records: all, isWhole } = await allRecords($)
   const noted: Noted[] = []
   for (const file of files) {
     const base = file.name.slice(0, -'.md'.length)
@@ -3520,7 +3544,7 @@ async function judgedNotes($: EngineInterface, now: number): Promise<{ noted: No
     })
   }
 
-  return { noted, names }
+  return { noted, names, isWhole }
 }
 
 /** True while this chat's pane judges a note, so a second read beside the first does nothing. */
@@ -3530,12 +3554,17 @@ let isRestarting = false
  * The pane's part of a planner's own restart (#563). Every open chat runs it at
  * its read, whether it holds a role or not. A note that is done with (the role
  * runs again) is removed with its `.sent` file; a failed removal changes nothing,
- * since an old note means nothing. A note that may be acted on is sent for by
- * one chat only, the one that creates `<id>.sent` with `ifVersion: 0`.
+ * since an old note means nothing. A send comes from the 15-second clock's read
+ * alone (`isClock`), never from the read that `session.start` awaits, a pane
+ * Refresh or any other: a chat that opens is not yet known to hold a role, and the
+ * owner may be typing the start line into it. It comes only when every record was
+ * read whole. A note that may be acted on is sent for by one chat only, the one
+ * that creates `<id>.sent` with `ifVersion: 0`.
  */
 async function restart(
   $: EngineInterface,
-  judged: { noted: Noted[]; names: string[] },
+  judged: Judged,
+  isClock: boolean,
 ): Promise<void> {
   if (isRestarting) return
   isRestarting = true
@@ -3554,6 +3583,7 @@ async function restart(
           }
         continue
       }
+      if (!isClock || !judged.isWhole) continue
       if (one.verdict === undefined || !one.verdict.isSend || one.line === undefined) continue
       await sendRestart($, one.base)
     }
@@ -3567,14 +3597,20 @@ async function restart(
 /**
  * Sends one planner its start line, once. The chat that creates `<id>.sent` is
  * the one that sends, and what is sent is judged again right before, from the
- * records as they are then. There is no second send, whatever comes back.
+ * records as they are then. If they can't all be read whole then, nothing is sent
+ * and the marker is taken back, so that the next read tries again. There is no
+ * second send, whatever comes back.
  */
 async function sendRestart($: EngineInterface, base: string): Promise<void> {
-  const made = await $.fs.write(`${dataDir($)}/${RESTARTS}/${base}.sent`, `${await stamp($)}\n`, {
-    ifVersion: 0,
-  })
+  const marker = `${dataDir($)}/${RESTARTS}/${base}.sent`
+  const made = await $.fs.write(marker, `${await stamp($)}\n`, { ifVersion: 0 })
   if (!made.isSet) return
-  const { noted } = await judgedNotes($, await stamp($))
+  const { noted, isWhole } = await judgedNotes($, await stamp($))
+  if (!isWhole) {
+    await $.fs.remove(marker).catch(() => undefined)
+
+    return
+  }
   const again = noted.find(one => one.base === base)
   if (
     again?.line === undefined ||
@@ -3888,7 +3924,7 @@ export const register: Register = (on, settings) => {
         self = was
     }
     await refresh($)
-    $.clock.every(EVERY_MS, () => void refresh($))
+    $.clock.every(EVERY_MS, () => void refresh($, true, true))
     $.clock.every(HEARTBEAT_MS, () => void beat($))
 
     return next(e)

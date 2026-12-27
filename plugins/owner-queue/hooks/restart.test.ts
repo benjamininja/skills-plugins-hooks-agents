@@ -157,17 +157,34 @@ function world(on: On) {
   const put = (path: string, text: string, mtime = time.now()) =>
     files.set(path, { text, mtime, version: 1 })
 
-  return { files, sends, toasts, copied, ids, faults, answer, after, time, put }
+  const made = { files, sends, toasts, copied, ids, faults, answer, after, time, put }
+  current = made
+
+  return made
 }
 
 type World = ReturnType<typeof world>
 
-/** One chat's pane Refresh, where the mod may send. `/owner` loads the queue first, so the Refresh button is drawn. */
+const EVERY_MS = 15000
+/** The world of the running test, so a read can move its clock. */
+let current: ReturnType<typeof world> | undefined
+const started = new WeakSet<object>()
+
+/**
+ * One chat's reads: a pane Refresh, which sends nothing, and then the clock's
+ * own read, 15 seconds on, which is the only read that may send (F1 of PR #568).
+ * `/owner` loads the queue first, so the Refresh button is drawn.
+ */
 const read = async ($: Engine) => {
   await $.command.run({ command: 'owner', args: '' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   await ui.press({ key: 'refresh' })
   await ui.unmount()
+  if (!started.has($)) {
+    started.add($)
+    await $.session.start({ cwd: 'C:/work/here', source: 'startup' })
+  }
+  await current?.time.advance(EVERY_MS)
 }
 
 const record = (id: string, fields: Record<string, unknown> = {}) =>
@@ -283,10 +300,13 @@ test('two reads at once in one chat send once', async ($, on) => {
   cleared(w)
   await w.time.advance(2 * MINUTE)
 
+  await $.session.start({ cwd: 'C:/work/here', source: 'startup' })
   await $.command.run({ command: 'owner', args: '' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   await Promise.all([ui.press({ key: 'refresh' }), ui.press({ key: 'refresh' })])
   await ui.unmount()
+  // A pane Refresh sends nothing: the clock's read does, once.
+  await w.time.advance(EVERY_MS)
   expect(w.sends).toHaveLength(1)
 })
 
@@ -355,6 +375,129 @@ test('a note whose record is missing sends nothing', async ($, on) => {
 
   await read($)
   expect(w.sends).toHaveLength(0)
+})
+
+// ---- F1: a send comes only from the 15-second clock's read ----
+
+test('a chat that opens while a note is 1 to 30 minutes old sends nothing at its start, and makes no .sent file', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+
+  await $.session.start({ cwd: 'C:/work/here', source: 'startup' })
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+
+  // Nor does a pane Refresh send.
+  await $.command.run({ command: 'owner', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'refresh' })
+  await ui.unmount()
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+})
+
+test('no other chat open: the owner types the start line into the cleared chat, the role is claimed, and nothing is ever sent', async ($, on) => {
+  const w = world(on)
+  // The planner's project is the one this chat's claim names, so the claim ends its record.
+  cleared(w, { record: { project: QUEUE_PATH } })
+  await w.time.advance(2 * MINUTE)
+
+  // The cleared chat runs the mod at its first message: its start, then the typed line.
+  w.ids.now = NEW
+  await $.session.start({ cwd: 'C:/work/tools', source: 'startup' })
+  await $.prompt.submit({ text: LINE, wait: false, origin: { kind: 'composer' } } as never)
+  const mine = w.files.get(`${DATA}/sessions/${NEW}.json`)
+  expect(mine === undefined ? undefined : JSON.parse(mine.text).kind).toBe('planner')
+
+  await w.time.advance(10 * MINUTE)
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+})
+
+test("an open chat with no role still sends at its clock's read, once", async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  await $.session.start({ cwd: 'C:/work/here', source: 'startup' })
+  expect(w.sends).toHaveLength(0)
+
+  await w.time.advance(EVERY_MS)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+  await w.time.advance(5 * MINUTE)
+  expect(w.sends).toHaveLength(1)
+})
+
+// ---- F2: a note of a role that runs again under the same id is tidied ----
+
+test('a note older than the last turn of its own record, while that session runs again: the note and the .sent file are removed', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  w.put(SENT_FILE, '')
+  await w.time.advance(2 * MINUTE)
+  // The old conversation is resumed under the same id: it runs, and its turn began after the note.
+  cleared(w, { record: { state: 'idle', beat: w.time.now(), turnStart: START + 5000 }, lineAt: START + 6000 })
+  expect(left(w)).toHaveLength(2)
+
+  await read($)
+  expect(left(w)).toHaveLength(0)
+  expect(w.sends).toHaveLength(0)
+})
+
+test('a fresh note of a session that still runs is left alone', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  w.put(SENT_FILE, '')
+  await w.time.advance(2 * MINUTE)
+  cleared(w, { record: { state: 'busy', beat: w.time.now() } })
+
+  await read($)
+  expect(left(w)).toHaveLength(2)
+  expect(w.sends).toHaveLength(0)
+})
+
+// ---- F4: records that can't all be read whole: no send at that read ----
+
+const CUT = `${DATA}/sessions/${NEW}.json`
+
+test('one cut record beside a good note: nothing is sent and no .sent file is made, the card still comes, and the next read tries again', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  w.put(CUT, '{"id": "a3f2e1d0", "ro')
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+
+  await w.time.advance(4 * MINUTE)
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+  expect(await card($)).toBe(true)
+
+  // The record is whole at the next read: the send comes then.
+  w.files.delete(CUT)
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+})
+
+test('a record cut at the second read, right before the send: nothing is sent, and the .sent file goes so that the next read tries again', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  w.after.write = path => {
+    if (path === SENT_FILE) w.put(CUT, '{"id": "a3f2e1d0", "ro')
+  }
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+
+  w.after.write = undefined
+  w.files.delete(CUT)
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
 })
 
 // ---- the card: read from the files alone, in every pane ----
