@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 15:36 UTC, by session
+2026-12-27, 15:39 UTC, by session
 0a8c6967-cac9-4245-8cc1-4b49440bb964, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. The planner reset it at
 about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
@@ -37,8 +37,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **#233** (low, its body is the brief): after #209 and #358, which change the same README and `plugin.json`, and not before Ben
-   has pasted the block of deny rules (the queue). The block stays out of public text.
+3. **#233** (low, its body is the brief): after #209 and #358, which change the same README and `plugin.json`. Ben
+   has pasted the block of deny rules in all three projects; the block stays out of public text.
 4. **After #209 has merged, #358** (low; its body is the brief, checked by the planner): under the trial of #300, once its card stands
    in Ready. Then #551, part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **Draft briefs, on Ben's word of 2026-12-27** (issues/401 issuecomment-8123445984). #191 step 5 is drafted
@@ -59,10 +59,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: three entries in the queue. The planner's Action "Paste one block of deny rules into three settings files" (#233, its
-  `Session:` is the planner's; its next start sends the new id). Two with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old
+- On Ben: two entries in the queue, both with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old
   state script goes away" (#209), and the Action "Give the builders their own web tool: one line in two settings files" (#359).
-- On the planner: its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
+- On the planner: the one refused call that checks Ben's paste (the last comment on #233); its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
   #358 and #551.
 - On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
