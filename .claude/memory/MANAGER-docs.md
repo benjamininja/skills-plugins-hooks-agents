@@ -32,48 +32,47 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:03 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
-start. **At work, not prepared.** Compacts since the last clear: 0.
+2026-12-27, 14:13 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
+start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
+This block: 109 lines, about 6,848 bytes. Not a day's end, so no accuracy pass; every ticket under
+Next was read live today.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-Three read-only subagents read the open tickets, by milestone (Next 3).
+No subagent is left. One background run waits for the tests on `main` at `3ff1f60` (run 52120551742).
 
 ### Next
 
-1. **#528** (low): PR #542, green at `e6d8bb1`. The code review is over: no blocking finding
-   (pull/542 issuecomment-8122098659). The builder adds two lines to the README tree (F2) and reports; this
-   manager reads them, with CI, at the new head; no new review. Then: post the re-proof on the PR,
-   and ask **Ben's word by button at that head**, since it changes `README.md`, `plugins/`, `hooks/` and
-   `vendor-skills.json`. After the merge: one line to the general manager for the pull, and the closeout.
-   Part 3 is the planner's, after #526 (issues/528 issuecomment-8121869201).
-2. **At the planner's next restart** this manager sends its start line, when the planner asks (Ben,
-   issues/426 issuecomment-8121241937). How it went on 2026-12-27, and how an empty chat shows:
-   issues/426 issuecomment-8121515178. At the fourth restart, 13:53 UTC, Ben typed the start line
-   before this manager sent it, so it sent none: look at the chat right before the send. The record:
-   issues/426 issuecomment-8121958664.
-3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+1. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
+   - **#545 holds the first full read** of the 38 open tickets: what is done, and what is the planner's.
+     It has `tier:unset` until the planner sets it. Take the rows the planner gives this lane; read each
+     named place first, since those rows are a subagent's finding.
+   - **Ask Ben by button:** the map #472, whose three parts are closed. Measure once more whether a full
+     processor slows the work, or close the map? It is the "For Ben" part of #545. (#376's question is
+     the planner's, after it has posted the counts.)
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
-     --board <file>`.
-   - **The first full read** of all open tickets runs since 2026-12-27. Its findings are checked in the
-     source, the marks are put right here, and a plan, a tier, a close or a `held` goes to the planner.
+     --board <file>`. On 2026-12-27 it named only #472, a map with no open part.
+   - **The next full read:** when Ben asks, or once #545 is settled. Method: the marks by script, then
+     read-only subagents over the texts, by milestone; it cost about 590,000 tokens for three.
+2. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
+   are "The sender" in `references/reset.md`, live since PR #538: two minutes more once the chat is
+   empty, and a look right before the send. On 2026-12-27 Ben had typed the line himself, so none was
+   sent (issues/426 issuecomment-8121958664).
 
 ### Waiting
 
-- On Ben: nothing from this lane.
-- On the Tools planner: the two points in issues/487 issuecomment-8100475141 (the map
-  #472, the card of #401).
-- On the general manager: nothing.
+- On Ben: nothing in his queue from this lane.
+- On the Tools planner: the tier of #545, and its rows.
+- On the general manager: nothing; both checkouts are at `3ff1f60`.
 
 ### In flight
 
-- **`t528-readme-fixes`,** #528, session 7f365478-9662-4596-b60d-9ba38dc31683: low, no profile, not
-  heavy, `venv: light`, dispatched 2026-12-27 from `50f26a4`. Branch `worktree-t528-readme-fixes`.
+Nothing. No builder, no open pull request of this lane, and no open ticket but #545, which has no lane yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
-- #528, 2026-12-27: running.
+- #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
 
 ### Peers
 
@@ -135,6 +134,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   (issues/533 issuecomment-8120985036).
 - 2026-12-27, Ben, typed here, on the view By result: "Let's make sure that everything remains up to date
   within here. Not just the project view. I mean, everything within each of our milestones."
+- 2026-12-27, Ben by button here: "Merge" for PR #542 at `a3b98c3` (pull/542 issuecomment-8122260060), and
+  "Correct, then merge" for the title of PR #537 (pull/537 issuecomment-8121750498).
 
 ## Reference
 
