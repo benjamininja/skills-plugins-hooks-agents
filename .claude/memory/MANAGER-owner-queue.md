@@ -34,13 +34,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 18:01 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
-**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
-for its reset. One builder is at work; no background command, no subagent. Compacts since the last
-clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** `main` and the main checkout stand at `7d24a6c`; its tests still ran.
-Not checked: the live clone's head, and the live checks under "Reads and checks due".
+2026-12-27, 18:08 UTC, by session 183c1ead-aee2-44ee-9284-9b28613d3f77, named
+**tools-owner-queue-manager**, reset by the Tools planner at 18:02 UTC. **Not prepared: at work.**
+One builder is at work; no background command, no subagent. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, before this reset; the word
+carries over (`references/reset.md`, all three conditions looked at).
+**Checked at this save:** `main`, the main checkout and the live clone stand at `7d24a6c`, and
+its tests are green. Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -60,6 +60,9 @@ that a check, or A1 and A2 of PR #568, asks for.
    throwaway chat gets a note, then a start line of a state branch no role uses. The result goes
    on the ticket. The live check of #563 is the planner's, on #426 (issues/563
    issuecomment-8125928927).
+   **Asked of the planner,** with the label `waits:planner` on #407: whether both checks may run
+   without that restart, since a chat started now has the new mod already (issues/407
+   issuecomment-8126934782). Until it answers, no throwaway chat is started.
 
 ### Waiting
 
