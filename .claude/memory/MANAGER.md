@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 17:46 UTC, by session
+2026-12-27, 17:59 UTC, by session
 b815dbf7-55a1-45a3-98b5-91eb24489b2b, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:31 UTC by its
 planner's reset. At work, not prepared. Compacts since the clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `ddd6e06` (PR #570); its test run was still going at 17:44 UTC. Ben's `.claude` folder is at
+`origin/main` and both checkouts are at `7d24a6c` (PR #576); its test run had just started at 17:57 UTC. Ben's `.claude` folder is at
 `337ba57`. No background run and no reviewer is going on.
 
 ### Next
@@ -36,15 +36,12 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the answers, both heads); the hook tests by the manager at the new head, in CI's six shards side by side
    (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; at `567c94c` they passed, pull/529 issuecomment-8126023016); then the re-proof, and Ben's word. A class that cannot be closed is parked, and
    the design of 2026-11-29 goes back to Ben.
-2. **PR #576** (#573, low, `tools/reproof.py`): reviewed at `bdcde5d`, no blocking finding; hygiene, CI and the one run of the changed
-   script passed there (pull/576 issuecomment-8126546836). The builder makes one small commit for F1 and F2. When it is green: read
-   that change, hygiene over the range again, read the ticket #573 once more, then Ben's word by button here.
-   **Not before PR #575** of the docs lane is in (its word is given; that manager says when) and `main` is green; then the pull for
-   it, with the heads as a comment on #432. The memory note on the re-proof script holds until PR #576 has merged.
-   **The planner's text PR** (branch `planner/security-text`: `session-rules`, `PROJECT-RULES.md`, the version after 0.9.43)
-   follows: one document review. It carries F2 and F3 of PR #570's review too, and #233 stays open for it.
-3. **Step 5 of #191,** the switch (draft: issues/191 issuecomment-8123587639): PR #564 is in, so it waits until each manager here
-   has started since. This one and the docs manager have, on 2026-12-27.
+2. **The planner's text PR** (branch `planner/security-text`: `session-rules`, `PROJECT-RULES.md`, the version after 0.9.43): one
+   document review when it opens. It carries F2 and F3 of PR #570's review too, and #233 stays open for it. The memory note on
+   reading `main` holds until it is in.
+3. **Step 5 of #191,** the switch (draft: issues/191 issuecomment-8123587639, corrected by issuecomment-8126683332): PR #564 is in, so
+   it waits until each manager here has started since. This one and the docs manager have, on 2026-12-27. The planner writes the
+   proposals that morning, with no builder of this repository running.
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
@@ -60,9 +57,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- The entry "Security settings: one GitHub page, one line to paste, two files to copy" (#482) is ticked by Ben. The planner checks it
-  and takes the answer; then this manager removes it. Its Session line names the planner's id before its restart. The folder
-  `builder-state/proposed` of the main checkout stays until the check is done.
+- On Ben: one entry of the docs manager, "Remove the link to the skill that has left: one command" (#432), Session
+  1d0ce45a-9b50-40ee-b01a-81deac62442b. That manager checks it and records it; then this manager removes the entry.
 - On the planner: the card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
   when it has moved.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
@@ -74,14 +70,12 @@ issuecomment-8122889755).
 - **t295-odd-syntax,** #295, session 5f5ccc1f-8d8e-4123-9a4a-3f9f6a3a3bec: high, a fresh builder since 17:42 UTC on the go of
   issues/295 issuecomment-8124224080 (the dispatch: issuecomment-8126514340), same worktree and branch, from the local commit
   `dcf48e8`. Two commits are not pushed, on purpose, until the whole hook test file passes.
-- **t573-reproof-check,** #573, session 52787c25-d4ba-4678-b86e-b52eb8de5d74, low, since about 17:26 UTC under the trial of #300, from
-  `dfb1b99`; at work on F1 and F2 of PR #576's review since 17:45 UTC.
 
-The last sweep was after PR #570; no branch and no worktree is left over.
+The last sweep was after PR #576; no branch and no worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557 and #233, all merged, and #573, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233 and #573, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -121,6 +115,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's word for #576, by button here (pull/576 issuecomment-8126798591); merged as `7d24a6c`, closed out.
 - 2026-12-27: Ben's word for #570, by button here (pull/570 issuecomment-8126373384); merged as `ddd6e06`, closed out. It closed
   #233 against the planner's answer there; reopened (issues/233 issuecomment-8126488491).
 - 2026-12-27: Ben's word for #564 and #566, "Merge both", by button here (pull/564 issuecomment-8125509329); merged as
