@@ -438,8 +438,22 @@ if ($hasToken) {
     if ($ghDir -isnot [string] -or -not $ghDir.Trim() -or (Get-DirKey $ghDir) -ne (Get-DirKey $tokenFolder)) {
         Refuse "env.GH_CONFIG_DIR in $settingsPath is not the folder builderToken.folder names, so a builder started from it would act with the wrong login. The owner makes the two equal"
     }
+    # gh takes GH_TOKEN, then GITHUB_TOKEN, before the hosts file of that folder.
+    # One set in the session's settings file, or in the shell that starts the
+    # builder (a child takes its parent's environment, and nothing here shows
+    # that the start drops it), would have the builder act with that token.
+    # Only the name is ever shown.
+    foreach ($tokenVar in @('GH_TOKEN', 'GITHUB_TOKEN')) {
+        if ($envProp.Value.PSObject.Properties[$tokenVar]) {
+            Refuse "builderToken is set, but $settingsPath has env.$tokenVar, which gh takes before the folder builderToken.folder names, so a builder started from it would act with that token. The owner takes env.$tokenVar out of that file"
+        }
+        $inShell = Get-Item -LiteralPath "Env:$tokenVar" -ErrorAction SilentlyContinue
+        if ($inShell -and $inShell.Value) {
+            Refuse "builderToken is set, but $tokenVar is set in the shell that starts the builder, and gh takes it before the folder builderToken.folder names, so the builder may act with that token. The owner clears $tokenVar in that shell and runs the dispatch again"
+        }
+    }
     $extraLines += "token:     a start would get one: -Apply runs app_token.py start $main after the holds and before anything is made; a dry run makes none"
-    $extraLines += "env:       env.GH_CONFIG_DIR in $settingsPath matches builderToken.folder"
+    $extraLines += "env:       env.GH_CONFIG_DIR in $settingsPath matches builderToken.folder; no GH_TOKEN or GITHUB_TOKEN in that file or in this shell"
 } elseif ($ghDirSet) {
     Refuse "$settingsPath has env.GH_CONFIG_DIR, but the config file has no builderToken, so the token would not be made for it. The owner adds builderToken to the config file, or takes the env line out"
 }
@@ -480,7 +494,8 @@ function Remove-Secrets([string]$Text) {
             '(?=[A-Za-z0-9+/=_-]*[A-Z])(?=[A-Za-z0-9+/=_-]*[a-z])(?=[A-Za-z0-9+/=_-]*[0-9])[A-Za-z0-9+/=_-]{40,}')) {
         $Text = [regex]::Replace($Text, $pattern, '***')
     }
-    return ($Text -replace '[\x00-\x1f\x7f]+', ' ').Trim()
+    # the line ends stay, so the caller can still take the last lines
+    return ($Text -replace '[\x00-\x09\x0b-\x1f\x7f]+', ' ')
 }
 
 $python = $null
@@ -514,14 +529,27 @@ if ($ticketGiven) {
         }
         $ticketOwner, $ticketName = $tokenRepository.Split('/')
     } elseif (-not $ticketOwner) {
-        $origin = (& git -C $main remote get-url origin 2>$null)
-        if ($LASTEXITCODE -ne 0 -or "$origin" -notmatch '^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$') {
+        # git prints an error line when there is no origin; with Stop set, Windows
+        # PowerShell 5.1 can end the run on that line before the plain refusal below.
+        $origin = ''
+        $originExit = 1
+        $old = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $origin = (& git -C $main remote get-url origin 2>$null)
+            $originExit = $LASTEXITCODE
+        } catch {
+            $originExit = 128
+        } finally {
+            $ErrorActionPreference = $old
+        }
+        if ($originExit -ne 0 -or "$origin" -notmatch '^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$') {
             Refuse '-Ticket with a number needs the repository, and the origin of the main checkout is not a github.com address. Pass the full issue URL'
         }
         $ticketOwner = $Matches[1]
         $ticketName = $Matches[2]
     }
-    $query = 'query($owner: String!, $name: String!, $number: Int!) { viewer { login } repository(owner: $owner, name: $name) { issue(number: $number) { body author { login __typename } editor { login __typename } } } }'
+    $query = 'query($owner: String!, $name: String!, $number: Int!) { viewer { login } repository(owner: $owner, name: $name) { issue(number: $number) { body author { login __typename } editor { login __typename } lastEditedAt } } }'
     $unreadable = "the ticket #$ticketNumber could not be read, so nothing was started"
     $text = ''
     $ghExit = 1
@@ -551,7 +579,9 @@ if ($ticketGiven) {
     }
     if ($viewer -isnot [string] -or -not $viewer -or $null -eq $issue -or
         -not $issue.PSObject.Properties['body'] -or $issue.body -isnot [string] -or
-        -not $issue.PSObject.Properties['author'] -or -not $issue.PSObject.Properties['editor']) {
+        -not $issue.PSObject.Properties['author'] -or -not $issue.PSObject.Properties['editor'] -or
+        -not $issue.PSObject.Properties['lastEditedAt'] -or
+        ($null -ne $issue.lastEditedAt -and $issue.lastEditedAt -isnot [string] -and $issue.lastEditedAt -isnot [datetime])) {
         Refuse "$unreadable (the answer lacked a part)"
     }
     function Test-Own($Actor) {
@@ -562,6 +592,11 @@ if ($ticketGiven) {
     }
     if ($null -ne $issue.editor -and -not (Test-Own $issue.editor)) {
         Refuse "the ticket #$ticketNumber's last editor is not the login gh is signed in as, or is not a user account, so its body may not be the owner's text"
+    }
+    # No editor and an edit time: GitHub gives a null editor for an account that no
+    # longer exists, so a null editor alone does not mean the body was never edited.
+    if ($null -eq $issue.editor -and $null -ne $issue.lastEditedAt) {
+        Refuse "the ticket #$ticketNumber's body was edited, but its last editor can't be named (an account that no longer exists), so it may not be the owner's text"
     }
     $extraLines += "ticket:    #$ticketNumber, its author and last editor are the login gh is signed in as"
     $tierFound = [regex]::Match($issue.body, '(?im)^Tier:[ \t]*([A-Za-z]+)')
@@ -962,7 +997,9 @@ if ($hasToken) {
         $ErrorActionPreference = $old
     }
     if ($tokenExit -ne 0) {
-        $shown = @($tokenOut | ForEach-Object { Remove-Secrets $_ } | Where-Object { $_ } | Select-Object -Last 3) -join ' / '
+        # the whole text goes through at once: a key of several lines matches no pattern line by line
+        $clean = Remove-Secrets ($tokenOut -join "`n")
+        $shown = @($clean -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Last 3) -join ' / '
         if ($shown.Length -gt 400) { $shown = $shown.Substring(0, 400) }
         Refuse "the builder's token was not made (app_token.py start, exit $tokenExit): $shown. Nothing was made"
     }

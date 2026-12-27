@@ -1494,11 +1494,18 @@ class Tp:
     """A project ready for -Apply, with fakes for claude, gh and app_token.py."""
 
 
-def answer_json(login=OWNER, author=(OWNER, "User"), editor=None, body="Tier: medium\nProfile: none\n\nWork.\n"):
+EDITED_AT = "2026-12-20T10:00:00Z"
+
+
+def answer_json(login=OWNER, author=(OWNER, "User"), editor=None, body="Tier: medium\nProfile: none\n\nWork.\n",
+                edited_at="auto"):
     def actor(pair):
         return None if pair is None else {"login": pair[0], "__typename": pair[1]}
 
-    issue = {"body": body, "author": actor(author), "editor": actor(editor)}
+    # an edited body has a time; a body never edited has none
+    if edited_at == "auto":
+        edited_at = None if editor is None else EDITED_AT
+    issue = {"body": body, "author": actor(author), "editor": actor(editor), "lastEditedAt": edited_at}
     return {"data": {"viewer": {"login": login}, "repository": {"issue": issue}}}
 
 
@@ -1560,7 +1567,7 @@ def keyed(t, **kw):
     settings_env(t, str(t.folder))
 
 
-def tdispatch(t, *args, no_python=False, path_only=None):
+def tdispatch(t, *args, no_python=False, path_only=None, shell_env=None):
     if no_python:
         # the machine's own PATH without any folder that holds a Python or the py launcher
         keep = [p for p in os.environ["PATH"].split(";")
@@ -1568,7 +1575,9 @@ def tdispatch(t, *args, no_python=False, path_only=None):
         path = str(t.bin) + ";" + ";".join(keep)
     else:
         path = str(t.bin) + ";" + str(Path(sys.executable).parent) + ";" + os.environ["PATH"]
-    env = {**os.environ, "PATH": path}
+    # the machine's own token variables are never the test's business
+    env = {k: v for k, v in os.environ.items() if k.upper() not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    env = {**env, "PATH": path, **(shell_env or {})}
     done = subprocess.run(
         [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
          "-File", str(t.scripts / "dispatch.ps1"), "-Name", "fix-42", "-Project", str(t.main),
@@ -1699,6 +1708,89 @@ def test_the_same_folder_spelled_another_way_passes(tp, spell):
     assert "GH_CONFIG_DIR" in done.stdout
 
 
+# F1: gh takes GH_TOKEN, then GITHUB_TOKEN, before the folder's hosts.yml
+
+SECRET_VALUE = "not-a-real-value-0123456789"
+
+
+def settings_extra_env(t, **names):
+    path = t.main / ".claude" / "builders.settings.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["env"].update(names)
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+@pytest.mark.parametrize("name", ["GH_TOKEN", "GITHUB_TOKEN"])
+@pytest.mark.parametrize("extra", [[], ["-Apply", "-NoTicket", "test job"]])
+def test_the_settings_file_with_a_token_variable_beside_the_folder_is_refused(tp, name, extra):
+    keyed(tp)
+    settings_extra_env(tp, **{name: SECRET_VALUE})
+    done = tdispatch(tp, "-Tier", "medium", *extra)
+
+    refused(done, name, "before the folder")
+    assert SECRET_VALUE not in done.stdout and SECRET_VALUE not in done.stderr
+    nothing_made(tp)
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+
+
+def test_the_settings_file_with_a_token_variable_of_another_spelling_is_refused(tp):
+    keyed(tp)
+    settings_extra_env(tp, gh_token=SECRET_VALUE)
+    refused(tdispatch(tp, "-Tier", "medium"), "GH_TOKEN")
+
+
+def test_the_settings_files_token_variable_is_refused_whatever_its_value(tp):
+    keyed(tp)
+    settings_extra_env(tp, GH_TOKEN="")
+    refused(tdispatch(tp, "-Tier", "medium"), "GH_TOKEN")
+
+
+def test_the_profiles_base_file_is_checked_for_a_token_variable_too(tp):
+    keyed(tp)
+    write_base(tp.main, DENY)
+    with_profiles(tp.main, {"research": {**RESEARCH, "baseSettings": ".claude/research.settings.json"}})
+    settings_env(tp, str(tp.folder), name=".claude/research.settings.json")
+    base = tp.main / ".claude" / "research.settings.json"
+    data = json.loads(base.read_text(encoding="utf-8"))
+    data["env"]["GITHUB_TOKEN"] = SECRET_VALUE
+    base.write_text(json.dumps(data), encoding="utf-8")
+    done = tdispatch(tp, "-Tier", "medium", "-Profile", "research")
+
+    refused(done, "GITHUB_TOKEN")
+    nothing_made(tp)
+
+
+@pytest.mark.parametrize("name", ["GH_TOKEN", "GITHUB_TOKEN"])
+@pytest.mark.parametrize("extra", [[], ["-Apply", "-NoTicket", "test job"]])
+def test_a_token_variable_in_the_shell_that_starts_the_builder_is_refused(tp, name, extra):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium", *extra, shell_env={name: SECRET_VALUE})
+
+    refused(done, name, "shell")
+    assert SECRET_VALUE not in done.stdout and SECRET_VALUE not in done.stderr
+    nothing_made(tp)
+    assert token_calls(tp) == [] and calls(tp, "gh.log") == []
+
+
+def test_an_empty_token_variable_in_the_shell_is_not_set_for_gh(tp):
+    keyed(tp)
+    done = tdispatch(tp, "-Tier", "medium", shell_env={"GH_TOKEN": "", "GITHUB_TOKEN": ""})
+
+    assert done.returncode == 0, done.stderr
+
+
+def test_without_the_key_a_token_variable_is_not_looked_at(tp):
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", shell_env={"GH_TOKEN": SECRET_VALUE})
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert SECRET_VALUE not in done.stdout
+    settings_extra_env_path = tp.main / ".claude" / "builders.settings.json"
+    data = json.loads(settings_extra_env_path.read_text(encoding="utf-8"))
+    data["env"] = {"GITHUB_TOKEN": SECRET_VALUE}
+    settings_extra_env_path.write_text(json.dumps(data), encoding="utf-8")
+    assert tdispatch(tp, "-Tier", "medium").returncode == 0
+
+
 def test_a_folder_that_is_not_a_full_path_is_refused(tp):
     token_config(tp, folder="relative\\folder")
     settings_env(tp, "relative\\folder")
@@ -1799,6 +1891,33 @@ def test_no_output_holds_a_token_even_when_the_fake_prints_one(tp, rc):
     assert (tp.main / ".claude" / "worktrees").exists() == (rc == 0)
 
 
+def test_a_key_of_several_lines_in_the_fakes_output_is_taken_out_whole(tp):
+    keyed(tp)
+    # each body line is short and matches no one-line pattern: only the whole text shows it is a key
+    lines = ["-----BEGIN PRIVATE KEY-----", "Zm9vYmFyYmF6cXV4", "c2VjcmV0cGFydHR3bw", "bXlkZWFkYmVlZnRlc3Q",
+             "-----END PRIVATE KEY-----", "the start failed here"]
+    (tp.scripts / "fake-token.json").write_text(json.dumps({"rc": 1, "stderr": "\n".join(lines) + "\n"}),
+                                                encoding="utf-8")
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job")
+
+    refused(done, "token was not made", "the start failed here")
+    for body in lines[1:4]:
+        assert body not in done.stdout + done.stderr
+    nothing_made(tp)
+
+
+def test_a_key_that_is_never_closed_is_taken_out_to_the_end(tp):
+    keyed(tp)
+    lines = ["-----BEGIN RSA PRIVATE KEY-----", "Zm9vYmFyYmF6cXV4", "c2VjcmV0cGFydHR3bw"]
+    (tp.scripts / "fake-token.json").write_text(json.dumps({"rc": 1, "stderr": "\n".join(lines) + "\n"}),
+                                                encoding="utf-8")
+    done = tdispatch(tp, "-Tier", "medium", "-Apply", "-NoTicket", "test job")
+
+    refused(done, "token was not made")
+    for body in lines[1:]:
+        assert body not in done.stdout + done.stderr
+
+
 def test_the_token_start_runs_after_the_holds(tp):
     keyed(tp)
     set_memory(tp.main, availableMB=100)
@@ -1891,6 +2010,7 @@ def test_a_ticket_by_number_is_read_with_one_graphql_call(tp):
     assert call.startswith("api graphql")
     assert "number=526" in call and "owner=owner" in call and "name=repo" in call
     assert "viewer" in call and "author" in call and "editor" in call and "body" in call
+    assert "lastEditedAt" in call
     assert "ticket:    #526" in done.stdout
 
 
@@ -1927,6 +2047,16 @@ def test_without_the_key_a_ticket_by_url_works_and_a_number_needs_the_origin(tp)
     refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "7"), "repository")
 
 
+def test_without_the_key_and_without_an_origin_a_number_gets_the_plain_refusal(tp):
+    # git prints an error line for the missing remote; it must not end the run before the refusal
+    subprocess.run(["git", "-C", str(tp.main), "remote", "remove", "origin"], check=True)
+    done = tdispatch(tp, "-Tier", "medium", "-Ticket", "7")
+
+    refused(done, "-Ticket with a number needs the repository")
+    assert "NativeCommandError" not in done.stderr and "fatal" not in done.stderr
+    assert calls(tp, "gh.log") == []
+
+
 def test_without_the_key_a_number_takes_the_repository_of_the_origin(tp):
     subprocess.run(["git", "-C", str(tp.main), "remote", "set-url", "origin", "https://github.com/me/mine.git"],
                    check=True)
@@ -1949,6 +2079,8 @@ BAD_ANSWERS = {
     "author-longer-login": answer_json(author=(OWNER + "x", "User")),
     "author-shorter-login": answer_json(author=(OWNER[:-1], "User")),
     "author-null": answer_json(author=None),
+    # GitHub gives a null editor for an account that no longer exists: the time says it was edited
+    "editor-gone-but-edited": answer_json(editor=None, edited_at=EDITED_AT),
     "viewer-empty": answer_json(login=""),
     "viewer-other-login": answer_json(login="someone-else"),
 }
@@ -1988,9 +2120,13 @@ def test_a_refused_ticket_names_no_login(tp):
                                                       "repository": {"issue": {"author": {"login": OWNER,
                                                                                           "__typename": "User"}}}}}),
                                  json.dumps({"errors": [{"message": "partial"}],
-                                             **answer_json()})],
+                                             **answer_json()}),
+                                 json.dumps({"data": {"viewer": {"login": OWNER}, "repository": {"issue": {
+                                     "body": "Tier: medium", "author": {"login": OWNER, "__typename": "User"},
+                                     "editor": None}}}}),
+                                 json.dumps(answer_json(edited_at=5))],
                          ids=["empty", "text", "list", "object", "null-data", "no-repository", "no-issue", "errors",
-                              "no-body", "errors-with-data"])
+                              "no-body", "errors-with-data", "no-edit-time", "edit-time-not-text"])
 def test_an_answer_that_cannot_be_read_refuses_the_start(tp, raw):
     keyed(tp)
     set_answer(tp, raw=raw)
@@ -2017,6 +2153,12 @@ def test_a_ticket_never_edited_passes(tp):
 
     assert (tp.main / ".claude" / "worktrees" / "fix-42").is_dir()
     assert len(token_calls(tp)) == 1
+
+
+def test_a_ticket_edited_by_an_account_that_no_longer_exists_is_refused_and_says_so(tp):
+    keyed(tp)
+    set_answer(tp, BAD_ANSWERS["editor-gone-but-edited"])
+    refused(tdispatch(tp, "-Tier", "medium", "-Ticket", "526"), "last editor", "no longer")
 
 
 def test_a_ticket_edited_by_the_signed_in_user_passes(tp):

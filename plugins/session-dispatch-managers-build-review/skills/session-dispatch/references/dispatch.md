@@ -13,16 +13,21 @@ dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
 ```
 
 `-Ticket` is the ticket the dispatch is for: the script reads its body,
-author and last editor in one GraphQL call, and refuses unless both are the
-login `gh` is signed in as (type `User`: an App with the owner's name, or a
-name that begins with it, does not pass) or the answer cannot be read. It
+author, last editor and time of last edit in one GraphQL call, and refuses
+unless the author and the last editor, if any, are the login `gh` is signed in
+as (type `User`: an App with the owner's name, or a name that begins with it,
+does not pass), or if the body was edited by an account that no longer exists,
+or if the answer cannot be read. It
 prints the ticket's `Tier:` and `Profile:` lines and one line where `-Tier`
 or `-Profile` differs from them; the run goes on, since a stage can set a
 higher tier than a ticket. `-NoTicket '<reason>'` is for a job in no plan; the
 reason is printed. In a project whose `dispatch.json` has `builderToken`,
 `-Apply` with neither is refused, and the start first runs
 `app_token.py start`, after the holds and before anything is made (see the
-plugin README, "The builders' GitHub token"). Without `builderToken` nothing
+plugin README, "The builders' GitHub token"). There the start is also refused
+when the builders' settings file, or the shell that runs the script, holds
+`GH_TOKEN` or `GITHUB_TOKEN`: `gh` takes them before the builder's own
+folder. The owner clears the variable in that shell. Without `builderToken` nothing
 else changes, and `-Ticket` works the same when it is given.
 
 It is a dry run unless `-Apply` is given. The dry run does not fetch: it
@@ -142,7 +147,9 @@ A builder that ended at its save at 300K, or when the owner ended the day
 (`session-rules`, `references/builder.md`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
 that the row has left `claude agents --json`, and that its commits are
 pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
-`-Profile`, with `-Heavy` if its brief says so, and with `-NoSetup`: the
+`-Profile`, with `-Heavy` if its brief says so, with `-NoSetup`, and, in a
+project whose `dispatch.json` has `builderToken`, with the same `-Ticket` (or
+`-NoTicket '<reason>'` for a job in no plan), which `-Apply` needs there: the
 worktree keeps its branch, its files and the environment of the first
 run. The brief says to go on from the ticket's last state-back.
 If a resume starts a copy anyway, stop that copy at once with

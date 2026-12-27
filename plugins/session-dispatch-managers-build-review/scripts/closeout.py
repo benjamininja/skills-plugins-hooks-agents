@@ -46,10 +46,13 @@ its tip is the head of a PR merged into the main branch or an ancestor of one (a
 that only sits on the remote main branch is kept); every PR with its name or
 its tip as head was opened by the login gh is signed in as, or by the builders' App
 named in builderToken.app of <main checkout>/.claude/dispatch.json (gh lists it as
-app/<name> with is_bot true, and both have to match; with no such key an App's PR is
-another's) (a branch of another login
-is left out and counted on one line, with no name; a login or author that cannot be
-read leaves it out and the run exits 1); it has no open PR and is not the
+app/<name> with is_bot true, and both have to match; builderToken.app is that short
+name, in small letters with hyphens, not the App's display name; with no such key, or
+one that is not a plain name, an App's PR is another's, with no message) (a branch of
+another login is left out and counted on one line, with no name; an author that cannot
+be read leaves it out and the run exits 1, and so does a user's branch when the login gh
+is signed in as cannot be read; the App's own branches are still taken then); it has no
+open PR and is not the
 base of one; it is not the
 main branch and does not start with `state/`; no worktree holds a branch of the
 same name; every read gave a clear answer (gh, ls-remote, and a tip that is not
@@ -996,7 +999,8 @@ APP_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
 def builder_app(main):
     """The builders' App name from the main checkout's .claude/dispatch.json, key
     builderToken.app, or None: no file, not JSON, no key or not a plain name all read as
-    no App, so the branch sweep works as it did before the key."""
+    no App, so the branch sweep works as it did before the key. The name is the short one
+    in gh's app/<name>, in small letters with hyphens, not the App's display name."""
     try:
         with open(os.path.join(main, ".claude", "dispatch.json"), encoding="utf-8-sig") as f:
             config = json.load(f)
@@ -1045,8 +1049,9 @@ def remote_mode(project, apply):
     """The origin half of --branches. A branch on origin goes only when all hold: its
     tip is the head of a PR merged into the main branch, or an ancestor of one; every
     PR with its name or its tip as head was opened by the login gh is signed in
-    as (another login's leaves it out; an unread login or author leaves it out and the
-    run exits 1); it has no open PR; it is not the main branch and does not start with state/;
+    as, or by the App of builderToken.app (another login's leaves it out; an unread
+    author leaves it out and the run exits 1, and so does a user's branch when the login
+    cannot be read, while the App's own are still taken); it has no open PR; it is not the main branch and does not start with state/;
     no worktree holds a branch of its name; every read gave a clear answer. One push
     --delete each.
     """
