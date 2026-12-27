@@ -96,8 +96,8 @@
       "known_local_edits": [
         {
           "file": "SKILL.md",
-          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution, setup-matt-pocock-skills section -> setup-project-memory orchestrator; pointers to skills that are not in this catalog are taken out (#53); disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
-          "local_sha": "84a9555cfbe089fa9fba6643c8b85ccd6e916974"
+          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution; pointers to skills that are not in this catalog are taken out (#53); disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
+          "local_sha": "3e7c70917799b512e5ef880a181ee874f44dd6a2"
         }
       ]
     },
