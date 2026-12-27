@@ -42,7 +42,7 @@
     { "name": "triage", "tags": ["plan", "engineering-flow"] },
     { "name": "two-axis-code-review", "tags": ["execute", "engineering-flow"] },
     { "name": "wayfinder", "tags": ["plan", "engineering-flow"] },
-    { "name": "writing-great-skills", "tags": ["crystallize", "meta"] }
+    { "name": "writing-for-agents", "tags": ["crystallize", "meta"] }
   ],
   "plugins": [
     "fabric-collection/fabric-skills (manifest-only)"

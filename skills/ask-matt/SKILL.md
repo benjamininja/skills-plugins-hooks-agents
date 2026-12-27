@@ -80,7 +80,7 @@ Off the main flow entirely.
 - **`/prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.
 - **`/deep-research`** — this repo skips Pocock's `research` skill (a thin background-agent-reads-primary-sources tool) in favor of the existing `deep-research` skill, which does the same job with more rigor (multi-source fan-out, adversarial claim verification). Use it to feed research *into* the main flow at `/grill-with-docs`.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
-- **`/writing-great-skills`** is the reference for writing and editing skills well.
+- **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition
 
