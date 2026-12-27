@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 14:59 UTC, by session
+2026-12-27, 15:13 UTC, by session
 e5450f7d-89dc-499f-a334-7a874bb7e852, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared; Ben cleared it at about 14:40 UTC.
-Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** after that clear; it carries
-over a reset by the planner; after any other clear he types it again.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm (305,885 tokens at 15:08 UTC).
+Ben's clear of about 14:40 UTC was the last one. Compacts since then: 0. **Ben typed `session-dispatch` in this chat on
+2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `f9bda4e` (PR #546); its test run was still going at 14:55 UTC. Ben's `.claude` folder is at `337ba57`.
-Peers were told of this start and of the pull. Budget of this block: 300 lines / 18,000 bytes.
+`origin/main` and both checkouts are at `36b08f7` (PR #549); its test run was still going at 15:10 UTC. Ben's `.claude` folder is at `337ba57`.
+No background run of this manager is going on, and no reviewer. Sizes: this block 143 lines and 10,861 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -29,22 +29,26 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `f9bda4e`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
-   PR #546 is merged by the docs manager and pulled; its branch on origin goes at the next sweep, once that manager has removed the worktree.
+1. **`main`'s run at `36b08f7`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **#209 and #540** (both low, one review pass each): when a builder reports green, the review at effort low, the re-proof, then the
-   merge. #209 keeps Ben's word (`plugins/`), and at its re-proof `git grep -n prepend_state` finds nothing outside `.claude/memory/`.
-   #540 changes `tests/` only, so it merges on Green alone. After #209 comes #358, which waits for its merge (issues/201
-   issuecomment-8123145408).
-4. **#201** (medium, research): it ends in a comment on the ticket, no PR. When its builder reports: stop it, close out the worktree, and
-   set `waits:planner` on the ticket, since the planner reads the comment against it and rules.
+3. **#209** (low, one review pass): when its builder reports green, the review at effort low, the re-proof, Ben's word (`plugins/`).
+   At the re-proof `git grep -n prepend_state` finds nothing outside `.claude/memory/`.
+4. **After #209 has merged, #358** (low; its body is the brief, checked by the planner): under the trial of #300, once its card stands
+   in Ready. Then #551, part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
+5. **Draft briefs, on Ben's word of 2026-12-27** (issues/401 issuecomment-8123445984; none is begun): #191 step 5, the switch as a list
+   of Ben's steps with the check after each; and, after the planner's read of #201, the ticket for the try by hand that its comparison
+   names (issues/201 issuecomment-8123299773). A comment that starts "Draft body", then `waits:planner`. No text for #200 or #213
+   beyond what stands there: the planner writes those.
+6. **#359, Ben's Action in the queue:** once ticked, read the line in both files, run `tools/settings_lint.py` on each, say so on the
+   ticket, take the entry out. Then, in the transcript of the first builder that reads a page, look for its own WebFetch call and say
+   that on the ticket too (its done condition). The line was tried on copies: the lint gives the same notes with it as without.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
-"Draft body" and sets `waits:planner`. This manager drafts none now. The catalog tickets #51, #52, #55, #57 and #176 go to the
+"Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
 docs lane since PR #546 merged (issues/401 issuecomment-8122655671). **Ben's order of the
 milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest (issues/401
 issuecomment-8122889755).
@@ -53,8 +57,11 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing; the queue is empty.
-- On the planner: the points for steps 4 and 5 of #191, on its ticket (issues/191 issuecomment-8123092771).
+- On Ben: one Action in the queue, "Give the builders their own web tool: one line in two settings files" (#359), `Session:`
+  e5450f7d-89dc-499f-a334-7a874bb7e852.
+- On the planner: its read of #201's comparison (`waits:planner` is set); the points for steps 4 and 5 of #191 (issues/191
+  issuecomment-8123092771); the cards of #358 and #551.
+- On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -63,17 +70,15 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, session d7dca859-99b7-4d21-abbc-5c4ea5a963d1: high, a fresh builder of 2026-12-27 on Ben's go
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
-
-- **t201-credentials-research,** #201, session ea835499-f55f-4491-8a09-92cf57584912: medium, profile research, from `f9bda4e`
-  (issues/201 issuecomment-8123188900).
 - **t209-retire-prepend,** #209, session 2de60953-eb14-438e-962b-4dca3c5ec02b: low, from `f9bda4e` (issues/209 issuecomment-8123188898).
-- **t540-real-counters,** #540, session c0c03acf-b785-471c-ace9-261395074c9e: low, from `f9bda4e` (issues/540 issuecomment-8123188899).
 
-No reviewer is running. The last sweep was after PR #539: none loose here, two merged branches on origin deleted (#526's and #347's).
+No reviewer is running. The last sweep was after PR #549: none loose here, two merged branches on origin deleted (#546's and #540's).
+`closeout.py --list` at the save: 2 locked by a running session, 1 with no commit of its own (the main
+checkout), 4 refused (the state branches), none left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53 and #54, all merged, and #540, running. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54 and #540, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -115,6 +120,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben wants the managers to help with briefs (issues/401 issuecomment-8123445984).
+- 2026-12-27: #549 merged on Green alone as `36b08f7` (pull/549 issuecomment-8123397910), closed out; #201's builder closed out too.
 - 2026-12-27: Ben's word for #539, by button here (pull/539 issuecomment-8123017133); merged as `7d791e8`, closed out.
 - 2026-12-27: Ben's word for #544, by button in the pane (pull/544 issuecomment-8122780788); merged as `aa92fa6`, closed out.
 - 2026-12-27: Ben's go for #201 and #209, by button here (issues/201 issuecomment-8122703522).
@@ -161,6 +168,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Dispatch, as proven
 
+- Since PR #539 a dispatch passes `-Ticket <n>`: it refuses a body whose author or last editor is not Ben's login, and prints the
+  ticket's `Tier:` and `Profile:` lines. Several starts go one after another, so that each memory check counts the one before.
 - From the main checkout at its new path, with the dispatch script in
   the live clone's plugin folder: dry run, then `-Apply`, from
   PowerShell. Both #231 (medium) and #237 (low) started cleanly; setup
