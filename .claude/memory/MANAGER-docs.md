@@ -33,32 +33,43 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-27, 17:40 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
-start, after the Tools planner's reset. In work, not prepared. Compacts since the last clear: 0.
+start. **Prepared,** on Ben's ask, at a seam. Compacts since the last clear: 0.
+This block: 153 lines, about 10,962 bytes. Not a day's end, so no accuracy pass; each item under Next, Waiting
+and In flight was read live at this save.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**Two builders stand:** see In flight. No subagent; one background wait on `main`'s run.
-`main`, the main checkout and the live clone stand at `dfb1b99` (PR #572); `main`'s tests ran at this save.
-Worktrees: five locked (two of this lane), four `state/` ones.
+**Two builders stand idle,** both done with their work: see In flight. No subagent or background run is left.
+`main` stands at `36ef831` (PR #569), its tests running at this save. The main checkout and the live clone stand
+at `dfb1b99`, one merge behind. Worktrees: locked 5 (two of this lane), refused for another reason 5 (four `state/` ones and the planner's
+`planner-security-text`), all else 0; no loose branch.
 
 ### Next
 
-1. **#567, PR #569:** the round is over. F1 and F2 closed at `f95ce45`; N1, found at the re-check, is upheld and with
-   the builder (pull/569 issuecomment-8126066486). When it answers, no second review round:
-   - at the new head, compare the scan's function `is_hidden` with every `Default_Ignorable_Code_Point` of Unicode's
-     `DerivedCoreProperties.txt`: none may be missed (six were at `f95ce45`). Read the diff since `f95ce45`;
-   - then the re-proof and the merge on Green alone, with one line to the general manager and the owner-queue manager
-     before it. No public text names an input, only its class. Then #547 is free of this blocker.
-2. **#51 is done,** Ben's link step too (issues/51 issuecomment-8126110653).
-   - **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (Ben's go
-     for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit). The planner
-     moves each card to Ready when its turn comes.
-   - **#432 is dispatched** (issues/432 issuecomment-8126110670). Its PR touches `skills/`, `docs/adr/`,
-     `vendor-skills.json` and `manifest.json`: a full review at `low`, and Ben's word by button at the merge.
-3. **The links in Ben's skills folder, again after #432,** by his hand:
+1. **#567, after the merge of PR #569** (`36ef831`, pull/569 issuecomment-8126350369):
+   - read `main`'s run on `36ef831`; nothing merges in this lane before it is green;
+   - the general manager's pull of both checkouts: the new heads come as a comment on #567, not as a message;
+   - then the closeout of `t567-vendor-checks`: `references/dispatch.md` first, `claude stop`, dry run, `--apply`,
+     `claude rm`.
+2. **#432, PR #575** at `a89f146`: open, no comment on it yet. All required checks passed; the merge state is read again,
+   since `main` has moved (no file shared with PR #569). Not reviewed and not re-proved.
+   - One full review pass at `low`. The safety audit is not asked for (the ticket, "For the manager").
+   - At the re-proof, also: `git grep -l setup-project-memory` names ADR-0005, ADR-0006 and ADR-0008 only, and the
+     section Precondition of `skills/ask-matt/SKILL.md` is upstream's text. The builder left one mention of
+     `project-memory-template` in a history note of `README.md`, which the brief does not name.
+   - **Ben's word by button here** at the head that was re-proved: it changes `skills/`, `docs/adr/`,
+     `vendor-skills.json` and `manifest.json`.
+   - After the merge and the pull: its closeout, then the link step of item 3.
+   - **Then, one at a time** (issues/545 issuecomment-8123734860), each when the planner has moved its card to Ready;
+     all three stood in Backlog at this save: **#547** (medium; Ben's go "All 18, full audit" stands on it; its blocker
+     #567 is closed; Ben runs each `--apply` by hand, as the ticket says), **#57**, **#176** (Ben keeps the full audit).
+3. **The links in Ben's skills folder, once more after #432,** by his hand:
    `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
-   `-Apply`), then a queue Action with the full command and the summary line he should see.
-4. **The planner's start line:** on hold since 2026-12-27 (#562, F7, PR #564): Ben types a planner's two lines
-   until the pane sends them (#563). If the planner asks for it, the lines go to the queue as an Action.
+   `-Apply`): it should show one link to remove, `setup-project-memory`, and none to make. Then a ready Action to the
+   general manager with the full command and the summary line he should see. The one for #51 is done
+   (issues/51 issuecomment-8126110653), and its form worked.
+4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+   since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
+   then, if the planner asks for its line, the lines go to the queue as an Action.
 5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
@@ -72,24 +83,26 @@ Worktrees: five locked (two of this lane), four `state/` ones.
 
 ### Waiting
 
-- On Ben: nothing.
-- On the general manager: the ticked entry on the skill link out of the queue, and the sweep of
-  `worktree-t51-writing-for-agents` and `worktree-t571-handoff-step` on origin.
+- On Ben: nothing yet, and no entry of this session stands in the queue. His merge word for PR #575 comes after its
+  review.
+- On the general manager: the pull for PR #569, and the sweep of `worktree-t571-handoff-step` on origin.
+- On the Tools planner: the tier and the place of #574 (the security-review agent's refused git call), and #547's card.
 
 ### In flight
 
-- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569, N1 to
-  fix.
-- `t432-memory-skill`, session 54d16cb1-d80f-4235-9be0-82ecefe3b753, ticket #432, low, base `dfb1b99`.
+- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. Merged as `36ef831`; closeout
+  waits for the pull.
+- `t432-memory-skill`, session 54d16cb1-d80f-4235-9be0-82ecefe3b753, ticket #432, low. PR #575 at `a89f146`, waits for
+  the review and the re-proof.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
 - #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
 - #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
 - #567, 2026-12-27: **counts as gone wrong:** three blocking findings, one of them upheld after the round
-  (pull/569 issuecomment-8126066486). The tier held. Not merged yet.
+  (pull/569 issuecomment-8126066486). The tier held. PR #569 merged on Green as `36ef831`.
 - #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
-- #432, 2026-12-27: dispatched.
+- #432, 2026-12-27: PR #575 open and green; not reviewed yet.
 
 ### Peers
 
@@ -201,3 +214,6 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - The vendor check on a PR's tree: `git archive <head>` into a scratch folder, then that copy's
   `tools/update_vendor_skills.py` with no argument, by the main checkout's interpreter.
 - `main`'s run is read with `gh run list --event push --commit <sha of origin/main>`.
+- An idle builder still holds its worktree's lock: `claude stop <short id>` first, then the closeout's dry run.
+- A builder's security-review agent gets its diff when its prompt says: no `cd`, no `git -C`, one command per call, the
+  first one exactly `git diff --merge-base origin/main` (#574). Until #574 lands, put this in each brief.
