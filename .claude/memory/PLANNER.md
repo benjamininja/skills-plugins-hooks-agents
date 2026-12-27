@@ -16,8 +16,8 @@ Last state-back: 2026-12-27, 16:01 UTC, before a clear.
 
 ### Saved
 
-2026-12-27, about 16:05 UTC, by session 446df77c-2276-496f-a705-6cff3cf4beec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** after the 300K alarm (322,972 tokens at 16:01 UTC). No manager was reset by this session: none was prepared at its start. Compacts since the last clear: 0. Ben types the two lines; no session sends them (the pane's ticket of item 3 is to end that).
+2026-12-27, about 16:10 UTC, by session 446df77c-2276-496f-a705-6cff3cf4beec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**Prepared,** after the 300K alarm (358,912 tokens at the last save). No manager was reset by this session: none was prepared at its start. Compacts since the last clear: 0. Ben types the two lines; no session sends them (the pane's ticket of item 3 is to end that).
 Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
 
 ### Next
@@ -29,15 +29,15 @@ Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py
 2. **#191, step 4, the planner's own PR of the rule text:** **PR #560,** head `e8c1b04`, is with the general manager for one document review, the re-proof and Ben's word. Answer a blocking finding once, if one comes. It closes #376.
    After its merge, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issues/191 issuecomment-8123587639; the general manager enters them as an Action. F7 of PR #544 (the pane's End of Day button asks every idle session at once) is Ben's product choice, by button.
 3. **#548, the pane's try** (for #426, Ben's button "Try the pane"): **done, all three facts pass** (issuecomment-8124462564). Next action: write the pane's ticket in the owner-queue lane, after #555, from *All pass* in #548's body: the 90 seconds, the planner's app id beside the start line, one sender among the open chats, when to hold back, a word to Ben when no start follows. The mod's own call is `$.session.send` with the app id as a plain string. Then #548 closes.
-   **To clear away, on Ben's yes to archiving:** the two throwaway chats `local_c3fb6e9a-d815-4667-ba0a-4f44cf875351` (T) and `local_057008b1-4578-4718-9f6c-f7df32b13dc6` (H); after that the test mod's folder `send-probe` under the dev-mods folder of Ben's `.claude`, and T's record in the owner-queue mod's `sessions` folder (branch `probe/426`).
+   Cleared away on Ben's yes: chat T is archived, the test mod, its log and T's record are deleted. Chat H (`local_057008b1-4578-4718-9f6c-f7df32b13dc6`) could not be archived, since the app keeps a chat that is pinned or open on screen: try once more at the next start.
 4. **#431:** one session of its own, `local_f0c9e6b9-3714-4e1c-ad2a-2e5343ff682e`, works in `C:/source/Github/project-memory-template`; its branch is pushed, and at 16:03 UTC it waited in its chat for Ben: the sessions' GitHub token lacks Pull requests, read and write, on that repository. After the merge: #557 to Ready, one line to the dynasty planner for its pin.
 5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready, after #358. **#550,** the waiting line, is designed and `held` until then.
-6. **Cards:** #358 and #555 stand in Ready since 15:55 UTC. After #358: #233 to Ready (Ben's paste is done and checked, issuecomment-8124002875; its block is read from the main checkout's local settings file). In the docs lane one at a time: #51 after #52, then #432, #547 (Ben's go, all 18), #57, #176 (full audit).
+6. **Cards:** #358 and #555 are with their builders since about 15:57 UTC. After #358: #233 to Ready (Ben's paste is done and checked, issuecomment-8124002875; its block is read from the main checkout's local settings file). In the docs lane one at a time: #51 after #52, then #432, #547 (Ben's go, all 18), #57, #176 (full audit).
 7. **#359:** Ben's line stands in both files, checked by the general manager (issuecomment-8124174332). It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
 8. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body.
 9. **#430** (with Ben), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
 10. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477.
-11. **The worktree of dotclaude's merged branch** `docs/planner-restarts-itself` (its PR 29 is merged at the branch's head, the folder is clean): the general manager was asked by message at 16:04 UTC to remove it; look that it is gone. The branch itself stays.
+11. **The worktree of dotclaude's merged branch** `docs/planner-restarts-itself` (its PR 29 is merged at the branch's head, the folder is clean): the closeout script won't take it, as it stands outside the usual folder, so the general manager asks Ben; look that it is gone. The branch itself stays.
 
 **Later, each with its trigger**
 
@@ -49,11 +49,11 @@ Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py
 
 ### Waiting
 
-- **On Ben:** no entry of this session is in the queue. In chats: the token for the session of item 4; his yes to archiving the two throwaway chats (item 3).
+- **On Ben:** no entry of this session is in the queue. In chats: the token for the session of item 4, and the merge word for PR #560, which the general manager asks with the removal of item 11's worktree.
 - **On the general manager:** PR #529; #358; the review and the merge question of PR #560; the worktree of item 11, asked by message at 16:04 UTC.
 - **On the docs manager:** PR #556 (#52), read here with no breach. **On the owner-queue manager:** #555.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359).
-- **Running beside this chat:** the session of item 4. The two throwaway chats of item 3 are idle. No subagent and no background run.
+- **Running beside this chat:** the session of item 4. Chat H of item 3 is idle. No subagent and no background run.
 
 ### Peers
 
