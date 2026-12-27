@@ -4,7 +4,8 @@
   [ADR-0006](0006-blast-radius-tiered-model-invocation.md) for a specific
   low-blast-radius subset (`grill-me`, `grill-with-docs`, `teach`,
   `writing-great-skills`, `ask-matt`); router-skill safety reasoning
-  otherwise intact
+  otherwise intact. Decision 3, the skill `setup-project-memory`, was
+  withdrawn on 2026-12-23 (#410); its text below is history
 - Date: 2026-07-12
 - Scope: `hooks/skill-catalog-health/`, `skills/setup-project-memory/`,
   `skills/ask-matt/SKILL.md`, `project-memory-template`

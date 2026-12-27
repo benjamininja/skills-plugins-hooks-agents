@@ -116,6 +116,9 @@ Optional; delete it when no other project or lane has a manager here.
 - You never write or edit a settings file, a permission file or
   `.claude/dispatch.json`. One the owner has written you commit only when
   the owner says so, naming the file.
+- The deny rules that bind every role alike stand in the project's local
+  settings file, not in a managers' file; your "Never" lines hold also
+  where no rule does.
 - A relay to a builder quotes the question and the owner's answer word
   for word.
 - A denied call follows `session-rules`, "A denied call", with the

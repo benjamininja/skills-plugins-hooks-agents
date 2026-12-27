@@ -521,8 +521,7 @@ comment on one.
   is surely the App; a builder, which has no `gh api`, checks such a comment
   against its branch's commits.
 - **What this rule does not do.** Every role session posts under the owner's
-  login, so it stops an outsider, not a session that was misled. The owner's
-  approval is still only what the next section names.
+  login, so it stops an outsider, not a session that was misled.
 
 ## Words that are the owner's
 
