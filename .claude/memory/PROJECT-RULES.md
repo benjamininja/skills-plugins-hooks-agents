@@ -1,15 +1,13 @@
 # PROJECT-RULES
 
-This file holds this repository's own rules for its role sessions and its
-builders. The rules every project shares are in the `session-rules` skill.
-This file adds to them and never loosens its "Never" lines. The project's own
-rules in `CLAUDE.md` also apply.
+This repository's own rules for its role sessions and its builders. They add to
+the shared rules of the `session-rules` skill and never loosen its "Never"
+lines. The project's own rules in `CLAUDE.md` also apply.
 
 ## Which parts to read, and when
 
-The file is ordered by role and step. A session finds the `## ` lines with a
-search, then reads the parts its column names, each at its time. Nothing here
-is closed to a role that needs more.
+A session finds the `## ` lines with a search, then reads the parts its column
+names, each at its time. Nothing here is closed to a role that needs more.
 
 | Part | Planner | Manager | Builder |
 |---|---|---|---|
@@ -43,7 +41,11 @@ runs on that one role file. The owner-queue lane ends with its parent, #407.
 |---|---|---|---|---|
 | general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | `lane:general` |
 | owner-queue | tools-owner-queue-manager | `plugins/owner-queue/` and its tests | `state/tools-owner-queue-manager`, `MANAGER-owner-queue.md` | `lane:owner-queue` |
-| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, and the upkeep of milestones, labels and board 4 | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
+| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, the upkeep of milestones, labels and board 4, and the skills catalog: `skills/`, `vendor-cache/`, `vendor-skills.json`, `manifest.json`, `CATALOG.md`, `tools/update_vendor_skills.py`, `tools/build_catalog.py`, their tests and `.github/workflows/vendor-check.yml` | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
+
+**Preparing is shared, building goes by lane** (the owner, 2026-12-27, #401). At
+the planner's ask a manager drafts any lane's ticket, as a comment that starts
+`Draft body`, and sets `waits:planner`. The planner checks it and sets the tier.
 
 The interpreter for the proofs in this file is this repository's own `.venv`
 in the main checkout, which the owner makes. `.claude/dispatch.json` is the
@@ -158,11 +160,9 @@ through is asked of the owner.
 ## Before a dispatch
 
 **Dispatch without the owner's word: a second trial, 2026-12-21 to
-2027-01-04** (#300: the owner's buttons of 2026-11-28 for the first run,
-which ran 2026-11-28 to 2026-12-12, and the owner's answer of 2026-12-21 to
-its count, Run it again). The tiers this repository names for the exception
-in `session-dispatch`, "Before a dispatch", are **low and haiku**. Every
-condition there applies as written.
+2027-01-04** (#300, the owner's answer of 2026-12-21). The tiers this
+repository names for the exception in `session-dispatch`, "Before a dispatch",
+are **low and haiku**. Every condition there applies as written.
 
 - The start check of `session-dispatch` comes before each such dispatch too: a
   ticket that is held, blocked or waiting is not dispatched under the trial.
