@@ -32,20 +32,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:40 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
+2026-12-27, 15:46 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
 start. **At work, not prepared.** Compacts since the last clear: 0. A push between preps, no accuracy pass.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**One builder runs** (In flight). `main` stands at `a87f015` (PR #554), its tests running at this save.
-Both checkouts are level with it. The general manager merges PR #552 on Ben's word; one merge at a time.
+**One builder runs** (In flight). `main` stands at `a8bd7f5` (PR #558), its tests running at this save; the
+owner-queue lane's merge, so a pull is the general manager's. One merge at a time.
 Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: open PR 1, all else 0.
 
 ### Next
 
 1. **#52** (In flight). Read the two PRs first: what was posted after this save stands there.
    - **PR #554, the entries:** merged as `a87f015` on Ben's word (pull/554 issuecomment-8123977039).
-   - **Ben's link step** is a ready entry, sent to the general manager. When he has ticked it: check that the
-     two links are gone (`tools/relink_live.ps1` without `-Apply` prunes nothing), then the entry leaves.
+   - **Ben's link step** is done and checked (issues/52 issuecomment-8124166818).
    - **PR #556, the weekly report:** green and `CLEAN` at `a8fe2ab`, the review round over
      (issuecomment-8123799445), the Tools planner's read "no breach" (issuecomment-8123938176). Left: the
      dynasty planner's read, then the re-proof and Ben's word. At the merge its body gets `Closes #52`.
@@ -73,11 +72,10 @@ Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: o
 
 ### Waiting
 
-- On Ben: the entry "Remove two leftover skill links: one command", Session
-  9a505cbc-a522-4f7c-a108-585eeafc5739. It holds nothing.
+- On Ben: nothing yet. The merge question for PR #556 comes next.
 - On the dynasty planner: the read of PR #556, asked on its ticket (dynasty issues/884
   issuecomment-8123819620, `waits:planner` there), since it waits for its reset. It holds only that merge.
-- On the general manager: nothing of this lane.
+- On the general manager: taking the ticked entry on the two links out of the queue. It holds nothing.
 
 ### In flight
 
