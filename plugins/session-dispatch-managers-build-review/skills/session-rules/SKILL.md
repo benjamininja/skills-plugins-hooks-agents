@@ -239,7 +239,7 @@ No compact is planned.
 - **A prepared session stays prepared.** When a message wakes it, it
   replies in one line that asks the sender to put the matter on the ticket,
   touches no file and does no work, except that a prepared planner still
-  resets a manager that asks, and a prepared manager still sends its
+  resets a manager that asks, and a prepared sender still sends its
   planner's start line. Only the owner's own words reopen it. A
   sender that knows the session is prepared puts what it has on the ticket
   at once, where the next start reads it. A hand-over asks the owner
@@ -253,8 +253,8 @@ another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
 #427). The owner resets the planners in the morning. During the day a
-planner restarts itself at its 300K save, and one of its managers sends
-its start line (tools #426). A planner resets each of its
+planner restarts itself at its 300K save, and the session its Saved names
+sends its start line (tools #426). A planner resets each of its
 managers that is prepared and has work: in its first turn after its own
 reset, and during the day when a manager says it is prepared. A manager
 replaces its builders in the morning; after a reset it still counts as
@@ -262,8 +262,8 @@ the session that dispatched them. The owner's `session-dispatch`
 word carries over a reset by the manager's own planner, and then counts
 as invoked wherever a rule asks for that. The steps, the conditions for
 the word, a planner's own restart and the fallback are in
-`references/reset.md`: a planner reads it before it resets, a manager in
-its first turn after a reset.
+`references/reset.md`: a planner reads it before it resets or restarts, a
+manager in its first turn after a reset and before it sends that line.
 
 **A clear also comes,** at the session's next step, when:
 

@@ -122,7 +122,7 @@ ADR or a brief is read when a step needs it.
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:
 
-- before a reset: `references/reset.md`; each morning and evening: `references/day.md`;
+- before a reset or its own restart: `references/reset.md`; each morning and evening: `references/day.md`;
 - before it writes or changes a ticket or a brief, or sets a tier:
   `references/ticket.md`, and here "Green means all of" and "The table of
   checks" for the proof and the `venv:` line;

@@ -10,7 +10,7 @@ live there, not in this file.
 ## Start line
 
 The owner starts a session of this role with this line, the same at
-every clear. At your own restart a manager sends it:
+every clear. At your own restart another session sends it:
 
 > Act as the central-planner of `<owner>/<repo>`. Call the owner
 > `<name>` and yourself Claude. Load the session-rules skill and follow

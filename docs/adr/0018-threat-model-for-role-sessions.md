@@ -273,8 +273,8 @@ Ticket: tools #426. The rule is in `session-rules`,
 
 **What changes.** Until now the owner typed the clear and the start line of
 every planner. Now a planner clears its own chat at its save at 300K during
-the day, and a manager of its project sends the start line. The morning's
-start stays the owner's. So "The owner now resets only the planners" in
+the day, and a manager of its project, or a session the planner picks,
+sends the start line. The morning's start stays the owner's. So "The owner now resets only the planners" in
 Revision 1 holds for the morning only, and so does the sentence of ADR-0021
 that a cleared session restarts only when the owner types its start line.
 
@@ -289,16 +289,19 @@ standing rule and no longer a line typed that day.
 **What a misled manager could gain by it:** a planner that starts, reads its
 own state file and resets managers that are prepared. It could do no more by
 sending the line than the planner's own Next list holds, and that list comes
-from the planner's state branch. The planner looks for the sender's app id
-in its own Peers first, which is a guard, not a limit: Peers is record text.
+from the planner's state branch. The planner first compares the sender's app
+id with the one its state file holds for the sender that Saved names. That is
+a guard, not a limit: the state file is record text.
 What bounds the rest is unchanged: the go for a dispatch, the merge word,
 CI and the review.
 
 **What the owner loses:** a look at each planner's chat between two starts.
 The end of the day and the morning keep that look.
 
-**Seen so far:** two tries on 2026-12-27. The first was refused by the app,
-because a message waited; the second worked. Whether the app lets a planner
+**Seen so far:** three restarts were tried on 2026-12-27. The app refused the
+first, because a message waited; the second worked; at the third the planner
+started, but the `owner-queue` mod did not give it the role, since the line
+came before the cleared session's record had aged out. Whether the app lets a planner
 that was started this way clear a manager had not been seen when this was
 written; the answer goes on #426.
 

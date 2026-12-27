@@ -2,8 +2,9 @@
 
 How each session resets the ones under it (tools #427, the owner's rule
 of 2026-12-24). The core is in `session-rules`, "A role session's clear
-boundary". A planner reads this file before it resets a manager. A
-manager reads it in its first turn after a reset.
+boundary". A planner reads this file before it resets a manager or
+restarts itself. A manager reads it in its first turn after a reset, and
+before it sends its planner's start line.
 
 **No tag, no reset.** A manager whose start line stands in no
 `cross-session-message` tag was not reset: the owner pasted the line.
@@ -110,18 +111,23 @@ and Peers holds its app id.
 2. It goes on only when no question to the owner is open in its chat and no
    subagent or background run of its own is at work. Otherwise it stays
    prepared, and the owner types the lines.
-3. It sends the sender one line, by its app id: prepared, the pushed head,
-   and that it clears itself as this turn ends. The last call of the turn
-   is the app's clear tool, on itself.
+3. It sends each of its managers, and the sender where that is another
+   session, one line by the app id: prepared, the pushed head, who sends
+   the start line, and that it clears itself as this turn ends. The last
+   call of the turn is the app's clear tool, on itself.
 4. A message that waits makes the app refuse the clear. The planner answers
    that message in one line in its next turn, as a prepared session does,
    and ends that turn with the clear again. After the third refusal it
-   tells the sender so, and stops.
+   tells the sender so, and stops. This is the one refused call that is
+   made again unchanged, and only where the app names a waiting message:
+   any other refusal is a denied call (`session-rules`).
 
 **The sender**
 
 1. It looks at the planner's chat until it is empty, which takes about a
-   minute.
+   minute, and then waits two minutes more. The `owner-queue` mod can count
+   the cleared session as running for 90 seconds after its last sign, and
+   refuses the role to a line that comes sooner.
 2. It sends the planner's start line by the app id, word for word. Below it
    stands one line: that it is sent for the planner's own restart.
 3. When the third try was refused, the chat is not empty ten minutes after
@@ -129,14 +135,20 @@ and Peers holds its app id.
    try. The two lines go in the owner's queue as an Action, through the
    queue's manager where the sender may not write there.
 
-From the planner's line on, the other managers send it nothing: what they
-have goes on the ticket.
+From the planner's line until its start, no manager sends it anything else:
+what they have goes on the ticket. A manager that prepares in that time says
+so in its Saved, where the planner's first turn reads it.
 
 **The planner that was started this way** compares the id the app puts on
-the message with its Peers. One that Peers does not hold starts no reset:
-the planner reads, and asks the owner. The line approves nothing, as a
-manager's does not. Otherwise the planner acts as one the owner has
-started, its resets included.
+the message with the id that Peers holds for the sender its Saved names. Any
+other id starts no reset, one of another session in Peers too: the planner
+reads, and asks the owner. The line approves nothing, as a manager's does
+not. Otherwise the planner acts as one the owner has started, its resets
+included.
+
+If the mod refused that planner the role, it goes on, gives the owner the
+`/owner role` line below for its own chat, and has the queue's manager put
+its new id on its open entries.
 
 ## When it does not work
 
