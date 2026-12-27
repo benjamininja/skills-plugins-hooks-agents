@@ -84,6 +84,35 @@
   <user profile>\.claude\dispatch-projects.json. A config file alone is not
   enough: a session could write one in a folder of its own.
 
+  The builder's own GitHub token (tools #526, step 3 of #191). It applies only
+  to a project whose dispatch.json has the key builderToken (repository,
+  folder, app); without the key nothing here changes.
+    - The settings file the session gets (the builders' file, or the profile's
+      baseSettings file) has to hold env.GH_CONFIG_DIR, equal to
+      builderToken.folder as a path. Missing or another folder is refused, since
+      that builder would act with the owner's login. The env line in a project
+      with no builderToken is refused too.
+    - With -Apply, after the holds and before anything is made, the script runs
+      app_token.py start <main checkout>, beside this script, with a Python 3.8
+      or later found as py -3, python or python3 on PATH (a project's .venv is
+      not needed: the script uses the standard library only). A missing Python,
+      or an exit code other than 0, refuses the start with one line; what the
+      script printed is shown only with anything that looks like a key, a JWT
+      or a token taken out, and never on success.
+    - A dry run makes no token. It says that a start would get one, which
+      Python it found, and whether the settings file holds the env line.
+  The ticket:
+    -Ticket <number or full issue URL>: one GraphQL call reads the issue's
+      body, author and last editor, and the login gh is signed in as. The start
+      is refused when the author, or the last editor if there is one, is not
+      that login with the type User (an App's name can begin with the login, or
+      equal it), and when the answer cannot be read. The Tier: and Profile:
+      lines found are printed; a -Tier or -Profile that differs gets one line
+      and the run goes on. With builderToken, the issue must be in
+      builderToken.repository. Without the key -Ticket works the same.
+    -NoTicket <reason>: for a job in no plan. The reason is printed. With
+      builderToken, -Apply with neither -Ticket nor -NoTicket is refused.
+
 .EXAMPLE
   .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt
   .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt -Apply
@@ -91,6 +120,8 @@
   .\dispatch.ps1 -Name big-9 -Tier high -PromptFile C:\briefs\big-9.txt -FullSetup
   .\dispatch.ps1 -Name pbi-3 -Tier medium -PromptFile C:\briefs\pbi-3.txt -Heavy
   .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt -Apply -OverrideReason 'owner word, one more builder'
+  .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt -Ticket 526 -Apply
+  .\dispatch.ps1 -Name fix-42 -Tier low -PromptFile C:\briefs\fix-42.txt -NoTicket 'owner word, a job in no plan' -Apply
 #>
 [CmdletBinding()]
 param(
@@ -105,6 +136,8 @@ param(
     [switch]$FullSetup,
     [switch]$Heavy,
     [string]$OverrideReason,
+    [string]$Ticket,
+    [string]$NoTicket,
     [switch]$Apply
 )
 
@@ -156,6 +189,17 @@ if ($PSBoundParameters.ContainsKey('OverrideReason') -and -not "$OverrideReason"
     Refuse '-OverrideReason is empty. An override is passed with its reason, one line of text'
 }
 $overridden = [bool]"$OverrideReason".Trim()
+$ticketGiven = $PSBoundParameters.ContainsKey('Ticket')
+$noTicketGiven = $PSBoundParameters.ContainsKey('NoTicket')
+if ($ticketGiven -and -not "$Ticket".Trim()) {
+    Refuse '-Ticket is empty. Pass an issue number or a full issue URL'
+}
+if ($noTicketGiven -and -not "$NoTicket".Trim()) {
+    Refuse '-NoTicket is empty. A job in no plan is passed with its reason, one line of text'
+}
+if ($ticketGiven -and $noTicketGiven) {
+    Refuse '-Ticket and -NoTicket were both passed. A dispatch is for one ticket, or for a job in no plan, not both'
+}
 
 # 1. The main checkout and its config.
 $common = (& git -C $Project rev-parse --path-format=absolute --git-common-dir 2>$null)
@@ -341,6 +385,240 @@ foreach ($rule in $profileAllow) {
     if ("$rule".TrimStart().StartsWith('-')) { Refuse "an allow rule starts with a hyphen: $rule" }
 }
 
+# 4b. The builder's own GitHub token and the ticket (tools #526). Everything in
+# this block is read and judged in both modes and makes nothing; a project with
+# no builderToken and no -Ticket passes through it unchanged.
+$extraLines = @()
+$tokenProp = $config.PSObject.Properties['builderToken']
+$hasToken = $null -ne $tokenProp
+$tokenFolder = $null
+$tokenRepository = $null
+if ($hasToken) {
+    $bt = $tokenProp.Value
+    if ($null -eq $bt -or $bt -isnot [pscustomobject]) {
+        Refuse "builderToken in the config file must be an object with repository and folder. The owner fixes $configPath"
+    }
+    $folderProp = $bt.PSObject.Properties['folder']
+    if ($null -eq $folderProp -or $folderProp.Value -isnot [string] -or $folderProp.Value -notmatch '^([A-Za-z]:[\\/]|\\\\)') {
+        Refuse 'builderToken.folder in the config file must be a full path'
+    }
+    $tokenFolder = [string]$folderProp.Value
+    $repoProp = $bt.PSObject.Properties['repository']
+    if ($null -eq $repoProp -or $repoProp.Value -isnot [string] -or $repoProp.Value -cnotmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') {
+        Refuse 'builderToken.repository in the config file must be owner/name'
+    }
+    $tokenRepository = [string]$repoProp.Value
+}
+
+# One spelling of a folder: slashes one way, no doubled or trailing slash, no case.
+function Get-DirKey([string]$Path) {
+    $q = $Path -replace '/', '\'
+    $lead = ''
+    if ($q.StartsWith('\\')) { $lead = '\\'; $q = $q.Substring(2) }
+    return ($lead + ($q -replace '\\+', '\').TrimEnd('\')).ToLowerInvariant()
+}
+
+# A. The settings file the session gets must say which GitHub login it acts with.
+try {
+    $sessionSettings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+} catch {
+    Refuse "the settings file the session gets is not valid JSON: $settingsPath"
+}
+$ghDirSet = $false
+$ghDir = $null
+$envProp = $sessionSettings.PSObject.Properties['env']
+if ($envProp -and $envProp.Value -is [pscustomobject]) {
+    $ghProp = $envProp.Value.PSObject.Properties['GH_CONFIG_DIR']
+    if ($ghProp) { $ghDirSet = $true; $ghDir = $ghProp.Value }
+}
+if ($hasToken) {
+    if (-not $ghDirSet) {
+        Refuse "builderToken is set, but $settingsPath has no env.GH_CONFIG_DIR, so a builder started from it would act with the owner's login. The owner adds env.GH_CONFIG_DIR, equal to builderToken.folder, to that file"
+    }
+    if ($ghDir -isnot [string] -or -not $ghDir.Trim() -or (Get-DirKey $ghDir) -ne (Get-DirKey $tokenFolder)) {
+        Refuse "env.GH_CONFIG_DIR in $settingsPath is not the folder builderToken.folder names, so a builder started from it would act with the wrong login. The owner makes the two equal"
+    }
+    # gh takes GH_TOKEN, then GITHUB_TOKEN, before the hosts file of that folder.
+    # One set in the session's settings file, or in the shell that starts the
+    # builder (a child takes its parent's environment, and nothing here shows
+    # that the start drops it), would have the builder act with that token.
+    # Only the name is ever shown.
+    foreach ($tokenVar in @('GH_TOKEN', 'GITHUB_TOKEN')) {
+        if ($envProp.Value.PSObject.Properties[$tokenVar]) {
+            Refuse "builderToken is set, but $settingsPath has env.$tokenVar, which gh takes before the folder builderToken.folder names, so a builder started from it would act with that token. The owner takes env.$tokenVar out of that file"
+        }
+        $inShell = Get-Item -LiteralPath "Env:$tokenVar" -ErrorAction SilentlyContinue
+        if ($inShell -and $inShell.Value) {
+            Refuse "builderToken is set, but $tokenVar is set in the shell that starts the builder, and gh takes it before the folder builderToken.folder names, so the builder may act with that token. The owner clears $tokenVar in that shell and runs the dispatch again"
+        }
+    }
+    $extraLines += "token:     a start would get one: -Apply runs app_token.py start $main after the holds and before anything is made; a dry run makes none"
+    $extraLines += "env:       env.GH_CONFIG_DIR in $settingsPath matches builderToken.folder; no GH_TOKEN or GITHUB_TOKEN in that file or in this shell"
+} elseif ($ghDirSet) {
+    Refuse "$settingsPath has env.GH_CONFIG_DIR, but the config file has no builderToken, so the token would not be made for it. The owner adds builderToken to the config file, or takes the env line out"
+}
+
+# The Python for app_token.py: py -3, python, then python3, the first that runs
+# a one-line version check as 3.8 or later. app_token.py uses the standard
+# library alone, so any such interpreter does for every project; no project's
+# .venv and no plugin .venv is needed. The Microsoft Store stub does not pass.
+function Find-Python {
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        foreach ($candidate in @(@{ Name = 'py'; Pre = @('-3') }, @{ Name = 'python'; Pre = @() }, @{ Name = 'python3'; Pre = @() })) {
+            $found = Get-Command $candidate.Name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $found) { continue }
+            try {
+                $null = & $found.Source @($candidate.Pre) '-c' 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' 2>&1
+            } catch {
+                continue
+            }
+            if ($LASTEXITCODE -eq 0) {
+                return [pscustomobject]@{ Command = $found.Source; Pre = @($candidate.Pre); Label = (@($found.Source) + $candidate.Pre) -join ' ' }
+            }
+        }
+    } finally {
+        $ErrorActionPreference = $old
+    }
+    return $null
+}
+
+# Anything that looks like a key, a JWT or a token comes out of text taken from
+# another program before it is shown.
+function Remove-Secrets([string]$Text) {
+    foreach ($pattern in @(
+            '(?s)-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\z)',
+            'eyJ[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]*',
+            '(?:gh[pousr]_|github_pat_)[A-Za-z0-9_.\-]{8,}',
+            '(?=[A-Za-z0-9+/=_-]*[A-Z])(?=[A-Za-z0-9+/=_-]*[a-z])(?=[A-Za-z0-9+/=_-]*[0-9])[A-Za-z0-9+/=_-]{40,}')) {
+        $Text = [regex]::Replace($Text, $pattern, '***')
+    }
+    # the line ends stay, so the caller can still take the last lines
+    return ($Text -replace '[\x00-\x09\x0b-\x1f\x7f]+', ' ')
+}
+
+$python = $null
+if ($hasToken) {
+    $python = Find-Python
+    if ($python) {
+        $extraLines += "python:    $($python.Label) runs app_token.py"
+    } else {
+        $extraLines += 'python:    no Python 3.8 or later was found as py -3, python or python3 on PATH; an apply run would be refused'
+    }
+}
+
+# B. The ticket: one GraphQL call for the body, the author and the last editor,
+# and for the login gh is signed in as.
+if ($ticketGiven) {
+    $ref = "$Ticket".Trim()
+    $ticketOwner = $null
+    $ticketName = $null
+    if ($ref -match '^([1-9][0-9]{0,8})$') {
+        $ticketNumber = [int]$Matches[1]
+    } elseif ($ref -cmatch '^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/issues/([1-9][0-9]{0,8})$') {
+        $ticketOwner = $Matches[1]
+        $ticketName = $Matches[2]
+        $ticketNumber = [int]$Matches[3]
+    } else {
+        Refuse "-Ticket must be an issue number or a full issue URL (https://github.com/<owner>/<name>/issues/<number>): $ref"
+    }
+    if ($hasToken) {
+        if ($ticketOwner -and "$ticketOwner/$ticketName" -ine $tokenRepository) {
+            Refuse "-Ticket names an issue of another repository than builderToken.repository ($tokenRepository)"
+        }
+        $ticketOwner, $ticketName = $tokenRepository.Split('/')
+    } elseif (-not $ticketOwner) {
+        # git prints an error line when there is no origin; with Stop set, Windows
+        # PowerShell 5.1 can end the run on that line before the plain refusal below.
+        $origin = ''
+        $originExit = 1
+        $old = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $origin = (& git -C $main remote get-url origin 2>$null)
+            $originExit = $LASTEXITCODE
+        } catch {
+            $originExit = 128
+        } finally {
+            $ErrorActionPreference = $old
+        }
+        if ($originExit -ne 0 -or "$origin" -notmatch '^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$') {
+            Refuse '-Ticket with a number needs the repository, and the origin of the main checkout is not a github.com address. Pass the full issue URL'
+        }
+        $ticketOwner = $Matches[1]
+        $ticketName = $Matches[2]
+    }
+    $query = 'query($owner: String!, $name: String!, $number: Int!) { viewer { login } repository(owner: $owner, name: $name) { issue(number: $number) { body author { login __typename } editor { login __typename } lastEditedAt } } }'
+    $unreadable = "the ticket #$ticketNumber could not be read, so nothing was started"
+    $text = ''
+    $ghExit = 1
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $text = (@(& gh api graphql -f "query=$query" -f "owner=$ticketOwner" -f "name=$ticketName" -F "number=$ticketNumber" 2>$null | ForEach-Object { "$_" }) -join "`n")
+        $ghExit = $LASTEXITCODE
+    } catch {
+        $ghExit = 127
+    } finally {
+        $ErrorActionPreference = $old
+    }
+    if ($ghExit -ne 0) { Refuse "$unreadable (gh exited $ghExit)" }
+    try {
+        $answer = $text | ConvertFrom-Json
+    } catch {
+        Refuse "$unreadable (gh printed no JSON)"
+    }
+    $viewer = $null
+    $issue = $null
+    if ($answer -and $answer.PSObject.Properties['data'] -and $answer.data -and -not $answer.PSObject.Properties['errors']) {
+        $viewerProp = $answer.data.PSObject.Properties['viewer']
+        if ($viewerProp -and $viewerProp.Value) { $viewer = $viewerProp.Value.login }
+        $repoNode = $answer.data.PSObject.Properties['repository']
+        if ($repoNode -and $repoNode.Value) { $issue = $repoNode.Value.PSObject.Properties['issue'].Value }
+    }
+    if ($viewer -isnot [string] -or -not $viewer -or $null -eq $issue -or
+        -not $issue.PSObject.Properties['body'] -or $issue.body -isnot [string] -or
+        -not $issue.PSObject.Properties['author'] -or -not $issue.PSObject.Properties['editor'] -or
+        -not $issue.PSObject.Properties['lastEditedAt'] -or
+        ($null -ne $issue.lastEditedAt -and $issue.lastEditedAt -isnot [string] -and $issue.lastEditedAt -isnot [datetime])) {
+        Refuse "$unreadable (the answer lacked a part)"
+    }
+    function Test-Own($Actor) {
+        return $null -ne $Actor -and $Actor.login -is [string] -and $Actor.login -ieq $viewer -and $Actor.__typename -ceq 'User'
+    }
+    if (-not (Test-Own $issue.author)) {
+        Refuse "the ticket #$ticketNumber's author is not the login gh is signed in as, or is not a user account (an App's name can begin with the login or equal it), so it is not the owner's text"
+    }
+    if ($null -ne $issue.editor -and -not (Test-Own $issue.editor)) {
+        Refuse "the ticket #$ticketNumber's last editor is not the login gh is signed in as, or is not a user account, so its body may not be the owner's text"
+    }
+    # No editor and an edit time: GitHub gives a null editor for an account that no
+    # longer exists, so a null editor alone does not mean the body was never edited.
+    if ($null -eq $issue.editor -and $null -ne $issue.lastEditedAt) {
+        Refuse "the ticket #$ticketNumber's body was edited, but its last editor can't be named (an account that no longer exists), so it may not be the owner's text"
+    }
+    $extraLines += "ticket:    #$ticketNumber, its author and last editor are the login gh is signed in as"
+    $tierFound = [regex]::Match($issue.body, '(?im)^Tier:[ \t]*([A-Za-z]+)')
+    $profileFound = [regex]::Match($issue.body, '(?im)^Profile:[ \t]*([A-Za-z0-9-]+)')
+    $extraLines += if ($tierFound.Success) { "ticket:    Tier: $($tierFound.Groups[1].Value)" } else { 'ticket:    no Tier: line in the body' }
+    $extraLines += if ($profileFound.Success) { "ticket:    Profile: $($profileFound.Groups[1].Value)" } else { 'ticket:    no Profile: line in the body' }
+    if ($tierFound.Success -and $tierFound.Groups[1].Value -ine $Tier) {
+        $extraLines += "ticket:    -Tier $Tier differs from the ticket's Tier: $($tierFound.Groups[1].Value); going on, a stage can set a higher tier"
+    }
+    $profileNow = if ($Profile) { $Profile } else { 'none' }
+    if ($profileFound.Success -and $profileFound.Groups[1].Value -ine $profileNow) {
+        $extraLines += "ticket:    -Profile $profileNow differs from the ticket's Profile: $($profileFound.Groups[1].Value); going on"
+    }
+} elseif ($noTicketGiven) {
+    $extraLines += "no ticket: $("$NoTicket".Trim())"
+} elseif ($hasToken) {
+    if ($Apply) {
+        Refuse '-Apply in a project with builderToken needs -Ticket <number or full issue URL>, or -NoTicket <reason> for a job in no plan'
+    }
+    $extraLines += "ticket:    none given: an apply run would be refused. Pass -Ticket <number or URL>, or -NoTicket '<reason>' for a job in no plan"
+}
+
 $worktree = Join-Path $main ".claude\worktrees\$Name"
 $branch = "worktree-$Name"
 $hasWorktree = Test-Path -LiteralPath $worktree -PathType Container
@@ -398,6 +676,7 @@ if ($NoSetup) {
     $setupLines = if ($setup.Count -eq 1) { '1 line' } else { "$($setup.Count) lines" }
     Write-Output "setup:     $setupName ($setupLines$setupBy)"
 }
+foreach ($line in $extraLines) { Write-Output $line }
 
 # The owner's list of main checkouts where -Apply may act. The profile
 # folder comes from the system, not from an environment variable a
@@ -690,6 +969,41 @@ if ($holds.Count -gt 0) {
 } elseif ($overridden) {
     Write-Output "override:  $OverrideReason"
     Write-Output 'override:  no hold stood, so nothing was overridden'
+}
+
+# The builder's token, after the holds and before anything is made. What
+# app_token.py prints is never passed on as it is: on a failure its last lines
+# are shown with every key, JWT and token taken out, and on success none.
+if ($hasToken) {
+    $tokenScript = Join-Path $PSScriptRoot 'app_token.py'
+    if (-not $python) {
+        Refuse 'no Python 3.8 or later was found as py -3, python or python3 on PATH, so the builder token cannot be started. Nothing was made'
+    }
+    if (-not (Test-Path -LiteralPath $tokenScript -PathType Leaf)) {
+        Refuse "app_token.py is not beside this script ($tokenScript), so the builder token cannot be started. Nothing was made"
+    }
+    $tokenArgs = @($python.Pre) + @($tokenScript, 'start', $main)
+    $tokenOut = @()
+    $tokenExit = 1
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $tokenOut = @(& $python.Command @tokenArgs 2>&1 | ForEach-Object { "$_" })
+        $tokenExit = $LASTEXITCODE
+    } catch {
+        $tokenOut = @('the script could not be run')
+        $tokenExit = 127
+    } finally {
+        $ErrorActionPreference = $old
+    }
+    if ($tokenExit -ne 0) {
+        # the whole text goes through at once: a key of several lines matches no pattern line by line
+        $clean = Remove-Secrets ($tokenOut -join "`n")
+        $shown = @($clean -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Last 3) -join ' / '
+        if ($shown.Length -gt 400) { $shown = $shown.Substring(0, 400) }
+        Refuse "the builder's token was not made (app_token.py start, exit $tokenExit): $shown. Nothing was made"
+    }
+    Write-Output 'token:     started (app_token.py start, exit 0); its output is not shown'
 }
 $before = @($first.Rows | ForEach-Object { Get-ShortId $_ })
 

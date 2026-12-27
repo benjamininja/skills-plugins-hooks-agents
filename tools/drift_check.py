@@ -400,9 +400,24 @@ def flatten(node: object, prefix: str = "", keys_depth: int | None = None, depth
     return items
 
 
+def optional_keys(template: object) -> set[str]:
+    """The top-level keys whose note in the template, the key `//<name>`, begins with
+    `Optional`: a real file may have them or not, and a key that stands only in the
+    note (no live key in the template) may stand in the real file."""
+    if not isinstance(template, dict):
+        return set()
+    return {
+        f"key:.{key[2:]}"
+        for key, note in template.items()
+        if isinstance(key, str) and key.startswith("//") and len(key) > 2
+        and isinstance(note, str) and note.startswith("Optional")
+    }
+
+
 def settings_difference(template: object, realfile: object, mode: str) -> int:
     if mode == "keys":
-        return len(flatten(template, keys_depth=1) ^ flatten(realfile, keys_depth=1))
+        skip = optional_keys(template)
+        return len((flatten(template, keys_depth=1) ^ flatten(realfile, keys_depth=1)) - skip)
     t, r = flatten(template), flatten(realfile)
     allow_marker = ".permissions.allow[]="
     t_allow = {i for i in t if i.startswith(allow_marker)}
