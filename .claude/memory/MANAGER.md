@@ -233,7 +233,8 @@ dff-etl-manager and dff-app-manager too.
 - A finding about deny rules goes to the planner; the rules live in
   Ben's settings files, which no session writes.
 - After a clear the app's guard takes this role's own `manager-state` worktree for another session's and refuses an edit
-  there: `EnterWorktree` with its path first, while no subagent runs. From then on use full paths for the main checkout.
+  there: `EnterWorktree` with its path first, while no subagent runs. Inside it git is refused in every other checkout, so
+  after the push `ExitWorktree` with `keep`: pulls, dispatches and closeouts need the main checkout.
 - A guard refuses the Write tool in another session's worktree, a builder's too. A private file for a builder is
   written by the builder itself, or goes to it by message; the copy of section P of 2026-12-26 went in by a shell copy.
 - Never `cd` (Bash) or `Set-Location` (PowerShell) into a builder
