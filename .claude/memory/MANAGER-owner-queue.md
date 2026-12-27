@@ -34,13 +34,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:52 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
-**tools-owner-queue-manager**. Not prepared; it has no work in hand. Compacts since the last
+2026-12-27, 18:01 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
+**tools-owner-queue-manager**. **Prepared,** at the 300K alarm: it takes no new work and waits
+for its reset. One builder is at work; no background command, no subagent. Compacts since the last
 clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** `main` is green at `50e374d`, both checkouts hold it, and #407 is the
-only open ticket of this lane.
-Not checked: the live checks under "Reads and checks due".
+**Checked at this save:** `main` and the main checkout stand at `7d24a6c`; its tests still ran.
+Not checked: the live clone's head, and the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -50,10 +50,10 @@ ends when both live checks have passed** (Ben's answer, issues/407 issuecomment-
 `lanes.md`, "Folding a lane back", runs with no new question. Until then this manager takes a fix
 that a check, or A1 and A2 of PR #568, asks for.
 
-1. **#577,** the documents of the mod where they differ from 0.24.0, text only. It waits for the
-   planner's tier, lane and place (label `waits:planner`). Ben's word is given (issues/407
-   issuecomment-8126704567). At low it is dispatched under the trial of #300; its merge keeps Ben's
-   word.
+1. **#577,** tier low: the documents of the mod where they differ from 0.24.0, text only. Builder
+   `t577-docs` is on it. When its PR is green: the code review (the PR changes `register.tsx`, a
+   comment only, and two decision records), every changed sentence read against the code, the
+   plugin test by `reproof.py`, then Ben's merge word by button, then the closeout.
 2. **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 3. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
@@ -68,12 +68,12 @@ that a check, or A1 and A2 of PR #568, asks for.
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
   work, and after every role session has answered. Ben was told to wait for that word. No entry
   of this session is in the queue.
-- On the planner: the tier and place of #577.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- Nothing: no builder and no open PR in this lane.
+- **`t577-docs`**, #577, tier low, session 2557a581-f826-4eb8-b112-1f46320bab76, started from
+  `7d24a6c` on Ben's "Correct them", so it does not count for the trial of #300. No PR yet.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
@@ -226,9 +226,9 @@ The older lines are on their tickets; the last full list is at `8272b38` of this
   issuecomment-8097268134). A cancel and a re-run are Ben's, with the run's link in the chat
   text and not only above a pop-up, where he can't see it.
 - `pre-commit` is not on the shell's path: run
-  `<main checkout>/.venv/Scripts/python.exe -m pre_commit run --from-ref
-  origin/main --to-ref HEAD` in a subshell in the builder's worktree, or, from the state
-  worktree after a fetch, with `--to-ref origin/<the builder's branch>`.
+  `<main checkout>/.venv/Scripts/python.exe -m pre_commit run --from-ref <merge base> --to-ref
+  <head>` in a subshell in the builder's worktree. A branch cut before PR #566 has the old pin,
+  which reads no range: add `-c <main checkout>/.pre-commit-config.yaml` (PR #568).
 - A clean export for the plugin test: `git archive` of the head's
   `plugins/owner-queue` into the scratchpad, then `claude plugin test` on
   that folder. For the check that new tests fail on older code, put the old
