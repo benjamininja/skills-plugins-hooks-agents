@@ -40,8 +40,10 @@ development:
 
 ## What the project owner does by hand
 
-No agent creates or edits these files. The plugin's skills forbid it and
-the example settings files deny it.
+No agent creates or edits these files. The plugin's skills forbid it, and
+the builders' example settings file denies it. The managers' example file
+limits nothing in a desktop session (step 4): there the owner's user
+settings, the app's own check and the "Never" lines stand.
 
 1. Copy `templates/dispatch.json` to `<main checkout>/.claude/dispatch.json`
    and edit it. Without this file the script refuses to run.
@@ -88,8 +90,11 @@ the example settings files deny it.
    builder keeps its working notes there; its lasting state is its
    ticket and its commits.
 6. Keep deny rules for every settings file, for `.claude/dispatch.json`,
-   for the profiles file and for the list of projects in both files, so
-   no session can change its own fence. The deny rules that bind every
+   for the profiles file and for the list of projects in the builders'
+   file, so a builder cannot change its own fence. The same lines in the
+   managers' file apply only in a terminal start with it named; in a
+   desktop session the owner's user settings, the app's own check and
+   the "Never" lines stand there. The deny rules that bind every
    role alike apply from the project's local settings file (step 4).
 7. Optional: write a profiles file and any base settings file it names,
    starting from `templates/builder-profiles.example.json` and
