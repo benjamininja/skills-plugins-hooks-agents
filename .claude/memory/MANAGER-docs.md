@@ -32,11 +32,11 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 14:00 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
+2026-12-27, 14:03 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
 start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
-No subagent and no background run is left.
+Three read-only subagents read the open tickets, by milestone (Next 3).
 
 ### Next
 
@@ -51,9 +51,13 @@ No subagent and no background run is left.
    issues/426 issuecomment-8121515178. At the fourth restart, 13:53 UTC, Ben typed the start line
    before this manager sent it, so it sent none: look at the chat right before the send. The record:
    issues/426 issuecomment-8121958664.
-3. **At a start:** the work check on tools: save the output of `tools/board.py items benjamininja 4
-   --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
-   --board <file>`. Run 2026-12-27, about 13:45 UTC: only #472, a map with no open sub-issue (below).
+3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+   view By result): not only the marks, also whether each open ticket's text, place and need still hold.
+   - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
+     --limit 400` to a file, then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes
+     --board <file>`.
+   - **The first full read** of all open tickets runs since 2026-12-27. Its findings are checked in the
+     source, the marks are put right here, and a plan, a tier, a close or a `held` goes to the planner.
 
 ### Waiting
 
@@ -129,6 +133,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   after #185 merges (#533, its body).
 - 2026-12-27, Ben, typed here: "go ahead with the handoff guide now", so #533 goes before #528
   (issues/533 issuecomment-8120985036).
+- 2026-12-27, Ben, typed here, on the view By result: "Let's make sure that everything remains up to date
+  within here. Not just the project view. I mean, everything within each of our milestones."
 
 ## Reference
 
