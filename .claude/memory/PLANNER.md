@@ -17,7 +17,7 @@ Last state-back: 2026-12-27, 18:05 UTC, before a clear.
 ### Saved
 
 2026-12-27, 18:05 UTC, by session bfa349f8-849a-4200-a680-ccdccb0d87dc (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** after the 300K alarm (300,497 tokens). Ben started it at about 17:32 UTC. The owner-queue manager was reset at 18:02 UTC; the general manager at 18:12 UTC, prepared at `2820714`; Ben cleared the docs manager himself. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 5).
+**Prepared,** after the 300K alarm (300,497 tokens). Ben started it at about 17:32 UTC. The owner-queue manager was reset at 18:02 UTC; the general manager at 18:06 UTC, prepared at `2820714`; Ben cleared the docs manager himself. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 5).
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
 
 ### Next
