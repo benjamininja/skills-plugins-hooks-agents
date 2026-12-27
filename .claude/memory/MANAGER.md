@@ -29,20 +29,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **The Decision on #185** is in the queue since 2026-12-27; the owner-queue manager takes the answer. The one on #487 was
-   taken out the same day: the docs manager asks Ben in its own chat.
+1. **PR #530** (#477, low): Green at `37bd8a8`, reviewed and re-proved (pull/530 issuecomment-8120380601). Ben's merge word is
+   asked in the queue. On his yes: read Green and `main` again, tell the other managers and both planners (a hook changes),
+   merge, pull both checkouts, close out t477-catalog-health; then the planner counts one day's cut starts.
 2. **PR #529** (#295, high): green by the builder's own check at `9963834`, not re-proved. **No input goes on GitHub.** In order: the
    planner's count at the head (label `waits:planner`), then two review passes with no input in any comment, the hook tests by the
    manager, the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, which the builder was asked to write; if it is not there, ask the builder. Section P lies beside it.
 3. **#53** (low, card in Ready): dispatched under the trial of #300 when the planner has mended its brief (`waits:planner`,
    issues/53 issuecomment-8120189030).
-4. **#477:** its builder runs. At its PR: the review, the re-proof and Ben's word, since it changes a hook.
-5. **#526** (medium, step 3 of #191, `Review: two`): the planner asks Ben for the go, not this manager. It is dispatched when
+4. **#526** (medium, step 3 of #191, `Review: two`): the planner asks Ben for the go, not this manager. It is dispatched when
    the go is on the ticket and the card is in Ready. **#54** (low) follows #53 and stands in Backlog.
 
 ### Waiting
 
+- On Ben: the Decision on merging PR #530, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9.
 - On Ben: the Decision on how #185's security review reads the change, raised by the owner-queue manager, `Session:`
   95b2bb19-2e4c-4e0d-a6db-f21310180d75.
 - On the planner: its count for PR #529 at `9963834`, the brief of #53 (both `waits:planner`), Ben's go for #526.
@@ -54,7 +55,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). Saved, idle (issues/295 issuecomment-8101269598). PR #529,
   branch `worktree-t295-odd-syntax`, pushed head `9963834`.
 - **t477-catalog-health,** #477, session 02dc94f3-648c-4dd8-b784-19882679c37b: low, dispatched 2026-12-27 from
-  `e534323` under the trial (issues/477 issuecomment-8120189027).
+  `e534323` under the trial (issues/477 issuecomment-8120189027), idle: PR #530.
 
 No reviewer is running. The last sweep was after PR #521: none loose.
 
@@ -102,6 +103,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: #487 is closed on Ben's button in the docs manager's chat (issues/487 issuecomment-8120193513, that manager's report).
 - 2026-12-26: Ben's soft end of day (issues/427 issuecomment-8100272320).
 - 2026-12-26: Ben's word for #520, #524 and #521, "Merge all three", by button here (pull/521
   issuecomment-8100084496); merged as `635c966`, `b91f3d2` and `49691ad`, all closed out.
