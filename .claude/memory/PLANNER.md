@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 19:07 UTC, at the end of the day.
+Last state-back: 2026-12-27, 20:02 UTC, at the end of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 19:07 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
+2026-12-27, 20:02 UTC, by session 24210d34-57b1-4912-bb2a-600aba00f205 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 18:11 UTC.
 **Prepared, at the end of the day.** Ben ended it at about 18:12 UTC, in this chat: phase down slowly, no new work, nothing rushed, nothing stale, nothing lost. Compacts since the last clear: 0.
 **Accuracy pass** made at this save: `state_refs.py`, then each item of this block against its record; the board against the tickets (`work_check.py`, no mark). Ben's typed words and button answers of the day, 116 entries in this project's chats, were read against the tickets: each topic he decided has its record. Not checked: the older lines under Decided beyond the state of their tickets, and dynasty's and Dugout's own chats, which their planners look through.
 No subagent and no background run is left. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
@@ -26,8 +26,8 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 **The morning, in this order** (`references/day.md`)
 
 1. **Tell Ben what waits on him,** from Waiting below and the queue file, before any other step.
-2. **Reset the three managers;** all three are prepared and have work, and none has a run of its own that must finish. First:
-   - **general manager:** (`6ad6879`) #295 and PR #529 first. That builder was still at work when the manager saved, and a reset does not stop it: its report may have come late. Three commits (`752f03f`) stand only in its worktree until its last test part passes, and must not be lost.
+2. **Reset the three managers;** all three are prepared and have work, and none has a run that is still going. First:
+   - **general manager:** (`6ad6879`) PR #529, pushed at `752f03f` after that save, so its own state still shows the builder at work: the builder has ended and no commit is left unpushed. Then the re-check, its own run of the hook tests, the re-proof and Ben's word. One refused call of the builder's goes in the queue as an entry; it holds nothing (issues/295 issuecomment-8128366413).
    - **docs manager** (`3f65afd`): a fresh builder on #547. **Ben's 18 updates stand uncommitted in that builder's worktree,** 77 changed paths: nothing there is removed, restored or switched (issues/547 issuecomment-8127171056).
    - **owner-queue manager** (`21b9baf`): three README sentences on PR #579, its merge question, then the live check of #555.
 3. Then the lists, `waits:planner`, and the work below.
@@ -35,7 +35,7 @@ No subagent and no background run is left. Budget of this block: 300 lines / 18,
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
 4. **#233, the second text pull request.** Branch `planner/233-manager-rules`, pushed at `0895dc2` with `main` at `e8bd51c` in it, version 0.9.45, not opened. To be written: F1, F2, F3, F5 and F6 of PR #578's review, and row 0011 of `docs/adr/README.md` (issues/233 issuecomment-8127210337). After PR #579 has merged: take `main` in, write them, `/security-review`, open the PR (`Closes #233`). `SKILL.md` of `session-rules` has no room: each addition there needs a trim. After its merge the managers put the new `Time:` sentence into the queue files in use.
-5. **PR #529** (#295, high): when it carries `waits:planner`, **the fourth count.** The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
+5. **PR #529** (#295, high), pushed at `752f03f`: **the fourth count is due now** (the builder's report: issues/295 issuecomment-8128366413). The way to count stands in local memory (`count-scripts-for-295`); at its end stands one more point for the planner to decide, from the general manager, private. Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
 6. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). The detail and what happens to each part stand in the draft advisory GHSA-rmcm-hp7c-7x2x, section R. **Nothing unfixed goes in public text.** Ben's settings, #567, #573 and PR #578 are done. Left:
    - **the next ticket on the guard hook,** after PR #529: three parts, as the advisory's last paragraph says;
    - **#574** stays open until three builders' review agents have been read by their managers, with the new prompt text;
