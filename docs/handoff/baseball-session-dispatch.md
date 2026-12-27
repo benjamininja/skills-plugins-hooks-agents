@@ -8,13 +8,13 @@ For an agent working for **SpunkyLlama**, the owner of:
 Written 2026-11-08 by Tools-central-planner (the planner of
 `benjamininja/skills-plugins-hooks-agents`, "this repository" below), from
 public reads of both repos; brought up to date on 2026-12-27 (#533) from
-this repository's `main` at `f5839d4`. Nothing was written to either repo.
+this repository's `main` at `cd723f3`. Nothing was written to either repo.
 Read this file from `main`, not from a copy. If it disagrees with a
 plugin's README or the `session-rules` skill, those win; file an
 [issue](https://github.com/benjamininja/skills-plugins-hooks-agents/issues)
 so it gets fixed. Dated notes of 2026-11-09 to 2026-11-12 are folded in.
 
-**Changed since 2026-11-12** (161 commits, 66 in the session-dispatch plugin):
+**Changed since 2026-11-12** (164 commits, 67 in the session-dispatch plugin):
 
 - Role sessions save at 300,000 tokens and are cleared; no compact is
   planned. Each session resets the ones under it; the day has its steps.
@@ -23,7 +23,7 @@ so it gets fixed. Dated notes of 2026-11-09 to 2026-11-12 are folded in.
 - Merging on Green, a table of checks per project, two review passes for
   heavy work, and a standard for milestones, labels and the board.
 - New Never lines: no approving a waiting deployment, no re-running a run.
-- Each queue in the owner-queue `queues` setting can have a name (0.23.0).
+- A queue in the `queues` setting can have a name; an entry has its title.
 - Setup is in two parts, "Catching up" and "Setup for a repo with none".
 
 ## What this setup is
@@ -47,9 +47,9 @@ chat is not.
 
 | Piece | Where | Version at 2026-12-27 | What it gives |
 |---|---|---|---|
-| Session-dispatch plugin | [`plugins/session-dispatch-managers-build-review/`](../../plugins/session-dispatch-managers-build-review/) | 0.9.34, rules and scripts as on `main` at `f5839d4` | `dispatch.ps1` (memory hold, `-Heavy`, `-Base`, `-FullSetup`), `closeout.py`, `save_state.py`, `state_refs.py`, the context-alarm hook, the `session-rules` and `session-dispatch` skills, role files, settings examples, profiles, brief template, the reviewer template |
-| Owner-queue mod | [`plugins/owner-queue/`](../../plugins/owner-queue/) | 0.23.0 | The queue pane, `/owner`, `/owner id`, `/owner role`, answers carried back to the session that asked, Bring to chat, End of Day, a button that accepts a Decision's recommended answer, a command line (`add`, `remove`, `prune`) for queue edits, a name for each queue. A start line claims its role, and a `/clear` moves open entries to the new session id. |
-| Skills, agents and hooks | [`skills/`](../../skills/), [`.claude/agents/`](../../.claude/agents/), [`hooks/`](../../hooks/) | `main` at `f5839d4` | The skill catalog ([CATALOG.md](../../CATALOG.md)), the git guardrail hook ([README](../../hooks/git-guardrails/README.md)), the builder Stop hook ([README](../../hooks/builder-stop-check/README.md)) |
+| Session-dispatch plugin | [`plugins/session-dispatch-managers-build-review/`](../../plugins/session-dispatch-managers-build-review/) | 0.9.35, rules and scripts as on `main` at `cd723f3` | `dispatch.ps1` (memory hold, `-Heavy`, `-Base`, `-FullSetup`), `closeout.py`, `save_state.py`, `state_refs.py`, the context-alarm hook, the `session-rules` and `session-dispatch` skills, role files, settings examples, profiles, brief template, the reviewer template |
+| Owner-queue mod | [`plugins/owner-queue/`](../../plugins/owner-queue/) | 0.23.1 | The queue pane, `/owner`, `/owner id`, `/owner role`, answers carried back to the session that asked, Bring to chat, End of Day, a button that accepts a Decision's recommended answer, a command line (`add`, `remove`, `prune`) for queue edits, a name for each queue. A start line claims its role, and a `/clear` moves open entries to the new session id. |
+| Skills, agents and hooks | [`skills/`](../../skills/), [`.claude/agents/`](../../.claude/agents/), [`hooks/`](../../hooks/) | `main` at `cd723f3` | The skill catalog ([CATALOG.md](../../CATALOG.md)), the git guardrail hook ([README](../../hooks/git-guardrails/README.md)), the builder Stop hook ([README](../../hooks/builder-stop-check/README.md)) |
 | Memory template | [`benjamininja/project-memory-template`](https://github.com/benjamininja/project-memory-template) | its `main` (`1fe3df5`, read again on 2026-12-26) | `CLAUDE.md` plus `.claude/memory/` tiers (minimal, standard, full), and the `check-in-hygiene` pre-commit hook |
 
 Take each piece from a **clone that only ever holds merged `main`**, never
@@ -98,10 +98,9 @@ a planner's PR, which the manager merges on the owner's word; a first
 set-up is put in place by the owner. Each state file is changed by its own
 role, on that role's state branch.
 
-1. **Take the new plugin.** The owner, or the manager the rules file names
-   (here the general manager, at closeout): pull the live clone, run
-   `tools/relink_live.ps1` dry first, then start a new session (plugins load
-   once, at launch). No repo file.
+1. **Take the new plugin.** The project's builder manager, at closeout: pull
+   the live clone, run `tools/relink_live.ps1` dry first, then start a new
+   session (plugins load once, at launch). No repo file.
 2. **Role files.** Diff the four files in `.claude/agents/` against the
    plugin's `templates/agents/`. The manager's start line now carries the
    stop text. Planner's PR; the manager merges it on the owner's word.
@@ -213,10 +212,10 @@ Step 0 comes first. Later, take "Catching up" steps 5, 7, 9, 10, 11 as well.
    in its `queues` setting, set by the owner, never by an agent. One queue
    per project, untracked; an entry goes to the queue of the project whose
    repo holds its ticket ([`parking.md`][parking]). The mod **stays hidden
-   only when none of those files exists**. An entry is named by its title.
-   Its `- Session:` line is the id `/owner id` prints in the session that
-   acts. An item of `queues` is an absolute path, or a name and a path
-   (0.23.0); the owner chooses the names:
+   only when none of those files exists**. An entry is named by its title;
+   the pane's number is only its place in the list. Its `- Session:` line is
+   the id `/owner id` prints in the session that acts. An item of `queues`
+   is an absolute path, or a name and a path (0.23.0), the owner's to choose:
    ```json
    "queues": [
      "etl = C:/Users/owner/etl/.claude/memory/NEEDS-OWNER.md",
