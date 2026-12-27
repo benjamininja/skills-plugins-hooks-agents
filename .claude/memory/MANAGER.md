@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 14:36 UTC, by session
-ea7afe0d-a62b-455f-8dba-639ab3100219, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared,** at the 300K alarm; the planner's reset
-of 14:03 UTC was the last clear. Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
+2026-12-27, 14:45 UTC, by session
+e5450f7d-89dc-499f-a334-7a874bb7e852, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared; Ben cleared it at about 14:40 UTC.
+Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** after that clear; it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `aa92fa6` (PR #544); its test run was still going at 14:36 UTC. Ben's `.claude` folder is at `337ba57`.
-No background run of this manager is going on, and no reviewer. Sizes: this block 139 lines and 10,362 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `076135b` (PR #541); its test run was still going at 14:44 UTC. Ben's `.claude` folder is at `337ba57`.
+Peers were told of this start and of the pull. Budget of this block: 300 lines / 18,000 bytes.
 
 ### Next
 
@@ -29,37 +29,39 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `aa92fa6`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
-   **Then PR #546,** the planner's rule text (one file: the docs lane takes the skills catalog, on Ben's button): one document
-   review, the re-proof, Ben's word by a Decision in the queue.
+1. **`main`'s run at `076135b`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
+   **PR #546 is the docs manager's,** on Ben's button in its chat (its report: pull/546 issuecomment-8122878629). When that manager
+   says it has merged: the closeout pull, with the notice before it, since it changes `PROJECT-RULES.md`.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **PR #539** (#526, medium, `Review: two`): two passes at `fcec4ce`, one blocking finding, F1 (pull/539 issuecomment-8121885187). A
-   fresh builder answers it. Then: a fresh reviewer re-checks F1 alone, hygiene, the re-proof, Ben's word, since `plugins/` changes.
-   F8 of that review goes to the planner with step 5 of #191, the `SKILL.md` part of F11 with step 4.
-   Its version is 0.9.38, since PR #544 took 0.9.37; its builder is told.
+3. **PR #539** (#526, medium, `Review: two`): two passes at `fcec4ce`, one blocking finding, F1 (pull/539 issuecomment-8121885187).
+   Its builder says F1 is fixed at `9ef7eea` (pull/539 issuecomment-8122769858); the head is now `4959848`, version 0.9.38, Windows
+   checks still running at 14:44 UTC. Next: a fresh reviewer re-checks F1 alone, hygiene, the re-proof, Ben's word, since `plugins/`
+   changes. F8 of that review goes to the planner with step 5 of #191, the `SKILL.md` part of F11 with step 4.
 4. **#201** (medium, `Profile: research`): Ben's go is given, "Write and start both" (issues/201 issuecomment-8122703522), and the
    body is the brief. It waits for his Action in the queue, which makes `.claude/builder-profiles.json` and names it in
    `.claude/dispatch.json`. Once it is ticked: read both files, the start check, the card (Ready is the planner's), the dry run with
    `-Profile research -NoSetup`, the dispatch. It touches no file, so it runs beside the others.
 5. **#209** (low): the same go; the body is the brief, with the owner-queue manager's draft taken in (issues/209
-   issuecomment-8122719696). After PR #539 has merged (#544 has), and when `waits:planner` is off.
+   issuecomment-8122719696), agreed by the planner. After PR #539 has merged; the planner then moves the card to Ready.
 6. **#540** (low, brief ready by the planner's message of 2026-12-27): after PR #539 has merged, the start check, then the
    dispatch under the trial of #300, without Ben's word.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. This manager drafts none now. The catalog tickets #51, #52, #55, #57 and #176 go to the
-docs lane with a PR of the planner's; until it merges nobody dispatches them (issues/401 issuecomment-8122655671).
+docs lane with PR #546; until it merges nobody dispatches them (issues/401 issuecomment-8122655671). **Ben's order of the
+milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest (issues/401
+issuecomment-8122889755).
 
 **One merge at a time,** and `main`'s run is green before the next.
 
 ### Waiting
 
 - On Ben: one Action in the queue, "Let a research builder read three documentation sites (for #201)", `Session:`
-  ea7afe0d-a62b-455f-8dba-639ab3100219.
+  e5450f7d-89dc-499f-a334-7a874bb7e852.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
