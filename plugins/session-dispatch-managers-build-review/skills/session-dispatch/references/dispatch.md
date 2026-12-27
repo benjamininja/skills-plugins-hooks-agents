@@ -322,7 +322,7 @@ reason. One `gh pr list --state all` call gives the merged and the open
 PRs; if `gh` fails, nothing is removed. A merged PR head that is not local is
 `unknown`, with the fetch to run (`git -C <main checkout> fetch origin
 pull/<n>/head`); run it, then the script again. The main branch is read
-from `refs/remotes/origin/HEAD`, so the pull of step 2 comes first.
+from `refs/remotes/origin/HEAD`, so the pull or the fetch of step 2 comes first.
 
 Exit codes: 0 done (or, in a dry run, would be); 1 something refused or
 unknown; 2 the run itself refused; 3 a removal or the in-use check did

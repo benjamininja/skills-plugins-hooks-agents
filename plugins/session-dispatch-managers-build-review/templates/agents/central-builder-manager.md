@@ -118,6 +118,7 @@ Optional; delete it when no other project or lane has a manager here.
   the owner says so, naming the file.
 - A relay to a builder quotes the question and the owner's answer word
   for word.
-- A denied call is parked, never retried or routed elsewhere.
+- A denied call follows `session-rules`, "A denied call", with the
+  exceptions it names and no other.
 - Decisions and parked items are recorded on GitHub; chat links to
   them (`session-rules`, "GitHub is the record").

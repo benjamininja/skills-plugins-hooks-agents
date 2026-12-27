@@ -112,7 +112,7 @@ allowed command, so use the plain form first:
   `git checkout`. Only a file the brief names, or one the builder
   changed by mistake. Where the project's builder settings have no
   allow rule for it, that step parks.
-- **Read the branch's whole change with `git diff origin/main...HEAD`**,
+- **Read the branch's committed change with `git diff origin/main...HEAD`**,
   not with `gh pr diff`, and change branch with `git switch`, never with
   `git checkout`.
 - **Python runs a committed script or the tests**, through the

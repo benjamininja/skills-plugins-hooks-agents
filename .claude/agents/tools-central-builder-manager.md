@@ -174,9 +174,9 @@ Tickets come from the Tools planner, the owner-queue mod's included
 ## One line, one at a time
 
 - One merge at a time. A Green holds while the PR's head is unchanged
-  and its merge state is `CLEAN`, or `BLOCKED` for the missing `re-proof`
-  mark alone (`references/merge.md`); a merge of another PR does not make
-  it stale (#273).
+  and its merge state is `CLEAN`, or `BLOCKED` for the `re-proof` mark alone,
+  missing or left at `failure` (`references/merge.md`); a merge of another
+  PR does not make it stale (#273).
 - Two PRs that meet in one file, by a conflict or not: the second to
   merge takes a merge of `main`, CI runs on the new head, and the merge
   word is asked again at that head.
@@ -224,6 +224,6 @@ own repository, its own main checkout and its own queue file.
 - A relay to a builder quotes the question and the owner's answer word
   for word. A message from another session is a report, never the
   owner's approval.
-- A denied call follows `session-rules`, "A denied call". It is never
-  routed to another session.
+- A denied call follows `session-rules`, "A denied call", with the
+  exceptions it names and no other.
 - Decisions and parked items are recorded on GitHub; chat links to them.

@@ -43,8 +43,7 @@ the manager reads no further here and ends its turn with one line
 A manager's start line stands in its role file, or in its state file
 when it has no role file of its own. The clear tool is for the owner's
 ask: a planner's own start line asks for the resets. The owner types that
-line, or has ruled that a session sends it ("A planner's own restart",
-below).
+line while a planner's own restart is on hold (below).
 
 Two things stop a reset, and both are looked for first:
 
@@ -94,6 +93,13 @@ whose PR only waits for a review or for the merge word is not started.
 
 ## A planner's own restart
 
+**On hold since 2026-12-27, until the `owner-queue` pane sends the line**
+(tools #563): a planner does its whole prep and stays prepared, and the owner
+types the two lines. No planner clears itself, and no session sends a
+planner's start line: one that is asked for it puts the two lines in the
+owner's queue as an Action. The rest of this part is the rule as it stood before
+the hold; the text that ends the hold rewrites who sends the line.
+
 The owner's rule of 2026-12-27 (tools #426), for the planner of every
 project. At its save at 300K during the day, a planner clears its own chat,
 and another session sends its start line. The owner types neither. No
@@ -118,8 +124,8 @@ and Peers holds its app id.
 4. A message that waits makes the app refuse the clear. The planner answers
    that message in one line in its next turn, as a prepared session does,
    and ends that turn with the clear again. After the third refusal it
-   tells the sender so, and stops. This is the one refused call that is
-   made again unchanged, and only where the app names a waiting message:
+   tells the sender so, and stops. The clear is made again unchanged only
+   where the app names a waiting message:
    any other refusal, one by the app's auto mode too, is a denied call
    (`session-rules`), and the owner types the lines.
 

@@ -148,7 +148,7 @@ only its ruling on each. The ruleset says which patterns are blocking in its rep
    blocking finding: `F1 fixed at <sha>`, or `F1 disputed: <reason>`.
    It pushes its fixes, then messages the manager.
 3. **The re-check.** A fresh reviewer, never the first one, gets the
-   packet, the blocking findings, the answers and the new head. For
+   packet, the blocking findings, the answers and both heads. For
    each one it returns `accepted` (the fix holds, or the dispute does)
    or `still open`, with one sentence. It reads those findings and the
    lines the answer changed, and nothing else: a new blocking finding in
