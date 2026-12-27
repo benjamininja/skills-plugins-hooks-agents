@@ -50,7 +50,7 @@ chat is not.
 | Session-dispatch plugin | [`plugins/session-dispatch-managers-build-review/`](../../plugins/session-dispatch-managers-build-review/) | 0.9.35, rules and scripts as on `main` at `cd723f3` | `dispatch.ps1` (memory hold, `-Heavy`, `-Base`, `-FullSetup`), `closeout.py`, `save_state.py`, `state_refs.py`, the context-alarm hook, the `session-rules` and `session-dispatch` skills, role files, settings examples, profiles, brief template, the reviewer template |
 | Owner-queue mod | [`plugins/owner-queue/`](../../plugins/owner-queue/) | 0.23.1 | The queue pane, `/owner`, `/owner id`, `/owner role`, answers carried back to the session that asked, Bring to chat, End of Day, a button that accepts a Decision's recommended answer, a command line (`add`, `remove`, `prune`) for queue edits, a name for each queue. A start line claims its role, and a `/clear` moves open entries to the new session id. |
 | Skills, agents and hooks | [`skills/`](../../skills/), [`.claude/agents/`](../../.claude/agents/), [`hooks/`](../../hooks/) | `main` at `cd723f3` | The skill catalog ([CATALOG.md](../../CATALOG.md)), the git guardrail hook ([README](../../hooks/git-guardrails/README.md)), the builder Stop hook ([README](../../hooks/builder-stop-check/README.md)) |
-| Memory template | [`benjamininja/project-memory-template`](https://github.com/benjamininja/project-memory-template) | its `main` (`1fe3df5`, read again on 2026-12-26) | `CLAUDE.md` plus `.claude/memory/` tiers (minimal, standard, full), and the `check-in-hygiene` pre-commit hook |
+| Memory hook | [`benjamininja/project-memory-template`](https://github.com/benjamininja/project-memory-template) | its `main` (`899239d`, read on 2026-12-27) | the `check-in-hygiene` pre-commit hook and nothing else |
 
 Take each piece from a **clone that only ever holds merged `main`**, never
 from a checkout someone edits: whatever a link points at is what every
@@ -171,7 +171,7 @@ role, on that role's state branch.
     `Held:` line, `human-led`, `waits:<who>`; one kind label on each ticket
     (`wayfinder:task`, `:research`, `:grilling`, `:prototype`, `:map`); a
     board with Backlog, Ready, In Progress, In Review and Done. One manager
-    needs no `lane:` label. Whether to take it is SpunkyLlama's (decision 6).
+    needs no `lane:` label. Whether to take it is SpunkyLlama's (decision 5).
     Planner, with the owner's yes to the milestone list.
 11. **Size.** The context alarm tells each role session its size; the
     owner's `autoCompactWindow` only backs it up and stands well above
@@ -185,10 +185,10 @@ role, on that role's state branch.
 In order. Each step is a PR in that repo, except the owner's local steps.
 Step 0 comes first. Later, take "Catching up" steps 5, 7, 9, 10, 11 as well.
 
-1. **Memory tier.** Adopt `project-memory-template`; **minimal** fits a few
-   HTML pages. You get `CLAUDE.md`, `.claude/memory/MEMORY.md`, `PLAN.md`
-   (keep the repo's) and a `GLOSSARY.md` for league terms (HoD, cap hit,
-   HOD_Drafts, Minor/FA).
+1. **Memory files, by hand; no template.** A short `CLAUDE.md`,
+   `.claude/memory/MEMORY.md` as an index, `PLAN.md` (keep the repo's), a
+   `GLOSSARY.md` for league terms (HoD, cap hit, HOD_Drafts, Minor/FA).
+   Optional: `check-in-hygiene`, pinned at `899239dc466c288186a7d67e049d7cbdff60ab05`.
 2. **Git hygiene.** `main` is the working branch. Check that the repo has
    `main: require PR` and `all branches: no force push`, active, with an
    empty bypass list ([README][pd-rules]). Owner, in the repo's settings.
@@ -451,14 +451,13 @@ repo's memory tier and first Green, and agent reads of Fantrax (none).
 
 1. Step 0: the credential check, rotation and RLS check. **Recommended:
    now, before any other work.**
-2. The memory tier of `hod-decision-engine`. Recommended: minimal.
-3. The first Green for `hod-decision-engine` (its setup, step 3).
-4. One planner across both repos, or one each. Recommended: one planner
+2. The first Green for `hod-decision-engine` (its setup, step 3).
+3. One planner across both repos, or one each. Recommended: one planner
    that covers both. One queue per project: each repo's queue is named in
    the `queues` setting, so one pane shows both (setup step 5).
-5. Whether the two repos stay public, given the committed SQL batch files
+4. Whether the two repos stay public, given the committed SQL batch files
    of league data.
-6. Whether to take the [work standard](../work-standard.md) (milestones,
+5. Whether to take the [work standard](../work-standard.md) (milestones,
    waiting marks, kinds, board). Recommended: yes for the ETL repo, which
    already files tickets with tiers; for the app repo once it has a planner.
 
