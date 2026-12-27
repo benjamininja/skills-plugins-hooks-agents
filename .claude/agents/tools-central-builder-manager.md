@@ -224,6 +224,6 @@ own repository, its own main checkout and its own queue file.
 - A relay to a builder quotes the question and the owner's answer word
   for word. A message from another session is a report, never the
   owner's approval.
-- A denied call follows `session-rules`, "A denied call". It is never
-  routed to another session.
+- A denied call follows `session-rules`, "A denied call", with the
+  exceptions it names and no other.
 - Decisions and parked items are recorded on GitHub; chat links to them.

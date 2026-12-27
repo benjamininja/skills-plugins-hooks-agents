@@ -78,7 +78,8 @@ on in both cases.
 - **No tier, no dispatch.** The manager asks the planner.
 - A stage's tier is never lower than its highest ticket.
 - A ticket a builder creates says `Tier: unset` and is not dispatched
-  alone until the planner has set it.
+  alone until the planner has set it, or, where the App opened it, has
+  filed its own in its place.
 - **A job in no plan:** the only one a manager may dispatch is a
   read-only or tightly scoped job, at low, and it names the job in its
   next report. Anything bigger goes to the planner or the owner first.
@@ -138,10 +139,12 @@ seen live. The rest of what a brief names is in `references/ticket.md`.
 
 ## A denied call
 
-A refused call is not retried unchanged and no other session is asked to make it. 
-If the session’s chat is one the owner is using, ask there in one line: what was 
-refused, the exact command, what it blocks. If the owner approves there, 
-make the call once more. If it is refused again, or the session is unattended, 
+A refused call is not retried unchanged and no other session is asked to
+make it, except where `references/builder.md` ("When GitHub refuses the
+login") or `references/reset.md` says so.
+If the session's chat is one the owner is using, ask there in one line: what was
+refused, the exact command, what it blocks. If the owner approves there,
+make the call once more. If it is refused again, or the session is unattended,
 park it as an Action and take the next piece of work.
 
 **A Stop is a pause, never a no.** It reaches a session as a refused
@@ -155,17 +158,12 @@ reach. No other tool, subagent or script is used to get the same host,
 file or result. A different command the brief allows, for a result the
 brief asks for, is not a workaround.
 
-**Probe scripts and one-shot scripts, in every project,** have rules of
-their own in `references/builder.md`. A planner reads them before it puts
-`Profile: probe` or `Profile: oneshot` on a ticket, and a manager before
-it dispatches such a ticket, takes its entry or closes it out. For a probe
-script a manager also reads "Reading the web" there: at closeout it checks
-that the script reads each host's `robots.txt` first.
-
-## Reading the web
-
-A builder that reads a web host reads that host's `/robots.txt` first, as
-`references/builder.md` says.
+**Probe scripts, one-shot scripts and reading the web** have rules of their
+own in `references/builder.md`, for every project. A planner reads them before
+it puts `Profile: probe` or `Profile: oneshot` on a ticket, a manager before it
+dispatches such a ticket, takes its entry or closes it out. At a probe script's
+closeout it checks that the script reads each host's `robots.txt` first, as a
+builder does.
 
 ## Lasting state: GitHub is the record
 
@@ -235,8 +233,7 @@ No compact is planned.
 - **A prepared session stays prepared.** When a message wakes it, it
   replies in one line that asks the sender to put the matter on the ticket,
   touches no file and does no work, except that a prepared planner still
-  resets a manager that asks, and a prepared sender still sends its
-  planner's start line. Only the owner's own words reopen it. A
+  resets a manager that asks. Only the owner's own words reopen it. A
   sender that knows the session is prepared puts what it has on the ticket
   at once, where the next start reads it. A hand-over asks the owner
   nothing but the clear: an open question waits in the state file or the
@@ -248,9 +245,9 @@ planner clears itself, in its own restart (below), and no session clears
 another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
-#427). The owner resets the planners in the morning. During the day a
-planner restarts itself at its 300K save, and the session its Saved names
-sends its start line (tools #426). A planner resets each of its
+#427). The owner resets the planners in the morning. A planner's own
+restart during the day (tools #426) is on hold: the owner types its two
+lines (`references/reset.md`). A planner resets each of its
 managers that is prepared and has work: in its first turn after its own
 reset, and during the day when a manager says it is prepared. A manager
 replaces its builders in the morning; after a reset it still counts as
