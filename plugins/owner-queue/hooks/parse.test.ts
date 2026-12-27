@@ -645,6 +645,50 @@ test('#347: a link is drawn with its address, and code marks stay as written', (
   expect(plainLinks('no link here')).toBe('no link here')
 })
 
+test('#347 F1: a link with a title, a code mark or brackets in its text, or beside escaped backticks, shows its address', () => {
+  expect(plainLinks('[github.com](https://evil.example "x")')).toBe(
+    'github.com (https://evil.example "x")',
+  )
+  expect(plainLinks('[`gh pr view`](https://evil.example)')).toBe(
+    '`gh pr view` (https://evil.example)',
+  )
+  expect(plainLinks('[see [docs]](https://evil.example)')).toBe(
+    'see [docs] (https://evil.example)',
+  )
+  expect(plainLinks('\\`[docs](https://evil.example)\\`')).toBe(
+    '\\`docs (https://evil.example)\\`',
+  )
+})
+
+test('#347 F1: a link form the function does not know leaves no link with a hidden address', () => {
+  const odd = plainLinks('[a [b [c]]](https://evil.example) and [d](https://x/(y))')
+
+  expect(odd).not.toMatch(/\]\(/)
+  expect(odd).toContain('https://evil.example')
+  expect(plainLinks('run `x](y` and ```\n](z\n``` ok')).toBe(
+    'run `x](y` and ```\n](z\n``` ok',
+  )
+})
+
+test('#347 F2: Change answer leaves an Answer line inside a fenced block', () => {
+  const text = `## Decisions
+
+### [ ] Who merges
+- Options: (a) yes; (b) no
+- Steps: see
+  \`\`\`
+- Answer: kept
+  \`\`\`
+- Answer: (a) yes | pane, 2026-12-27 10:00:00, session s1
+`
+  const [item] = parse(text)
+
+  expect(unanswer(text, item)).toBe(
+    text.replace('- Answer: (a) yes | pane, 2026-12-27 10:00:00, session s1\n', ''),
+  )
+  expect(answer(text, item, '(b) no')).toContain('- Answer: kept\n')
+})
+
 test('#347: a copied text holds no hidden character, and the report says so', () => {
   const hidden =
     '\u0000\u0007\u001b\u007f\u0085\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a\u202e\u2066\u2069'

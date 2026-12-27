@@ -454,9 +454,10 @@ export function unanswer(text: string, item: OwnerItem): string {
   const found = span(lines, item)
   if (!found) return text
   const [from, to] = found
+  const isRead = outsideFences(lines)
 
   return lines
-    .filter((line, at) => at <= from || at >= to || !ANSWER.test(line))
+    .filter((line, at) => at <= from || at >= to || !isRead[at] || !ANSWER.test(line))
     .join('\n')
 }
 
@@ -676,15 +677,49 @@ export function layout(item: OwnerItem, without: string[] = []): OwnerPart[] {
 
 /**
  * Text with each `[text](address)` written `text (address)`, so a link shows
- * where it leads. A code mark and a fenced block stay as written (#347).
+ * where it leads. A code mark and a fenced block stay as written. A link
+ * form this does not know is made no link at all, so none reaches `Markdown`
+ * with an address the owner cannot see (#347).
  */
 export function plainLinks(text: string): string {
-  return text
-    .split(/(```[\s\S]*?```|`[^`\n]*`)/)
-    .map((piece, at) =>
-      at % 2 === 1 ? piece : piece.replace(/\[([^\]\n]*)\]\(([^)\s]*)\)/g, '$1 ($2)'),
+  // Code marks and fences are set aside first; a backslash keeps the next
+  // character from opening one.
+  const MARK = '\u0001'
+  const kept: string[] = []
+  const source = text.replaceAll(MARK, '')
+  let masked = ''
+  for (let at = 0; at < source.length; ) {
+    if (source[at] === '\\') {
+      masked += source.slice(at, at + 2)
+      at += 2
+      continue
+    }
+    if (source[at] === '`') {
+      let end = at
+      while (source[end] === '`') end++
+      const run = source.slice(at, end)
+      const close = source.indexOf(run, end)
+      if (close >= 0) {
+        masked += `${MARK}${kept.length}${MARK}`
+        kept.push(source.slice(at, close + run.length))
+        at = close + run.length
+        continue
+      }
+      masked += run
+      at = end
+      continue
+    }
+    masked += source[at]
+    at++
+  }
+
+  return masked
+    .replace(
+      /\[((?:[^[\]\n]|\[[^[\]\n]*\])*)\]\(([^)\n]*)\)/g,
+      (_all, words: string, address: string) => `${words} (${address.trim()})`,
     )
-    .join('')
+    .replaceAll('](', '] (')
+    .replace(/\u0001(\d+)\u0001/g, (_all, n: string) => kept[Number(n)])
 }
 
 // Control characters but LF, CR and tab; zero-width and bidirectional ones (#347).
