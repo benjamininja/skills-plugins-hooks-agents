@@ -11,7 +11,7 @@ at every save. History is git's.
 > `benjamininja/skills-plugins-hooks-agents` for the lane `docs` only.
 > Call the owner Ben and yourself Claude. Load the session-rules skill and
 > follow the read list in `.claude/agents/tools-central-builder-manager.md`.
-> State branch: `state/tools-docs-manager`. Act on issue #487.
+> State branch: `state/tools-docs-manager`. Act on the state file's Next list.
 
 Ben pastes it with the stop text in it, and the command after it:
 
@@ -22,7 +22,7 @@ Ben pastes it with the stop text in it, and the command after it:
 > command comes next, and it runs only when this turn is over. Then, in the
 > turn it opens, load the session-rules skill and follow the read list in
 > `.claude/agents/tools-central-builder-manager.md`. State branch:
-> `state/tools-docs-manager`. Act on issue #487.
+> `state/tools-docs-manager`. Act on the state file's Next list.
 
 > /session-dispatch-managers-build-review:session-dispatch
 
@@ -32,37 +32,34 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-26, 18:46 UTC, by session bf05d669-cfa8-4590-ae25-24b642a563d7, the lane's sixth
-start. **Prepared for the reset of the morning.** Compacts since the last clear: 0.
-This block: 89 lines, about 5,500 bytes; the read list about 35368 bytes.
-**The accuracy pass** of the end of the day was made at that time: each item below was read on GitHub.
+2026-12-27, 12:25 UTC, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh
+start. Not prepared; the session stands idle with no work left. Compacts since the last clear: 0.
 Not checked: which columns the view By result shows, since no script can read them.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-26; that word carries over a reset by
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
 No subagent, no builder and no run of this session is left.
 
 ### Next
 
-1. **Close #487 on Ben's word.** All its work is done (issues/487 issuecomment-8100475141). The ready
-   entry is issuecomment-8100487744: the general manager enters it in the morning and needs this
-   session's new id for its Session line. On a yes: close it, and move nothing, since #528 holds the rest.
-2. **#528,** the untrue sentences in the READMEs and the two missing lines of `docs/work-standard.md`:
-   `tier:unset`, it waits for the planner's tier and brief. Parts 1, 2, 3 and 5 are this lane's, and it
-   takes turns with #54 on `README.md`.
-3. **At a start:** `tools/work_check.py --lanes --board` on tools. On 2026-12-26 at 18:46 UTC it was
-   clean but for #527 and #528, both the planner's to sort, and the empty map #472.
+1. **#528,** the untrue sentences in the READMEs and the two missing lines of `docs/work-standard.md`:
+   `tier:unset`, it waits for the planner's tier, brief, milestone and lane. Parts 1, 2, 3 and 5 are
+   this lane's, and it takes turns with #54 on `README.md`. With a tier: ask Ben for the go here.
+2. **At a start:** the work check on tools, in two steps: save the output of `tools/board.py items
+   benjamininja 4 --limit 400` to a file, then `tools/work_check.py
+   benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On 2026-12-27 it was clean but
+   for #527 and #528, both the planner's to sort, and the empty map #472.
 
 ### Waiting
 
-- On Ben: the close of #487, by the entry of Next 1. It is not in the queue file yet.
+- On Ben: nothing.
 - On the Tools planner: #528, and the two points for it in issues/487 issuecomment-8100475141 (the
   map #472, the card of #401).
-- On the general manager: the next branch sweep on origin, for `worktree-t382-baseball-guide`, merged.
+- On the general manager: the next branch sweep on origin, for `worktree-t382-baseball-guide`, merged;
+  and the queue entry "Close #487 ..." out of the queue, since Ben answered it here.
 
 ### In flight
 
-- Nothing. PR #522 is merged as `e534323` (pull/522 issuecomment-8100441108) and #382 is closed.
-- `t382-baseball-guide` is closed out: session, worktree and local branch are gone, by the script.
+- Nothing.
 
 ### Peers
 
@@ -116,6 +113,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   columns on all three boards, no view by lane.
 - 2026-12-26, Ben in the Tools planner's chat: a soft end of the day, and the docs managers bring
   everything up to date (issues/427 issuecomment-8100272320).
+- 2026-12-27, Ben by button here: "Close it now". #487 is closed, and #528 holds the rest
+  (issues/487 issuecomment-8120193513).
 
 ## Reference
 
