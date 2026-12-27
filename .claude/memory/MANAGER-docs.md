@@ -32,38 +32,41 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh start, right after
-the dispatch for #533. Not prepared; at work. Compacts since the last clear: 0.
+2026-12-27, by session 4d5d389f-492f-439c-bcc1-57cfefe8e291, the lane's seventh start, while
+the builder of #533 makes its last round. Not prepared; at work. Compacts since the last clear: 0.
 Not checked: which columns the view By result shows, since no script can read them.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
 
 ### Next
 
-1. **#533** (medium): the builder is at work ("In flight"). When it reports its PR green: the planner's
-   read against `main`, the re-proof, and the merge. A merge waits for `main`'s green run and one line
-   to the other two managers, before and after.
-2. **#528** (low, briefed, card in Backlog): the untrue sentences in the READMEs and two lines of
-   `docs/work-standard.md`. It waits for the merge of #54, the general lane's. When its card is Ready:
-   the dispatch. After its merge: read the baseball guide against its changes once, since #533 went first.
-3. **At a start:** the work check on tools, in two steps: save the output of `tools/board.py items
+1. **#533, PR #537** (medium): read by the planner at `44ccd74`, no breach (pull/537
+   issuecomment-8121159990). The builder takes `main` (`cd723f3`) in once more for the versions 0.23.1
+   and 0.9.35. At its report: one document review (effort low, `tools-code-review`), then CI, `check-in-hygiene`, the re-proof; merge on
+   Green with no word of Ben (a path under `docs/`), after `main` is green and with one line to the other
+   two managers before and after. Then the general manager pulls, this one closes out, and Ben gets the
+   link for SpunkyLlama.
+2. **#528** (low): free since #54 merged. It waits for the planner's word on three more lines and for its
+   card in Ready (issues/528 issuecomment-8121453270); then the dispatch, under the trial of #300. After
+   its merge: read the baseball guide against its changes once, since #533 went first.
+3. **PR #538** (the planner's) makes lines 322 and 330-331 of the guide untrue. Proposed to the planner:
+   #537 first, then #538 changes those lines itself (the same comment).
+4. **At a start:** the work check on tools, in two steps: save the output of `tools/board.py items
    benjamininja 4 --limit 400` to a file, then `tools/work_check.py
-   benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. On the morning of 2026-12-27 it
-   was clean but for #527 and #528, not sorted then, and the empty map #472.
+   benjamininja/skills-plugins-hooks-agents --lanes --board <file>`.
 
 ### Waiting
 
 - On Ben: nothing.
-- On the Tools planner: the two points in issues/487 issuecomment-8100475141 (the map #472, the card
-  of #401).
-- On the general manager: #54; and the next branch sweep on origin, for
-  `worktree-t382-baseball-guide`, merged.
+- On the Tools planner: Next 2 and 3 (`waits:planner` on #528); the two points in issues/487
+  issuecomment-8100475141 (the map #472, the card of #401).
+- On the general manager: the next branch sweep on origin, for `worktree-t382-baseball-guide`, merged.
 
 ### In flight
 
 - **`t533-baseball-guide`,** #533, session 0dcffe4e-f360-4df8-b3ca-122d859174d0: medium, no profile,
   dispatched 2026-12-27 from `f5839d4` on Ben's go (issues/533 issuecomment-8120985036), branch
-  `worktree-t533-baseball-guide`. No PR yet.
+  `worktree-t533-baseball-guide`, PR #537, in its last round.
 
 ### Peers
 
