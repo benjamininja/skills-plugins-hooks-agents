@@ -10,15 +10,15 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 16:33 UTC, before a clear.
+Last state-back: 2026-12-27, 16:28 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 16:33 UTC, by session 7a339199-e78e-4b82-93fe-f6e45722d99d (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+2026-12-27, 16:28 UTC, by session 7a339199-e78e-4b82-93fe-f6e45722d99d (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
 **Prepared,** after the 300K alarm (304,840 tokens). Ben started it at about 16:08 UTC. No manager was reset: none was prepared. Compacts since the last clear: 0. Ben types the two lines; no session sends them (item 3, F7 of #562).
-**Four subagents run on** (item 2): a typed `/clear` leaves them running, the clear by tool would stop them.
+**Three of four subagents run on** (item 2; the fourth has reported): a typed `/clear` leaves them running, the clear by tool would stop them.
 Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed. Not a day's end, so no accuracy pass.
 
 ### Next
@@ -31,9 +31,9 @@ Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py
    Next action: check each finding, tell Ben in this chat, worst first, and put unfixed ones in a draft advisory. **Nothing unfixed goes in public text.**
 3. **#191:** step 4 is merged (PR #560, `e2a073e`). **PR #564** (#562, head `2482376`, CI running at the save: six corrections and the hold on a planner's own restart, Ben's go) is with the general manager for one document review, the re-proof and Ben's word, after PR #561. When #561 has merged: take `main` in, keep version 0.9.42.
    After it, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issues/191 issuecomment-8123587639; the general manager enters them as an Action on the planner's word.
-4. **#563, the pane sends a cleared planner its start line** (medium, owner-queue lane): in Ready since 16:29 UTC, #555 is merged (`9c624c4`). Ben's go in this chat is issuecomment-8124815235; the owner-queue manager asks it once more in its own chat. **When it is live,** the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried.
+4. **#563, the pane sends a cleared planner its start line** (medium, owner-queue lane): in Ready since 16:27 UTC, #555 is merged (`9c624c4`). Ben's go in this chat is issuecomment-8124815235; the owner-queue manager asks it once more in its own chat. **When it is live,** the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried.
 5. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready, after #358. **#550,** the waiting line, is designed and `held` until then.
-6. **Cards:** #51, #557 and #563 are in Ready. After #358: #233 (Ben's paste is done and checked, issuecomment-8124002875; its block is read from the main checkout's local settings file). After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18), #57, #176 (full audit).
+6. **Cards:** #51, #557 and #563 are in Ready. After #358: #233 (Ben's paste is done and checked, issuecomment-8124002875; its block is read from the main checkout's local settings file). After #51, in the docs lane one at a time: #432, #547 (Ben's go, all 18; its card moves only on the planner's word after item 2), #57, #176 (full audit).
 7. **#359:** Ben's line stands in both files. It closes when the dynasty line stands and a manager has seen a builder's own WebFetch call.
 8. **#427:** live since PR #544 (`aa92fa6`). Look at the next evening and morning; the table and its three questions stand in the body. Look then too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
 9. **#430** (with Ben), **#515** (the restore guide, after #432), **#456** and **#323:** nothing before the count of 2027-01-04.
