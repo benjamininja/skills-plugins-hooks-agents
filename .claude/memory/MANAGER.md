@@ -8,14 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 16:11 UTC, by session
+2026-12-27, 16:24 UTC, by session
 60afc84d-ce7d-4663-ace9-a5f33dfc6fe8, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. Compacts since the clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-27,** after the clear of about 15:53 UTC; it carries over a reset by
 the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e2a073e` (PR #560); its test run was going on at 16:11 UTC. Ben's `.claude` folder is at `337ba57`.
-No background run and no reviewer is going on. Size of this block: 147 lines / about 11098 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `9c624c4` (PR #559); its test run was going on at 16:24 UTC, and the owner-queue
+manager reads it. Ben's `.claude` folder is at `337ba57`.
+No background run and no reviewer is going on. Size of this block: 147 lines / about 10931 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -34,11 +35,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-2. **#358,** PR #561 at `c7d0fd5`, red on Windows: the ticket's text needs a seventh file, the research template. The planner is
-   asked (issues/358 issuecomment-8124663785, `waits:planner`). After its answer: one message to the builder, which takes `main`
-   in, makes the change and sets 0.9.41 in one push. Then the full code review, the re-proof, and Ben's merge word.
-3. **`main`'s run at `e2a073e`** (PR #560): read it: green, or a revert and an Action. No merge by any manager before it is green.
-   Then #562 (six advisories of its review, `Tier: unset`): the planner sets its tier; five of them come before step 5 of #191,
+2. **#358,** PR #561: the planner said yes to the seventh file (issues/358 issuecomment-8124754653), and the builder takes `main` in,
+   adds the line and sets 0.9.41 in one push. When it reports green: the full code review, the re-proof, and Ben's merge word.
+   No merge before `main`'s run at `9c624c4` is green.
+3. **#562** (six advisories of PR #560's review, `Tier: unset`): the planner sets its tier; five of them come before step 5 of #191,
    the switch, whose draft is issues/191 issuecomment-8123587639.
 4. **#233** (low, its body is the brief): after #358, which changes the same README and `plugin.json`. The block of deny rules is read
    from the main checkout's `.claude/settings.local.json`, goes to the builder privately, and stays out of public text. The
@@ -59,7 +59,7 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing in the queue.
-- On the planner: the seventh file of #358; the tier of #562; the cards of #233 and #551.
+- On the planner: the tier of #562; the cards of #233 and #551.
 - On the owner-queue manager: the draft for #432, asked by message at 15:10 UTC.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
@@ -71,7 +71,7 @@ issuecomment-8122889755).
   (issues/295 issuecomment-8124224080), same worktree and branch, from `d22115a`.
 - **t358-setup-findings,** #358, session 20d98faa-48fe-443a-9222-29d27540c3b1: low, since about 15:57 UTC under the trial of #300
   (issues/358 issuecomment-8124402723), from `1eb3928`.
-- PR #529 (#295) stands at `7b53129` until its builder pushes. PR #556 (#52) is the docs lane's, PR #559 (#555) the owner-queue lane's.
+- PR #529 (#295) stands at `7b53129` until its builder pushes. PR #561 (#358) stands at `c7d0fd5`, red on Windows, until its builder pushes.
 
 No reviewer is running. The last sweep was after PR #560: its branch deleted here and on origin.
 
