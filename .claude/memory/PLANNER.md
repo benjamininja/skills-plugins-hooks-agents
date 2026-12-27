@@ -10,15 +10,15 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 15:11 UTC, before a clear.
+Last state-back: 2026-12-27, 15:12 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 15:11 UTC, by session 0139c106-29ae-499a-b073-1e318ed7a8ec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**Prepared,** at the 300K alarm. All three managers were started before this session began, so none was reset. Compacts since the last clear: 0. Ben types the two lines (item 4 says why).
-Sizes: this block 89 lines / 8,909 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
+2026-12-27, 15:12 UTC, by session 0139c106-29ae-499a-b073-1e318ed7a8ec (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**Prepared,** at the 300K alarm. This planner reset the general manager at 15:12 UTC, after its prep at `766939e`; Ben has cleared and started the owner-queue manager himself, and the docs manager is at work. Compacts since the last clear: 0. Ben types the two lines (item 4 says why).
+Sizes: this block 89 lines / 9,073 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
 
 ### Next
 
@@ -56,7 +56,7 @@ Sizes: this block 89 lines / 8,909 bytes (budget 300 / 18,000). Not a day's end,
 ### Waiting
 
 - **On Ben:** the queue's Action "Give the builders their own web tool: one line in two settings files" (#359; `Session:` the general manager's). Nothing is open in this chat.
-- **On the general manager:** PR #529; the builder of #209. #201's builder has posted its result, and #540 is merged (PR #549).
+- **On the general manager:** PR #529; the builder of #209; drafts on Ben's word (issues/401 issuecomment-8123445984): #191 step 5 now, and the try by hand of #201 after the planner's read of it.
 - **On the docs manager:** #55, then #52, both in Ready. **On the owner-queue manager:** #226, in Ready on Ben's go.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359).
 - **Running in the background of this chat:** one read-only research agent for #233, on how other coding tools and independent sources place such rules. Its report comes into this chat, also after a clear. If it never comes, start it again from item 3.
