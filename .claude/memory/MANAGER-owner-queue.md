@@ -42,47 +42,43 @@ runs. Compacts since the last clear: 0. The session stands in its state worktree
 the skill's `SKILL.md` was read this morning.
 **Not checked:** whether the live checks under "Reads and checks due" have been seen since.
 
-`main` stands at `e20a34e` (PR #531), its tests still ran when last read. The main checkout and
-the live clone stand at `e35ed8a`.
+`main`, the main checkout and the live clone stand at `f5839d4` (PR #532); its tests still ran
+when last read.
 
 ### Next
 
 The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done and closed out.
 
-1. **#185** is merged: PR #531 as `e20a34e`, 2026-12-27, the ticket closed. Left, in order
-   (pull/531, the merge comment): `main`'s tests on `e20a34e`; the general manager's pull; the
-   closeout of the builder ("In flight").
-2. **Then an Action for Ben** with the whole new `queues` setting to paste, three items now: the
-   dynasty, the tools and the dugout-standard-app queues. **Only after the pull:** the mod
-   before 0.23.0 drops an item `name = path`, and that queue would leave the pane. A process
-   keeps the mod it loaded, so the steps say to restart the app. Ben chooses the names.
+1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out. Only Ben's Action is
+   left ("Waiting").
+2. **#344** (low) is with its builder ("In flight"). After its green report: the re-proof, the
+   code review, Ben's merge word, the general manager's pull, the closeout.
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
    this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
    quotes: the dispatch script refuses a double quote.
-4. **#344,** which takes part 4 of #528 with it (four sentences of the mod's README), then
-   **#347:** both in Backlog; the planner updates each body at its turn. #344 may also take F1 to F3 of PR
-   #531's review (issues/344 issuecomment-8120732171). What
-   still holds in the code: issues/350 issuecomment-8099122835. Ask when #185 has merged.
+4. **#347** after #344's merge: in Backlog; the planner updates its body at its turn. What
+   still holds in the code: issues/350 issuecomment-8099122835.
 5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
-- Nothing on Ben yet.
-- On the general manager, reset around now: the pull of `e20a34e` on both checkouts, asked on
-  2026-12-27, and the new heads.
+- On Ben: one Action, "Give each project its short name in the queue pane" (#185), `Session:`
+  95b2bb19-2e4c-4e0d-a6db-f21310180d75, sent to the general manager on 2026-12-27; look that it
+  has arrived. He edits the `queues` setting and opens the app again at the end of a day. The
+  mod before 0.23.0 leaves out an item `name = path`.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- **`t185-queue-names`**, #185, tier low, merged, all three sessions stopped: abe29a75,
-  4604775b, 3c67a1cc. Its worktree and branch stand. After the pull: `closeout.py`, the dry run,
-  then `--apply`, then `claude rm` for the three.
+- **`t344-fewer-reads`**, #344, tier low, no profile, no word of Ben asked (#300), dispatched
+  2026-12-27 from `f5839d4`: session 4d44503b-4500-445d-bb8e-059f5e216800 (short id 4d44503b),
+  branch `worktree-t344-fewer-reads`. The brief is the ticket's body.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched four tickets without Ben's
-word, #374 (PR #413), #473 (PR #479), #350 (PR #519) and #185 (PR #531). Nothing went wrong
-with the four.
+**Second trial of #300** (to 2027-01-04): this manager dispatched five tickets without Ben's
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531) and #344. Nothing went
+wrong with the first four; #344 is in flight.
 
 ### Peers
 
