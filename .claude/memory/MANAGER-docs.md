@@ -32,41 +32,27 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:33 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
-start. **Prepared,** on Ben's ask, at a seam. Compacts since the last clear: 0.
-This block: 153 lines, about 10,962 bytes. Not a day's end, so no accuracy pass; each item under Next, Waiting
-and In flight was read live at this save.
+2026-12-27, 17:48 UTC, by session 1d0ce45a-9b50-40ee-b01a-81deac62442b, the lane's fourteenth
+start. A save between preps: **not prepared,** at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**Two builders stand idle,** both done with their work: see In flight. No subagent or background run is left.
-`main` stands at `36ef831` (PR #569), its tests running at this save. The main checkout and the live clone stand
-at `dfb1b99`, one merge behind. Worktrees: locked 5 (two of this lane), refused for another reason 5 (four `state/` ones and the planner's
+No builder of this lane runs, and no subagent.
+`main`, the main checkout and the live clone stand at `a0d9e03` (PR #575), `main`'s tests running at this save.
+Worktrees: locked 2 (none of this lane), refused for another reason 5 (four `state/` ones and the planner's
 `planner-security-text`), all else 0; no loose branch.
 
 ### Next
 
-1. **#567, after the merge of PR #569** (`36ef831`, pull/569 issuecomment-8126350369):
-   - read `main`'s run on `36ef831`; nothing merges in this lane before it is green;
-   - the general manager's pull of both checkouts: the new heads come as a comment on #567, not as a message;
-   - then the closeout of `t567-vendor-checks`: `references/dispatch.md` first, `claude stop`, dry run, `--apply`,
-     `claude rm`.
-2. **#432, PR #575** at `a89f146`: open, no comment on it yet. All required checks passed; the merge state is read again,
-   since `main` has moved (no file shared with PR #569). Not reviewed and not re-proved.
-   - One full review pass at `low`. The safety audit is not asked for (the ticket, "For the manager").
-   - At the re-proof, also: `git grep -l setup-project-memory` names ADR-0005, ADR-0006 and ADR-0008 only, and the
-     section Precondition of `skills/ask-matt/SKILL.md` is upstream's text. The builder left one mention of
-     `project-memory-template` in a history note of `README.md`, which the brief does not name.
-   - **Ben's word by button here** at the head that was re-proved: it changes `skills/`, `docs/adr/`,
-     `vendor-skills.json` and `manifest.json`.
-   - After the merge and the pull: its closeout, then the link step of item 3.
-   - **Then, one at a time** (issues/545 issuecomment-8123734860), each when the planner has moved its card to Ready;
-     all three stood in Backlog at this save: **#547** (medium; Ben's go "All 18, full audit" stands on it; its blocker
-     #567 is closed; Ben runs each `--apply` by hand, as the ticket says), **#57**, **#176** (Ben keeps the full audit).
-3. **The links in Ben's skills folder, once more after #432,** by his hand:
-   `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
-   `-Apply`): it should show one link to remove, `setup-project-memory`, and none to make. Then a ready Action to the
-   general manager with the full command and the summary line he should see. The one for #51 is done
-   (issues/51 issuecomment-8126110653), and its form worked.
+1. **`main`'s run on `a0d9e03`:** read it; nothing merges in this lane before it is green. Red is a revert PR and
+   an Action for Ben.
+2. **#547** (medium; Ben's go "All 18, full audit" stands on it; nothing it waits for is open). The planner is asked
+   to move its card to Ready (issues/547 issuecomment-8126595606, label `waits:planner`). Then: the start check,
+   the dry run, the dispatch. Ben runs each `--apply` by hand, as the ticket says: an Action when the branch stands.
+   **Then, one at a time** (issues/545 issuecomment-8123734860), each when its card is in Ready: **#57**, **#176**
+   (Ben keeps the full audit). At this save both have one open blocker.
+3. **The link step of #432, by Ben's hand:** the ready Action went to the general manager on 2026-12-27, about 17:47 UTC.
+   When Ben has run it: the folder `setup-project-memory` is gone from his skills folder and the summary line says
+   43 correct and 1 pruned. Record it on #432; the entry can leave the queue.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
@@ -77,23 +63,19 @@ at `dfb1b99`, one merge behind. Worktrees: locked 5 (two of this lane), refused 
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-27, 17:12 UTC: no mark.
+     2026-12-27, 17:39 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: nothing yet, and no entry of this session stands in the queue. His merge word for PR #575 comes after its
-  review.
-- On the general manager: the pull for PR #569, and the sweep of `worktree-t571-handoff-step` on origin.
-- On the Tools planner: the tier and the place of #574 (the security-review agent's refused git call), and #547's card.
+- On Ben: the Action "Remove the link to the skill that has left: one command" (#432), `Session:`
+  1d0ce45a-9b50-40ee-b01a-81deac62442b. Sent to the general manager; not yet seen in the queue file.
+- On the Tools planner: #547's card.
 
 ### In flight
 
-- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. Merged as `36ef831`; closeout
-  waits for the pull.
-- `t432-memory-skill`, session 54d16cb1-d80f-4235-9be0-82ecefe3b753, ticket #432, low. PR #575 at `a89f146`, waits for
-  the review and the re-proof.
+- Nothing. #567 and #432 are merged and closed out.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -102,7 +84,7 @@ at `dfb1b99`, one merge behind. Worktrees: locked 5 (two of this lane), refused 
 - #567, 2026-12-27: **counts as gone wrong:** three blocking findings, one of them upheld after the round
   (pull/569 issuecomment-8126066486). The tier held. PR #569 merged on Green as `36ef831`.
 - #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
-- #432, 2026-12-27: PR #575 open and green; not reviewed yet.
+- #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
 
 ### Peers
 
@@ -180,6 +162,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-27, Ben by button here: "Start, keep the line" for #51 (issues/51 issuecomment-8125002690).
 - 2026-12-27, Ben by button here: "Merge" for PR #565 at `d17ec81`; the model may start the new skill
   (pull/565 issuecomment-8125532703).
+- 2026-12-27, Ben by button here: "Merge" for PR #575 at `a89f146` (pull/575 issuecomment-8126489258).
 
 ## Reference
 
