@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 15:19 UTC, by session
+2026-12-27, 15:36 UTC, by session
 0a8c6967-cac9-4245-8cc1-4b49440bb964, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared. The planner reset it at
 about 15:12 UTC; compacts since then: 0. **Ben typed `session-dispatch` in this chat on
 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `36b08f7` (PR #549), its test run green. Ben's `.claude` folder is at `337ba57`.
+`origin/main` and both checkouts are at `8ab8f66` (PR #553), its test run green. Ben's `.claude` folder is at `337ba57`.
 No background run and no reviewer is going on. Budget of this block: 300 lines / 18,000 bytes.
 
 ### Next
@@ -31,13 +31,14 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 1. **PR #552** (#209) is Green at `e59fe52`, its review over with no blocking finding (pull/552 issuecomment-8123615293). Ben's
    merge word is asked in the queue. On it: read Green and `main` again, tell the two other managers in one line, merge, pull both
-   checkouts, close out `t209-retire-prepend`. The docs manager merges PR #553 (#55) in the meantime: wait for `main` to be green.
+   checkouts, close out `t209-retire-prepend`.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **Closeout pull after the docs manager's merge of PR #553,** once its line comes.
+3. **#233** (low, its body is the brief): after #209 and #358, which change the same README and `plugin.json`, and not before Ben
+   has pasted the block of deny rules (the queue). The block stays out of public text.
 4. **After #209 has merged, #358** (low; its body is the brief, checked by the planner): under the trial of #300, once its card stands
    in Ready. Then #551, part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **Draft briefs, on Ben's word of 2026-12-27** (issues/401 issuecomment-8123445984). #191 step 5 is drafted
@@ -58,7 +59,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: two entries in the queue, both with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old
+- On Ben: three entries in the queue. The planner's Action "Paste one block of deny rules into three settings files" (#233, its
+  `Session:` is the planner's; its next start sends the new id). Two with `Session:` 0a8c6967-cac9-4245-8cc1-4b49440bb964: the Decision "Merge PR 552: the old
   state script goes away" (#209), and the Action "Give the builders their own web tool: one line in two settings files" (#359).
 - On the planner: its read of #201's comparison and of the draft for step 5 of #191 (`waits:planner` is set on both); the cards of
   #358 and #551.
@@ -93,7 +95,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-owner-queue-manager (the lane, #407):
-  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 292a30d8-dab0-4ca2-b25a-780e0dedf16c (its message of 2026-12-27)
+  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id d7583c08-90d4-4397-a132-f3900402e308 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
   `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 9a505cbc-a522-4f7c-a108-585eeafc5739 (its message of 2026-12-27)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
