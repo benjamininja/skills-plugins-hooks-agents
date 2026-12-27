@@ -8,18 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-26, 19:23 UTC, by session
-bb6ed4a0-6bac-4277-9a22-03315957a556, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **Prepared for the morning's reset,** at the
-end of the day (issues/427 issuecomment-8100272320) and past the 300K alarm. Compacts since the last clear: 0.
+2026-12-27, 12:23 UTC, by session
+e385360f-4506-4d2e-946c-9ed3b26f87c9, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). Reset by the planner on the morning of
+2026-12-27; at work, not prepared. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-The accuracy pass (#427) was made at this save: every ticket and PR under Next, Waiting and In flight was read live,
-and the queue file is empty. Not checked: the Reference block, line by line.
-
 `origin/main` and both checkouts are at `e534323` (PR #522), and its test run is green. No background run is going on.
-Sizes: this block 108 lines and 6,701 bytes (budget 300 / 18,000); the read list 33,557 bytes.
 
 ### Next
 
@@ -33,34 +29,37 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **Two ready queue entries go into the queue first,** each whole in a comment, each with its raiser's own Session id: the
-   Decision on #185 (issues/185 issuecomment-8100382677) and the Decision on closing #487 (issues/487
-   issuecomment-8100487744). Check each raiser's id under Peers at that time.
+1. **The Decision on #185** (issues/185 issuecomment-8100382677) goes into the queue when the owner-queue manager sends
+   its line, or it asks Ben in its own chat. The one on #487 is in the queue since 2026-12-27.
 2. **PR #529** (#295, high): green by the builder's own check at `9963834`, not re-proved. **No input goes on GitHub.** In order: the
    planner's count at the head (label `waits:planner`), then two review passes with no input in any comment, the hook tests by the
    manager, the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, which the builder was asked to write; if it is not there, ask the builder. Section P lies beside it.
-3. **#526** (medium, step 3 of #191, `Review: two`): its brief is in the body, the card stands in Backlog. It needs Ben's go,
-   by button here, and the card in Ready.
-4. **#477 and #53** (both low, cards in Ready): under the trial of #300, in the planner's order. **#54** (low) stands in Backlog.
+3. **#53** (low, card in Ready): dispatched under the trial of #300 when the planner has mended its brief (`waits:planner`,
+   issues/53 issuecomment-8120189030).
+4. **#477:** its builder runs. At its PR: the review, the re-proof and Ben's word, since it changes a hook.
+5. **#526** (medium, step 3 of #191, `Review: two`): the planner asks Ben for the go, not this manager. It is dispatched when
+   the go is on the ticket and the card is in Ready. **#54** (low) follows #53 and stands in Backlog.
 
 ### Waiting
 
-- On Ben: nothing in the queue yet (Next 1). His go for #526 is not asked yet.
-- On the planner: its count for PR #529 at `9963834` (label `waits:planner`).
-- On the docs manager and the owner-queue manager: nothing; t185-queue-names is its builder.
+- On Ben: the Decision on closing #487, raised by the docs manager, `Session:` 4d5d389f-492f-439c-bcc1-57cfefe8e291.
+- On the planner: its count for PR #529 at `9963834`, the brief of #53 (both `waits:planner`), Ben's go for #526.
+- On the owner-queue manager: its line on #185's entry; t185-queue-names is its builder.
 
 ### In flight
 
 - **t295-odd-syntax,** #295, session e8aa7dc4-723c-4096-a3ed-c5fc9d306e55: high, dispatched 2026-12-26 from
   `f5ad685` on Ben's go (issues/295 issuecomment-8099681326). Saved, idle (issues/295 issuecomment-8101269598). PR #529,
   branch `worktree-t295-odd-syntax`, pushed head `9963834`.
+- **t477-catalog-health,** #477, session 02dc94f3-648c-4dd8-b784-19882679c37b: low, dispatched 2026-12-27 from
+  `e534323` under the trial (issues/477 issuecomment-8120189027).
 
 No reviewer is running. The last sweep was after PR #521: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447 and #518, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447 and #518, all merged, and #477, running. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -74,9 +73,9 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-owner-queue-manager (the lane, #407):
-  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 2b5c1d3c-7884-46b5-a63f-2a099aee88a1
+  `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 95b2bb19-2e4c-4e0d-a6db-f21310180d75 (read from the agent list)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id bf05d669-cfa8-4590-ae25-24b642a563d7
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 4d5d389f-492f-439c-bcc1-57cfefe8e291 (read from the agent list)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
