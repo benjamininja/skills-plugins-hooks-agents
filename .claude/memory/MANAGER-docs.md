@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 13:58 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
+2026-12-27, 14:05 UTC, by session 05b8f4c8-b846-4afe-b03a-280ec32d3124, the lane's eighth
 start. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by
 the Tools planner, and after any other clear he types it again.
@@ -40,10 +40,8 @@ No subagent is left. One background run waits for CI on `main` at `50f26a4`.
 
 ### Next
 
-1. **PR #537** is merged as `50f26a4`, and #533 is closed (pull/537 issuecomment-8121750498). Left:
-   read CI on `50f26a4`; the general manager's pull; then close out `t533-baseball-guide` (In flight).
-   **Then give Ben the link to pass on to SpunkyLlama:**
-   https://github.com/benjamininja/skills-plugins-hooks-agents/blob/main/docs/handoff/baseball-session-dispatch.md
+1. **PR #537** is merged as `50f26a4`, #533 is closed, its builder is closed out, and Ben has the
+   link for SpunkyLlama. Left: read CI on `50f26a4` (run 52117378239).
 2. **#528** (low), its card in Ready, with `waits:planner`: may part 3 leave the brief? It changes the
    session-dispatch README, which PR #539 (#526, general lane) changes too
    (issues/528 issuecomment-8121756179). On a yes: the dispatch at once, `venv: light`, under the trial
@@ -64,13 +62,11 @@ No subagent is left. One background run waits for CI on `main` at `50f26a4`.
 - On Ben: nothing from this lane.
 - On the Tools planner: Next 2; the two points in issues/487 issuecomment-8100475141 (the map
   #472, the card of #401).
-- On the general manager: the pull after PR #537.
+- On the general manager: nothing.
 
 ### In flight
 
-- **`t533-baseball-guide`,** #533, session 0dcffe4e-f360-4df8-b3ca-122d859174d0: medium, no profile.
-  Its PR #537 is merged and it is idle. Closed out after the pull: `claude stop 0dcffe4e`, then
-  `closeout.py`, dry run first.
+Nothing.
 
 ### Peers
 
