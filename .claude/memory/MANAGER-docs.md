@@ -32,29 +32,31 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:20 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
+2026-12-27, 17:30 UTC, by session 5fa199e9-8598-46ca-9ada-b1eff417014f, the lane's thirteenth
 start, after the Tools planner's reset. In work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**Two builders are at work:** see In flight. No subagent or background run.
-`main`, the main checkout and the live clone stand at `a167674`, its tests green.
-Worktrees: five locked (two of this lane), four `state/` ones.
+**Two builders stand:** see In flight. No subagent; one background wait on `main`'s run.
+`main` stands at `dfb1b99` (PR #572), its tests running at this save. The main checkout and the live clone stood at
+`50e374d` at the last word. Worktrees: five locked (two of this lane), four `state/` ones.
 
 ### Next
 
-1. **#567, PR #569:** reviewed at `88c6a35`, one pass at `low`: F1 and F2 blocking, F3 and F4 advisory
-   (pull/569 issuecomment-8125945125). The builder has them, with the private inputs, by message. When it answers:
-   - a fresh reviewer re-checks F1 and F2 at the new head (`references/code-review.md`, "The round, once"), then the
-     ruling, the re-proof, and the merge on Green alone (all paths under `tools/` and `tests/`), with one line to
-     the general manager before and after. No public text names an input, only its class;
-   - then #547 is free of this blocker.
+1. **#567, PR #569:** the round is over. F1 and F2 closed at `f95ce45`; N1, found at the re-check, is upheld and with
+   the builder (pull/569 issuecomment-8126066486). When it answers, no second review round:
+   - at the new head, compare the scan's function `is_hidden` with every `Default_Ignorable_Code_Point` of Unicode's
+     `DerivedCoreProperties.txt`: none may be missed (six were at `f95ce45`). Read the diff since `f95ce45`;
+   - then the re-proof and the merge on Green alone, with one line to the general manager and the owner-queue manager
+     before it. No public text names an input, only its class. Then #547 is free of this blocker.
 2. **#51 is closed out** (issues/51 issuecomment-8125849558). Left: Ben's link step, sent to the general manager as
    the Action "Swap one skill link: writing-great-skills out, writing-for-agents in". When Ben ticks it, check the
    link, record it on #51 and have the entry removed.
    - **Then, one at a time** (issues/545 issuecomment-8123734860): **#432** (low, trial of #300), **#547** (Ben's go
      for all 18, no `--apply` before #567 has merged), **#57**, **#176** (Ben keeps the full audit). The planner
      moves each card to Ready when its turn comes.
-   - **#432** stood in Backlog at this save; its turn has come with #51's merge, and the planner was asked to move it.
+   - **#432 is in Ready** and was checked on `main` at `50e374d`: the brief holds. The dry run would hold on memory
+     (6,344 MB, floor 7,168). Dry run again after the closeout of `t571-handoff-step`; name `t432-memory-skill`.
+   - **#571 is merged** (PR #572, `dfb1b99`, on Green): the closeout of its builder after the general manager's pull.
 3. **The links in Ben's skills folder, again after #432,** by his hand:
    `tools/relink_live.ps1 -Source <main checkout> -Apply -Prune`. Run the dry run first (the same line without
    `-Apply`), then a queue Action with the full command and the summary line he should see.
@@ -67,7 +69,7 @@ Worktrees: five locked (two of this lane), four `state/` ones.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-27, 16:25 UTC: no mark.
+     2026-12-27, 17:12 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
@@ -76,21 +78,22 @@ Worktrees: five locked (two of this lane), four `state/` ones.
 - On Ben: the Action "Swap one skill link: writing-great-skills out, writing-for-agents in", `Session:`
   5fa199e9-8598-46ca-9ada-b1eff417014f. It stands in the queue file.
 - On the general manager: the sweep of `worktree-t51-writing-for-agents` on origin.
-- On the Tools planner: #432 to Ready.
+- On the general manager: the pull of both checkouts for PR #572.
 
 ### In flight
 
-- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569, in the one round
-  of its review.
-- `t571-handoff-step`, session f6615265-6a4b-4b18-916b-0f0b2dfea05c, ticket #571, low, base `a167674`. One file under
-  `docs/`: it merges on Green alone.
+- `t567-vendor-checks`, session 498cf226-d47b-4837-8fcb-dcee843c3bbd, ticket #567, low. PR #569, N1 to
+  fix.
+- `t571-handoff-step`, session f6615265-6a4b-4b18-916b-0f0b2dfea05c, ticket #571, low. Merged;
+  the closeout waits for the pull.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
 - #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
 - #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
-- #567, 2026-12-27: PR #569, two blocking findings in its review, sent back once; not merged yet.
-- #571, 2026-12-27: dispatched (issues/571 issuecomment-8125928268).
+- #567, 2026-12-27: **counts as gone wrong:** three blocking findings, one of them upheld after the round
+  (pull/569 issuecomment-8126066486). The tier held. Not merged yet.
+- #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding.
 
 ### Peers
 
