@@ -10,50 +10,48 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 13:50 UTC, before a clear.
+Last state-back: 2026-12-27, 14:00 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 13:50 UTC, by session dcaced22-a875-48c0-a8dc-74c9f4d9663c (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
-which a clear keeps). **Prepared,** at the 300K alarm, 20 minutes after its start. Compacts since the last clear: 0.
-**This planner clears itself as its turn ends, and tools-docs-manager (Peers) sends the start line** (#426 issuecomment-8121241937; the steps are
-in PR #538's `reset.md`). A start line that Ben typed means that it failed: say so on #426.
-**The role:** the `owner-queue` mod never gave this session the planner role (issues/426 issuecomment-8121651472). The record in the way is older than 90
-seconds now, so the next start line takes the role by itself (issuecomment-8121889727). If the hook says no again, that comment is wrong: say so there.
-Sizes: this block 144 lines / 13,079 bytes (budget 300 / 18,000).
+2026-12-27, 14:00 UTC, by session 8ebfd582-d42f-4eba-9a5b-e3facafbb134 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`,
+which a clear keeps). **At work,** not prepared: a save between two items. Compacts since the last clear: 0.
+**Started by Ben's hand** at 13:54 UTC, since the app's auto mode had denied the planner's own clear (issues/426 issuecomment-8121939771). The mod gave
+the role at once. **At the next save at 300K** this planner restarts itself as `reset.md` says, and tools-docs-manager (Peers) sends the start line. If the
+app denies the clear again, it is a denied call: Ben types the two lines, and he is asked whether he wants a permission rule for it.
+Sizes: this block 143 lines / 12,821 bytes (budget 300 / 18,000).
 The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older ruling under Decided.
 
 ### Next
 
-1. **#191, the merge guard for step 5: the try can go on, first thing.** Ben marked the Action for the token's right (Commit statuses: write) as done; not checked, line 3 shows it.
-   Lines 1 and 2 came out as wanted (issues/191 issuecomment-8121437304); the five lines are in issuecomment-8120860215. **Left:** set the mark `re-proof` with Ben's login on pull
-   request 2 of `benjamininja/builder-token-trial` (head `9954d19`, `BLOCKED` at 13:51 UTC), a new commit by the App (its token by `scripts/app_token.py` of the session-dispatch plugin, for
-   that one repository, in memory, revoked after), the mark again, a plain `gh pr merge 2 --squash`; post the results. If it passes: the text of Green and the manager's call go into
-   the PR of item 4, and the body's point "Open, before step 5" is rewritten. If it fails: the login's right goes back to read-only, and Ben gets the
-   choice again. Then he deletes that repository. #526 (step 3) is PR #539.
-2. **PR #538** (#426, the planner's own restart, worktree `planner-self-restart`) is complete at `a0615d7`, `waits:planner` off (pull/538 issuecomment-8121869184). The general
-   manager reads the change, re-proves and asks Ben's word.
-   After the merge, **one message each** to the dynasty and dugout planners: their role files get the same two lines, and the heads of their queue files follow PR #536
-   (an entry is named by its title, no `Id:` line). Then the planner's PR in dotclaude for `preferences.md`, "Ben clears the planners".
-   Open: the first reset of a manager by a planner started this way, onto #426.
+1. **#191, the merge guard for step 5: line 3 waits for one more step of Ben's hand.** The right "Commit statuses: write" is on the token; the throwaway repository
+   `benjamininja/builder-token-trial` is not on the token's list of repositories, so every write there is refused (issues/191 issuecomment-8122003309). He is asked in this chat.
+   **Then:** set the mark `re-proof` with Ben's login on pull request 2 there (head `9954d19`), a new commit by the App (its token by `scripts/app_token.py` of the
+   session-dispatch plugin, for that one repository, in memory, revoked after), the mark again, a plain `gh pr merge 2 --squash`; post the results. The five lines are in
+   issuecomment-8120860215; 1 and 2 came out as wanted. If it passes: the text of Green and the manager's call go into the PR of item 4, and the body's point
+   "Open, before step 5" is rewritten. If it fails: the rule "Restrict updates" is tried again, now with write access, before Ben gets the choice; the login's
+   right goes back to read-only. Then he deletes that repository. #526 (step 3) is PR #539.
+2. **Two PRs of this planner wait for Ben's word,** asked by the general manager: the state PR from this branch, and dotclaude's PR #29 (`preferences.md`, one sentence, from #426).
+   After its merge the worktree of that branch goes (`git worktree list` in that repository). After the state PR's merge: `git merge origin/main` here, and Decided is emptied.
+   **#426** stays open for one thing: the first clear of a manager by a planner that a session has started.
 3. **PR #529** (#295, high), as `waits:planner` when it is green again: **the third count.** The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary
    command refused with the folder on `main` (pull/529 issuecomment-8121844823); the time and the 34 inputs pass. The builder's part stands at the end of section P. The way to
    count stands in local memory (`count-scripts-for-295`). Post counts only. Then two review passes and Ben's word. After its merge tell the dynasty planner.
 4. **Rule text of the planner, step 4 of #191,** with step 3: the App's text is data, what a builder does when GitHub refuses its token, who builds a
-   workflow file, and the merge guard if it passes. It takes the four README sentences of #528's part 3 along (issues/191 issuecomment-8121868596). It waits for PR #539.
-5. **The general lane:** PR #539 (#526) is open, before its two reviews. Count one day's cut after #477's pull and post the number there.
-   **The owner-queue lane:** #347 (low) builds on; its park is ruled, way (a) (issues/347 issuecomment-8121712917). After its merge #226 gets its body, tier and brief.
-   **The docs lane:** PR #537 is merged (`50f26a4`) and #533 closed out. **#528** is free to dispatch without part 3 (issues/528 issuecomment-8121869201).
-6. **#427:** how the evening of 2026-12-26 went (word at 18:30 UTC, two managers saved by 18:37, the docs manager after PR #522, #295's builder last)
-   and the morning after it (start line 12:17 UTC, two resets by 12:18, the brief to Ben only 12:43): how long, who was asked twice, what was lost, and whether `references/day.md` takes Ben's softer form (merges in
-   hand go on). **#472, the map:** left are which sessions have to be open, and whether a full machine slows the work, or closing it, since
+   workflow file, and the merge guard if it passes. With it go the four README sentences of #528's part 3 (issues/191 issuecomment-8121868596), F8 and the `SKILL.md` part of F11
+   of PR #539's review (pull/539 issuecomment-8121885187), two sentences in `reset.md` (issues/426 issuecomment-8122026717) and, on Ben's button, three points for
+   `day.md` and the prep (issues/427 issuecomment-8122068021). It waits for PR #539.
+5. **The general lane:** PR #539 (#526) is with its builder for F1. **#540** (low) has its brief and waits for #526. **2026-12-28, after 12:47 UTC:** count one day's cut
+   starts of `skill-catalog-health` and post the number on #477.
+   **The owner-queue lane:** #347 is PR #541, open. After its merge #226 gets its body, tier and brief.
+   **The docs lane:** #528 is PR #542, open.
+6. **#472, the map:** left are which sessions have to be open, and whether a full machine slows the work, or closing it, since
    every ticket under it is closed (issues/487 issuecomment-8100475141, which also asks whether #401's card belongs in In Progress); about
    2027-01-09 count again against issues/493 issuecomment-8095933989.
 7. **#430** (plan it with Ben) and **#401's second PR** (each session writes its own queue entries); Dugout Standard moves over to the lanes when #401 closes.
-8. **The state PR** from this branch: Decided is long since #441. Ben's word for the merge.
-9. **#515** (the restore guide), the planner's own PR in dotclaude, after #432. **#456** (human-led): nothing before the count of 2027-01-04.
+8. **#515** (the restore guide), the planner's own PR in dotclaude, after #432. **#456** (human-led): nothing before the count of 2027-01-04.
 
 **Later, each with its trigger**
 
@@ -75,7 +73,7 @@ The accuracy pass of 2026-12-26, 18:37 UTC, did not check the text of each older
 
 ### Waiting
 
-- **On Ben:** nothing from this planner. The merge word for PR #538 is asked by the general manager. The token Action is ticked and still in the queue file; the general manager takes it out.
+- **On Ben:** the throwaway repository on the token's list (item 1), asked in this chat, no queue entry; the merge word for the two PRs of item 2, asked by the general manager.
 - **On the general manager:** a fresh builder for PR #529, then `waits:planner` there; #526.
 - **Running in the background of this chat:** nothing. No subagent.
 
@@ -152,6 +150,7 @@ State PR #441 is merged (`500a008`, 2026-12-24). One line per topic; the reasons
   call, by a count of 26,897 calls on 2026-12-26 (its body).
 - 2026-12-27, the planner: #527 needs no script, a pipe into `grep` does it; #528 is low, after #54, and the README's credit table loses its pin
   column; the proof of #53 and #54 is the touched tests alone (issues/53 issuecomment-8120189030).
+- 2026-12-27, the planner: #540 is low, the test reads again and is not skipped (its body); PR #538 is merged (`a23d996`), so every project's planner restarts itself.
 - 2026-12-26, evening: #53 and #54 are low, #525 is folded into #54, #226 is blocked by #185, #344 and #347 (issues/487 issuecomment-8100153419).
 - 2026-12-27, the planner: #528 takes three more rows and loses part 3 (issues/528 issuecomment-8121869201); #347's test entry becomes really empty (issues/347
   issuecomment-8121712917); PR #529 goes back once more (pull/529 issuecomment-8121844823).
