@@ -1,7 +1,8 @@
 # A threat model for role sessions
 
 - Status: accepted; revised 2026-12-24 (Revision 1 below: the owner's
-  `session-dispatch` word carries over a planner's reset)
+  `session-dispatch` word carries over a planner's reset) and 2026-12-27
+  (Revision 2: a planner restarts itself, and a session sends its line)
 - Date: 2026-11-14
 - Scope: every project that runs the `session-dispatch-managers-build-review`
   plugin. The plugin's rule text (`session-rules`), its dispatch script and
@@ -264,3 +265,47 @@ revert.
 reset: one command per manager each time, and managers were started 55
 times in the four days to 2026-12-23. The skill made loadable by a
 session: any session could then arm itself, at any time.
+
+## Revision 2 (2026-12-27): a planner restarts itself
+
+Ticket: tools #426. The rule is in `session-rules`,
+`references/reset.md`, "A planner's own restart".
+
+**What changes.** Until now the owner typed the clear and the start line of
+every planner. Now a planner clears its own chat at its save at 300K during
+the day, and a manager of its project, or a session the planner picks,
+sends the start line. The morning's start stays the owner's. So "The owner now resets only the planners" in
+Revision 1 holds for the morning only, and so does the sentence of ADR-0021
+that a cleared session restarts only when the owner types its start line.
+
+**Why.** On 2026-12-26 the owner started the three planners 49 times, with
+two typed lines each time (#426, a count of the session records).
+
+**Read against the three classes.** The line a manager sends is **data**,
+like the one a planner sends to a manager. It starts the role and approves
+nothing. What gives the planner leave to reset its managers is the owner's
+standing rule and no longer a line typed that day.
+
+**What a misled manager could gain by it:** a planner that starts, reads its
+own state file and resets managers that are prepared. It could do no more by
+sending the line than the planner's own Next list holds, and that list comes
+from the planner's state branch. The planner first compares the sender's app
+id with the one its state file holds for the sender that Saved names. That is
+a guard, not a limit: the state file is record text.
+What bounds the rest is unchanged: the go for a dispatch, the merge word,
+CI and the review.
+
+**What the owner loses:** a look at each planner's chat between two starts.
+The end of the day and the morning keep that look.
+
+**Seen so far:** three restarts were tried on 2026-12-27. The app refused the
+first, because a message waited; the second worked; at the third the planner
+started, but the `owner-queue` mod did not give it the role, since the line
+came before the cleared session's record had aged out. Whether the app lets a planner
+that was started this way clear a manager had not been seen when this was
+written; the answer goes on #426.
+
+**Considered and rejected.** A manager that clears the planner: the app's
+clear tool reaches only the session itself or a session it started, and no
+session starts a planner. A scheduled message in place of a sender: it was
+not checked whether one can reach the same chat (#426).

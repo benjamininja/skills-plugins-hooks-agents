@@ -14,21 +14,22 @@ the ~30 skill folders they reference (Spark, KQL/Eventhouse, Eventstreams,
 Warehouse, Activator, migration tooling) are **not physically vendored** here,
 because none of it is used by any project in this repo today.
 
-The fourth bundle, `powerbi-authoring`, **is** fully vendored — its 5 skills
-live in `skills/` (`semantic-model-authoring`, `powerbi-report-authoring`,
-`powerbi-report-design`, `powerbi-report-management`, `powerbi-report-planning`),
+The fourth bundle, `powerbi-authoring`, is **no longer fully vendored**. Its
+four report skills were removed on 2026-12-26 (#54): nothing used them, and
+upstream replaced them with one skill, `powerbi-report-cli`, which is not
+vendored here. One skill, `semantic-model-authoring`, stays in `skills/`,
 with shared reference docs in `skills/_powerbi-authoring-common/`
 (`COMMON-CLI.md`, `COMMON-CORE.md`, `ITEM-DEFINITIONS-CORE.md`) — not itself
 a skill (no `SKILL.md`, never loaded/linked on its own), nested inside
-`skills/` rather than at repo root so relative links from the skills above
-stay short — because Power BI/semantic
+`skills/` rather than at repo root so relative links from
+`semantic-model-authoring` stay short — because Power BI/semantic
 models is a real, active workload (see `fantasy-football-python`'s Power BI
-semantic model work). Its own manifest isn't duplicated here since it's
-already fully represented by real skill folders; see `vendor-skills.json`.
+semantic model work). Its own manifest isn't duplicated here; the skill and
+the shared docs it keeps are in `vendor-skills.json`.
 
 Skipped from the vendor: upstream's `check-updates` skill (a self-update
 checker for skills-for-fabric's own releases) — redundant with this repo's
-own `vendor-skills.json` / `update-vendor-skills.ipynb` mechanism.
+own `vendor-skills.json` / `tools/update_vendor_skills.py` mechanism.
 
 **Do not install these manifests as plugins as they stand.**
 `fabric-skills.plugin.json` declares remote MCP servers in `mcpServers`
@@ -56,9 +57,3 @@ A plugin of this repository: a Claude Code mod that shows, in a pane, the
 decisions and by-hand actions waiting on the owner, read from a project's
 `NEEDS-OWNER.md`. See its `README.md`. `CATALOG.md` lists it under
 "Plugins (authored here)", built from its `plugin.json`.
-
-## Population status
-
-Empty otherwise as of the `skills` → `skills-plugins-hooks` restructure.
-Further population is scoped to a later phase of the saturation effort —
-see the repo root README's Roadmap section.

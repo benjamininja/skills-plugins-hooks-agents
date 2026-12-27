@@ -45,3 +45,12 @@ heavily overlap each other.
 - Upstream's own `check-updates` skill (a self-update checker for
   skills-for-fabric's releases) was skipped entirely as redundant with this
   repo's own `vendor-skills.json`/`update-vendor-skills.ipynb` mechanism.
+
+## Revision, 2026-12-26 (#54)
+
+Point 1 of the decision no longer holds in full. The four report skills of
+`powerbi-authoring` left this repo on 2026-12-26, by the owner's choice,
+because nothing used them and upstream has replaced them with one skill
+(`powerbi-report-cli`, not vendored here). `semantic-model-authoring` and
+the shared `common/` docs stay. The decision above is left as it was
+written.

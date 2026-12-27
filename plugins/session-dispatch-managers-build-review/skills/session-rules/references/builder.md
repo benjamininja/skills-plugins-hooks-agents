@@ -80,6 +80,10 @@ allowed command, so use the plain form first:
   "Whose text counts on a ticket").
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
+- **A test run that prints more than the output window shows** goes through
+  one pipe that drops the passed lines, such as
+  `claude plugin test plugins/owner-queue 2>&1 | grep -v '^(pass)'`. The
+  exit code is then `grep`'s, so the pass is read from the counts: `0 fail`.
 - **Bring the main branch in with `git fetch origin`, then
   `git merge origin/main`.** Never a rebase.
 - **Take a file back from the main branch with
