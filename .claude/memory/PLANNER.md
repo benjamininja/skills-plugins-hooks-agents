@@ -10,27 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-27, 15:35 UTC, at work.
+Last state-back: 2026-12-27, 15:38 UTC, before a clear.
 
 ## Current
 
 ### Saved
 
-2026-12-27, 15:35 UTC, by session e4e70160-41a5-4394-a55f-46e4d1df9ec6 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
-**At work, not prepared.** Ben started this session himself at 15:16 UTC. All three managers were on fresh starts by then, so none was reset. Compacts since the last clear: 0.
+2026-12-27, 15:38 UTC, by session e4e70160-41a5-4394-a55f-46e4d1df9ec6 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps).
+**Prepared,** at the 300K alarm (294,307 tokens at 15:35 UTC). No manager was reset by this session: Ben started the docs manager and the owner-queue manager himself, and the general manager runs on the reset of 15:12 UTC. Compacts since the last clear: 0. Ben types the two lines (item 5 says why).
+Sizes: this block 91 lines / 9,669 bytes (budget 300 / 18,000). Not a day's end, so no accuracy pass.
 
 ### Next
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
-1. **What carries `waits:planner`:** nothing at 15:35 UTC. **PR #529** (#295, high) comes with **the third count,** as soon as it carries the label. The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
+1. **What carries `waits:planner`:** nothing at 15:35 UTC; PR #556 is answered, no breach (pull/556 issuecomment-8123938176). **PR #529** (#295, high) comes with **the third count,** as soon as it carries the label. The second, at `7b53129`: 22 where fewer than 20 is the goal, and one ordinary command refused with the folder on `main`
    (pull/529 issuecomment-8121844823). The way to count stands in local memory (`count-scripts-for-295`). Post counts only, never an input. After its merge: tell the dynasty planner, then write #200's new body and tier (it takes the half that is left), then #213.
 2. **#191, step 4, the rule text: the planner's own PR, with nothing open.** The plan, place by place: issues/191 issuecomment-8123444462; Ben's choice, the manager pushes a workflow file: issuecomment-8123733697.
    It also takes: the row for `re-proof` in the table of checks and the sentence on `BLOCKED` (issuecomment-8123587639, points 1 and 2 for the planner); the four README sentences of #528; F1 to F6 of PR #544; the sentence on the two lane gaps (PR #546, #401);
    ADR-0018, rows 3, 5, 6 and 9 after #201 (issues/201 issuecomment-8123733282); the dated line in ADR-0015 with the count and Ben's answer, which closes #376. F7 of PR #544 is Ben's product choice, by button.
    After its merge, and when each manager here has started since: step 5, Ben's switch. His steps are ready in issuecomment-8123587639.
-3. **#233, the deny rules in the local settings files:** Ben pastes one block into three files; he has it in this chat, and it stands in local memory (`managers-rules-233-private-note`). Then read the three files back, make one harmless call that has to be refused, send the dynasty planner one line
-   (a run's waiting deployments are read with `gh run view`), and take the note away. The ticket is low now; Ready after #209 and #358. Still open at the next save: it goes into Ben's queue.
+3. **#233, the deny rules in the local settings files:** Ben pastes one block into three files; it is an Action in his queue, sent to the general manager at this save, and the block stands in local memory (`managers-rules-233-private-note`). Then read the three files back, make one harmless call that has to be refused, send the dynasty planner one line
+   (a run's waiting deployments are read with `gh run view`), and take the note away. The ticket is low now; Ready after #209 and #358. At 15:35 UTC none of the three files held it.
 4. **#431:** one session of its own, `local_f0c9e6b9-3714-4e1c-ad2a-2e5343ff682e`, works in `C:/source/Github/project-memory-template` and asks Ben for the merge word in its chat. After the merge: #557 to Ready, one line to the dynasty planner for its pin.
 5. **#548, the pane's try** (for #426, Ben's button "Try the pane"): nothing blocks it. The design, the test mod and what a pass and a fail look like stand in its body. It needs two throwaway chats
    that this planner starts itself, so that it can clear one. All pass: a ticket for the pane in the owner-queue lane. One fails: the one small session. Until then Ben types a planner's two lines.
@@ -51,9 +52,9 @@ Last state-back: 2026-12-27, 15:35 UTC, at work.
 
 ### Waiting
 
-- **On Ben:** the queue's Action "Give the builders their own web tool: one line in two settings files" (#359; `Session:` the general manager's), and the block of item 3, given in this chat.
+- **On Ben:** the queue's Action "Give the builders their own web tool: one line in two settings files" (#359; `Session:` the general manager's), and the Action "Paste one block of deny rules into three settings files" (#233; `Session:` this one, so the next start puts its own id there through the general manager).
 - **On the general manager:** PR #529; PR #552 of #209.
-- **On the docs manager:** PR #553 (#55) and PR #554 (#52); the second PR of #52 changes a workflow file, which this planner reads before its merge. **On the owner-queue manager:** #226, at work.
+- **On the docs manager:** PR #553 (#55), PR #554 and PR #556 (#52). **On the owner-queue manager:** PR #558 (#226), then #555.
 - **On the Dugout app manager:** the timing of #551. **On the dynasty planner:** the Action for its own settings file (#359).
 - **Running beside this chat:** the session of item 4. No subagent.
 
