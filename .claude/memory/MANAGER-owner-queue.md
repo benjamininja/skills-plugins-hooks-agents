@@ -34,49 +34,52 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 18:08 UTC, by session 183c1ead-aee2-44ee-9284-9b28613d3f77, named
-**tools-owner-queue-manager**, reset by the Tools planner at 18:02 UTC. **Not prepared: at work.**
-One builder is at work; no background command, no subagent. Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27, before this reset; the word
-carries over (`references/reset.md`, all three conditions looked at).
-**Checked at this save:** `main`, the main checkout and the live clone stand at `7d24a6c`, and
-its tests are green. Not checked: the live checks under "Reads and checks due".
+2026-12-27, 18:18 UTC, by session 183c1ead-aee2-44ee-9284-9b28613d3f77, named
+**tools-owner-queue-manager**. **Prepared, at the end of Ben's day:** it takes no new work and
+waits for its reset in the morning. No builder is at work, no background command, no subagent.
+Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
+planner's reset of 18:02 UTC (`references/reset.md`).
+**The accuracy pass was made** at this save: `state_refs.py`, then each item of Next, Waiting, In
+flight and "Reads and checks due" against its record. `main` is green at `e8bd51c`, where the
+general manager's line has both checkouts too. Not checked: the live checks under "Reads and
+checks due", and the older lines under Decided beyond the state of their tickets.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-The order is #407's body, corrected on 2026-12-27. All of it is merged and closed out. **The lane
-ends when both live checks have passed** (Ben's answer, issues/407 issuecomment-8126410291); then
-`lanes.md`, "Folding a lane back", runs with no new question. Until then this manager takes a fix
-that a check, or A1 and A2 of PR #568, asks for.
+**The lane ends when both live checks have passed** (Ben's answer, issues/407
+issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
+then this manager takes a fix that a check asks for.
 
-1. **#577,** tier low: the documents of the mod where they differ from 0.24.0, text only. Builder
-   `t577-docs` is on it. When its PR is green: the code review (the PR changes `register.tsx`, a
-   comment only, and two decision records), every changed sentence read against the code, the
-   plugin test by `reproof.py`, then Ben's merge word by button, then the closeout.
-2. **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
-   for it.
-3. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
-   throwaway chat gets a note, then a start line of a state branch no role uses. The result goes
-   on the ticket. The live check of #563 is the planner's, on #426 (issues/563
-   issuecomment-8125928927).
-   **Asked of the planner,** with the label `waits:planner` on #407: whether both checks may run
-   without that restart, since a chat started now has the new mod already (issues/407
-   issuecomment-8126934782). Until it answers, no throwaway chat is started.
+1. **#577, PR #579,** tier low, on Ben's go "Correct them". Green at `9c7db93`, the review has no
+   blocking finding (pull/579 issuecomment-8127182855). First its three advisory findings, F1 to
+   F3, three sentences in the mod's README: a fresh builder on the same branch (same `-Name
+   t577-docs`, `-NoSetup`), or one message to the old one if it still stands. Then CI at the new
+   head, the three sentences read against the code, `reproof.py`, Ben's merge word by button, the
+   merge, and the closeout after the general manager's pull. Row 0011 of `docs/adr/README.md`
+   stays out: the planner takes it in its text PR for #233.
+2. **The live check of #555** (issues/555 issuecomment-8127183642). The planner's answer: run it,
+   the app need not be opened again (issues/407 issuecomment-8126960360). A throwaway chat gets a
+   note, then a start line of a state branch no role uses, and holds that role. The result goes on
+   the ticket, and the chat is closed after it.
+3. **The live check of #563** is the planner's, on #426, at its next start; Ben is asked first.
 
 ### Waiting
 
-- On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
-  the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
-  that restart** (role file, "An app restart"): at the end of the day, when no builder is at
-  work, and after every role session has answered. Ben was told to wait for that word. No entry
-  of this session is in the queue.
+- On Ben: nothing. No entry of this session is in the queue.
+- **Opening the app again is not needed for the checks.** At 18:17 UTC every running role chat but
+  dff-app-manager (16:51) had started after the pull of mod 0.24.0 (17:15). If that chat is reset
+  in the morning, nothing is left for a restart to do, and this manager tells Ben so: he was told to
+  wait for its word on it.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- **`t577-docs`**, #577, tier low, session 2557a581-f826-4eb8-b112-1f46320bab76, started from
-  `7d24a6c` on Ben's "Correct them", so it does not count for the trial of #300. No PR yet.
+- **`t577-docs`**, #577, tier low, session 2557a581-f826-4eb8-b112-1f46320bab76, idle, all
+  pushed. Branch `worktree-t577-docs`, head `9c7db930e84d37cc2b55e33dba0a324b4175538e`, PR #579,
+  open. It waits for F1 to F3, then the merge word. It met its tier's turn cap once (issues/577
+  issuecomment-8126968423). It does not count for the trial of #300.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
@@ -120,11 +123,14 @@ the app on 2026-12-26 at 15:02 UTC:
   drawn as before (pull/499 issuecomment-8096494797).
 - At the next check-in with Ben: the first state PR of this branch. None was ever opened.
 - 2027-01-04: the second trial of #300 ends.
+- 2027-01-04: the count on #405. Only if it asks for it is the mod's half of #262 (closed) built.
 
 ### Decided since the last merged state PR
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, the planner: #555's live check runs without opening the app again; #563's waits for
+  the planner's next start (issues/407 issuecomment-8126960360).
 - 2026-12-27, Ben in this chat: "Correct them", the document errors, now #577 (issues/407
   issuecomment-8126704567).
 - 2026-12-27, Ben by button in the planner's chat: the lane ends "After live checks" (issues/407
