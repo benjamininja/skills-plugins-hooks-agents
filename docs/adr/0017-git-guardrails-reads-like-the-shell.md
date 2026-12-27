@@ -74,39 +74,52 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   `restore .`, a force branch delete) nothing behind the hook covers them.
 - The reader is not a full shell parser. Since #295, odd syntax next to a
   guarded verb is read as git instead of parsed: a backtick, a bracket of
-  any kind, a `$` or a redirection. A guarded verb whose word before it is
-  such a mark, or follows one, gets a reading as git, with its arguments
-  split at the marks. A redirection with its target is one mark but no
-  word: the hook looks past it for the word before the verb, and a literal
-  git found there counts. After a literal git, a word at the verb's place
-  that holds a mark is tried as each guarded verb. These readings are added
-  to the others, as the decision above says. They were narrowed after the
-  count of real calls on PR #529, so that no ordinary command is newly
-  refused: a global option's value that holds a variable and no bracket is
-  one word; a verb right after an opening bracket or backtick, and a word
-  right after a plain opening bracket, are command names; a curly bracket
-  that stands alone where a command starts is a block, as a round one is,
-  and one that touches a word, follows a dollar sign or stands among a
-  command's arguments stays odd syntax; separators end
-  the search and the arguments; a plain bracket ends the arguments where it
-  closes, a substitution does not; and a full stop that touches the end of
-  a substitution of plain words is passed over, since the other readings
-  parse that case. Ben chose this smaller way
-  over a list of all syntax that the reader parses (#295, 2026-12-26).
+  any kind, a `$` or a redirection. The quotes and escapes are first taken
+  away as the shell does, so a quoted or escaped sign is text and no mark;
+  a quoted text that holds quotes of its own is read once more without
+  them, for an outer command that runs it again. A guarded verb whose word
+  before it is such a mark, or follows one, gets a reading as git, with its
+  arguments split at the marks and a `$` kept on the word after it. A
+  redirection with its target is one mark but no word, and a mark is never
+  its target: the hook looks past it for the word before the verb, and a
+  literal git, or a name with a wildcard, found there counts. After a
+  literal git, a word at the verb's place that holds a mark is tried as
+  each guarded verb, past an option value written in brackets or backticks.
+  These readings are added to the others, as the decision above says. They
+  were narrowed after the counts of real calls on PR #529, so that the
+  ordinary commands those counts found pass: a global option's value that
+  holds a variable and no bracket is one word, a written-out `-C` folder is
+  kept, and such an option is git's only right after git or another of its
+  options; a verb right after an opening bracket or backtick, and a word
+  right after a plain opening bracket, are command names; a plain word that
+  closing brackets end is not tried as each verb; a curly bracket that
+  stands alone where a command starts is a block, as a round one is, and
+  one that touches a word, follows a dollar sign or stands among a
+  command's arguments stays odd syntax; separators end the search and the
+  arguments; a plain bracket ends the arguments where it closes, a
+  substitution does not; and a full stop that touches the end of a
+  substitution of plain words is passed over when no redirection stands
+  between it and the verb, since the other readings parse that case. Where
+  the command is split into its commands, a case pattern's closing
+  bracket, a comment or an expansion in braces inside a substitution does
+  not end the substitution. Ben chose this smaller way over a list of all
+  syntax that the reader parses (#295, 2026-12-26).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
-  marks; a git name kept in a variable and run in a later call. A git
-  option of the form `--word` or `--word=value` right after git no longer
-  hides the verb; it is read so only there, never after a later word that
-  ends in git. Every two-dash global option of git's own is known by name
-  after a word before git too. A redirection sign after an odd number of
-  backslashes is a plain word in Bash, so the `&` or `|` beside it still
-  ends the command; since PowerShell has no backslash escape, the command
-  is also read with every such pair reduced.
+  marks; a git name and its verb both built at run time, such as both kept
+  in variables. A git option of the form `--word` or `--word=value` right
+  after git no longer hides the verb; it is read so only there, never after
+  a later word that ends in git. Every two-dash global option of git's own
+  is known by name after a word before git too. A redirection sign after an
+  odd number of backslashes, or after PowerShell's escape character, is a
+  plain word, so the `&` or `|` beside it still ends the command; since
+  PowerShell has no backslash escape, the command is also read with every
+  such pair after a backslash reduced.
   A git global option of one dash that the hook does not know still can
   (#200).
 - The cost: a line of prose in a here-document that names a guarded verb
   next to one of the marks can be refused, since the hook does not know
   that a here-document holds text. A placeholder in angle brackets in a
   sentence is not read as a mark before the word after it, so the commonest
-  such prose passes. The rest is written with a file tool.
+  such prose passes; right after another mark it is a real command form and
+  stays refused. The rest is written with a file tool.

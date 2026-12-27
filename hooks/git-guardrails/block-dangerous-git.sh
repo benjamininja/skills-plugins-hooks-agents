@@ -702,7 +702,7 @@ function emit(note, text,    key) {
   seen[key] = 1
   print note US text
 }
-function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
+function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r, t) {
   if (seg ~ /^[ \t]*$/) return
   split("", seen)
   seen[collapse(seg)] = 1
@@ -724,6 +724,10 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
     }
   }
   odd(seg, 0); odd(seg, 1)
+  # a quoted text that an outer command reads again as a command, with its
+  # own quotes
+  t = unquote(seg, 0)
+  if (index(t, SQ) || index(t, DQ)) odd(t, 1)
 }
 # Odd syntax next to a guarded verb (#295): a backtick, a bracket of any kind,
 # a dollar sign or a redirection, which the readings above may not resolve.
@@ -790,7 +794,7 @@ function optvals(s,    t, w, pre, n, P) {
   }
   return t s
 }
-function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q, pp, qq, dd, ok, cd, dl, P) {
+function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q, pp, qq, dd, ok, cd, dl, P, bq, j0) {
   if (seg !~ /[`(){}<>$\[\]]/) return
   s = unquote(seg, mask)
   gsub(/<<+/, "<", s)
@@ -816,7 +820,9 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
   s = " " s " "
   while (match(s, /[ \t]\{[ \t]/)) s = substr(s, 1, RSTART) "\013" substr(s, RSTART + 2)
   while (match(s, /[ \t]\}[ \t]/)) s = substr(s, 1, RSTART) "\014" substr(s, RSTART + 2)
-  gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>]+/, " \002 ", s)
+  # a redirection takes no mark as its target, so a substitution there keeps
+  # its opening mark
+  gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>\001-\016]+/, " \002 ", s)
   # \016 is a dollar sign: a mark, and kept on the word after it in the
   # arguments, so a name built at run time is never read as a plain one
   gsub(/\$/, " \016 ", s)
@@ -870,7 +876,7 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
       if (red && (norm(w) == "git" || w ~ /[*?]/)) { had = 1; break }
       # the folder of a -C is kept, so a push is judged by its branch
       if (j > 1 && index(VALOPT, " " X[j - 1] " ")) { if (X[j - 1] == "-C" && X[j] != "_") cd = " -C " X[j] cd; j--; continue }
-      for (r = j - 1; r >= 1 && X[r] == ""; r--) ;
+      for (r = j - 1; r >= 1 && (X[r] == "" || X[r] == "\002"); r--) ;
       if ((r >= 1 && (X[r] == "\001" || X[r] == "\006" || X[r] == "\010" || X[r] == "\016")) || (red && (norm(w) == "git" || w ~ /[*?]/))) had = 1
       break
     }
@@ -900,11 +906,13 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
       w = X[j]
       if (w == "") continue
       if (substr(w, 1, 1) != "-") break
-      if (index(VALOPT, " " w " ")) {
-        j++
-        # a value in brackets with spaces ends where its bracket ends
-        w = X[j]; o = gsub(/[({]/, "&", w); c = gsub(/[)}]/, "&", w)
-        while (o > c && j < cnt) { j++; w = X[j]; o += gsub(/[({]/, "&", w); c += gsub(/[)}]/, "&", w) }
+      if (index(VALOPT, " " w " ") || w ~ /^-[^=]*=/) {
+        if (index(VALOPT, " " w " ")) j++
+        # a value in brackets or backticks with spaces ends where they end;
+        # one that never closes stays one word
+        w = X[j]; o = gsub(/[({]/, "&", w); c = gsub(/[)}]/, "&", w); bq = gsub(/`/, "&", w); j0 = j
+        while ((o > c || bq % 2) && j < cnt) { j++; w = X[j]; o += gsub(/[({]/, "&", w); c += gsub(/[)}]/, "&", w); bq += gsub(/`/, "&", w) }
+        if (o > c || bq % 2) j = j0
       }
     }
     if (j > cnt || X[j] !~ /[`(){}$\[\]]/) continue
@@ -917,17 +925,31 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
     for (r = 1; r <= t; r++) emit(ODD, "git " Y[r] rest)
   }
 }
-function toplevel(s,    i, c, q, depth, bt, start, L2) {
-  nt = 0; q = ""; depth = 0; bt = 0; start = 1; L2 = length(s)
+# Inside brackets or backticks, the closing bracket of a case pattern closes
+# nothing, a comment runs to the end, and an expansion in braces is one
+# bracket too, so a separator there never cuts the command.
+function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS) {
+  nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS)
   for (i = 1; i <= L2; i++) {
     c = substr(s, i, 1)
+    if (cm) continue
     if (q != "") { if (c == q) q = ""; else if (q == DQ && c == BS) i++; continue }
     if (c == BS) { i++; continue }
     if (c == SQ || c == DQ) { q = c; continue }
     if (c == BT) { bt = !bt; continue }
-    if (c == "(") { depth++; continue }
-    if (c == ")") { if (depth > 0) depth--; continue }
-    if (depth || bt) continue
+    if (c == "$" && substr(s, i + 1, 1) == "{") { br++; i++; continue }
+    if (c == "}" && br) { br--; continue }
+    if (depth || bt) {
+      p = (i == 1) ? " " : substr(s, i - 1, 1)
+      if (index(" \t;&|(", p)) {
+        if (c == "#") { cm = 1; continue }
+        if (substr(s, i, 4) == "case" && index(" \t", substr(s, i + 4, 1))) CS[depth]++
+        else if (substr(s, i, 4) == "esac" && index(" \t;&|)", substr(s, i + 4, 1)) && CS[depth] > 0) CS[depth]--
+      }
+    }
+    if (c == "(") { depth++; CS[depth] = 0; continue }
+    if (c == ")") { if (CS[depth] > 0) continue; if (depth > 0) depth--; continue }
+    if (depth || bt || br) continue
     if (c == ";" || c == "&" || c == "|") {
       T[++nt] = substr(s, start, i - start)
       if ((c == "&" || c == "|") && substr(s, i + 1, 1) == c) i++

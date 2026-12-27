@@ -2377,6 +2377,13 @@ REVIEW_OTHER_REFUSED = [
     "git clean ${x:+;} -fdx",
     "git reset $(echo HEAD # )\n) --hard",
     "( $G </dev/null clean < $(echo x) -fdx )",
+    # the builder's security review of the answer round: a value whose bracket
+    # never closes stays one word, and the look-back passes a redirection
+    "git -c a.b={ $V --hard",
+    "git -c a.b=${X:-{} $V --hard",
+    "git --git-dir=x{ $V --hard",
+    "$(echo git -c) 2>/dev/null a.b=c reset --hard",
+    "$(echo git -C) 2>/dev/null . checkout .",
 ]
 
 
