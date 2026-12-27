@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 14:15 UTC, by session
+2026-12-27, 14:17 UTC, by session
 ea7afe0d-a62b-455f-8dba-639ab3100219, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). **At work,** not prepared: reset by the planner at
 about 14:03 UTC. Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `3ff1f60` (PR #542, the docs lane's), and its test run is green. No background run of this
+`origin/main` and both checkouts are at `83dfc38` (PR #543); its test run was still going at 14:17 UTC. No background run of this
 manager is going on.
 
 ### Next
@@ -29,14 +29,11 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **The planner's two PRs, on Ben's answer in the queue:** the state PR #543 at `142ff68` (Green, pull/543
-   issuecomment-8122187008) and https://github.com/benjamininja/dotclaude/pull/29 at `5017ed0`. On his yes: read `main` and
-   Green again, merge, pull the two checkouts and Ben's `.claude` folder, record it on both PRs, take the entry out, tell the
-   planner. If a head has moved, ask again. The worktree of the dotclaude branch is the planner's to remove.
-   **PR #544,** the planner's rule text (the soft end of day, #427), at `2ae472f`: reviewed, no blocking finding (pull/544
-   issuecomment-8122362983). Once CI is green there: the re-proof comment, then its own Decision in the queue, "Merge the softer
-   end of day into the rules (PR 544)". Ben should have it before he ends the day. Before the pull: the notice to the other
-   managers and the planners, since `session-rules` changes. It takes plugin version 0.9.37; if it merges first, PR #539 takes 0.9.38.
+1. **PR #544,** the planner's rule text (the soft end of day, #427), Green at `2ae472f` (pull/544 issuecomment-8122413311; the
+   review with seven advisories is issuecomment-8122362983): on Ben's answer in the queue. On his yes: `main` and Green again,
+   one line to the two other managers, the merge, then the notice to the other managers and the planners before the pull, since
+   `session-rules` changes, and both heads after it. Ben should have it before he ends the day. It takes plugin version 0.9.37,
+   so PR #539 takes 0.9.38 when this one merges first: tell its builder.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
@@ -53,7 +50,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: one Decision in the queue, "Merge the Tools planner's two PRs: its state file and one sentence in the preferences",
+- On Ben: one Decision in the queue, "Merge the softer end of day into the rules (PR 544)",
   `Session:` ea7afe0d-a62b-455f-8dba-639ab3100219. The token Action of #191 was ticked and is out; its test (line 3 of the try) is the planner's.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
@@ -113,6 +110,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's word for #543 and dotclaude's PR 29, by button in the pane (pull/543 issuecomment-8122409413); merged as
+  `83dfc38` and `337ba57`, all three checkouts pulled. The worktree of the dotclaude branch is the planner's to remove.
 - 2026-12-27: Ben's word for #538, by button here (pull/538 issuecomment-8121972860); merged as `a23d996`, closed out.
 - 2026-12-27: Ben's word for #535, by button in the pane (pull/535 issuecomment-8121318449); merged as `bb80381`, closed out.
 - 2026-12-27: Ben's word for #536, by button here (pull/536 issuecomment-8121305216); merged as `cd723f3`, closed out.
