@@ -41,7 +41,7 @@ runs on that one role file. The owner-queue lane ends with its parent, #407.
 |---|---|---|---|---|
 | general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | `lane:general` |
 | owner-queue | tools-owner-queue-manager | `plugins/owner-queue/` and its tests | `state/tools-owner-queue-manager`, `MANAGER-owner-queue.md` | `lane:owner-queue` |
-| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, the upkeep of milestones, labels and board 4, and the skills catalog: `skills/`, `vendor-cache/`, `vendor-skills.json`, `manifest.json`, `CATALOG.md`, `tools/update_vendor_skills.py`, `tools/build_catalog.py` and their tests | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
+| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs, the upkeep of milestones, labels and board 4, and the skills catalog: `skills/`, `vendor-cache/`, `vendor-skills.json`, `manifest.json`, `CATALOG.md`, `tools/update_vendor_skills.py`, `tools/build_catalog.py`, their tests and `.github/workflows/vendor-check.yml` | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
 
 **Preparing is shared, building goes by lane** (the owner, 2026-12-27, #401). At
 the planner's ask a manager drafts any lane's ticket, as a comment that starts
