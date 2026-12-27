@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 14:52 UTC, by session
+2026-12-27, 14:59 UTC, by session
 e5450f7d-89dc-499f-a334-7a874bb7e852, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). At work, not prepared; Ben cleared it at about 14:40 UTC.
 Compacts since the last clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** after that clear; it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `7d791e8` (PR #539); its test run was still going at 14:51 UTC. Ben's `.claude` folder is at `337ba57`.
+`origin/main` and both checkouts are at `f9bda4e` (PR #546); its test run was still going at 14:55 UTC. Ben's `.claude` folder is at `337ba57`.
 Peers were told of this start and of the pull. Budget of this block: 300 lines / 18,000 bytes.
 
 ### Next
@@ -29,25 +29,23 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **`main`'s run at `7d791e8`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
-   **PR #546 is the docs manager's,** on Ben's button in its chat (its report: pull/546 issuecomment-8122878629). When that manager
-   says it has merged: the closeout pull, with the notice before it, since it changes `PROJECT-RULES.md`.
+1. **`main`'s run at `f9bda4e`:** read it first: green, or a revert and an Action. No merge by any manager before it is green.
+   PR #546 is merged by the docs manager and pulled; its branch on origin goes at the next sweep, once that manager has removed the worktree.
 2. **PR #529** (#295, high): the second count at `7b53129` was 22 and one ordinary command (pull/529 issuecomment-8121844823), so the
    builder has it for a third round. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    third count; then two review passes with no input in any comment, the hook tests by the manager (not while the planner times
    the hook), the re-proof, and Ben's word. The reviewers' packet points to `reviewer-note.md` in the builder's `builder-state`
    folder, section P beside it.
-3. **Three dispatches wait for one thing, the card in Ready,** which is the planner's; it was asked by message at 14:50 UTC. The rest
-   of the start check passed and the three dry runs were clean at `7d791e8`. No dispatch line is posted yet; it goes on the ticket at
-   the dispatch, with the card to In Progress. All with `-Ticket <n>`, which is live since PR #539:
-   - **#201** (medium, `-Profile research -NoSetup`), name t201-credentials-research. Ben's go: issues/201 issuecomment-8122703522.
-     His two files are made and read. It touches no file.
-   - **#209** (low), name t209-retire-prepend, the same go; its plugin version is 0.9.39.
-   - **#540** (low), name t540-real-counters, under the trial of #300, without Ben's word: add it to the trial's list below.
+3. **#209 and #540** (both low, one review pass each): when a builder reports green, the review at effort low, the re-proof, then the
+   merge. #209 keeps Ben's word (`plugins/`), and at its re-proof `git grep -n prepend_state` finds nothing outside `.claude/memory/`.
+   #540 changes `tests/` only, so it merges on Green alone. After #209 comes #358, which waits for its merge (issues/201
+   issuecomment-8123145408).
+4. **#201** (medium, research): it ends in a comment on the ticket, no PR. When its builder reports: stop it, close out the worktree, and
+   set `waits:planner` on the ticket, since the planner reads the comment against it and rules.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. This manager drafts none now. The catalog tickets #51, #52, #55, #57 and #176 go to the
-docs lane with PR #546; until it merges nobody dispatches them (issues/401 issuecomment-8122655671). **Ben's order of the
+docs lane since PR #546 merged (issues/401 issuecomment-8122655671). **Ben's order of the
 milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest (issues/401
 issuecomment-8122889755).
 
@@ -55,10 +53,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing but a tick. Both steps of the Action "Let a research builder read three documentation sites (for #201)" are done;
-  the entry (`Session:` e5450f7d-89dc-499f-a334-7a874bb7e852) leaves the queue at the next state-back once it is ticked.
-- On the planner: the three cards (Next 3); F8 of PR #539's review and the settings files its check does not read, for step 5 of #191;
-  the `SKILL.md` part of F11, for step 4. All sent by message on 2026-12-27.
+- On Ben: nothing; the queue is empty.
+- On the planner: the points for steps 4 and 5 of #191, on its ticket (issues/191 issuecomment-8123092771).
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
   in the pane (issues/185 issuecomment-8120958554). Until then the open chats run the older mod, which by its entry leaves out
   a project whose line has a name.
@@ -68,11 +64,16 @@ issuecomment-8122889755).
 - **t295-odd-syntax,** #295, session d7dca859-99b7-4d21-abbc-5c4ea5a963d1: high, a fresh builder of 2026-12-27 on Ben's go
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
 
+- **t201-credentials-research,** #201, session ea835499-f55f-4491-8a09-92cf57584912: medium, profile research, from `f9bda4e`
+  (issues/201 issuecomment-8123188900).
+- **t209-retire-prepend,** #209, session 2de60953-eb14-438e-962b-4dca3c5ec02b: low, from `f9bda4e` (issues/209 issuecomment-8123188898).
+- **t540-real-counters,** #540, session c0c03acf-b785-471c-ace9-261395074c9e: low, from `f9bda4e` (issues/540 issuecomment-8123188899).
+
 No reviewer is running. The last sweep was after PR #539: none loose here, two merged branches on origin deleted (#526's and #347's).
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53 and #54, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53 and #54, all merged, and #540, running. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
