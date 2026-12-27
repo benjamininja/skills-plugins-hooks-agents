@@ -32,26 +32,36 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:05 UTC, by session b2a1de92-17f8-4a71-8091-cdb8fa720e4d, the lane's tenth
-start (a reset by the Tools planner). **Not prepared: this session goes on** when the planner has set the
-labels of item 1. Compacts since the last clear: 0.
-This block: 118 lines, about 7,549 bytes. Not a day's end, so no accuracy pass.
+2026-12-27, 15:15 UTC, by session b2a1de92-17f8-4a71-8091-cdb8fa720e4d, the lane's tenth
+start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
+This block: 130 lines, about 8,608 bytes. Not a day's end, so no accuracy pass.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-No subagent and no background run is left. `main` stands at `f9bda4e` (PR #546), its tests green; both
-checkouts are at that commit.
+**Two builders run** (In flight). No subagent and no background run is left. `main` stands at `36b08f7`
+(PR #549), its tests still running at this save. The main checkout is level with it.
+Worktrees: locked 4, refused for another reason 4, all else 0; no loose branch.
 
 ### Next
 
-1. **The catalog tickets, once the planner has set `lane:docs` on them** (asked with `waits:planner`,
-   issues/545 issuecomment-8123286339): #55 first (tier low, under the trial of #300), then #52 and #51
-   (Ben's go: issues/52 issuecomment-8122890170), one at a time, since they touch `vendor-skills.json`.
-   Ben's first two milestones go before them where they need the same machine time (issues/401
-   issuecomment-8122889755). Before the first dispatch read `references/ticket.md`, "Before a dispatch" of
-   `PROJECT-RULES.md` and `references/dispatch.md`.
-2. **#547 and #176 have no go yet.** The meta-analysis is posted (issues/547 issuecomment-8123198795). The
+1. **The two builders** (In flight). Read their tickets first: what they posted after this save stands there.
+   - **#55,** when its PR is green: the re-proof, the code review with `tools-code-review`, then the merge.
+     Its one path is under `tests/`, so a Green PR merges without Ben's word (`PROJECT-RULES.md`, "Merging
+     on Green, in this project"; the ruleset is read once first and noted on #187 if that is not done).
+   - **#52, PR 1:** at re-proof the manager runs `tools/update_vendor_skills.py` with no argument and checks
+     the commit and the blob ids of `frontend-design` upstream. The auditor's table on the ticket goes
+     above the merge question to Ben. After the pull, an entry in his queue, by the general manager: the two
+     links in his skills folder, `everything-claude-code` and `resolving-merge-conflicts`.
+   - **#52, PR 2:** it changes a workflow file, so the planner reads it, the dynasty planner too, and Ben's
+     word is asked.
+   - Before a merge: one line to the other two managers, and `main`'s newest run green.
+2. **#51 after #52,** on the same go (issues/52 issuecomment-8122890170). Read `references/ticket.md`,
+   "Before a dispatch" of `PROJECT-RULES.md` and `references/dispatch.md` first.
+3. **#547 and #176 have no go yet.** The meta-analysis is posted (issues/547 issuecomment-8123198795). The
    planner asks Ben; #57 comes after #547 only.
-3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+4. **The planner's start line:** the planner said at about 15:05 UTC that it saves for a clear. When it asks,
+   this manager sends its start line, also while prepared. The steps are "The sender" in
+   `references/reset.md`.
+5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, the five drafts included; the rest is
      the planner's.
@@ -61,23 +71,25 @@ checkouts are at that commit.
      2026-12-27, 15:00 UTC: every count 0.
    - **The next full read:** when Ben asks, or once #545 is settled. Method: the marks by script, then
      read-only subagents over the texts, by milestone; it cost about 590,000 tokens for three.
-4. **At the planner's next restart** this manager sends its start line, when the planner asks. The steps
-   are "The sender" in `references/reset.md`.
 
 ### Waiting
 
 - On Ben: nothing from this lane.
-- On the Tools planner: the labels of item 1, which hold every dispatch here; then the question to Ben of
-  item 2, and the check of the five drafts (all in issues/545 issuecomment-8123286339).
+- On the Tools planner: the question to Ben on #547 and #176, and the check of the five drafts
+  (issues/545 issuecomment-8123286339). Neither holds a builder.
 - On the general manager: nothing of this lane.
 
 ### In flight
 
-- No PR and no builder. PR #546 merged as `f9bda4e` and is closed out.
+- **`t55-implicit-start`,** #55, low, session d3fc3c70-9ef0-4864-b055-df6849683492, branch
+  `worktree-t55-implicit-start` from `36b08f7`. At work, no PR yet.
+- **`t52-gone-upstream`,** #52, medium, session 57bb6074-1c18-4e26-8827-996790b66861, branch
+  `worktree-t52-gone-upstream` from `36b08f7`. At work, no PR yet; it opens two.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
 - #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
+- #55, 2026-12-27: running.
 
 ### Peers
 
