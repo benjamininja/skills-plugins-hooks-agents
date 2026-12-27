@@ -34,10 +34,11 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 17:16 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
+2026-12-27, 17:17 UTC, by session 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059, named
 **tools-owner-queue-manager**. Not prepared: it is at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, after the last clear.
-**Checked at this save:** PR #568 is merged, #563 is closed, `main` is at `50e374d`.
+**Checked at this save:** #563 is closed out, its worktree and branch are gone; `main` and both
+checkouts are at `50e374d`, whose Windows tests still ran.
 Not checked: the live checks under "Reads and checks due".
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
@@ -45,12 +46,11 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 The order is #407's body. All of it is merged.
 
-1. **The closeout of #563** (PR #568, merged as `50e374d`): read `main`'s run on that commit; once
-   the general manager has reported its pulls, stop `t563-planner-restart` (e070b418), run
-   `closeout.py`, dry run then `--apply`, then `claude rm`.
-2. **Then tell the planner that the lane is empty** (`lanes.md`, "Folding a lane back"): it asks
-   Ben whether the lane ends, and #407 closes with it. **#262** is closed: its half in the mod is
-   built only if the count on #405 (2027-01-04) asks for it.
+1. **Read `main`'s run on `50e374d`** (PR #568, the last merge of this lane). Red: a revert PR and
+   an Action for Ben.
+2. **When it is green, tell the planner that the lane is empty** (`lanes.md`, "Folding a lane
+   back"): it asks Ben whether the lane ends, and #407 closes with it. **#262** is closed: its
+   half in the mod is built only if the count on #405 (2027-01-04) asks for it.
 3. **The live check of #555,** after Ben has opened the app again (issues/555, the last comment): a
    throwaway chat gets a note, then a start line of a state branch no role uses. The result goes
    on the ticket. The live check of #563 is the planner's, on #426 (issues/563
@@ -63,13 +63,11 @@ The order is #407's body. All of it is merged.
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
   work, and after every role session has answered. Ben was told to wait for that word. No entry
   of this session is in the queue.
-- On the general manager: the pulls of both tools checkouts to `50e374d`.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- **`t563-planner-restart`**, #563, tier medium, session e070b418-898f-4895-b738-f0302de04ab6: its
-  work is merged and it is idle, not closed out yet. No open PR in this lane.
+- Nothing: no builder and no open PR in this lane.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
