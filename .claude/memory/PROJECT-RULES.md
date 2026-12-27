@@ -278,7 +278,7 @@ the owner's word; a root file such as `vendor-skills.json` or `manifest.json`
 is one. One path inside the list keeps the owner's word too:
 `tools/reproof.py`, the script that reads Green (the owner's button of
 2026-11-29, #353). The manager reads the ruleset once before its first merge
-on Green and records on #187 that the three names are there.
+on Green and records on #187 that the three names are there. `re-proof` covers no path.
 
 **Before each merge** the manager reads `main`'s last finished run. A red run
 stops every merge but the fix or the revert, and the owner and the planner

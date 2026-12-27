@@ -727,9 +727,10 @@ the ticket too: it only reads.
    required checks of the main branch, with its source left at any. GitHub
    then refuses a builder's login a merge until a manager has set that mark
    (`session-rules`, `references/merge.md`, "The mark `re-proof`"). First
-   check that no workflow a builder's branch can run may write a commit
-   status, that auto-merge is off, and that every manager of the project has
-   started since that text went live.
+   check that no workflow has a job or a check named `re-proof`,
+   `statuses: write`, `checks: write` or `write-all`, that the repository's
+   default workflow permission is read, that auto-merge is off, and that
+   every manager of the project has started since that text went live.
 
 `tests/test_app_token.py` runs the script against a fake store and a fake
 GitHub, with a test key made in memory. Not proven by any test: the Windows

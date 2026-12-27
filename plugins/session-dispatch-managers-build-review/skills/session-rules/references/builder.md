@@ -67,10 +67,11 @@ works (tools #191).
 - **HTTP 403, `Resource not accessible by integration`,** is a denied call
   (`SKILL.md`, "A denied call").
 - **A workflow file** (`.github/workflows/`) can't be pushed with that login.
-  The builder commits the change, does not push, and tells its manager, which
-  reads the commit and pushes the branch. Later pushes that leave the file
-  alone are the builder's again. Any push that GitHub refuses because of a
-  workflow file goes the same way.
+  The builder commits the change, does not push, tells its manager the commit
+  and ends its turn. The manager reads it and pushes it. Later pushes that
+  leave the file alone are the builder's again. A push that GitHub refuses
+  because of a workflow file goes the same way: it is the one refused call
+  that another session makes, and only after it has read the change.
 
 ## Command forms a builder's mode lets through
 

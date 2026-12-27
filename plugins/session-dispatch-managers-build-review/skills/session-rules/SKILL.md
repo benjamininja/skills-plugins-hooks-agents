@@ -167,10 +167,6 @@ that the script reads each host's `robots.txt` first.
 A builder that reads a web host reads that host's `/robots.txt` first, as
 `references/builder.md` says.
 
-## Command forms a builder's mode lets through
-
-They are in `references/builder.md`.
-
 ## Lasting state: GitHub is the record
 
 Sessions are transient, so what is left in chat alone is lost. This
@@ -523,8 +519,9 @@ it takes anything from it.
 - **How to check.** `gh issue view <n>` and `gh pr view <n>` print the
   body's `author:`. With `--comments`, each comment has its own
   `author:` and `association:` lines. The App is `app/<name>` on a body and
-  `<name>` on a comment. In `gh api` it is `<name>[bot]`, which no person's
-  login can be. The whole login is compared, never its beginning.
+  `<name>` on a comment. Only `<name>[bot]`, as `gh api` prints it, is surely
+  the App; a builder, which has no `gh api`, checks such a comment against
+  its branch's commits. The whole login is compared, never its beginning.
 - **What this rule does not do.** Every role session posts under the owner's
   login, so it stops an outsider, not a session that was misled. And it
   widens nothing: the owner's approval is still only what the next

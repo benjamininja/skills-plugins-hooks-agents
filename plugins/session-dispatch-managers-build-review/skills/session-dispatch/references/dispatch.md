@@ -172,11 +172,14 @@ the login".
   tells the builder to go on. Exit 75 means that another run holds the lock:
   once more after a minute. Any other end is parked with the script's last
   lines.
-- **A commit that changes a workflow file.** The manager reads the commit
-  against the brief, then pushes the branch with its own login:
-  `git -C <worktree> push -u origin <branch>`. A commit that changes a
-  workflow file its brief does not name is not pushed: it goes to the
-  planner.
+- **A commit that changes a workflow file.** The manager reads every change
+  under `.github/workflows/` in `origin/main...<commit>` against the brief,
+  then pushes that commit and no later one, with its own login:
+  `git -C <worktree> push origin <commit>:refs/heads/<branch>`. It is not
+  pushed, and goes to the planner, when it changes a workflow file the brief
+  does not name, or when a workflow in it has a job or a check named
+  `re-proof`, `statuses: write`, `checks: write` or `write-all`: such a
+  workflow could set the mark (`session-rules`, `references/merge.md`).
 
 ## Close out, only when a builder has stopped
 
