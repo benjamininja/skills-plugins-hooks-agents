@@ -32,33 +32,30 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:46 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
-start. **At work, not prepared.** Compacts since the last clear: 0. A push between preps, no accuracy pass.
+2026-12-27, 16:18 UTC, by session 9a505cbc-a522-4f7c-a108-585eeafc5739, the lane's eleventh
+start. **Prepared,** at the 300K alarm. Compacts since the last clear: 0.
+This block: 128 lines, about 8,562 bytes. Not a day's end, so no accuracy pass.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-**One builder runs** (In flight). `main` stands at `a8bd7f5` (PR #558), its tests running at this save; the
-owner-queue lane's merge, so a pull is the general manager's. One merge at a time.
-Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: open PR 1, all else 0.
+**No builder runs,** and no subagent or background run is left. `main` stands at `3176f99` (PR #556), its
+tests running at this save. The main checkout and the live clone stand at `e2a073e`, one merge behind.
+Worktrees: locked 3, refused for another reason 4, all else 0; no loose branch.
 
 ### Next
 
-1. **#52** (In flight). Read the two PRs first: what was posted after this save stands there.
-   - **PR #554, the entries:** merged as `a87f015` on Ben's word (pull/554 issuecomment-8123977039).
-   - **Ben's link step** is done and checked (issues/52 issuecomment-8124166818).
-   - **PR #556, the weekly report:** green and `CLEAN` at `a8fe2ab`, the review round over
-     (issuecomment-8123799445), the Tools planner's read "no breach" (issuecomment-8123938176). Left: the
-     dynasty planner's read, then the re-proof and Ben's word. At the merge its body gets `Closes #52`.
-   - **Then** the closeout of the builder with `--branch t52-weekly-report`.
-   - Before a merge: one line to the other two managers, and `main`'s newest run green.
-2. **After #52, in this order** (issues/545 issuecomment-8123734860): **#51** (Ben's go: issues/52
-   issuecomment-8122890170), **#432** (low, under the trial of #300), **#547** (new body, Ben's go for all 18),
-   **#57**, **#176** (Ben keeps the full audit). Each changes `vendor-skills.json`, so one at a time. Read
-   `references/ticket.md`, "Before a dispatch" of `PROJECT-RULES.md` and `references/dispatch.md` first.
-3. **After #51 and #432** the links change again: `tools/relink_live.ps1 -Apply -Prune`, by Ben's hand, one
-   run for both if they merge close together (#432, "For the manager").
-4. **The planner's start line:** the planner said at about 15:05 UTC that it saves for a clear. When it asks,
-   this manager sends its start line, also while prepared. The steps are "The sender" in
-   `references/reset.md`.
+1. **#51, the rename** (medium), on Ben's go (issues/52 issuecomment-8122890170); nothing blocks it since #52
+   closed. Before the dispatch: `main` green at its newest commit, and the closeout pull for PR #556 done by the
+   general manager (asked in issues/52 issuecomment-8124793088; it was prepared at 300K too). Read
+   `references/ticket.md`, `references/lanes.md`, "Before a dispatch" of `PROJECT-RULES.md` and
+   `references/dispatch.md` first. New since PR #560: the dispatch takes `-Ticket <n>`.
+2. **Then, in this order** (issues/545 issuecomment-8123734860): **#432** (low, under the trial of #300),
+   **#547** (new body, Ben's go for all 18), **#57**, **#176** (Ben keeps the full audit). Each changes
+   `vendor-skills.json`, so one at a time.
+3. **After #51 and #432** the links in Ben's skills folder change: `tools/relink_live.ps1 -Apply -Prune`, by his
+   hand, one run for both if they merge close together (#432, "For the manager"). The entry of #52 is the
+   model: a dry run first, and the line he should see at the end.
+4. **The planner's start line:** when the Tools planner restarts itself it asks for it, also while this
+   manager is prepared. The steps are "The sender" in `references/reset.md`.
 5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
@@ -67,21 +64,18 @@ Worktrees: locked 4, refused for another reason 4, all else 0; loose branches: o
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
      2026-12-27, 15:16 UTC: one mark, #201 of the general lane, in In Progress with `waits:planner`.
-   - **The next full read:** when Ben asks, or once #545 is settled. Method: the marks by script, then
-     read-only subagents over the texts, by milestone; it cost about 590,000 tokens for three.
+   - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
+     texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: nothing yet. The merge question for PR #556 comes next.
-- On the dynasty planner: the read of PR #556, asked on its ticket (dynasty issues/884
-  issuecomment-8123819620, `waits:planner` there), since it waits for its reset. It holds only that merge.
-- On the general manager: taking the ticked entry on the two links out of the queue. It holds nothing.
+- On Ben: nothing from this lane.
+- On the general manager: the closeout pull for PR #556, which #51 waits for.
+- On the planners: nothing.
 
 ### In flight
 
-- **`t52-gone-upstream`,** #52, medium, session 57bb6074-1c18-4e26-8827-996790b66861, branches
-  `worktree-t52-gone-upstream` (PR #554) and `t52-weekly-report` (PR #556), from `36b08f7`. At closeout the
-  second branch is named with `--branch`.
+- Nothing. No builder and no open PR of this lane.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -103,6 +97,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
+- 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open and
+  list `writing-great-skills` as removed upstream, unless #51 has merged by then. Record it on #43.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
@@ -155,6 +151,10 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-27, Ben by button here: "Both, PR 546 first" (issues/545 issuecomment-8122884460), and "Merge" for
   PR #546 at `16a18d4` (pull/546 issuecomment-8123164033).
 - 2026-12-27, Ben by button here: "Merge now" for PR #554 at `316c155` (pull/554 issuecomment-8123977039).
+- 2026-12-27, Ben by button here: "Merge now" for PR #556 at `a8fe2ab`, which closed #52
+  (pull/556 issuecomment-8124792372).
+- 2026-12-27, Ben by button in the planner's chat, by its report: "All 18, full audit" for #547 and #176
+  (issues/545 issuecomment-8123734860).
 
 ## Reference
 
@@ -183,3 +183,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - Skill use is counted from the transcripts by the `Skill` call's id, and a typed command by its timestamp:
   without that, copies made it 24 where 5 was right. Pool of four processes, 9 seconds.
 - `tools/update_vendor_skills.py` has no mark for a skipped update: it stays in the weekly report (#43).
+- A reviewer started while this session stands in its state worktree is refused `git -C` on another worktree:
+  leave with `ExitWorktree` (keep) first. For a PR whose builder's worktree has moved on, the packet says to
+  read the tree by commit.
+- The vendor check on a PR's tree: `git archive <head>` into a scratch folder, then that copy's
+  `tools/update_vendor_skills.py` with no argument, by the main checkout's interpreter.
