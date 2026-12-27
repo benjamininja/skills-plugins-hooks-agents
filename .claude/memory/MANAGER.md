@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 12:23 UTC, by session
+2026-12-27, 12:48 UTC, by session
 e385360f-4506-4d2e-946c-9ed3b26f87c9, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps). Reset by the planner on the morning of
 2026-12-27; at work, not prepared. Compacts since the last clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-26;** it carries over
 a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e534323` (PR #522), and its test run is green. No background run is going on.
+`origin/main` and both checkouts are at `e35ed8a` (PR #530). Its test run is watched in the background; the result is not in yet.
 
 ### Next
 
@@ -29,9 +29,8 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #530** (#477, low): Green at `37bd8a8`, reviewed and re-proved (pull/530 issuecomment-8120380601). Ben's merge word is
-   asked in the queue. On his yes: read Green and `main` again, tell the other managers and both planners (a hook changes),
-   merge, pull both checkouts, close out t477-catalog-health; then the planner counts one day's cut starts.
+1. **After the merge of #530:** when `main`'s run at `e35ed8a` is green, send the new heads to the other managers and the planner,
+   who hold their merges until then. Red: a revert PR and an Action.
 2. **PR #529** (#295, high): the planner's count at `9963834` was 74, goal fewer than 20 (pull/529 issuecomment-8120512968). A
    fresh builder narrows the reader. **No input goes on GitHub.** When it reports green: set `waits:planner` on the PR for the
    second count; then two review passes with no input in any comment, the hook tests by the manager, the re-proof, and Ben's
@@ -44,9 +43,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 ### Waiting
 
-- On Ben: the Decision on #526's go, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9. The one on PR #530 holds
-  his answer of 2026-12-27, 06:44 local, option (a), merge at `37bd8a8`; the pane has not said it in this chat yet.
-- On the owner-queue manager: #185's entry holds Ben's answer (a). It leaves the queue when that manager has recorded the line.
+- On Ben: the Decision on #526's go, this manager's own, `Session:` e385360f-4506-4d2e-946c-9ed3b26f87c9.
 - **The one-day trial of #426** (Ben's yes: issues/426 issuecomment-8120576168). When the planner sends "prepared, clearing myself
   (trial of #426)", this manager does steps 4 to 6 of issues/426 issuecomment-8100152903. Nothing to do before that line.
 - On the owner-queue manager: nothing; t185-queue-names is its builder.
@@ -57,14 +54,12 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
   (issues/295 issuecomment-8099681326), same worktree and branch `worktree-t295-odd-syntax`, from `9963834`.
 - **t53-ask-matt,** #53, session 0411cd25-6bdd-4223-a3fc-86dba9f25f4d: low, dispatched 2026-12-27 from `e534323` under the
   trial (issues/53 issuecomment-8120569508).
-- **t477-catalog-health,** #477, session 02dc94f3-648c-4dd8-b784-19882679c37b: low, dispatched 2026-12-27 from
-  `e534323` under the trial (issues/477 issuecomment-8120189027), idle: PR #530.
 
-No reviewer is running. The last sweep was after PR #521: none loose.
+No reviewer is running. The last sweep was after PR #530: none loose.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447 and #518, all merged, and #477 and #53, open. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518 and #477, all merged, and #53, open. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -106,6 +101,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's word for #530, by button in the pane (pull/530 issuecomment-8120655642); merged as `e35ed8a`, closed out.
 - 2026-12-27: #487 is closed on Ben's button in the docs manager's chat (issues/487 issuecomment-8120193513, that manager's report).
 - 2026-12-26: Ben's soft end of day (issues/427 issuecomment-8100272320).
 - 2026-12-26: Ben's word for #520, #524 and #521, "Merge all three", by button here (pull/521
