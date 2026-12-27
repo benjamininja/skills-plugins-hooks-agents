@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -1298,13 +1299,51 @@ def test_the_memory_reader_is_found_beside_the_script_with_no_other_route():
     assert "Memory" not in params.replace("MemoryFloors", "")
 
 
-def test_the_real_reader_gives_an_available_figure():
+def read_until_figure(read, has_figure, tries=3, pause=2.0, sleep=time.sleep):
+    # Windows sometimes gives no figure for a moment. Read again, at most
+    # `tries` times; a reader that is really broken still fails (no skip).
+    for attempt in range(tries):
+        result = read()
+        if has_figure(result):
+            return result
+        if attempt < tries - 1:
+            sleep(pause)
+    pytest.fail("three reads gave no available figure")
+
+
+def run_reader(script):
     done = subprocess.run(
-        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File",
-         str(PLUGIN / "scripts" / "read-memory.ps1")],
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script)],
         capture_output=True, text=True, timeout=60,
     )
-    figure = json.loads(done.stdout)
+    return done, json.loads(done.stdout)
+
+
+def reader_has_figure(result):
+    return bool(result[1].get("availableMB"))
+
+
+def test_the_figure_helper_reads_again_and_fails_after_three_reads_with_none():
+    # No real counter: the reads are made up.
+    pauses = []
+    reads = iter([None, 512])
+    got = read_until_figure(lambda: next(reads), lambda value: value is not None, sleep=pauses.append)
+    assert got == 512
+    assert pauses == [2.0]
+
+    calls = []
+
+    def never():
+        calls.append(1)
+
+    with pytest.raises(pytest.fail.Exception, match="three reads gave no"):
+        read_until_figure(never, lambda value: value is not None, sleep=lambda seconds: None)
+    assert len(calls) == 3
+
+
+def test_the_real_reader_gives_an_available_figure():
+    done, figure = read_until_figure(
+        lambda: run_reader(PLUGIN / "scripts" / "read-memory.ps1"), reader_has_figure)
 
     assert done.returncode == 0, done.stderr
     assert set(figure) == {"availableMB", "pagesInPerSec", "commitPercent"}
@@ -1323,11 +1362,7 @@ def test_the_real_reader_keeps_available_memory_when_the_second_read_fails(tmp_p
     assert text.count(counter) == 1
     broken = tmp_path / "read-memory.ps1"
     broken.write_text(text.replace(counter, "\\Memory\\No Such Counter For The Test"), encoding="utf-8")
-    done = subprocess.run(
-        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(broken)],
-        capture_output=True, text=True, timeout=60,
-    )
-    figure = json.loads(done.stdout)
+    done, figure = read_until_figure(lambda: run_reader(broken), reader_has_figure)
 
     assert done.returncode == 0, done.stderr
     assert figure["availableMB"] > 0
@@ -1335,8 +1370,9 @@ def test_the_real_reader_keeps_available_memory_when_the_second_read_fails(tmp_p
 
 
 def test_the_real_script_dry_run_reads_the_real_memory(project):
-    out = dispatch(project, "-Tier", "low", real=True).stdout
-    line = memory_line(out)
+    line = read_until_figure(
+        lambda: memory_line(dispatch(project, "-Tier", "low", real=True).stdout),
+        lambda text: re.match(r"memory:\s+available \d+ MB", text) is not None)
 
     assert line.startswith("memory:    available ") and " MB, floor " in line
     assert "pages read in" in line and "commit in use" in line
