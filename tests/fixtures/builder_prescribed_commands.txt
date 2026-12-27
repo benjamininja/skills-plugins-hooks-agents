@@ -12,6 +12,8 @@ git push -u origin worktree-x
 git push
 git fetch origin
 git merge origin/main
+git diff origin/main...HEAD
+git switch x
 git restore --source origin/main -- docs/x.md
 gh issue view 12
 gh issue view 12 --comments
