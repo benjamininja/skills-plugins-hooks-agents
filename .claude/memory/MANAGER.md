@@ -8,15 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 18:05 UTC, by session
-b815dbf7-55a1-45a3-98b5-91eb24489b2b, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:31 UTC by its
-planner's reset. **Prepared,** at the 300K alarm (300,304 tokens). Compacts since the clear: 0.
+2026-12-27, 18:15 UTC, by session
+a8cafc2e-6808-46e7-a76e-c9f9b3659157, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:06 UTC by its
+planner's reset. At work, not prepared. Compacts since the clear: 0.
 **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `7d24a6c` (PR #576); its test run is green. Ben's `.claude` folder is at
-`337ba57`. No background run and no reviewer is going on. Size of this block: 159 lines / about 12460 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run was still going at 18:12 UTC and is read before
+the next merge. Ben's `.claude` folder is at `337ba57`. No background run and no reviewer is going on.
 
 ### Next
 
@@ -30,13 +30,10 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #578,** the planner's text PR (`session-rules`, `PROJECT-RULES.md`, 0.9.44), at `594da20`: `CLEAN`, hygiene passed, its one
-   document review posted, no blocking finding (pull/578 issuecomment-8126902817). It carries `waits:planner` for F4, one half
-   sentence. When the planner has answered: read the change and the checks at the head it leaves, hygiene again if the head moved,
-   its tickets #482 and #574 once more, then Ben's word by button here. **The pull changes `session-rules`:** tell the other managers and both planners before it, and send
-   both heads after it. #574 stays open for the next three builders' review agents, whose transcripts their managers read.
-   Then the memory note on reading `main` is deleted. **A second small text PR** follows (0.9.45: what #233 left, F2 and F3 of PR
-   #570's review, and the findings of PR #578 that wait).
+1. **The second small text PR** (0.9.45) is the planner's to write: what #233 left, F2 and F3 of PR #570's review, and F1, F2, F3,
+   F5 and F6 of PR #578's (pull/578 issuecomment-8126933047). When it opens: one document review, the re-proof, Ben's word by
+   button here, and the notices before and after the pull. **#574** stays open for the next three builders' review agents: each
+   manager reads its own builders' transcripts, and says on the ticket whether the agent read the diff and named its files.
 2. **PR #529** (#295, high), at `567c94c`: 13 blocking findings upheld (pull/529 issuecomment-8125917285). A fresh builder has made
    its edits for the last seven inputs and runs the whole hook test file since 17:56 UTC; it pushes when that passes, after a
    security review. **No input goes on GitHub.**
@@ -50,7 +47,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count. Read again at 17:33 UTC, every builder transcript since then: no web call yet.
+   the ticket. The builders of this repository and of dugout-standard-app count. Read again at 18:08 UTC, every builder transcript since then: no web call yet.
 
 **Preparing is shared by milestone since today, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The catalog tickets #51, #52, #55, #57 and #176 go to the
@@ -65,7 +62,6 @@ issuecomment-8122889755).
 - On Ben: two entries of the docs manager, both with Session 1d0ce45a-9b50-40ee-b01a-81deac62442b: "Run the 18 skill updates in the
   builder's folder: one block" (#547) and "Remove the link to the skill that has left: one command" (#432). That manager checks
   and records each; then this manager removes the entry.
-- On the planner: F4 of PR #578, on the PR with `waits:planner`.
 - On the planner: the card of #551. On dff-planner: the dynasty project's own pin of `check-in-hygiene`, told 2026-12-27; #410 closes
   when it has moved.
 - On the owner-queue manager: it calls the opening of the app again, once no builder is at work, so that the short names show
@@ -80,7 +76,7 @@ issuecomment-8122889755).
   a test part runs is no stop.
 - Not this manager's: t547-skill-updates (the docs lane) and t577-docs (the owner-queue lane).
 
-The last sweep was after PR #576; no branch and no worktree is left over.
+The last sweep was after PR #578; no branch and no worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -124,6 +120,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-27: Ben's word for #578, by button here (pull/578 issuecomment-8127086367); merged as `e8bd51c`, closed out.
 - 2026-12-27: Ben's word for #576, by button here (pull/576 issuecomment-8126798591); merged as `7d24a6c`, closed out.
 - 2026-12-27: Ben's word for #570, by button here (pull/570 issuecomment-8126373384); merged as `ddd6e06`, closed out. It closed
   #233 against the planner's answer there; reopened (issues/233 issuecomment-8126488491).
