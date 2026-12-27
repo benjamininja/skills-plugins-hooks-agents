@@ -34,7 +34,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 15:14 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
+2026-12-27, 15:17 UTC, by session 26cdcf49-3b9c-4e6f-bbc2-c2fc764efe18, named
 **tools-owner-queue-manager**. **At work, not prepared:** Ben cleared and started it himself. One
 builder runs (In flight); no background command and no subagent. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27, again after that clear.
@@ -54,16 +54,16 @@ The order is #407's body. All of it is done but #226.
    **#262** is closed: its half in the mod is built only if the count on #405 (2027-01-04) asks
    for it.
 
-2. **The first prompt that hides a start line:** a chat whose first message is another session's
-   note gets no role, and its queue entries keep the old id (issues/426 issuecomment-8123391653).
-   It has no ticket. Ben is asked by button here whether this manager drafts one; on his yes, a
-   ticket with `tier:unset` alone, then one line to the planner. The lane then stays open for it.
+2. **#555**, filed on Ben's word on 2026-12-27: a note that comes before the start line leaves a
+   restarted chat without its role, and answers to its entries reach nobody. `Tier: unset`; its
+   place after #226 is asked on #407. Once it has a tier and stands in Ready, dispatch it: at low
+   under the trial of #300, above low on Ben's go. The lane stays open for it.
 
 ### Waiting
 
 - On the planner, holding nothing here: the draft of #432, asked by the general manager
   (issues/432 issuecomment-8123499674, label `waits:planner`).
-- On Ben: the button of Next 2.
+- On the planner: tier, milestone, lane and place of #555 (Next 2).
 - On Ben, holding nothing: he opens the app again, so that every chat runs the newest mod with
   the project names he set on 2026-12-27 (`dff`, `tools`, `dugout`; #185). **This manager calls
   that restart** (role file, "An app restart"): at the end of the day, when no builder is at
@@ -124,6 +124,7 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-27, Ben in this chat: "Draft it", the ticket for the lost answers (#555).
 - 2026-12-27, Ben by button here: the go for #226, "Start now" (issues/226
   issuecomment-8123224470).
 - 2026-12-27, the planner: #192 closed as this manager advised, its one sentence is step 3 of
