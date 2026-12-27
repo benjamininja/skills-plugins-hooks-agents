@@ -1301,6 +1301,14 @@ test('F11: an agent role while the holder runs still takes over, whether the fir
   expect(w.files.get(OWN)).toBe(queue('agent-1'))
 })
 
+test('#555: an agent role whose first prompt is a note from another session that is no start line claims at that note', async ($, on) => {
+  const w = world(on)
+  w.ids.now = 'agent-1'
+  await $.classic.SessionStart({ source: 'startup', session_id: 'agent-1', agent_type: 'tools-central-builder-manager' })
+  await submitted($, FRAME('What is open today?'))
+  expect(w.record('agent-1')?.kind).toBe('manager')
+})
+
 test('F11: /owner role while the holder runs still takes over', async ($, on) => {
   const w = world(on, new Map([[OWN, queue('old-1')]]))
   w.other('old-1', { state: 'busy' })
