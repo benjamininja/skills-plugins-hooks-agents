@@ -51,19 +51,24 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 1. **#185** is done: PR #531 as `e20a34e`, pulled, the builder closed out, and Ben has set the
    names `dff`, `tools` and `dugout` (checked in the file, 2026-12-27).
-2. **#344** (low) is with its builder ("In flight"). After its green report: the re-proof, the
-   code review, Ben's merge word, the general manager's pull, the closeout.
+2. **#344** (low): **PR #534 is Green at `6314ce8`,** re-proved and reviewed, no blocking finding
+   (pull/534 issuecomment-8121115609). It waits for Ben's merge word ("Waiting"). Then the merge
+   on a green `main`, the general manager's pull, the closeout.
 3. **#527** is settled by the planner (2026-12-27, the top of its body): no script. A brief of
    this lane names as its proof `claude plugin test plugins/owner-queue 2>&1 | grep -v "^(pass)"`,
    and the pass is read from the counts, `0 fail`. In a brief file the pattern stands in single
    quotes: the dispatch script refuses a double quote.
 4. **#347** after #344's merge: in Backlog; the planner updates its body at its turn. What
-   still holds in the code: issues/350 issuecomment-8099122835.
+   still holds in the code: issues/350 issuecomment-8099122835. It may also
+   take F1 to F3 of PR #534's review (issues/347 issuecomment-8121116136).
 5. **#226** last. **#262** is closed: its half in the mod is built only if the count on #405
    (2027-01-04) asks for it.
 
 ### Waiting
 
+- On Ben: the merge word for PR #534 at `6314ce8`, asked in this chat on 2026-12-27 and sent to
+  the general manager as a Decision, "Merge PR #534, fewer reads of the queue files?",
+  `Session:` 95b2bb19-2e4c-4e0d-a6db-f21310180d75. One answer closes both.
 - On Ben, holding nothing: he opens the app again, so that every chat runs mod 0.23.0. The mod
   before it leaves out an item `name = path`; each chat still shows its own project's queue.
   **This manager calls that restart** (role file, "An app restart"): at the end of the day, when
@@ -75,7 +80,7 @@ The order is the planner's of 2026-12-26 (#407's body). #234 and #350 are done a
 
 - **`t344-fewer-reads`**, #344, tier low, no profile, no word of Ben asked (#300), dispatched
   2026-12-27 from `f5839d4`: session 4d44503b-4500-445d-bb8e-059f5e216800 (short id 4d44503b),
-  branch `worktree-t344-fewer-reads`. The brief is the ticket's body.
+  branch `worktree-t344-fewer-reads`. It has reported and is idle; PR #534.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched five tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531) and #344. Nothing went
