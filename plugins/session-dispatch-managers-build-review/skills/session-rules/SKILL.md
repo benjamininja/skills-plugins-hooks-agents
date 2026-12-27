@@ -35,7 +35,7 @@ is. A builder reads its file at its start, before it acts.
 | opening a PR of rule text, starting a reviewer, or a role session's answer to or ruling on its findings | `references/code-review.md` |
 | a re-proof, a merge, a merge question, a change to a gate or a CI check | `references/merge.md` |
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
-| a reset of a manager, and a manager's first turn after one | `references/reset.md` |
+| a reset of a manager, and a manager's first turn after one; a planner's own restart, for the planner and for the session that sends its line | `references/reset.md` |
 | a dispatch, a merge or a closeout in a project whose rules file has a lane table; opening or ending a second manager | `references/lanes.md` |
 | the owner's word that the day is over, and a planner's first turn of the morning | `references/day.md` |
 
@@ -54,7 +54,8 @@ reads on.
 another session stands in the app's `cross-session-message` tag; one with
 no tag is the owner's. The app's own note, that the first message is the
 task of the session that opened the chat, stays after a clear and decides
-nothing here. After its planner's reset a manager reads on.
+nothing here. After its planner's reset a manager reads on. A planner reads
+on in both cases.
 
 ## Tiers
 
@@ -238,26 +239,31 @@ No compact is planned.
 - **A prepared session stays prepared.** When a message wakes it, it
   replies in one line that asks the sender to put the matter on the ticket,
   touches no file and does no work, except that a prepared planner still
-  resets a manager that asks. Only the owner's own words reopen it. A
+  resets a manager that asks, and a prepared manager still sends its
+  planner's start line. Only the owner's own words reopen it. A
   sender that knows the session is prepared puts what it has on the ticket
   at once, where the next start reads it. A hand-over asks the owner
   nothing but the clear: an open question waits in the state file or the
   queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
-whether it has compacted since its last clear; Saved says so too. No
-session clears itself, and none clears another one except in a reset.
+whether it has compacted since its last clear; Saved says so too. Only a
+planner clears itself, in its own restart (below), and no session clears
+another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
-#427). The owner resets the planners. A planner resets each of its
+#427). The owner resets the planners in the morning. During the day a
+planner restarts itself at its 300K save, and one of its managers sends
+its start line (tools #426). A planner resets each of its
 managers that is prepared and has work: in its first turn after its own
 reset, and during the day when a manager says it is prepared. A manager
 replaces its builders in the morning; after a reset it still counts as
 the session that dispatched them. The owner's `session-dispatch`
 word carries over a reset by the manager's own planner, and then counts
 as invoked wherever a rule asks for that. The steps, the conditions for
-the word and the fallback are in `references/reset.md`: a planner reads
-it before it resets, a manager in its first turn after a reset.
+the word, a planner's own restart and the fallback are in
+`references/reset.md`: a planner reads it before it resets, a manager in
+its first turn after a reset.
 
 **A clear also comes,** at the session's next step, when:
 

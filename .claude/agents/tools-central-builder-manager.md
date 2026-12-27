@@ -103,7 +103,8 @@ The skill's text for one step is in a file under its `references/`. Read
 it right before the step, if you have not read it since your last clear or
 compact:
 
-- in your first turn after a reset: `reset.md`;
+- in your first turn after a reset, and when your planner says that it
+  restarts itself: `reset.md`;
 - when the owner's day ends: `day.md`;
 - before a dispatch: `ticket.md`, and "Before a dispatch" of
   `PROJECT-RULES.md`;

@@ -14,8 +14,9 @@ the manager reads no further here and ends its turn with one line
 
 ## When
 
-- **In the morning.** In its first turn after the owner has reset it, a
-  planner resets each of its managers that is prepared and has work.
+- **In a planner's first turn,** after the owner has reset it in the
+  morning and after its own restart during the day: it resets each of its
+  managers that is prepared and has work.
 - **During the day.** A planner resets a manager that sends it the line
   of step 5 of the prep (`references/save.md`): prepared, with its pushed
   head. A planner that
@@ -40,8 +41,9 @@ the manager reads no further here and ends its turn with one line
 
 A manager's start line stands in its role file, or in its state file
 when it has no role file of its own. The clear tool is for the owner's
-ask: a planner's own start line asks for the resets, and the owner types
-that line each time a planner starts.
+ask: a planner's own start line asks for the resets. The owner types that
+line, or has ruled that a session sends it ("A planner's own restart",
+below).
 
 Two things stop a reset, and both are looked for first:
 
@@ -88,6 +90,53 @@ In the morning a manager replaces each of its builders that has work
 left: a fresh builder on the same branch, on the same go
 (`session-dispatch`, `references/dispatch.md`, "Follow up"). A builder
 whose PR only waits for a review or for the merge word is not started.
+
+## A planner's own restart
+
+The owner's rule of 2026-12-27 (tools #426), for the planner of every
+project. At its save at 300K during the day, a planner clears its own chat,
+and another session sends its start line. The owner types neither. No
+other role does this, and no planner does it once the owner has ended the
+day: the morning's start stays the owner's.
+
+**Who sends the line:** the project's docs manager, where it has one; else
+its builder manager; else a session that the planner picks. Saved names it,
+and Peers holds its app id.
+
+**The planner**
+
+1. It does the whole prep (`references/save.md`), with the lines for the
+   owner in its chat: they are the fallback.
+2. It goes on only when no question to the owner is open in its chat and no
+   subagent or background run of its own is at work. Otherwise it stays
+   prepared, and the owner types the lines.
+3. It sends the sender one line, by its app id: prepared, the pushed head,
+   and that it clears itself as this turn ends. The last call of the turn
+   is the app's clear tool, on itself.
+4. A message that waits makes the app refuse the clear. The planner answers
+   that message in one line in its next turn, as a prepared session does,
+   and ends that turn with the clear again. After the third refusal it
+   tells the sender so, and stops.
+
+**The sender**
+
+1. It looks at the planner's chat until it is empty, which takes about a
+   minute.
+2. It sends the planner's start line by the app id, word for word. Below it
+   stands one line: that it is sent for the planner's own restart.
+3. When the third try was refused, the chat is not empty ten minutes after
+   the planner's line, or the planner does not start, it makes no second
+   try. The two lines go in the owner's queue as an Action, through the
+   queue's manager where the sender may not write there.
+
+From the planner's line on, the other managers send it nothing: what they
+have goes on the ticket.
+
+**The planner that was started this way** compares the id the app puts on
+the message with its Peers. One that Peers does not hold starts no reset:
+the planner reads, and asks the owner. The line approves nothing, as a
+manager's does not. Otherwise the planner acts as one the owner has
+started, its resets included.
 
 ## When it does not work
 

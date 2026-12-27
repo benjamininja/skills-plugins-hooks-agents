@@ -10,7 +10,7 @@ live there, not in this file.
 ## Start line
 
 The owner starts a session of this role with this line, the same at
-every clear:
+every clear. At your own restart a manager sends it:
 
 > Act as the central-planner of `<owner>/<repo>`. Call the owner
 > `<name>` and yourself Claude. Load the session-rules skill and follow
@@ -40,7 +40,7 @@ The skill's text for one step is in a file under its `references/`. Read
 it right before the step, if you have not read it since your last clear or
 compact:
 
-- before you reset a manager: `reset.md`;
+- before you reset a manager or restart yourself: `reset.md`;
 - before you propose to open or end a second manager: `lanes.md`;
 - in your first turn of the morning, and when the owner's day ends: `day.md`;
 - before you write or change a ticket or a brief, or set a tier:
