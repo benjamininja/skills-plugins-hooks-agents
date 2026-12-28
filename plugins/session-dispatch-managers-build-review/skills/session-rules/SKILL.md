@@ -215,7 +215,7 @@ every PR seam and at 300K tokens, is in `references/builder.md`.
 ### A role session's clear boundary
 
 A session run with a main-agent role (planner, manager, consultant)
-prepares before a clear. A stage builder keeps the rules above instead.
+prepares before a clear. A stage builder keeps the rules above.
 
 **The boundary: save, then a clear** (the owner, 2026-12-24, tools #405).
 No compact is planned.
@@ -251,8 +251,7 @@ the session that dispatched them. The owner's `session-dispatch`
 word carries over a reset by the manager's own planner, and then counts
 as invoked wherever a rule asks for that. The steps, the conditions for
 the word, a planner's own restart and the fallback are in
-`references/reset.md`: a planner reads it before it resets or restarts, a
-manager in its first turn after a reset and before it sends that line.
+`references/reset.md`.
 
 **A clear also comes,** at the session's next step, when:
 
@@ -273,7 +272,7 @@ record, state-back, flush memory, hand over. A session that has not read
 that file since its last clear or compact reads it before the first of
 these steps, whoever asked for the save, and follows it.
 It also holds "A state file holds", "The start line is a committed
-constant" with the stop text, and "Budgets and the self-heal".
+constant" and "Budgets and the self-heal".
 
 **Kept current between preps.** When a turn adds or finishes an item of
 the state file's Next list, the session pushes the state file to its state
@@ -294,9 +293,9 @@ read list and its budget".
 **Read what the step needs** (tools #404). This binds role sessions; a
 builder's call is in `references/builder.md`. Who needs more opens more.
 
-- **A ticket or a PR:** its body and the last three comments (the first
-  command below), an older one by its id (the fourth). Two are read whole,
-  without the `[-3:]`: the ticket of a queue entry, before the entry is
+- **A ticket or a PR:** its body and the owner's last three comments (the
+  first command below), an older one by its id (the fourth). Two are read
+  whole, without the `[-3:]`: a queue entry's ticket, before the entry is
   worked, and a PR, before its merge, by whoever merges it.
 - **A ticket's or a PR's comments, at a start:** all since the last save,
   all that the state file links, and one line for each older one (the
@@ -313,16 +312,16 @@ builder's call is in `references/builder.md`. Who needs more opens more.
 - **A changed plan** is rewritten in the ticket's body.
 
 ```
-gh issue view <n> --json url,author,body,comments --jq '(., .comments[-3:][]) | {at: .url, by: .author.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'
+gh issue view <n> --json url,author,body,comments --jq '((., ([.comments[] | select(.author.login | IN("<owner login>"))][-3:][])) | {at: .url, by: .author.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end), {others: ([.comments[].author.login] - ["<owner login>"])}'
 gh api --paginate "repos/{owner}/{repo}/issues/<n>/comments?since=<time>&per_page=100" --jq '.[] | {at: .html_url, by: .user.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'
 gh issue view <n> --json comments --jq '.comments[] | [.createdAt, .url, .author.login, (if (.author.login | IN("<owner login>")) then .body[0:160] else "not read" end)] | @tsv'
 gh api "repos/{owner}/{repo}/issues/comments/<id>" --jq '{at: .html_url, by: .user.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'
 ```
 
-Each says "not read" for what another login wrote. Where `dispatch.json`
-has `builderToken`, the App's names ("How to check", below) stand beside
-the owner's. For a PR: `gh pr view`, with `comments,reviews` and
-`(.comments + .reviews)`.
+None prints another login's text: `others` and "not read" show it is there.
+Where `dispatch.json` has `builderToken`, the App's names ("How to check",
+below) stand beside the owner's. For a PR: `gh pr view`, with
+`comments,reviews` and `(.comments + .reviews)[]` for `.comments[]`.
 
 **After a compact, not a clear,** the session reads its state file's
 Current block before it acts, then the paragraph of this name in
