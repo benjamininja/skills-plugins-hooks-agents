@@ -32,21 +32,20 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:51 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+2026-12-28, 21:54 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
 Tools planner. Not prepared: at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` stands at `f937a7e` (PR #600). Its tests were running at this save: no merge before they are green.
+`main`, the main checkout and the live clone stand at `f937a7e` (PR #600). Its tests were running at this save: no
+merge before they are green.
 The plan's weekly usage stood at 10% on 2026-12-28, 21:45 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
-This block: 161 lines, 11771 bytes.
+This block: 159 lines, 11492 bytes.
 
 ### Next
 
-1. **Closeout of `t599-apache-text`** (#599, PR #600 merged as `f937a7e`): the general manager was asked for the pull.
-   After its line: `closeout.py` for the builder, the dry run and then `--apply`, then `claude rm 4c1f3e53`. The builder
-   is stopped. Then read `main`'s run on `f937a7e`.
+1. **Read `main`'s run on `f937a7e`** (run 52392565499). Red: a revert PR and an Action for Ben. #599 is closed out.
 2. **#596,** two small texts from the review of PR #595: low, this lane. `waits:planner` is on it since 21:49 UTC, for the
    card to Ready (issues/596 issuecomment-8165368961). When the label is off and the card stands in Ready: dispatch it
    under the trial of #300, from a main checkout level with `origin/main`.
@@ -75,10 +74,9 @@ This block: 161 lines, 11771 bytes.
 
 ### In flight
 
-- `t599-apache-text`, #599, low, session 4c1f3e53-e822-4467-9287-3af0c332fe71: PR #600 is merged, the builder is
-  stopped, and its worktree waits for the closeout (Next, item 1). No open PR of this lane.
-- Closed out: `t587-remove-three-skills`, `t588-mit-notices` and `t176-skill-audit`; the first two branches on origin are left for the
-  general manager's sweep.
+- No builder and no open PR of this lane.
+- Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit` and `t599-apache-text`; the branches on
+  origin are left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -95,7 +93,7 @@ This block: 161 lines, 11771 bytes.
   It had Ben's go too. Closed out.
 - #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
   from the ticket's own text and was fixed before the merge. Closed out.
-- #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding.
+- #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding, closed out.
 
 ### Peers
 
