@@ -8,7 +8,7 @@
 
 ## What's in this repo
 
-- **Skills** (27 loadable: 2 authored, 24 vendored, 1 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
+- **Skills** (24 loadable: 2 authored, 22 vendored, 0 forked) — one folder per skill under `skills/`, each with a `SKILL.md`; junctioned into `~/.claude/skills/` per machine.
 - **Plugins authored here** (2) — one folder per plugin under `plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.
 - **Plugins** (1, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
 - **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.
@@ -17,7 +17,7 @@
 
 ## Skills
 
-Tags follow the routing-map axes (see README "Routing: which skill, when"): stage = plan / crystallize / execute / cross-cutting; domain = engineering-flow / powerbi-fabric / dynasty / frontend / comms / reference / meta. Invocation: `model` = reachable without a slash command (default); `user` = `disable-model-invocation: true`, slash-command only.
+Tags follow the routing-map axes (see README "Routing: which skill, when"): stage = plan / crystallize / execute / cross-cutting; domain = engineering-flow / powerbi-fabric / frontend / comms / meta. Invocation: `model` = reachable without a slash command (default); `user` = `disable-model-invocation: true`, slash-command only.
 
 | Skill | Stage | Domain | Invocation | Source | Summary |
 |---|---|---|---|---|---|
@@ -40,12 +40,9 @@ Tags follow the routing-map axes (see README "Routing: which skill, when"): stag
 | **read-the-damn-docs** | cross-cutting | engineering-flow | model | [BuilderIO/skills](https://github.com/BuilderIO/skills) | Use when implementing, integrating, upgrading, debugging, or answering anything involving third-party APIs, libraries, frameworks, CLIs, cloud services, model/provider SDKs, fast-moving product behavior, user requests f… |
 | **semantic-model-authoring** | execute | powerbi-fabric | user | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) | Creates, inspects, modifies Power BI semantic models in Fabric, Desktop or PBIP/TMDL: DAX, metadata, AI readiness, best-practice reviews, connections, refresh, permissions, deployment. |
 | **setup-matt-pocock-skills** | plan | meta | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. |
-| **stay-within-limits** | plan | engineering-flow | model | [BuilderIO/skills](https://github.com/BuilderIO/skills) | Use when long-running or parallel agent work must respect 5-hour and weekly usage limits by checking usage between waves, pausing near the cap, and resuming only when the window is clear. |
 | **subagent-audit** | plan | meta | model | authored here | Structural audit of the current repo to find high-ROI subagent opportunities — the specific architectural boundaries where delegating to an isolated agent improves speed, reliability, or context integrity. |
 | **tdd** | execute | engineering-flow | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Test-driven development. |
-| **to-tickets** | plan | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocki… |
 | **tools-code-review** | execute | engineering-flow | model | authored here | The code-review ruleset for the skills-plugins-hooks-agents repo, for the pr-code-reviewer agent at the builder manager's re-proof only. |
-| **two-axis-code-review** | execute | engineering-flow | model | forked from [mattpocock/skills](https://github.com/mattpocock/skills) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating is… |
 | **wayfinder** | plan | engineering-flow | user | [mattpocock/skills](https://github.com/mattpocock/skills) | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
 | **writing-for-agents** | crystallize | meta | model | [mattpocock/skills](https://github.com/mattpocock/skills) | Writing documents for agents. |
 

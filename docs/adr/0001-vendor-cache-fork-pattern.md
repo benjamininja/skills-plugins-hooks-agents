@@ -52,3 +52,12 @@ genuinely useful and not redundant with the general reviewer).
 - This is the first fork; the pattern (and `update-vendor-skills.ipynb`'s
   lack of automation for it) is real, scoped future work — see repo root
   `README.md` Roadmap.
+
+## Revision, 2026-12-28 (#587)
+
+The form stays decided: a fork is a renamed copy in `skills/`, with a pristine
+mirror in `vendor-cache/` and a `forks[]` entry. No skill uses it today. The
+one case, `two-axis-code-review` and its mirror `vendor-cache/code-review/`,
+was removed on 2026-12-28 (the owner's decision, #176), and `forks[]` is
+empty. The text above describes that case as it was when decided. A new fork
+is made the same way, and `tools/update_vendor_skills.py` still handles it.
