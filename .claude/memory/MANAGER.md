@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 11:48 UTC, by session
+2026-12-28, 11:52 UTC, by session
 4b799181-051d-4808-bc73-4c2325b637ea, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 11:33 UTC by its
 planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run is green. Ben's `.claude` folder was at `337ba57`
+`origin/main` and both checkouts are at `14521f1` (PR #579); its test run was still going at the save: read it before any merge. Ben's `.claude` folder was at `337ba57`
 on 2026-12-27. No reviewer and no builder of this manager is at work.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
 again at 20:02 UTC, and only #295 and PR #529 had moved. Not checked: whether the timing of #551 has a date.
@@ -33,8 +33,8 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **The planner's text PR for #233** (0.9.45; branch `planner/233-manager-rules`, at `0895dc2`, not opened) comes after PR #579
-   of the owner-queue lane has merged and been pulled (issues/233 issuecomment-8127210337). When it opens: one document review,
+1. **The planner's text PR for #233** (0.9.45; branch `planner/233-manager-rules`, at `0895dc2`, not opened) can open now:
+   PR #579 of the owner-queue lane is merged and pulled (issues/233 issuecomment-8127210337). When it opens: one document review,
    the re-proof, Ben's word by button here, and the notices before and after the pull. **#574** stays open for the next three
    builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
    diff and named its files. None yet: that of #295 started before PR #578 merged.
@@ -62,9 +62,7 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: "Add one line to the builders' settings of the tools repository" (issues/295 issuecomment-8149003820), an Action with
-  Session 4b799181-051d-4808-bc73-4c2325b637ea. When it is ticked, check the file, then take the entry out. The planner puts the
-  same form in `builder.md`. It is the only entry in the queue.
+- On Ben: nothing; the queue is empty.
 - On the planner: Ben's choice for #295 (Next, item 2).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 - On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
@@ -75,7 +73,7 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529: high, ended; its worktree is clean at `752f03f`. The go: issues/295 issuecomment-8124224080;
   if Ben chooses another way, what he would see changes and the go is asked again.
-- Not this manager's: t547-skill-updates (the docs lane) and t577-docs (the owner-queue lane).
+- Not this manager's: t547-skill-updates (the docs lane).
 
 The last sweep was after PR #578; no branch and no worktree is left over.
 
@@ -122,6 +120,7 @@ dff-etl-manager and dff-app-manager too.
 ### Decided since the last merged state PR
 
 - 2026-12-28: Ben's "Allow it" for the builders' memory-file check, by button in the pane (issues/295 issuecomment-8149003820).
+  He put the line in, and it is checked (issues/295 issuecomment-8149225755). The planner puts the same form in `builder.md`.
 - 2026-12-27: Ben's word for #578, by button here (pull/578 issuecomment-8127086367); merged as `e8bd51c`, closed out.
 - 2026-12-27: Ben's word for #576, by button here (pull/576 issuecomment-8126798591); merged as `7d24a6c`, closed out.
 - 2026-12-27: Ben's word for #570, by button here (pull/570 issuecomment-8126373384); merged as `ddd6e06`, closed out. It closed
