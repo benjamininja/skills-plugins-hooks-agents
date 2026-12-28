@@ -357,6 +357,28 @@ def test_the_narrower_comment_rule_still_reads_a_hidden_push(command, on_feature
     assert b"BLOCKED" in result.stderr
 
 
+# The review pass at a40c0e1 (#295, R1 and R3): a comment inside backticks ends at
+# the closing backtick, and a case pattern after a condition or loop word is a
+# real case pattern. In each, a guarded command loses its arguments if the
+# narrowed rules read the text the wrong way round.
+@pytest.mark.parametrize("command", [
+    "a=`true # x`; git reset `echo HEAD; true` --hard",
+    "a=`true # x`; git push origin `echo feature; true` main",
+    "git reset $(if case x in x) true;; esac; then echo HEAD; fi) --hard",
+    "git reset $(while case x in x) false;; esac; do :; done; echo HEAD) --hard",
+    "git reset $(until case x in x) true;; esac; do :; done; echo HEAD) --hard",
+    # an escaped backtick inside backticks does not close them, so it does not end the comment
+    "git reset `true # \\` ; echo HEAD` --hard",
+    "git push origin `true # \\` ; echo feature` main",
+], ids=["r1-reset", "r1-push", "r3-if", "r3-while", "r3-until", "r1-escaped-reset", "r1-escaped-push"])
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+def test_a_comment_in_backticks_and_a_case_after_a_condition_word_hide_nothing(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
 def test_branch_name_in_another_segment_does_not_block(on_feature):
     result = run_hook("git push origin my-feature && echo main", project_dir=on_feature)
     assert result.returncode == 0, result.stderr.decode()

@@ -937,20 +937,28 @@ function cmdstart(s, i,    j, k, ch, w) {
   k = j
   while (k >= 1 && !index(" \t;&|(){}" BT, substr(s, k, 1))) k--
   w = substr(s, k + 1, j - k)
-  return (w == "then" || w == "do" || w == "else" || w == "elif" || w == "!" || w == "time")
+  return (w == "then" || w == "do" || w == "else" || w == "elif" || w == "if" || w == "while" || w == "until" || w == "!" || w == "time")
 }
 # Inside brackets or backticks, the closing bracket of a case pattern closes
-# nothing, a comment runs to the end of its line (a line end reads as a
-# semicolon by now), and an expansion in braces is one bracket too, so a
-# separator there never cuts the command. A comment sign counts only in a
-# substitution, a process substitution, backticks, or a bracket that opens
-# where a command starts: in a bracket inside a sentence it is text. The word
-# case opens a case pattern only where a command starts.
+# nothing, a comment ends at a semicolon (a line end reads as one by now) or,
+# while backticks are open, at a backtick that no backslash escapes, and an
+# expansion in braces is one
+# bracket too. This keeps a separator from cutting the command in the plain
+# cases only: some forms still cut it, and the README lists them. A comment
+# sign counts only in a substitution, a process substitution, backticks, or a
+# bracket that opens where a command starts: in a bracket inside a sentence it
+# is text, which also leaves real code in some brackets (an array, a
+# PowerShell argument bracket) read as a sentence. The word case opens a case
+# pattern only where a command starts, which after a word is only then, do,
+# else, elif, if, while, until, time or an exclamation mark.
 function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
   nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS); split("", CM)
   for (i = 1; i <= L2; i++) {
     c = substr(s, i, 1)
-    if (cm) { if (c != ";") continue; cm = 0 }
+    if (cm) {
+      if (c == BS && bt) { i++; continue }
+      if (c == ";" || (c == BT && bt)) cm = 0; else continue
+    }
     if (q != "") { if (c == q) q = ""; else if (q == DQ && c == BS) i++; continue }
     if (c == BS) { i++; continue }
     if (c == SQ || c == DQ) { q = c; continue }

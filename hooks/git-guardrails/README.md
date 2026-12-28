@@ -140,16 +140,20 @@ this is a behavior adaptation.
   passed over when no redirection stands between it and the verb (a full
   stop that stands as a word of its own is not). When the command is split
   into its commands, the closing bracket of a case pattern, a comment and an
-  expansion in braces inside a substitution do not end it, so a separator
-  there does not cut a guarded verb from its later arguments. Two of those
-  are narrow. A comment sign counts only inside a substitution, a process
-  substitution, backticks, or a bracket that opens where a command starts;
-  in a bracket inside a sentence, such as a ticket number in brackets in a
-  commit message, it is text. A comment ends where its line ends; the hook reads a line end as a
-  semicolon, so a semicolon inside a comment ends it too, and the text after
-  it is read as commands. And the
-  word `case` opens a case pattern only where a command starts, so
-  `grep -c case` inside a substitution is plain text. Such a block
+  expansion in braces inside a substitution are meant not to end it, so that
+  a separator there does not cut a guarded verb from its later arguments. That
+  holds for the plain cases only; some forms still cut them (see the limits
+  below). Two of those rules are narrow. A comment sign counts only inside a
+  substitution, a process substitution, backticks, or a bracket that opens
+  where a command starts; in a bracket inside a sentence, such as a ticket
+  number in brackets in a commit message, it is text. A comment ends where
+  its line ends, or, while backticks are open, at the next backtick that no
+  backslash escapes. The hook
+  reads a line end as a semicolon, so a semicolon inside a comment ends it
+  too. And the word `case` opens a case pattern only where a command starts,
+  which after a word is only `then`, `do`, `else`, `elif`, `if`, `while`,
+  `until`, `time` or an exclamation mark, so `grep -c case` inside a
+  substitution is plain text. Such a block
   says that the command was read as git because of shell syntax next to a
   guarded verb, and asks for the plain command. An unknown git option of
   the form `--word` or `--word=value` right after git no longer hides the
@@ -259,9 +263,10 @@ Each review round of the reader closed the forms it was given, and the next
 reviewer found a near neighbour in most classes. Ben chose on 2026-12-28 to
 stop there: what the reader does now is kept, the one rule that refused
 harmless commands is narrowed (above), and these classes stay open. The hook
-of `main` before the odd-syntax readings passes them too, so none is made
-worse by them. Over 37,202 real commands of the sessions, odd syntax hid no
-harmful git command. The classes:
+of `main` passes each of them too, which is why the pull request leaves them
+as limits, and none of them is a protection that `main` had. Over 37,202
+real commands of the sessions, odd syntax hid no harmful git command. The
+classes:
 
 - A text nested in another, whose inner quotes are escaped, and one other
   kind of quoting with an escaped quote, can pass.
@@ -277,7 +282,12 @@ harmful git command. The classes:
 - An option letter that follows another program's option can be taken for a
   git option.
 - Some forms of a separator or a closing bracket inside a substitution still
-  cut the arguments.
+  cut the arguments. Two of them: a semicolon inside a comment ends the
+  comment, and a closing bracket later in that comment then ends the
+  substitution; and a bracket that holds real code but opens neither after a
+  substitution sign nor where a command starts is read as a bracket in a
+  sentence, so its comment sign is text. The second is PowerShell's argument
+  and array brackets and Bash's array assignment.
 - A redirection from a substitution before a hidden verb can pass.
 
 What keeps a loss small in all of these is work that is committed and

@@ -101,15 +101,19 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   substitution of plain words is passed over when no redirection stands
   between it and the verb, since the other readings parse that case. Where
   the command is split into its commands, a case pattern's closing
-  bracket, a comment or an expansion in braces inside a substitution does
-  not end the substitution. A comment sign counts there only inside a
+  bracket, a comment or an expansion in braces inside a substitution is
+  meant not to end the substitution, in the plain cases; some forms still
+  do (see the limits below). A comment sign counts there only inside a
   substitution, a process substitution, backticks, or a bracket that opens
   where a command starts; in a bracket inside a sentence, such as a ticket
   number in brackets in a commit message, it is text. A comment ends where
-  its line ends; a line end reads as a semicolon by then, so a semicolon
-  inside a comment ends it too, and the text after it is read as commands.
-  The word `case` opens a case pattern only where a command starts. Ben chose this smaller way over a list of all syntax that
-  the reader parses (#295, 2026-12-26).
+  its line ends, or, while backticks are open, at the next backtick that no
+  backslash escapes; a line
+  end reads as a semicolon by then, so a semicolon inside a comment ends it
+  too. The word `case` opens a case pattern only where a command starts,
+  which after a word is only `then`, `do`, `else`, `elif`, `if`, `while`,
+  `until`, `time` or an exclamation mark. Ben chose this smaller way over a
+  list of all syntax that the reader parses (#295, 2026-12-26).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
   marks; a git name and its verb both built at run time, such as both kept
@@ -129,8 +133,8 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   Over 37,202 real commands of the sessions, odd syntax hid no harmful git
   command. So what the reader does is kept, the one rule that refused
   harmless commands is narrowed, and these classes stay open. The hook of
-  `main` before the odd-syntax readings passes them too, so none is made
-  worse by them:
+  `main` passes each of them too, so none of them is a protection that
+  `main` had:
   - a text nested in another whose inner quotes are escaped, and one other
     kind of quoting with an escaped quote;
   - an escaped redirection sign, or an escaped separator, inside an outer
@@ -145,7 +149,13 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   - an option letter that follows another program's option, taken for a git
     option;
   - some forms of a separator or a closing bracket inside a substitution,
-    which still cut the arguments;
+    which still cut the arguments. Two of them: a semicolon inside a
+    comment ends the comment, and a closing bracket later in that comment
+    then ends the substitution; and a bracket that holds real code but
+    opens neither after a substitution sign nor where a command starts,
+    such as PowerShell's argument and array brackets and Bash's array
+    assignment, is read as a bracket in a sentence, so its comment sign is
+    text;
   - a redirection from a substitution before a hidden verb.
 
   What keeps a loss small in all of these is work that is committed and
