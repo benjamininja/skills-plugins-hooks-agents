@@ -32,34 +32,33 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 22:12 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
-Tools planner. Not prepared: at work. Compacts since the last clear: 0.
+2026-12-28, 22:23 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+Tools planner. **Prepared, at the end of the day.** Compacts since the last clear: 0.
+**No work is left for the morning:** no builder, no open PR and no ready ticket in this lane. This session stays
+closed until there is some. One read is due, the weekly update check (Reads and checks due): no reason to start it alone.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` and the main checkout stand at `6fdffc1` (PR #601). Its tests were running at this save (run 52396332440).
-The plan's weekly usage stood at 10% on 2026-12-28, 21:45 UTC. Look at it with `get_usage` before a reviewer or a
+`main`, the main checkout and the live clone stand at `1094d4a` (PR #602). Its tests are green.
+The accuracy pass was made at this save: every ticket and PR this block names was read on GitHub. Not checked: the
+other projects' session ids under Peers.
+The plan's weekly usage stood at 12% on 2026-12-28, 22:20 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-One background run: a wait for that test run. It needs no hand-over: the run is read on GitHub.
-This block: 160 lines, 11674 bytes.
+No subagent or background run is left. No memory was written: nothing new for it.
+This block: 159 lines, 11506 bytes.
 
 ### Next
 
-1. **Merge PR #602 (#596) at `6a84861`,** on Ben's word (pull/602 issuecomment-8165974896), when `main`'s tests on `6fdffc1` are green:
-   review and re-proof are done (pull/602 issuecomment-8165958181). Read its Green again, one line to the general manager
-   before and after; after its pull `closeout.py` for `t596-catalog-count`, then `claude rm b5ec1d94`. The builder is stopped.
-2. **#176, the audit:** nothing comes to this lane. Ben chose that all five skills stay as they are
-   (issues/176 issuecomment-8165390390). ADR-0006 is the planner's, PR #601.
-3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+1. **The planner's start line, only when the planner asks:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+2. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-28, 21:47 UTC: no mark.
+     2026-12-28, 22:13 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
@@ -67,14 +66,14 @@ This block: 160 lines, 11674 bytes.
 
 - On Ben, in the queue with session 8885e9fb-916f-491b-8d06-45a84335f1f8:
   - the Action `Remove the thirteen empty skill links on this machine` (#587, #585); all thirteen still stood at
-    21:46 UTC. When it is ticked: list the Claude
+    22:21 UTC. When it is ticked: list the Claude
     skills folder, and record on #585 and #587 that they are gone.
 
 ### In flight
 
-- `t596-catalog-count`, #596, low, session b5ec1d94-0258-4dbd-88f9-e5a4d97c332c, stopped. PR #602, head `6a84861`, waits
-  for green tests on `main`.
-- Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit` and `t599-apache-text`; the branches on
+- No builder and no open PR of this lane.
+- Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text` and
+  `t596-catalog-count`; the branches on
   origin are left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
@@ -93,7 +92,7 @@ This block: 160 lines, 11674 bytes.
 - #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
   from the ticket's own text and was fixed before the merge. Closed out.
 - #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding, closed out.
-- #596, 2026-12-28: being built.
+- #596, 2026-12-28: went right. PR #602 merged as `1094d4a` on Ben's word; tier held, no finding, closed out.
 
 ### Peers
 
@@ -112,7 +111,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43. It had not started
-  at 21:46 UTC; GitHub starts it hours late in most weeks.
+  at 22:20 UTC; GitHub starts it hours late in most weeks.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
