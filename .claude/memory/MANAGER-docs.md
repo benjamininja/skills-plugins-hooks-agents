@@ -32,24 +32,24 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 17:45 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
-pasted line. Not prepared: at work, at about 170K tokens. Compacts since the last clear: 0.
+2026-12-28, 18:25 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
+pasted line. Not prepared: at work, at about 255K tokens. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `e360aa4` (PR #583); `main`'s tests there ended green.
+`main` stands at `abc7659` (PR #589); its tests were running at 18:20 UTC (run 52356397402). The main checkout and the
+live clone stood at `e360aa4`; the general manager is asked for the pull.
 The plan's weekly usage stood at 3% at 17:36 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
 
 ### Next
 
-1. **#581 is being built** by `t581-setup-page` (In flight, below). When it reports its PR green: the re-proof, with the
-   changed setup steps read against the two plugin READMEs and `LICENSE` against `gh api licenses/mit`, the review
-   where the rules ask for one, then the merge. No other vendor or `README.md` ticket runs beside it. After the merge:
-   GitHub shows the repository under MIT, and one line to the planner, who moves #585 to Ready.
+1. **Close out `t581-setup-page`** once the general manager reports the pull: `claude stop 72307013`, the closeout's dry
+   run, then `--apply`, then `claude rm`. First read that the tests on `abc7659` ended green.
 2. **The skills Ben chose** (issues/176 issuecomment-8150594389). The planner filed the three drafts
    (issuecomment-8150953936); all are in this order, one at a time, since they share `README.md` or the catalog:
-   - **#585,** the ten skills that leave now: low, this lane, after #581. The planner tells the dynasty planner.
+   - **#585,** the ten skills that leave now: low, this lane, next. The planner moves it to Ready (asked 2026-12-28)
+     and tells the dynasty planner. Dispatch it under the trial of #300, from a pulled main checkout.
      When it has merged: Ben's Action for the ten empty links. The planner has Ben asked about the older copies in
      his Claude account after it.
    - **#588,** one file with the MIT notices of the five sources: low, this lane, after #585.
@@ -72,12 +72,13 @@ No subagent or background run is left.
 ### Waiting
 
 - On Ben: nothing. No queue entry.
-- On the planner: #585 to Ready once #581 has merged, and #586, which holds #587.
+- On the planner: #585 to Ready, and #586, which holds #587.
+- On the general manager: the closeout pull after PR #589.
 
 ### In flight
 
-- `t581-setup-page`, #581, medium, session 72307013-4974-45ee-a676-8107cd665ca6, dispatched 2026-12-28 at 17:37 UTC
-  from `e360aa4` on Ben's go (issues/581 issuecomment-8158810917). No PR yet.
+- `t581-setup-page`, #581, medium, session 72307013-4974-45ee-a676-8107cd665ca6: PR #589 merged as `abc7659`; idle, to be
+  closed out.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -107,8 +108,6 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43. It had not started
   at 17:36 UTC; GitHub starts it hours late in most weeks.
-- At the next builder's re-proof: did the security-review agent read the diff? Read its own record and post it on #574.
-  It is the last of three; two are recorded (issues/574 issuecomment-8150497547).
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
@@ -174,7 +173,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   The three updates newer than his run wait for the next round on #43.
 - 2026-12-28, Ben by button here: "Merge" for PR #583 at `eed0da3` (pull/583 issuecomment-8150593827), and on the
   skills "All 13", "Those three" and "Rounds of up to 4" (issues/176 issuecomment-8150594389).
-- 2026-12-28, Ben by button here: "Yes, after 9:00" for #581 (issues/581 issuecomment-8150855101).
+- 2026-12-28, Ben by button here: "Yes, after 9:00" for #581 (issues/581 issuecomment-8150855101), and "Merge" for
+  PR #589 at `ca8a0f7`, the MIT license with it (pull/589 issuecomment-8159885056).
 
 ## Reference
 
