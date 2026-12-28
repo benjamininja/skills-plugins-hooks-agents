@@ -8,19 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 18:30 UTC, by session
+2026-12-28, 18:32 UTC, by session
 0dad76ee-0557-434d-abac-bfc6b75f492c, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:36 UTC by its
-planner's reset. **At work, not prepared.** Compacts since
+planner's reset. **Prepared, at the 300K save.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `abc7659` (PR #589, the docs lane), and its test run on `main` is green.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer and
-no test run of this manager is.
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
+test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 162 lines / about 12670 bytes (budget 300 / 18,000).
+Size of this block: 165 lines / about 13044 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -42,12 +42,13 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    lines alone; the hook tests in six shards side by side in the builder's worktree (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`), while the
    planner does not measure time; hygiene over the branch; the re-proof; Ben's word by button here. **Stop rule:** a new finding that
    `main` passes too becomes a line under the limits; one worse than `main`, or a count over the limits, goes to Ben. **No input goes
-   on GitHub.** The private point of the builder stands in the memory note count-scripts-for-295. Then #200 and #213 on the
+   on GitHub.** The private inputs, the script that gives them to the hooks, the
+   script for the six shards and the builder's private point stand in the memory note count-scripts-for-295. Then #200 and #213 on the
    same file, one at a time.
 2. **PR #591** (#586, the planner's rule text), head `69fcee0`: the document review found nothing blocking (pull/591
    issuecomment-8159376919), the planner took up six of its seven points (issuecomment-8160022067), and this manager read that change.
-   Hygiene and sizes pass at `69fcee0`. **Left:** CI at that head, the re-proof on the PR, then Ben's word by button here, with
-   #529's if that is ready soon. **The question names** that no session merges a pull request from outside the repository even when Ben
+   **The re-proof is on the PR but for one item** (issuecomment-8160101792): the Windows tests at `69fcee0` still ran at 18:26 UTC.
+   **Left:** read CI there once, say on the PR that it is Green, then Ben's word by button here, with #529's if that is ready soon. **The question names** that no session merges a pull request from outside the repository even when Ben
    tells it to: that limit is new and not recorded as his. It changes `session-rules` and `session-dispatch`: a notice before
    the pull and both heads after it (Peers). After the merge the planner sends #587 to Ready.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
@@ -73,6 +74,8 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported green at `a40c0e1`
   (issues/295 issuecomment-8151679726) and was resumed at 17:57 UTC for its answer round, the private inputs in the message.
+  Still at work at 18:30 UTC, nothing pushed yet. It messages this session by its name; if nothing comes, read the PR's head and
+  its newest comment.
 - Not this manager's: #581, of the docs lane, merged as `abc7659`; its manager closes it out.
 
 The last sweep was after PR #582; no merged branch and no merged worktree is left over.
