@@ -32,13 +32,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 19:47 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
+2026-12-28, 19:50 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
 Tools planner. Not prepared: it works on. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` stands at `4eebfce` (PR #593). Its tests there were still running, and the pull of the two checkouts is asked
-of the general manager: read both before the next merge, dispatch or closeout.
-The plan's weekly usage stood at 8% at 19:50 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+`main`, the main checkout and the live clone stand at `4eebfce` (PR #593). `main`'s tests there were still running:
+read them before the next merge.
+The plan's weekly usage stood at 8% at 19:46 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
 
@@ -46,13 +46,12 @@ No subagent or background run is left. No memory was written: nothing new for it
 
 1. **#585 is merged** (PR #593, `4eebfce`, on Ben's word). Left:
    - read `main`'s run on `4eebfce`; red there is a revert PR and an Action for Ben;
-   - the closeout of `t585-remove-ten-skills`, once the general manager reports its pull;
-   - Ben's Action for the ten empty links, sent to the general manager as a ready entry with this session's id. When
+   - Ben's Action for the ten empty links is in the queue, with this session's id. When
      it is ticked: list the Claude skills folder, and record on #585 that the ten are gone. The planner asks Ben about
      the copies in his Claude account.
 2. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
-   - Both stand in Backlog (2026-12-28, 19:50 UTC). The planner said that it puts #587 in Ready after the merge of
+   - Both stand in Backlog (2026-12-28, 19:52 UTC). The planner said that it puts #587 in Ready after the merge of
      PR #593; a dispatch waits for that column and for the pull.
    - **#587,** the last three skills: low, this lane. The planner is asked to take the empty tags of `manifest.json`
      into its text (issues/587 issuecomment-8160473425).
@@ -75,14 +74,13 @@ No subagent or background run is left. No memory was written: nothing new for it
 
 ### Waiting
 
-- On Ben: the Action "Remove the ten empty skill links on this machine", once the general manager has written it.
-- On the general manager: the pulls after PR #593, and that entry.
+- On Ben: the Action "Remove the ten empty skill links on this machine" (#585), in the queue with
+  session d748dd45-d979-45c7-958d-6d966ddf86a4.
 - On the Tools planner: #587 in Ready.
 
 ### In flight
 
-- `t585-remove-ten-skills`, #585, low, session 2d43c6fc-5657-4d36-9666-df6818117fa0. PR #593 merged; closeout
-  due.
+No builder and no open PR of this lane.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -94,7 +92,7 @@ No subagent or background run is left. No memory was written: nothing new for it
 - #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
 - #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
 - #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
-- #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding.
+- #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding, closed out.
 
 ### Peers
 
