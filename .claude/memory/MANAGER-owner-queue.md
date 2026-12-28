@@ -34,12 +34,12 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 18:45 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
-**tools-owner-queue-manager**. **At work,** not prepared. One builder runs. Compacts since the last
+2026-12-28, 19:15 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
+**tools-owner-queue-manager**. Not prepared. No builder is at work. Compacts since the last
 clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
-`main` is green at `abc7659`, where both checkouts stand.
+Both checkouts stand at `9ddcadc`, `main`'s newest commit; its run had not ended at this save.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -48,12 +48,10 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **#584,** tier low, dispatched 2026-12-28 (issues/584 issuecomment-8160225060): the planner's
-   start line is sent whatever its age. Next: at its green PR, the code review, the re-proof and
-   Ben's merge word, then the merge and one line to the general manager for the pull.
-2. **The new live try** is the planner's, on #426, at one of its saves after the merge, the pull and
-   an opening of the desktop app; Ben is asked first.
-3. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
+1. **The new live try of #563** is the planner's, on #426 (issuecomment-8161196252), at one of its
+   saves, once the desktop app has been opened again; Ben is asked first. The fix, #584, is
+   merged, pulled and closed out.
+2. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
    part: a last push of its state, and the state PR of this branch, which merges on Ben's word.
 
 The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417).
@@ -61,18 +59,17 @@ The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417)
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the builder of #584: its green PR.
-- After #584's merge and pull, running chats keep mod 0.24.0 until the desktop app is opened again.
+- On the planner: the live try (Next, 1).
+- Running chats keep the mod they loaded, 0.24.0 or older, until the desktop app is opened again.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- `t584-start-line-age`, session c160333d-e04a-4a6d-926c-d68a5dfa245b, ticket #584, low, no
-  profile, base `abc7659`. No PR yet.
+Nothing: no builder and no open PR of this lane.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched eight tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
-#347 (PR #541), #555 (PR #559) and #584 (running). Nothing went wrong with six of them. On #347 a blocking
+#347 (PR #541), #555 (PR #559) and #584 (PR #594). Nothing went wrong with seven of them. On #347 a blocking
 finding was upheld: it counts as one that went wrong.
 
 ### Peers
@@ -118,6 +115,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-28, Ben by button here: PR #594 merged at `e2f0612` as `9ddcadc` (pull/594
+  issuecomment-8161195608).
 - 2026-12-28, the planner: the setup page for others was ticket #581, docs lane, now closed, on
   Ben's word here (issues/407 issuecomment-8149716792).
 - 2026-12-28, Ben by button here: PR #579 merged at `7b1cf45` as `14521f1` (pull/579
