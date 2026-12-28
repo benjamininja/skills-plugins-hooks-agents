@@ -10,29 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 21:51 UTC, during the work.
+Last state-back: 2026-12-28, 21:56 UTC, at the 300K save.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 21:51 UTC, by session de069558-12d5-4f26-a0c7-20e89dbbbeb9 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 21:33 UTC.
-**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. The docs manager was reset by this session at about 21:45 UTC, after its prep at `387ed87`. The general manager was at work at this start, and the owner-queue manager is prepared without work.
-This block: 132 lines, about 16352 bytes.
+2026-12-28, 21:56 UTC, by session de069558-12d5-4f26-a0c7-20e89dbbbeb9 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 21:33 UTC.
+**Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. The docs manager was reset by this session at about 21:45 UTC and is at work; the general manager is at work; the owner-queue manager is prepared without work.
+This block: 133 lines, about 17340 bytes.
 
 ### Next
 
 **The order at a start.** Managers that say in Saved that they are prepared are reset first.
 
-- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: two Actions (thirteen empty links, two copies in his account), the merge word for PR #601, later the one for PR #529 and for #596's PR.
-- **What carries `waits:planner` comes first.** Coming: PR #529, for the count after the repair (item 1), and a blocking finding on PR #601, if there is one (item 2).
+- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: the Decision on two heavy builders (item 7), two Actions (thirteen empty links, two copies in his account), the merge words for PR #601 and PR #602, and later the one for PR #529.
+- **What carries `waits:planner` comes first.** Coming: PR #529, for the count after the repair (item 1).
 
 1. **PR #529** (#295, medium), head `152f9cd`. **Ben chose the repair** of S1, by button in the pane on 2026-12-28 at 21:35 UTC: once more checked, then his merge word; what that check finds becomes a named limit, unless an ordinary command is refused. The form is the general manager's corrected one, the old pieces first and again last (pull/529 issuecomment-8164639602, issues/295 issuecomment-8164640211).
    - The general manager dispatches from the brief in issues/295 issuecomment-8164526362 with that correction. The planner's part: **the count at the new head,** at most 25, 40 and 1.10 (the head before gave 23, 38 and 1.04). The short way and the scripts are in the local memory note count-scripts-for-295; both Temp folders were there at 21:36 UTC.
    - After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
 2. **The follow-ups of PR #591: Ben let all three go on** (issues/587 issuecomment-8163267976).
-   - #587, #588 (PR #598, `c220a73`) and #599 (PR #600, `f937a7e`) are merged. **#596** is in Ready for the docs manager.
-   - **#176, the audit: Ben let all five open skills stay as they are** (issuecomment-8165390390); no flag and no skill changes. **PR #601** (`docs/adr-0006-revision-4`, worktree `adr-0006-revision-4`), head `11c00b0`, is the planner's own: Revision 4 of ADR-0006 and the auditor's copy of the rule. One document review through the general manager, then Ben's merge word in the queue. Its merge closes #176.
+   - #587, #588 (PR #598, `c220a73`) and #599 (PR #600, `f937a7e`) are merged. **#596** is PR #602, the docs manager's; `README.md` keeps Ben's merge word.
+   - **#176, the audit: Ben let all five open skills stay as they are** (issuecomment-8165390390); no flag and no skill changes. **PR #601** (`docs/adr-0006-revision-4`, worktree `adr-0006-revision-4`), head `d821266`, is the planner's own: Revision 4 of ADR-0006 and the auditor's copy of the rule. Its document review is over, and the six advisories are settled (pull/601 issuecomment-8165537797). Next: the general manager reads Green and asks Ben's merge word in the queue. Its merge closes #176.
    - Ben's `preferences-detail.md` is done: dotclaude pull request 31 is merged on his word (`779f46f`) and pulled.
    - The files of item 5, on a morning.
 3. **#581, #584 and #590 are merged** (PR #589, PR #594 as `9ddcadc`, PR #592). Left of them:
@@ -48,8 +48,8 @@ This block: 132 lines, about 16352 bytes.
 5. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
 6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, once he has opened the desktop app again: the pane of the chat that sends must show `owner-queue 0.24.1`, and at least one other chat is open. **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`.
-7. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager; nothing is posted yet. When the figures are there: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
-8. **Cards:** at work are #295 (PR #529) and #176 (PR #601). In Ready: #596.
+7. **#551, a second heavy place:** part 1 is done and speaks for it: nothing failed side by side, 96.4 s against 76.9 s alone, 1.25 times (issuecomment-8165508044; the planner checked the arithmetic). **Ben chooses in the queue,** 'Allow two heavy builders at the same time?'. On (a), which is also the go for its builder: record it on #551, read part 2 once more against `main`, move the card to Ready, and tell the general manager. On (b): #550 loses `held` and goes to Ready. On (c): close both with the reason. **#550,** the waiting line, is designed and `held` until then.
+8. **Cards:** at work are #295 (PR #529), #176 (PR #601) and #596 (PR #602). In Ready: nothing. Next to go there: #551, on Ben's answer.
 9. **#430** (with Ben), **#515** (the restore guide), **#456** and **#323:** nothing before the count of 2027-01-04.
 
 **Later, each with its trigger**
@@ -61,10 +61,10 @@ This block: 132 lines, about 16352 bytes.
 
 ### Waiting
 
-- **On Ben,** in his queue: 'Remove two old skill copies from the Claude account' (`Session:` de069558-12d5-4f26-a0c7-20e89dbbbeb9), and the docs manager's 'Remove the thirteen empty skill links on this machine'. Coming: the merge word for PR #601, the one for #596's PR, and the one for PR #529 after its last round; the live try of item 6, after an opening of the app. Later: the point of item 4 and the Action of item 5.
-- **On the general manager:** the repair on PR #529, and the review of PR #601. **On the docs manager:** #596. **On the owner-queue manager:** nothing; it waits for the live try.
+- **On Ben,** in his queue: 'Allow two heavy builders at the same time?', 'Remove two old skill copies from the Claude account' and 'Restart the Tools planner: two lines in its chat' (all three `Session:` de069558-12d5-4f26-a0c7-20e89dbbbeb9), and the docs manager's 'Remove the thirteen empty skill links on this machine'. The first and the third were sent to the general manager at this save. Coming: the merge words for PR #601 and PR #602, and the one for PR #529 after its last round; the live try of item 6, after an opening of the app. Later: the point of item 4 and the Action of item 5.
+- **On the general manager:** the repair on PR #529, and Green and the merge question for PR #601. **On the docs manager:** PR #602. **On the owner-queue manager:** nothing; it waits for the live try.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on #586.
-- **On the Dugout app manager:** the timing of #551.
+- **On the Dugout app manager:** nothing; the timing of #551 is posted.
 - **Running beside this chat:** nothing.
 
 ### Peers
@@ -99,6 +99,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, the planner: the six advisories on PR #601 are settled: an installer stays a reason for manual, an uncommitted edit is an accepted gap, a skill that is manual today keeps its flag until Ben decides, and all five Intent skills rest on their local note (pull/601 issuecomment-8165537797, issues/176 issuecomment-8165538399).
 - 2026-12-28, Ben by button in the pane: all five skills of the audit's open rows stay startable, and ADR-0006 is corrected to his measure (issues/176 issuecomment-8165390390).
 - 2026-12-28, the planner: the audit's 13 clear verdicts are taken; no edit of `microsoft-docs` is proposed, because its fallback is Microsoft's own package and no harm is known (issues/176 issuecomment-8165279458).
 - 2026-12-28, Ben by button in the pane, three at once: the small repair for PR #529, the merge of PR #597 at `bd8aee4`, and the start of the audit of 18 skills. The managers that got the answers record them on #295, PR #597 and #176.
