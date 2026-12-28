@@ -32,32 +32,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 12:53 UTC, by session 4f0d0c4f-2ce0-43d2-891e-444ccc8b104c, the lane's sixteenth start, made by a reset
-of the Tools planner. **Prepared, at about 260K tokens:** its next work waits for 15:00 UTC. Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
+2026-12-28, 17:45 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
+pasted line. Not prepared: at work, at about 170K tokens. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-This block: 149 lines, about 10809 bytes. The read list was not measured again.
 `main`, the main checkout and the live clone stand at `e360aa4` (PR #583); `main`'s tests there ended green.
-**The plan's weekly usage stood at 94% at 12:37 UTC on 2026-12-28;** it starts again at 15:00 UTC. Look at it with
-`get_usage` before a reviewer or a builder is started.
+The plan's weekly usage stood at 3% at 17:36 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+builder is started.
 No subagent or background run is left.
 
 ### Next
 
-1. **Dispatch #581 at once, but not before 15:00 UTC on 2026-12-28** (medium, `venv: light`, not heavy, no profile; the
-   setup page for another owner, with the MIT license). Ben's go stands, by button here too (issues/581
-   issuecomment-8150855101; the planner's record is issuecomment-8150825156). The card is in Ready, nothing blocks it.
-   Look at `get_usage` first: the week must have started again. Proposed name: `t581-setup-page`. The body is the brief.
-   After the dispatch: the lane's line on the ticket, and the card to In Progress. No other vendor or `README.md` ticket
-   runs beside it.
-2. **The skills Ben chose** (issues/176 issuecomment-8150594389: all 13 leave, `tdd` with the map form and the design
-   check get their place first, rounds of up to four questions). Three drafts wait for the planner on #176, which
-   carries `waits:planner`: the ten that leave now (issuecomment-8150646614), the rule text
-   (issuecomment-8150647167), the last three (issuecomment-8150647649).
-   - When the first one is filed: one message to the dynasty planner, with its `CLAUDE.md:115-121`,
-     `discord_bot/README.md:126` and `discord_bot/rankings.py:3`.
-   - When it has merged: Ben's Action for the ten empty links, and the question about the older copies in his
-     Claude account (`fantasy-football-python`, `caveman`, `grill-me`, `grill-with-docs`, `ponytail`).
+1. **#581 is being built** by `t581-setup-page` (In flight, below). When it reports its PR green: the re-proof, with the
+   changed setup steps read against the two plugin READMEs and `LICENSE` against `gh api licenses/mit`, the review
+   where the rules ask for one, then the merge. No other vendor or `README.md` ticket runs beside it. After the merge:
+   GitHub shows the repository under MIT, and one line to the planner, who moves #585 to Ready.
+2. **The skills Ben chose** (issues/176 issuecomment-8150594389). The planner filed the three drafts
+   (issuecomment-8150953936); all are in this order, one at a time, since they share `README.md` or the catalog:
+   - **#585,** the ten skills that leave now: low, this lane, after #581. The planner tells the dynasty planner.
+     When it has merged: Ben's Action for the ten empty links. The planner has Ben asked about the older copies in
+     his Claude account after it.
+   - **#588,** one file with the MIT notices of the five sources: low, this lane, after #585.
+   - **#587,** the last three skills: low, this lane, blocked by #586, the planner's own PR of the rule text.
+   - #176's own audit waits for #585.
 3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
@@ -68,18 +65,19 @@ No subagent or background run is left.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-28, 12:37 UTC: no mark.
+     2026-12-28, 12:54 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
 - On Ben: nothing. No queue entry.
-- On the planner: the three drafts on #176. #176's own audit comes after them, over the skills that stay.
+- On the planner: #585 to Ready once #581 has merged, and #586, which holds #587.
 
 ### In flight
 
-None. `t57-wayfinder-research` is closed out: worktree, branch and session are gone.
+- `t581-setup-page`, #581, medium, session 72307013-4974-45ee-a676-8107cd665ca6, dispatched 2026-12-28 at 17:37 UTC
+  from `e360aa4` on Ben's go (issues/581 issuecomment-8158810917). No PR yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -107,7 +105,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 ### Reads and checks due
 
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
-  waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43.
+  waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43. It had not started
+  at 17:36 UTC; GitHub starts it hours late in most weeks.
 - At the next builder's re-proof: did the security-review agent read the diff? Read its own record and post it on #574.
   It is the last of three; two are recorded (issues/574 issuecomment-8150497547).
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
