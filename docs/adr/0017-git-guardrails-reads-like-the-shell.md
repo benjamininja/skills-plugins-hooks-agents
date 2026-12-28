@@ -121,13 +121,22 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   holds more than one command, and that the new cut did not give, is read
   whole as well, by the readings that hook had and none of the odd-syntax
   readings (with them, harmless scripts would be refused again); the word
-  reader of today is used, not the code of then. The text
-  with every redirection pair reduced is exactly the one of the hook before
-  #295, so it leaves input duplication alone; the first text still reduces
-  it. On the cut the hook is therefore not weaker than the hook before #295.
-  One exception was found: an option of git of its own that stands after a
-  later word that reads as git can swallow the word that was refused before;
-  git itself does not take such an option there.
+  reader of today is used, not the code of then. Those pieces are read before
+  the pieces of the new cut and once more after them: a switch to `main` in
+  such a piece must be known before a later push, and a push in such a piece
+  must be judged after an earlier switch (the re-check at 152f9cd found the
+  order wrong: read last alone, a switch that only an old piece shows came
+  after the push was judged). The text with every redirection pair reduced is
+  exactly the one of the hook before #295, so it leaves input duplication
+  alone, every pair of it; the first text still reduces it. On the cut the
+  hook is therefore not weaker than the hook before #295 in the classes
+  tried. Two differences are known. An option of git of its own that stands
+  after a later word that reads as git can swallow the word that was refused
+  before; git itself does not take such an option there. And a push followed
+  by a switch to `main` in such a piece is refused, where the hook before #295
+  passes it on a feature branch, since the old pieces are read first; a plain
+  switch after a push that the new cut also gives still passes (a push that
+  only an old piece shows is judged again after the switch, and is refused).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
   marks; a git name and its verb both built at run time, such as both kept

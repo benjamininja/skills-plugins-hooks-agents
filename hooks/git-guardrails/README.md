@@ -148,12 +148,19 @@ this is a behavior adaptation.
   which holds more than one command, and which the new cut did not give, is
   read whole as well, by the readings that hook had and none of the
   odd-syntax readings of #295 (those would refuse harmless scripts again);
-  the word reader of today is used, not the code of then. So on the cut
-  the hook is not weaker than the hook before #295: each slip of the new cut
-  leaves what the old cut caught still caught. One exception was found: an
-  option of git of its own that stands after a later word that reads as git
-  can swallow the word that was refused before. git itself does not take such
-  an option there. Two of the rules of the new cut are narrow. A comment sign counts only inside a
+  the word reader of today is used, not the code of then. Those pieces are
+  read before the pieces of the new cut and once more after them: a switch to
+  `main` in such a piece must be known before a later push, and a push in
+  such a piece must be judged after an earlier switch. So on the cut the hook
+  is not weaker than the hook before #295 in the classes tried: each slip of
+  the new cut leaves what the old cut caught still caught. Two differences
+  are known. An option of git of its own that stands after a later word that
+  reads as git can swallow the word that was refused before; git itself does
+  not take such an option there. And a push followed by a switch to `main` in
+  such a piece is refused, where the hook before #295 passes it on a feature
+  branch, since the old pieces are read first; a plain switch after a push
+  that the new cut also gives still passes (a push that only an old piece
+  shows is judged again after the switch, and is refused). Two of the rules of the new cut are narrow. A comment sign counts only inside a
   substitution, a process substitution, backticks, or a bracket that opens
   where a command starts; in a bracket inside a sentence, such as a ticket
   number in brackets in a commit message, it is text. A comment ends where
@@ -174,9 +181,9 @@ this is a behavior adaptation.
   sign: the sign is then a plain word, and the `&` or `|` still ends the
   command. PowerShell has no backslash escape, so the command is also read
   with every pair dropped; that second text is exactly the one of the hook
-  before #295, so it drops `&>`, `>&` and `>|` and leaves `<&` alone (a
-  command of the form that the shell itself refuses keeps its `&` as a
-  separator there).
+  before #295, so it drops `&>`, `>&` and `>|` and leaves `<&` alone: every
+  input duplication keeps its sign there, so its `&` stays a separator in
+  that text, whether or not the shell accepts the command.
   These readings cover the forms named here and no more: the classes that
   stay open are listed under "The odd-syntax reader is not complete", below.
 - **Prose in a here-document can be refused.** The hook does not know that

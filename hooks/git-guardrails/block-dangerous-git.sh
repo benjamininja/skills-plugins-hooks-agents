@@ -956,12 +956,20 @@ function cmdstart(s, i,    j, k, ch, w) {
 # This cut is not the only one: each of its slips can lose what the cut of the
 # hook before #295 caught, so that cut runs beside it (toplevel_main below,
 # word for word), and a piece it gives that this cut did not is read whole,
-# without the odd-syntax readings. On the cut the hook is therefore not weaker
-# than the hook before #295: what that hook refused because of how it split a
-# command, this one refuses too, and what it adds on the cut is only what that
-# hook refused. The one exception found: an option of git of its own that
+# without the odd-syntax readings (old_pieces below). Those pieces are read
+# before the pieces of this cut, and once more after them: a switch to main
+# that only such a piece shows must be known before a later push, and a push
+# that only such a piece shows must be judged after an earlier switch. Read
+# last alone, the switch came too late for the push. Read first alone, a plain
+# switch followed by such a push passed in some spellings.
+# On the cut the hook is therefore not weaker than the hook before #295 in the
+# classes tried: what that hook refused because of how it split a command, this
+# one refuses too. Two differences are known. An option of git of its own that
 # stands after a later word that reads as git can swallow the word that was
-# refused before; git does not take such an option there.
+# refused before; git does not take such an option there. And a push followed
+# by a switch to main in such a piece is refused where the hook before #295
+# passes it on a feature branch, since the old pieces are read first; a plain
+# switch after a push that the new cut also gives still passes.
 function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
   nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS); split("", CM)
   for (i = 1; i <= L2; i++) {
@@ -1023,6 +1031,17 @@ function toplevel_main(s,    i, c, q, depth, bt, start, L2) {
   }
   U[++nu] = substr(s, start)
 }
+# The pieces of the cut of main that this cut did not give and that hold more
+# than one command, each read whole without the odd-syntax readings. Called
+# before and after the pieces of the new cut.
+function old_pieces(    t, tt) {
+  for (t = 1; t <= nu; t++) {
+    if (U[t] in GAVE) continue
+    tt = U[t]
+    gsub(/(&&|\|\||;|\||&)/, "\n", tt)
+    if (split(tt, P, "\n") > 1) readings(U[t], 0, 1)
+  }
+}
 # The top-level cwd (above, at HOOK_CWD), from the input with its line ends
 # flattened. Empty when there is none.
 function cwd_of(s,    n, depth, i, c, j, d, key, k, m) {
@@ -1058,21 +1077,17 @@ NR == 1 { print cwd_of($0); next }
   print "\036"
   toplevel($0)
   split("", GAVE)
+  for (t = 1; t <= nt; t++) GAVE[T[t]] = 1
+  toplevel_main($0)
+  old_pieces()
   for (t = 1; t <= nt; t++) {
-    GAVE[T[t]] = 1
     tt = T[t]
     gsub(/(&&|\|\||;|\||&)/, "\n", tt)
     np = split(tt, P, "\n")
     for (p = 1; p <= np; p++) readings(P[p], 1)
     if (np > 1) readings(T[t], 0)
   }
-  toplevel_main($0)
-  for (t = 1; t <= nu; t++) {
-    if (U[t] in GAVE) continue
-    tt = U[t]
-    gsub(/(&&|\|\||;|\||&)/, "\n", tt)
-    if (split(tt, P, "\n") > 1) readings(U[t], 0, 1)
-  }
+  old_pieces()
 }'
 
 # Split on shell separators (&&, ||, ;, |, &) and check each segment on its
@@ -1082,10 +1097,12 @@ NR == 1 { print cwd_of($0); next }
 # The readings are built first: if awk is missing or fails, or prints
 # nothing for a command that is not blank, the hook blocks rather than
 # check nothing.
-# The awk program splits each command twice: on every separator, as before
-# (each piece judged as it is and by its readings), and only on separators
-# outside quotes, parentheses and backticks (a piece that holds more than
-# one of the first kind is also read whole).
+# The awk program cuts each command twice (the new cut and the cut of main),
+# and splits the pieces of the new cut on every separator, as before (each
+# piece judged as it is and by its readings). A piece of the new cut that
+# holds more than one command is also read whole. A piece of the cut of main
+# that the new cut did not give is read whole too, before the pieces of the
+# new cut and once more after them.
 #
 # One awk run does it all (#289): line 1 is the hook input with its line ends
 # flattened, for the cwd; line 2 the command; then, each when it differs, the
@@ -1096,7 +1113,8 @@ NR == 1 { print cwd_of($0); next }
 # no backslash escape, so REDIRECTED_ALL reduces every pair, and it is read too
 # when it differs. REDIRECTED_ALL is the text of main: it reduces the pairs
 # that main reduces and not input duplication (`<&`), which only REDIRECTED
-# reduces; reducing it there took away refusals of main.
+# reduces; reducing it there took away refusals of main. So in that second
+# text every input duplication keeps its sign.
 reduce_pair() {
   local s=$REDIRECTED out='' piece run
   [[ "$1" != '<&' ]] && REDIRECTED_ALL=${REDIRECTED_ALL//"$1"/"$2"}

@@ -439,6 +439,70 @@ def test_harmless_scripts_beside_the_old_cut_still_pass(command, folder, request
     assert result.returncode == 0, result.stderr.decode()
 
 
+# The repair of S1 (#295, the re-check at 152f9cd): a switch to `main` that only an
+# old piece shows must be known before a later push, and a push that only an old
+# piece shows must be judged after an earlier switch. So the pieces that only the
+# old cut gives are read before the pieces of the new cut, and once more after
+# them. Each S1 case passed through the hook of 152f9cd on a feature branch.
+S1_SWITCH_THEN_PUSH = [
+    ("s1-checkout-newline", "Bash", "git checkout $(true # (a; b)\n) main\ngit push"),
+    ("s1-switch-newline", "Bash", "git switch $(true # (a; b)\n) main\ngit push"),
+    ("s1-checkout-semicolon", "Bash", "git checkout $(true # (a; b)\n) main; git push"),
+    ("s1-push-origin", "Bash", "git checkout $(true # (a; b)\n) main\ngit push origin"),
+    ("s1-powershell", "PowerShell", "git checkout $(true # (a; b)\n) main\ngit push"),
+    ("s1-braces", "Bash", "git checkout $(echo ${x/ #/(a;b)}; echo -q) main; git push"),
+    ("s1-backticks", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git checkout `echo -q; true` main; git push"),
+]
+
+# The mirror: a plain switch, then a push that only an old piece shows. Reading the
+# old pieces only first lets rows with backticks pass on a feature branch.
+S1_MIRROR = [
+    ("mirror-c-option", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git checkout main; git -c user.name=`echo q; true` push"),
+    ("mirror-C-option", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git switch main; git -C `echo .; true` push"),
+    ("mirror-c-other", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git checkout main; git -c x=`echo q; true` push"),
+    ("mirror-comment", "Bash", "git checkout main; git -c x=$(true # (a; b)\n) push"),
+    ("mirror-comment-ps", "PowerShell", "git checkout main; git -c x=$(true # (a; b)\n) push"),
+    ("mirror-braces", "Bash", "git checkout main; git -c x=$(echo ${x/ #/(a;b)}; echo q) push"),
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("case", S1_SWITCH_THEN_PUSH + S1_MIRROR,
+                         ids=[c[0] for c in S1_SWITCH_THEN_PUSH + S1_MIRROR])
+def test_a_switch_and_a_push_that_only_an_old_piece_shows_are_refused(case, folder, request):
+    _, tool, command = case
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("command", [
+    # a push, then a plain switch to main: the push was judged before the switch
+    "git push\ngit checkout main",
+    # a switch to another branch in the odd syntax, then a push
+    "git checkout $(true # (a; b)\n) feature/x\ngit push",
+])
+def test_a_push_before_a_plain_switch_and_a_switch_elsewhere_still_pass(command, on_feature):
+    result = run_hook(command, project_dir=on_feature)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The one refusal that `main` does not make, named as a limit in the documents: the
+# old pieces are read first, so a push followed by a switch to `main` in that
+# syntax is refused where `main` passes it on a feature branch.
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+def test_a_push_then_a_switch_to_main_in_an_old_piece_is_refused(folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook("git push\ngit checkout $(true # (a; b)\n) main", project_dir=project)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
 def test_branch_name_in_another_segment_does_not_block(on_feature):
     result = run_hook("git push origin my-feature && echo main", project_dir=on_feature)
     assert result.returncode == 0, result.stderr.decode()
