@@ -14,12 +14,13 @@ this file is state. History is git's.
 planner's reset. **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on
 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `9ddcadc` (PR #594, the owner-queue lane, mod 0.24.1), and its test run on `main` is green.
+`origin/main` and both checkouts are at `4eebfce` (PR #593, the docs lane, ten skills removed). Its test run on `main`, 52371677781,
+was still running at the pull; the docs manager reads it, and this manager merges nothing before it is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 160 lines / about 12294 bytes (budget 300 / 18,000).
+Size of this block: 161 lines / about 12476 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -59,7 +60,7 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing; the queue is empty.
+- On Ben: one Action, "Remove the ten empty skill links on this machine" (#585), of the docs manager, which gets the answer.
 - On #295's builder: its new head.
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
@@ -67,7 +68,7 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It is on the last answer round. It
   stood at about 235K before it, so it may save at 300K; then a fresh builder goes on in its worktree, on the same go.
-- Not this manager's: #585, PR #593, of the docs lane. #590 and #584 are merged, and their managers closed them out.
+- Not this manager's: #585, PR #593, of the docs lane, is merged; its closeout is the docs manager's.
 
 The last sweep was after PR #591; no merged branch and no merged worktree is left over.
 
