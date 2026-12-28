@@ -33,13 +33,13 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-28, 18:30 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
-pasted line. Not prepared: at work, at about 295K tokens. Compacts since the last clear: 0.
+pasted line. **Prepared, at about 290K tokens:** two builders are running and report by message or on their tickets. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 `main`, the main checkout and the live clone stand at `abc7659` (PR #589); `main`'s tests there ended green.
 The plan's weekly usage stood at 5% at 18:25 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left.
+No subagent or background run is left. No memory was written: nothing new for it.
 
 ### Next
 
