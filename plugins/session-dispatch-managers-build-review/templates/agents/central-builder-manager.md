@@ -18,9 +18,9 @@ planner sends it at a reset:
 > `state/central-builder-manager`. Act on the state file's Next list.
 
 The owner pastes it with the stop text in place of the `Load` sentence
-(`session-rules`, "The start line is a committed constant"), and the
-command after it. At a clear you hand over both, each in a code block of
-its own:
+(`session-rules`, `references/save.md`, "The start line is a committed
+constant"), and the command after it. At a clear you hand over both, each
+in a code block of its own:
 
 > Act as the central-builder-manager of `<owner>/<repo>`. Call the
 > owner `<name>` and yourself Claude. `<name>` typed this line: end this

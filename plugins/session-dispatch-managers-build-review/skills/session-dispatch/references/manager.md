@@ -59,9 +59,9 @@ Fresh output of:
 
 One PR per check-in, one commit per topic. Before a compaction or a
 `/clear` the session rewrites the Current block of its own state file
-(`templates/MANAGER.md`, `templates/PLANNER.md`; `session-rules`, "A
-state file holds"), so a new session can resume from the repository
-alone. Nothing is stacked: history is git's. The Waiting section lists
+(`templates/MANAGER.md`, `templates/PLANNER.md`; `session-rules`,
+`references/save.md`, "A state file holds"), so a new session can resume
+from the repository alone. Nothing is stacked: history is git's. The Waiting section lists
 each open entry the session raised,
 with its title and the `Session:` id it names. A `/clear` gives a new
 id, and the `owner-queue` mod moves the entries by a claim
