@@ -8,20 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 19:00 UTC, by session
+2026-12-28, 19:18 UTC, by session
 f7175e3a-3365-422a-a38f-33842722c755, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:27 UTC by its
-planner's reset. **At work, not prepared.** Compacts since
+planner's reset. **Prepared, at the planner's ask, at about 273K.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `5fcfe06` (PR #592, the docs lane). `main`'s run is green at `eca969e`; the one at `5fcfe06`
-was still running when last read: read it before the next merge.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
+`origin/main` and both checkouts are at `9ddcadc` (PR #594, the owner-queue lane, mod 0.24.1), and its test run on `main` is green.
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is idle (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 158 lines / about 12241 bytes (budget 300 / 18,000).
+Size of this block: 160 lines / about 12560 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -35,15 +34,18 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303). The answer
-   round is done at `eca8c2b` (pull/529 issuecomment-8160685920). **The re-check stopped it** (pull/529 issuecomment-8161026202): R1 and
-   R3 hold, but N1, N2 and N3 are refused by `main` and pass here, confirmed on the hooks. By the planner's stop rule (pull/529
-   issuecomment-8159234635) it goes to Ben by button here, with no second answer round without his word. **First the planner answers**
-   (`waits:planner` is on): is it sound that the hook reads both splits, `main`'s beside the new one, and what do the count and the
-   time say? **Then Ben's button,** three ways: both splits, merge as it is with the three named as limits, or close it unmerged. After
-   a change: CI, a fresh re-check, the planner's count, the hook tests in six shards (`shards.sh`), hygiene, the re-proof, Ben's
-   word. The hygiene check passes at `eca8c2b`; the hook tests were not run there. **No input goes on GitHub.** The private
-   inputs and scripts: the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
+1. **PR #529** (#295, medium), "Finish it small", at `eca8c2b`: **not Green, stopped.** R1 and R3 hold, but the re-check found N1, N2 and
+   N3: `main` refuses them and this head passes them, confirmed on the hooks (pull/529 issuecomment-8161026202). The count is within
+   its limits: 23, 38, time 0.998, and no real call that `main` refuses passes (issuecomment-8161063120). The detail of way 1, both splits
+   are read, with four things to check: issuecomment-8161121848. **The planner answers on the PR and puts the choice to Ben in its own
+   chat. This manager asks Ben nothing on that choice.** At the start: read the PR whole, for the planner's answer and Ben's.
+   - **A change:** Ben's choice opens the second answer round. The builder gets the planner's brief and the private inputs of N1 to N3 by
+     message, then CI, a fresh re-check, the planner's count and time, the hook tests in six shards (`shards.sh`, not while the
+     planner measures time), hygiene, the re-proof, and Ben's merge word by button here.
+   - **As it is:** the documents name N1 to N3 as weaker than `main` (R2 and R5 are open for that), which is a new head too.
+   - **Closed unmerged:** close the PR and close out the builder; the script refuses an unmerged branch, so that goes in Ben's queue.
+   The hygiene check passed at `eca8c2b`; the hook tests were not run there. **No input goes on GitHub.** The private inputs and
+   scripts: the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -60,14 +62,14 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing; the queue is empty.
-- On the planner: the design question and the count for PR #529 (pull/529 issuecomment-8161026202).
+- On the planner, and through it on Ben: the answer and the choice for PR #529 (`waits:planner`).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
 ### In flight
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported its answer round at
-  `eca8c2b`, pushed, and is idle. It has not been told of the re-check: it waits for Ben's answer.
-- Not this manager's: the worktrees of #584, #585 and #590, of the two lanes. The docs manager closes out #590 itself.
+  `eca8c2b`, pushed, and is idle. It has not been told of the re-check, and gets no message before Ben has chosen.
+- Not this manager's: #585, PR #593, of the docs lane. #590 and #584 are merged, and their managers closed them out.
 
 The last sweep was after PR #591; no merged branch and no merged worktree is left over.
 
