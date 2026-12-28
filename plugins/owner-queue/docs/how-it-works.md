@@ -30,7 +30,8 @@ the right file, without any session handing it over.
    - `turn.start`, `turn.complete`, `session.measure`: mark the session busy or idle and record its context size,
      through `save()` and `tend()` (Part 4).
    - `session.end`: records a `/clear` or a close (Part 4).
-   - `command.run` for `owner`: `refresh()` without prompts; then `/owner show` prints entries as text (`shown()` in
+   - `command.run` for `owner`: `refresh()` without prompts (no prep, no restart, no Bring to chat is sent, but
+     `deliver()` runs, so `/owner` can send a carried answer); then `/owner show` prints entries as text (`shown()` in
      `parse.ts`), `/owner role` is `roleCommand()`, `/owner id` prints this session's id, and plain `/owner` calls
      `show()`, which opens the pane.
    - `prompt.compose`: when a queue file exists, adds a section that gives the session its own id, so it can write
@@ -77,7 +78,7 @@ the right file, without any session handing it over.
    is still the one it was given. A miss starts over, `TRIES` (3) times in all, and the write is then refused as busy.
    A write that rejects is not tried again, since the file may be part written.
 
-Read at version 0.23.2, commit 36b08f7
+Read at version 0.24.0, commit 50e374d
 
 ## Part 2: how the pane and a row are drawn
 
@@ -86,7 +87,7 @@ stay quick to redraw while the owner types.
 
 1. The `Pane` hook reads no file. It draws from the mod's state: `queue`, `staged`, `comments`, `open` (which rows are
    open), `writing` (which comment boxes are open), `strokes`, `readAt` (the time of the last read), `roster` (the
-   tracked sessions), and `page` and `filter`, which the pane keeps for the session. It also reads four module
+   tracked sessions, with the red cards of a planner's restart, Part 6), and `page` and `filter`, which the pane keeps for the session. It also reads four module
    variables, `changed`, `drafts`, `editing` and `answering`, which are not state; that is why `strokes` is bumped to
    redraw. `refresh()` puts the parsed queue into state, a press changes state, and the host redraws.
 2. Three shelves, built by `shelves()` inside the hook: "Decisions for you" and "Actions by your hand" (`waiting()` in
@@ -119,12 +120,13 @@ stay quick to redraw while the owner types.
     End of Day (`endOfDay()`), the Queue and Start lines page buttons, Expand all, Collapse all, Submit and Clear while
     something is staged, what waits for sessions that are not running, and the source paths with the time of the last
     read. The Start lines page draws one card per tracked session from `roster`, which `roll()` builds at each read
-    (Part 4); Copy start line is `copyStartLine()` and Prepare is `prepareOne()`. See [Tracked sessions and start
+    (Part 4); Copy start line is `copyStartLine()` and Prepare is `prepareOne()`. A planner's restart card is drawn
+    at the top of both pages, and its Copy start line is `copyRestartLine()` (Part 6). See [Tracked sessions and start
     lines](../README.md#tracked-sessions-and-start-lines).
 
 `shelves()`, `part()` and `row()` are not top-level: each is declared inside the `Pane` hook.
 
-Read at version 0.23.2, commit 36b08f7
+Read at version 0.24.0, commit 50e374d
 
 ## Part 3: staging and Submit
 
@@ -145,13 +147,15 @@ and what is written must be written once, whole, and told to the right session.
    write may have been cut short is kept (`cutShort`).
 5. `submit()` lets one run at a time (`isSubmitting`) and calls `submitOnce()`. It does nothing if both areas are
    empty. It builds the stamp `pane, <day> <time>, session <id>`, sorts each held thing by the queue file its entry
-   came from (one it cannot place counts as "not found"), and calls `write1()` once per file.
+   came from (one it cannot place counts as "not found", except an entry that a write which rejected may have cut out of
+   its file: that stays staged until the pane has the entry again), and calls `write1()` once per file.
 6. `write1()` calls `guarded()` (Part 1, step 8) with a function that makes the new text. It skips a staged choice for
    an entry that already has an Answer which is not the one the pane showed at the press, and says so. The new text
    comes from `commit()` in `parse.ts`: per entry, the Note lines first (`note()`), then the Answer line (`answer()`)
    or the ticked box (`tick()`). A staged option that no longer fits the entry (`fits()`) is not written and is
    reported as changed. An entry that is no longer open is reported as missing. Both lines end in the stamp. Part 5
-   does not read the stamp: it compares the whole line with the record stored here.
+   does not use the stamp to know a line again: it compares the whole line with the record stored here. But `deliver()`
+   and `carried()` read the time out of it (`said()` in `parse.ts`) and put it in the message.
 7. The file comes first and the records after it, so a refused write leaves no record behind. Once the file is
    written, `write1()` records its own marks (what this session has now been told), then the shared records: each
    Note line in the store key `notes`, a `done:` record for the raising session of each entry marked done that
@@ -165,7 +169,7 @@ and what is written must be written once, whole, and told to the right session.
    session or no session; the rest are counted as "go to the session that raised them" and `deliver()` carries them
    (Part 5). A send that fails puts back what the writes marked as said (`putBack()`), so the next read says it.
 
-Read at version 0.23.2, commit 36b08f7
+Read at version 0.24.0, commit 50e374d
 
 ## Part 4: a role session, its claim, and what a /clear moves
 
@@ -177,7 +181,8 @@ start line across the clear, and a new session must be able to take a role over.
    the module variable `self`, a `SessionRecord` from `sessions.ts`. A claim comes from a start line that
    `firstPrompt()` reads (`startLineOf()`: text that begins "Act as the" and holds "state branch"; a message another
    session sent, or a background task's notice, that is no start line is not the first prompt, so it reads the next
-   one), from an agent role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
+   one, unless an agent role is waiting, when it is; a session that holds a role with no branch takes the branch of a
+   later start line of its kind), from an agent role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
    `reclaim()` after a clear; each ends in `claim()`. `enroll()` itself never claims: on a resume or a compact it
    restores `self` from the session's record and saves it (a record that says `cleared` is left alone, and one that
    says `ended` becomes the `lost` line of step 10), and on any other start it only holds the kind.
@@ -228,7 +233,7 @@ start line across the clear, and a new session must be able to take a role over.
     instruction through `prep()` unless a fresh start line already answers it. `CONTEXT_DUE` (300,000 tokens) only
     marks a card; nothing is sent at that size. The session writes its start line to the file `startLinePath()` names.
 
-Read at version 0.23.2, commit 36b08f7
+Read at version 0.24.0, commit 50e374d
 
 ## Part 5: carrying an answer to the session that raised it, and Bring to chat
 
@@ -263,7 +268,8 @@ owner must also be able to take an entry to a chat.
    so a second press replaces the first, with a new three-character mark. Nothing is written to the queue file and
    nothing waits for Submit. [Bring to chat](../README.md#bring-to-chat-0130) describes it for the owner.
 7. `pickup()` runs in the receiving copy at each `refresh()` that may send. Each request under its own session id that
-   was not yet sent becomes one prompt, `Bring to chat: <place>, queue <name>`, submitted as the owner's words. The
+   was not yet sent becomes one prompt, `Bring to chat: <place>, queue <name>`, with `, entry <id>` where the entry has
+   one, and a second line, `Time: <time>`, submitted as the owner's words. The
    entry itself, quoted by `quoted()`, and the mod's instructions (`briefing()`) are not in that text: they wait in
    `outgoing` and go as extra context at `classic.UserPromptSubmit`, so they are never taken for the owner's words.
    The briefing tells the session to work the entry through with the owner and to end on one final question whose
@@ -280,7 +286,7 @@ owner must also be able to take an entry to a chat.
    text is staged as a comment. Anything else stages nothing and a toast says why. Nothing is written until the owner
    presses Submit.
 
-Read at version 0.23.2, commit 36b08f7
+Read at version 0.24.0, commit 50e374d
 
 ## Part 6: a planner that clears its own chat is sent its start line, once
 
@@ -317,7 +323,8 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    planner's name, when its chat was cleared and `Copy start line`. It is read from the files alone, so it comes
    when no chat sent, and goes when the role runs.
 8. The owner's own clear, a closed chat and a refused clear leave no note, so nothing is sent. With no other chat open
-   nobody sends, not the cleared chat to itself either. Read at version 0.24.0
+   nobody sends to a cleared chat into which the owner types the start line; if that chat's first text is another
+   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.24.0
 
 ## Not covered
 
