@@ -10,7 +10,7 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 12:16 UTC, during the day.
+Last state-back: 2026-12-28, 12:20 UTC, during the day.
 
 ## Current
 
@@ -32,12 +32,12 @@ Last state-back: 2026-12-28, 12:16 UTC, during the day.
 6. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). The detail and what happens to each part stand in the draft advisory GHSA-rmcm-hp7c-7x2x, section R. **Nothing unfixed goes in public text.** Ben's settings, #567, #573 and PR #578 are done. Left:
    - **the next ticket on the guard hook,** after PR #529: three parts, as the advisory's last paragraph says;
    - **#574** stays open until three builders' review agents have been read by their managers, with the new prompt text;
-   - one point for Ben alone, in the planner's local memory: by button, in a calm moment of the morning;
+   - one point for Ben alone, in the planner's local memory: by button, after his answer on #295, since PR #529 settles half of it;
    - at the end: one line without a finding on #482, and the local memory notes on the review go.
 7. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282). **Not on the first morning:** F2 of item 4 must be merged first. Then, in a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-8. **#426, the planner's restart by the pane:** #563 is merged (PR #568, mod 0.24.0). **Next is the live try, and it needs no reopening of the app** (issues/407 issuecomment-8126960360): Ben's button first, since it ends in a clear of the planner's own chat, then at the first save at 300K. Then the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. The small findings are settled (issues/426 issuecomment-8126827670).
+8. **#426, the planner's restart by the pane:** #563 is merged (PR #568, mod 0.24.0). **Next is the live try, and it needs no reopening of the app** (issues/407 issuecomment-8126960360): Ben's button first, since it ends in a clear of the planner's own chat (asked in this chat on 2026-12-28, 12:20 UTC), then at the first save at 300K. Then the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. The small findings are settled (issues/426 issuecomment-8126827670).
    **#407: the owner-queue lane ends when this check has passed; the one of #555 has** (Ben, issues/407 issuecomment-8126410291), without a new question: "Folding a lane back" in `lanes.md`.
-9. **#427, the look at this evening and the morning.** The table and its three questions stand in the body. This evening, UTC: Ben's word 18:12, both other planners and the three managers told 18:13, docs prepared 18:17, owner-queue 18:18, general 19:06. Look too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
+9. **#427 is closed:** the look at the evening and the morning is posted (issues/427 issuecomment-8149945448). Nothing was lost. The planner had not told Ben what waited on him, so the first morning turn starts with that line.
 10. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
 11. **Cards:** at work are #295 (PR #529), and by the planner #574 and #233. In Ready: #57 (docs lane, told 12:14 UTC). Then **#581** (medium, docs lane: the setup page to mod 0.24.0, Ben's ask, issues/407 issuecomment-8149716792), blocked by #233; last #176 (full audit). #574: the first of three builders' review agents did read the diff (issues/574 issuecomment-8149516189).
 12. **#359:** the line stands in all three projects. It closes when a manager has seen a builder's own WebFetch call.
@@ -55,7 +55,7 @@ Last state-back: 2026-12-28, 12:16 UTC, during the day.
 
 ### Waiting
 
-- **On Ben:** the Decision 'How should the work on the git guard hook end?' in the queue (item 5; Session eb690400-0ba5-4b5d-ba83-efaeea9c09f3). And the Decision 'Should this repository get a license?' (#581, same Session; it blocks nothing). Coming: the button on the live try (item 8); the point of item 6. Later: the merge words for PR #582 and PR #529, and the Action of item 7.
+- **On Ben:** the Decision 'How should the work on the git guard hook end?' in the queue (item 5; Session eb690400-0ba5-4b5d-ba83-efaeea9c09f3). And the Decision 'Should this repository get a license?' (#581, same Session; it blocks nothing). In the planner's chat: the button on the live try (item 8). Coming: the point of item 6. Later: the merge words for PR #582 and PR #529, and the Action of item 7.
 - **On the owner-queue manager:** nothing; the live check of #555 passed (issues/555 issuecomment-8149317417). **On the docs manager:** #57.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
@@ -92,6 +92,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, the planner: #427 is closed after its look, with no change of the text (issues/427 issuecomment-8149945448).
 - 2026-12-28, the planner: #581 is medium, after #233 and before #176; a license is Ben's choice, apart from it (issues/407 issuecomment-8149884107).
 - 2026-12-28, Ben by button in the pane: builders may run the memory-file check over their whole branch; his line is in (issues/295 issuecomment-8149003820).
 - 2026-12-28, the planner: an outside pull request is never merged itself, a ticket of the project's own takes the change up (branch of #233, `merge.md`; for Ben's word with that pull request).
