@@ -34,12 +34,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, during the day, by session 16b9b333-51d4-4547-95f7-2150cb3e13c7, named
-**tools-owner-queue-manager**. **At work,** not prepared. Compacts since the last clear: 0.
+2026-12-28, 18:30 UTC, by session 16b9b333-51d4-4547-95f7-2150cb3e13c7, named
+**tools-owner-queue-manager**. **Prepared,** at the planner's ask, for its reset. No builder is at
+work, no background command, no subagent. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
-planner's reset of 2026-12-28, 11:33 UTC (`references/reset.md`): the same chat, and the id on the
-message is the planner's under Peers.
-`main` is green at `14521f1` (PR #579, run 52288518837), where both checkouts stand.
+planner's reset of 2026-12-28, 11:33 UTC (`references/reset.md`).
+`main` is green at `abc7659`, where both checkouts stand. Since the last start `session-rules`, the
+role file and `PROJECT-RULES.md` changed (PR #582): the start-up reads bring the new text.
+The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
@@ -47,27 +49,29 @@ message is the planner's under Peers.
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **The live check of #563** is the planner's, on #426; Ben is asked first. This manager has
-   nothing to do in it, but takes a fix that the check asks for.
-2. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
+1. **Dispatch #584,** tier low, in Ready, blocked by nothing: the planner's start line is sent
+   whatever its age. The live try of #563 on #426 failed for that reason (issues/426
+   issuecomment-8150903531). Before the dispatch: the planner's answer to this manager's comment on
+   #584, that the brief misses `register.tsx`, `answer.test.ts` and `queues.test.ts`, which hold the
+   version too. It is a low ticket, so the trial of #300 covers the dispatch without Ben's word if
+   every condition there holds; the merge keeps his word.
+2. **The new live try** is the planner's, on #426, at one of its saves after the merge, the pull and
+   an opening of the desktop app; Ben is asked first.
+3. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
    part: a last push of its state, and the state PR of this branch, which merges on Ben's word.
 
-The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417); the throwaway chat
-is archived. Its record for `state/throwaway-555-check` stays in the mod's `sessions/` folder and
-holds nothing up.
+The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417).
 
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- **Nothing is left for opening the app again to do:** every running role chat, dff-app-manager
-  too, has a process that started after the pull of mod 0.24.0 (read 2026-12-28, 11:40 UTC). Ben
-  was told to wait for this manager's word on it, so he is told.
+- On the planner: the file list of #584 (Next, 1).
+- After #584's merge and pull, running chats keep mod 0.24.0 until the desktop app is opened again.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-Nothing. `t577-docs` (#577, PR #579) is closed out: worktree, branch and session removed on
-2026-12-28; its branch on GitHub is left to the general manager's sweep.
+Nothing: no builder and no open PR of this lane.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
@@ -117,6 +121,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-28, the planner: the setup page for others was ticket #581, docs lane, now closed, on
+  Ben's word here (issues/407 issuecomment-8149716792).
 - 2026-12-28, Ben by button here: PR #579 merged at `7b1cf45` as `14521f1` (pull/579
   issuecomment-8149226974).
 - 2026-12-27, the planner: #555's live check runs without opening the app again; #563's waits for
@@ -200,6 +206,10 @@ The older lines are on their tickets; the last full list is at `8272b38` of this
 - How to dispatch, re-prove and close out, as proven, and the lessons:
   the Reference part of `MANAGER.md` on
   `state/tools-central-builder-manager`. Read it when a step needs it.
+- `PROJECT-RULES.md` is read from the main checkout or `origin/main`. The state worktree holds an
+  old copy of it (seen on 2026-12-28).
+- The app starts a session for this manager only on Ben's own words typed here or his press on a
+  proposal card, not on a turn that a message opened (2026-12-28).
 - The write guard lets this session write its state worktree only after
   `EnterWorktree` with that worktree's path. A worktree made by
   `git worktree add` alone is refused. While inside it, git in the main
