@@ -10,24 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 19:04 UTC, at the 300K save.
+Last state-back: 2026-12-28, 19:07 UTC, at the 300K save.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 19:04 UTC, by session b8e953ed-601d-471d-a968-0eacb1ee10f4 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 18:16 UTC.
+2026-12-28, 19:07 UTC, by session b8e953ed-601d-471d-a968-0eacb1ee10f4 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 18:16 UTC.
 **Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. All three managers were reset by this session between 18:28 and 18:34 UTC.
-This block: 131 lines, about 16004 bytes.
+This block: 135 lines, about 16882 bytes.
 
 ### Next
 
 **The order at a start.** Managers that say in Saved that they are prepared are reset first.
 
-- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: his merge words for PR #594 and PR #529, later for PR #593.
-- **What carries `waits:planner` comes first:** it is on #585, for dynasty's answer (item 3).
+- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: his merge word for PR #594, later for PR #593.
+- **What carries `waits:planner` comes first:** PR #529, which asks for an answer (item 1); and #585, for dynasty's answer (item 3).
 
-1. **PR #529** (#295, medium), "Finish it small", at head `eca8c2b`: the count is within all three limits, 23, 38 and 0.998 (pull/529 issuecomment-8161063120). R1 and R3 are fixed, R2 and R4 are named limits (the ruling: issuecomment-8159234635). Left, with the general manager: the re-check, the hook tests, the hygiene check, Ben's merge word. There is no second answer round: a new finding worse than `main` goes to Ben by button. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
+1. **PR #529** (#295, medium), "Finish it small", at head `eca8c2b`: **not Green. The general manager asks the planner, then Ben decides by button** (pull/529 issuecomment-8161026202, with `waits:planner`). R1 and R3 are fixed, but the re-check found three classes that `main` refuses and this head passes (N1 to N3); the stop rule of issuecomment-8159234635 sends that to Ben. **Asked:** is way 1 sound and inside the limits, that is, both splits are read and the hook refuses when either one refuses? The other ways: merge as it is with the three named, or close it unmerged. Not yet looked at by the planner. To check for way 1:
+   - **The count** at `eca8c2b` was 23 and 38, time 0.998 (issuecomment-8161063120, posted before that finding was read; it looks at real calls only). If each split gives its own verdict, way 1 adds only what `main` refuses today, so the count should stay; if the pieces of both go through one loop, a piece can set the folder or the branch for the next, and it must be counted again.
+   - **The time** against 1.10: a second split is a second read, so it is measured, not assumed.
+   - Whether anything else in this pull request takes a refusal of `main` away.
+   Any answer round is a second one, which only Ben opens. After the end of it: tell the dynasty planner, then #200's new body and tier, then #213.
 2. **PR #591 is merged** (`eca969e`, #586), on Ben's word; the limit on outside pull requests is recorded as his (pull/591 issuecomment-8160196034). **Its follow-ups were stopped by Ben at their first read, and nothing of them is done; go on only on his word:**
    - the order of the skill tickets: #587 is free of #586 and shares files with #585 and #588, so it would stand right after #585;
    - Ben's `preferences-detail.md`: rounds in place of one question at a time, by a pull request in his settings repository;
@@ -59,8 +63,8 @@ This block: 131 lines, about 16004 bytes.
 
 ### Waiting
 
-- **On Ben:** the merge word for PR #594, in the owner-queue manager's chat; the restart of the dynasty planner; his word on the follow-ups of item 2. The queue was empty at 19:01 UTC; the planner's own restart comes into it by the general manager. Coming: the merge word for PR #529. Later: the merge word for PR #593, the point of item 4 and the Action of item 5.
-- **On the general manager:** the re-check and the re-proof of PR #529. **On the docs manager:** PR #593. **On the owner-queue manager:** PR #594.
+- **On Ben:** the merge word for PR #594, in the owner-queue manager's chat; the restart of the dynasty planner; his word on the follow-ups of item 2. The queue was empty at 19:01 UTC; the planner's own restart comes into it by the general manager. Coming: the choice on PR #529, after the planner's answer. Later: the merge word for PR #593, the point of item 4 and the Action of item 5.
+- **On the general manager:** nothing before the planner's answer on PR #529. **On the docs manager:** PR #593. **On the owner-queue manager:** PR #594.
 - **On the dynasty planner:** its comment on #585. An objection to the form of a map, from it or from the Dugout Standard planner, would come on #586.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
