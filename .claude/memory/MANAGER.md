@@ -8,19 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 19:18 UTC, by session
-f7175e3a-3365-422a-a38f-33842722c755, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:27 UTC by its
-planner's reset. **Prepared, at the planner's ask, at about 273K.** Compacts since
-the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
-over a reset by the planner; after any other clear he types it again.
+2026-12-28, by session
+3693c1be-4361-4a83-b526-d0df13659fbb, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started after 19:44 UTC by its
+planner's reset. **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on
+2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `9ddcadc` (PR #594, the owner-queue lane, mod 0.24.1), and its test run on `main` is green.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is idle (In flight). No reviewer, no
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 160 lines / about 12560 bytes (budget 300 / 18,000).
+Size of this block: 160 lines / about 12294 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -34,18 +33,17 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium), "Finish it small", at `eca8c2b`: **not Green, stopped.** R1 and R3 hold, but the re-check found N1, N2 and
-   N3: `main` refuses them and this head passes them, confirmed on the hooks (pull/529 issuecomment-8161026202). The count is within
-   its limits: 23, 38, time 0.998, and no real call that `main` refuses passes (issuecomment-8161063120). The detail of way 1, both splits
-   are read, with four things to check: issuecomment-8161121848. **The planner answers on the PR and puts the choice to Ben in its own
-   chat. This manager asks Ben nothing on that choice.** At the start: read the PR whole, for the planner's answer and Ben's.
-   - **A change:** Ben's choice opens the second answer round. The builder gets the planner's brief and the private inputs of N1 to N3 by
-     message, then CI, a fresh re-check, the planner's count and time, the hook tests in six shards (`shards.sh`, not while the
-     planner measures time), hygiene, the re-proof, and Ben's merge word by button here.
-   - **As it is:** the documents name N1 to N3 as weaker than `main` (R2 and R5 are open for that), which is a new head too.
-   - **Closed unmerged:** close the PR and close out the builder; the script refuses an unmerged branch, so that goes in Ben's queue.
-   The hygiene check passed at `eca8c2b`; the hook tests were not run there. **No input goes on GitHub.** The private inputs and
-   scripts: the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
+1. **PR #529** (#295, medium), **the last answer round, opened by Ben on 2026-12-28: "Fix it once more"** (pull/529
+   issuecomment-8162182405). The brief is the new body of #295; its builder has it since this session's start, with the private
+   inputs of N1 to N3 by message, and builds from `eca8c2b`. When it reports a new head with green CI:
+   - compare the hook's awk program with the planner's scratch copy `hook_C.sh` (the memory note count-scripts-for-295 has the places);
+   - give the inputs of N1 to N3, R1 to R4 and the variations as text to the new head's hook (`judge_*.py`);
+   - a fresh re-check by `pr-code-reviewer`, high, over the lines since `eca8c2b`, with the four questions of the body's "The review";
+   - `waits:planner` on the PR for the count: at most 25, 40 and 1.10;
+   - the hook tests in six shards (`shards.sh`), not while the planner measures time; hygiene; the re-proof on the PR;
+   - Ben's merge word by button here. After the merge the closeout, then #200 and #213 on the same file, one at a time.
+   **There is no further answer round:** the body's "Where it stops" says what goes in the documents and what goes to Ben.
+   **No input goes on GitHub.**
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -62,13 +60,13 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing; the queue is empty.
-- On the planner, and through it on Ben: the answer and the choice for PR #529 (`waits:planner`).
+- On #295's builder: its new head.
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported its answer round at
-  `eca8c2b`, pushed, and is idle. It has not been told of the re-check, and gets no message before Ben has chosen.
+- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It is on the last answer round. It
+  stood at about 235K before it, so it may save at 300K; then a fresh builder goes on in its worktree, on the same go.
 - Not this manager's: #585, PR #593, of the docs lane. #590 and #584 are merged, and their managers closed them out.
 
 The last sweep was after PR #591; no merged branch and no merged worktree is left over.
@@ -115,6 +113,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-28: Ben's "Fix it once more" for PR #529, by button in the planner's chat (pull/529 issuecomment-8162182405, the
+  planner's record).
 - 2026-12-28: Ben's word for #591, by button here, the new limit on outside pull requests named in the question (pull/591
   issuecomment-8160196034); merged as `eca969e`, closed out. It closed #586.
 - 2026-12-28: #574 and #359 are closed by the planner on this manager's reports (issues/574 issuecomment-8158892381,
