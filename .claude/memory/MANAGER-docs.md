@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:40 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
+2026-12-28, 21:45 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
 Tools planner. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
@@ -44,13 +44,14 @@ No subagent or background run is left.
 
 ### Next
 
-1. **#599,** the source's own license text beside `frontend-design`: low, under the trial of #300. It waits for the
-   planner (`waits:planner`): the card to Ready, and a yes to how the file reaches the builder
-   (issues/599 issuecomment-8165017057). It changes a file under `skills/`, so its merge needs Ben's word.
+1. **#599 is being built** (`t599-apache-text`): the source's own license text beside `frontend-design`. When its PR is
+   reported green: a full review at low (it changes `vendor-skills.json` and a file under `skills/`), the re-proof with
+   `tools/update_vendor_skills.py` without an argument on the PR's tree and the blob
+   `f433b1a53f5b830a205fd2df78e2b34974656c7b`, then the merge word from Ben by button here.
 2. **#176 is being worked** (`t176-skill-audit`), on Ben's go (issues/176 issuecomment-8165062693). It ends with a table
    of 18 rows on the ticket, with no file change and no PR. Then: check the table against the brief and a few of its
    file and line marks, close the builder out, and set `waits:planner` on #176 for steps 3 and 4.
-3. **#596,** two small texts from the review of PR #595: low, this lane. After #599, by the planner's order.
+3. **#596,** two small texts from the review of PR #595: low, this lane. After #599 has merged: set `waits:planner` on it, and the planner moves the card.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
@@ -70,11 +71,11 @@ No subagent or background run is left.
 - On Ben, in the queue with session b898e71a-0afb-48d7-a543-f379a342aad3:
   - the Action `Remove the thirteen empty skill links on this machine` (#587, #585). When it is ticked: list the Claude
     skills folder, and record on #585 and #587 that they are gone.
-- On the Tools planner: #599. It is prepared for its clear; its restart is an Action in the queue.
 
 ### In flight
 
 - `t176-skill-audit`, #176, medium, session c9a17dec-87c0-4476-99b0-57aef954cb63, dispatched 2026-12-28 from `c220a73`.
+- `t599-apache-text`, #599, low, session 4c1f3e53-e822-4467-9287-3af0c332fe71, dispatched 2026-12-28 from `c220a73`.
 - Closed out: `t587-remove-three-skills` and `t588-mit-notices`; their branches on origin are left for the
   general manager's sweep.
 
@@ -93,6 +94,7 @@ No subagent or background run is left.
   It had Ben's go too. Closed out.
 - #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
   from the ticket's own text and was fixed before the merge. Closed out.
+- #599, 2026-12-28: running.
 
 ### Peers
 
