@@ -366,7 +366,7 @@ export type Restart = {
   since: number
   /** The red card is drawn: the note is 5 minutes to 12 hours old, and the role has no running session. */
   isCard: boolean
-  /** The pane may send now: 1 to 30 minutes old, and the planner's own fresh start line is there. */
+  /** The pane may send now: 1 to 30 minutes old, and the planner's own start line is there (its age is not asked, #584). */
   isSend: boolean
 }
 
@@ -379,8 +379,9 @@ export type Restart = {
  * after the note (the old conversation resumed). Otherwise a note comes to a card, a send, both, or nothing.
  * Every condition is judged here, so a model's note alone sends nothing: its
  * id must be of one form, it must be as new as the last turn, the record must
- * be a planner's that is not running, and the start line must be this
- * planner's own and fresh. The id in the note is the app's id of the chat,
+ * be a planner's that is not running, and a start line must be there that is
+ * this planner's own. Its age is not asked: a start line is a committed
+ * constant, so only the note shows that a clear is meant (#584). The id in the note is the app's id of the chat,
  * which the mod cannot read and the record does not hold, so it is checked for
  * its form alone (ADR-0021, Revision 5, "What is accepted").
  */
@@ -411,7 +412,8 @@ export function restartOf(args: {
   const isSend =
     age >= NOTE_MIN_MS &&
     age <= NOTE_MAX_MS &&
-    isFresh(line, record) &&
+    line !== undefined &&
+    line.text.trim() !== '' &&
     read?.kind === record.kind &&
     read.branch === record.branch
   if (!isCard && !isSend) return undefined

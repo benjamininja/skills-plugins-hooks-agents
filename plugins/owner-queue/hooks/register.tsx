@@ -89,7 +89,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.24.0'
+const VERSION = '0.24.1'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
