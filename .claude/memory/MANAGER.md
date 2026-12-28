@@ -14,13 +14,12 @@ this file is state. History is git's.
 planner's reset. **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on
 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `4eebfce` (PR #593, the docs lane, ten skills removed). Its test run on `main`, 52371677781,
-was still running at the pull; the docs manager reads it, and this manager merges nothing before it is green.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
+`origin/main` and both checkouts are at `357dce4` (PR #595, the docs lane), and its test run on `main` is green.
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager has ended at its save (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 161 lines / about 12476 bytes (budget 300 / 18,000).
+Size of this block: 163 lines / about 13017 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -34,17 +33,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium), **the last answer round, opened by Ben on 2026-12-28: "Fix it once more"** (pull/529
-   issuecomment-8162182405). The brief is the new body of #295; its builder has it since this session's start, with the private
-   inputs of N1 to N3 by message, and builds from `eca8c2b`. When it reports a new head with green CI:
-   - compare the hook's awk program with the planner's scratch copy `hook_C.sh` (the memory note count-scripts-for-295 has the places);
-   - give the inputs of N1 to N3, R1 to R4 and the variations as text to the new head's hook (`judge_*.py`);
-   - a fresh re-check by `pr-code-reviewer`, high, over the lines since `eca8c2b`, with the four questions of the body's "The review";
-   - `waits:planner` on the PR for the count: at most 25, 40 and 1.10;
-   - the hook tests in six shards (`shards.sh`), not while the planner measures time; hygiene; the re-proof on the PR;
-   - Ben's merge word by button here. After the merge the closeout, then #200 and #213 on the same file, one at a time.
-   **There is no further answer round:** the body's "Where it stops" says what goes in the documents and what goes to Ben.
-   **No input goes on GitHub.**
+1. **PR #529** (#295, medium), at `152f9cd`: **not Green, and Ben chooses in the queue how it ends** ("How should the git guard change
+   (PR #529) end?"). N1 to N3 are closed; the re-check found S1, an order-of-reading gap that `main` does not have (pull/529
+   issuecomment-8164093682). The count is within its limits: 23, 38, 1.04 (issuecomment-8164518495). The hook tests passed at this head.
+   - **(a) The small repair:** his answer is the go. The brief is issues/295 issuecomment-8164526362 **with its correction,
+     issuecomment-8164640211: the old pieces first and again last;** first only opens a mirror case (pull/529 issuecomment-8164639602).
+     Record his answer on the PR. The builder ended at its save, so a fresh one is dispatched on the same branch: `claude stop 520014ec`,
+     then `dispatch.ps1` with the same name, medium, `-NoSetup`, `-Ticket 295`. It gets the inputs of `rows_s.py`, `rows_t.py` and
+     `rows_m.py` by message. Then: one re-check over the lines since `152f9cd`, `waits:planner` for the count, the hook tests, the
+     re-proof, Ben's merge word. What the re-check finds becomes a named limit, unless an ordinary command is refused.
+   - **(b) S1 as a named limit:** a small commit to the documents (S1 to S4), then the re-proof and his merge word.
+   - **(c) Closed unmerged:** close the PR and close out the builder; the script refuses an unmerged branch, so that goes in the queue.
+   **No input goes on GitHub.** The inputs, the scripts and both trial copies: the memory note count-scripts-for-295. After the merge
+   #200 and #213 on the same file, one at a time.
+   **PR #597,** the planner's text at `bd8aee4`: Green (pull/597 issuecomment-8164595800), Ben's merge word is asked in the queue. On his
+   yes: read Green again, merge, close out the worktree `planner-text`, then the pulls. A role file changes: tell the peers before.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -60,17 +63,16 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: one Action, "Remove the ten empty skill links on this machine" (#585), of the docs manager, which gets the answer.
-- On #295's builder: its new head.
+- On Ben, in the queue: how PR #529 ends; the merge of PR #597; the start of #176's audit (the docs manager's); Actions: the Tools
+  planner's restart (#426), the thirteen skill links (#587, the docs manager's), two skill copies in his account (#176, the planner's).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It is on the last answer round. It
-  stood at about 235K before it, so it may save at 300K; then a fresh builder goes on in its worktree, on the same go.
-- Not this manager's: #585, PR #593, of the docs lane, is merged; its closeout is the docs manager's.
+- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It saved at 300K and ended, all pushed at
+  `152f9cd`. A fresh one takes its place if Ben chooses (a).
 
-The last sweep was after PR #591; no merged branch and no merged worktree is left over.
+The last sweep was after PR #595, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -90,7 +92,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id d748dd45-d979-45c7-958d-6d966ddf86a4 (its message of 2026-12-28)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id b898e71a-0afb-48d7-a543-f379a342aad3 (the app's list, 2026-12-28)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -213,6 +215,9 @@ dff-etl-manager and dff-app-manager too.
 
 ### Lessons
 
+- A repair by order is tried in both orders: reading the old pieces first closed S1 and opened its mirror, which 19,000 random texts had
+  not shown and thirteen written rows did (PR #529).
+- The hook tests in six shards take 20 minutes when a second heavy script runs beside them, 13 alone (PR #529).
 - A reviewer's finding by reading alone can be right about the defect and wrong about its trigger: N1's two triggers passed, two other
   scripts did not. A trigger that passes is varied before the finding is closed (PR #529).
 - An old figure marked as unchecked still pulled the manager's advice the wrong way (7 against 256, PR #529): it is counted again first.
