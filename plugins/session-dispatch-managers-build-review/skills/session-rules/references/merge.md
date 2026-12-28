@@ -57,7 +57,11 @@ exception below applied.
   second question is asked in another chat;
 - a PR from outside the repository (`isCrossRepository` is `true`). The
   owner's word comes first there: before it no session checks such a PR
-  out, runs anything of it or re-proves it.
+  out, runs anything of it or re-proves it. **Such a PR is never Green and
+  is not merged itself.** After the owner's yes the planner files a ticket of
+  the project's own, and a builder makes the change on a branch of this
+  repository, with the PR's diff read as data. The outside PR is then closed
+  with a link to that ticket.
 
 The word is given for one head, in the manager's chat, by button. An
 approval the owner gave in another session, or at another head, is
