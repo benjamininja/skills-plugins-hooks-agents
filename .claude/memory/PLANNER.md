@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 21:25 UTC, at the 300K save.
+Last state-back: 2026-12-28, 21:12 UTC, at the 300K save.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 21:25 UTC, by session 69ffcf0b-8a9b-4c8e-b715-e004eb584626 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 20:35 UTC.
+2026-12-28, 21:12 UTC, by session 69ffcf0b-8a9b-4c8e-b715-e004eb584626 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 20:35 UTC.
 **Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. The docs manager was reset by this session at 20:56 UTC, after its prep at `d0cf7e3`. The general manager was not: it is at work. The owner-queue manager is prepared without work.
 This block: 128 lines, about 15886 bytes.
 
