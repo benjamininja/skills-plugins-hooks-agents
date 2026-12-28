@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 13:05 UTC, by session
+2026-12-28, 13:01 UTC, by session
 8cf1913f-4a1f-479e-9c3c-7969d374734f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:29 UTC by its
 planner's reset. **Prepared,** for the pause that Ben set until 15:00 UTC (below). Compacts since
@@ -20,7 +20,7 @@ Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manag
 reviewer is.
 **The pause** (the planner's message of 2026-12-28): no builder, no reviewer and no re-proof starts here before 15:00 UTC, so that the
 rest of the weekly usage goes to the other two planners. The builder at work finishes what it has in hand.
-**Accuracy pass,** a light one, made on 2026-12-28 at 13:05 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
+**Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
 Size of this block: 160 lines / about 12755 bytes (budget 300 / 18,000).
 
