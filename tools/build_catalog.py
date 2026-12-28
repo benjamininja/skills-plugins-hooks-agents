@@ -153,6 +153,11 @@ def main() -> int:
     agents_dir = ROOT / ".claude" / "agents"
     agent_names = sorted(p.stem for p in agents_dir.glob("*.md")) if agents_dir.exists() else []
 
+    cache_dir = ROOT / "vendor-cache"
+    vendor_cache_count = (
+        sum(1 for p in cache_dir.iterdir() if p.is_dir()) if cache_dir.is_dir() else 0
+    )
+
     lines = [
         "# Catalog",
         "",
@@ -173,7 +178,7 @@ def main() -> int:
         "are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.",
         f"- **Hooks** ({len(hook_rows)}, all installed on this machine) — deterministic event-triggered "
         "scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.",
-        "- **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for "
+        f"- **Vendor cache** ({vendor_cache_count}) — pristine, never-loaded upstream mirrors of forked skills, for "
         "diffing. See ADR-0001.",
         (f"- **Agents** ({len(agent_names)} here: {', '.join(agent_names)}) — see "
          "each agent's own frontmatter `description`, and `docs/adr/` for "

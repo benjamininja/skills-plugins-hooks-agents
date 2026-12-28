@@ -61,6 +61,18 @@ def test_authored_plugins_listed_sorted_without_version(tmp_path):
     assert "- **Plugins** (2, manifest-only)" in text
 
 
+def test_vendor_cache_count_zero_without_folder(tmp_path):
+    text = build(tmp_path, {"alpha": "Alpha does a."})
+    assert "- **Vendor cache** (0)" in text
+
+
+def test_vendor_cache_count_one_folder(tmp_path):
+    (tmp_path / "vendor-cache" / "some-skill").mkdir(parents=True)
+    (tmp_path / "vendor-cache" / "a-file.txt").write_text("not a folder", encoding="utf-8")
+    text = build(tmp_path, {"alpha": "Alpha does a."})
+    assert "- **Vendor cache** (1)" in text
+
+
 def test_second_build_changes_nothing(tmp_path):
     first = build(tmp_path, {"alpha": "Alpha does a."})
     mod = load()
