@@ -304,7 +304,8 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    for a card or a send, the note holds one id of the form `local_` and a UUID (`noteIdOf()`), is as new as the
    record's last turn start (`isFresh()`), and `seenOf()` does not count the record as running (`cleared`, `closed`
    and `stopped` pass). A note 5 minutes to 12 hours old is a card. One 1 to 30 minutes old is also a send when the
-   planner's own start line is fresh and `startLineOf()` reads the record's kind and branch from it.
+   planner's own start line is there, not empty, and `startLineOf()` reads the record's kind and branch from it. Its
+   age is not asked (0.24.1, #584): a start line is a committed constant, and the note shows that a clear is meant.
 4. `restart()` runs where the read may prep (not in a `command.run` hook), with a guard (`isRestarting`). It removes
    a `tidy` note, then its `.sent` file; a failed removal changes nothing. **It sends only at the 15-second clock's
    read** (`isClock`), never at the read `session.start` awaits or a Refresh: the owner may be typing the start line

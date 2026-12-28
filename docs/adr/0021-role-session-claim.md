@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up; Revision 5, 2026-12-27: the pane sends a cleared planner its start line, on the planner's own note)
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up; Revision 5, 2026-12-27: the pane sends a cleared planner its start line, on the planner's own note; Revision 6, 2026-12-28: the start line's age is no condition of the send)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555; Revision 5: #563 (parent #426)
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555; Revision 5: #563 (parent #426); Revision 6: #584
 
 ## Context
 
@@ -353,3 +353,18 @@ note; what holds a planner back is the rule text of tools #562, which puts a
 planner's own restart on hold. `session-rules` and the planner's template come
 in their own pull request once this mod runs live, and that one lifts the
 hold.
+
+## Revision 6 (2026-12-28): the start line's age is no condition of the send
+
+Ticket: tools #584 (parent #426), mod 0.24.1. The first live try of Revision 5
+sent nothing. This section removes one condition of its list: that the
+planner's start line is as new as the record's last turn start. One turn
+between the save and the clear (a word of the owner, or a clear the app
+refused because a message was waiting) made the line count as out of date. A
+start line is a committed constant, the same at every clear, so its age says
+nothing; the note shows that a clear is meant, and it is still held to the
+last turn start. The pane now asks that a start line is there, not empty, and
+names the record's kind and branch. Every other condition stays. A start line
+the planner stored earlier may now be sent. The text above stays as written;
+where it names a fresh start line as a condition of the send, this section is
+current.

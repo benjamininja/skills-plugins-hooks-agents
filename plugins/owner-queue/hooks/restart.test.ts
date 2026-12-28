@@ -345,7 +345,6 @@ const FAILS: Fail[] = [
   { name: 'a start line that is no start line', plan: { line: 'What is open today?' } },
   { name: 'no start line', plan: { line: null } },
   { name: 'an empty start line', plan: { line: '' } },
-  { name: 'a start line older than the last turn', plan: { record: { turnStart: START + 1500 } } },
   { name: 'an id of another form: a bare session id', plan: { note: 'planner-1' } },
   { name: 'an id of another form: no UUID', plan: { note: 'local_abc' } },
   { name: 'an id of another form: a session id, with no local_', plan: { note: PLANNER } },
@@ -367,7 +366,18 @@ for (const one of FAILS) {
   })
 }
 
-test('a note whose record is missing sends nothing', async ($, on) => {
+test('a start line older than the last turn still sends once, to the id in the note (#584)', async ($, on) => {
+  const w = world(on)
+  // The line (START + 1000) is older than the last turn (START + 1500); the note is newer than both.
+  cleared(w, { record: { turnStart: START + 1500 } })
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+  expect(w.files.has(SENT_FILE)).toBe(true)
+})
+
+test('a note whose record is missing sends nothing',async ($, on) => {
   const w = world(on)
   cleared(w)
   w.files.delete(`${DATA}/sessions/${PLANNER}.json`)
