@@ -147,7 +147,7 @@ the personal `~/.claude/skills/`.
 |-------|-------------|--------|
 | **ponytail** | YAGNI ladder for any coding task: does this need to exist → reuse what's here → stdlib → native → existing dependency → one line → minimum code. Auto-active every response, default intensity `full`. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 
-**Agent discipline** (cross-cutting; both model-invocable):
+**Agent discipline** (cross-cutting; model-invocable):
 
 | Skill | Description | Source |
 |-------|-------------|--------|
