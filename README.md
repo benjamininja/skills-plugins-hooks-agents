@@ -83,12 +83,6 @@ Claude Code discovers skills **one level deep only** — `~/.claude/skills/<name
 
 The folders every machine uses, and the order of a cold setup, are in [docs/setup/machine-layout.md](docs/setup/machine-layout.md).
 
-The two plugins have a README each, and one page walks a second owner through the whole setup:
-
-- [`plugins/session-dispatch-managers-build-review/README.md`](plugins/session-dispatch-managers-build-review/README.md): the planner / manager / builder setup, its scripts and what the owner does by hand.
-- [`plugins/owner-queue/README.md`](plugins/owner-queue/README.md): the queue pane and how to install it.
-- [`docs/handoff/baseball-session-dispatch.md`](docs/handoff/baseball-session-dispatch.md): the steps for another owner to take the setup over or catch up with it.
-
 Link each skill individually instead, as a **directory junction** (no admin or Developer Mode needed, unlike `-ItemType SymbolicLink`; see [ADR-0003](docs/adr/0003-junction-vs-symlink-fallback.md)). Agents and hooks are linked the same way.
 
 **Whatever the links point at is what every session runs, immediately.** Pointing them at a checkout with unfinished work once left a half-finished re-vendor live for ten weeks (see [ADR-0011](docs/adr/0011-unified-distribution-architecture.md), Revision 2). There are two setups that keep unfinished work from going live; [ADR-0011 Revision 3](docs/adr/0011-unified-distribution-architecture.md) records which one this machine uses and why.
@@ -118,6 +112,12 @@ git -C C:\Users\benha\claude-live\skills-plugins-hooks-agents pull --ff-only
 ```
 
 **Junction caveat**: junctions pin an absolute local path baked in at creation time. If the checkout the links point at is moved or renamed, every junction breaks silently (skills stop resolving, hook commands are not found) — re-run the script with the new path. Each `skills/<name>/SKILL.md` is also self-contained and loadable on its own if you only want one.
+
+The two plugins have a README each, and one page walks a second owner through the whole setup:
+
+- [`plugins/session-dispatch-managers-build-review/README.md`](plugins/session-dispatch-managers-build-review/README.md): the planner / manager / builder setup, its scripts and what the owner does by hand.
+- [`plugins/owner-queue/README.md`](plugins/owner-queue/README.md): the queue pane and how to install it.
+- [`docs/handoff/baseball-session-dispatch.md`](docs/handoff/baseball-session-dispatch.md): the steps for another owner to take the setup over or catch up with it.
 
 ### Cross-tool discovery (VS Code Agents window / GitHub Copilot)
 
