@@ -21,8 +21,8 @@ re-vendored a skill and printed a "Reapply ritual" notice for one or more
 For each `known_local_edits` entry:
 
 1. Read the entry's `reason` — it describes the local edit that needs
-   reapplying (e.g. "disable-model-invocation removed", "code-review ->
-   two-axis-code-review (fork rename)").
+   reapplying (e.g. "disable-model-invocation removed", "research ->
+   deep-research").
 2. Read the current (freshly re-vendored) content of `file`.
 3. Judge whether upstream's new text still contains the thing the edit
    removed/changed, and whether the edit's rationale still applies. If
