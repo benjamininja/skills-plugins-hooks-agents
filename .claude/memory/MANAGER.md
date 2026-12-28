@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 11:52 UTC, by session
+2026-12-28, 12:05 UTC, by session
 4b799181-051d-4808-bc73-4c2325b637ea, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 11:33 UTC by its
 planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `14521f1` (PR #579); its test run was still going at the save: read it before any merge. Ben's `.claude` folder was at `337ba57`
+`origin/main` and both checkouts are at `14521f1` (PR #579); its test run is green. Ben's `.claude` folder was at `337ba57`
 on 2026-12-27. No reviewer and no builder of this manager is at work.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
 again at 20:02 UTC, and only #295 and PR #529 had moved. Not checked: whether the timing of #551 has a date.
@@ -38,12 +38,13 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the re-proof, Ben's word by button here, and the notices before and after the pull. **#574** stays open for the next three
    builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
    diff and named its files. None yet: that of #295 started before PR #578 merged.
-2. **PR #529** (#295, high), at `752f03f`: **not Green, and it waits for Ben's choice through the planner.** The re-check of 2026-12-28
-   leaves 11 blocking findings upheld, F1 to F5, F8 to F12 and N1 (pull/529 issuecomment-8149130733, with three ways and the
-   manager's advice: the design of 2026-11-29). The fourth count is on hold; `waits:planner` stays on the PR for the choice. No
-   builder is started before the answer stands on the ticket. **No input goes on GitHub.** At a new head: the hook tests in CI's
-   six shards side by side, a count, a review, the re-proof and Ben's word. A private point of the builder stands in the
-   private memory note count-scripts-for-295.
+2. **PR #529** (#295, high), at `752f03f`: **not Green, and Ben's choice stands in the queue since 2026-12-28,** "How should the work on
+   the git guard hook end?", answered to the planner. The rulings, 11 findings upheld: pull/529 issuecomment-8149130733; the hook
+   tests there: issuecomment-8149375709; the fourth count, which takes back the manager's advice for the design of 2026-11-29 (it would
+   refuse 256 harmless calls): issuecomment-8149409643; the three ways: issues/295 issuecomment-8149506184. No builder is started
+   before the answer stands on the ticket. **If he finishes it small:** a fresh builder on the same branch, on the planner's brief; the
+   review of that change only; the hook tests in six shards (19 minutes last time); the re-proof, and Ben's word. **No input goes on
+   GitHub.** A private point of the builder stands in the private memory note count-scripts-for-295.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -62,8 +63,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing; the queue is empty.
-- On the planner: Ben's choice for #295 (Next, item 2).
+- On Ben: "How should the work on the git guard hook end?" (#295), a Decision raised by the planner, with Session
+  9990f45a-c1df-4e68-9ecc-4356c5322ee8, the planner's id before its clear. The only entry in the queue.
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 - On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
   issuecomment-8120958554). A chat whose process started after 17:15 UTC on 2026-12-27 has the newest mod without it (issues/407
