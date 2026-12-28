@@ -943,7 +943,9 @@ the live clone of this repository, pinned to `main`, and not at a hand copy
 (ADR-0011, revision 4): `<live clone>\plugins\owner-queue`. A hand copy, such
 as one in `~/.claude/mods/owner-queue`, is never updated by a pull. An edit
 that is merged reaches a session after the project's builder manager pulls
-the clone, at closeout, and the session is started anew.
+the clone, at closeout, and the session is started anew. No minimum Claude
+Code version is known: the mod was last seen working on 2.1.351 (2026-12-28),
+and an older version is not tested.
 
 ```json
 "env": {
