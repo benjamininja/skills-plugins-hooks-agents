@@ -10,29 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 17:57 UTC, at the 300K save.
+Last state-back: 2026-12-28, 18:26 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 17:57 UTC, by session 6a69e382-57ad-4f93-b042-bb6d084c096b (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 17:35 UTC.
-**Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. The plan's weekly usage stood at 4% at 17:55 UTC.
-This block: 124 lines, about 15302 bytes.
+2026-12-28, 18:26 UTC, by session b8e953ed-601d-471d-a968-0eacb1ee10f4 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 18:16 UTC.
+**At work, not prepared.** Compacts since the last clear: 0.
 
 ### Next
 
-**The order at the next start.** Both managers are at work and are not reset unless they say that they are prepared.
+**The order at a start.** Managers that say in Saved that they are prepared are reset first.
 
-- **Tell Ben what waits on him:** read the queue file and both managers' chats' last lines. Expected: his merge word for PR #591, for PR #589 and later for PR #529.
+- **Tell Ben what waits on him:** the queue file, and both managers' chats' last lines. Expected: his merge word for PR #591 and later for PR #529.
 - **What carries `waits:planner` comes first:** it will be PR #529, for the count at its new head (item 1).
 
-1. **PR #529** (#295, medium), "Finish it small". The count at `a40c0e1` was within its limits (23, 38, 1.015; pull/529 issuecomment-8159012710). The review then found four blocking points (issuecomment-8159199697). **Ruled (issuecomment-8159234635):** R1 and R3 are fixed, R2 and R4 become named limits, and there is no second answer round. **Due from the planner: the count at the new head,** at most 25, 40 and 1.10; the method, now about five minutes, stands in the planner's local memory. A new finding worse than `main`, or a count above the limits, goes to Ben by button. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
-2. **PR #591** (#586, the planner's text: seven lines from the skill review, and the seven points of PR #582): head `3edb4ee`. The general manager was asked for the document review, the re-proof and Ben's merge word. The planner answers its findings (`references/code-review.md`). **After the merge:** #587 goes to Ready; Ben's `preferences-detail.md` gets rounds in place of one question at a time, by a pull request in his settings repository.
-3. **#581, PR #589** (docs lane): reviewed, sent back for one commit with seven advisory points (pull/589 issuecomment-8159224667), then Ben's merge word. **When it is merged:**
-   - **#584** (low, owner-queue lane) goes to Ready. Its manager's state is pushed at `65d6313`, not marked as prepared: ask it to prepare in one line, then reset it.
-   - **#585** (low, docs lane) goes to Ready. Before its merge, one message to the dynasty planner: its `CLAUDE.md` calls `fantasy-football-python` the primary skill, two bot files point to that skill's `data-model.md`, and its line on one question at a time goes against Ben's choice of rounds. After it: Ben is asked about the uploaded copies in his Claude account, and `.claude/memory/MEMORY.md` is corrected.
-   - Tell the docs manager in one message: #585, **#590** (haiku, in Ready since 18:00 UTC: what checks cost a private project, from Ben's question on GitHub's minutes) and **#588** (low, after #585).
+1. **PR #529** (#295, medium), "Finish it small". The count at `a40c0e1` was within its limits (23, 38, 1.015; pull/529 issuecomment-8159012710). The review then found four blocking points (issuecomment-8159199697). **Ruled (issuecomment-8159234635):** R1 and R3 are fixed, R2 and R4 become named limits, and there is no second answer round. The builder is at work on it. **Due from the planner: the count at the new head,** at most 25, 40 and 1.10; the method, about five minutes, stands in the planner's local memory. A new finding worse than `main`, or a count above the limits, goes to Ben by button. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
+2. **PR #591** (#586, the planner's text): reviewed, no blocking finding; six of the seven advisory points are in at head `69fcee0` (pull/591 issuecomment-8160022067). The general manager re-proves it and asks Ben's merge word. **After the merge:** #587 goes to Ready; Ben's `preferences-detail.md` gets rounds in place of one question at a time, by a pull request in his settings repository.
+3. **#581 is merged** (PR #589, 18:17 UTC). What it freed:
+   - **#584** (low, owner-queue lane) is in Ready. Its manager was asked at 18:22 UTC to prepare; when its line comes, reset it.
+   - **#585** (low, docs lane) is in Ready. The dynasty planner was asked at 18:22 UTC for one comment there: what dynasty must keep of `fantasy-football-python`. **No merge before that comment.** After the merge: Ben is asked about the uploaded copies in his Claude account, and `.claude/memory/MEMORY.md` is corrected.
+   - The docs manager is told of #585, **#590** (haiku, in Ready) and **#588** (low; it goes to Ready when #585 has merged).
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
@@ -44,7 +43,7 @@ This block: 124 lines, about 15302 bytes.
 6. **#426, the planner's restart by the pane: the live try of 2026-12-28 failed** (issues/426 issuecomment-8150903531). The pane sends only a start line that is as new as the planner's last turn. **#584** takes that condition out. After its merge and a new start of the desktop app: the next live try, at a planner's save, on Ben's yes. **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`. Its manager is told of the failed try when #584 goes to Ready.
 7. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager; nothing is posted yet. When the figures are there: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
-8. **Cards:** at work are #295 (PR #529), #581 (PR #589) and the planner's #586 (PR #591). In Ready: #590. Behind them: #584, #585, #587, #588. #176's audit is blocked by #585.
+8. **Cards:** at work are #295 (PR #529) and the planner's #586 (PR #591). In Ready: #584, #585, #590. Behind them: #587, #588. #176's audit is blocked by #585.
 9. **#430** (with Ben), **#515** (the restore guide), **#456** and **#323:** nothing before the count of 2027-01-04.
 
 **Later, each with its trigger**
@@ -56,8 +55,9 @@ This block: 124 lines, about 15302 bytes.
 
 ### Waiting
 
-- **On Ben:** nothing at 17:55 UTC; the queue is empty. Coming: the merge words for PR #591, PR #589 and PR #529. Later: the point of item 4 and the Action of item 5.
-- **On the general manager:** the round on PR #529, and PR #591. **On the docs manager:** PR #589. **On the owner-queue manager:** nothing.
+- **On Ben:** at 18:26 UTC one entry of the general manager's stands in the queue, the planner's restart; it is done, and that manager takes it out. Coming: the merge words for PR #591 and PR #529. Later: the point of item 4 and the Action of item 5.
+- **On the general manager:** the round on PR #529, and PR #591. **On the docs manager:** #585 and #590. **On the owner-queue manager:** its prep.
+- **On the dynasty planner:** its comment on #585. An objection to the form of a map, from it or from the Dugout Standard planner, would come on #586.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
 
@@ -93,6 +93,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, the planner: six advisory points of PR #591's review are taken up before Ben's word, F7 is a question to the two other planners (pull/591 issuecomment-8160022067, issues/586 issuecomment-8160055394).
 - 2026-12-28, the planner: on PR #529, R1 and R3 are fixed, R2 and R4 become named limits, all inside Ben's "Finish it small", with no second answer round (pull/529 issuecomment-8159234635).
 - 2026-12-28, the planner: #574 and #359 are closed as met (issues/574 issuecomment-8159237218, issues/359 issuecomment-8159239093).
 - 2026-12-28, the planner: #477's count is posted: 317 cut starts in a day before the fix, none after it (issues/477 issuecomment-8159169855).
