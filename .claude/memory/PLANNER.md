@@ -26,7 +26,7 @@ Last state-back: 2026-12-28, 13:02 UTC, at the end-of-day save that Ben asked fo
 
 - **Tell Ben what waits on him:** nothing in the queue. Coming: his merge word for PR #529, then for #581's.
 - **tools-docs-manager: one message, no reset.** It was started again before the pause (queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220; not by this planner), its start check for #581 is done and it has set no timer. It dispatches #581 on Ben's go (issues/581 issuecomment-8150825156). The message also names #585, #587 and #588 as filed.
-- **tools-builder-manager:** read its Saved. It was told at 13:03 UTC to hold PR #529 after the builder's green report, with `waits:planner` on it, and to prepare. If it is prepared: the reset. The planner's count of item 5 comes first, then the review pass and the re-proof.
+- **tools-builder-manager:** read its Saved. It was told at 13:01 UTC to hold PR #529 after the builder's green report, with `waits:planner` on it, and to prepare. If it is prepared: the reset. The planner's count of item 5 comes first, then the review pass and the re-proof.
 - **tools-owner-queue-manager stays closed** until #584 is in Ready (item 3). Its state is pushed at `65d6313`, not marked as prepared: ask it to prepare in one line, then reset it.
 - **The planner's own work, first piece:** #586 (item 4).
 
