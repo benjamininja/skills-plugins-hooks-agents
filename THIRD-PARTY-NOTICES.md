@@ -58,5 +58,5 @@ SOFTWARE.
 
 ## Other licenses
 
-- [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) is under the Apache License 2.0. Its text is in the source's [`LICENSE.txt` at the pinned commit](https://github.com/anthropics/claude-plugins-official/blob/44490cccaf6d9f82fdeec9416fbf7c9bd72575dc/plugins/frontend-design/skills/frontend-design/LICENSE.txt). The text beside the skill here, [`skills/frontend-design/LICENSE.txt`](skills/frontend-design/LICENSE.txt), is an older one, which #599 replaces.
+- [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) is under the Apache License 2.0. Its text stands beside the skill, in [`skills/frontend-design/LICENSE.txt`](skills/frontend-design/LICENSE.txt).
 - [ghaida/intent](https://github.com/ghaida/intent) is under CC0 1.0 Universal, which asks for no notice.
