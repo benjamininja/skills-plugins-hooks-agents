@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 22:30 UTC, at the end of the day.
+Last state-back: 2026-12-28, 23:14 UTC, at the end of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 22:30 UTC, by session 8177c288-cbe3-46ad-91b5-175c44c26f24 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 22:09 UTC.
-**Prepared, at the end of the day and past the 300K alarm.** Compacts since the last clear: 0. No subagent and no background run is at work. All three managers are prepared: the general manager at `e1dafe2`, the docs manager at `f10e1eb`, the owner-queue manager at `7781f5d`. `main` and both checkouts stand at `1094d4a`, and its tests are green.
-**Accuracy pass,** made on 2026-12-28 at 22:26 UTC, on Ben's ask that everything rests on current facts: the tickets and PRs under Next and Waiting were read on GitHub, and Saved, Next, Waiting and In flight of the three managers were read against it after their last saves. **The look back** was made too: what Ben typed and pressed that day has its ticket. Not checked: the two draft advisories, and Reference.
-This block: 118 lines, about 15270 bytes.
+2026-12-28, 23:14 UTC, by session 8177c288-cbe3-46ad-91b5-175c44c26f24 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 22:09 UTC.
+**Prepared, at the end of the day and past the 360K line** (Ben's own words reopened it after the 300K alarm). Compacts since the last clear: 0. No subagent and no background run is at work. All three managers are prepared: the general manager at `e1dafe2`, the docs manager at `2d08121` (its file still names #545 as open; it was closed after that save), the owner-queue manager at `7de7464`. `main` and both checkouts stand at `1094d4a`, and its tests are green.
+**Accuracy pass,** made on 2026-12-28 at 22:26 UTC, on Ben's ask that everything rests on current facts: the tickets and PRs under Next and Waiting, and the three managers' files, were read against GitHub. **The open tickets themselves** were read and corrected too, on his ask later that evening (issues/545 issuecomment-8167449456). **The look back** was made. Not checked: the two draft advisories, the body of #482, and Reference.
+This block: 119 lines, about 15830 bytes.
 
 ### Next
 
@@ -45,7 +45,7 @@ This block: 118 lines, about 15270 bytes.
 6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, with at least one other chat open. The pane of the chat that sends must show `owner-queue 0.24.1`; it may do so already, else the desktop app is opened again first (issues/426 issuecomment-8166239246). **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`.
 7. **Cards:** #295 is in In Review (PR #529). In Ready: #551.
-8. **#430** (with Ben), **#515** (the restore guide), **#456** and **#323:** nothing before the count of 2027-01-04. **#545:** the docs lane's part is done; the rest of its texts are the planner's, at a quiet moment.
+8. **#430** (with Ben), **#515** (the restore guide), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
 
@@ -97,6 +97,7 @@ State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons
 - 2026-12-28, Ben, typed here at about 22:12 UTC: the day is over for tools, softly; work in hand closes out by itself. The football project ended its day too; the Dugout managers go on until their set work is done.
 - 2026-12-28, Ben by button in the pane: (a) for #551, the setting for two heavy builders is built now and stays at one until he writes a two (issues/551 issuecomment-8165987658); and the merge of PR #601 at `d821266` (pull/601 issuecomment-8165926824).
 - 2026-12-28, the planner: #551's brief is corrected in four places, and Ben's go stands (issues/551 issuecomment-8165987658).
+- 2026-12-28, Ben, typed and by button here: tickets hold the same facts as the saved states, for another developer and that developer's agent, the managers' tickets too. The Tools board stays private, so a ticket itself says what is next (issues/545 issuecomment-8167449456).
 - 2026-12-28, the planner: the count at `ef3feae` is inside the limits, 23, 38 and 1.03 (pull/529 issuecomment-8166292937).
 - 2026-12-28, the planner: the six advisories on PR #601 are settled: an installer stays a reason for manual, an uncommitted edit is an accepted gap, a skill that is manual today keeps its flag until Ben decides, and all five Intent skills rest on their local note (pull/601 issuecomment-8165537797, issues/176 issuecomment-8165538399).
 - 2026-12-28, Ben by button in the pane: all five skills of the audit's open rows stay startable, and ADR-0006 is corrected to his measure (issues/176 issuecomment-8165390390).
