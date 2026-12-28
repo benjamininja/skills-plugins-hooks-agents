@@ -39,7 +39,8 @@ This file stands in for `MANAGER.md` in that read list.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's reset of 2026-12-28, 11:33 UTC (`references/reset.md`): the same chat, and the id on the
 message is the planner's under Peers.
-`main` is green at `e8bd51c`, where the main checkout and the live clone stand.
+`main` is at `14521f1` (PR #579); its run 52288518837 had not ended at this save. The general
+manager was asked for the pull of both checkouts.
 
 ### Next
 
@@ -47,23 +48,22 @@ message is the planner's under Peers.
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **#577, PR #579,** tier low, on Ben's go "Correct them". A fresh builder corrects F1 to F3 of
-   the review (pull/579 issuecomment-8127182855), three sentences in the mod's README. Then CI at
-   the new head, the three sentences read against the code, `reproof.py`, Ben's merge word by
-   button, the merge, and the closeout after the general manager's pull. Row 0011 of
-   `docs/adr/README.md` stays out: the planner takes it in its text PR for #233.
-2. **The live check of #555** (issues/555 issuecomment-8127183642): not made yet. On 2026-12-28 the
-   app's auto mode refused the call that opens the throwaway chat, so it needs Ben's OK in this
-   chat. The plan: a chat on Haiku that is told to do no work, one clear, a note, then a start line
-   of the branch `state/throwaway-555-check`; read its record in the mod's `sessions/` folder. By
-   the code such a claim takes nothing from another role. No real chat can stand in for it: each of
-   the 29 role chats begun from 17:15 UTC on 2026-12-27 to 11:40 UTC on 2026-12-28 had its start
+1. **Close out `t577-docs`** (In flight), once the general manager says that the pull is done and
+   `main`'s run on `14521f1` is green: `closeout.py` dry, then `--apply`, then `claude rm 40f5dc54`.
+2. **The live check of #555** (issues/555 issuecomment-8127183642): not made yet. The app opens
+   the throwaway chat only on Ben's own words typed here or his press on the card "Throwaway: live
+   check of #555" (task_2b5bd21b, up since 2026-12-28); he allowed the call, and the app still
+   refused it on a turn a message had started. Then: one clear of that chat, a note, a start line of
+   the branch `state/throwaway-555-check`, and a read of its record in the mod's `sessions/` folder.
+   By the code such a claim takes nothing from another role. No real chat can stand in for it: each
+   of the 29 role chats begun from 17:15 UTC on 2026-12-27 to 11:40 UTC on 2026-12-28 had its start
    line first.
 3. **The live check of #563** is the planner's, on #426, at its next start; Ben is asked first.
 
 ### Waiting
 
-- On Ben: his OK for the throwaway chat of #555 (Next, 2). No entry of this session is in the queue.
+- On Ben: his press on the card for the throwaway chat (Next, 2). No entry of this session is in
+  the queue.
 - **Nothing is left for opening the app again to do:** every running role chat, dff-app-manager
   too, has a process that started after the pull of mod 0.24.0 (read 2026-12-28, 11:40 UTC). Ben
   was told to wait for this manager's word on it, so he is told.
@@ -71,10 +71,9 @@ then this manager takes a fix that a check asks for.
 
 ### In flight
 
-- **`t577-docs`**, #577, tier low, session 40f5dc54-497c-4f2f-bcab-f536ddbd8141, dispatched
-  2026-12-28 at 11:36 UTC with `-NoSetup` (issues/577 issuecomment-8148964933). Branch
-  `worktree-t577-docs`, at `9c7db930e84d37cc2b55e33dba0a324b4175538e` when it started, PR #579, open.
-  It does not count for the trial of #300.
+- **`t577-docs`**, #577 (closed), session 40f5dc54-497c-4f2f-bcab-f536ddbd8141, stopped, all
+  pushed. Branch `worktree-t577-docs` at `7b1cf45ac9bf25db81bfeff2f5b34b7bdc74ff0f`, PR #579 merged
+  as `14521f1`. Only its closeout is left. It does not count for the trial of #300.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
@@ -124,6 +123,8 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-28, Ben by button here: PR #579 merged at `7b1cf45` as `14521f1` (pull/579
+  issuecomment-8149226974).
 - 2026-12-27, the planner: #555's live check runs without opening the app again; #563's waits for
   the planner's next start (issues/407 issuecomment-8126960360).
 - 2026-12-27, Ben in this chat: "Correct them", the document errors, now #577 (issues/407
