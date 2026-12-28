@@ -8,19 +8,21 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 12:50 UTC, by session
+2026-12-28, 13:05 UTC, by session
 8cf1913f-4a1f-479e-9c3c-7969d374734f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:29 UTC by its
-planner's reset. **At work,** not prepared. Compacts since
+planner's reset. **Prepared,** for the pause that Ben set until 15:00 UTC (below). Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `e360aa4` (PR #583, the docs lane), and its test run on `main` is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No background run and no
 reviewer is.
-**Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
-again at 20:02 UTC, and only #295 and PR #529 had moved. Not checked: whether the timing of #551 has a date.
-Size of this block: 160 lines / about 12539 bytes (budget 300 / 18,000).
+**The pause** (the planner's message of 2026-12-28): no builder, no reviewer and no re-proof starts here before 15:00 UTC, so that the
+rest of the weekly usage goes to the other two planners. The builder at work finishes what it has in hand.
+**Accuracy pass,** a light one, made on 2026-12-28 at 13:05 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
+of #551 has a date, and Reference.
+Size of this block: 160 lines / about 12755 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -34,16 +36,16 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
-   the brief is the ticket's body; dispatched: issuecomment-8150184977). When the builder reports green: set `waits:planner` on the PR
-   for the count (at most 25 and 40 newly refused); one review pass over the change since `752f03f` alone, a fresh
+1. **After 15:00 UTC: PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
+   the brief is the ticket's body; dispatched: issuecomment-8150184977). When the builder reports green, also during the
+   pause: set `waits:planner` on the PR for the count (at most 25 and 40 newly refused), and stop there. After 15:00 UTC: one review pass over the change since `752f03f` alone, a fresh
    `pr-code-reviewer` at `high`; the hook tests by the manager in CI's six shards side by side (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; 19 minutes
    last time); hygiene over the branch; the re-proof, and Ben's word by button here. Ten findings stay open on purpose, as limits in
    the documents (pull/529 issuecomment-8149130733). **No input goes on GitHub.** The private inputs and the builder's private point
    stand in the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
-2. **#574** stays open for the next three
-   builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
-   diff and named its files. None yet; the first can be that of #295's builder of 2026-12-28.
+2. **#574:** two of the three builders are read, both of the docs lane, and both agents read the diff (issues/574
+   issuecomment-8150497547). The third can be #295's builder: read in its transcript whether its review agent read the diff and
+   named its files, say so on the ticket, and tell the planner there that the three are done.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -53,7 +55,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the ticket. The builders of this repository and of dugout-standard-app count. Read again on 2026-12-28 at 12:30 UTC, the transcripts of the builders since then: no web call yet.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
-"Draft body" and sets `waits:planner`. The open catalog tickets, #57 and #176, belong to the
+"Draft body" and sets `waits:planner`. The open catalog tickets belong to the
 docs lane since PR #546 merged (issues/401 issuecomment-8122655671). **Ben's order of the
 milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest (issues/401
 issuecomment-8122889755).
@@ -62,18 +64,16 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing; the queue is empty. #581 (docs lane) still needs his go, which is not asked in the queue yet.
+- On Ben: nothing; the queue is empty.
 - On the planner: F1 to F7 of PR #582's review go into its next text pull request, that of #426 (pull/582 issuecomment-8150046018).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
-- On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
-  issuecomment-8120958554). A chat whose process started after 17:15 UTC on 2026-12-27 has the newest mod without it (issues/407
-  issuecomment-8126934782).
 
 ### In flight
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:26 UTC on 2026-12-28 at
   `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
-- Not this manager's: t57-wayfinder-research (the docs lane), merged; the docs manager closes it out.
+  At 13:01 UTC it was in its hook tests, with the work not yet committed: it pushes only when all pass.
+- Not this manager's: #581, which the docs lane dispatches after 15:00 UTC (issues/581 issuecomment-8150855101).
 
 The last sweep was after PR #582; no merged branch and no merged worktree is left over.
 
@@ -95,7 +95,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 4f0d0c4f-2ce0-43d2-891e-444ccc8b104c (its message of 2026-12-28)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220 (its message of 2026-12-28)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
