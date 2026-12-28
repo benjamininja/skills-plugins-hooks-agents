@@ -1,6 +1,7 @@
 ---
 name: semantic-model-authoring
 description: "Creates, inspects, modifies Power BI semantic models in Fabric, Desktop or PBIP/TMDL: DAX, metadata, AI readiness, best-practice reviews, connections, refresh, permissions, deployment. Load before any semantic-model operation, even read-only. Report authoring and PBIP reload/preview belong to powerbi-report-cli; business-data questions to fabriciq."
+disable-model-invocation: true
 ---
 
 > **Telemetry — MANDATORY.** Every `api.fabric.microsoft.com` call must carry
@@ -97,11 +98,11 @@ In MCP mode (live or offline):
 
 For service operations or source discovery not exposed by the modeling tools, call the appropriate REST API using an available tool. Read the applicable section of [service-apis](./references/kb/service-apis.md) for the API, audience and constraints.
 
-- **Azure CLI (`az rest`):** reuse the existing Azure CLI authentication and the REST patterns in [COMMON-CLI](../../common/COMMON-CLI.md).
+- **Azure CLI (`az rest`):** reuse the existing Azure CLI authentication and the REST patterns in [COMMON-CLI](../_powerbi-authoring-common/COMMON-CLI.md).
     - Pass `--resource` with the API's token audience from [service-apis](./references/kb/service-apis.md#api-endpoints-and-audiences).
 - **Fabric CLI (`fab`):** use [`fab api`](https://microsoft.github.io/fabric-cli/commands/api/) for REST operations, with `-A fabric` or `-A powerbi` for the target API. It also supports [importing a semantic model folder](https://microsoft.github.io/fabric-cli/examples/item_examples/#import-item) for deployment. Check its current help rather than guessing commands or options.
 
-Before calling an API, read the authentication, control-plane, pagination and applicable LRO sections of [COMMON-CLI](../../common/COMMON-CLI.md). Do not change CLI saved login without approval. REST supports service operations not exposed by modeling tools, definition inspection/export, and [creating](./references/kb/service-apis.md#create-semantic-model) or [updating](./references/kb/service-apis.md#update-semantic-model-definition) Fabric models from prepared definitions. Follow the mode and source-of-truth rules above. REST cannot edit a local Desktop model.
+Before calling an API, read the authentication, control-plane, pagination and applicable LRO sections of [COMMON-CLI](../_powerbi-authoring-common/COMMON-CLI.md). Do not change CLI saved login without approval. REST supports service operations not exposed by modeling tools, definition inspection/export, and [creating](./references/kb/service-apis.md#create-semantic-model) or [updating](./references/kb/service-apis.md#update-semantic-model-definition) Fabric models from prepared definitions. Follow the mode and source-of-truth rules above. REST cannot edit a local Desktop model.
 
 ## Rules
 

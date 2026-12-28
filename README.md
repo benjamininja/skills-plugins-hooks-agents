@@ -58,6 +58,8 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── semantic-model-authoring/                # DAX/TMDL/PBIP semantic model authoring
 │   └── _powerbi-authoring-common/              # NOT a skill (no SKILL.md) — shared reference docs
 │       ├── COMMON-CLI.md                       #   for the powerbi-authoring skill above
+│       ├── COMMON-CLI-quick-reference.md
+│       ├── COMMON-CLI-recipes.md
 │       ├── COMMON-CORE.md
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/

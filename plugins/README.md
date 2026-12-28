@@ -21,7 +21,8 @@ four report skills were removed on 2026-12-26 (#54): nothing used them, and
 upstream replaced them with one skill, `powerbi-report-cli`, which is not
 vendored here. One skill, `semantic-model-authoring`, stays in `skills/`,
 with shared reference docs in `skills/_powerbi-authoring-common/`
-(`COMMON-CLI.md`, `COMMON-CORE.md`, `ITEM-DEFINITIONS-CORE.md`) — not itself
+(`COMMON-CLI.md`, `COMMON-CLI-quick-reference.md`, `COMMON-CLI-recipes.md`,
+`COMMON-CORE.md`, `ITEM-DEFINITIONS-CORE.md`) — not itself
 a skill (no `SKILL.md`, never loaded/linked on its own), nested inside
 `skills/` rather than at repo root so relative links from
 `semantic-model-authoring` stay short — because Power BI/semantic
