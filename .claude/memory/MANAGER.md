@@ -8,19 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 18:32 UTC, by session
-0dad76ee-0557-434d-abac-bfc6b75f492c, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:36 UTC by its
-planner's reset. **Prepared, at the 300K save.** Compacts since
+2026-12-28, 18:35 UTC, by session
+f7175e3a-3365-422a-a38f-33842722c755, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:27 UTC by its
+planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `abc7659` (PR #589, the docs lane), and its test run on `main` is green.
+`origin/main` and both checkouts are at `eca969e` (PR #591). Its test run on `main` still ran at 18:32 UTC: read it before the next merge.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 165 lines / about 13044 bytes (budget 300 / 18,000).
+Size of this block: 161 lines / about 12483 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -45,16 +45,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    on GitHub.** The private inputs, the script that gives them to the hooks, the
    script for the six shards and the builder's private point stand in the memory note count-scripts-for-295. Then #200 and #213 on the
    same file, one at a time.
-2. **PR #591** (#586, the planner's rule text), head `69fcee0`: the document review found nothing blocking (pull/591
-   issuecomment-8159376919), the planner took up six of its seven points (issuecomment-8160022067), and this manager read that change.
-   **The re-proof is on the PR but for one item** (issuecomment-8160101792): the Windows tests at `69fcee0` still ran at 18:26 UTC.
-   **Left:** read CI there once, say on the PR that it is Green, then Ben's word by button here, with #529's if that is ready soon. **The question names** that no session merges a pull request from outside the repository even when Ben
-   tells it to: that limit is new and not recorded as his. It changes `session-rules` and `session-dispatch`: a notice before
-   the pull and both heads after it (Peers). After the merge the planner sends #587 to Ready.
-3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
+2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
+3. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -74,11 +68,11 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported green at `a40c0e1`
   (issues/295 issuecomment-8151679726) and was resumed at 17:57 UTC for its answer round, the private inputs in the message.
-  Still at work at 18:30 UTC, nothing pushed yet. It messages this session by its name; if nothing comes, read the PR's head and
-  its newest comment.
-- Not this manager's: #581, of the docs lane, merged as `abc7659`; its manager closes it out.
+  Still at work at 18:32 UTC: a merge of `main` is committed in its worktree and four files are changed, nothing is pushed. It messages
+  this session by its name; if nothing comes, read the PR's head and its newest comment.
+- Not this manager's: the worktrees of #584, #585 and #590, of the two lanes.
 
-The last sweep was after PR #582; no merged branch and no merged worktree is left over.
+The last sweep was after PR #591; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -122,6 +116,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-28: Ben's word for #591, by button here, the new limit on outside pull requests named in the question (pull/591
+  issuecomment-8160196034); merged as `eca969e`, closed out. It closed #586.
 - 2026-12-28: #574 and #359 are closed by the planner on this manager's reports (issues/574 issuecomment-8158892381,
   issues/359 issuecomment-8158893327).
 - 2026-12-28: Ben's answer on the license, MIT, by button in the pane (issues/581 issuecomment-8150723486, the planner's record).
