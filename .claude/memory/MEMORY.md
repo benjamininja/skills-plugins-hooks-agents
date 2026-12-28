@@ -44,8 +44,8 @@
   partial supersession by ADR-0006
 - `docs/adr/0006-blast-radius-tiered-model-invocation.md` — the model may
   start a skill unless a wrong start does a named real harm (Revision 4:
-  a write that can't be undone or that others see, or a program from the
-  internet); it holds the verdicts of the 18 skills audited in #176
+  a write that can't be undone or that others see, an installer, or a
+  program from the internet); it holds the verdicts of the 18 skills audited in #176
 - `docs/adr/0007-first-subagents-vendor-sync-and-safety-audit.md` — first
   `.claude/agents/` roster in this repo: `vendor-sync-reapply` (background)
   and `skill-safety-auditor` (foreground), both born from gaps found while

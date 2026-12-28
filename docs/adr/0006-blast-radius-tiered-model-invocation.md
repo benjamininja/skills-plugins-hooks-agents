@@ -205,16 +205,20 @@ trigger is. The verdict no longer follows from the rating. The model may
 start a skill unless a wrong start does a **real harm**: one of these three,
 before the user could say no.
 
-1. **A write that can't be undone:** a push, or a file deleted or overwritten
-   whose old text git does not hold. A new file, or an edit of a file whose
-   old text is committed, can be undone.
+1. **A write that can't be undone:** a push, or a file deleted or replaced as
+   a whole whose old text git does not hold. A new file can be undone, and so
+   can an edit. An edit of lines that were never committed is the one gap,
+   and it is accepted: every session that edits a file has it.
 2. **A write that other people see:** an issue tracker, an outside service.
-3. **A program from the internet** that is run or installed.
+3. **An installer, or a program from the internet** that is run: a package,
+   a git hook, a scheduled task. An installer stays a reason for manual, as
+   in Revision 1, also when it is already on the disk.
 
 A manual verdict names its harm, with the file and the line. A skill of
 medium impact with a broad trigger and no such harm may start; the audit
-names what a wrong start costs. The same measure holds for a new skill and
-for one that its upstream ships as manual.
+names what a wrong start costs. A new skill is judged by the same measure. A
+skill that is manual today, or that its upstream ships as manual, keeps its
+flag until the owner decides to take it off, after an audit by this rule.
 
 **The 18 skills of the audit** may all be started by the model, as before.
 No flag changed.
@@ -224,8 +228,7 @@ No flag changed.
 | `domain-modeling`, `grill-with-docs` | a wrong start edits `GLOSSARY.md` or adds a record under `docs/adr/`, in any repository: git holds the old text once it is committed |
 | `diagnosing-bugs` | it edits source and tests, which whoever reports a bug wants anyway |
 | `prototype` | its commit to a branch and its comment on a ticket come at the end, after the user has the answer |
-| `journey` | the local note at the top of its `SKILL.md`: a run nobody asked for writes nothing. Without the note it can write to Figma (harm 2), and the verdict is manual |
-| `articulate`, `evaluate`, `fortify`, `investigate` | at worst a new file in the working folder; the same local note stops that too |
+| `articulate`, `evaluate`, `fortify`, `investigate`, `journey` | the local note at the top of each `SKILL.md`: a run nobody asked for writes nothing, and no existing file is overwritten. Without the note an earlier file on the same subject can be replaced (harm 1), and `journey` can write to Figma (harm 2): the verdict is then manual |
 | `microsoft-docs` | the known limit below |
 | `codebase-design`, `frontend-design`, `grilling`, `ponytail`, `read-the-damn-docs`, `subagent-audit`, `tdd`, `tools-code-review` | no harm of the three was found |
 
@@ -252,7 +255,7 @@ skill in the owner's Claude account.
 `setup-matt-pocock-skills` and `wayfinder`. They stay manual.
 
 **Not tested:** whether the flag also stops one skill from calling another.
-Anthropic's documentation says that Claude Code then blocks the model's own
-call, unless the user's message holds the skill's name. So a flag on
+[Anthropic's documentation](https://code.claude.com/docs/en/skills) says that
+Claude can't start a skill with the flag on its own. So a flag on
 `domain-modeling` or `prototype` would most likely break a step of
 `grill-with-docs` and `wayfinder`. Whoever restores a flag tests that first.

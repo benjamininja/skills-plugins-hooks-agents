@@ -41,11 +41,13 @@ changed.
      don't mean this skill.
    - **Verdict.** The model may start it unless a wrong start does a real
      harm, before the user could say no: a write that can't be undone (a
-     push, or a file deleted or overwritten whose old text git does not
-     hold); a write that other people see (an issue tracker, an outside
-     service); or a program from the internet that is run or installed.
-     Then it is `disable-model-invocation: true`. Impact and trigger
-     alone make no skill manual: name what a wrong start costs.
+     push, or a file deleted or replaced as a whole whose old text git
+     does not hold; a new file and an edit can be undone); a write that
+     other people see (an issue tracker, an outside service); or an
+     installer, or a program from the internet, that is run. Then it is
+     `disable-model-invocation: true`. Impact and trigger alone make no
+     skill manual: name what a wrong start costs. A skill that is manual
+     today keeps its flag until the owner decides to take it off.
 3. Cross-check your independent judgment against
    `docs/adr/0005-skill-routing-and-drift-detection.md` and
    `docs/adr/0006-blast-radius-tiered-model-invocation.md` (read its
@@ -56,7 +58,8 @@ changed.
 ## Output
 
 A short table: skill name | impact | trigger (narrow or broad) | verdict
-(model may start it, or manual) | the harm, for a manual verdict | evidence
+(model may start it, or manual) | the harm that makes it
+manual, or what a wrong start costs | evidence
 (the file and line that drove each call) | agreement with the proposed tier
 (yes/no, and why if no).
 
