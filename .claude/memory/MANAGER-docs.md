@@ -32,22 +32,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 18:19 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
-pasted line. Not prepared: at work, at about 265K tokens. Compacts since the last clear: 0.
+2026-12-28, 18:26 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
+pasted line. Not prepared: at work, at about 285K tokens. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `abc7659` (PR #589). `main`'s tests there were still running at
-18:19 UTC (run 52356397402): read their end before any merge or dispatch.
-The plan's weekly usage stood at 3% at 17:36 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+`main`, the main checkout and the live clone stand at `abc7659` (PR #589); `main`'s tests there ended green.
+The plan's weekly usage stood at 5% at 18:25 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
 
 ### Next
 
-1. **Dispatch #585** (the ten skills that leave now; low, under the trial of #300) once the planner has moved its card
-   to Ready (asked 2026-12-28; it stood in Backlog at 18:19 UTC) and `main`'s tests are green. The planner tells the
-   dynasty planner. When it has merged: Ben's Action for the ten empty links; the planner has Ben asked about the
-   older copies in his Claude account after it.
+1. **Dispatch #585 and #590,** both in Ready, both under the trial of #300; they share no file.
+   - At about 18:30 UTC the dispatch of #585 was refused by the memory hold (4,562 MB free, floor 7,168 MB): tests of
+     the other two projects were running. Nothing was made. Dispatch when memory stays above the floor; one at a time.
+   - Names: `t585-remove-ten-skills` (low), `t590-checks-cost` (haiku). Both bodies hold double quotes, so the prompt
+     file is the body with single quotes, and says that the ticket counts where they differ; #590's section is word for
+     word, so its builder takes it from the ticket. The prompt also names this session as the manager: #581's builder
+     sent its first report to the general manager.
+   - **#585 merges only after** the dynasty planner's answer stands on the ticket, or the Tools planner says there is
+     none. It and PR #591 both change `docs/work-standard.md`: whichever merges second takes a merge of `main`.
+     When it has merged: Ben's Action for the ten empty links; the planner has Ben asked about the older copies in
+     his Claude account after it.
+   - Both keep Ben's merge word (`skills/` and `plugins/`).
 2. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
    - **#588,** one file with the MIT notices of the five sources: low, this lane, after #585.
@@ -70,7 +77,7 @@ No subagent or background run is left.
 ### Waiting
 
 - On Ben: nothing. No queue entry.
-- On the planner: #585 to Ready, and #586, which holds #587.
+- On the planner: the dynasty planner's answer on #585, and #586 (PR #591), which holds #587.
 
 ### In flight
 
