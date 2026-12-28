@@ -10,33 +10,30 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 22:18 UTC, at the end of the day.
+Last state-back: 2026-12-28, 22:26 UTC, at the end of the day.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 22:18 UTC, by session 8177c288-cbe3-46ad-91b5-175c44c26f24 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 22:09 UTC.
-**Saved for the end of the day; the docs manager's prepared line is still to come.** Compacts since the last clear: 0. No subagent and no background run is at work. No manager was reset in this session. The general manager is prepared at `43f3981`, the owner-queue manager at `84108a5`.
-**Accuracy pass,** made on 2026-12-28 at 22:17 UTC against GitHub with `state_refs.py`: every ticket and PR under Next and Waiting was read there. **The look back** was made too: what Ben typed and pressed that day has its ticket. Not checked: the two draft advisories, and Reference.
-This block: 120 lines, about 15450 bytes.
+2026-12-28, 22:26 UTC, by session 8177c288-cbe3-46ad-91b5-175c44c26f24 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 22:09 UTC.
+**Prepared, at the end of the day and past the 300K alarm.** Compacts since the last clear: 0. No subagent and no background run is at work. All three managers are prepared: the general manager at `e1dafe2`, the docs manager at `f10e1eb`, the owner-queue manager at `7781f5d`. `main` and both checkouts stand at `1094d4a`, and its tests are green.
+**Accuracy pass,** made on 2026-12-28 at 22:26 UTC, on Ben's ask that everything rests on current facts: the tickets and PRs under Next and Waiting were read on GitHub, and Saved, Next, Waiting and In flight of the three managers were read against it after their last saves. **The look back** was made too: what Ben typed and pressed that day has its ticket. Not checked: the two draft advisories, and Reference.
+This block: 118 lines, about 15270 bytes.
 
 ### Next
 
 **The order of the morning** (Ben ended the day for tools on 2026-12-28 at about 22:12 UTC: "wind down the tools section for today. We don't have to force anything closed.").
 
-- **Tell Ben what waits on him, before any reset:** the queue file, and the managers' chats' last lines. Expected: two Actions (thirteen empty links, two copies in his account), and the merge word for PR #529 when its last round is over.
-- **Reset the general manager first:** it has PR #529 and #551. **The docs manager** only if its Saved names work. **The owner-queue manager stays closed** until the live try (item 6).
-- **Before a builder starts:** if no builder of this repository is at work or waits for a round, the switch of #191 goes first (item 5), then #551. If PR #529's builder still has work, #551 goes first and the switch waits for another morning.
-- **What carries `waits:planner` comes first.** Coming: PR #529, for the count after the repair (item 1).
+- **Tell Ben what waits on him, before any reset:** the queue file, and the managers' chats' last lines. Expected: two Actions (thirteen empty links, two copies in his account). The merge word for PR #529 comes later that morning.
+- **Reset the general manager only:** it has PR #529, then #551. **The docs manager and the owner-queue manager have no work and stay closed.**
+- **The switch of #191 (item 5) waits** for the first morning with no builder at work: PR #529's builder stands until its merge, and #551 starts in the morning.
+- No ticket and no PR carries `waits:planner` at this save.
 
-1. **PR #529** (#295, medium). **Ben chose the repair** of S1 on 2026-12-28: once more checked, then his merge word; what that check finds becomes a named limit, unless an ordinary command is refused. The form is the old pieces first and again last (pull/529 issuecomment-8164639602, issues/295 issuecomment-8164640211). Its builder was at work when the day ended; the general manager's In flight says how it saved.
-   - The planner's part: **the count at the new head,** at most 25, 40 and 1.10 (at `152f9cd` it gave 23, 38 and 1.04). The short way and the scripts are in the local memory note count-scripts-for-295.
+1. **PR #529** (#295, medium), head `ef3feae`: the repair that Ben chose is pushed, and CI is green (merge state `CLEAN`, 22:25 UTC). **The planner's count is done:** 23, 38 and 1.03, inside all three limits (pull/529 issuecomment-8166292937). Next, the general manager's: one re-check of the lines since `152f9cd`, the hook tests, the re-proof, then Ben's merge word. What the re-check finds becomes a named limit, unless an ordinary command is refused. A new head needs a new count: the local memory note count-scripts-for-295.
    - After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
 2. **#551, two heavy builders: Ben chose to build the setting** (issues/551 issuecomment-8165987658). Part 2 was read against `main` at `6fdffc1`, the body is corrected, the card is in Ready. Next: the general manager dispatches it, medium. After its merge: an Action with the exact text for his file, then the first two side by side are read. **#550,** the waiting line, stays `held` until then.
-3. **#176 is closed** with PR #601 (`6fdffc1`). Left of the skills work:
-   - **#596** is PR #602, the docs manager's; Ben gave his merge word on 2026-12-28 at 22:12 UTC. It merges when `main` is green.
-   - **Two Actions wait on Ben:** the thirteen empty links (#585, #587; the docs manager's), and the two copies in his Claude account, `fantasy-football-python` and `caveman` (issues/176 issuecomment-8163268583). When the second is ticked: read the account's list once more (ListSkills), then a line on #176.
+3. **The skills work is merged:** #176 with PR #601, #596 with PR #602 (`1094d4a`). **Two Actions wait on Ben:** the thirteen empty links (issues/587; the docs manager's), and the two copies in his Claude account, `fantasy-football-python` and `caveman` (issues/176 issuecomment-8163268583). When the second is ticked: read the account's list once more (ListSkills), then a line on issues/176.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
@@ -45,9 +42,9 @@ This block: 120 lines, about 15450 bytes.
    - one point for Ben alone, in the planner's local memory: by button, in a calm moment; PR #529's merge settles half of it;
    - at the end: one line without a finding on #482, and the local memory notes on the review go.
 5. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, once he has opened the desktop app again: the pane of the chat that sends must show `owner-queue 0.24.1`, and at least one other chat is open. **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
+6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, with at least one other chat open. The pane of the chat that sends must show `owner-queue 0.24.1`; it may do so already, else the desktop app is opened again first (issues/426 issuecomment-8166239246). **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`.
-7. **Cards:** at work are #295 (PR #529) and #596 (PR #602). In Ready: #551.
+7. **Cards:** #295 is in In Review (PR #529). In Ready: #551.
 8. **#430** (with Ben), **#515** (the restore guide), **#456** and **#323:** nothing before the count of 2027-01-04. **#545:** the docs lane's part is done; the rest of its texts are the planner's, at a quiet moment.
 
 **Later, each with its trigger**
@@ -59,10 +56,10 @@ This block: 120 lines, about 15450 bytes.
 
 ### Waiting
 
-- **On Ben,** in his queue, Actions alone: 'Restart the Tools planner: two lines in its chat' and 'Remove two old skill copies from the Claude account' (both `Session:` 8177c288-cbe3-46ad-91b5-175c44c26f24), and the docs manager's 'Remove the thirteen empty skill links on this machine'. The first was done on 2026-12-28 at 22:09 UTC; it was left standing because its steps are the same for the morning, and it leaves the queue then. Coming: the merge word for PR #529 after its last round; the live try of item 6, after an opening of the app. Later: the point of item 4 and the Action of item 5.
-- **On the general manager,** prepared: the rest of PR #529's round, #551's dispatch, and the pull of both checkouts after PR #602.
-- **On the docs manager:** the merge of PR #602, then its prep. **On the owner-queue manager:** nothing; it waits for the live try.
-- **On the two other planners:** nothing is due. An objection to the form of a map would come on #586.
+- **On Ben,** in his queue, Actions alone: 'Restart the Tools planner: two lines in its chat' and 'Remove two old skill copies from the Claude account' (both `Session:` 8177c288-cbe3-46ad-91b5-175c44c26f24), and the docs manager's 'Remove the thirteen empty skill links on this machine'. The first was done on 2026-12-28 at 22:09 UTC and is left standing, because its steps are the same for the morning; it leaves the queue then. Coming: the merge word for PR #529; the live try of item 6. Later: the point of item 4 and the Action of item 5.
+- **On the general manager,** prepared: the rest of PR #529's round, then #551's dispatch.
+- **On the docs manager and the owner-queue manager:** nothing.
+- **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
 
 ### Peers
@@ -97,9 +94,10 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
-- 2026-12-28, Ben, typed here at about 22:12 UTC: the day is over for tools, softly; work in hand closes out by itself. The two other projects go on.
+- 2026-12-28, Ben, typed here at about 22:12 UTC: the day is over for tools, softly; work in hand closes out by itself. The football project ended its day too; the Dugout managers go on until their set work is done.
 - 2026-12-28, Ben by button in the pane: (a) for #551, the setting for two heavy builders is built now and stays at one until he writes a two (issues/551 issuecomment-8165987658); and the merge of PR #601 at `d821266` (pull/601 issuecomment-8165926824).
 - 2026-12-28, the planner: #551's brief is corrected in four places, and Ben's go stands (issues/551 issuecomment-8165987658).
+- 2026-12-28, the planner: the count at `ef3feae` is inside the limits, 23, 38 and 1.03 (pull/529 issuecomment-8166292937).
 - 2026-12-28, the planner: the six advisories on PR #601 are settled: an installer stays a reason for manual, an uncommitted edit is an accepted gap, a skill that is manual today keeps its flag until Ben decides, and all five Intent skills rest on their local note (pull/601 issuecomment-8165537797, issues/176 issuecomment-8165538399).
 - 2026-12-28, Ben by button in the pane: all five skills of the audit's open rows stay startable, and ADR-0006 is corrected to his measure (issues/176 issuecomment-8165390390).
 - 2026-12-28, the planner: the audit's 13 clear verdicts are taken; no edit of `microsoft-docs` is proposed, because its fallback is Microsoft's own package and no harm is known (issues/176 issuecomment-8165279458).
