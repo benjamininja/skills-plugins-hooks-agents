@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 12:32 UTC, by session
+2026-12-28, 12:50 UTC, by session
 8cf1913f-4a1f-479e-9c3c-7969d374734f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:29 UTC by its
 planner's reset. **At work,** not prepared. Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `3946381` (PR #582), and its test run on `main` is green.
+`origin/main` and both checkouts are at `e360aa4` (PR #583, the docs lane), and its test run on `main` is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No background run and no
 reviewer is.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
@@ -62,8 +62,7 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: "Should this repository get a license?" (#581), a Decision raised by the planner, whose id the mod moves at its clear. The
-  only entry in the queue.
+- On Ben: nothing; the queue is empty. #581 (docs lane) still needs his go, which is not asked in the queue yet.
 - On the planner: F1 to F7 of PR #582's review go into its next text pull request, that of #426 (pull/582 issuecomment-8150046018).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 - On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
@@ -74,7 +73,7 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:26 UTC on 2026-12-28 at
   `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
-- Not this manager's: t57-wayfinder-research (the docs lane).
+- Not this manager's: t57-wayfinder-research (the docs lane), merged; the docs manager closes it out.
 
 The last sweep was after PR #582; no merged branch and no merged worktree is left over.
 
@@ -96,7 +95,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id d0c93d9b-f00f-40fd-964c-a4e09244f10f (its message of 2026-12-28)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 4f0d0c4f-2ce0-43d2-891e-444ccc8b104c (its message of 2026-12-28)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -120,6 +119,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-28: Ben's answer on the license, MIT, by button in the pane (issues/581 issuecomment-8150723486, the planner's record).
 - 2026-12-28: Ben's word for #582, by button here (pull/582 issuecomment-8150109633); merged as `3946381`, closed out. It closed #233.
 - 2026-12-28: Ben's "Finish it small" for #295, by button in the pane (issues/295 issuecomment-8150024303).
 - 2026-12-28: Ben's "Allow it" for the builders' memory-file check, by button in the pane (issues/295 issuecomment-8149003820).
