@@ -32,10 +32,11 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 12:50 UTC, by session 4f0d0c4f-2ce0-43d2-891e-444ccc8b104c, the lane's sixteenth start, made by a reset
-of the Tools planner. **At work, not prepared.** Compacts since the last clear: 0.
+2026-12-28, 12:53 UTC, by session 4f0d0c4f-2ce0-43d2-891e-444ccc8b104c, the lane's sixteenth start, made by a reset
+of the Tools planner. **Prepared, at about 260K tokens:** its next work waits for 15:00 UTC. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
+This block: 149 lines, about 10809 bytes. The read list was not measured again.
 `main`, the main checkout and the live clone stand at `e360aa4` (PR #583); `main`'s tests there ended green.
 **The plan's weekly usage stood at 94% at 12:37 UTC on 2026-12-28;** it starts again at 15:00 UTC. Look at it with
 `get_usage` before a reviewer or a builder is started.
@@ -43,7 +44,13 @@ No subagent or background run is left.
 
 ### Next
 
-1. **The skills Ben chose** (issues/176 issuecomment-8150594389: all 13 leave, `tdd` with the map form and the design
+1. **Dispatch #581 at once, but not before 15:00 UTC on 2026-12-28** (medium, `venv: light`, not heavy, no profile; the
+   setup page for another owner, with the MIT license). Ben's go stands, by button here too (issues/581
+   issuecomment-8150855101; the planner's record is issuecomment-8150825156). The card is in Ready, nothing blocks it.
+   Look at `get_usage` first: the week must have started again. Proposed name: `t581-setup-page`. The body is the brief.
+   After the dispatch: the lane's line on the ticket, and the card to In Progress. No other vendor or `README.md` ticket
+   runs beside it.
+2. **The skills Ben chose** (issues/176 issuecomment-8150594389: all 13 leave, `tdd` with the map form and the design
    check get their place first, rounds of up to four questions). Three drafts wait for the planner on #176, which
    carries `waits:planner`: the ten that leave now (issuecomment-8150646614), the rule text
    (issuecomment-8150647167), the last three (issuecomment-8150647649).
@@ -51,12 +58,6 @@ No subagent or background run is left.
      `discord_bot/README.md:126` and `discord_bot/rankings.py:3`.
    - When it has merged: Ben's Action for the ten empty links, and the question about the older copies in his
      Claude account (`fantasy-football-python`, `caveman`, `grill-me`, `grill-with-docs`, `ponytail`).
-2. **#581** (medium, the setup page for another owner): its blocker #233 is merged and both checkouts are pulled. Its
-   card stood in Backlog at 12:20 UTC: the planner moves it to Ready. It holds the MIT license too, on Ben's
-   answer of 12:46 UTC. It needs Ben's go: asked at the end of the turn of 12:50 UTC, look for his answer here and on
-   the ticket. Not before 15:00 UTC, when the week's usage starts again.
-   It and the ten's ticket both change `README.md`: one after the other.
-   **Then #176**, the audit, over the skills that stay.
 3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
@@ -73,8 +74,8 @@ No subagent or background run is left.
 
 ### Waiting
 
-- On Ben: his go for #581. No queue entry.
-- On the planner: the three drafts on #176.
+- On Ben: nothing. No queue entry.
+- On the planner: the three drafts on #176. #176's own audit comes after them, over the skills that stay.
 
 ### In flight
 
@@ -174,6 +175,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   The three updates newer than his run wait for the next round on #43.
 - 2026-12-28, Ben by button here: "Merge" for PR #583 at `eed0da3` (pull/583 issuecomment-8150593827), and on the
   skills "All 13", "Those three" and "Rounds of up to 4" (issues/176 issuecomment-8150594389).
+- 2026-12-28, Ben by button here: "Yes, after 9:00" for #581 (issues/581 issuecomment-8150855101).
 
 ## Reference
 
