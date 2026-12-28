@@ -32,13 +32,13 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 22:00 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
+2026-12-28, 21:40 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
 Tools planner. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 `main`, the main checkout and the live clone stand at `c220a73` (PR #598). Its tests (run 52390264949) were still
-running at this save: read them before a merge or a dispatch.
-The plan's weekly usage stood at 9% on 2026-12-28, about 21:00 UTC. Look at it with `get_usage` before a reviewer or a
+running at this save: read them before a merge.
+The plan's weekly usage stood at 10% on 2026-12-28, 21:36 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
 
@@ -47,9 +47,9 @@ No subagent or background run is left.
 1. **#599,** the source's own license text beside `frontend-design`: low, under the trial of #300. It waits for the
    planner (`waits:planner`): the card to Ready, and a yes to how the file reaches the builder
    (issues/599 issuecomment-8165017057). It changes a file under `skills/`, so its merge needs Ben's word.
-2. **#176,** the audit of the 18 skills left, no file change: medium. Ben's words stand on the ticket, but they were
-   given in the planner's chat, so the go is asked as a Decision in the queue. On his yes: record it on #176, then
-   dispatch when the memory allows (`t176-skill-audit`; at 21:00 UTC a second builder did not fit: floor 7,168 MB). It shares no file with #588.
+2. **#176 is being worked** (`t176-skill-audit`), on Ben's go (issues/176 issuecomment-8165062693). It ends with a table
+   of 18 rows on the ticket, with no file change and no PR. Then: check the table against the brief and a few of its
+   file and line marks, close the builder out, and set `waits:planner` on #176 for steps 3 and 4.
 3. **#596,** two small texts from the review of PR #595: low, this lane. After #599, by the planner's order.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
@@ -69,13 +69,13 @@ No subagent or background run is left.
 
 - On Ben, in the queue with session b898e71a-0afb-48d7-a543-f379a342aad3:
   - the Action `Remove the thirteen empty skill links on this machine` (#587, #585). When it is ticked: list the Claude
-    skills folder, and record on #585 and #587 that they are gone;
-  - the Decision `Start the audit of the 18 skills now?` (#176), which stands in the queue.
+    skills folder, and record on #585 and #587 that they are gone.
 - On the Tools planner: #599. It is prepared for its clear; its restart is an Action in the queue.
 
 ### In flight
 
-- None. `t587-remove-three-skills` and `t588-mit-notices` are closed out; their branches on origin are left for the
+- `t176-skill-audit`, #176, medium, session c9a17dec-87c0-4476-99b0-57aef954cb63, dispatched 2026-12-28 from `c220a73`.
+- Closed out: `t587-remove-three-skills` and `t588-mit-notices`; their branches on origin are left for the
   general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
@@ -183,6 +183,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   `7017221` (pull/593 issuecomment-8162220904), and "Merge" for PR #595 at `b5814a9`
   (pull/595 issuecomment-8163790628).
 - 2026-12-28, Ben by button here: "Merge" for PR #598 at `270e10d` (pull/598 issuecomment-8165007172).
+- 2026-12-28, Ben by button in the pane: the audit of all 18 skills starts (issues/176 issuecomment-8165062693).
 
 ## Reference
 
