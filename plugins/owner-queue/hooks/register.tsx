@@ -3369,9 +3369,9 @@ async function prep(
 
 /**
  * The session's own triggers and the pane's request, checked while it is
- * idle: a request newer than the last one it took, the context limit, then
- * 45 minutes idle. A fresh start line stops all three; a moved one (used) stops
- * only the idle trigger, as before.
+ * idle: a request newer than the last one it took, then 45 minutes idle. A
+ * fresh start line stops both; a moved one (used) stops only the idle trigger,
+ * as before.
  */
 async function tend($: EngineInterface): Promise<void> {
   if (self === undefined || self.state !== 'idle' || isQueued || isTending) return
