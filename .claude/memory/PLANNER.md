@@ -10,24 +10,24 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 12:20 UTC, at the 300K save.
+Last state-back: 2026-12-28, 12:16 UTC, during the day.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 12:20 UTC, by session 9990f45a-c1df-4e68-9ecc-4356c5322ee8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 11:32 UTC.
-**Prepared, at 300K.** Compacts since the last clear: 0. No subagent and no background run is at work. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
+2026-12-28, 12:16 UTC, by session eb690400-0ba5-4b5d-ba83-efaeea9c09f3 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:07 UTC.
+**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
 
 ### Next
 
-**2026-12-28:** Ben was told what waits on him, and the three managers were reset at 11:35 UTC; all three started. PR #579 is merged (`14521f1`).
+**2026-12-28:** the three managers were reset at 11:35 UTC and are at work; at 12:07 none was prepared. PR #579 (`14521f1`) and PR #580 (`16cddcc`, #547) are merged.
 
-1. **First: Ben's choice on #295** (item 5), a Decision in the queue, sent to the general manager. It frees #200 and #213. Then item 4, which waits on nobody.
+1. **First: Ben's choice on #295** (item 5), a Decision in the queue, sent to the general manager. It frees #200 and #213.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
-4. **#233, the second text pull request.** Branch `planner/233-manager-rules`, pushed at `6d955ee` with `main` at `14521f1` in it, version 0.9.45. **All texts are written:** F1, F2, F3, F5 and F6 of PR #578's review, row 0011, and the check form builders may run (Ben's answer (b), issues/295 issuecomment-8149003820; his line is in the settings file). `SKILL.md` stands at 28,986 of 29,000 bytes. **Left:** `/security-review`, open the PR (`Closes #233`), the document review, Ben's word. The PR's body names the one new rule: an outside pull request is never merged itself (`merge.md`). After its merge the managers put the new `Time:` sentence into the queue files in use.
+4. **#233, the second text pull request: PR #582 is open** at `0fee788`, version 0.9.45, with the general manager for the document review, the re-proof and Ben's word. The security review's one finding (the read command's filter) is closed in it. After its merge: the managers put the new `Time:` sentence into the queue files in use; #581 goes to Ready; item 7 is free.
 5. **PR #529** (#295, high) at `752f03f`: **the re-check upheld 11 blocking findings** (pull/529 issuecomment-8149130733), and **the fourth count is worse** (36 and 50; one rule is the cause; pull/529 issuecomment-8149409643). The ticket's stop brings the choice to Ben. He was asked by button on 2026-12-28 and asked for a practical understanding first; what he was told stands in issues/295 issuecomment-8149506184, with the three ways. The three ways: finish it small (recommended), leave it out, the design of 2026-11-29 (its build would newly refuse 256 of 37,202). **On "finish it small":** rewrite #295's body: the comment rule narrowed to substitutions and to brackets where a command starts (24 and 38 measured), the README and ADR-0017 name the open classes as limits, no new input per class is asked of the reviewer, the re-check reads only the change. Then take `waits:planner` off, and Ben's go is in his answer. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
 6. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). The detail and what happens to each part stand in the draft advisory GHSA-rmcm-hp7c-7x2x, section R. **Nothing unfixed goes in public text.** Ben's settings, #567, #573 and PR #578 are done. Left:
    - **the next ticket on the guard hook,** after PR #529: three parts, as the advisory's last paragraph says;
@@ -36,10 +36,10 @@ Last state-back: 2026-12-28, 12:20 UTC, at the 300K save.
    - at the end: one line without a finding on #482, and the local memory notes on the review go.
 7. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282). **Not on the first morning:** F2 of item 4 must be merged first. Then, in a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
 8. **#426, the planner's restart by the pane:** #563 is merged (PR #568, mod 0.24.0). **Next is the live try, and it needs no reopening of the app** (issues/407 issuecomment-8126960360): Ben's button first, since it ends in a clear of the planner's own chat, then at the first save at 300K. Then the planner's text PR lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. The small findings are settled (issues/426 issuecomment-8126827670).
-   **#407: the owner-queue lane ends when this check and the one of #555 have passed** (Ben, issues/407 issuecomment-8126410291), without a new question: "Folding a lane back" in `lanes.md`.
+   **#407: the owner-queue lane ends when this check has passed; the one of #555 has** (Ben, issues/407 issuecomment-8126410291), without a new question: "Folding a lane back" in `lanes.md`.
 9. **#427, the look at this evening and the morning.** The table and its three questions stand in the body. This evening, UTC: Ben's word 18:12, both other planners and the three managers told 18:13, docs prepared 18:17, owner-queue 18:18, general 19:06. Look too whether an entry came after the queue's manager had saved, because the pane's End of Day button asks every idle session at once (F7 of PR #544): with no case, nothing is asked of Ben.
 10. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
-11. **Cards:** at work are #295 (PR #529), #547 (docs lane), and by the planner #574 and #233. In Ready: nothing. After #547, in the docs lane one at a time: #57, #176 (full audit).
+11. **Cards:** at work are #295 (PR #529), and by the planner #574 and #233. In Ready: #57 (docs lane, told 12:14 UTC). Then **#581** (medium, docs lane: the setup page to mod 0.24.0, Ben's ask, issues/407 issuecomment-8149716792), blocked by #233; last #176 (full audit). #574: the first of three builders' review agents did read the diff (issues/574 issuecomment-8149516189).
 12. **#359:** the line stands in all three projects. It closes when a manager has seen a builder's own WebFetch call.
 13. **2026-12-28, after 12:47 UTC:** count one day's cut starts of `skill-catalog-health` and post the number on #477. The one real warning it gave, on the link of #432, is gone: Ben removed that link this evening.
 14. **#430** (with Ben), **#515** (the restore guide, free since #432 is merged), **#456** and **#323:** nothing before the count of 2027-01-04.
@@ -55,8 +55,8 @@ Last state-back: 2026-12-28, 12:20 UTC, at the 300K save.
 
 ### Waiting
 
-- **On Ben:** the Decision 'How should the work on the git guard hook end?' in the queue (item 5; Session 9990f45a-c1df-4e68-9ecc-4356c5322ee8). Coming: the button on the live try (item 8); the point of item 6. Later: the audit table of #547, the merge words for PR #529 and for the pull request of #233, and the Action of item 7.
-- **On the owner-queue manager:** the live check of #555. **On the docs manager:** #547.
+- **On Ben:** the Decision 'How should the work on the git guard hook end?' in the queue (item 5; Session eb690400-0ba5-4b5d-ba83-efaeea9c09f3). And the Decision 'Should this repository get a license?' (#581, same Session; it blocks nothing). Coming: the button on the live try (item 8); the point of item 6. Later: the merge words for PR #582 and PR #529, and the Action of item 7.
+- **On the owner-queue manager:** nothing; the live check of #555 passed (issues/555 issuecomment-8149317417). **On the docs manager:** #57.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
 
@@ -92,6 +92,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, the planner: #581 is medium, after #233 and before #176; a license is Ben's choice, apart from it (issues/407 issuecomment-8149884107).
 - 2026-12-28, Ben by button in the pane: builders may run the memory-file check over their whole branch; his line is in (issues/295 issuecomment-8149003820).
 - 2026-12-28, the planner: an outside pull request is never merged itself, a ticket of the project's own takes the change up (branch of #233, `merge.md`; for Ben's word with that pull request).
 - 2026-12-27, the planner: #410 is closed, both pins have moved; the two advisories on the hook are not built (issues/410 issuecomment-8127209136).
