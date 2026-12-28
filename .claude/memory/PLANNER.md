@@ -10,20 +10,27 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 12:58 UTC, in the turn Ben started the planner by hand.
+Last state-back: 2026-12-28, 13:02 UTC, at the end-of-day save that Ben asked for, until 15:00 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 12:58 UTC, by session 25d71186-c5dd-410f-a0bc-9b6187274b3a (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), opened at about 12:24 UTC by a manager's message and started as the planner by Ben's paste at 12:51 UTC.
-**Not prepared; at work.** Compacts since the last clear: 0. No subagent is at work. The pane had not given this chat the role at 12:57 UTC (Ben's paste came while a turn ran): `/owner role planner state/tools-central-planner`, typed by Ben, does it.
+2026-12-28, 13:02 UTC, by session 25d71186-c5dd-410f-a0bc-9b6187274b3a (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 12:51 UTC.
+**Prepared, as at the end of a day.** Ben, typed here: this side stops until 9:00 his time (15:00 UTC), so that the rest of the weekly usage goes to the two other planners (#586, its second comment). Compacts since the last clear: 0. No subagent and no background run is at work.
+**Accuracy pass** made at this save with `state_refs.py`, light on Ben's word: no closed ticket stands under Next or Waiting as open work. Not checked: whether the timing of #551 has a date, and the notes of items 6 and 7.
 
 ### Next
 
-**2026-12-28:** the general and the docs manager were reset at 12:29 and 12:36 UTC. PRs #579, #580, #582 (`3946381`) and #583 (`e360aa4`) are merged, both checkouts stand at `e360aa4`.
+**The order at the next start, from 15:00 UTC on 2026-12-28.** PRs #579, #580, #582 (`3946381`) and #583 (`e360aa4`) are merged, both checkouts stand at `e360aa4`. Look at the weekly usage first: it stood at 95% and starts again at 15:00 UTC.
 
-1. **After 15:00 UTC: send the docs manager one message, no reset.** It was started again before 15:00 (queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220; not by this planner) and has set no timer. It then dispatches #581 on Ben's go (issues/581 issuecomment-8150825156), its start check done. The same message names #585, #587 and #588 as filed. Weekly usage stood at 95% at 12:56 UTC and starts again at 15:00 UTC: no builder before that.
+- **Tell Ben what waits on him:** nothing in the queue. Coming: his merge word for PR #529, then for #581's.
+- **tools-docs-manager: one message, no reset.** It was started again before the pause (queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220; not by this planner), its start check for #581 is done and it has set no timer. It dispatches #581 on Ben's go (issues/581 issuecomment-8150825156). The message also names #585, #587 and #588 as filed.
+- **tools-builder-manager:** read its Saved. It was told at 13:03 UTC to hold PR #529 after the builder's green report, with `waits:planner` on it, and to prepare. If it is prepared: the reset. The planner's count of item 5 comes first, then the review pass and the re-proof.
+- **tools-owner-queue-manager stays closed** until #584 is in Ready (item 3). Its state is pushed at `65d6313`, not marked as prepared: ask it to prepare in one line, then reset it.
+- **The planner's own work, first piece:** #586 (item 4).
+
+1. **#581** (medium, docs lane, in Ready): the setup page and the MIT license, on Ben's go. The message above starts it.
 2. **Ben's two answers are recorded:** no fixed share of the week for new builders, a manager reads it and tells him (#586, its body), and one file with the five MIT notices: **#588** (low, docs lane), after #585.
 3. **When #581 is merged,** its two followers go to Ready: **#584** (low, owner-queue lane) and **#585** (low, docs lane). Before #585 is merged, tell the dynasty planner: its `CLAUDE.md` calls `fantasy-football-python` the primary skill, two bot files point to that skill's `data-model.md`, and its line on one question at a time goes against Ben's choice of rounds. After it: Ben is asked about the uploaded copies in his Claude account, and `.claude/memory/MEMORY.md` is corrected.
 
@@ -57,10 +64,10 @@ Last state-back: 2026-12-28, 12:58 UTC, in the turn Ben started the planner by h
 
 ### Waiting
 
-- **On Ben:** the `/owner role` line of Saved. The queue is empty. Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
+- **On Ben:** nothing now; the queue is empty. Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
 - **On the owner-queue manager:** nothing. **On the docs manager:** #581, after the message of item 1.
 - **On the Dugout app manager:** the timing of #551.
-- **Running beside this chat:** a timer that wakes it at 15:01 UTC for item 1. A clear before that ends it.
+- **Running beside this chat:** nothing.
 
 ### Peers
 
@@ -94,6 +101,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, Ben, typed here: this side pauses until 15:00 UTC, the two other planners go on (#586, its second comment).
 - 2026-12-28, Ben by button here: "No fixed number" for the weekly usage (#586, its comment of that day), and "Add one file" for the notices (#588).
 - 2026-12-28, Ben by button here: the go for #581, not before 15:00 UTC (issues/581 issuecomment-8150825156).
 - 2026-12-28, Ben by button in the pane: the MIT license; it is point 5 of #581 (issues/581 issuecomment-8150723486).
