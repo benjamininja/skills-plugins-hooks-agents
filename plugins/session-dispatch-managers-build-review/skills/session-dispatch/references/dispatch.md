@@ -8,8 +8,27 @@
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
              [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-Ticket <number or full issue URL> | -NoTicket <reason>]
              [-Project <folder>] [-Apply]
 ```
+
+`-Ticket` is the ticket the dispatch is for: the script reads its body,
+author, last editor and time of last edit in one GraphQL call, and refuses
+unless the author and the last editor, if any, are the login `gh` is signed in
+as (type `User`: an App with the owner's name, or a name that begins with it,
+does not pass), or if the body was edited by an account that no longer exists,
+or if the answer cannot be read. It
+prints the ticket's `Tier:` and `Profile:` lines and one line where `-Tier`
+or `-Profile` differs from them; the run goes on, since a stage can set a
+higher tier than a ticket. `-NoTicket '<reason>'` is for a job in no plan; the
+reason is printed. In a project whose `dispatch.json` has `builderToken`,
+`-Apply` with neither is refused, and the start first runs
+`app_token.py start`, after the holds and before anything is made (see the
+plugin README, "The builders' GitHub token"). There the start is also refused
+when the builders' settings file, or the shell that runs the script, holds
+`GH_TOKEN` or `GITHUB_TOKEN`: `gh` takes them before the builder's own
+folder. The owner clears the variable in that shell. Without `builderToken` nothing
+else changes, and `-Ticket` works the same when it is given.
 
 It is a dry run unless `-Apply` is given. The dry run does not fetch: it
 prints the base (`origin/main`, or the brief's `Base:` line passed as
@@ -128,7 +147,9 @@ A builder that ended at its save at 300K, or when the owner ended the day
 (`session-rules`, `references/builder.md`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
 that the row has left `claude agents --json`, and that its commits are
 pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
-`-Profile`, with `-Heavy` if its brief says so, and with `-NoSetup`: the
+`-Profile`, with `-Heavy` if its brief says so, with `-NoSetup`, and, in a
+project whose `dispatch.json` has `builderToken`, with the same `-Ticket` (or
+`-NoTicket '<reason>'` for a job in no plan), which `-Apply` needs there: the
 worktree keeps its branch, its files and the environment of the first
 run. The brief says to go on from the ticket's last state-back.
 If a resume starts a copy anyway, stop that copy at once with
@@ -137,6 +158,28 @@ the ticket. The copy and the builder can share a name, so tell them
 apart by id: the builder's is the first 8 characters of the session id
 on the `started:` line, and the copy is the other row. Never stop by
 name.
+
+## When GitHub refuses a builder
+
+Only in a project whose `dispatch.json` has `builderToken`. What the builder
+does is in `references/builder.md` of `session-rules`, "When GitHub refuses
+the login".
+
+- **A dead token.** The manager runs `scripts/app_token.py status` with the
+  project's interpreter. In use: `scripts/app_token.py renew <main checkout>`.
+  Not in use, as it is when the project's last dispatch was more than 12
+  hours ago: `scripts/app_token.py start <main checkout>`. On `renewed` it
+  tells the builder to go on. Exit 75 means that another run holds the lock:
+  once more after a minute. Any other end is parked with the script's last
+  lines.
+- **A commit that changes a workflow file.** The manager reads every change
+  under `.github/workflows/` in `origin/main...<commit>` against the brief,
+  then pushes that commit and no later one, with its own login:
+  `git -C <worktree> push origin <commit>:refs/heads/<branch>`. It is not
+  pushed, and goes to the planner, when it changes a workflow file the brief
+  does not name, or when a workflow in it has a job or a check named
+  `re-proof`, `statuses: write`, `checks: write` or `write-all`: such a
+  workflow could set the mark (`session-rules`, `references/merge.md`).
 
 ## Close out, only when a builder has stopped
 
@@ -176,7 +219,9 @@ worktree on a `state/` branch is never removed.
    the owner. The same read is made earlier too, before the run's entry
    goes into the owner's queue and before the owner's answer is relayed
    (`session-rules`, `references/parking.md`, Relayed answers).
-2. `git pull --ff-only` on the main checkout.
+2. `git pull --ff-only` on the main checkout. If that checkout is not on
+   the main branch, run `git fetch origin` there instead and say so: the
+   closeout script reads the main branch from the remote.
 3. Right after the merge and the pull, with no separate word from the
    owner, run the closeout script for that builder (below): the dry run,
    then the same line with `--apply`. Name each other branch the builder
@@ -277,7 +322,7 @@ reason. One `gh pr list --state all` call gives the merged and the open
 PRs; if `gh` fails, nothing is removed. A merged PR head that is not local is
 `unknown`, with the fetch to run (`git -C <main checkout> fetch origin
 pull/<n>/head`); run it, then the script again. The main branch is read
-from `refs/remotes/origin/HEAD`, so the pull of step 2 comes first.
+from `refs/remotes/origin/HEAD`, so the pull or the fetch of step 2 comes first.
 
 Exit codes: 0 done (or, in a dry run, would be); 1 something refused or
 unknown; 2 the run itself refused; 3 a removal or the in-use check did

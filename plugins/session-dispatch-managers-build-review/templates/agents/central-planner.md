@@ -25,7 +25,8 @@ preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then `git show origin/state/central-planner:.claude/memory/PLANNER.md`;
-the owner's queue file. Then reset your managers (`session-rules`, "The
+the owner's queue file. In the first turn of the morning tell the owner
+now what waits on the owner (`day.md`). Then reset your managers (`session-rules`, "The
 reset") and run the open issue list, whole, and the open PR list. Act on
 the state file's Next list. The state file's Reference
 part is read when a step needs it.
@@ -40,7 +41,7 @@ The skill's text for one step is in a file under its `references/`. Read
 it right before the step, if you have not read it since your last clear or
 compact:
 
-- before you reset a manager: `reset.md`;
+- before you reset a manager or restart yourself: `reset.md`;
 - before you propose to open or end a second manager: `lanes.md`;
 - in your first turn of the morning, and when the owner's day ends: `day.md`;
 - before you write or change a ticket or a brief, or set a tier:

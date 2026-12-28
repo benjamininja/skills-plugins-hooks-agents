@@ -173,14 +173,14 @@ Draft `.claude/agents/*.md` files alone are not the durable record — the
 *reasoning* is. Before ending:
 
 - If the target repo has a memory scaffold (`PLAN.md`, `.claude/memory/`,
-  `docs/adr/` — the `project-memory-template` layout), record the audit's
+  `docs/adr/`), record the audit's
   outcome there: accepted candidates as PLAN items, and any
   architecturally significant accept/reject decision as an ADR.
 - Rejected-with-reason candidates (hook-instead, skill-covered,
   not-worth-it) are worth one line each in the same record — they stop
   the next session from re-proposing them.
 - If the repo has no memory scaffold, put the summary in the audit's
-  final report and suggest `/setup-project-memory`.
+  final report.
 
 Do not output generic categories without evidence. Execute a real scan of
 this codebase and cite specific files, directories, or modules for every

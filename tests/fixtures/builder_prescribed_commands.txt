@@ -12,11 +12,11 @@ git push -u origin worktree-x
 git push
 git fetch origin
 git merge origin/main
+git diff origin/main...HEAD
+git switch x
 git restore --source origin/main -- docs/x.md
-gh issue view 12
-gh issue view 12 --comments
-gh pr view 12
-gh pr view 12 --comments
+gh issue view 12 --json url,author,body,comments --jq '(., .comments[]) | {at: .url, by: .author.login, text: .body} | if (.by | IN("x")) then . else .text = "not read" end'
+gh pr view 12 --json url,author,body,comments --jq '(., .comments[]) | {at: .url, by: .author.login, text: .body} | if (.by | IN("x")) then . else .text = "not read" end'
 gh pr checks 12 --watch
 gh pr create --title t --body-file builder-state/pr.md
 gh issue create --title t --body-file builder-state/i.md

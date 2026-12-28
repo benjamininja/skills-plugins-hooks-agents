@@ -24,13 +24,22 @@ double quote. Template: `templates/brief.md` in this plugin.
 done condition, changes after the owner's go, the planner who changes it
 says on the ticket that the go has ended, and the go is asked again.
 
+**The last editor of a comment** is the manager's read, where `dispatch.json`
+has `builderToken`. The dispatch script reads the ticket's body only. So before
+a dispatch, and before a message that sends a builder to a decision or a go in
+a comment, the manager reads that comment's `editor` (`SKILL.md`, "How to
+check") and sends the comment's link.
+
 What the builder can do limits what a brief may ask, so whoever writes one
-knows these three:
+knows these four:
 
 - each command in it has a form of "Command forms a builder's mode lets
   through" in `references/builder.md`;
 - a builder writes no file under `.claude/` (the same file, "A builder's
   state"), so a change there is no builder's work;
+- a brief that changes a file under `.github/workflows/` says so: where the
+  builders have a login of their own, the manager pushes that commit
+  (`references/builder.md`, "When GitHub refuses the login");
 - a `Review: two` line on the ticket asks for two review passes
   (`references/code-review.md`, "Two passes").
 

@@ -18,9 +18,10 @@ writes no file under `.claude/`.
   then posts one comment on its ticket: what is done, what is next, what
   is open. The `context-alarm` hook of this plugin tells it the size.
 - **After its save at 300K it ends, and a fresh builder goes on** (the
-  owner, tools #405). Then, or when the owner ends the day, it tells its
-  manager and ends its turn. The manager starts a fresh builder on the
-  same branch, on the same go.
+  owner, tools #405). Then, or when its manager says at the end of the day
+  that it saves now, it tells its manager and ends its turn. The manager
+  starts a fresh builder on the same branch, on the same go: at once, or
+  after the end of a day in the morning.
 - A fresh builder reads its ticket's comments and its branch's log first.
   That is enough to resume. A builder that the app has compacted reads
   the same, then saves and ends.
@@ -35,12 +36,16 @@ own check it messages the manager, ends its turn and waits.
 
 **The security review runs through one Agent call:** one general-purpose
 agent runs the security-review skill on the builder's whole change and
-returns its report. The builder stages every file first (`git add`), and
-the prompt tells the agent to read `git diff --merge-base origin/main`,
-which shows staged and committed work alike. The turn may end while the
-report is awaited, and its notice resumes the work. The builder fixes what
-the report finds, then commits, pushes, opens the PR, posts the state-back
-comment and messages the manager.
+returns its report. The builder stages every file first (`git add`). The
+prompt tells the agent that it stands in the worktree already (no `cd`, no
+`git -C`), that each call is one command with no pipe and no chain, and
+that its first call is exactly `git diff --merge-base origin/main`, which
+shows staged and committed work alike. The report names the files of the
+diff it read: one that names none is no review, and the builder runs it
+again. The turn may end while the report is awaited, and its notice
+resumes the work. The builder fixes what the report finds, then commits,
+pushes, opens the PR, posts the state-back comment and messages the
+manager.
 
 - A builder runs the tests its change touches, and CI runs the whole
   suite.
@@ -51,6 +56,26 @@ comment and messages the manager.
 - In the one round of a code review the builder answers each blocking
   finding once (fixed at a commit, or disputed with a reason), in the form
   of `references/code-review.md`, "The round, once", step 2.
+
+## When GitHub refuses the login
+
+In a project whose `dispatch.json` has `builderToken`, a builder acts on
+GitHub as the owner's App for builders, with a token that is renewed while it
+works (tools #191).
+
+- **The token is dead** when `gh` answers HTTP 401, or `git` says `Invalid
+  username or token`. The builder makes no second try and runs no `gh auth`
+  command, and it neither reads nor changes the folder that `GH_CONFIG_DIR`
+  names. It tells its manager in one line and goes on with what needs no
+  GitHub. After the manager's word it makes the call once more.
+- **HTTP 403, `Resource not accessible by integration`,** is a denied call
+  (`SKILL.md`, "A denied call").
+- **A workflow file** (`.github/workflows/`) can't be pushed with that login.
+  The builder commits the change, does not push, tells its manager the commit
+  and ends its turn. The manager reads it and pushes it. Later pushes that
+  leave the file alone are the builder's again. A push that GitHub refuses
+  because of a workflow file goes the same way: it is the one refused call
+  that another session makes, and only after it has read the change.
 
 ## Command forms a builder's mode lets through
 
@@ -65,21 +90,29 @@ allowed command, so use the plain form first:
   the first. The form that names the branch without `-u` is refused.
 - **Stage by folder or with `git add -u`, never by a file name a deny
   rule holds.** The project rules file lists those names. A check runs
-  through the project's hook runner over the branch (for example
-  `pre-commit run --from-ref origin/main --to-ref HEAD`), not on the
-  named file.
+  through the project's hook runner over the branch, not on the named file,
+  and in the form that the project's builder settings allow (for example
+  `.venv/Scripts/python.exe -m pre_commit run --from-ref origin/main --to-ref HEAD`).
 - **Delete with `git rm <path>` and rename with `git mv <old> <new>`, only
   paths the brief names.** A rename that also changes the file is `git mv`
   first, then the edit at the new path. Where the project's builder
   settings have no allow rule for the one a step needs, that step parks.
-- **Read a ticket in two calls, one each:** `gh issue view <n>` for the
-  title, the body and its `author:`, then `gh issue view <n> --comments`
-  for the comments; the same with `gh pr view`. Piped, the `--comments`
-  form prints the comments only, and nothing on a ticket with none. Never
-  `gh api`. Each comment carries an `author:` line: read it (`SKILL.md`,
-  "Whose text counts on a ticket").
+- **Read a ticket in one call,** its body and every comment: the first
+  command under "Read what the step needs" in `SKILL.md`, without its
+  `[-3:]`. For a PR it is the same with `gh pr view`, as the line under the
+  commands says. Each text comes on a line of its own with its
+  author in `by` ("Whose text counts on a ticket"). Never `gh api`, and
+  never `--comments`: that form prints no body when it is piped.
+- **A decision or a go in a comment counts for a builder when its brief or
+  its manager's message links that comment.** A builder can't read who edited
+  a comment last. The manager reads that before it sends the link
+  (`references/ticket.md`).
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
+- **A test run that prints more than the output window shows** goes through
+  one pipe that drops the passed lines, such as
+  `claude plugin test plugins/owner-queue 2>&1 | grep -v '^(pass)'`. The
+  exit code is then `grep`'s, so the pass is read from the counts: `0 fail`.
 - **Bring the main branch in with `git fetch origin`, then
   `git merge origin/main`.** Never a rebase.
 - **Take a file back from the main branch with
@@ -87,6 +120,9 @@ allowed command, so use the plain form first:
   `git checkout`. Only a file the brief names, or one the builder
   changed by mistake. Where the project's builder settings have no
   allow rule for it, that step parks.
+- **Read the branch's committed change with `git diff origin/main...HEAD`**,
+  not with `gh pr diff`, and change branch with `git switch`, never with
+  `git checkout`.
 - **Python runs a committed script or the tests**, through the
   project's interpreter. Never `-c`, never `pip install`: an install the
   brief needs is parked.

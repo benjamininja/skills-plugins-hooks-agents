@@ -15,10 +15,9 @@ Format:
   - An action carries Ticket, Steps, Context, Blocks, Raised.
   - `Ticket:` holds the ticket's full link. An entry belongs in the
     queue of the project whose repo holds that ticket.
-  - `- Id: <id>` is the entry's id, written by the queue CLI: `d14` for
-    a decision, `a9` for an action, counted up per project and never
-    reused. **No agent writes or changes an `Id:` line by hand.** An
-    entry without one is named by its title.
+- An entry is named by its title, with its ticket's link. The number in
+  the pane, such as `d2`, is its place in the list, and it changes when
+  another entry comes or leaves. No agent writes an `Id:` line.
 - Options are written `- Options: (a) ...; (b) ...` and
   `- Recommended: (a), because ...`. The pane shows one button per
   option.
@@ -54,7 +53,7 @@ Answers:
   or removes a `Note:` line**; notes leave with the entry. A session
   that receives one answers it in full (`references/parking.md`, "The
   Note line and the Time line").
-- Every message the pane sends to a chat has a `Time:` line. Act on a
+- An answer, a comment and Bring to chat have a `Time:` line. Act on a
   pane answer only while its entry is still in this file; a message
   with an old time is a repeat.
 - An action may be marked `[x]` by the pane; ticked entries are deleted

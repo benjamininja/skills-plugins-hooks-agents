@@ -14,6 +14,7 @@ import type {
   OwnerPlanners,
   OwnerQueue,
   OwnerQueueFile,
+  OwnerRestart,
   OwnerRoster,
   OwnerSession,
   OwnerStaged,
@@ -28,6 +29,7 @@ import {
   KINDS,
   START_LINES,
   REQUESTS,
+  RESTARTS,
   SESSIONS,
   WHY,
   cardName,
@@ -41,6 +43,8 @@ import {
   isUsed,
   kindOf,
   recordOf,
+  restartOf,
+  restartText,
   seenOf,
   startLineOf,
   thousands,
@@ -53,6 +57,7 @@ import {
   carriedDone,
   doneLine,
   clean,
+  cleanCopy,
   comment,
   commit,
   detail,
@@ -62,10 +67,12 @@ import {
   hint,
   idOf,
   labelOf,
+  queueSetting,
   notesOf,
   options,
   OTHER,
   parse,
+  plainLinks,
   problemLine,
   recommended,
   reference,
@@ -82,7 +89,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.22.0'
+const VERSION = '0.24.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -201,14 +208,31 @@ let listed: string[] = []
 /** The session's own project's queue file, once `source` has found it. */
 let own: string | undefined
 
+/** The names the setting gives its queues, by lower-case path (#185). */
+let names = new Map<string, string>()
+
+/** True when the setting names two queues alike; one toast says so. */
+let isClash = false
+
+/** True once this session has said so. */
+let isClashTold = false
+
 /** The setting's value as a list of absolute paths; anything else is dropped. */
 function queuesOf(value: unknown): string[] {
-  const list = typeof value === 'string' ? [value] : Array.isArray(value) ? value : []
+  const read = queueSetting(value)
+  names = new Map(
+    read.files.flatMap(one =>
+      one.name === undefined ? [] : [[slashed(one.file).toLowerCase(), one.name] as const],
+    ),
+  )
+  isClash = read.isClash
 
-  return list
-    .filter((one): one is string => typeof one === 'string')
-    .map(one => slashed(one.trim()))
-    .filter(one => /^([A-Za-z]:)?\//.test(one))
+  return read.files.map(one => one.file)
+}
+
+/** The name a queue is called by: the one the setting gives it, else its folder's. */
+function nameOf(file: string): string {
+  return names.get(slashed(file).toLowerCase()) ?? labelOf(file)
 }
 
 /**
@@ -738,7 +762,7 @@ function rekeyed(
       return raw
     }
     if (!hasEntry || line.trim() === '') return raw
-    const field = /^(\s*[-*]\s+\**)([A-Za-z][A-Za-z ]{0,24}?)(\**:\**\s*)(.*)$/.exec(
+    const field = /^([-*]\s+\**)([A-Za-z][A-Za-z ]{0,24}?)(\**:\**\s*)(.*)$/.exec(
       line,
     )
     if (field) {
@@ -955,7 +979,7 @@ async function takeOver(
   await step('the Bring to chat requests', () => follow($, from, to))
   await step('the start line', () => moveStartLine($, from, to))
   for (const one of await every($))
-    await step(`the Session lines in ${labelOf(one.file)}`, async () => {
+    await step(`the Session lines in ${nameOf(one.file)}`, async () => {
       // One guarded write: a file that changed meanwhile is made again from its
       // newest text, so an Answer line a Submit just wrote is never written over.
       const done = await guarded($, one.file, text => {
@@ -991,8 +1015,8 @@ async function isThere($: EngineInterface, file: string): Promise<boolean> {
 /**
  * A claim of a role (#351): this session holds `kind` in its project, by the
  * state branch named, or with none named by the one branch the project's
- * running records of that kind name (with more, nothing is claimed). Every
- * earlier record of the same kind, project and branch that no claim has
+ * records of that kind name that no claim has marked `ended` (with more,
+ * nothing is claimed). Every earlier record of the same kind, project and branch that no claim has
  * ended is taken over, oldest first, then marked ended. A take-over that
  * stops leaves its record as it is and says what it did not move. A claim by
  * a start line another session sent (`isSent`) is refused while a session of
@@ -1218,6 +1242,16 @@ const sentLines = new Map<string, Record<string, SentLine>>()
 type SentLine = { text: string; kind: Kind; branch?: string }
 
 /**
+ * The sentence only a planner's start-line text carries (#563): where to write
+ * its note, and when. The note is the planner's word that its own clear is done:
+ * the mod cannot tell a clear from a closed chat, so it never guesses. The
+ * pane sends the cleared chat its start line only on such a note.
+ */
+function restartSentence($: EngineInterface, id: string): string {
+  return ` A planner that clears its own chat writes, only after the app has said yes to its clear and in the same turn, the file ${restartPath($, id)} with its file tool, holding the app's own id of this chat (\`local_\` and a UUID, the id a clear keeps, not this session's id) and nothing else. The app clears when the turn ends, and the owner-queue pane then sends this role's start line, from the file above, into the cleared chat. A planner that does not clear writes no such file.`
+}
+
+/**
  * The four role lines as they are true now, each under its own key. They come
  * from a claim and are handed over beside the prompt, not in the composed
  * prompt: a live session keeps the composed prompt of its first render, which
@@ -1236,7 +1270,7 @@ function roleLines(
       key: 'start-line',
       kind: self.kind ?? 'planner',
       branch: self.branch,
-      text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.`,
+      text: `owner-queue: this session holds the ${self.kind ?? self.role} role, ${branchWords(self.branch)}. In the last step of its prep (the session-rules skill, "A role session's clear boundary"), it writes its start line, whole, to ${startLinePath($, self.id)} with its file tool: it replaces the file, never appends. The owner-queue pane reads it from there.${self.kind === 'planner' ? restartSentence($, self.id) : ''}`,
     })
   if (stopped !== undefined)
     lines.push({ key: 'stopped', kind: stopped.kind, branch: stopped.branch, text: stoppedLine(stopped) })
@@ -1337,7 +1371,8 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * loop and only that one, while it holds no role: a start line claims its kind
  * and branch. An agent role's kind is claimed here too, with the start line's
  * branch, or with none named when the prompt is no start line. A slash command
- * is not a prompt here. A start line whose origin kind is `peer` (a message
+ * is not a prompt here. A message another session sent, or a background task's
+ * notice, that is no start line uses the read up no more (#555); a typed text does. A start line whose origin kind is `peer` (a message
  * another session sent) claims only when the role is free (F11 of #443); a
  * typed one, an agent role and `/owner role` are not asked.
  */
@@ -1357,8 +1392,18 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
   }
   const id = await me($)
   if (id === undefined || firstRead === id) return
-  firstRead = id
   const line = startLineOf(text)
+  // A prompt nobody typed (a message another session sent, the notice of a
+  // background task) that is no start line uses no read up (#555): the start
+  // line of a restarted chat can come after one. A typed text still does, so a
+  // start line pasted later in an ordinary chat takes no role.
+  if (
+    pending === undefined &&
+    line === undefined &&
+    (origin === 'peer' || origin === 'task-notification')
+  )
+    return
+  firstRead = id
   const kind = pending?.kind ?? line?.kind
   if (kind === undefined) return
   await claim(
@@ -1829,7 +1874,7 @@ function briefing(item: OwnerItem, place: string, header: string, penned: string
       : 'Its two options are labelled exactly "Mark done" and "Keep open".'
 
   return [
-    `owner-queue: the owner pressed Bring to chat on entry ${place} of the queue ${labelOf(item.queue ?? own ?? FILE)}. The request line above is the owner's; this block is the owner-queue mod's.`,
+    `owner-queue: the owner pressed Bring to chat on entry ${place} of the queue ${nameOf(item.queue ?? own ?? FILE)}. The request line above is the owner's; this block is the owner-queue mod's.`,
     '1. Read the entry\'s Note lines below and the comments on its ticket first.',
     '2. Work the entry through with the owner in AskUserQuestion pop-ups. Above each question put a short summary, the pros, the cons, then the recommendation.',
     `3. End on one final question, asked alone in its AskUserQuestion call and single-select, with the header "${header}", copied exactly: the place, a space and the request's own mark. ${final} Give no other question that header.`,
@@ -1931,12 +1976,12 @@ async function pickup(
       const spot = sentOne?.place ?? ''
       const header = (sentOne === undefined ? undefined : headerOf(sentOne)) ?? spot
       // The owner's words hold no agent-written text: the place, the queue's
-      // folder name and the entry's Id when it has the CLI's form (F1 of #372).
+      // name (the one set for it, else its folder's) and the entry's Id when it has the CLI's form (F1 of #372).
       const id = item.fields
         .find(field => field.label.toLowerCase() === 'id')
         ?.value.trim()
       const named = id !== undefined && /^[da]\d+$/i.test(id) ? `, entry ${id}` : ''
-      const text = `Bring to chat: ${spot}, queue ${labelOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
+      const text = `Bring to chat: ${spot}, queue ${nameOf(item.queue ?? own ?? FILE)}${named}\nTime: ${one.time}`
       const brief: Briefed = {
         briefing: briefing(item, spot, header, viaPlace(wrote, place) ?? []),
       }
@@ -2179,8 +2224,14 @@ let isWarned = false
  * Re-reads every queue file; redraws and toasts on a change. The owner opens
  * the pane. `canPrep` is false inside a `command.run` hook, where a submitted
  * prompt would wait on the hook itself; the next read takes the triggers.
+ * `isClock` is true for the 15-second clock's read alone, the only one that may
+ * send a planner its start line (#563): not the read `session.start` awaits.
  */
-async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> {
+async function refresh(
+  $: EngineInterface,
+  canPrep = true,
+  isClock = false,
+): Promise<OwnerQueue> {
   await reclaim($)
   const sources = await every($)
   const { file, isMain } = sources[0]
@@ -2190,11 +2241,15 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
     const text = await slurp($, one.file)
     queues.push({
       file: one.file,
-      label: one.file === file && !isMain ? 'this project' : labelOf(one.file),
+      label: one.file === file && !isMain ? 'this project' : nameOf(one.file),
       hasFile: text !== undefined,
     })
     if (text !== undefined)
       items.push(...parse(text).map(item => ({ ...item, queue: one.file })))
+  }
+  if (isClash && !isClashTold) {
+    isClashTold = true
+    $.ui.toast('A name in the queues setting is used twice; both queues use their folder\'s name')
   }
   if (queues[0]?.hasFile === false && !isWarned) {
     isWarned = true
@@ -2245,7 +2300,15 @@ async function refresh($: EngineInterface, canPrep = true): Promise<OwnerQueue> 
   $.ui.status(summary(now.items))
   await log($, items)
   await deliver($, items, answered, wrote, raw)
-  await roll($, items, answered, wrote, raw)
+  // A planner's own restart (#563): the notes are judged from the files, and
+  // this chat sends for one only at the clock's read, out of a `command.run` hook.
+  const judged: Judged = await judgedNotes($, await stamp($)).catch(() => ({
+    noted: [],
+    names: [],
+    isWhole: false,
+  }))
+  if (canPrep) await restart($, judged, isClock)
+  await roll($, items, answered, wrote, raw, await restartCards($, judged))
   if (canPrep) await tend($)
   await $.state.set(readAtRef, (await clock($)).time)
   // What was staged for an entry that has left the list is dropped, except
@@ -2919,7 +2982,8 @@ async function submitOnce($: EngineInterface): Promise<void> {
 
 /**
  * The draft file of each entry being written in the owner's text editor, by
- * item id. The files are in the mod's own folder, outside any repository.
+ * item id. The files are in the mod's own `drafts` folder, in the plugin's
+ * folder inside the live clone, and gitignored.
  */
 const editing = new Map<string, string>()
 
@@ -2997,7 +3061,7 @@ function compose($: EngineInterface, id: string, isOpen: boolean): Promise<void>
     drafts.delete(id)
     const path = editing.get(id)
     editing.delete(id)
-    // The API removes no file: the draft is emptied.
+    // The draft is emptied, not removed: `$.fs.remove` is used only for a planner's note (#563).
     if (path) void $.fs.write(path, '').catch(() => undefined)
   }
 
@@ -3104,8 +3168,15 @@ async function copy(
   what: string,
   surface: RenderSurface,
 ): Promise<void> {
-  const { isCopied } = await $.ui.copy({ text, surface })
-  $.ui.toast(isCopied ? `Copied: ${what}` : 'Could not copy here')
+  const whole = cleanCopy(text)
+  const { isCopied } = await $.ui.copy({ text: whole.text, surface })
+  $.ui.toast(
+    !isCopied
+      ? 'Could not copy here'
+      : whole.isChanged
+        ? `Copied: ${cleanCopy(what).text}, without hidden characters`
+        : `Copied: ${what}`,
+  )
 }
 
 /**
@@ -3124,6 +3195,10 @@ const requestPath = ($: EngineInterface, id: string) =>
 /** Where a tracked session writes its start line (the write route, #161). */
 const startLinePath = ($: EngineInterface, id: string) =>
   `${dataDir($)}/${START_LINES}/${fileName(id)}.md`
+
+/** Where a planner writes its note that its own clear is done (#563). */
+const restartPath = ($: EngineInterface, id: string) =>
+  `${dataDir($)}/${RESTARTS}/${fileName(id)}.md`
 
 /** A file time as `YYYY-MM-DD HH:MM`. */
 function dated(ms: number): string {
@@ -3294,9 +3369,9 @@ async function prep(
 
 /**
  * The session's own triggers and the pane's request, checked while it is
- * idle: a request newer than the last one it took, the context limit, then
- * 45 minutes idle. A fresh start line stops all three; a moved one (used) stops
- * only the idle trigger, as before.
+ * idle: a request newer than the last one it took, then 45 minutes idle. A
+ * fresh start line stops both; a moved one (used) stops only the idle trigger,
+ * as before.
  */
 async function tend($: EngineInterface): Promise<void> {
   if (self === undefined || self.state !== 'idle' || isQueued || isTending) return
@@ -3341,8 +3416,9 @@ async function beat($: EngineInterface): Promise<void> {
 
 /**
  * At a claim: the earlier session's start line moves to this one. The new
- * file takes the text and the old one is emptied, since the API removes no
- * file. This session's record marks it used. A failed write throws.
+ * file takes the text and the old one is emptied, not removed: the pane reads
+ * an empty start line as none, and a claim's start line is not a note (#563).
+ * This session's record marks it used. A failed write throws.
  */
 async function moveStartLine($: EngineInterface, from: string, to: string): Promise<void> {
   const text = await slurp($, startLinePath($, from))
@@ -3375,6 +3451,209 @@ function forgetSettled(): void {
 }
 
 /**
+ * The notes of `restarts/`, judged. `isWhole` is false when a record could not
+ * be read whole: then the role can look free when that is not known, and nothing is sent.
+ */
+type Judged = { noted: Noted[]; names: string[]; isWhole: boolean }
+
+/** A planner's note, judged: where it stands in `restarts/`, and what it comes to. */
+type Noted = {
+  /** The file name without its ending: the session id as a file name. */
+  base: string
+  record: SessionRecord
+  /** The planner's start line, when it holds text. */
+  line: string | undefined
+  verdict: ReturnType<typeof restartOf>
+}
+
+/**
+ * Every record in the sessions folder that can be read whole. A cut or unreadable
+ * one is skipped and no claim state is touched, but `isWhole` says so: the role can
+ * look free when that is not known, so a read that is not whole sends nothing.
+ */
+async function allRecords(
+  $: EngineInterface,
+): Promise<{ records: SessionRecord[]; isWhole: boolean }> {
+  const folder = `${dataDir($)}/${SESSIONS}`
+  let entries: { name: string; kind: string }[] = []
+  try {
+    entries = [...(await $.fs.list(folder))]
+  } catch {
+    return { records: [], isWhole: false }
+  }
+  const records: SessionRecord[] = []
+  let isWhole = true
+  for (const entry of entries) {
+    if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
+    const text = await slurp($, `${folder}/${entry.name}`)
+    const one = text === undefined ? undefined : recordOf(text)
+    if (one === undefined) isWhole = false
+    else records.push(one)
+  }
+
+  return { records, isWhole }
+}
+
+/**
+ * The planners' notes in `restarts/` (#563), each judged by `restartOf` against
+ * its own record, the other records and its start line. Read from the files
+ * alone, so every pane reads the same, whether any chat sent or not. No folder,
+ * or no note, costs one listing.
+ */
+async function judgedNotes($: EngineInterface, now: number): Promise<Judged> {
+  let entries: { name: string; kind: string; mtimeMs: number }[] = []
+  try {
+    entries = [...(await $.fs.list(`${dataDir($)}/${RESTARTS}`))]
+  } catch {
+    return { noted: [], names: [], isWhole: true }
+  }
+  const names = entries.map(one => one.name)
+  const files = entries.filter(
+    one => one.kind === 'file' && /^[A-Za-z0-9_-]+\.md$/.test(one.name),
+  )
+  if (files.length === 0) return { noted: [], names, isWhole: true }
+  const { records: all, isWhole } = await allRecords($)
+  const noted: Noted[] = []
+  for (const file of files) {
+    const base = file.name.slice(0, -'.md'.length)
+    const text = await slurp($, `${dataDir($)}/${RESTARTS}/${file.name}`)
+    const record = all.find(one => fileName(one.id) === base)
+    if (text === undefined || record === undefined) continue
+    const isOtherRunning = all.some(one => {
+      if (one.id === record.id || one.kind !== record.kind || one.state === 'ended') return false
+      if (one.project === undefined || record.project === undefined) return false
+      if (!sameFile(one.project, record.project) || one.branch !== record.branch) return false
+      const seen = seenOf(one, now)
+
+      return seen === 'busy' || seen === 'idle'
+    })
+    const stat = await startLineStat($, record.id)
+    const line =
+      stat !== undefined && stat.size > 0 ? await slurp($, startLinePath($, record.id)) : undefined
+    noted.push({
+      base,
+      record,
+      line,
+      verdict: restartOf({
+        note: { text, mtimeMs: file.mtimeMs },
+        record,
+        isOtherRunning,
+        line: line === undefined || stat === undefined ? undefined : { text: line, ...stat },
+        now,
+      }),
+    })
+  }
+
+  return { noted, names, isWhole }
+}
+
+/** True while this chat's pane judges a note, so a second read beside the first does nothing. */
+let isRestarting = false
+
+/**
+ * The pane's part of a planner's own restart (#563). Every open chat runs it at
+ * its read, whether it holds a role or not. A note that is done with (the role
+ * runs again) is removed with its `.sent` file; a failed removal changes nothing,
+ * since an old note means nothing. A send comes from the 15-second clock's read
+ * alone (`isClock`), never from the read that `session.start` awaits, a pane
+ * Refresh or any other: a chat that opens is not yet known to hold a role, and the
+ * owner may be typing the start line into it. It comes only when every record was
+ * read whole. A note that may be acted on is sent for by one chat only, the one
+ * that creates `<id>.sent` with `ifVersion: 0`.
+ */
+async function restart(
+  $: EngineInterface,
+  judged: Judged,
+  isClock: boolean,
+): Promise<void> {
+  if (isRestarting) return
+  isRestarting = true
+  try {
+    for (const one of judged.noted) {
+      if (one.verdict === 'tidy') {
+        // The note first, and the marker only once the note is gone: a marker
+        // removed beside a note that stays would let a second chat send again.
+        for (const name of [`${one.base}.md`, `${one.base}.sent`])
+          if (judged.names.includes(name)) {
+            const isGone = await $.fs
+              .remove(`${dataDir($)}/${RESTARTS}/${name}`)
+              .then(() => true)
+              .catch(() => false)
+            if (!isGone) break
+          }
+        continue
+      }
+      if (!isClock || !judged.isWhole) continue
+      if (one.verdict === undefined || !one.verdict.isSend || one.line === undefined) continue
+      await sendRestart($, one.base)
+    }
+  } catch {
+    // A fault here must not cost the read: the card still comes from the files.
+  } finally {
+    isRestarting = false
+  }
+}
+
+/**
+ * Sends one planner its start line, once. The chat that creates `<id>.sent` is
+ * the one that sends, and what is sent is judged again right before, from the
+ * records as they are then. If they can't all be read whole then, nothing is sent
+ * and the marker is taken back, so that the next read tries again. There is no
+ * second send, whatever comes back.
+ */
+async function sendRestart($: EngineInterface, base: string): Promise<void> {
+  const marker = `${dataDir($)}/${RESTARTS}/${base}.sent`
+  const made = await $.fs.write(marker, `${await stamp($)}\n`, { ifVersion: 0 })
+  if (!made.isSet) return
+  const { noted, isWhole } = await judgedNotes($, await stamp($))
+  if (!isWhole) {
+    await $.fs.remove(marker).catch(() => undefined)
+
+    return
+  }
+  const again = noted.find(one => one.base === base)
+  if (
+    again?.line === undefined ||
+    again.verdict === undefined ||
+    again.verdict === 'tidy' ||
+    !again.verdict.isSend
+  )
+    return
+  const sent = await $.session.send({ to: again.verdict.to, text: restartText(again.line) })
+  if (!sent.isDelivered)
+    $.ui.toast(
+      `owner-queue: the start line of ${again.record.name} was not delivered (${sent.reason}); the pane shows it as a card in a few minutes`,
+    )
+}
+
+/** The red cards: the planners whose note shows a restart that did not take. */
+async function restartCards(
+  $: EngineInterface,
+  judged: { noted: Noted[] },
+): Promise<OwnerRestart[]> {
+  const mine = await source($)
+  const cards: OwnerRestart[] = []
+  for (const one of judged.noted) {
+    if (one.verdict === undefined || one.verdict === 'tidy' || !one.verdict.isCard) continue
+    const project = one.record.project
+    const group =
+      project === undefined
+        ? undefined
+        : sameFile(project, mine.file) && !mine.isMain
+          ? 'this project'
+          : nameOf(project)
+    cards.push({
+      id: one.base,
+      name: cardName(one.record, group),
+      role: one.record.role,
+      since: dated(one.verdict.since),
+    })
+  }
+
+  return cards.sort((a, b) => a.since.localeCompare(b.since) || a.id.localeCompare(b.id))
+}
+
+/**
  * Reads every tracked session's record and start line, and what is held
  * for each one that is not running: pane-written answers and Notes it has
  * not been told, and done marks waiting in the store.
@@ -3385,6 +3664,7 @@ async function roll(
   answered: OwnerAnswers,
   wrote: OwnerNotes,
   raw: OwnerNotes,
+  restarts: OwnerRestart[],
 ): Promise<void> {
   const open = new Set(items.map(item => at(item)))
   const now = await stamp($)
@@ -3405,7 +3685,7 @@ async function roll(
       ? undefined
       : sameFile(file, mine.file) && !mine.isMain
         ? 'this project'
-        : labelOf(file)
+        : nameOf(file)
   for (const entry of entries) {
     if (entry.kind !== 'file' || !entry.name.endsWith('.json')) continue
     const listed = settled.get(entry.name)
@@ -3495,7 +3775,7 @@ async function roll(
     if (lines.length > 0)
       held.push({ id: one.id, name: one.name, seen: one.seen, lines })
   }
-  const drawn: OwnerRoster = { sessions, held }
+  const drawn: OwnerRoster = { sessions, held, ...(restarts.length > 0 ? { restarts } : {}) }
   const { value: was = NO_ROSTER } = await $.state.get(rosterRef)
   if (JSON.stringify(was) !== JSON.stringify(drawn)) await $.state.set(rosterRef, drawn)
 }
@@ -3569,6 +3849,21 @@ async function prepareOne($: EngineInterface, id: string): Promise<void> {
   await refresh($)
 }
 
+/** "Copy start line" on a red card of a restart that did not take: the planner's start line file, whole. */
+async function copyRestartLine(
+  $: EngineInterface,
+  one: OwnerRestart,
+  surface: RenderSurface,
+): Promise<void> {
+  const text = await slurp($, `${dataDir($)}/${START_LINES}/${one.id}.md`)
+  if (text === undefined || text === '') {
+    $.ui.toast(`No start line for ${one.name}`)
+
+    return
+  }
+  await copy($, text, `the start line of ${one.name}`, surface)
+}
+
 /** "Copy start line": the start line file's text, whole. */
 async function copyStartLine(
   $: EngineInterface,
@@ -3602,7 +3897,9 @@ export const register: Register = (on, settings) => {
   isQueued = false
   isTending = false
   isUnsaved = false
+  isRestarting = false
   isWarned = false
+  isClashTold = false
   unmoved.clear()
   gone.clear()
   isChecked = false
@@ -3627,7 +3924,7 @@ export const register: Register = (on, settings) => {
         self = was
     }
     await refresh($)
-    $.clock.every(EVERY_MS, () => void refresh($))
+    $.clock.every(EVERY_MS, () => void refresh($, true, true))
     $.clock.every(HEARTBEAT_MS, () => void beat($))
 
     return next(e)
@@ -3823,11 +4120,13 @@ export const register: Register = (on, settings) => {
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
     // A fault here must not reach the hook's catch, which would run the call again.
-    if (e.tool === 'AskUserQuestion' && e.agentId === undefined)
+    // Only a final answer may have just been staged; the timer reads for every other call.
+    if (e.tool === 'AskUserQuestion' && e.agentId === undefined) {
       await settle($, e.questions as Asked[], ran).catch(() =>
         $.ui.toast('Bring to chat: the final answer could not be read; nothing was staged'),
       )
-    void refresh($)
+      void refresh($)
+    }
 
     return ran
   }).catch(($, e, next) => next(e))
@@ -4006,8 +4305,8 @@ export const register: Register = (on, settings) => {
                     <Markdown
                       text={
                         part.step === undefined
-                          ? `**${part.label}:** ${part.text}`
-                          : `**${part.step}.** ${part.text}`
+                          ? `**${part.label}:** ${plainLinks(part.text)}`
+                          : `**${part.step}.** ${plainLinks(part.text)}`
                       }
                     />
                     {part.codes.length > 0 && (
@@ -4486,6 +4785,23 @@ export const register: Register = (on, settings) => {
     return (
       <Box flexDirection="column">
         <Text dimColor>owner-queue {VERSION}</Text>
+        {(tracked.restarts ?? []).map(one => (
+          <Box flexDirection="column" marginBottom={1}>
+            <Text bold color="red">
+              {`${one.name} (${one.role}) was cleared at ${one.since} and has not started again`}
+            </Text>
+            <Text color="red">
+              Its chat is empty. Copy the start line and paste it there.
+            </Text>
+            <Box flexDirection="row" gap={2}>
+              <Button
+                key={`restart-line:${one.id}`}
+                label="Copy start line"
+                onPress={press => copyRestartLine($, one, press.surface)}
+              />
+            </Box>
+          </Box>
+        ))}
         {now.isLoaded && now.isMain === false && (
           <Text bold>
             Reading this session's copy, not the main checkout's.

@@ -49,7 +49,8 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   `Copy: ...` buttons, one for each `code` span of the options.
 - A pressed option, `Mark done`, a typed comment and a typed answer are
   only staged. The row says so in green, and pressing the same option or
-  `Mark done` again takes it back. `Submit (N)` then writes everything
+  `Mark done` again takes it back (once pressed, `Mark done` reads `Not done
+  after all`). `Submit (N)` then writes everything
   staged in one pass: a `Note:` line per comment, an `Answer:` line per
   decision, a ticked box per item marked done, and one message to the
   session's chat as the owner's words. `N` counts each staged option,
@@ -107,15 +108,20 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   and in that box Enter stages the typed text as the answer, not as a comment
   (the line under the box says which), while the entry has no `Answer:` line;
   once another pane has answered it, Enter stages a comment again, and the
-  line under the box says that. A box opened by `Post comment` or
-  `Write in editor` works as before: Enter stages a comment, which leaves the
-  entry open. The raw Options text stays drawn, and the note of a malformed
+  line under the box says that. A box opened by `Post comment`
+  works as before: Enter stages a comment, which leaves the
+  entry open. While a draft file is open no input field is drawn, so the send
+  buttons are used there. The raw Options text stays drawn, and the note of a malformed
   line ends with "Or press Type an answer: what you type is written as the
   Answer line on Submit." On `Submit` the pane writes the `(other)` answer
   line as for any typed answer. Nothing else is new: the entry is never left
   with no control.
-- Every message the pane sends to a chat has a `Time:` line, the moment
-  the owner pressed or typed. A message with an old time is a repeat.
+- An answer, a comment and Bring to chat have a `Time:` line, the moment the
+  owner pressed or typed. A message with an old time is a repeat. A done mark
+  carried to another session has its time inside the sentence; in the chat of
+  the session where the owner pressed Submit, the time stands in the first line
+  of the message. A prep request and the start line sent for
+  a planner have no `Time:` line.
 - An answered decision moves to "Answered, waiting for pickup", where
   `Change answer` opens it again.
 - `Post comment`, on every open entry, sits on the last row beside
@@ -126,7 +132,8 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
     opens a draft file in the system's text editor. What is saved there
     shows in the box within 15 seconds, and the send buttons stage it, as one
     line, on the same path as typed text. The draft files are in the mod's
-    own `drafts` folder, outside any repository; a staged or cancelled
+    own `drafts` folder, in the plugin's folder, inside the live clone and
+    gitignored; a staged or cancelled
     draft is emptied. `Copy path` gives the file's path where no editor
     could be opened.
   - `Send comment`, or Enter in the field (unless `Type an answer` opened
@@ -143,8 +150,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
     typed answer replaces it. On `Submit` the pane writes
     `- Answer: (other) <text> | pane, ...` and the decision moves to
     "Answered, waiting for pickup".
-  - `Cancel` closes the field and drops what was typed. Empty text is
-    refused. A staged comment is dropped by `Clear`, or when its entry
+  - `Cancel` closes the field and drops what was typed. A second press on
+    `Post comment` does the same, without a word; a draft file is emptied.
+    Empty text is refused. A staged comment is dropped by `Clear`, or when its entry
     leaves the queue file; it stays on an entry that has been answered.
   - On `Submit` the text is said in the pressing session's chat when the
     entry names that session or names none. Otherwise the session the entry
@@ -170,15 +178,19 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   reads the session's own copy and says so in bold. Other projects' queues
   the owner lists are read too (see "One queue per project, many in one
   pane").
-- `Refresh` reads the file now. It is also read every 15 seconds and after
-  each tool call.
+- `Refresh` reads the file now. It is also read every 15 seconds, and no
+  longer after each tool call (0.23.1, #344); only an `AskUserQuestion` in
+  the main thread is followed by a read at once, each one, not the final
+  question alone.
 - The pane never opens by itself: `Show queue` or `/owner` opens it, and a new entry only updates the status line and shows a toast.
 - `/owner` opens the pane and prints the counts. `/owner show` prints every
   entry into the transcript, and `/owner show a2` or `/owner show d1` one
   entry. A pane's text cannot be selected with the mouse; the transcript's
   can.
 - With no `NEEDS-OWNER.md` anywhere, the project's own and every listed
-  one, the mod stays hidden.
+  one, the band and the session's id line are hidden. A toast says that the
+  session's own file was not found, `/owner` still opens the pane, and claims
+  and prep requests still work.
 - A session loads the mod once, at launch. A session started before an
   update keeps the old copy; the version line shows which one is drawing.
 
@@ -304,8 +316,10 @@ line: the committed constant from its role file, the same at every
 boundary. The mod measures and prompts that prep, and stores the start
 line; the
 session's model never counts for itself. Each tracked session's own copy of
-the mod does the measuring and pulls its instructions. No session pushes to
-another (#161, the planner's ruling).
+the mod does the measuring and pulls its instructions. No session pushes
+another one a prep (#161, the planner's ruling). The one thing the pane sends
+into another chat, since 0.24.0, is a cleared planner's own start line, on that
+planner's own note (below, "A planner's own restart").
 
 - **Tracked sessions** (0.14.0, ADR-0021). A role is known by its kind,
   its project and its state branch. The kinds are `planner`, `manager` and
@@ -321,9 +335,11 @@ another (#161, the planner's ruling).
     A start line after any other words, or inside such a block, claims
     nothing. The kind is read from
     the role's words, the branch from the name after `State branch:`, with
-    or without code marks. Only the first prompt is read, at `prompt.submit`
+    or without code marks. Only the first prompt is read (a role with no branch is the case below), at `prompt.submit`
     alone (0.20.0, #443: see "Where a start line is read"), and a slash
-    command is not one. A start line another session sent (origin kind
+    command is not one. A message another session sent, or a background
+    task's notice, that is no start line is not that first prompt (0.23.3,
+    #555): the next prompt is read. A start line another session sent (origin kind
     `peer`) claims only when the role is free, as "Who may claim by a sent
     line" says;
   - `/owner role <kind> [<state branch>]`. Any other word is refused, with
@@ -335,6 +351,14 @@ another (#161, the planner's ruling).
     kind, and the first prompt claims it, with the branch of a start line,
     or with no branch named (as for `/owner role`) when the prompt is no
     start line.
+
+  Two toasts: a planner's start line that was not delivered, and a session
+  that cannot write its own record, which other panes may then draw as
+  stopped.
+
+  A session that holds a role with no state branch takes the branch of a
+  later start line of the same kind (`firstPrompt()`). A sent message that is
+  no start line is the first prompt when an agent role is waiting.
 
   A start line with no kind, such as the consultant's, claims nothing.
   Stage builders and sessions with no role are never tracked and write
@@ -352,9 +376,12 @@ another (#161, the planner's ruling).
 - **What ends a claim.** A `/clear` keeps the role in the process: the
   record says `cleared`, and the next id claims again by itself at its
   first read. An id a second clear ends before any read gets a record of
-  its own, so the next claim takes it over too. Any other end (a resume
-  into another conversation, a closed session) drops the role, and the
-  record says `closed` until the role's next claim takes it over.
+  its own, so the next claim takes it over too. This holds only when the app
+  reports the end as a clear. The desktop app does not: there the record says
+  `closed`, and the role comes back with the start line (see "A planner's own
+  restart"). Any other end (a resume into another conversation, a closed
+  session) drops the role, and the record says `closed` until the role's next
+  claim takes it over.
 - **A take-over that stopped.** A part that fails, a failed read included,
   is not counted as moved: the earlier record is not ended, and a line
   with the session's next prompt says what was not moved and to send its
@@ -404,8 +431,10 @@ another (#161, the planner's ruling).
   stopped part way included, leaves the line as it was sent. A taken-back line leaves the sent list, so it goes again if its
   fact returns (the planner's ruling on #439).
 - **The start line after a clear.** The mod sends nothing into a
-  just-cleared chat: after a clear the start line is typed by the owner,
-  or sent by a manager's planner at a reset (#427). Both claim, and the live
+  just-cleared chat on its own guess: after a clear the start line is typed by
+  the owner, or sent by a manager's planner at a reset (#427), or, since
+  0.24.0, by the pane for a planner that wrote its own note (below, "A
+  planner's own restart"). All three claim, and the live
   check of 2026-12-26 saw a sent one give a manager its record, with its
   role and state branch, within five seconds (mod 0.19.0).
 - **Where a start line is read (0.20.0, #443).** At `prompt.submit` alone,
@@ -423,6 +452,11 @@ another (#161, the planner's ruling).
   mod is changed; `/owner role` still does. What the other hooks do besides
   stays: the settings event hands over the role lines and takes the card's
   title, and `turn.start` claims again after a clear and marks the turn.
+  **A prompt nobody typed uses no read up (0.23.3, #555).** When the origin
+  kind is `peer` or `task-notification`, the text is no start line and no
+  agent role waits for its first prompt, the next prompt is read as the first.
+  A text the owner types, or a refused start line, still uses it up, so a
+  start line pasted later in an ordinary chat takes no role from a running one.
 - **Who may claim by a sent line (0.20.0, #443, the owner's decision of
   F11).** A start line whose origin kind at `prompt.submit` is `peer` claims
   only when the role is free: no record of the same kind, project and state
@@ -441,9 +475,9 @@ another (#161, the planner's ruling).
   is not given a running holder's branch by a sent line either, and the line
   says it keeps its own role. The refusal line is said once, to the session
   it was made for.
-- **The store.** Three folders in the mod's own data folder, beside
+- **The store.** Four folders in the mod's own data folder, beside
   `drafts`: the plugin folder, which is inside the live clone (see Install).
-  The plugin's `.gitignore` names all three, so they are never committed:
+  The plugin's `.gitignore` names all four, so they are never committed:
   - `sessions/<id>.json`: each tracked session's own record. Only that
     session writes it, except that a later claim marks it `ended`. It holds
     its role and name, its kind, project and branch, its state (`busy` at a
@@ -456,10 +490,21 @@ another (#161, the planner's ruling).
     and `"why": "prepare"`).
   - `start-lines/<id>.md`: the session's start line, and nothing else.
     Only the session writes it, whole, in the last step of its prep.
+  - `restarts/<id>.md` and `restarts/<id>.sent` (0.24.0): a planner's note
+    that its own clear is done, with its app id and nothing else, and the
+    marker of the one chat that sent for it. Only a planner writes the note;
+    only the pane writes and removes the marker.
 
-  The records are files, not keys in the mod's `$.store`, because `$.store`
-  is one JSON file with no compare-and-set: two sessions writing it at the
-  same moment could lose a write.
+  The records are files, not keys in the mod's `$.store`, which they were
+  made for when `$.store` was one JSON file with no compare-and-set: two
+  sessions writing it at the same moment could lose a write. The engine has
+  `ifVersion` now, on `$.store`, `$.fs.write` and `$.fs.remove`. The guarded
+  write to a queue file (0.13.2, above) has used it since then, and 0.24.0
+  uses it for the `.sent` marker too, created with `ifVersion: 0` so that one
+  chat alone sends. `$.fs.remove` takes the note and the marker
+  away when the role runs again. Neither the records nor the start lines are
+  removed: a start line is emptied on a claim, and a record is written again
+  with the state `ended`.
 - **What the pane shows of a session.** A fresh heartbeat means running,
   busy or idle as the record says. `closed` means closed. A heartbeat three
   beats stale with no `closed` means stopped. Stopped and closed are drawn in
@@ -477,8 +522,8 @@ another (#161, the planner's ruling).
   fresh. Only a turn of work that starts after it re-arms a trigger; the
   prep turn the instruction starts does not, so a prep that ends with no
   start line (Esc, a denied write, a question back) is not sent again
-  until a turn of work has run. The instruction names no kind of
-  boundary. The session's own mod sends it into its own chat, and only
+  until a turn of work has run. The instruction asks for the prep
+  for a clear. The session's own mod sends it into its own chat, and only
   while the session is idle, so a busy session gets it right after its
   current turn:
   - it has been idle 45 minutes after a turn;
@@ -496,8 +541,9 @@ another (#161, the planner's ruling).
 - **End of Day**, in the pane's top row beside `Refresh`: it writes a prep
   request for every running tracked session with no fresh start line. Each
   takes it at its next read, once its turn has ended. A stopped or closed
-  session is drawn in red as "no start line, closed" (or "stopped"); its
-  last start line stays as it was.
+  session whose start line is not fresh is drawn in red as "no start line,
+  closed" (or "stopped"); its last start line stays as it was. With a fresh
+  start line the card shows its state alone.
 - **Prepare** (0.18.0), on a card beside `Copy start line`: the same
   request, for that one session, with a reason of its own. `requests/<id>.json`
   holds `{ "at": <time>, "why": "prepare" }`, and the session's prompt says
@@ -521,6 +567,95 @@ another (#161, the planner's ruling).
   project is listed too; the Start lines page does not draw it. A session with
   no record, such as an untracked builder, cannot be judged: it gets no
   held toast.
+- **A planner's own restart (0.24.0, #563).** The mod cannot tell a `/clear`
+  from a closed chat (the app reports a clear with a reason that leaves the
+  record `closed`), and a cleared chat runs no mod before its first message,
+  so another open chat has to send the start line. The mod does not guess:
+  a planner's role line tells it to write `restarts/<session id>.md`, with the
+  app's own id of its chat (`local_` and a UUID, the id a clear keeps; it is
+  not the session id) and nothing else, after the app has said yes to its
+  clear of its own chat.
+  Only a planner's line carries that sentence. Every open chat's pane, role
+  or not, reads `restarts/` at each of its reads and tidies there; it sends
+  only at its 15-second clock's read, never at the read its start awaits, at
+  a Refresh or at any other (a chat that is opened is not yet known to hold a
+  role, and the owner may be typing the start line into it). It acts on a
+  note only when all of these hold: the note holds one id of the form `local_` and a
+  UUID; it is 1 to 30 minutes old; it is as new as the record's last turn
+  start (a message before the clear makes the app drop it); the record is a
+  planner's, is not `ended` and does not count as running (closed, cleared
+  and stopped records, and a `busy` one with a heartbeat more than 90 seconds
+  old, all pass); no other record of the same kind, project and branch runs;
+  and the planner's own start line is fresh and names the record's kind and
+  branch. The chat that creates `restarts/<id>.sent` with `ifVersion: 0`
+  sends, once, after reading the records again: the start line word for word,
+  and below it `Sent by the owner-queue pane for this planner's own restart.`
+  The start-line file goes whole, so what stands below the line in it goes too.
+  There is no second send, whatever comes back (`isDelivered` says only that
+  the message was queued). If a record can't be read whole, at that read or at
+  the second one right before the send, nothing is sent and no marker stays;
+  the next read tries again. The new chat takes the role as any sent start line
+  does. When the role runs again (another session of the role runs, the record
+  is ended, or the same session runs again with a turn that began after the
+  note), the pane that sees it removes the note first and then the marker; a
+  failed removal changes nothing.
+- **The red card of a restart that did not take (0.24.0).** In every pane,
+  at the top of both pages and whatever the project filter says, a card
+  names a planner whose note is 5 minutes to 12 hours old, whose chat has
+  been empty since the note was written, and whose role still has no running
+  session, with `Copy start line`. It is read from the files alone, so it
+  also comes when no chat sent, or the chat that sent was closed, and it goes
+  when the role runs. Held back: the owner's own clear, a chat that the owner
+  or the app closes, the evening, and a clear the app refuses leave no note,
+  so nothing is sent for them. With no other chat open nobody sends, not even
+  the cleared chat itself when the owner types the start line into it.
+
+### What is new in 0.24.0 (#563, the pane sends a cleared planner its start line)
+
+- **A cleared planner starts again by itself,** one to two minutes after its
+  own clear, when it wrote its note; if it does not, every pane shows a red
+  card with the start line to copy after 5 minutes. A manager, an assistant or
+  a chat with no note is sent nothing.
+- **A planner's role line gains one sentence** about the note, and it already
+  says how to write it. What holds a planner back is the rule text of #562,
+  which puts a planner's own restart on hold until a text pull request lifts
+  it.
+
+### What is new in 0.23.3 (#555, a note before the start line)
+
+- **A note from another session, or a background task's notice, no longer uses
+  up the first read.** A chat that is cleared and started again gets its role
+  from the start line, also when such a note came first, and its queue entries
+  move to it. A typed text and a refused start line still use the read up.
+
+### What is new in 0.23.2 (#347, the pane reads text as text)
+
+- **An indented bullet inside a field is text.** A field starts only where its
+  bullet stands at the start of the line. An indented `- Session:` or
+  `- Answer:` is part of the field above it, for the parser, for Change
+  answer and for the new id a `/clear` gives.
+- **A link shows its address.** `[text](address)` is drawn as
+  `text (address)`. Text in code marks and fenced blocks is not changed.
+- **A copy holds no hidden character.** Control characters (but line feed,
+  carriage return and tab), zero-width and bidirectional ones are taken out
+  of what goes to the clipboard, and the toast says `Copied: <what>, without
+  hidden characters` when any was.
+- **Left from PR #534:** two README lines made exact, and a test that an
+  `AskUserQuestion` in the main thread starts one read and one of a subagent
+  none.
+
+### What is new in 0.23.1 (#344, fewer reads)
+
+- **No read after each tool call.** The queue is read by the 15-second timer,
+  `Refresh`, Submit and the commands, and at once only after an
+  `AskUserQuestion` in the main thread, every one of them. A new entry shows in the chat of the
+  session that writes the queue within 15 seconds.
+
+### What is new in 0.23.0 (#185, a name for each queue)
+
+- **`name = path` in the `queues` setting.** The name stands wherever the mod
+  names a queue, and the bare `/owner show` numbers what waits as the pane
+  does. See "One queue per project, many in one pane".
 
 ### What is new in 0.22.0 (#350, Accept recommended on a closed Decision row)
 
@@ -718,12 +853,14 @@ another (#161, the planner's ruling).
 ## Decisions
 ### [ ] Short title
 - Ticket: #123
+- Session: <id>
 - Context: ...
 - Options: (a) one way; (b) another way
 - Recommended: (a), because ...
 
 ## Actions
 ### [ ] Short title
+- Session: <id>
 - Steps: ...
 ```
 
@@ -761,7 +898,8 @@ node plugins/owner-queue/hooks/queue-cli.ts <queue file> prune --keep "<text>"
 - `add decision|action --block-file <file>` puts one new open entry at the top
   of that section. The file holds exactly one `### [ ] Title` entry. It is
   refused if it holds an `Answer:` or `Note:` line, any `##` heading, an
-  unclosed code fence, or a title already in that section, if that section
+  unclosed code fence, or a title already in that section, if the file does
+  not hold exactly one section of that kind, if that section
   holds text between its heading and its first entry, or if it has no
   `- Session:` line with an id (0.12.4). A decision with an `Options` line
   that the pane's own parser (`options()` of `hooks/parse.ts`) reads to
@@ -802,10 +940,10 @@ node plugins/owner-queue/hooks/queue-cli.ts <queue file> prune --keep "<text>"
 
 Name the folder in the `env` block of `~/.claude/settings.json`. Point it at
 the live clone of this repository, pinned to `main`, and not at a hand copy
-(ADR-0011, revision 2): `<live clone>\plugins\owner-queue`. A hand copy, such
+(ADR-0011, revision 4): `<live clone>\plugins\owner-queue`. A hand copy, such
 as one in `~/.claude/mods/owner-queue`, is never updated by a pull. An edit
-that is merged reaches a session after the owner pulls the clone and starts a
-new session.
+that is merged reaches a session after the project's builder manager pulls
+the clone, at closeout, and the session is started anew.
 
 ```json
 "env": {
@@ -839,15 +977,17 @@ sessions raise entries needs its own, started from
 
 The pane reads its own project's queue and, beside it, every queue the owner
 lists in the plugin's `queues` setting. A session in a project with no queue
-of its own, such as this repository's, shows the listed queues, is told its
-id, and receives an answer to an entry that names it. The mod stays hidden
-only when none of the files exists.
+of its own shows the listed queues, is told its id, and receives an answer
+to an entry that names it. (This repository has a queue of its own,
+ADR-0016.) With none of the files there, the band and the id line are hidden, and `/owner` still opens the pane.
 
 - **The setting.** It is the plugin's `userConfig` field `queues`: a list of
-  absolute paths, each to one `NEEDS-OWNER.md`. The owner sets it, in
+  items, each a path to one `NEEDS-OWNER.md` or `name = path` (below), with
+  an absolute path. The owner sets it, in
   `/config` as `owner-queue.queues` or in `~/.claude/settings.json`; no
-  agent writes it. A path that is not absolute is ignored, and so is a
-  path that names the session's own queue again. For example:
+  agent writes it. A path that is not absolute is ignored. A path that
+  names the session's own queue again adds no second queue, but its name
+  counts. For example:
 
   ```json
   "pluginConfigs": {
@@ -860,9 +1000,28 @@ only when none of the files exists.
   ```
 
 - **Grouped by project.** With more than one queue the pane puts a heading
-  on each group, the queue's repo folder name (the folder above `.claude`),
-  and numbers entries across all groups, so `d2` is the same entry in the
-  pane and in `/owner show d2`.
+  on each group, the queue's name, and numbers entries across all groups, so
+  `d2` is the same entry in the pane and in `/owner show d2`. A number is a
+  place in the list of what waits, not an id.
+- **A name for a queue (0.23.0, #185).** An item of `queues` is a path, or a
+  name and a path. The first equals sign parts the two, and only when what
+  follows is an absolute path. The name set for a queue counts; only where
+  none is set, the queue has its folder's name (the folder above `.claude`). The name stands in the heading, the filter,
+  the Start lines groups, both texts of Bring to chat and the step texts. A
+  name is 1 to 24 letters, digits, spaces or hyphens; any other name is
+  dropped and the path still counts. A name used twice, in any case of
+  letters, is dropped from both, and one toast says so. The session's own
+  queue has its name when it is in the list too. For example:
+
+  ```json
+  "queues": [
+    "dff = C:/Users/you/path/to/dynasty/.claude/memory/NEEDS-OWNER.md",
+    "C:/Users/you/path/to/tools/.claude/memory/NEEDS-OWNER.md"
+  ]
+  ```
+
+  The bare `/owner show` numbers only what waits, as `/owner show d2` does;
+  answered entries come after, without a number.
 - **Written where it came from.** Submit, `Change answer` and `Mark done`
   write into the file the entry was read from. The pane's record of the lines
   it wrote is kept under the file's path plus the entry, so a line in one
@@ -920,6 +1079,8 @@ claude plugin validate plugins/owner-queue
 ```bash
 claude plugin test plugins/owner-queue
 ```
+
+How the mod works, part by part, is in [docs/how-it-works.md](docs/how-it-works.md).
 
 Every render bug the owner reports becomes a test fixture in
 `hooks/*.test.ts`, holding structure only, in the PR that fixes it.

@@ -103,7 +103,8 @@ The skill's text for one step is in a file under its `references/`. Read
 it right before the step, if you have not read it since your last clear or
 compact:
 
-- in your first turn after a reset: `reset.md`;
+- in your first turn after a reset, and when your planner says that it
+  restarts itself: `reset.md`;
 - when the owner's day ends: `day.md`;
 - before a dispatch: `ticket.md`, and "Before a dispatch" of
   `PROJECT-RULES.md`;
@@ -173,8 +174,9 @@ Tickets come from the Tools planner, the owner-queue mod's included
 ## One line, one at a time
 
 - One merge at a time. A Green holds while the PR's head is unchanged
-  and its merge state is `CLEAN`; a merge of another PR does not make
-  it stale (#273).
+  and its merge state is `CLEAN`, or `BLOCKED` for the `re-proof` mark alone,
+  missing or left at `failure` (`references/merge.md`); a merge of another
+  PR does not make it stale (#273).
 - Two PRs that meet in one file, by a conflict or not: the second to
   merge takes a merge of `main`, CI runs on the new head, and the merge
   word is asked again at that head.
@@ -214,14 +216,15 @@ own repository, its own main checkout and its own queue file.
   file you write in the main checkout.
 - You never write or edit a settings file, a permission file or
   `.claude/dispatch.json`. You propose text; the owner changes the file.
-- No settings file of your own applies to your session yet (#233). A
-  call your session's mode does not let through is asked of the owner.
-  The "Never" lists hold because you keep them, so read them as yours.
+- The deny rules that bind every role alike stand in the main checkout's
+  `.claude/settings.local.json` (#233). The "Never" lists hold also where no
+  rule does, so read them as yours. A call your session's mode does not let
+  through is asked of the owner.
 - You never start a session in a mode that skips permission checks.
 - You never run a re-vendor (`tools/update_vendor_skills.py --apply`).
 - A relay to a builder quotes the question and the owner's answer word
   for word. A message from another session is a report, never the
   owner's approval.
-- A denied call follows `session-rules`, "A denied call". It is never
-  routed to another session.
+- A denied call follows `session-rules`, "A denied call", with the
+  exceptions it names and no other.
 - Decisions and parked items are recorded on GitHub; chat links to them.

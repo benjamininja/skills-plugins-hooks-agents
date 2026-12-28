@@ -26,5 +26,7 @@
   "readLine": "Read .claude/memory/PROJECT-RULES.md and .claude/memory/NEEDS-OWNER.md, then load the session-rules skill.",
 
   "//tiers": "Optional. Overrides of the plugin's tier table, per tier: model, effort, turnCap. Leave it out to use the defaults (haiku: claude-haiku-5-5, medium, 15 turns; low: claude-sonnet-5-5, medium, 30 turns; medium: claude-sonnet-5-5, high, 80; high: claude-opus-5-5, medium, 200).",
-  "tiers": {}
+  "tiers": {},
+
+  "//builderToken": "Optional. Gives each builder its own GitHub login, a GitHub App's one-hour token, in place of the owner's. Add the key builderToken, an object, to your own copy only; there is no live key here because the scripts refuse an empty one. Its values: repository is the project's repository as owner/name; folder is a full path outside every repository, where scripts/app_token.py keeps the hosts.yml that gh reads; app is the App's short name as gh lists its pull requests, the name after app/ (small letters, hyphens, not the display name), which closeout.py --branches takes as the owner's own for a branch whose pull request the App opened; a name of any other form is read as no App, with no message. Example: \"builderToken\": { \"repository\": \"owner/name\", \"folder\": \"C:/Users/you/.gh-builder/name\", \"app\": \"my-builder-app\" }. With the key, the settings file the builders get (buildersSettings, or a profile's baseSettings file) must hold env.GH_CONFIG_DIR with the same folder and no GH_TOKEN or GITHUB_TOKEN (gh takes those first; the same two set in the shell that runs the script are refused too), dispatch.ps1 -Apply starts the token before anything is made, and -Apply needs -Ticket or -NoTicket. Without the key nothing changes, and a settings file with env.GH_CONFIG_DIR is refused."
 }

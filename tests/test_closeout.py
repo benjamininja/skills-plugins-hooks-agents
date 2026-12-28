@@ -1611,6 +1611,106 @@ def test_remote_unreadable_author_leaves_the_branch_out(proj, capsys):
     assert on_origin(proj, "feat-a") and on_origin(proj, "feat-b")
 
 
+# The builders' own App (#526): a merged branch whose PR the App opened is the owner's own ---
+
+def set_app(proj, app="builder-app", whole=None):
+    """The App's name, as the owner puts it in the project's dispatch.json."""
+    config = whole if whole is not None else {"builderToken": {"repository": "o/r", "folder": "C:/t", "app": app}}
+    path = proj.main / ".claude" / "dispatch.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(config if isinstance(config, str) else json.dumps(config), encoding="utf-8")
+
+
+def app_pr(proj, author, name="feat-a", number=21):
+    merged_loose(proj, name, number)
+    proj.set_prs([{**x, "author": author} if x["number"] == number else x for x in proj.prs])
+    push(proj, name)
+
+
+def test_app_branch_of_the_named_app_is_taken(proj, capsys):
+    set_app(proj)
+    app_pr(proj, {"login": "app/builder-app", "is_bot": True})
+    code, out = run_closeout(capsys, proj.main, "--branches")
+    assert code == 0, out
+    assert "would delete remote branch feat-a (merged, PR #21)" in out
+    assert OTHER_LINE not in out
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert "remote branch feat-a deleted (merged, PR #21)" in out
+    assert not on_origin(proj, "feat-a")
+
+
+@pytest.mark.parametrize("author", [
+    {"login": "app/other-app", "is_bot": True},
+    {"login": "builder-app", "is_bot": False},
+    {"login": "builder-app", "is_bot": True},
+    {"login": "app/builder-app", "is_bot": False},
+    {"login": "app/builder-app"},
+    {"login": "app/builder-app-two", "is_bot": True},
+], ids=["other-app", "user-of-that-name", "bot-without-prefix", "prefix-but-not-a-bot", "no-is_bot", "longer-name"])
+def test_app_branch_of_another_app_or_a_user_is_left_out(proj, capsys, author):
+    set_app(proj)
+    app_pr(proj, author)
+    for flag in ([], ["--apply"]):
+        code, out = run_closeout(capsys, proj.main, "--branches", *flag)
+        assert "remote branch feat-a" not in out.replace("count of", ""), out
+        assert OTHER_LINE + "1" in out
+        assert on_origin(proj, "feat-a")
+
+
+def test_app_branch_without_the_key_is_left_out_as_before(proj, capsys):
+    app_pr(proj, {"login": "app/builder-app", "is_bot": True})
+    for flag in ([], ["--apply"]):
+        code, out = run_closeout(capsys, proj.main, "--branches", *flag)
+        assert "remote branch feat-a" not in out.replace("count of", ""), out
+        assert OTHER_LINE + "1" in out
+        assert on_origin(proj, "feat-a")
+
+
+@pytest.mark.parametrize("whole", [
+    "{not json", {"builderToken": "builder-app"}, {"builderToken": {}}, {"builderToken": {"app": ""}},
+    {"builderToken": {"app": 5}}, {"builderToken": {"app": "a/b"}}, {"other": 1},
+], ids=["not-json", "not-an-object", "empty", "empty-name", "number", "slash", "no-key"])
+def test_a_dispatch_file_that_names_no_app_changes_nothing(proj, capsys, whole):
+    set_app(proj, whole=whole)
+    app_pr(proj, {"login": "app/builder-app", "is_bot": True})
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert OTHER_LINE + "1" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_app_branch_and_the_signed_in_logins_branch_are_both_taken(proj, capsys):
+    set_app(proj)
+    app_pr(proj, {"login": "app/builder-app", "is_bot": True}, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    push(proj, "feat-b")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 0, out
+    assert not on_origin(proj, "feat-a") and not on_origin(proj, "feat-b")
+
+
+def test_a_branch_with_an_app_pr_and_a_users_pr_of_the_name_is_left_out(proj, capsys):
+    set_app(proj)
+    app_pr(proj, {"login": "app/builder-app", "is_bot": True})
+    proj.set_prs([dict(x) for x in proj.prs]
+                 + [{"number": 30, "headRefName": "feat-a", "headRefOid": "1" * 40,
+                     "author": {"login": "someone-else", "is_bot": False}}])
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert OTHER_LINE + "1" in out
+    assert on_origin(proj, "feat-a")
+
+
+def test_an_unreadable_login_still_leaves_a_users_branch_out_and_takes_the_apps(proj, capsys, monkeypatch):
+    set_app(proj)
+    app_pr(proj, {"login": "app/builder-app", "is_bot": True}, "feat-a", 21)
+    merged_loose(proj, "feat-b", 22)
+    push(proj, "feat-b")
+    monkeypatch.setenv("FAKE_GH_LOGIN_RC", "1")
+    code, out = run_closeout(capsys, proj.main, "--branches", "--apply")
+    assert code == 1, out
+    assert not on_origin(proj, "feat-a") and on_origin(proj, "feat-b")
+
+
 def test_remote_ancestor_of_a_merged_pr_head_is_deleted(proj, capsys):
     tip = loose(proj, "feat-a", commits=2)
     squash(proj, "feat-a")

@@ -13,7 +13,6 @@
     { "name": "diagnosing-bugs", "tags": ["execute", "engineering-flow"] },
     { "name": "domain-modeling", "tags": ["crystallize", "engineering-flow"] },
     { "name": "evaluate", "tags": ["execute", "frontend"] },
-    { "name": "everything-claude-code", "tags": ["cross-cutting", "reference"] },
     { "name": "fantasy-football-python", "tags": ["cross-cutting", "dynasty"] },
     { "name": "fortify", "tags": ["plan", "frontend"] },
     { "name": "frontend-design", "tags": ["execute", "frontend"] },
@@ -28,16 +27,10 @@
     { "name": "microsoft-docs", "tags": ["cross-cutting", "powerbi-fabric"] },
     { "name": "ponytail", "tags": ["execute", "engineering-flow"] },
     { "name": "ponytail-debt", "tags": ["execute", "engineering-flow"] },
-    { "name": "powerbi-report-authoring", "tags": ["execute", "powerbi-fabric"] },
-    { "name": "powerbi-report-design", "tags": ["plan", "powerbi-fabric"] },
-    { "name": "powerbi-report-management", "tags": ["execute", "powerbi-fabric"] },
-    { "name": "powerbi-report-planning", "tags": ["plan", "powerbi-fabric"] },
     { "name": "prototype", "tags": ["plan", "engineering-flow"] },
     { "name": "read-the-damn-docs", "tags": ["cross-cutting", "engineering-flow"] },
-    { "name": "resolving-merge-conflicts", "tags": ["execute", "engineering-flow"] },
     { "name": "semantic-model-authoring", "tags": ["execute", "powerbi-fabric"] },
     { "name": "setup-matt-pocock-skills", "tags": ["plan", "meta"] },
-    { "name": "setup-project-memory", "tags": ["plan", "meta"] },
     { "name": "stay-within-limits", "tags": ["plan", "engineering-flow"] },
     { "name": "subagent-audit", "tags": ["plan", "meta"] },
     { "name": "tdd", "tags": ["execute", "engineering-flow"] },
@@ -48,11 +41,9 @@
     { "name": "triage", "tags": ["plan", "engineering-flow"] },
     { "name": "two-axis-code-review", "tags": ["execute", "engineering-flow"] },
     { "name": "wayfinder", "tags": ["plan", "engineering-flow"] },
-    { "name": "writing-great-skills", "tags": ["crystallize", "meta"] }
+    { "name": "writing-for-agents", "tags": ["crystallize", "meta"] }
   ],
   "plugins": [
-    "fabric-collection/fabric-authoring (manifest-only)",
-    "fabric-collection/fabric-operations (manifest-only)",
     "fabric-collection/fabric-skills (manifest-only)"
   ],
   "hooks": [

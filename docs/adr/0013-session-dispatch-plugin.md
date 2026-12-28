@@ -58,8 +58,11 @@ Ship a plugin with a script, two skills and templates.
   brief and a gap ticket. They name no project.
 - **These are the first skills that live inside a plugin** rather than in
   `skills/`. They are not vendored and not in `vendor-skills.json`;
-  `CATALOG.md` does not list them, because its plugin table is for
-  upstream manifests only (ADR-0002).
+  `CATALOG.md` lists the plugin from its own `plugin.json`, but not the
+  skills inside it: its skill table is built from `skills/*/SKILL.md`
+  only. (This line once said the plugin table was for upstream manifests
+  only; that stopped being true when the catalog began reading
+  `plugins/*/.claude-plugin/plugin.json`, #525.)
 
 ## Alternatives rejected
 

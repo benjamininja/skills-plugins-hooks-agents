@@ -11,6 +11,7 @@
     ],
     "deny": [
       "PowerShell",
+      "Agent(web-fetch)",
       "Bash(gh pr merge*)",
       "Bash(gh api*)",
       "Bash(gh issue close*)",

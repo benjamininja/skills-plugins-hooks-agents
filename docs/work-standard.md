@@ -121,7 +121,8 @@ Every project's board has the same five columns, in this order:
 - A session shows its work by In Progress and the manager's start comment on
   the ticket. So whoever wants to start looks at both, and at the assignee.
 - **By result** is the owner's view on every board: the open tickets
-  grouped by milestone, with their Status. A result with nothing in Ready,
+  grouped by milestone, with the columns Title, Status, Labels, Milestone,
+  Parent issue and Linked pull requests. A result with nothing in Ready,
   In Progress or In Review stands still.
 - **On a private project's board no script can read or move a card,** since
   the boards token has no right to that repository. There the planner's word
@@ -234,6 +235,9 @@ Steps 1 to 4 took one sitting for 77 open tickets here.
   looks for:
   - a ticket with no milestone, tier or lane, or `tier:unset` for more
     than a few days (a map with no lane is listed too, and is fine);
+  - a sized ticket (`tier:haiku`, `low`, `medium` or `high`) with no kind
+    label, or any ticket with two; a `tier:none` ticket with no kind is not
+    listed, since a standing record has none;
   - a ticket in Ready or In Progress with an open blocker, `held` or
     `waits:`;
   - a milestone or map with nothing open, or a parent above 80 children;

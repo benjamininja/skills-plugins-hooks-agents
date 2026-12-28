@@ -21,7 +21,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 ├── skills/                                     # every folder here gets symlinked/loaded as one library
 │   ├── caveman/                                # token-compression communication (prose)
 │   ├── ponytail/                                # YAGNI/minimal-diff discipline for code generation (pairs with caveman)
-│   ├── ponytail-debt/                           # harvest `ponytail:` shortcut comments into a ledger
+│   ├── ponytail-debt/                           # harvest `shortcut:` comments into a ledger
 │   ├── read-the-damn-docs/                      # web-search official docs before coding against external APIs
 │   ├── stay-within-limits/                      # pace long/parallel work inside 5-hour and weekly usage limits
 │   ├── fantasy-football-python/                # dynasty fantasy football ETL
@@ -33,9 +33,8 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── articulate/                             # the words in a product (ghaida/intent)
 │   ├── investigate/                            # plan and synthesize user research (ghaida/intent)
 │   ├── azure-resource-manager-playwright-dotnet/   # Azure Playwright Testing ARM SDK (.NET)
-│   ├── everything-claude-code/                 # Claude Code conventions reference
 │   ├── grill-me/                               # stress-test a plan via interview (no codebase)
-│   ├── grilling/                               # sequential interview discipline (grill-with-docs dependency)
+│   ├── grilling/                               # interview discipline, in rounds (grill-with-docs dependency)
 │   ├── domain-modeling/                        # GLOSSARY.md/ADR discipline (grill-with-docs dependency)
 │   ├── grill-with-docs/                        # thin pointer: runs /grilling using /domain-modeling
 │   ├── handoff/                                # compact a session into a handoff doc
@@ -45,9 +44,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── implement/                              # build a spec/ticket via /tdd, closes with /two-axis-code-review
 │   ├── improve-codebase-architecture/          # scan for deepening opportunities, visual HTML report
 │   ├── prototype/                              # throwaway code to answer a design question
-│   ├── resolving-merge-conflicts/              # resolve an in-progress git merge/rebase conflict
 │   ├── setup-matt-pocock-skills/               # bootstrap: issue tracker, triage labels, doc layout
-│   ├── setup-project-memory/                   # full bootstrap: memory tier + setup-matt-pocock-skills + pre-commit/check-in-hygiene
 │   ├── subagent-audit/                         # structural audit: where a repo should delegate to subagents (vs hooks/skills)
 │   ├── tdd/                                    # red-green-refactor discipline, seam-based testing
 │   ├── to-spec/                                # synthesize the conversation into a spec/PRD
@@ -56,19 +53,19 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── two-axis-code-review/                   # FORK of code-review: Standards+Spec review (see below)
 │   ├── wayfinder/                              # chart huge, foggy efforts as a shared ticket map
 │   ├── teach/                                  # multi-session teaching workspace for any topic
-│   ├── writing-great-skills/                   # reference for authoring skills well
+│   ├── writing-for-agents/                     # reference for writing documents agents read
 │   ├── microsoft-docs/                         # query official Microsoft Learn docs (MCP + CLI fallback)
 │   ├── semantic-model-authoring/                # DAX/TMDL/PBIP semantic model authoring
-│   ├── powerbi-report-authoring/               # PBIR/PBIP report file mechanics
-│   ├── powerbi-report-design/                  # report archetypes, layout, theming, accessibility
-│   ├── powerbi-report-management/              # Fabric report item CRUD via REST API
-│   ├── powerbi-report-planning/                # requirements, page plan, approval gate
 │   └── _powerbi-authoring-common/              # NOT a skill (no SKILL.md) — shared reference docs
-│       ├── COMMON-CLI.md                       #   for the powerbi-authoring family above
+│       ├── COMMON-CLI.md                       #   for the powerbi-authoring skill above
+│       ├── COMMON-CLI-quick-reference.md
+│       ├── COMMON-CLI-recipes.md
 │       ├── COMMON-CORE.md
 │       └── ITEM-DEFINITIONS-CORE.md
 ├── plugins/
-│   └── fabric-collection/                      # manifest-only: fabric-authoring/operations/skills (see plugins/README.md)
+│   ├── fabric-collection/                      # manifest-only: fabric-skills (see plugins/README.md)
+│   ├── owner-queue/                            # live pane of the decisions and actions waiting on the owner
+│   └── session-dispatch-managers-build-review/ # dispatch builder sessions at the planned tier; rules and templates
 └── hooks/                                      # standalone event-triggered hooks — git-guardrails + skill-catalog-health + root-memory-propagation, all installed and active; builder-stop-check, registered by hand in builders' settings (see hooks/README.md)
 ```
 
@@ -76,7 +73,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 
 ### Forked skills
 
-A **fork** happens when we need a skill to diverge from its upstream vendor copy — usually a rename to avoid a naming collision — while still being able to diff against upstream later. The pattern: keep a pristine, untouched mirror in `vendor-cache/<name>/` (git-tracked, pinned in `vendor-skills.json` like any normal vendor, but **never symlinked** since `skills/` is loaded wholesale), and put the actual usable, edited version in `skills/<fork-name>/`. `vendor-skills.json`'s `forks[]` array links the two. First (and so far only) case: `two-axis-code-review`, forked from `mattpocock/skills`' `engineering/code-review` to avoid colliding with this repo's existing general-purpose `code-review` skill.
+A **fork** happens when we need a skill to diverge from its upstream vendor copy — usually a rename to avoid a naming collision — while still being able to diff against upstream later. The pattern: keep a pristine, untouched mirror in `vendor-cache/<name>/` (git-tracked, pinned in `vendor-skills.json` like any normal vendor, but **never symlinked** since `skills/` is loaded wholesale), and put the actual usable, edited version in `skills/<fork-name>/`. `vendor-skills.json`'s `forks[]` array links the two. First (and so far only) case: `two-axis-code-review`, forked from `mattpocock/skills`' `engineering/code-review` and renamed; the reason is in [ADR-0001](docs/adr/0001-vendor-cache-fork-pattern.md).
 
 ---
 
@@ -140,7 +137,9 @@ the personal `~/.claude/skills/`.
 > For a single-page, always-current recap of everything in this repo
 > (skills with stage/domain tags, plugins, hooks, sources), see
 > [CATALOG.md](CATALOG.md) — generated from `SKILL.md` frontmatter,
-> `vendor-skills.json`, and `manifest.json` by `tools/build_catalog.py`,
+> `vendor-skills.json`, `manifest.json`, the plugins' own
+> `plugins/*/.claude-plugin/plugin.json` files, each hook's `README.md` and
+> the agent file names by `tools/build_catalog.py`,
 > which also fails on membership/tag drift. The tables below remain the
 > narrative view.
 
@@ -150,7 +149,6 @@ the personal `~/.claude/skills/`.
 |-------|-------------|---------|
 | **caveman** | Token-compression communication. Strips filler, preamble, hedging, and pleasantries; technical content passes through untouched. Two modes: **lite** (default, full grammar) and **ultra** (telegraphic fragments). *Modified from [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman).* | `/caveman`, `/caveman ultra`, `/caveman lite` |
 | **fantasy-football-python** | Python Data Engineer / Fantasy Sports Architect for a 28-team, dual-conference dynasty league. Rookie draft pipelines, combine data, salary cap ($500M / 3-yr contracts), Fantrax scraping, star-schema Parquet, Jupyter conventions. | Auto-activates on dynasty league ETL, nflverse/nflreadpy, Fantrax ADP, or the star-schema tables |
-| **setup-project-memory** | Full project bootstrap in one pass: memory-tier scaffold (from `project-memory-template`), `setup-matt-pocock-skills` config, and `check-in-hygiene` pre-commit wiring. See [ADR-0005](docs/adr/0005-skill-routing-and-drift-detection.md). | `/setup-project-memory` (explicit invocation only) |
 | **subagent-audit** | Structural audit of a repo for high-ROI subagent opportunities across six categories (context firewall, adversarial auditor, schema transformer, MCP wrapper, background specialist, parallel dispatch) — with a hard hook-vs-skill-vs-subagent boundary and a 3–5 candidate cap. Outputs ready-to-drop-in `.claude/agents/*.md` drafts and persists reasoning to the target repo's memory scaffold. *Adapted from a community audit-prompt design.* | "audit for subagents", "where should we use subagents", `/subagent-audit` |
 
 ### Vendored from upstream
@@ -160,7 +158,7 @@ the personal `~/.claude/skills/`.
 | Skill | Description | Source |
 |-------|-------------|--------|
 | **ponytail** | YAGNI ladder for any coding task: does this need to exist → reuse what's here → stdlib → native → existing dependency → one line → minimum code. Auto-active every response, default intensity `full`. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
-| **ponytail-debt** | Harvests `ponytail:` shortcut-comment markers (deliberate simplifications with a named ceiling/upgrade path) into one tracked ledger. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| **ponytail-debt** | Harvests `shortcut:` comment markers (deliberate simplifications with a named ceiling/upgrade path; older code may say `ponytail:`) into one tracked ledger. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 
 **Agent discipline** (cross-cutting; both model-invocable):
 
@@ -175,46 +173,40 @@ the personal `~/.claude/skills/`.
 |-------|-------------|--------|
 | **grill-with-docs** | Thin orchestrator: runs a `/grilling` session using the `/domain-modeling` skill. Start here when you have a codebase. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **grill-me** | Same relentless interview, but stateless — for when you have no codebase. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **grilling** | Sequential, one-question-at-a-time interview discipline: withhold execution until shared understanding is reached. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| **grilling** | Interview discipline in rounds: each round asks every open question whose prerequisites are settled, together; withhold execution until shared understanding is reached. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **domain-modeling** | Active discipline for building/sharpening a project's domain model: challenge terminology, stress-test with scenarios, maintain `GLOSSARY.md` and ADRs inline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **to-spec** | Synthesize the current conversation into a spec/PRD, publish to the issue tracker. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **to-tickets** | Break a spec/plan into tracer-bullet tickets, each declaring its blocking edges. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **implement** | Build a ticket via `/tdd` at pre-agreed seams, close out with `/two-axis-code-review`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **tdd** | Red-green-refactor discipline: what a good test is, seams, anti-patterns. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **two-axis-code-review** *(forked)* | Standards + Spec review of a diff against a fixed point, in parallel sub-agents. Forked from upstream `code-review` — renamed to avoid colliding with this repo's general-purpose `code-review` skill. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| **two-axis-code-review** *(forked)* | Standards + Spec review of a diff against a fixed point, in parallel sub-agents. Forked from upstream `code-review` and renamed. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **triage** | Move incoming issues/external PRs through a state machine: categorize, verify, grill if needed, write agent-ready briefs. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **diagnosing-bugs** | Diagnosis loop for hard bugs/perf regressions — tight feedback loop, then fix with a regression test. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **wayfinder** | Chart a huge, foggy effort as a shared map of investigation tickets, resolved one at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **improve-codebase-architecture** | Scan for deepening opportunities, present as a visual HTML report, grill through the chosen one. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **codebase-design** | Deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **prototype** | Small, throwaway program that answers one design question. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **resolving-merge-conflicts** | Resolve an in-progress git merge/rebase conflict. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **ask-matt** | Router: which skill or flow fits your situation, given everything above. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **setup-matt-pocock-skills** | Bootstrap: configures the issue tracker (GitHub/GitLab/local-markdown), triage labels, and domain doc layout the flow above assumes. Run once first. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **handoff** | Compact the current conversation into a handoff document for another agent to pick up. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **teach** | Multi-session teaching workspace for any topic — not engineering-specific. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **writing-great-skills** | Reference for writing and editing skills well. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| **writing-for-agents** | Reference for writing the documents agents consume: skills, `AGENTS.md`, the docs they point at. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
-**Power BI / Microsoft Fabric** (from `powerbi-authoring`, one of four `skills-for-fabric` bundles — see `plugins/README.md` for why only this one is fully vendored):
+**Power BI / Microsoft Fabric** (from `powerbi-authoring`, a `skills-for-fabric` bundle — see `plugins/README.md` for why only this one is vendored, and only in part):
 
 | Skill | Description | Source |
 |-------|-------------|--------|
 | **semantic-model-authoring** | DAX/TMDL/PBIP semantic model authoring — modeling guidelines, naming conventions, DAX perf patterns, Direct Lake. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-planning** | Requirements, page plan, approval gate — first step of the report flow. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-design** | Archetype routing, layout, theme, accessibility. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-authoring** | PBIR/PBIP file mechanics, Desktop reload/screenshot. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
-| **powerbi-report-management** | Fabric report item CRUD via REST API. | [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) |
 | **microsoft-docs** | Query official Microsoft Learn documentation (Azure, .NET, Fabric, Power Platform, etc.) via MCP, with a CLI fallback. | [microsoft/skills](https://github.com/microsoft/skills) |
 
 **Other:**
 
 | Skill | Description | Source |
 |-------|-------------|--------|
-| **frontend-design** | Create distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. | [anthropics/claude-code](https://github.com/anthropics/claude-code) |
+| **frontend-design** | Create distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | **azure-resource-manager-playwright-dotnet** | Azure Resource Manager SDK for Microsoft Playwright Testing in .NET — management-plane ops (workspaces, quotas, name availability). | [microsoft/skills](https://github.com/microsoft/skills) |
-| **everything-claude-code** | Development conventions and patterns reference generated from the everything-claude-code project. | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 
-**App design** (from the `intent` plugin, [ghaida/intent](https://github.com/ghaida/intent) v1.7.6, license CC0 1.0 — five of its 18 skills, for app work in Dugout Standard and dynasty first; each copy carries a local note, see `known_local_edits` in `vendor-skills.json`):
+**App design** (from the `intent` plugin, [ghaida/intent](https://github.com/ghaida/intent), license CC0 1.0 — five of its 18 skills, for app work in Dugout Standard and dynasty first; each copy carries a local note, see `known_local_edits` in `vendor-skills.json`):
 
 | Skill | Description | Source |
 |-------|-------------|--------|
@@ -228,7 +220,7 @@ the personal `~/.claude/skills/`.
 - The other 13 skills of `intent` (`intent`, `blueprint`, `include`, `localize`, `measure`, `organize`, `philosopher`, `present`, `specify`, `storytelling`, `strategize`, `transpose`, `wireframe`), its six agents and its scripts — most overlap `wayfinder`, `grilling`, `prototype` and `frontend-design`, or serve stakeholder decks and markets this repo does not work in. The reading of all 18 is [on #388](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/388#issuecomment-7997192433); the blind trial of `investigate`, `organize` and `blueprint` is [here](https://github.com/benjamininja/skills-plugins-hooks-agents/issues/388#issuecomment-7998016615).
 - Pocock's `research` skill (thin background-agent-reads-primary-sources tool) — the existing `deep-research` skill already covers this with more rigor (multi-source fan-out, adversarial claim verification).
 - `skills-for-fabric`'s `check-updates` skill — redundant with this repo's own `vendor-skills.json` / `tools/update_vendor_skills.py` mechanism.
-- `skills-for-fabric`'s `fabric-authoring`, `fabric-operations`, and `fabric-skills` bundles beyond their manifests — ~30 skills for Fabric workloads (Spark, Warehouse, KQL/Eventhouse, Eventstreams, Activator, migrations) unused by any project in this repo. See `plugins/README.md`.
+- `skills-for-fabric`'s `fabric-skills` bundle beyond its manifest — ~30 skills for Fabric workloads (Spark, Warehouse, KQL/Eventhouse, Eventstreams, Activator, migrations) unused by any project in this repo. See `plugins/README.md`.
 - `ponytail-review`/`ponytail-audit` (diff/repo-wide over-engineering scans) — overlap the existing `code-review` (reuse/simplification cleanups, `--fix`) and `simplify` skills. `ponytail-gain`/`ponytail-help` — low-value scoreboard/reference card.
 
 ---
@@ -255,7 +247,6 @@ none of this is obvious in the moment — it's built for exactly that.
 | **improve-codebase-architecture** | Scan for deepening opportunities before committing to a design |
 | **subagent-audit** | Deciding where a repo should delegate to subagents vs hooks/skills/main agent |
 | **setup-matt-pocock-skills** | One-time bootstrap — run before using the flow at all |
-| **setup-project-memory** | One-time bootstrap — memory scaffold + skills config + pre-commit, in one pass |
 
 **Crystallize** — pinning down the model, during/after Plan:
 
@@ -263,7 +254,7 @@ none of this is obvious in the moment — it's built for exactly that.
 |-------|-------------------|
 | **domain-modeling** | Terminology needs sharpening, or an ADR/`GLOSSARY.md` needs updating |
 | **codebase-design** | Talking about module depth, seams, or interfaces |
-| **writing-great-skills** | Authoring or editing a `SKILL.md` |
+| **writing-for-agents** | Authoring or editing a `SKILL.md`, `AGENTS.md` or `CLAUDE.md`, or a doc they point at |
 | **teach** | Building a multi-session teaching workspace on any topic |
 | **handoff** | Compacting the session into a doc for another agent to pick up |
 
@@ -274,20 +265,15 @@ none of this is obvious in the moment — it's built for exactly that.
 | **implement** | Building a ticket — drives `/tdd`, closes with `/two-axis-code-review` |
 | **tdd** | Writing tests — red-green-refactor, seam discipline |
 | **diagnosing-bugs** | Something's broken/throwing/slow and the cause isn't obvious |
-| **resolving-merge-conflicts** | An in-progress git merge/rebase has conflicts |
 | **two-axis-code-review** | Closing out a ticket-tracked change — Standards + Spec review |
 | **ponytail** | Every code-writing turn — YAGNI ladder, auto-active by design |
-| **ponytail-debt** | Periodically / end of session — harvest `ponytail:` shortcut markers |
+| **ponytail-debt** | Periodically / end of session — harvest `shortcut:` markers |
 
-**Domain: Power BI / Microsoft Fabric** — its own internal
-Plan→Design→Author→Manage pipeline, not the general one above:
+**Domain: Power BI / Microsoft Fabric** — the model layer and research
+skills; the report flow was removed 2026-12-26 (#54):
 
 | Skill | Domain stage |
 |-------|--------------|
-| **powerbi-report-planning** | Plan — requirements, page plan, approval gate |
-| **powerbi-report-design** | Design — archetype, layout, theme, accessibility |
-| **powerbi-report-authoring** | Author — PBIR/PBIP file mechanics |
-| **powerbi-report-management** | Manage — Fabric REST API item CRUD |
 | **semantic-model-authoring** | Author (model layer) — DAX/TMDL, Direct Lake |
 | **microsoft-docs** | Any stage — "how does X work" research, not Power BI-specific |
 | **azure-resource-manager-playwright-dotnet** | Execute-equivalent — Azure Playwright Testing management-plane ops |
@@ -309,58 +295,51 @@ Plan→Design→Author→Manage pipeline, not the general one above:
 | Skill | Why it's cross-cutting |
 |-------|------------------------|
 | **caveman** | Standing communication-style preference, not tied to any stage |
-| **everything-claude-code** | Reference doc for Claude Code conventions, consulted as needed |
 
 ---
 
 ## Sources & Credits
 
-Vendored skills are static copies of a single skill folder from each upstream repo. The authoritative pins live in [`vendor-skills.json`](vendor-skills.json); the table below mirrors it for readability. To check for and apply updates, run [`tools/update_vendor_skills.py`](tools/update_vendor_skills.py) (see **Maintaining vendored skills** below).
+Vendored skills are static copies of a single skill folder from each upstream repo. The authoritative pins live in [`vendor-skills.json`](vendor-skills.json); the table below names no pin; it credits each upstream project. To check for and apply updates, run [`tools/update_vendor_skills.py`](tools/update_vendor_skills.py) (see **Maintaining vendored skills** below).
 
-| Skill | Upstream repo | Pinned ref | Source path within repo |
-|-------|---------------|-----------|-------------------------|
-| frontend-design | `anthropics/claude-code` | `295dee8` (v2.1.158) | `plugins/frontend-design/skills/frontend-design/` |
-| azure-resource-manager-playwright-dotnet | `microsoft/skills` | `684313b` | `.github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-playwright-dotnet/` |
-| everything-claude-code | `affaan-m/ECC` | `64cd1ba` | `.claude/skills/everything-claude-code/` |
-| grill-me | `mattpocock/skills` | `e3b90b5` | `skills/productivity/grill-me/` |
-| grilling | `mattpocock/skills` | `391a270` | `skills/productivity/grilling/` |
-| domain-modeling | `mattpocock/skills` | `391a270` | `skills/engineering/domain-modeling/` |
-| grill-with-docs | `mattpocock/skills` | `391a270` | `skills/engineering/grill-with-docs/` |
-| handoff | `mattpocock/skills` | `e3b90b5` | `skills/productivity/handoff/` |
-| ask-matt | `mattpocock/skills` | `391a270` | `skills/engineering/ask-matt/` |
-| codebase-design | `mattpocock/skills` | `391a270` | `skills/engineering/codebase-design/` |
-| diagnosing-bugs | `mattpocock/skills` | `391a270` | `skills/engineering/diagnosing-bugs/` |
-| implement | `mattpocock/skills` | `391a270` | `skills/engineering/implement/` |
-| improve-codebase-architecture | `mattpocock/skills` | `391a270` | `skills/engineering/improve-codebase-architecture/` |
-| prototype | `mattpocock/skills` | `391a270` | `skills/engineering/prototype/` |
-| resolving-merge-conflicts | `mattpocock/skills` | `391a270` | `skills/engineering/resolving-merge-conflicts/` |
-| setup-matt-pocock-skills | `mattpocock/skills` | `391a270` | `skills/engineering/setup-matt-pocock-skills/` |
-| tdd | `mattpocock/skills` | `391a270` | `skills/engineering/tdd/` |
-| to-spec | `mattpocock/skills` | `391a270` | `skills/engineering/to-spec/` |
-| to-tickets | `mattpocock/skills` | `391a270` | `skills/engineering/to-tickets/` |
-| triage | `mattpocock/skills` | `391a270` | `skills/engineering/triage/` |
-| wayfinder | `mattpocock/skills` | `391a270` | `skills/engineering/wayfinder/` |
-| teach | `mattpocock/skills` | `391a270` | `skills/productivity/teach/` |
-| writing-great-skills | `mattpocock/skills` | `391a270` | `skills/productivity/writing-great-skills/` |
-| code-review *(pristine mirror — see `forks[]`)* | `mattpocock/skills` | `391a270` | `skills/engineering/code-review/` → `vendor-cache/code-review/` |
-| microsoft-docs | `microsoft/skills` | `c33193b` | `.github/skills/microsoft-docs/` |
-| semantic-model-authoring | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/semantic-model-authoring/` |
-| powerbi-report-authoring | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-authoring/` |
-| powerbi-report-design | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-design/` |
-| powerbi-report-management | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-management/` |
-| powerbi-report-planning | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/skills/powerbi-report-planning/` |
-| powerbi-authoring-common *(→ `skills/_powerbi-authoring-common/`)* | `microsoft/skills-for-fabric` | `b961296` | `plugins/powerbi-authoring/common/` |
-| ponytail | `DietrichGebert/ponytail` | `14a0d79` | `.openclaw/skills/ponytail/` |
-| ponytail-debt | `DietrichGebert/ponytail` | `14a0d79` | `.openclaw/skills/ponytail-debt/` |
-| read-the-damn-docs | `BuilderIO/skills` | `ee24fb4` | `skills/read-the-damn-docs/` |
-| stay-within-limits | `BuilderIO/skills` | `bc3816f` | `skills/stay-within-limits/` |
-| journey | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/journey/` |
-| fortify | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/fortify/` |
-| evaluate | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/evaluate/` |
-| articulate | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/articulate/` |
-| investigate | `ghaida/intent` (CC0 1.0) | `1c89261` (v1.7.6) | `skills/investigate/` |
+| Skill | Upstream repo | Source path within repo |
+|-------|---------------|-------------------------|
+| frontend-design | `anthropics/claude-plugins-official` | `plugins/frontend-design/skills/frontend-design/` |
+| azure-resource-manager-playwright-dotnet | `microsoft/skills` | `.github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-playwright-dotnet/` |
+| grill-me | `mattpocock/skills` | `skills/productivity/grill-me/` |
+| grilling | `mattpocock/skills` | `skills/productivity/grilling/` |
+| domain-modeling | `mattpocock/skills` | `skills/engineering/domain-modeling/` |
+| grill-with-docs | `mattpocock/skills` | `skills/engineering/grill-with-docs/` |
+| handoff | `mattpocock/skills` | `skills/productivity/handoff/` |
+| ask-matt | `mattpocock/skills` | `skills/engineering/ask-matt/` |
+| codebase-design | `mattpocock/skills` | `skills/engineering/codebase-design/` |
+| diagnosing-bugs | `mattpocock/skills` | `skills/engineering/diagnosing-bugs/` |
+| implement | `mattpocock/skills` | `skills/engineering/implement/` |
+| improve-codebase-architecture | `mattpocock/skills` | `skills/engineering/improve-codebase-architecture/` |
+| prototype | `mattpocock/skills` | `skills/engineering/prototype/` |
+| setup-matt-pocock-skills | `mattpocock/skills` | `skills/engineering/setup-matt-pocock-skills/` |
+| tdd | `mattpocock/skills` | `skills/engineering/tdd/` |
+| to-spec | `mattpocock/skills` | `skills/engineering/to-spec/` |
+| to-tickets | `mattpocock/skills` | `skills/engineering/to-tickets/` |
+| triage | `mattpocock/skills` | `skills/engineering/triage/` |
+| wayfinder | `mattpocock/skills` | `skills/engineering/wayfinder/` |
+| teach | `mattpocock/skills` | `skills/productivity/teach/` |
+| writing-for-agents | `mattpocock/skills` | `skills/productivity/writing-for-agents/` |
+| code-review *(pristine mirror — see `forks[]`)* | `mattpocock/skills` | `skills/engineering/code-review/` → `vendor-cache/code-review/` |
+| microsoft-docs | `microsoft/skills` | `.github/skills/microsoft-docs/` |
+| semantic-model-authoring | `microsoft/skills-for-fabric` | `plugins/powerbi-authoring/skills/semantic-model-authoring/` |
+| powerbi-authoring-common *(→ `skills/_powerbi-authoring-common/`)* | `microsoft/skills-for-fabric` | `plugins/powerbi-authoring/common/` |
+| ponytail | `DietrichGebert/ponytail` | `.openclaw/skills/ponytail/` |
+| ponytail-debt | `DietrichGebert/ponytail` | `.openclaw/skills/ponytail-debt/` |
+| read-the-damn-docs | `BuilderIO/skills` | `skills/read-the-damn-docs/` |
+| stay-within-limits | `BuilderIO/skills` | `skills/stay-within-limits/` |
+| journey | `ghaida/intent` (CC0 1.0) | `skills/journey/` |
+| fortify | `ghaida/intent` (CC0 1.0) | `skills/fortify/` |
+| evaluate | `ghaida/intent` (CC0 1.0) | `skills/evaluate/` |
+| articulate | `ghaida/intent` (CC0 1.0) | `skills/articulate/` |
+| investigate | `ghaida/intent` (CC0 1.0) | `skills/investigate/` |
 
-Manifest-only entries (`fabric-authoring`, `fabric-operations`, `fabric-skills`) live under a separate `plugin_manifests_only[]` array in `vendor-skills.json` — see `plugins/README.md`.
+The manifest-only entry (`fabric-skills`) lives under a separate `plugin_manifests_only[]` array in `vendor-skills.json` — see `plugins/README.md`.
 
 ### Related (not a skill)
 
@@ -398,24 +377,23 @@ To add a new vendored skill, copy its folder into `skills/` and add a matching e
 
 ## Roadmap
 
-`hooks/` is scaffolded but intentionally empty; `plugins/` now holds manifest-only Fabric bundles. Status:
+`hooks/` holds four hooks (see `hooks/README.md`); `plugins/` holds two plugins written here and the manifest-only Fabric bundle (see `plugins/README.md`). Status:
 
 - ~~**Vendor drift fix**: `grill-with-docs` had diverged from upstream.~~ **Done** — both dependencies (`grilling`, `domain-modeling`) vendored, `grill-with-docs` realigned to upstream's thin pointer.
-- ~~**Saturate `mattpocock/skills`**: evaluate the full `productivity`/`engineering` catalog.~~ **Done** — adopted the full idea→ship engineering flow (see Skills table above) using its local-markdown tracker mode. Skipped `research` (redundant with `deep-research`). Forked `code-review` → `two-axis-code-review` (naming collision with the existing general-purpose `code-review` skill) using the `vendor-cache/` pristine-mirror pattern documented above.
+- ~~**Saturate `mattpocock/skills`**: evaluate the full `productivity`/`engineering` catalog.~~ **Done** — adopted the full idea→ship engineering flow (see Skills table above) using its local-markdown tracker mode. Skipped `research` (redundant with `deep-research`). Forked `code-review` → `two-axis-code-review` (see [ADR-0001](docs/adr/0001-vendor-cache-fork-pattern.md)) using the `vendor-cache/` pristine-mirror pattern documented above.
 - ~~**mattpocock/skills hooks check**~~ **Done** — no `hooks/` directory exists upstream; nothing left behind.
 - ~~**microsoft-docs skill**~~ **Done** — vendored for Microsoft research/planning scoping.
 - ~~**continual-learning hook review**~~ **Done, ported, then retired 2026-10-12** (see [ADR-0012](docs/adr/0012-retire-continual-learning.md)) — original evaluation: a real SQLite-backed learning-capture pattern, but built for GitHub Copilot CLI's hook format, not Claude Code's. Flagged as Goal 3 input (port, don't copy).
-- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` fully vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); `fabric-authoring`/`fabric-operations`/`fabric-skills` kept manifest-only (~30 unused-workload skills, heavily overlapping each other) — see `plugins/README.md`.
+- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); the four report skills were removed 2026-12-26 (#54) — unused, and upstream replaced them with one skill, `powerbi-report-cli`, which is not vendored, leaving `semantic-model-authoring` + `common/`; `fabric-skills` kept manifest-only (~30 unused-workload skills); the manifests of `fabric-authoring` and `fabric-operations` were dropped on 2026-12-27 (#52) after upstream deleted them — see `plugins/README.md`.
 - ~~**ponytail evaluation**~~ **Done, and corrected a prior claim** — earlier research called ponytail "a direct competitor to caveman"; reading the actual upstream skill disproved that. Ponytail governs code generation (YAGNI ladder), caveman governs prose — they're designed to pair, not compete (ponytail's own SKILL.md says so). Vendored `ponytail` + `ponytail-debt`; skipped `ponytail-review`/`ponytail-audit` (redundant with `code-review`/`simplify`) and `ponytail-gain`/`ponytail-help` (low value). The `plugin.json`/`marketplace.json` reference-pattern goal is superseded by `skills-for-fabric`'s more mature real-world example, already captured above.
 
 **Goal 2 (saturate skills-plugins-hooks) is complete.** Remaining work moves to Goal 3:
 
 - ~~**`update-vendor-skills.ipynb` rework**~~ **Done** (2026-07-12) — replaced by `tools/update_vendor_skills.py`: local-drift detection (blob-SHA compare against the pinned upstream tree), `forks[]` awareness (hand-merge-due flagging, `--apply` refuses fork names), and `plugin_manifests_only[]` staleness checks. First real run surfaced that all 34 vendored paths have upstream updates available and 6 skills carry *deliberate but unrecorded* local edits (fork-rename pointers, `common/` path rewrites, an added LICENSE) — recording policy for known-intentional drift is an open design question.
-- **`project-memory-template`**: synthesize a reusable project memory-architecture template from `Python-PowerBI-DynastyFantasyFootball`, informed by the engineering flow now vendored above and the `continual-learning` hook pattern.
-- **Regression-testing standard** (raised 2026-07-11, no Pocock skill covers this directly): `Python-PowerBI-DynastyFantasyFootball` has no regression-testing discipline today. Building blocks exist — `tdd` (test discipline), `diagnosing-bugs` (regression-test-on-every-fix), `powerbi-report-authoring/references/screenshot-review.md` (seed for dashboard visual-regression) — but need synthesis into a Python-flavored standard (pytest + `pre-commit` + `check_sources.py`, which that repo's own `PLAN.md` already lists as a deferred pre-commit item) as part of `project-memory-template`, then retrofitted into the Dynasty repo. Especially load-bearing once dashboarding work starts there.
+- **Regression-testing standard** (raised 2026-07-11, no Pocock skill covers this directly): `Python-PowerBI-DynastyFantasyFootball` has no regression-testing discipline today. Building blocks exist — `tdd` (test discipline), `diagnosing-bugs` (regression-test-on-every-fix), upstream's report-authoring screenshot review (seed for dashboard visual-regression; since removed from this repo, #54) — but need synthesis into a Python-flavored standard (pytest + `pre-commit` + `check_sources.py`, which that repo's own `PLAN.md` already lists as a deferred pre-commit item), then retrofitted into the Dynasty repo. Especially load-bearing once dashboarding work starts there.
 - ~~**Git guardrail — never push directly to `main`**~~ **Done** (raised 2026-07-11, shipped 2026-07-12): `git-guardrails` — adapted from `mattpocock/skills/misc/git-guardrails-claude-code`, branch-aware (blocks only `main`/`master` targets, allows feature branches) — is built, merged, and active on this machine via `~/.claude/settings.json`'s global `PreToolUse` hooks. See `hooks/README.md` for the full writeup and the layered-defense caveat (a Claude Code hook alone doesn't stop a direct terminal push or a different machine).
 - **Enforcement**: hooks/subagents that scan repo structure on check-in for compliance with the agreed template, and flag any skill/plugin/hook checked in from a non-central source.
-- **Live-vs-central drift detection** (raised 2026-07-11): the distribution verification pass found `~/.claude/skills/` holding real (non-symlinked) copies of `caveman`, `grill-me`, `grill-with-docs`, `fantasy-football-python` that had silently diverged from this repo's copies in both directions (`fantasy-football-python`'s live copy was more current than central; `grill-with-docs`'s live copy was stale). A future hook/subagent should diff live `~/.claude/skills/<name>/` against `skills-plugins-hooks/skills/<name>/` on some cadence (check-in, or a scheduled check) and flag divergence before it's silently overwritten in either direction.
-- **Skill distribution beyond manual symlink** (raised 2026-07-11, during `project-memory-template` planning; narrowed 2026-07-11 after confirming `.claude/skills/` is natively shared across Claude Code CLI, the VS Code extension, and VS Code's own Agents-window Skills panel — see Installation above): the remaining gap is just **new-machine bootstrap** — the symlink loop still has to be run manually once per machine. A setup script (or a `setup-project-memory`-style skill) that runs it as part of onboarding a new dev environment is future work.
-- ~~**Skill-stage/domain routing map**~~ **Done** (raised and closed 2026-07-11) — see the **Routing: which skill, when** section above: all 34 skills cross-cut by process stage (Plan/Crystallize/Execute) and domain (Power BI's own Plan→Design→Author→Manage pipeline, this user's repos, cross-cutting/always-on). `project-memory-template`'s `CLAUDE.md` should reference this section once that template starts seeing real use.
+- **Live-vs-central drift detection** (raised 2026-07-11): the distribution verification pass found `~/.claude/skills/` holding real (non-symlinked) copies of `caveman`, `grill-me`, `grill-with-docs`, `fantasy-football-python` that had silently diverged from this repo's copies in both directions (`fantasy-football-python`'s live copy was more current than central; `grill-with-docs`'s live copy was stale). A future hook/subagent should diff live `~/.claude/skills/<name>/` against `skills-plugins-hooks-agents/skills/<name>/` on some cadence (check-in, or a scheduled check) and flag divergence before it's silently overwritten in either direction.
+- **Skill distribution beyond manual symlink** (raised 2026-07-11, during `project-memory-template` planning; narrowed 2026-07-11 after confirming `.claude/skills/` is natively shared across Claude Code CLI, the VS Code extension, and VS Code's own Agents-window Skills panel — see Installation above): the remaining gap is just **new-machine bootstrap**. `tools/relink_live.ps1` does the linking (see Installation above); running it as part of onboarding a new dev environment is not automated.
+- ~~**Skill-stage/domain routing map**~~ **Done** (raised and closed 2026-07-11) — see the **Routing: which skill, when** section above: skills cross-cut by process stage (Plan/Crystallize/Execute) and domain (Power BI / Microsoft Fabric, this user's repos, cross-cutting/always-on). The section does not list `read-the-damn-docs`, `stay-within-limits` or `tools-code-review`.
 - **Orphan project-skill detection** (raised 2026-07-11): the reverse direction of "Enforcement" above — a hook/subagent that scans a *consuming* project's own `.claude/skills/` (or `.github/skills/`, `.agents/skills/`) for skills that exist there but aren't in this central catalog. Flags candidates for promotion (a genuinely reusable skill someone built one-off in a project repo) vs. skills that are legitimately project-scoped and should stay local (e.g. `discord-bot-github-fetch`, which is intentionally Dynasty-repo-only). The check's manifest of "what's known-local-and-intentional" would live per-project, not globally, since scoping is a per-repo decision.

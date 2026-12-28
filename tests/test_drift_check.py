@@ -301,6 +301,73 @@ def test_p6_note_keys_are_ignored(world):
     assert rows[0].status == dc.SAME
 
 
+OPT_TEMPLATE = {"//": "n", "agent": "x", "setup": [], "//setup": "Run by default.",
+                "tiers": {}, "//tiers": "Optional. Overrides.",
+                "//builderToken": "Optional. The builders' own token."}
+REAL_BASE = {"agent": "y", "setup": [], "tiers": {}}
+
+
+def keys_diff(template, real):
+    return dc.settings_difference(template, real, "keys")
+
+
+def test_a_key_only_in_the_real_file_with_an_optional_note_is_not_drift():
+    # builderToken has a note and no live key in the template (#526)
+    assert keys_diff(OPT_TEMPLATE, {**REAL_BASE, "builderToken": {"repository": "o/r"}}) == 0
+
+
+def test_an_optional_key_missing_from_the_real_file_is_not_drift():
+    assert keys_diff(OPT_TEMPLATE, {"agent": "y", "setup": []}) == 0
+
+
+def test_an_optional_key_in_both_files_is_not_drift_and_its_value_is_not_read():
+    assert keys_diff(OPT_TEMPLATE, {**REAL_BASE, "tiers": {"low": {"effort": "high"}}}) == 0
+
+
+def test_a_missing_key_with_no_optional_note_still_counts():
+    assert keys_diff(OPT_TEMPLATE, {"agent": "y", "tiers": {}}) == 1
+    assert keys_diff(OPT_TEMPLATE, {"setup": [], "tiers": {}}) == 1
+
+
+def test_an_extra_key_with_no_optional_note_still_counts():
+    assert keys_diff(OPT_TEMPLATE, {**REAL_BASE, "newKey": 1}) == 1
+    assert keys_diff(OPT_TEMPLATE, {**REAL_BASE, "builderTokens": {}}) == 1
+
+
+@pytest.mark.parametrize("note", ["optional. lower case", "Not optional", " Optional. space first", 5, None, ""])
+def test_only_a_note_that_begins_with_optional_makes_a_key_optional(note):
+    template = {"agent": "x", "extra": 1, "//extra": note}
+    assert keys_diff(template, {"agent": "y"}) == 1
+    assert keys_diff(template, {"agent": "y", "extra": 2}) == 0
+
+
+def test_the_optional_note_on_another_key_does_not_spare_a_key_with_a_similar_name():
+    template = {"agent": "x", "//builderToken": "Optional. x"}
+    assert keys_diff(template, {"agent": "y", "builderToken2": {}}) == 1
+
+
+def test_a_nested_key_is_not_made_optional_by_a_top_level_note():
+    # keys mode reads the top level only; a settings-mode template is not touched by the note rule
+    template = {"permissions": {"deny": ["a"]}, "//permissions": "Optional. x"}
+    assert dc.settings_difference(template, {"permissions": {"deny": ["b"]}}, "settings") == 2
+
+
+def test_p6_dispatch_with_builder_token_is_quiet_in_the_world(world):
+    tpl = {**DISPATCH, "//builderToken": "Optional. The builders' own token."}
+    write_json(world.seed / PD / "dispatch.json", tpl)
+    commit_all(world.seed)
+    git(world.seed, "push", "origin", "main")
+    git(world.tools, "pull", "-q", "origin", "main")
+    git(world.tools, "fetch", "-q", "origin")
+    write_json(world.proj / ".claude" / "dispatch.json",
+               {**DISPATCH, "builderToken": {"repository": "o/r", "folder": "C:/x", "app": "a"}})
+    rows = [r for r in by(results(world), "P6") if r.label.startswith("dispatch.json [proj-one]")]
+    assert (rows[0].status, rows[0].count) == (dc.SAME, 0)
+    write_json(world.proj / ".claude" / "dispatch.json", {**DISPATCH, "newKey": 1})
+    rows = [r for r in by(results(world), "P6") if r.label.startswith("dispatch.json [proj-one]")]
+    assert (rows[0].status, rows[0].count) == (dc.DIFFERS, 1)
+
+
 def test_p6_project_without_a_copy_prints_a_skipped_line(world):
     rows = [r for r in by(results(world), "P6") if r.label.startswith("managers") and "[proj-one]" in r.label]
     assert [(r.status, r.reason) for r in rows] == [(dc.SKIPPED, "no copy here, another place holds it")]

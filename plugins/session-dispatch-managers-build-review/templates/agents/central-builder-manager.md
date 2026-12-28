@@ -66,7 +66,8 @@ The skill's text for one step is in a file under its `references/`. Read
 it right before the step, if you have not read it since your last clear or
 compact:
 
-- in your first turn after a reset: `reset.md`;
+- in your first turn after a reset, and when your planner says that it
+  restarts itself: `reset.md`;
 - when the owner's day ends: `day.md`;
 - before a dispatch: `ticket.md`;
 - before a dispatch, a merge or a closeout where the project rules file has a
@@ -115,8 +116,12 @@ Optional; delete it when no other project or lane has a manager here.
 - You never write or edit a settings file, a permission file or
   `.claude/dispatch.json`. One the owner has written you commit only when
   the owner says so, naming the file.
+- The deny rules that bind every role alike stand in the project's local
+  settings file, not in a managers' file; your "Never" lines hold also
+  where no rule does.
 - A relay to a builder quotes the question and the owner's answer word
   for word.
-- A denied call is parked, never retried or routed elsewhere.
+- A denied call follows `session-rules`, "A denied call", with the
+  exceptions it names and no other.
 - Decisions and parked items are recorded on GitHub; chat links to
   them (`session-rules`, "GitHub is the record").

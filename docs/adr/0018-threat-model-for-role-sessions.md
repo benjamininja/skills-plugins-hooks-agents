@@ -1,7 +1,9 @@
 # A threat model for role sessions
 
 - Status: accepted; revised 2026-12-24 (Revision 1 below: the owner's
-  `session-dispatch` word carries over a planner's reset)
+  `session-dispatch` word carries over a planner's reset) and 2026-12-27
+  (Revision 2: a planner restarts itself, and a session sends its line;
+  Revision 3: the builders' login as it was built, and no separate account)
 - Date: 2026-11-14
 - Scope: every project that runs the `session-dispatch-managers-build-review`
   plugin. The plugin's rule text (`session-rules`), its dispatch script and
@@ -264,3 +266,91 @@ revert.
 reset: one command per manager each time, and managers were started 55
 times in the four days to 2026-12-23. The skill made loadable by a
 session: any session could then arm itself, at any time.
+
+## Revision 2 (2026-12-27): a planner restarts itself
+
+Ticket: tools #426. The rule is in `session-rules`,
+`references/reset.md`, "A planner's own restart".
+
+**What changes.** Until now the owner typed the clear and the start line of
+every planner. Now a planner clears its own chat at its save at 300K during
+the day, and a manager of its project, or a session the planner picks,
+sends the start line. The morning's start stays the owner's. So "The owner now resets only the planners" in
+Revision 1 holds for the morning only, and so does the sentence of ADR-0021
+that a cleared session restarts only when the owner types its start line.
+
+**Why.** On 2026-12-26 the owner started the three planners 49 times, with
+two typed lines each time (#426, a count of the session records).
+
+**Read against the three classes.** The line a manager sends is **data**,
+like the one a planner sends to a manager. It starts the role and approves
+nothing. What gives the planner leave to reset its managers is the owner's
+standing rule and no longer a line typed that day.
+
+**What a misled manager could gain by it:** a planner that starts, reads its
+own state file and resets managers that are prepared. It could do no more by
+sending the line than the planner's own Next list holds, and that list comes
+from the planner's state branch. The planner first compares the sender's app
+id with the one its state file holds for the sender that Saved names. That is
+a guard, not a limit: the state file is record text.
+What bounds the rest is unchanged: the go for a dispatch, the merge word,
+CI and the review.
+
+**What the owner loses:** a look at each planner's chat between two starts.
+The end of the day and the morning keep that look.
+
+**Seen so far:** three restarts were tried on 2026-12-27. The app refused the
+first, because a message waited; the second worked; at the third the planner
+started, but the `owner-queue` mod did not give it the role, since the line
+came before the cleared session's record had aged out. Whether the app lets a planner
+that was started this way clear a manager had not been seen when this was
+written; the answer goes on #426.
+
+**Considered and rejected.** A manager that clears the planner: the app's
+clear tool reaches only the session itself or a session it started, and no
+session starts a planner. A scheduled message in place of a sender: it was
+not checked whether one can reach the same chat (#426).
+
+## Revision 3 (2026-12-27): the builders' login as it was built, and no separate account
+
+Tickets: tools #191 and #201. The rules are in `session-rules`, "Whose text
+counts on a ticket", and in its `references/builder.md` and
+`references/merge.md`.
+
+**When it holds.** The App acts for a project's builders from the day the
+owner switches it on there. Until then a builder still acts through the
+owner's login, as the tables above say.
+
+**What "The builders' credential" left open:**
+
+- **The next token.** A script makes a token for one repository, and a timer
+  renews it while builders are at work. The session reads it from a folder at
+  every call, so a running builder needs no restart. When the renewal stops,
+  GitHub refuses the builder's calls; nothing falls back to the owner's login.
+- **The merge stays with a manager by a mark.** The text above planned a rule
+  that only the owner's login passes. Under such a rule a manager's plain merge
+  did not go through (tried on 2026-12-27, #191). Instead the ruleset asks for
+  one more check, `re-proof`: a commit status that a manager sets and that the
+  App has no permission to write. A new commit drops it. Once a head has the
+  mark, the App could merge that same head; by then it is re-proved and has the
+  owner's word where one is needed.
+- **Where there is no ruleset** (a private repository on a free plan) no mark
+  can be asked for. There the merge is kept from a builder by a guard alone.
+- **A workflow file** reaches GitHub by a manager's push, after the manager has
+  read the commit. No builder holds the owner's login for it (Ben, by button).
+
+**No separate operating-system account.** #201 compared four ways to run
+builders apart from the owner's account. Ben's decision, by button: builders
+stay under it, with the login above. So where rows 3, 5, 6 and 9 name #201 as
+the planned limit, none is planned any more: the owner accepts the risk that
+their last column names, for row 9 the one of local worktrees. The same holds
+for the two sentences under "What this model does not claim" that wait for
+#201.
+
+- **What was counted:** 759 worktree sessions with 49,544 tool calls, from
+  2026-09-27 to 2026-12-27, and in them no case of a builder that reached for
+  one of the owner's credentials. A command built from variables, or what a
+  script does inside, would not show. It is no proof that nothing can happen.
+- **What reopens it:** a known case; the three-monthly review (#482), which
+  reads the four rows again; a sandbox of the session's host that runs on
+  native Windows, which it does not today.

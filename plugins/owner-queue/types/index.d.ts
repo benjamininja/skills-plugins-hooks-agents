@@ -33,7 +33,7 @@ export type OwnerOption = { key: string; text: string }
 export type OwnerQueueFile = {
   /** The path read: absolute for a main checkout and for every listed queue. */
   file: string
-  /** The repo folder name the group is headed with. */
+  /** The name the group is headed with: the one set for the queue, else its folder's. */
   label: string
   /** False when the file is missing or could not be read. */
   hasFile: boolean
@@ -174,10 +174,27 @@ export type OwnerHeld = {
   lines: string[]
 }
 
-/** The tracked sessions and what is held for those not running. */
+/**
+ * A planner that cleared its own chat on its own note (#563) and has not
+ * started again: the red card, with Copy start line. Read from the files alone.
+ */
+export type OwnerRestart = {
+  /** The note's file name without its ending; the session id, as a file name. */
+  id: string
+  /** The card's name for the planner, as a session card draws it. */
+  name: string
+  /** The role's own name, as the card draws it in brackets. */
+  role: string
+  /** When the note was written, as `YYYY-MM-DD HH:MM`: since when the chat is empty. */
+  since: string
+}
+
+/** The tracked sessions, what is held for those not running, and any restart that did not take. */
 export type OwnerRoster = {
   sessions: OwnerSession[]
   held: OwnerHeld[]
+  /** Left out when there is none. */
+  restarts?: OwnerRestart[]
 }
 
 declare module 'claude-code' {
