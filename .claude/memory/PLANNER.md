@@ -10,25 +10,25 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 12:10 UTC, during the work.
+Last state-back: 2026-12-28, 12:20 UTC, at the 300K save.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 12:10 UTC, by session 9990f45a-c1df-4e68-9ecc-4356c5322ee8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 11:32 UTC.
-**Not prepared: at work.** Compacts since the last clear: 0. No subagent and no background run is at work.
+2026-12-28, 12:20 UTC, by session 9990f45a-c1df-4e68-9ecc-4356c5322ee8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started by Ben at 11:32 UTC.
+**Prepared, at 300K.** Compacts since the last clear: 0. No subagent and no background run is at work. Budget of this block: 300 lines / 18,000 bytes; the count is what `save_state.py` printed.
 
 ### Next
 
 **2026-12-28:** Ben was told what waits on him, and the three managers were reset at 11:35 UTC; all three started. PR #579 is merged (`14521f1`).
 
-1. **First: Ben's choice on #295** (item 5). It frees #200 and #213.
+1. **First: Ben's choice on #295** (item 5), a Decision in the queue, sent to the general manager. It frees #200 and #213. Then item 4, which waits on nobody.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
 4. **#233, the second text pull request.** Branch `planner/233-manager-rules`, pushed at `6d955ee` with `main` at `14521f1` in it, version 0.9.45. **All texts are written:** F1, F2, F3, F5 and F6 of PR #578's review, row 0011, and the check form builders may run (Ben's answer (b), issues/295 issuecomment-8149003820; his line is in the settings file). `SKILL.md` stands at 28,986 of 29,000 bytes. **Left:** `/security-review`, open the PR (`Closes #233`), the document review, Ben's word. The PR's body names the one new rule: an outside pull request is never merged itself (`merge.md`). After its merge the managers put the new `Time:` sentence into the queue files in use.
-5. **PR #529** (#295, high) at `752f03f`: **the re-check upheld 11 blocking findings** (pull/529 issuecomment-8149130733), and **the fourth count is worse** (36 and 50; one rule is the cause; pull/529 issuecomment-8149409643). The ticket's stop brings the choice to Ben. He was asked by button at 12:00 UTC on 2026-12-28 and asked for a practical explanation first; he has it in this chat. The three ways: finish it small (recommended), leave it out, the design of 2026-11-29 (its build would newly refuse 256 of 37,202). **On "finish it small":** rewrite #295's body: the comment rule narrowed to substitutions and to brackets where a command starts (24 and 38 measured), the README and ADR-0017 name the open classes as limits, no new input per class is asked of the reviewer, the re-check reads only the change. Then take `waits:planner` off, and Ben's go is in his answer. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
+5. **PR #529** (#295, high) at `752f03f`: **the re-check upheld 11 blocking findings** (pull/529 issuecomment-8149130733), and **the fourth count is worse** (36 and 50; one rule is the cause; pull/529 issuecomment-8149409643). The ticket's stop brings the choice to Ben. He was asked by button on 2026-12-28 and asked for a practical understanding first; what he was told stands in issues/295 issuecomment-8149506184, with the three ways. The three ways: finish it small (recommended), leave it out, the design of 2026-11-29 (its build would newly refuse 256 of 37,202). **On "finish it small":** rewrite #295's body: the comment rule narrowed to substitutions and to brackets where a command starts (24 and 38 measured), the README and ADR-0017 name the open classes as limits, no new input per class is asked of the reviewer, the re-check reads only the change. Then take `waits:planner` off, and Ben's go is in his answer. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
 6. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). The detail and what happens to each part stand in the draft advisory GHSA-rmcm-hp7c-7x2x, section R. **Nothing unfixed goes in public text.** Ben's settings, #567, #573 and PR #578 are done. Left:
    - **the next ticket on the guard hook,** after PR #529: three parts, as the advisory's last paragraph says;
    - **#574** stays open until three builders' review agents have been read by their managers, with the new prompt text;
@@ -55,7 +55,7 @@ Last state-back: 2026-12-28, 12:10 UTC, during the work.
 
 ### Waiting
 
-- **On Ben:** the choice on #295 (item 5). Coming: the button on the live try (item 8); the point of item 6. Later: the audit table of #547, the merge words for PR #529 and for the pull request of #233, and the Action of item 7.
+- **On Ben:** the Decision 'How should the work on the git guard hook end?' in the queue (item 5; Session 9990f45a-c1df-4e68-9ecc-4356c5322ee8). Coming: the button on the live try (item 8); the point of item 6. Later: the audit table of #547, the merge words for PR #529 and for the pull request of #233, and the Action of item 7.
 - **On the owner-queue manager:** the live check of #555. **On the docs manager:** #547.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
@@ -92,6 +92,8 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, Ben by button in the pane: builders may run the memory-file check over their whole branch; his line is in (issues/295 issuecomment-8149003820).
+- 2026-12-28, the planner: an outside pull request is never merged itself, a ticket of the project's own takes the change up (branch of #233, `merge.md`; for Ben's word with that pull request).
 - 2026-12-27, the planner: #410 is closed, both pins have moved; the two advisories on the hook are not built (issues/410 issuecomment-8127209136).
 - 2026-12-27, the planner: row 0011 of the ADR index goes into #233's pull request, not into PR #579 (issues/233 issuecomment-8127210337).
 - 2026-12-27, Ben by button here: the small switch for the builders' login (issues/191 issuecomment-8126410282); the pane's manager ends after the live checks (issues/407 issuecomment-8126410291); "Save and merge" for his settings and the sync marker, dotclaude PR 30 (`ff13fcf`).
