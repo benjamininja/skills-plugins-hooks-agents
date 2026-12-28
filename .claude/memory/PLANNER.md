@@ -23,7 +23,7 @@ Last state-back: 2026-12-28, 12:58 UTC, in the turn Ben started the planner by h
 
 **2026-12-28:** the general and the docs manager were reset at 12:29 and 12:36 UTC. PRs #579, #580, #582 (`3946381`) and #583 (`e360aa4`) are merged, both checkouts stand at `e360aa4`.
 
-1. **After 15:00 UTC: reset the docs manager.** It is prepared at `f76f86e` and asked for it by message; its first act is the dispatch of #581, which has Ben's go (issues/581 issuecomment-8150825156). The plan's weekly usage stood at 95% at 12:56 UTC and starts again at 15:00 UTC: no builder before that.
+1. **After 15:00 UTC: send the docs manager one message, no reset.** It was started again before 15:00 (queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220; not by this planner) and has set no timer. It then dispatches #581 on Ben's go (issues/581 issuecomment-8150825156), its start check done. The same message names #585, #587 and #588 as filed. Weekly usage stood at 95% at 12:56 UTC and starts again at 15:00 UTC: no builder before that.
 2. **Ben's two answers are recorded:** no fixed share of the week for new builders, a manager reads it and tells him (#586, its body), and one file with the five MIT notices: **#588** (low, docs lane), after #585.
 3. **When #581 is merged,** its two followers go to Ready: **#584** (low, owner-queue lane) and **#585** (low, docs lane). Before #585 is merged, tell the dynasty planner: its `CLAUDE.md` calls `fantasy-football-python` the primary skill, two bot files point to that skill's `data-model.md`, and its line on one question at a time goes against Ben's choice of rounds. After it: Ben is asked about the uploaded copies in his Claude account, and `.claude/memory/MEMORY.md` is corrected.
 
@@ -58,7 +58,7 @@ Last state-back: 2026-12-28, 12:58 UTC, in the turn Ben started the planner by h
 ### Waiting
 
 - **On Ben:** the `/owner role` line of Saved. The queue is empty. Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
-- **On the owner-queue manager:** nothing. **On the docs manager:** #581, after its reset.
+- **On the owner-queue manager:** nothing. **On the docs manager:** #581, after the message of item 1.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** a timer that wakes it at 15:01 UTC for item 1. A clear before that ends it.
 
