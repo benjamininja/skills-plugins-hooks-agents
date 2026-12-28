@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:54 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+2026-12-28, 21:50 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
 Tools planner. Not prepared: at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
@@ -46,7 +46,7 @@ This block: 159 lines, 11492 bytes.
 ### Next
 
 1. **Read `main`'s run on `f937a7e`** (run 52392565499). Red: a revert PR and an Action for Ben. #599 is closed out.
-2. **#596,** two small texts from the review of PR #595: low, this lane. `waits:planner` is on it since 21:49 UTC, for the
+2. **#596,** two small texts from the review of PR #595: low, this lane. `waits:planner` is on it since 21:48 UTC, for the
    card to Ready (issues/596 issuecomment-8165368961). When the label is off and the card stands in Ready: dispatch it
    under the trial of #300, from a main checkout level with `origin/main`.
 3. **#176, the audit, is done for this lane.** The five open rows are a Decision in Ben's queue, raised by the planner. A
