@@ -3,7 +3,8 @@
 - Status: accepted; revised 2026-11-14 (Revision 1 below corrects the
   rule: it rates impact and trigger breadth); Revision 2, 2026-11-23,
   corrects the state of #50; Revision 3, 2026-12-27, gives the new name
-  of `writing-great-skills`
+  of `writing-great-skills`; Revision 4, 2026-12-28, holds the current
+  rule: a skill is manual only for a named real harm
 - Date: 2026-07-17
 - Scope: `skills/grill-me/SKILL.md`, `skills/grill-with-docs/SKILL.md`,
   `skills/teach/SKILL.md`, `skills/writing-great-skills/SKILL.md`,
@@ -183,3 +184,75 @@ modifying AGENTS.md or CLAUDE.md". Its rating under this rule is not carried
 over from the row for the old name. `skill-safety-auditor` judged it on
 2026-12-27 (tools #51, issuecomment-8125100275): low impact, broad trigger,
 the model may start it, a judgment call.
+
+## Revision 4 (2026-12-28): a named real harm makes a skill manual
+
+Tickets: tools #176 (the audit of 18 skills and the owner's answers), #50
+(closed into it). The audit's table is #176 issuecomment-8165161240, the
+owner's answer issuecomment-8165390390.
+
+**What was wrong.** Revision 1 makes every skill of medium impact with a
+broad trigger manual. On 2026-12-26 the owner set another measure (#50
+issuecomment-8099214117): skills are used naturally in our own work, and a
+skill becomes manual only when a wrong start would do real harm. Under
+Revision 1, five of the 18 skills would have become manual. Over three months
+sessions started two of the five 17 times and the other three not once, and no
+wrong start is known.
+
+**The rule now.** The three questions of Revision 1 stay as the way to read
+a skill: where a wrong start writes, how that is undone, and how broad the
+trigger is. The verdict no longer follows from the rating. The model may
+start a skill unless a wrong start does a **real harm**: one of these three,
+before the user could say no.
+
+1. **A write that can't be undone:** a push, or a file deleted or overwritten
+   whose old text git does not hold. A new file, or an edit of a file whose
+   old text is committed, can be undone.
+2. **A write that other people see:** an issue tracker, an outside service.
+3. **A program from the internet** that is run or installed.
+
+A manual verdict names its harm, with the file and the line. A skill of
+medium impact with a broad trigger and no such harm may start; the audit
+names what a wrong start costs. The same measure holds for a new skill and
+for one that its upstream ships as manual.
+
+**The 18 skills of the audit** may all be started by the model, as before.
+No flag changed.
+
+| Skill | What the verdict rests on |
+|---|---|
+| `domain-modeling`, `grill-with-docs` | a wrong start edits `GLOSSARY.md` or adds a record under `docs/adr/`, in any repository: git holds the old text once it is committed |
+| `diagnosing-bugs` | it edits source and tests, which whoever reports a bug wants anyway |
+| `prototype` | its commit to a branch and its comment on a ticket come at the end, after the user has the answer |
+| `journey` | the local note at the top of its `SKILL.md`: a run nobody asked for writes nothing. Without the note it can write to Figma (harm 2), and the verdict is manual |
+| `articulate`, `evaluate`, `fortify`, `investigate` | at worst a new file in the working folder; the same local note stops that too |
+| `microsoft-docs` | the known limit below |
+| `codebase-design`, `frontend-design`, `grilling`, `ponytail`, `read-the-damn-docs`, `subagent-audit`, `tdd`, `tools-code-review` | no harm of the three was found |
+
+**A known limit: `microsoft-docs`.** Where the Microsoft Learn connector is
+missing, the skill tells the model to run `npx @microsoft/learn-cli`, or to
+install it, and does not say to ask first. That is harm 3, and the owner
+accepts it: the package is Microsoft's own, it reads public documentation, the
+connector is there on the owner's machine, and no session started the skill in
+three months. A local edit was weighed and left out: it would have to be put
+back after every update of the skill, and it would not reach a copy of the
+skill in the owner's Claude account.
+
+**What this corrects above.**
+
+- `grill-with-docs` is not manual. The row "manual (#50)" in Revision 1 was
+  never built, and it no longer holds.
+- #50 closed on 2026-12-26 into #176 and restored no flag. Revision 2 says
+  that it is open.
+- `teach` and `ask-matt` left the catalog on 2026-12-28 (#585).
+- `grill-me` and `writing-for-agents` keep their verdicts of #48 and #51.
+
+**Not judged here:** the four skills that are manual today,
+`improve-codebase-architecture`, `semantic-model-authoring`,
+`setup-matt-pocock-skills` and `wayfinder`. They stay manual.
+
+**Not tested:** whether the flag also stops one skill from calling another.
+Anthropic's documentation says that Claude Code then blocks the model's own
+call, unless the user's message holds the skill's name. So a flag on
+`domain-modeling` or `prototype` would most likely break a step of
+`grill-with-docs` and `wayfinder`. Whoever restores a flag tests that first.
