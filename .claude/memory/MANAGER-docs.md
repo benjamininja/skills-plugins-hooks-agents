@@ -32,26 +32,41 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 12:30 UTC, by session d0c93d9b-f00f-40fd-964c-a4e09244f10f, the lane's fifteenth start, made by a reset
-of the Tools planner (its app id checked against Peers). At work, not prepared. Compacts since the last clear: 0.
+2026-12-28, 12:45 UTC, by session d0c93d9b-f00f-40fd-964c-a4e09244f10f, the lane's fifteenth start, made by a reset
+of the Tools planner. **Prepared, at the 300K alarm.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` stands at `16cddcc` (PR #580), its tests there green. The pull of both checkouts from `14521f1` is asked of
-the general manager.
+This block: 152 lines, about 11144 bytes. The read list was not measured again.
+`main`, the main checkout and the live clone stand at `3946381` (PR #582); `main`'s tests there ended green. That pull
+changed `session-rules` (0.9.45), the role file and `PROJECT-RULES.md`: the next start reads them new.
+**The plan's weekly usage stood at 94% at 12:34 UTC on 2026-12-28;** it starts again at 15:00 UTC. Look at it with
+`get_usage` before a reviewer or a builder is started.
+No subagent or background run is left.
 
 ### Next
 
-1. **#547 is merged** (PR #580, `16cddcc`). Left: when the general manager says the pull is done, close out
-   `t547-skill-updates` (its session is stopped).
-   **Which skills leave** (Ben, typed here 2026-12-28, issues/547 issuecomment-8149884223): `grilling` and `wayfinder`
-   are valuable to him; find what is not needed. The count of all 37 is on #176 (issuecomment-8149896012). The list is
-   put to him by button here; after his answer a draft ticket for the planner, before #57 and #176.
-2. **Then, one at a time** (issues/545 issuecomment-8123734860), each when its card is in Ready: **#57**, **#176**
-   (Ben keeps the full audit; a folder the auditor read in #547 is not read twice).
-3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+1. **PR #583 (#57) waits for its review and re-proof**, head `eed0da3`, green by the builder's own check
+   (issues/57 issuecomment-8150356279). Tier low, 13 lines: one review pass at `low`. At the re-proof also the vendor
+   check with no argument on a copy of the head's tree: one known edit for `wayfinder`, no new drift; three
+   `UPDATE available` are expected (`grilling`, `implement`, `improve-codebase-architecture`, newer than Ben's run).
+   Then Ben's word by button (`skills/` and `vendor-skills.json` change), the merge, the pull by the general manager,
+   the closeout, and the trial's line below.
+2. **Which skills fit** (Ben, typed here 2026-12-28; his words: issues/176 issuecomment-8150108380). The proposal for
+   all 37 stands on #176 (issuecomment-8150383431): 17 kept with a place in the flow, 7 kept as they are, 3 give one
+   idea and leave, 10 leave. **He has not seen it: put it to him by button first thing**, in practical words. Three
+   choices: which leave; which get their place first (this manager would start with `tdd`, `wayfinder`'s map form and
+   the design pass on pages); one question at a time or rounds when he is grilled. Settled by him: `grill-me`,
+   `grill-with-docs`, `grilling`, `wayfinder`, `microsoft-docs` and `ponytail` stay, and nothing leaves that we only
+   drifted from. After his answer: drafts for the planner, one ticket for the removals and one for the rule text;
+   the line in dynasty's `CLAUDE.md` goes to the dynasty planner.
+3. **#581** (medium, the setup page for another owner): its blocker #233 is merged and both checkouts are pulled. Its
+   card stood in Backlog at 12:20 UTC: the planner moves it to Ready. It needs Ben's go: look for it on the ticket.
+   It touches no vendor file, so it may run beside another ticket.
+   **Then #176**, the audit, over the skills that stay.
+4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
@@ -64,12 +79,13 @@ the general manager.
 
 ### Waiting
 
-- On Ben: nothing. He ran both Actions of 2026-12-27 and ticked them (issues/547 issuecomment-8127171056, issues/432
-  issuecomment-8127171505). Both are recorded with their comments, so the general manager can take them out.
+- On Ben: no queue entry. Two questions wait for the next start: Next, items 1 and 2.
 
 ### In flight
 
-- No builder. `t547-skill-updates` (session 387fb31b) is stopped and waits for its closeout.
+- `t57-wayfinder-research`, session 34e1d3a6-a151-4a61-9707-ea859a9b2d5d, ticket #57, low, branch
+  `worktree-t57-wayfinder-research`, PR #583 at `eed0da3`. Idle, its work is done; it waits for the review.
+- `t547-skill-updates` is closed out: worktree, branch and sessions are gone.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -79,6 +95,7 @@ the general manager.
   (pull/569 issuecomment-8126066486). The tier held. PR #569 merged on Green as `36ef831`.
 - #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
 - #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
+- #57, 2026-12-28: PR #583 is open; the verdict comes after its review.
 
 ### Peers
 
@@ -97,6 +114,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43.
+- At #57's re-proof: did the security-review agent read the diff? The builder says so; read its own record and post it
+  on #574. It is the second of three; the first is recorded (issues/574 issuecomment-8149516189).
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
@@ -159,6 +178,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-27, Ben by button here: "Merge" for PR #575 at `a89f146` (pull/575 issuecomment-8126489258).
 - 2026-12-28, Ben by button here, in his own words: the recommendation for PR #580 at `03f5c6e` accepted, so merged as
   `16cddcc`; the safety audit's table is answered with no flag change (issues/547 issuecomment-8149884223).
+  The three updates newer than his run wait for the next round on #43.
 
 ## Reference
 
