@@ -8,18 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 12:20 UTC, by session
+2026-12-28, 12:40 UTC, by session
 4b799181-051d-4808-bc73-4c2325b637ea, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 11:33 UTC by its
-planner's reset. **At work, not prepared.** Compacts since
+planner's reset. **Prepared,** at the size alarm (about 311K). Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `16cddcc` (PR #580); its test run is green. Ben's `.claude` folder was at `337ba57`
-on 2026-12-27. No reviewer and no builder of this manager is at work.
+`origin/main` and both checkouts are at `3946381` (PR #582); its test run was still going at the save: read it before any merge.
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No background run and no
+reviewer is.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
 again at 20:02 UTC, and only #295 and PR #529 had moved. Not checked: whether the timing of #551 has a date.
-Size of this block: 158 lines / about 12365 bytes (budget 300 / 18,000).
+Size of this block: 160 lines / about 12539 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -33,18 +34,16 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #582, the planner's text for #233,** at `0fee788`: reviewed, no blocking finding (pull/582 issuecomment-8149986297); hygiene
-   passed. Left: `pytest (windows)` at that head, the re-proof comment, and Ben's word by button here. After the merge: the
-   notices before and after the pull; the new `Time:` sentence of `templates/NEEDS-OWNER.md` into the head of this queue file, and
-   one line to the two other queue managers (dynasty, dugout-standard) for theirs; one line to the docs manager, whose #581 waits for it. **#574** stays open for the next three
+1. **PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
+   the brief is the ticket's body; dispatched: issuecomment-8150184977). When the builder reports green: set `waits:planner` on the PR
+   for the count (at most 25 and 40 newly refused); one review pass over the change since `752f03f` alone, a fresh
+   `pr-code-reviewer` at `high`; the hook tests by the manager in CI's six shards side by side (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; 19 minutes
+   last time); hygiene over the branch; the re-proof, and Ben's word by button here. Ten findings stay open on purpose, as limits in
+   the documents (pull/529 issuecomment-8149130733). **No input goes on GitHub.** The private inputs and the builder's private point
+   stand in the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
+2. **#574** stays open for the next three
    builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
-   diff and named its files. None yet: that of #295 started before PR #578 merged.
-2. **PR #529** (#295, high), at `752f03f`: not Green, and **Ben chose "Finish it small" in the pane on 2026-12-28;** the planner records
-   it on the ticket and writes the brief. The rulings, 11 findings upheld: pull/529 issuecomment-8149130733; the fourth count:
-   issuecomment-8149409643; what the small way holds: issues/295 issuecomment-8149506184. The queue entry leaves when his answer
-   stands on the ticket. **Then:** a fresh builder on the same branch, on the planner's brief; the
-   review of that change only; the hook tests in six shards (19 minutes last time); the re-proof, and Ben's word. **No input goes on
-   GitHub.** A private point of the builder stands in the private memory note count-scripts-for-295.
+   diff and named its files. None yet; the first can be that of #295's builder of 2026-12-28.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -54,7 +53,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    the ticket. The builders of this repository and of dugout-standard-app count. Read again on 2026-12-28 at 11:38 UTC, every builder transcript since then: no web call yet.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
-"Draft body" and sets `waits:planner`. The open catalog tickets, #547, #57 and #176, belong to the
+"Draft body" and sets `waits:planner`. The open catalog tickets, #57 and #176, belong to the
 docs lane since PR #546 merged (issues/401 issuecomment-8122655671). **Ben's order of the
 milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest (issues/401
 issuecomment-8122889755).
@@ -63,9 +62,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: "Should this repository get a license?" (#581), a Decision raised by the planner, with Session
-  eb690400-0ba5-4b5d-ba83-efaeea9c09f3. The entry on #295 is answered.
-- On the planner: the record of Ben's answer on #295, and the brief.
+- On Ben: "Should this repository get a license?" (#581), a Decision raised by the planner, whose id the mod moves at its clear. The
+  only entry in the queue.
+- On the planner: F1 to F7 of PR #582's review go into its next text pull request, that of #426 (pull/582 issuecomment-8150046018).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 - On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
   issuecomment-8120958554). A chat whose process started after 17:15 UTC on 2026-12-27 has the newest mod without it (issues/407
@@ -73,11 +72,11 @@ issuecomment-8122889755).
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529: high, ended; its worktree is clean at `752f03f`. The go: issues/295 issuecomment-8124224080;
-  if Ben chooses another way, what he would see changes and the go is asked again.
-- Not this manager's: t547-skill-updates (the docs lane), whose PR #580 is merged and pulled.
+- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:33 UTC on 2026-12-28 at
+  `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
+- Not this manager's: t57-wayfinder-research (the docs lane).
 
-The last sweep was after PR #578; no branch and no worktree is left over.
+The last sweep was after PR #582; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -121,6 +120,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-28: Ben's word for #582, by button here (pull/582 issuecomment-8150109633); merged as `3946381`, closed out. It closed #233.
+- 2026-12-28: Ben's "Finish it small" for #295, by button in the pane (issues/295 issuecomment-8150024303).
 - 2026-12-28: Ben's "Allow it" for the builders' memory-file check, by button in the pane (issues/295 issuecomment-8149003820).
   He put the line in, and it is checked (issues/295 issuecomment-8149225755). The planner puts the same form in `builder.md`.
 - 2026-12-27: Ben's word for #578, by button here (pull/578 issuecomment-8127086367); merged as `e8bd51c`, closed out.
@@ -210,6 +211,10 @@ dff-etl-manager and dff-app-manager too.
   the prompt file.
 
 ### Lessons
+
+- A reviewer's finding by reading alone can be right about the defect and wrong about its trigger: N1's two triggers passed, two other
+  scripts did not. A trigger that passes is varied before the finding is closed (PR #529).
+- An old figure marked as unchecked still pulled the manager's advice the wrong way (7 against 256, PR #529): it is counted again first.
 
 - The hook tests at a head run before the review's list goes to the builder: it works in the same worktree, and an edit of the hook
   would spoil the run (PR #529). In six shards side by side they took 12.5 minutes with the machine at 78 %.
