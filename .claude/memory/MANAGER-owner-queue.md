@@ -34,13 +34,12 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 18:30 UTC, by session 16b9b333-51d4-4547-95f7-2150cb3e13c7, named
-**tools-owner-queue-manager**. **Prepared,** at the planner's ask, for its reset. No builder is at
-work, no background command, no subagent. Compacts since the last clear: 0.
+2026-12-28, 18:45 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
+**tools-owner-queue-manager**. **At work,** not prepared. One builder runs. Compacts since the last
+clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
-planner's reset of 2026-12-28, 11:33 UTC (`references/reset.md`).
-`main` is green at `abc7659`, where both checkouts stand. Since the last start `session-rules`, the
-role file and `PROJECT-RULES.md` changed (PR #582): the start-up reads bring the new text.
+planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
+`main` is green at `abc7659`, where both checkouts stand.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -49,12 +48,9 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **Dispatch #584,** tier low, in Ready, blocked by nothing: the planner's start line is sent
-   whatever its age. The live try of #563 on #426 failed for that reason (issues/426
-   issuecomment-8150903531). Before the dispatch: the planner's answer to this manager's comment on
-   #584, that the brief misses `register.tsx`, `answer.test.ts` and `queues.test.ts`, which hold the
-   version too. It is a low ticket, so the trial of #300 covers the dispatch without Ben's word if
-   every condition there holds; the merge keeps his word.
+1. **#584,** tier low, dispatched 2026-12-28 (issues/584 issuecomment-8160225060): the planner's
+   start line is sent whatever its age. Next: at its green PR, the code review, the re-proof and
+   Ben's merge word, then the merge and one line to the general manager for the pull.
 2. **The new live try** is the planner's, on #426, at one of its saves after the merge, the pull and
    an opening of the desktop app; Ben is asked first.
 3. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
@@ -65,17 +61,18 @@ The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417)
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the planner: the file list of #584 (Next, 1).
+- On the builder of #584: its green PR.
 - After #584's merge and pull, running chats keep mod 0.24.0 until the desktop app is opened again.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-Nothing: no builder and no open PR of this lane.
+- `t584-start-line-age`, session c160333d-e04a-4a6d-926c-d68a5dfa245b, ticket #584, low, no
+  profile, base `abc7659`. No PR yet.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
+**Second trial of #300** (to 2027-01-04): this manager dispatched eight tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
-#347 (PR #541) and #555 (PR #559). Nothing went wrong with six of them. On #347 a blocking
+#347 (PR #541), #555 (PR #559) and #584 (running). Nothing went wrong with six of them. On #347 a blocking
 finding was upheld: it counts as one that went wrong.
 
 ### Peers
