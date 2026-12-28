@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 12:05 UTC, by session
+2026-12-28, 12:20 UTC, by session
 4b799181-051d-4808-bc73-4c2325b637ea, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 11:33 UTC by its
 planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `14521f1` (PR #579); its test run is green. Ben's `.claude` folder was at `337ba57`
+`origin/main` and both checkouts are at `16cddcc` (PR #580); its test run is green. Ben's `.claude` folder was at `337ba57`
 on 2026-12-27. No reviewer and no builder of this manager is at work.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
 again at 20:02 UTC, and only #295 and PR #529 had moved. Not checked: whether the timing of #551 has a date.
@@ -33,16 +33,16 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **The planner's text PR for #233** (0.9.45; branch `planner/233-manager-rules`, at `0895dc2`, not opened) can open now:
-   PR #579 of the owner-queue lane is merged and pulled (issues/233 issuecomment-8127210337). When it opens: one document review,
-   the re-proof, Ben's word by button here, and the notices before and after the pull. **#574** stays open for the next three
+1. **PR #582, the planner's text for #233,** at `0fee788`: reviewed, no blocking finding (pull/582 issuecomment-8149986297); hygiene
+   passed. Left: `pytest (windows)` at that head, the re-proof comment, and Ben's word by button here. After the merge: the
+   notices before and after the pull; the new `Time:` sentence of `templates/NEEDS-OWNER.md` into the head of this queue file, and
+   one line to the two other queue managers (dynasty, dugout-standard) for theirs; one line to the docs manager, whose #581 waits for it. **#574** stays open for the next three
    builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
    diff and named its files. None yet: that of #295 started before PR #578 merged.
-2. **PR #529** (#295, high), at `752f03f`: **not Green, and Ben's choice stands in the queue since 2026-12-28,** "How should the work on
-   the git guard hook end?", answered to the planner. The rulings, 11 findings upheld: pull/529 issuecomment-8149130733; the hook
-   tests there: issuecomment-8149375709; the fourth count, which takes back the manager's advice for the design of 2026-11-29 (it would
-   refuse 256 harmless calls): issuecomment-8149409643; the three ways: issues/295 issuecomment-8149506184. No builder is started
-   before the answer stands on the ticket. **If he finishes it small:** a fresh builder on the same branch, on the planner's brief; the
+2. **PR #529** (#295, high), at `752f03f`: not Green, and **Ben chose "Finish it small" in the pane on 2026-12-28;** the planner records
+   it on the ticket and writes the brief. The rulings, 11 findings upheld: pull/529 issuecomment-8149130733; the fourth count:
+   issuecomment-8149409643; what the small way holds: issues/295 issuecomment-8149506184. The queue entry leaves when his answer
+   stands on the ticket. **Then:** a fresh builder on the same branch, on the planner's brief; the
    review of that change only; the hook tests in six shards (19 minutes last time); the re-proof, and Ben's word. **No input goes on
    GitHub.** A private point of the builder stands in the private memory note count-scripts-for-295.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
@@ -63,8 +63,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: "How should the work on the git guard hook end?" (#295), a Decision raised by the planner, with Session
-  9990f45a-c1df-4e68-9ecc-4356c5322ee8, the planner's id before its clear. The only entry in the queue.
+- On Ben: "Should this repository get a license?" (#581), a Decision raised by the planner, with Session
+  eb690400-0ba5-4b5d-ba83-efaeea9c09f3. The entry on #295 is answered.
+- On the planner: the record of Ben's answer on #295, and the brief.
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 - On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
   issuecomment-8120958554). A chat whose process started after 17:15 UTC on 2026-12-27 has the newest mod without it (issues/407
@@ -74,7 +75,7 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529: high, ended; its worktree is clean at `752f03f`. The go: issues/295 issuecomment-8124224080;
   if Ben chooses another way, what he would see changes and the go is asked again.
-- Not this manager's: t547-skill-updates (the docs lane).
+- Not this manager's: t547-skill-updates (the docs lane), whose PR #580 is merged and pulled.
 
 The last sweep was after PR #578; no branch and no worktree is left over.
 
