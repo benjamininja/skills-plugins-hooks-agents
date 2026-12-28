@@ -10,30 +10,31 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 19:50 UTC, during work.
+Last state-back: 2026-12-28, 20:35 UTC, at the 300K save.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 19:50 UTC, by session 04bf0431-fdec-4445-b4dd-8b7927801ea8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 19:05 UTC.
-**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. The general manager was reset at about 19:45 UTC, after its prep at `8d868ba`. The docs and the owner-queue manager were not: neither is prepared, and the second has no work.
+2026-12-28, 20:35 UTC, by session 04bf0431-fdec-4445-b4dd-8b7927801ea8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 19:05 UTC.
+**Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. The general manager was reset by this session at about 19:45 UTC, after its prep at `8d868ba`. The docs and the owner-queue manager were not: neither was prepared, and the second has no work.
+This block: 133 lines, about 16961 bytes.
 
 ### Next
 
 **The order at a start.** Managers that say in Saved that they are prepared are reset first.
 
-- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: his merge word for PR #593, later for PR #529.
+- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: two Actions of #585 (the empty links, the copies in his account), later his merge word for PR #529.
 - **What carries `waits:planner` comes first.** Coming: PR #529, for the count at its new head (item 1).
 
 1. **PR #529** (#295, medium): **Ben chose by button "Fix it once more"** (pull/529 issuecomment-8162182405). The brief is #295's new body: the old cut beside the new one, its pieces read without the odd-syntax readings, and the second text exactly as `main` has it. The planner's answer and the figures of its scratch trial: pull/529 issuecomment-8161575256. **It is the last round:** what happens with a finding after it stands in the brief, "Where it stops". The planner's part: **the count at the new head,** at most 25, 40 and 1.10 (the trial gave 23, 38 and 0.989; the short way is in the local memory note count-scripts-for-295). After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
-2. **PR #591 is merged** (`eca969e`, #586), on Ben's word; the limit on outside pull requests is recorded as his (pull/591 issuecomment-8160196034). **Its follow-ups were stopped by Ben at their first read, and nothing of them is done; go on only on his word** (asked by button at the end of the turn of 19:05 UTC):
-   - the order of the skill tickets: #587 is free of #586 and shares files with #585 and #588, so it would stand right after #585;
-   - Ben's `preferences-detail.md`: rounds in place of one question at a time, by a pull request in his settings repository;
-   - the files of item 5.
+2. **The follow-ups of PR #591: Ben let all three go on** (issues/587 issuecomment-8163267976).
+   - **#587 is in Ready** (its card and its body are done, the docs manager is told). #588 goes to Ready when #587's pull request has merged.
+   - **To do next: Ben's `preferences-detail.md`,** rounds of up to four questions in place of one at a time, by a pull request in his settings repository, from a worktree of its own there. It merges on his word for that pull request alone. Nothing of it is begun.
+   - The files of item 5, on a morning.
 3. **#581, #584 and #590 are merged** (PR #589, PR #594 as `9ddcadc`, PR #592). Left of them:
-   - **#585** (low, docs lane): PR #593 at `7017221`. Dynasty has answered, nothing has to be kept (issues/585 issuecomment-8161510690), and the docs manager asks for Ben's merge word. After the merge: Ben is asked about the uploaded copies in his Claude account (dynasty: soon, since both the wrong cap and a wrong name rule load from there), `.claude/memory/MEMORY.md` is corrected, and the next skill ticket goes to Ready.
-   - **The planner's next text PR** takes 'Revision 6 (2026-12-28)' into the row of ADR-0021 in `docs/adr/README.md` (pull/594 issuecomment-8160372868).
+   - **#585** is merged (PR #593, `4eebfce`). Two Actions of it wait on Ben: the ten empty links, and the two copies in his Claude account, `fantasy-football-python` and `caveman` (his choice: issues/176 issuecomment-8163268583). When the second is ticked: read the account's list once more (ListSkills), then a line on #176.
+   - **The planner's next text PR** takes 'Revision 6 (2026-12-28)' into the row of ADR-0021 in `docs/adr/README.md` (pull/594 issuecomment-8160372868), and `.claude/memory/MEMORY.md`, lines 46 and 47, which name skills that are gone. After #587 also: the lines on `vendor-cache` in `PROJECT-RULES.md` and `MEMORY.md`, and the example in `.claude/agents/vendor-sync-reapply.md` (#587's body). One pull request after #587 saves a review.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
@@ -41,11 +42,11 @@ Last state-back: 2026-12-28, 19:50 UTC, during work.
    - **the next ticket on the guard hook,** after PR #529: three parts, as the advisory's last paragraph says;
    - one point for Ben alone, in the planner's local memory: by button, in a calm moment; PR #529's merge settles half of it;
    - at the end: one line without a finding on #482, and the local memory notes on the review go.
-5. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282). It needs PR #591 merged first (F3 of PR #582's review). Then, in a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
+5. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
 6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, once he has opened the desktop app again: the pane of the chat that sends must show `owner-queue 0.24.1`, and at least one other chat is open. **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`.
 7. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager; nothing is posted yet. When the figures are there: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
-8. **Cards:** at work are #295 (PR #529) and #585 (PR #593). In Ready: nothing. Behind them: #587, #588. #176's audit is blocked by #585.
+8. **Cards:** at work is #295 (PR #529). In Ready: #587. Behind it: #588. #176's audit was blocked by #585 alone: its text is read again before it moves.
 9. **#430** (with Ben), **#515** (the restore guide), **#456** and **#323:** nothing before the count of 2027-01-04.
 
 **Later, each with its trigger**
@@ -57,8 +58,8 @@ Last state-back: 2026-12-28, 19:50 UTC, during work.
 
 ### Waiting
 
-- **On Ben:** the merge word for PR #593, in the docs manager's chat; his word on the follow-ups of item 2. The queue was empty at 19:44 UTC. Coming: the merge word for PR #529, after the last round; the uploaded copies in his account, after PR #593; the live try of item 6, after an opening of the app. Later: the point of item 4 and the Action of item 5.
-- **On the general manager:** the last round of PR #529. **On the docs manager:** the merge of PR #593. **On the owner-queue manager:** nothing; it waits for the live try.
+- **On Ben,** in his queue: 'Remove the ten empty skill links on this machine' (the docs manager's entry); 'Remove two old skill copies from the Claude account' and 'Restart the Tools planner: two lines in its chat' (both sent to the general manager with `Session:` 04bf0431-fdec-4445-b4dd-8b7927801ea8). Coming: the merge word for PR #529, after the last round; the live try of item 6, after an opening of the app. Later: the point of item 4 and the Action of item 5.
+- **On the general manager:** the last round of PR #529, whose builder has posted its plan (issues/295 issuecomment-8162284269). **On the docs manager:** the dispatch of #587. **On the owner-queue manager:** nothing; it waits for the live try.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on #586.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
@@ -95,6 +96,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, Ben by button here: "Go on with all three" for the stopped follow-ups (issues/587 issuecomment-8163267976), and "The two that left" for the copies in his account (issues/176 issuecomment-8163268583).
 - 2026-12-28, Ben by button here: "Fix it once more" for PR #529, the last round (pull/529 issuecomment-8162182405).
 - 2026-12-28, the planner: reading the old cut beside the new one is sound on two conditions, tried on a scratch copy (pull/529 issuecomment-8161575256).
 - 2026-12-28, the planner: #584's brief names three more files, for the version alone (issues/584 issuecomment-8160117470).
