@@ -13,15 +13,12 @@ Some skills are authored here; others are vendored from upstream projects and cr
 ├── manifest.json                               # top-level inventory: skills / plugins / hooks membership + stage/domain tags
 ├── CATALOG.md                                  # GENERATED one-page recap of everything here — rebuild via tools/build_catalog.py
 ├── vendor-skills.json                          # manifest: pins each vendored skill's upstream commit + forks
-├── vendor-cache/                               # pristine, never-loaded mirrors of forked skills (diff target)
-│   └── code-review/                            # upstream mirror of engineering/code-review
 ├── tools/
 │   ├── update_vendor_skills.py                 # checks upstream for updates + local drift, --apply re-vendors & re-pins
 │   └── build_catalog.py                        # regenerates CATALOG.md + drift-checks manifest vs skills/ and tags
 ├── skills/                                     # every folder here gets symlinked/loaded as one library
 │   ├── ponytail/                                # YAGNI/minimal-diff discipline for code generation
 │   ├── read-the-damn-docs/                      # web-search official docs before coding against external APIs
-│   ├── stay-within-limits/                      # pace long/parallel work inside 5-hour and weekly usage limits
 │   ├── frontend-design/                        # production-grade frontend UI (+ LICENSE.txt)
 │   ├── journey/                                # design a user-facing flow end to end (ghaida/intent)
 │   ├── fortify/                                # the states outside the happy path (ghaida/intent)
@@ -39,8 +36,6 @@ Some skills are authored here; others are vendored from upstream projects and cr
 │   ├── setup-matt-pocock-skills/               # bootstrap: issue tracker, triage labels, doc layout
 │   ├── subagent-audit/                         # structural audit: where a repo should delegate to subagents (vs hooks/skills)
 │   ├── tdd/                                    # red-green-refactor discipline, seam-based testing
-│   ├── to-tickets/                             # break a spec into tracer-bullet tickets with blocking edges
-│   ├── two-axis-code-review/                   # FORK of code-review: Standards+Spec review (see below)
 │   ├── wayfinder/                              # chart huge, foggy efforts as a shared ticket map
 │   ├── writing-for-agents/                     # reference for writing documents agents read
 │   ├── microsoft-docs/                         # query official Microsoft Learn docs (MCP + CLI fallback)
@@ -62,7 +57,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 
 ### Forked skills
 
-A **fork** happens when we need a skill to diverge from its upstream vendor copy — usually a rename to avoid a naming collision — while still being able to diff against upstream later. The pattern: keep a pristine, untouched mirror in `vendor-cache/<name>/` (git-tracked, pinned in `vendor-skills.json` like any normal vendor, but **never symlinked** since `skills/` is loaded wholesale), and put the actual usable, edited version in `skills/<fork-name>/`. `vendor-skills.json`'s `forks[]` array links the two. First (and so far only) case: `two-axis-code-review`, forked from `mattpocock/skills`' `engineering/code-review` and renamed; the reason is in [ADR-0001](docs/adr/0001-vendor-cache-fork-pattern.md).
+A **fork** happens when we need a skill to diverge from its upstream vendor copy — usually a rename to avoid a naming collision — while still being able to diff against upstream later. The pattern: keep a pristine, untouched mirror in `vendor-cache/<name>/` (git-tracked, pinned in `vendor-skills.json` like any normal vendor, but **never symlinked** since `skills/` is loaded wholesale), and put the actual usable, edited version in `skills/<fork-name>/`. `vendor-skills.json`'s `forks[]` array links the two. No skill is forked today (`forks[]` is empty, and there is no `vendor-cache/` folder); the one earlier case was removed on 2026-12-28. The form and its reason are in [ADR-0001](docs/adr/0001-vendor-cache-fork-pattern.md).
 
 ---
 
@@ -157,7 +152,6 @@ the personal `~/.claude/skills/`.
 | Skill | Description | Source |
 |-------|-------------|--------|
 | **read-the-damn-docs** | Before coding against a third-party API, SDK, framework or CLI: find and read the current official docs, then name the sources used. | [BuilderIO/skills](https://github.com/BuilderIO/skills) |
-| **stay-within-limits** | Runs long or parallel work in waves, checks 5-hour and weekly usage between waves, pauses near the cap. Local edit: `ccusage` pinned to a fixed version. | [BuilderIO/skills](https://github.com/BuilderIO/skills) |
 
 **Idea → ship engineering flow:**
 
@@ -167,9 +161,7 @@ the personal `~/.claude/skills/`.
 | **grill-me** | Same relentless interview, but stateless — for when you have no codebase. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **grilling** | Interview discipline in rounds: each round asks every open question whose prerequisites are settled, together; withhold execution until shared understanding is reached. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **domain-modeling** | Active discipline for building/sharpening a project's domain model: challenge terminology, stress-test with scenarios, maintain `GLOSSARY.md` and ADRs inline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **to-tickets** | Break a spec/plan into tracer-bullet tickets, each declaring its blocking edges. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **tdd** | Red-green-refactor discipline: what a good test is, seams, anti-patterns. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| **two-axis-code-review** *(forked)* | Standards + Spec review of a diff against a fixed point, in parallel sub-agents. Forked from upstream `code-review` and renamed. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **diagnosing-bugs** | Diagnosis loop for hard bugs/perf regressions — tight feedback loop, then fix with a regression test. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **wayfinder** | Chart a huge, foggy effort as a shared map of investigation tickets, resolved one at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | **improve-codebase-architecture** | Scan for deepening opportunities, present as a visual HTML report, grill through the chosen one. | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -222,7 +214,6 @@ knows what to reach for without re-deriving it.
 |-------|-------------------|
 | **grill-with-docs** / **grill-me** | Stress-test a plan by interview (with codebase / without) |
 | **grilling** | The interview discipline itself (used by `grill-with-docs`) |
-| **to-tickets** | Break a spec into tracer-bullet tickets |
 | **wayfinder** | The effort is huge and foggy — chart it as investigation tickets |
 | **prototype** | Need throwaway code to answer one design question |
 | **improve-codebase-architecture** | Scan for deepening opportunities before committing to a design |
@@ -243,7 +234,6 @@ knows what to reach for without re-deriving it.
 |-------|-------------------|
 | **tdd** | Writing tests — red-green-refactor, seam discipline |
 | **diagnosing-bugs** | Something's broken/throwing/slow and the cause isn't obvious |
-| **two-axis-code-review** | Closing out a ticket-tracked change — Standards + Spec review |
 | **ponytail** | Every code-writing turn — YAGNI ladder, auto-active by design |
 
 **Domain: Power BI / Microsoft Fabric** — the model layer and research
@@ -284,16 +274,13 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | prototype | `mattpocock/skills` | `skills/engineering/prototype/` |
 | setup-matt-pocock-skills | `mattpocock/skills` | `skills/engineering/setup-matt-pocock-skills/` |
 | tdd | `mattpocock/skills` | `skills/engineering/tdd/` |
-| to-tickets | `mattpocock/skills` | `skills/engineering/to-tickets/` |
 | wayfinder | `mattpocock/skills` | `skills/engineering/wayfinder/` |
 | writing-for-agents | `mattpocock/skills` | `skills/productivity/writing-for-agents/` |
-| code-review *(pristine mirror — see `forks[]`)* | `mattpocock/skills` | `skills/engineering/code-review/` → `vendor-cache/code-review/` |
 | microsoft-docs | `microsoft/skills` | `.github/skills/microsoft-docs/` |
 | semantic-model-authoring | `microsoft/skills-for-fabric` | `plugins/powerbi-authoring/skills/semantic-model-authoring/` |
 | powerbi-authoring-common *(→ `skills/_powerbi-authoring-common/`)* | `microsoft/skills-for-fabric` | `plugins/powerbi-authoring/common/` |
 | ponytail | `DietrichGebert/ponytail` | `.openclaw/skills/ponytail/` |
 | read-the-damn-docs | `BuilderIO/skills` | `skills/read-the-damn-docs/` |
-| stay-within-limits | `BuilderIO/skills` | `skills/stay-within-limits/` |
 | journey | `ghaida/intent` (CC0 1.0) | `skills/journey/` |
 | fortify | `ghaida/intent` (CC0 1.0) | `skills/fortify/` |
 | evaluate | `ghaida/intent` (CC0 1.0) | `skills/evaluate/` |

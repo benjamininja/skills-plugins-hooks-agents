@@ -2,7 +2,7 @@
   "_comment": "Membership manifest: what's in this repo, by category. Provenance (upstream repo/commit) lives in vendor-skills.json; descriptions live in each skill's SKILL.md frontmatter. Tags use the routing-map taxonomy below and are the ONLY catalog data authored in this file — everything else in CATALOG.md is derived by tools/build_catalog.py.",
   "_tag_taxonomy": {
     "stage": ["plan", "crystallize", "execute", "cross-cutting"],
-    "domain": ["engineering-flow", "powerbi-fabric", "dynasty", "frontend", "comms", "reference", "meta"]
+    "domain": ["engineering-flow", "powerbi-fabric", "frontend", "comms", "meta"]
   },
   "skills": [
     { "name": "articulate", "tags": ["cross-cutting", "comms"] },
@@ -24,12 +24,9 @@
     { "name": "read-the-damn-docs", "tags": ["cross-cutting", "engineering-flow"] },
     { "name": "semantic-model-authoring", "tags": ["execute", "powerbi-fabric"] },
     { "name": "setup-matt-pocock-skills", "tags": ["plan", "meta"] },
-    { "name": "stay-within-limits", "tags": ["plan", "engineering-flow"] },
     { "name": "subagent-audit", "tags": ["plan", "meta"] },
     { "name": "tdd", "tags": ["execute", "engineering-flow"] },
-    { "name": "to-tickets", "tags": ["plan", "engineering-flow"] },
     { "name": "tools-code-review", "tags": ["execute", "engineering-flow"] },
-    { "name": "two-axis-code-review", "tags": ["execute", "engineering-flow"] },
     { "name": "wayfinder", "tags": ["plan", "engineering-flow"] },
     { "name": "writing-for-agents", "tags": ["crystallize", "meta"] }
   ],
