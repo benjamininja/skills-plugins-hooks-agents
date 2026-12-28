@@ -34,12 +34,16 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 19:15 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
-**tools-owner-queue-manager**. Not prepared. No builder is at work. Compacts since the last
-clear: 0.
+2026-12-28, 20:35 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
+**tools-owner-queue-manager**. **Prepared,** at the mod's ask (idle 45 minutes). No builder is at
+work, no background command, no subagent. Compacts since the last clear: 0. **It has no work until
+the live try,** so it needs no reset before that try asks for a fix or passes.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
-Both checkouts stand at `9ddcadc`, `main`'s newest commit; its run had not ended at this save.
+`main` is green at `4eebfce`. #584's merge, `9ddcadc`, was green too and both checkouts were pulled to
+it; the pull to `4eebfce` is the general manager's.
+Worktrees: merged and still there 0, open PR 1, locked 1, refused for another reason 4; none is this
+lane's but its state worktree. Loose branches: 0.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -59,7 +63,8 @@ The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417)
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the planner: the live try (Next, 1).
+- On the planner: the live try (Next, 1). It was itself prepared at 20:26 UTC and waits for Ben's two
+  lines (its entry in the queue), so the prepared line of this save stands on #407.
 - Running chats keep the mod they loaded, 0.24.0 or older, until the desktop app is opened again.
 - No merge here before `main` is green on its newest commit.
 
