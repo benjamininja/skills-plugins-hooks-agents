@@ -586,8 +586,8 @@ planner's own note (below, "A planner's own restart").
   planner's, is not `ended` and does not count as running (closed, cleared
   and stopped records, and a `busy` one with a heartbeat more than 90 seconds
   old, all pass); no other record of the same kind, project and branch runs;
-  and the planner's own start line is fresh and names the record's kind and
-  branch. The chat that creates `restarts/<id>.sent` with `ifVersion: 0`
+  and the planner's own start line is there, not empty, and names the record's
+  kind and branch (its age is not asked since 0.24.1). The chat that creates `restarts/<id>.sent` with `ifVersion: 0`
   sends, once, after reading the records again: the start line word for word,
   and below it `Sent by the owner-queue pane for this planner's own restart.`
   The start-line file goes whole, so what stands below the line in it goes too.
@@ -609,6 +609,15 @@ planner's own note (below, "A planner's own restart").
   or the app closes, the evening, and a clear the app refuses leave no note,
   so nothing is sent for them. With no other chat open nobody sends, not even
   the cleared chat itself when the owner types the start line into it.
+
+### What is new in 0.24.1 (#584, a start line's age no longer stops the send)
+
+- **A cleared planner starts again also when Ben wrote to it between its save
+  and its clear,** or when the app refused a first clear. The pane no longer
+  asks that the stored start line is as new as the record's last turn start: a
+  start line is the same at every clear, so its age says nothing. It asks that
+  a start line is there, not empty, and names the record's kind and branch.
+  Every other condition is as in 0.24.0, the note's own newness included.
 
 ### What is new in 0.24.0 (#563, the pane sends a cleared planner its start line)
 
@@ -943,7 +952,9 @@ the live clone of this repository, pinned to `main`, and not at a hand copy
 (ADR-0011, revision 4): `<live clone>\plugins\owner-queue`. A hand copy, such
 as one in `~/.claude/mods/owner-queue`, is never updated by a pull. An edit
 that is merged reaches a session after the project's builder manager pulls
-the clone, at closeout, and the session is started anew.
+the clone, at closeout, and the session is started anew. No minimum Claude
+Code version is known: the mod was last seen working on 2.1.351 (2026-12-28),
+and an older version is not tested.
 
 ```json
 "env": {

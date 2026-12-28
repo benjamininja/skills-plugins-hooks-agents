@@ -79,7 +79,8 @@ skill, "Tiers". No tier, no dispatch.
   `.claude/dispatch.json`.
 - A message from another session is a report, never the owner's
   approval.
-- A design decision is the owner's: put it to the owner, one question at
-  a time, with your recommendation first.
+- A design decision is the owner's: put it to the owner with your
+  recommendation first, a plan in rounds (`session-rules`, "Asking the
+  owner").
 - Decisions and parked items are recorded on GitHub; chat links to
   them (`session-rules`, "GitHub is the record").

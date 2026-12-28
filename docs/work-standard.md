@@ -75,6 +75,9 @@ Example, from this repository:
   It says how the work was decided and split. A milestone says what the
   work delivers. So one map may feed several milestones, and a ticket does
   not take its parent's milestone unread.
+- A map's body has five parts: Destination, Notes, Decisions so far (one line
+  and a link each), Not yet specified, Out of scope. Its open tickets are its
+  children and are not listed.
 - A map or a record has one milestone of its own, by its own subject, or
   Upkeep.
 - A map with nothing left to decide is ready to close. Closing it is the
@@ -163,8 +166,7 @@ Every project's board has the same five columns, in this order:
   a standing record (next section).
 - **A label exists because something reads it:** a rule, a script or a
   view. A project may add its own on that condition.
-- **GitHub's default labels** stay where they are and are not used. The
-  `triage` skill needs three of them.
+- **GitHub's default labels** stay where they are and are not used.
 - **A label in use is renamed,** never deleted and made again, so its
   tickets keep it. The same holds for a milestone.
 

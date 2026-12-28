@@ -63,6 +63,10 @@ All of these hold, or there is no dispatch:
   the lane and the builder's name (`session-rules`,
   `references/lanes.md`). In every project with a board it moves the card to
   In Progress then, but leaves one that stands in In Review;
+- the plan's weekly usage has been read (the app's `get_usage` tool), where
+  the session has that tool and it answers; without it the dispatch goes on.
+  When it is high, the manager tells the owner the figure, and the owner
+  decides. No fixed share stops a dispatch;
 - the brief is written to a file and holds no double quote;
 - a brief whose work changes the project's list of packages says
   `venv: full` (`session-rules`, `references/ticket.md`). One that says anything
@@ -131,7 +135,7 @@ green is not merged. A builder's PR for a dispatched ticket needs no
 further word from the owner, except where `session-rules` keeps the
 owner's word (its `references/merge.md`, "Merging on Green": a gate change, a path no required
 check covers, the parking list, a migration or published data); any
-other PR (the manager's
+other PR of this repository (the manager's
 own, the planner's) is merged only after the owner has approved that PR.
 `references/manager.md` has those merges and the planner's read.
 

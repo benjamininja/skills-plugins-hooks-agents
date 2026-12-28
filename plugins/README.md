@@ -26,8 +26,7 @@ with shared reference docs in `skills/_powerbi-authoring-common/`
 a skill (no `SKILL.md`, never loaded/linked on its own), nested inside
 `skills/` rather than at repo root so relative links from
 `semantic-model-authoring` stay short — because Power BI/semantic
-models is a real, active workload (see `fantasy-football-python`'s Power BI
-semantic model work). Its own manifest isn't duplicated here; the skill and
+models is a real, active workload. Its own manifest isn't duplicated here; the skill and
 the shared docs it keeps are in `vendor-skills.json`.
 
 Skipped from the vendor: upstream's `check-updates` skill (a self-update

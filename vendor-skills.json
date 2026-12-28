@@ -18,15 +18,6 @@
       ]
     },
     {
-      "name": "azure-resource-manager-playwright-dotnet",
-      "repo": "microsoft/skills",
-      "branch": "main",
-      "pinned_ref": "073741f",
-      "pinned_commit": "073741f2fc5628b22e8a5f8b56fb3878c418ecb6",
-      "source_path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-playwright-dotnet",
-      "local_path": "skills/azure-resource-manager-playwright-dotnet"
-    },
-    {
       "name": "grill-me",
       "repo": "mattpocock/skills",
       "branch": "main",
@@ -84,31 +75,6 @@
       ]
     },
     {
-      "name": "handoff",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "4536c43",
-      "pinned_commit": "4536c43243015826ff5a107fa6379f3f2419ae6c",
-      "source_path": "skills/productivity/handoff",
-      "local_path": "skills/handoff"
-    },
-    {
-      "name": "ask-matt",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "e8b5b03",
-      "pinned_commit": "e8b5b03b815e17fd51f0f57119fecc01928f5c22",
-      "source_path": "skills/engineering/ask-matt",
-      "local_path": "skills/ask-matt",
-      "known_local_edits": [
-        {
-          "file": "SKILL.md",
-          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution; pointers to skills that are not in this catalog are taken out (#53), and stay out where an update put them back: implement-spec, pr, retro, research, to-questionnaire, wizard, wait-what (#547); disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
-          "local_sha": "477df8fc34dd8e9bda48a620548ef00e8c739686"
-        }
-      ]
-    },
-    {
       "name": "codebase-design",
       "repo": "mattpocock/skills",
       "branch": "main",
@@ -125,22 +91,6 @@
       "pinned_commit": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
       "source_path": "skills/engineering/diagnosing-bugs",
       "local_path": "skills/diagnosing-bugs"
-    },
-    {
-      "name": "implement",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "830563b",
-      "pinned_commit": "830563b137a12139f022e76a3cdea95617620e44",
-      "source_path": "skills/engineering/implement",
-      "local_path": "skills/implement",
-      "known_local_edits": [
-        {
-          "file": "SKILL.md",
-          "reason": "/code-review -> /two-axis-code-review (fork rename)",
-          "local_sha": "f269ecd7ad1cfb9c09fa04670f9c0b491b1e6828"
-        }
-      ]
     },
     {
       "name": "improve-codebase-architecture",
@@ -186,15 +136,6 @@
       ]
     },
     {
-      "name": "to-spec",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "5c89081",
-      "pinned_commit": "5c89081d4bbeb3d039a42093653f90bb698d780e",
-      "source_path": "skills/engineering/to-spec",
-      "local_path": "skills/to-spec"
-    },
-    {
       "name": "to-tickets",
       "repo": "mattpocock/skills",
       "branch": "main",
@@ -202,15 +143,6 @@
       "pinned_commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "source_path": "skills/engineering/to-tickets",
       "local_path": "skills/to-tickets"
-    },
-    {
-      "name": "triage",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "d80fa0f",
-      "pinned_commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
-      "source_path": "skills/engineering/triage",
-      "local_path": "skills/triage"
     },
     {
       "name": "wayfinder",
@@ -225,22 +157,6 @@
           "file": "SKILL.md",
           "reason": "research -> deep-research: the Research ticket entry and the step 'Fire the research subagents' call the skill deep-research, which this catalog names, not 'research'; and the research subagent posts its findings as a comment on the research ticket, with no research/<name> branch, no push and no pull request, since a push needs the owner's go here (#57)",
           "local_sha": "74379061ab32d5bcd3f81af854254c46c97fcebc"
-        }
-      ]
-    },
-    {
-      "name": "teach",
-      "repo": "mattpocock/skills",
-      "branch": "main",
-      "pinned_ref": "6227b3e",
-      "pinned_commit": "6227b3e6ec195c38463dce2f11b1ad15a4c7d383",
-      "source_path": "skills/productivity/teach",
-      "local_path": "skills/teach",
-      "known_local_edits": [
-        {
-          "file": "SKILL.md",
-          "reason": "disable-model-invocation removed: promoted to model-invocable per ADR-0006 (low-blast-radius tier of domain/planning routing).",
-          "local_sha": "c8fab0665498a8d1ccd5593ab77e895b75682021"
         }
       ]
     },
@@ -306,15 +222,6 @@
       "pinned_commit": "2a1fe842d078cf66ec7f3e6096a8ca4279c2cad7",
       "source_path": ".openclaw/skills/ponytail",
       "local_path": "skills/ponytail"
-    },
-    {
-      "name": "ponytail-debt",
-      "repo": "DietrichGebert/ponytail",
-      "branch": "main",
-      "pinned_ref": "84740e3",
-      "pinned_commit": "84740e3d344b69b4a133201fa519eb37a62a2b2a",
-      "source_path": ".openclaw/skills/ponytail-debt",
-      "local_path": "skills/ponytail-debt"
     },
     {
       "name": "read-the-damn-docs",

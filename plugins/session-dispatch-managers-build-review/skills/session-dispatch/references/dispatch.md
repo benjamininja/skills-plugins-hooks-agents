@@ -151,7 +151,8 @@ pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
 project whose `dispatch.json` has `builderToken`, with the same `-Ticket` (or
 `-NoTicket '<reason>'` for a job in no plan), which `-Apply` needs there: the
 worktree keeps its branch, its files and the environment of the first
-run. The brief says to go on from the ticket's last state-back.
+run. The brief says to go on from the ticket's last state-back, and links
+the decisions that count (`session-rules`, `references/ticket.md`).
 If a resume starts a copy anyway, stop that copy at once with
 `claude stop <its short id>`, check that it is gone, and record it on
 the ticket. The copy and the builder can share a name, so tell them

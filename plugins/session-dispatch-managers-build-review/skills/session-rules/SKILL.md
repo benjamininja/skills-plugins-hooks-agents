@@ -129,7 +129,8 @@ seen live. The rest of what a brief names is in `references/ticket.md`.
   planner's or a manager's own PR covers its worktree and branch, removed
   by the closeout script's checks (never a `state/` branch or its
   worktree). The one exception: a session the owner tells directly to
-  merge a named PR or delete a named branch or worktree does that item.
+  merge a named PR (never one from outside the repository) or delete a
+  named branch or worktree does that item.
   The one delete that names no ticket is the branch sweep of
   `closeout.py --branches`: merged branches of the owner's own pull
   requests and the builders' App's, never another developer's.
@@ -271,8 +272,6 @@ the word, a planner's own restart and the fallback are in
 record, state-back, flush memory, hand over. A session that has not read
 that file since its last clear or compact reads it before the first of
 these steps, whoever asked for the save, and follows it.
-It also holds "A state file holds", "The start line is a committed
-constant" and "Budgets and the self-heal".
 
 **Kept current between preps.** When a turn adds or finishes an item of
 the state file's Next list, the session pushes the state file to its state
@@ -321,7 +320,9 @@ gh api "repos/{owner}/{repo}/issues/comments/<id>" --jq '{at: .html_url, by: .us
 None prints another login's text: `others` and "not read" show it is there.
 Where `dispatch.json` has `builderToken`, the App's names ("How to check",
 below) stand beside the owner's. For a PR: `gh pr view`, with
-`comments,reviews` and `(.comments + .reviews)[]` for `.comments[]`.
+`comments,reviews`, and for `.comments[]`
+`(.comments + .reviews | sort_by(.createdAt // .submittedAt))[]`. A review
+prints no link, and in the third no time. The second and fourth miss it.
 
 **After a compact, not a clear,** the session reads its state file's
 Current block before it acts, then the paragraph of this name in
@@ -360,9 +361,7 @@ that queue's manager writes it; a builder and the planner send it a ready
 entry. A role that belongs to no project may keep a queue of its own where
 its role file says so, under the limits written there. A queue entry links
 to the GitHub record of what it parks, by the ticket's full link. A queue
-file is never committed. Read `references/parking.md` for the five steps,
-the entry format and relayed answers. Always parked, never decided by an
-agent:
+file is never committed. Always parked, never decided by an agent:
 
 - a new design decision inside a ticket (worth an ADR, or with two
   defensible answers);
@@ -384,6 +383,8 @@ agent:
   reply is the failure mode.
 - **Each option is a real alternative** with its trade-off, never a
   single option.
+- **A plan is grilled in rounds:** up to four questions in one pop-up. One
+  that depends on an open answer waits for the next round.
 - **Context sits above the question**, in this order: a short summary,
   the pros, the cons, then the recommendation. The pop-up may be all the
   owner sees, so put it in the message right above the call, per option
@@ -412,9 +413,6 @@ The rest is in `references/merge.md`, read before the step: "Four merge
 points", "Merging on Green", "The owner's word stays for" (the list of PRs
 that keep it) and "CI as a gate" (five lines). A planner's or a manager's
 own PR always keeps the owner's word.
-
-**The code review** is in `references/code-review.md`: which PRs, one
-pass or two, the packet, the one round and the record.
 
 ## Messages between sessions
 
