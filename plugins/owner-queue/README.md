@@ -108,8 +108,8 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   and in that box Enter stages the typed text as the answer, not as a comment
   (the line under the box says which), while the entry has no `Answer:` line;
   once another pane has answered it, Enter stages a comment again, and the
-  line under the box says that. A box opened by `Post comment` or
-  `Write in editor` works as before: Enter stages a comment, which leaves the
+  line under the box says that. A box opened by `Post comment`
+  works as before: Enter stages a comment, which leaves the
   entry open. While a draft file is open no input field is drawn, so the send
   buttons are used there. The raw Options text stays drawn, and the note of a malformed
   line ends with "Or press Type an answer: what you type is written as the
@@ -118,7 +118,9 @@ it is answered or marked done, as a press on its title would close it (0.11.1).
   with no control.
 - An answer, a comment and Bring to chat have a `Time:` line, the moment the
   owner pressed or typed. A message with an old time is a repeat. A done mark
-  has its time inside the sentence. A prep request and the start line sent for
+  carried to another session has its time inside the sentence; in the chat of
+  the session where the owner pressed Submit, the time stands in the first line
+  of the message. A prep request and the start line sent for
   a planner have no `Time:` line.
 - An answered decision moves to "Answered, waiting for pickup", where
   `Change answer` opens it again.
@@ -977,7 +979,7 @@ The pane reads its own project's queue and, beside it, every queue the owner
 lists in the plugin's `queues` setting. A session in a project with no queue
 of its own shows the listed queues, is told its id, and receives an answer
 to an entry that names it. (This repository has a queue of its own,
-ADR-0016.) The mod stays hidden only when none of the files exists.
+ADR-0016.) With none of the files there, the band and the id line are hidden, and `/owner` still opens the pane.
 
 - **The setting.** It is the plugin's `userConfig` field `queues`: a list of
   items, each a path to one `NEEDS-OWNER.md` or `name = path` (below), with
