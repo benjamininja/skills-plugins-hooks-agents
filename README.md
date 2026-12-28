@@ -287,6 +287,8 @@ Vendored skills are static copies of a single skill folder from each upstream re
 | articulate | `ghaida/intent` (CC0 1.0) | `skills/articulate/` |
 | investigate | `ghaida/intent` (CC0 1.0) | `skills/investigate/` |
 
+The copyright and permission notices of the MIT-licensed sources are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 The manifest-only entry (`fabric-skills`) lives under a separate `plugin_manifests_only[]` array in `vendor-skills.json` — see `plugins/README.md`.
 
 ### Related (not a skill)
@@ -316,7 +318,7 @@ The work written in this repository is under the MIT license: see [LICENSE](LICE
 
 > Authenticated GitHub requests (5,000/hr vs 60/hr) are picked up automatically from `GITHUB_TOKEN` or a logged-in `gh` CLI.
 
-To add a new vendored skill, copy its folder into `skills/` and add a matching entry to `vendor-skills.json`.
+To add a new vendored skill, copy its folder into `skills/` and add a matching entry to `vendor-skills.json`. A skill from a new source also gets that source's license notice in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 
