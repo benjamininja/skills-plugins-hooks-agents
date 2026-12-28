@@ -32,36 +32,32 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 12:45 UTC, by session d0c93d9b-f00f-40fd-964c-a4e09244f10f, the lane's fifteenth start, made by a reset
-of the Tools planner. **Prepared, at the 300K alarm.** Compacts since the last clear: 0.
+2026-12-28, 12:45 UTC, by session 4f0d0c4f-2ce0-43d2-891e-444ccc8b104c, the lane's sixteenth start, made by a reset
+of the Tools planner. **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-This block: 152 lines, about 11144 bytes. The read list was not measured again.
-`main`, the main checkout and the live clone stand at `3946381` (PR #582); `main`'s tests there ended green. That pull
-changed `session-rules` (0.9.45), the role file and `PROJECT-RULES.md`: the next start reads them new.
-**The plan's weekly usage stood at 94% at 12:34 UTC on 2026-12-28;** it starts again at 15:00 UTC. Look at it with
+`main` stands at `e360aa4` (PR #583); the main checkout and the live clone stood at `3946381` until the pull that
+the general manager was asked for at 12:43 UTC.
+**The plan's weekly usage stood at 94% at 12:37 UTC on 2026-12-28;** it starts again at 15:00 UTC. Look at it with
 `get_usage` before a reviewer or a builder is started.
 No subagent or background run is left.
 
 ### Next
 
-1. **PR #583 (#57) waits for its review and re-proof**, head `eed0da3`, green by the builder's own check
-   (issues/57 issuecomment-8150356279). Tier low, 13 lines: one review pass at `low`. At the re-proof also the vendor
-   check with no argument on a copy of the head's tree: one known edit for `wayfinder`, no new drift; three
-   `UPDATE available` are expected (`grilling`, `implement`, `improve-codebase-architecture`, newer than Ben's run).
-   Then Ben's word by button (`skills/` and `vendor-skills.json` change), the merge, the pull by the general manager,
-   the closeout, and the trial's line below.
-2. **Which skills fit** (Ben, typed here 2026-12-28; his words: issues/176 issuecomment-8150108380). The proposal for
-   all 37 stands on #176 (issuecomment-8150383431): 17 kept with a place in the flow, 7 kept as they are, 3 give one
-   idea and leave, 10 leave. **He has not seen it: put it to him by button first thing**, in practical words. Three
-   choices: which leave; which get their place first (this manager would start with `tdd`, `wayfinder`'s map form and
-   the design pass on pages); one question at a time or rounds when he is grilled. Settled by him: `grill-me`,
-   `grill-with-docs`, `grilling`, `wayfinder`, `microsoft-docs` and `ponytail` stay, and nothing leaves that we only
-   drifted from. After his answer: drafts for the planner, one ticket for the removals and one for the rule text;
-   the line in dynasty's `CLAUDE.md` goes to the dynasty planner.
+1. **Close out `t57-wayfinder-research`** once `main`'s tests at `e360aa4` are green and the general manager reports both
+   heads: `claude stop 34e1d3a6`, the closeout's dry run, the same line with `--apply`, `claude rm`.
+2. **The skills Ben chose** (issues/176 issuecomment-8150594389: all 13 leave, `tdd` with the map form and the design
+   check get their place first, rounds of up to four questions). Three drafts wait for the planner on #176, which
+   carries `waits:planner`: the ten that leave now (issuecomment-8150646614), the rule text
+   (issuecomment-8150647167), the last three (issuecomment-8150647649).
+   - When the first one is filed: one message to the dynasty planner, with its `CLAUDE.md:115-121`,
+     `discord_bot/README.md:126` and `discord_bot/rankings.py:3`.
+   - When it has merged: Ben's Action for the ten empty links, and the question about the older copies in his
+     Claude account (`fantasy-football-python`, `caveman`, `grill-me`, `grill-with-docs`, `ponytail`).
 3. **#581** (medium, the setup page for another owner): its blocker #233 is merged and both checkouts are pulled. Its
-   card stood in Backlog at 12:20 UTC: the planner moves it to Ready. It needs Ben's go: look for it on the ticket.
-   It touches no vendor file, so it may run beside another ticket.
+   card stood in Backlog at 12:20 UTC: the planner moves it to Ready. It needs Ben's go: asked at the end of the turn
+   of 12:45 UTC, look for his answer here and on the ticket. Not before 15:00 UTC, when the week's usage starts again.
+   It and the ten's ticket both change `README.md`: one after the other.
    **Then #176**, the audit, over the skills that stay.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
@@ -73,18 +69,19 @@ No subagent or background run is left.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-28, 11:45 UTC: no mark.
+     2026-12-28, 12:37 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: no queue entry. Two questions wait for the next start: Next, items 1 and 2.
+- On Ben: his go for #581. No queue entry.
+- On the planner: the three drafts on #176.
 
 ### In flight
 
-- `t57-wayfinder-research`, session 34e1d3a6-a151-4a61-9707-ea859a9b2d5d, ticket #57, low, branch
-  `worktree-t57-wayfinder-research`, PR #583 at `eed0da3`. Idle, its work is done; it waits for the review.
+- `t57-wayfinder-research`, session 34e1d3a6-a151-4a61-9707-ea859a9b2d5d, ticket #57, branch
+  `worktree-t57-wayfinder-research`. PR #583 is merged; it waits for its closeout (Next, item 1).
 - `t547-skill-updates` is closed out: worktree, branch and sessions are gone.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
@@ -95,7 +92,7 @@ No subagent or background run is left.
   (pull/569 issuecomment-8126066486). The tier held. PR #569 merged on Green as `36ef831`.
 - #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
 - #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
-- #57, 2026-12-28: PR #583 is open; the verdict comes after its review.
+- #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding.
 
 ### Peers
 
@@ -114,8 +111,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43.
-- At #57's re-proof: did the security-review agent read the diff? The builder says so; read its own record and post it
-  on #574. It is the second of three; the first is recorded (issues/574 issuecomment-8149516189).
+- At the next builder's re-proof: did the security-review agent read the diff? Read its own record and post it on #574.
+  It is the last of three; two are recorded (issues/574 issuecomment-8150497547).
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
@@ -179,6 +176,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-28, Ben by button here, in his own words: the recommendation for PR #580 at `03f5c6e` accepted, so merged as
   `16cddcc`; the safety audit's table is answered with no flag change (issues/547 issuecomment-8149884223).
   The three updates newer than his run wait for the next round on #43.
+- 2026-12-28, Ben by button here: "Merge" for PR #583 at `eed0da3` (pull/583 issuecomment-8150593827), and on the
+  skills "All 13", "Those three" and "Rounds of up to 4" (issues/176 issuecomment-8150594389).
 
 ## Reference
 
@@ -216,3 +215,4 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - An idle builder still holds its worktree's lock: `claude stop <short id>` first, then the closeout's dry run.
 - A builder's security-review agent gets its diff only by the prompt that `references/builder.md` gives since
   PR #578; a brief need not repeat it.
+- `deep-research` is no skill of this repository: it comes with the Claude desktop app (pull/583 issuecomment-8150496333).
