@@ -32,8 +32,8 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 22:30 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
-Tools planner. **Prepared, at the end of the day.** Compacts since the last clear: 0.
+2026-12-28, 22:41 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+Tools planner. **Prepared, at the end of the day, at about 305K tokens.** Compacts since the last clear: 0.
 **No work is left for the morning:** no builder, no open PR and no ready ticket in this lane. This session stays
 closed until there is some. One read is due, the weekly update check (Reads and checks due): no reason to start it alone.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
@@ -44,17 +44,17 @@ other projects' session ids under Peers.
 The plan's weekly usage stood at 12% on 2026-12-28, 22:20 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
-This block: 157 lines, 11411 bytes.
+This block: 157 lines, 11460 bytes.
 
 ### Next
 
-1. **The planner's start line, only when the planner asks:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
-   since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
-   then, if the planner asks for its line, the lines go to the queue as an Action.
+1. **The planner's start line, only when the planner asks:** still on hold (#562, PR #564): Ben types a planner's two
+   lines. The hold ends with the planner's own text PR, after a live try on #426. Until then the lines go to the queue
+   as an Action.
 2. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
-     the planner's.
+   - **The seven milestone texts were read on 2026-12-28** (issues/545 issuecomment-8166676039). "Skills catalog current
+     and safe" has reached its "Done when": closing it, with #43 to Upkeep, is the planner's to decide.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
@@ -107,9 +107,9 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
-  waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43. It had not started
-  at 22:20 UTC; GitHub starts it hours late in most weeks.
+- The weekly run of 2026-12-28 (PR #556 is its new report) had not started at 22:40 UTC. When it has run: #43 stays open
+  with two updates, `grilling` and `improve-codebase-architecture`, and nothing as removed upstream. Record it on #43.
+  What is true until then stands in issues/43 issuecomment-8166676132.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
