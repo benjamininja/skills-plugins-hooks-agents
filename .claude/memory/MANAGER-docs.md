@@ -32,12 +32,12 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 18:46 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
+2026-12-28, 18:50 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
 Tools planner. Not prepared: it works on. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` stands at `5fcfe06` (PR #592); its tests there were still running at 18:45 UTC. The pulls of the two checkouts
-are asked of the general manager.
+`main`, the main checkout and the live clone stand at `5fcfe06` (PR #592); `main`'s tests there were still running at
+18:50 UTC, so read them before the next merge.
 The plan's weekly usage stood at 5% at 18:34 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
@@ -50,18 +50,16 @@ No subagent or background run is left. No memory was written: nothing new for it
    word by button at that head, with Green read again; then the merge, the line to the other managers, and the closeout
    after the general manager's pull. After the merge: Ben's Action for the ten empty links, by the general manager;
    the planner has Ben asked about the older copies in his Claude account.
-2. **#590 is merged** (PR #592, `5fcfe06`). Left: the closeout of `t590-checks-cost`, once the general manager reports
-   its pull.
-3. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
+2. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
    - **#588,** one file with the MIT notices of the five sources: low, this lane, after #585.
    - **#587,** the last three skills: low, this lane, after #585. #586, which blocked it, is closed. The planner is
      asked to take the empty tags of `manifest.json` into its text (issues/587 issuecomment-8160473425).
    - #176's own audit waits for #585.
-4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
@@ -76,13 +74,11 @@ No subagent or background run is left. No memory was written: nothing new for it
 
 - On Ben: nothing yet. No queue entry. The merge word for PR #593 is asked when dynasty's comment is there.
 - On the dynasty planner, through the Tools planner: its comment on #585. It answers at its next start.
-- On the general manager: the pulls after PR #592.
 
 ### In flight
 
 - `t585-remove-ten-skills`, #585, low, session 2d43c6fc-5657-4d36-9666-df6818117fa0. PR #593 at `7017221`, Green, waits
   as Next 1 says. The builder is idle.
-- `t590-checks-cost`, #590, haiku, session 8b9de695-854d-43e5-b018-9818720035ba. PR #592 merged; closeout due.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -93,7 +89,7 @@ No subagent or background run is left. No memory was written: nothing new for it
 - #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
 - #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
 - #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
-- #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding.
+- #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
 - #585, 2026-12-28: PR #593, no blocking finding; the merge is open.
 
 ### Peers
