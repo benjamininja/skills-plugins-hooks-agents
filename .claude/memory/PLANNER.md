@@ -17,7 +17,7 @@ Last state-back: 2026-12-28, 19:50 UTC, during work.
 ### Saved
 
 2026-12-28, 19:50 UTC, by session 04bf0431-fdec-4445-b4dd-8b7927801ea8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 19:05 UTC.
-**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. The general manager was reset at 19:47 UTC, after its prep at `8d868ba`. The docs and the owner-queue manager were not: neither is prepared, and the second has no work.
+**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. The general manager was reset at about 19:45 UTC, after its prep at `8d868ba`. The docs and the owner-queue manager were not: neither is prepared, and the second has no work.
 
 ### Next
 
