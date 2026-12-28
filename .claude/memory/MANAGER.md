@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 12:40 UTC, by session
-4b799181-051d-4808-bc73-4c2325b637ea, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 11:33 UTC by its
-planner's reset. **Prepared,** at the size alarm (about 311K). Compacts since
+2026-12-28, 12:32 UTC, by session
+8cf1913f-4a1f-479e-9c3c-7969d374734f, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:29 UTC by its
+planner's reset. **At work,** not prepared. Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `3946381` (PR #582); its test run was still going at the save: read it before any merge.
+`origin/main` and both checkouts are at `3946381` (PR #582), and its test run on `main` is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No background run and no
 reviewer is.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
@@ -50,7 +50,7 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count. Read again on 2026-12-28 at 11:38 UTC, every builder transcript since then: no web call yet.
+   the ticket. The builders of this repository and of dugout-standard-app count. Read again on 2026-12-28 at 12:30 UTC, the transcripts of the builders since then: no web call yet.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets, #57 and #176, belong to the
@@ -72,7 +72,7 @@ issuecomment-8122889755).
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:33 UTC on 2026-12-28 at
+- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:26 UTC on 2026-12-28 at
   `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
 - Not this manager's: t57-wayfinder-research (the docs lane).
 
