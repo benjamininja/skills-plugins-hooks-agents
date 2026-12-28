@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 22:23 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+2026-12-28, 22:30 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
 Tools planner. **Prepared, at the end of the day.** Compacts since the last clear: 0.
 **No work is left for the morning:** no builder, no open PR and no ready ticket in this lane. This session stays
 closed until there is some. One read is due, the weekly update check (Reads and checks due): no reason to start it alone.
@@ -44,7 +44,7 @@ other projects' session ids under Peers.
 The plan's weekly usage stood at 12% on 2026-12-28, 22:20 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
-This block: 159 lines, 11506 bytes.
+This block: 157 lines, 11411 bytes.
 
 ### Next
 
@@ -64,10 +64,8 @@ This block: 159 lines, 11506 bytes.
 
 ### Waiting
 
-- On Ben, in the queue with session 8885e9fb-916f-491b-8d06-45a84335f1f8:
-  - the Action `Remove the thirteen empty skill links on this machine` (#587, #585); all thirteen still stood at
-    22:21 UTC. When it is ticked: list the Claude
-    skills folder, and record on #585 and #587 that they are gone.
+- Nothing on Ben from this lane. He ticked the Action on the thirteen empty skill links; they are gone, recorded on #585
+  and #587. The ticked entry leaves the queue at the general manager's next state-back.
 
 ### In flight
 
