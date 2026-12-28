@@ -34,14 +34,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 22:23 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
+2026-12-28, 22:42 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
 **tools-owner-queue-manager**. **Prepared, at the end of the day:** Ben has ended it for tools. No
 builder is at work, no background command, no subagent. Compacts since the last clear: 0.
 **This lane has no work in the morning, so it is not reset then.** It needs a reset when the live
 try (Next, 1) fails and asks for a fix, or when it passes.
 The accuracy pass was made at this save, with `state_refs.py`: every ticket and PR under Next,
-Waiting and In flight has the state this file gives it. Not checked: the live checks under Reads
-and checks due, which need Ben's screen.
+Waiting and In flight has the state this file gives it. Not checked: the seven looks named under
+Reads and checks due, which need a person at the screen.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
 `main` is green at `1094d4a` (PR #602), read at this save. Both checkouts stand
@@ -97,23 +97,9 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
-- Of PR #541, live, in a process on mod 0.23.2: how the app draws a link of the form
-  `[text](address)`, now its text with the address behind it, and whether it can be pressed.
-- Of PR #531, live, in a process on mod 0.23.0: the pane heads the three queues `dff`, `tools`
-  and `dugout`.
-- Of PR #519, live, in a process on mod 0.22.0: Ben's first press of `Accept
-  recommended` on a closed Decision row.
-- Of PR #510, live, in a process on mod 0.21.3: a comment with a Mark done on one entry
-  reaches the raising session once (pull/510 issuecomment-8098986901). R1 to R3 of the last
-  review stay on that PR (issuecomment-8098953636): the next ticket on these lines may
-  correct the two README sentences.
-- Of PR #470, live, in a process on mod 0.18.0 or later (issues/455 issuecomment-8070160653):
-  a card shows its session's full name; how the filter and the cards look.
-- #411, live, in a chat on mod 0.17.0 or later (pull/458 issuecomment-8069465879): one
-  final question's answer is staged, its chip like `d1 k3f`; then two presses on one
-  entry, the second before the first final question shows.
-- Of PR #499, live, in a process on mod 0.21.1: the pane opens and its Sessions cards are
-  drawn as before (pull/499 issuecomment-8096494797).
+- Seven merged changes of the pane that nobody has reported seeing on a real screen: the list, with
+  what to look at for each, is issues/407 issuecomment-8166684732, with three small errors in the
+  mod's documents. They hold up nothing. A look is recorded there, not here.
 - At the next check-in with Ben: the first state PR of this branch. None was ever opened.
 - 2027-01-04: the second trial of #300 ends.
 - 2027-01-04: the count on #405. Only if it asks for it is the mod's half of #262 (closed) built.
