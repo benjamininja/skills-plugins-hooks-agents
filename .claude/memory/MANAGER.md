@@ -8,23 +8,25 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 22:12 UTC, by session
+2026-12-28, 22:14 UTC, by session
 f4de0ad2-96a8-4ae1-85ea-d78aa805b81b (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 21:21 UTC on 2026-12-28 by its
-planner's reset. **Running, not prepared: no reset is due.** Compacts since the clear: 0. **Ben typed `session-dispatch` in
-this chat on 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again. The planner
-is prepared again and waits for Ben's two lines (#426): what is for it goes on the ticket with `waits:planner`.
+planner's reset. **Prepared, at the size alarm, at about 300K, after the word that the day is over** (the planner's message of
+about 22:20 UTC, with Ben's words). Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
+carries over a reset by the planner; after any other clear he types it again. This manager prepared before the others, because of
+its size: what reaches it after this save goes on its ticket.
 
-`origin/main` and both checkouts are at `6fdffc1` (PR #601); its test run on `main` was still going at this save.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager runs (In flight). No reviewer and no
-test run of this manager does.
-**Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
-of #551 has a date, and Reference.
-Size of this block: 164 lines / about 12737 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `6fdffc1` (PR #601); its test run on `main`: still going at this save.
+Ben's `.claude` folder was at `779f46f` on 2026-12-28. One builder of this manager runs and finishes by itself (In flight). No
+reviewer, no test run and no background command of this manager is left.
+**Accuracy pass,** made at this save against GitHub with `state_refs.py`: every item of Next, Waiting and In flight was read there.
+Not checked: Reference, and whether the records under Decided still say what their lines say.
+Size of this block: 169 lines / about 13473 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First:** read `main`'s test run at `6fdffc1`; then follow PR #529 (item 1). The docs lane's PR #602 waits for that run too.
+**First, in the morning:** read `main`'s test run at `6fdffc1`; then item 1, then item 3. **A closeout pull may be owed:** the docs
+lane's PR #602 waits for Ben's word, and if it merged after this save, both checkouts are behind.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -47,9 +49,8 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **#551,** part 2, medium: Ben chose (a), build the setting, by button in the pane at 16:10 his time on 2026-12-28 (the planner's
-   entry, still in the queue at this save). The planner records it and moves the card from Backlog to Ready; then it is dispatched
-   on that go.
+3. **#551,** part 2, medium: Ben's go is recorded (issues/551 issuecomment-8165987658), and the planner has corrected the body in four
+   places. **It is dispatched in the morning,** once the planner has moved the card from Backlog to Ready. It keeps Ben's merge word.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -63,11 +64,15 @@ issuecomment-8122889755).
 
 - On Ben, in the queue, Actions alone: the planner's restart (#426), the thirteen skill links (#587, the docs manager's) and two
   skill copies in his account (#176, the planner's; that ticket is closed).
-- On the planner: the answered entry of #551 leaves the queue when it has recorded the answer.
+- On the planner: the card of #551; the count on PR #529 after its repair.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session f3c02ca8-4aad-490f-8d8d-3ad12b13c8a3: medium, dispatched at 21:38 UTC on 2026-12-28.
+- **t295-odd-syntax,** #295, PR #529, session f3c02ca8-4aad-490f-8d8d-3ad12b13c8a3: medium, dispatched at 21:38 UTC on 2026-12-28,
+  branch `worktree-t295-odd-syntax`, pushed at `152f9cd`. **This manager lets it finish tonight:** the repair, the tests and the
+  documents are staged in its worktree, not yet committed or pushed, and the last part of its hook tests was running. Its report
+  goes on #295 and PR #529: read both first. One of its test parts failed once while it edited the hook, and passed alone after.
+  The re-check, the hook tests, the count and the re-proof are the morning's.
 
 The last sweep by this manager was after PR #601, on GitHub too; no merged branch and no merged worktree is left over.
 
