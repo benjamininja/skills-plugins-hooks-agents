@@ -32,29 +32,28 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:50 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+2026-12-28, 21:53 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
 Tools planner. Not prepared: at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `f937a7e` (PR #600). Its tests were running at this save: no
-merge before they are green.
+`main`, the main checkout and the live clone stand at `f937a7e` (PR #600). Its tests are green.
 The plan's weekly usage stood at 10% on 2026-12-28, 21:45 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
-This block: 159 lines, 11492 bytes.
+This block: 160 lines, 11548 bytes.
 
 ### Next
 
-1. **Read `main`'s run on `f937a7e`** (run 52392565499). Red: a revert PR and an Action for Ben. #599 is closed out.
-2. **#596,** two small texts from the review of PR #595: low, this lane. `waits:planner` is on it since 21:48 UTC, for the
-   card to Ready (issues/596 issuecomment-8165368961). When the label is off and the card stands in Ready: dispatch it
-   under the trial of #300, from a main checkout level with `origin/main`.
-3. **#176, the audit, is done for this lane.** The five open rows are a Decision in Ben's queue, raised by the planner. A
-   ticket that comes out of it, such as a change to `microsoft-docs`, comes back to this lane.
-4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+1. **#596,** the count of vendor-cache mirrors and one README heading: low, this lane, being built (In flight). When its PR
+   is green: a full review at low, one pass (`tools/build_catalog.py` is code); the re-proof, with `CATALOG.md` changed in
+   the one line only; then Ben's merge word by button here, since `README.md` is outside the list that merges on Green
+   alone; one line to the general manager before and after; the closeout after its pull.
+2. **#176, the audit:** nothing comes to this lane. Ben chose that all five skills stay as they are
+   (issues/176 issuecomment-8165390390). ADR-0006 is the planner's, PR #601.
+3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
@@ -74,7 +73,8 @@ This block: 159 lines, 11492 bytes.
 
 ### In flight
 
-- No builder and no open PR of this lane.
+- `t596-catalog-count`, #596, low, session b5ec1d94-0258-4dbd-88f9-e5a4d97c332c, dispatched 2026-12-28 from `f937a7e`.
+  No PR yet.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit` and `t599-apache-text`; the branches on
   origin are left for the general manager's sweep.
 
@@ -94,6 +94,7 @@ This block: 159 lines, 11492 bytes.
 - #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
   from the ticket's own text and was fixed before the merge. Closed out.
 - #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding, closed out.
+- #596, 2026-12-28: being built.
 
 ### Peers
 
