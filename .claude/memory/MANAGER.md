@@ -8,25 +8,24 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 22:14 UTC, by session
+2026-12-28, 22:23 UTC, by session
 f4de0ad2-96a8-4ae1-85ea-d78aa805b81b (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 21:21 UTC on 2026-12-28 by its
 planner's reset. **Prepared, at the size alarm, at about 300K, after the word that the day is over** (the planner's message of
-about 22:20 UTC, with Ben's words). Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
-carries over a reset by the planner; after any other clear he types it again. This manager prepared before the others, because of
-its size: what reaches it after this save goes on its ticket.
+about 22:20 UTC, with Ben's words); saved once more at about 325K for two small steps that Ben wanted finished tonight. Compacts
+since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over a reset by the planner; after any
+other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-`origin/main` and both checkouts are at `6fdffc1` (PR #601); its test run on `main`: still going at this save.
+`origin/main` and both checkouts are at `1094d4a` (PR #602, the docs lane), and its test run on `main` is green.
 Ben's `.claude` folder was at `779f46f` on 2026-12-28. One builder of this manager runs and finishes by itself (In flight). No
 reviewer, no test run and no background command of this manager is left.
 **Accuracy pass,** made at this save against GitHub with `state_refs.py`: every item of Next, Waiting and In flight was read there.
 Not checked: Reference, and whether the records under Decided still say what their lines say.
-Size of this block: 169 lines / about 13473 bytes (budget 300 / 18,000).
+Size of this block: 166 lines / about 13189 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First, in the morning:** read `main`'s test run at `6fdffc1`; then item 1, then item 3. **A closeout pull may be owed:** the docs
-lane's PR #602 waits for Ben's word, and if it merged after this save, both checkouts are behind.
+**First, in the morning:** item 1, then item 3. No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -38,19 +37,19 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium): **Ben chose the small repair** (pull/529 issuecomment-8165084055), and a fresh builder makes it from
-   `152f9cd` (issues/295 issuecomment-8165109734). The brief is issues/295 issuecomment-8164526362 with its correction,
-   issuecomment-8164640211. It has the inputs. **At its green report, in this order:** one re-check by a fresh reviewer over the lines
-   since `152f9cd`; the hook tests; `waits:planner` on the PR for the count, not while the hook tests run; the re-proof; Ben's merge
-   word at the new head. What the re-check finds becomes a named limit, unless an ordinary command is refused or the count is over
-   25, 40 or 1.10: then Ben is asked.
+1. **PR #529** (#295, medium): **the repair that Ben chose is pushed and reported,** at `ef3feae` (pull/529 issuecomment-8166104511;
+   his answer: pull/529 issuecomment-8165084055). CI at that head at this save: Ubuntu and the catalog check pass, two of the six Windows shards were still running. The brief is issues/295
+   issuecomment-8164526362 with its correction, issuecomment-8164640211. **Next, in this order:** read the planner's count, which
+   it makes and posts on the PR on the evening of 2026-12-28 (limits 25, 40 and 1.10); one re-check by a fresh reviewer over the
+   lines since `152f9cd`; the hook tests; the re-proof; Ben's merge word at that head. What the re-check finds becomes a named
+   limit, unless an ordinary command is refused or the count is over its limits: then Ben is asked.
    **No input goes on GitHub.** The inputs, the scripts and both trial copies: the memory note count-scripts-for-295. After the merge
    #200 and #213 on the same file, one at a time.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
 3. **#551,** part 2, medium: Ben's go is recorded (issues/551 issuecomment-8165987658), and the planner has corrected the body in four
-   places. **It is dispatched in the morning,** once the planner has moved the card from Backlog to Ready. It keeps Ben's merge word.
+   places. **It is dispatched in the morning:** the card is in Ready. It keeps Ben's merge word.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -64,15 +63,13 @@ issuecomment-8122889755).
 
 - On Ben, in the queue, Actions alone: the planner's restart (#426), the thirteen skill links (#587, the docs manager's) and two
   skill copies in his account (#176, the planner's; that ticket is closed).
-- On the planner: the card of #551; the count on PR #529 after its repair.
+- On the planner: nothing, once its count stands on PR #529.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session f3c02ca8-4aad-490f-8d8d-3ad12b13c8a3: medium, dispatched at 21:38 UTC on 2026-12-28,
-  branch `worktree-t295-odd-syntax`, pushed at `152f9cd`. **This manager lets it finish tonight:** the repair, the tests and the
-  documents are staged in its worktree, not yet committed or pushed, and the last part of its hook tests was running. Its report
-  goes on #295 and PR #529: read both first. One of its test parts failed once while it edited the hook, and passed alone after.
-  The re-check, the hook tests, the count and the re-proof are the morning's.
+- **t295-odd-syntax,** #295, PR #529, session f3c02ca8-4aad-490f-8d8d-3ad12b13c8a3: medium, branch `worktree-t295-odd-syntax`,
+  pushed at `ef3feae`. It has reported green by its own check; its worktree is clean, and it was still waiting for CI at this save. It is only needed again if the re-check asks for a
+  change, and is not replaced in the morning otherwise.
 
 The last sweep by this manager was after PR #601, on GitHub too; no merged branch and no merged worktree is left over.
 
