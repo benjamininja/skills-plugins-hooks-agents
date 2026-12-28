@@ -113,6 +113,12 @@ git -C C:\Users\benha\claude-live\skills-plugins-hooks-agents pull --ff-only
 
 **Junction caveat**: junctions pin an absolute local path baked in at creation time. If the checkout the links point at is moved or renamed, every junction breaks silently (skills stop resolving, hook commands are not found) — re-run the script with the new path. Each `skills/<name>/SKILL.md` is also self-contained and loadable on its own if you only want one.
 
+The two plugins have a README each, and one page walks a second owner through the whole setup:
+
+- [`plugins/session-dispatch-managers-build-review/README.md`](plugins/session-dispatch-managers-build-review/README.md): the planner / manager / builder setup, its scripts and what the owner does by hand.
+- [`plugins/owner-queue/README.md`](plugins/owner-queue/README.md): the queue pane and how to install it.
+- [`docs/handoff/baseball-session-dispatch.md`](docs/handoff/baseball-session-dispatch.md): the steps for another owner to take the setup over or catch up with it.
+
 ### Cross-tool discovery (VS Code Agents window / GitHub Copilot)
 
 The same `~/.claude/skills/` symlinks above also feed VS Code's native
@@ -344,6 +350,12 @@ The manifest-only entry (`fabric-skills`) lives under a separate `plugin_manifes
 ### Related (not a skill)
 
 - [mbtiusa/awesome-mbti](https://github.com/mbtiusa/awesome-mbti) — a curated list of MBTI resources, tools, and research.
+
+---
+
+## License
+
+The work written in this repository is under the MIT license: see [LICENSE](LICENSE). Vendored skills keep the terms of their sources, credited in [Sources & Credits](#sources--credits).
 
 ---
 
