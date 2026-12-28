@@ -32,29 +32,26 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 20:53 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
-Tools planner. **Prepared, at about 290K tokens.** Compacts since the last clear: 0.
+2026-12-28, 21:05 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
+Tools planner. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` stands at `357dce4` (PR #595), and its tests there ended green. **The main checkout and the live clone stood at
-`4eebfce`** at this save: the general manager is asked for the pulls. No closeout and no dispatch before they are done;
-look at both heads first.
-The plan's weekly usage stood at 9% at 20:47 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+`main`, the main checkout and the live clone stand at `357dce4` (PR #595), and its tests ended green.
+The plan's weekly usage stood at 9% on 2026-12-28, about 21:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left. No memory was written: nothing new for it.
+A background watch of the free memory runs in this session. It changes nothing, and a clear may stop it.
 
 ### Next
 
-1. **#587 is merged** (PR #595, `357dce4`, on Ben's word). Left:
-   - the closeout of `t587-remove-three-skills`, once the general manager reports its pull;
-   - Ben's Action for the empty links: one entry with all thirteen names, sent to the general manager in place of the one
-     with ten. When it is ticked: list the Claude skills folder, and record on #585 and #587 that they are gone.
-2. **Then dispatch #588 and #176.** Both stand in Ready by the planner's word (issues/588 issuecomment-8163946259), and
-   they share no file, so they may run side by side. Start check, brief and dry run as usual:
-   - **#588,** one file with the MIT notices of the five sources: low, so under the trial of #300. The manager compares
-     the five copyright lines with the sources at re-proof (`gh api repos/<source>/license`).
-   - **#176,** the audit of the 18 skills left, with a new body and no file change: medium, so it needs Ben's go. Look
-     for it on the ticket; if his words are not there, ask him by button.
+1. **Dispatch #588,** one file with the MIT notices of the five sources: low, so under the trial of #300. The start
+   check passed (open, no blocker, no hold, card in Ready), the brief passed the lint, and the dry run is right but for
+   the memory: 6,807 MB free at 21:00 UTC, floor 7,168. The watch reports two looks in a row of 7,400 MB or more. Then
+   the dry run again, `-Apply`, the dispatch line on the ticket, and the card to In Progress. Name: `t588-mit-notices`.
+   No override without Ben's word in this chat. The five copyright lines were compared with the sources on
+   2026-12-28 and match the ticket's table; the re-proof compares them with the new file.
+2. **#176,** the audit of the 18 skills left, no file change: medium. Ben's words stand on the ticket, but they were
+   given in the planner's chat, so the go is asked as a Decision in the queue. On his yes: record it on #176, then
+   dispatch when the memory allows (`t176-skill-audit`). It shares no file with #588.
 3. **#596,** two small texts from the review of PR #595: low, this lane, blocked by #588. After #588's merge.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
@@ -66,20 +63,23 @@ No subagent or background run is left. No memory was written: nothing new for it
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-28, 18:40 UTC: no mark.
+     2026-12-28, 20:59 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: the Action for the empty skill links (#585, #587), in the queue with
-  session d748dd45-d979-45c7-958d-6d966ddf86a4.
-- On the general manager: the pulls after PR #595, and the entry with thirteen names in place of the one with ten.
+- On Ben, in the queue with session b898e71a-0afb-48d7-a543-f379a342aad3:
+  - the Action `Remove the thirteen empty skill links on this machine` (#587, #585). When it is ticked: list the Claude
+    skills folder, and record on #585 and #587 that they are gone;
+  - the Decision `Start the audit of the 18 skills now?` (#176), sent to the general manager at 21:00 UTC. Look whether
+    it stands in the queue.
+- On the machine: memory for one more builder.
 
 ### In flight
 
-- `t587-remove-three-skills`, #587, low, session b2925b1b-5aaa-4eb4-a5d1-8339c6ac2d3e, dispatched 2026-12-28 from
-  `4eebfce`. PR #595 merged; closeout due.
+- None. `t587-remove-three-skills` (#587) is closed out (issues/587 issuecomment-8164189099); its branch on origin is
+  left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -112,7 +112,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43. It had not started
-  at 18:40 UTC; GitHub starts it hours late in most weeks.
+  at 21:02 UTC; GitHub starts it hours late in most weeks.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
