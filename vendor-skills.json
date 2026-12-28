@@ -219,7 +219,14 @@
       "pinned_ref": "61703f8",
       "pinned_commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
       "source_path": "skills/engineering/wayfinder",
-      "local_path": "skills/wayfinder"
+      "local_path": "skills/wayfinder",
+      "known_local_edits": [
+        {
+          "file": "SKILL.md",
+          "reason": "research -> deep-research: the Research ticket entry and the step 'Fire the research subagents' call the skill deep-research, which this catalog names, not 'research'; and the research subagent posts its findings as a comment on the research ticket, with no research/<name> branch, no push and no pull request, since a push needs the owner's go here (#57)",
+          "local_sha": "74379061ab32d5bcd3f81af854254c46c97fcebc"
+        }
+      ]
     },
     {
       "name": "teach",
