@@ -8,19 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 18:35 UTC, by session
+2026-12-28, 19:00 UTC, by session
 f7175e3a-3365-422a-a38f-33842722c755, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:27 UTC by its
 planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `eca969e` (PR #591). Its test run on `main` still ran at 18:32 UTC: read it before the next merge.
+`origin/main` and both checkouts are at `5fcfe06` (PR #592, the docs lane). `main`'s run is green at `eca969e`; the one at `5fcfe06`
+was still running when last read: read it before the next merge.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 161 lines / about 12483 bytes (budget 300 / 18,000).
+Size of this block: 158 lines / about 12241 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -34,17 +35,15 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303). The one
-   review pass over the change since `752f03f` is made: four blocking findings, all confirmed on the hooks as text (pull/529
-   issuecomment-8159199697). **The planner's ruling is the brief of the answer round** (pull/529 issuecomment-8159234635): R1 and
-   R3 fixed, R2 and R4 named as limits, R5 corrected, no second round. The builder was resumed for it at 17:57 UTC. **When it reports:**
-   set `waits:planner` with the new head for the count (25, 40, 1.10); a fresh `pr-code-reviewer` re-checks R1, R3 and the changed
-   lines alone; the hook tests in six shards side by side in the builder's worktree (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`), while the
-   planner does not measure time; hygiene over the branch; the re-proof; Ben's word by button here. **Stop rule:** a new finding that
-   `main` passes too becomes a line under the limits; one worse than `main`, or a count over the limits, goes to Ben. **No input goes
-   on GitHub.** The private inputs, the script that gives them to the hooks, the
-   script for the six shards and the builder's private point stand in the memory note count-scripts-for-295. Then #200 and #213 on the
-   same file, one at a time.
+1. **PR #529** (#295, medium), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303). The answer
+   round is done at `eca8c2b` (pull/529 issuecomment-8160685920). **The re-check stopped it** (pull/529 issuecomment-8161026202): R1 and
+   R3 hold, but N1, N2 and N3 are refused by `main` and pass here, confirmed on the hooks. By the planner's stop rule (pull/529
+   issuecomment-8159234635) it goes to Ben by button here, with no second answer round without his word. **First the planner answers**
+   (`waits:planner` is on): is it sound that the hook reads both splits, `main`'s beside the new one, and what do the count and the
+   time say? **Then Ben's button,** three ways: both splits, merge as it is with the three named as limits, or close it unmerged. After
+   a change: CI, a fresh re-check, the planner's count, the hook tests in six shards (`shards.sh`), hygiene, the re-proof, Ben's
+   word. The hygiene check passes at `eca8c2b`; the hook tests were not run there. **No input goes on GitHub.** The private
+   inputs and scripts: the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -61,16 +60,14 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing; the queue is empty.
-- On the planner: the count for PR #529 at its next head.
+- On the planner: the design question and the count for PR #529 (pull/529 issuecomment-8161026202).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported green at `a40c0e1`
-  (issues/295 issuecomment-8151679726) and was resumed at 17:57 UTC for its answer round, the private inputs in the message.
-  Still at work at 18:32 UTC: a merge of `main` is committed in its worktree and four files are changed, nothing is pushed. It messages
-  this session by its name; if nothing comes, read the PR's head and its newest comment.
-- Not this manager's: the worktrees of #584, #585 and #590, of the two lanes.
+- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported its answer round at
+  `eca8c2b`, pushed, and is idle. It has not been told of the re-check: it waits for Ben's answer.
+- Not this manager's: the worktrees of #584, #585 and #590, of the two lanes. The docs manager closes out #590 itself.
 
 The last sweep was after PR #591; no merged branch and no merged worktree is left over.
 
@@ -92,7 +89,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220 (its message of 2026-12-28)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id d748dd45-d979-45c7-958d-6d966ddf86a4 (its message of 2026-12-28)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
