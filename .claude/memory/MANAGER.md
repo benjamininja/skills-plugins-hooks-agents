@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 13:01 UTC, by session
+2026-12-28, 13:23 UTC, by session
 8cf1913f-4a1f-479e-9c3c-7969d374734f, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:29 UTC by its
 planner's reset. **Prepared,** for the pause that Ben set until 15:00 UTC (below). Compacts since
@@ -16,13 +16,13 @@ the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it ca
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `e360aa4` (PR #583, the docs lane), and its test run on `main` is green.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No background run and no
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager has reported and is idle (In flight). No background run and no
 reviewer is.
 **The pause** (the planner's message of 2026-12-28): no builder, no reviewer and no re-proof starts here before 15:00 UTC, so that the
-rest of the weekly usage goes to the other two planners. The builder at work finishes what it has in hand.
+rest of the weekly usage goes to the other two planners. The builder has finished.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 160 lines / about 12755 bytes (budget 300 / 18,000).
+Size of this block: 162 lines / about 12854 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -37,8 +37,9 @@ and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
 1. **After 15:00 UTC: PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
-   the brief is the ticket's body; dispatched: issuecomment-8150184977). When the builder reports green, also during the
-   pause: set `waits:planner` on the PR for the count (at most 25 and 40 newly refused), and stop there. After 15:00 UTC: one review pass over the change since `752f03f` alone, a fresh
+   the brief is the ticket's body; dispatched: issuecomment-8150184977). The builder
+   reported green at `a40c0e1`; the count is asked of the planner there, with `waits:planner` (pull/529 issuecomment-8151691588).
+   After 15:00 UTC and the count: one review pass over the change since `752f03f` alone, a fresh
    `pr-code-reviewer` at `high`; the hook tests by the manager in CI's six shards side by side (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; 19 minutes
    last time); hygiene over the branch; the re-proof, and Ben's word by button here. Ten findings stay open on purpose, as limits in
    the documents (pull/529 issuecomment-8149130733). **No input goes on GitHub.** The private inputs and the builder's private point
@@ -65,6 +66,7 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing; the queue is empty.
+- On the planner: the count for PR #529 at `a40c0e1` (pull/529 issuecomment-8151691588).
 - On the planner: F1 to F7 of PR #582's review go into its next text pull request, that of #426 (pull/582 issuecomment-8150046018).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
@@ -72,7 +74,7 @@ issuecomment-8122889755).
 
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:26 UTC on 2026-12-28 at
   `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
-  At 13:01 UTC it was in its hook tests, with the work not yet committed: it pushes only when all pass.
+  It reported green at 13:23 UTC at `a40c0e1` (issues/295 issuecomment-8151679726), and is kept for the review round.
 - Not this manager's: #581, which the docs lane dispatches after 15:00 UTC (issues/581 issuecomment-8150855101).
 
 The last sweep was after PR #582; no merged branch and no merged worktree is left over.
