@@ -8,21 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 13:23 UTC, by session
-8cf1913f-4a1f-479e-9c3c-7969d374734f, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:29 UTC by its
-planner's reset. **Prepared,** for the pause that Ben set until 15:00 UTC (below). Compacts since
+2026-12-28, 17:45 UTC, by session
+0dad76ee-0557-434d-abac-bfc6b75f492c, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:36 UTC by its
+planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `e360aa4` (PR #583, the docs lane), and its test run on `main` is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager has reported and is idle (In flight). No background run and no
 reviewer is.
-**The pause** (the planner's message of 2026-12-28): no builder, no reviewer and no re-proof starts here before 15:00 UTC, so that the
-rest of the weekly usage goes to the other two planners. The builder has finished.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 162 lines / about 12854 bytes (budget 300 / 18,000).
+Size of this block: 158 lines / about 12258 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -36,24 +34,21 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **After 15:00 UTC: PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
+1. **PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
    the brief is the ticket's body; dispatched: issuecomment-8150184977). The builder
    reported green at `a40c0e1`; the count is asked of the planner there, with `waits:planner` (pull/529 issuecomment-8151691588).
-   After 15:00 UTC and the count: one review pass over the change since `752f03f` alone, a fresh
+   The planner makes it now. Hygiene over the branch passed at this head (merge base `3946381`). After the count: one review pass over the change since `752f03f` alone, a fresh
    `pr-code-reviewer` at `high`; the hook tests by the manager in CI's six shards side by side (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; 19 minutes
-   last time); hygiene over the branch; the re-proof, and Ben's word by button here. Ten findings stay open on purpose, as limits in
+   last time); the re-proof, and Ben's word by button here. Ten findings stay open on purpose, as limits in
    the documents (pull/529 issuecomment-8149130733). **No input goes on GitHub.** The private inputs and the builder's private point
    stand in the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
-2. **#574:** two of the three builders are read, both of the docs lane, and both agents read the diff (issues/574
-   issuecomment-8150497547). The third can be #295's builder: read in its transcript whether its review agent read the diff and
-   named its files, say so on the ticket, and tell the planner there that the three are done.
+2. **#574:** done, all three builders are read (issues/574 issuecomment-8158892381). The planner closes it.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
-5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
-   transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count. Read again on 2026-12-28 at 12:30 UTC, the transcripts of the builders since then: no web call yet.
+5. **#359:** a builder's own WebFetch call is seen, refused for its host (issues/359 issuecomment-8158893327). The planner
+   rules whether that meets *Done when*; if not, the look at the builders' transcripts goes on.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -67,6 +62,7 @@ issuecomment-8122889755).
 
 - On Ben: nothing; the queue is empty.
 - On the planner: the count for PR #529 at `a40c0e1` (pull/529 issuecomment-8151691588).
+- On the planner: whether #359 is met, and the close of #574 (Next, 2 and 5).
 - On the planner: F1 to F7 of PR #582's review go into its next text pull request, that of #426 (pull/582 issuecomment-8150046018).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
@@ -75,7 +71,7 @@ issuecomment-8122889755).
 - **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:26 UTC on 2026-12-28 at
   `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
   It reported green at 13:23 UTC at `a40c0e1` (issues/295 issuecomment-8151679726), and is kept for the review round.
-- Not this manager's: #581, which the docs lane dispatches after 15:00 UTC (issues/581 issuecomment-8150855101).
+- Not this manager's: #581, of the docs lane, with a worktree since (issues/581 issuecomment-8150855101).
 
 The last sweep was after PR #582; no merged branch and no merged worktree is left over.
 
