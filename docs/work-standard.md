@@ -75,6 +75,9 @@ Example, from this repository:
   It says how the work was decided and split. A milestone says what the
   work delivers. So one map may feed several milestones, and a ticket does
   not take its parent's milestone unread.
+- A map's body has five parts: Destination, Notes, Decisions so far (one line
+  and a link each), Not yet specified, Out of scope. Its open tickets are its
+  children and are not listed.
 - A map or a record has one milestone of its own, by its own subject, or
   Upkeep.
 - A map with nothing left to decide is ready to close. Closing it is the

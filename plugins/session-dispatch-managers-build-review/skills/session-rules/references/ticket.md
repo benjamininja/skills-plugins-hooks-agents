@@ -20,6 +20,14 @@ checkout's packages, so it can't prove a change to them. A brief has its
 `Heavy:` line, which `SKILL.md`, "A brief", explains. A brief holds no
 double quote. Template: `templates/brief.md` in this plugin.
 
+**A large piece is cut so that each part can be checked by itself.** A wide
+rename goes in three: add the new, move the users, delete the old.
+
+**A new or redrawn page** is read with the skills `evaluate`, `fortify` and
+`articulate` on its mock-up, before the owner clicks through it and before
+its code. The brief asks the builder for it, and the findings go on the
+ticket.
+
 **A changed ticket ends its go.** When what the owner would see, or the
 done condition, changes after the owner's go, the planner who changes it
 says on the ticket that the go has ended, and the go is asked again.
@@ -28,7 +36,9 @@ says on the ticket that the go has ended, and the go is asked again.
 has `builderToken`. The dispatch script reads the ticket's body only. So before
 a dispatch, and before a message that sends a builder to a decision or a go in
 a comment, the manager reads that comment's `editor` (`SKILL.md`, "How to
-check") and sends the comment's link.
+check") and sends the comment's link. A fresh builder that takes over gets
+those links again in its prompt, each `editor` read again: its ticket alone
+does not say which count.
 
 What the builder can do limits what a brief may ask, so whoever writes one
 knows these four:
