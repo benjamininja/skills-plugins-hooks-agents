@@ -8,23 +8,23 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 21:42 UTC, by session
+2026-12-28, 21:57 UTC, by session
 f4de0ad2-96a8-4ae1-85ea-d78aa805b81b (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 21:21 UTC on 2026-12-28 by its
 planner's reset. **Running, not prepared: no reset is due.** Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again. Ben has
 restarted the planner.
 
-`origin/main` and both checkouts are at `2447bbd` (PR #597); its test run on `main` was still going at this save.
+`origin/main` and both checkouts are at `f937a7e` (PR #600, the docs lane), and its test run on `main` is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager runs (In flight). No reviewer and no
 test run of this manager does.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 160 lines / about 12202 bytes (budget 300 / 18,000).
+Size of this block: 163 lines / about 12593 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First:** read `main`'s test run at `2447bbd`; then follow PR #529 (item 1).
+**First:** read the queue for Ben's answer on PR #601 (item 2); then follow PR #529 (item 1).
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -44,10 +44,14 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    25, 40 or 1.10: then Ben is asked.
    **No input goes on GitHub.** The inputs, the scripts and both trial copies: the memory note count-scripts-for-295. After the merge
    #200 and #213 on the same file, one at a time.
-2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
+2. **PR #601,** the planner's text (ADR-0006 Revision 4) at `d821266`: Green, and Ben's merge word is asked in the queue. On his yes:
+   read Green again, merge, close out the worktree `adr-0006-revision-4`, then the pulls (an agent file changes, no session role).
+   It closes #176.
+3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
+4. **#551,** part 2: the figures are in (issues/551 issuecomment-8165508044), and Ben is asked in the queue. On (a) it is this lane's
+   dispatch, medium: his answer is the go.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -59,15 +63,14 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue, Actions alone: the thirteen skill links (#587, the docs manager's) and two skill copies in his account
-  (#176, the planner's).
-- On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
+- On Ben, in the queue: the merge of PR #601 (this session's entry); two heavy builders at a time (#551, the planner's); Actions:
+  the thirteen skill links (#587, the docs manager's) and two skill copies in his account (#176, the planner's).
 
 ### In flight
 
 - **t295-odd-syntax,** #295, PR #529, session f3c02ca8-4aad-490f-8d8d-3ad12b13c8a3: medium, dispatched at 21:38 UTC on 2026-12-28.
 
-The last sweep was after PR #597, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #597, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -87,7 +90,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id b898e71a-0afb-48d7-a543-f379a342aad3 (the app's list, 2026-12-28)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 8885e9fb-916f-491b-8d06-45a84335f1f8 (its message of 2026-12-28)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
