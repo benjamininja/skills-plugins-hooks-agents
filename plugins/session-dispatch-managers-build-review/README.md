@@ -275,6 +275,34 @@ with an empty bypass list:
 The threat model is ADR-0018, and `threat-model-review.yml` opens an issue
 for its review every three months.
 
+## What the checks cost
+
+GitHub's own runners are free for a public repository. For a private one
+the plan pays an amount each month, and every minute counts against it:
+
+| | |
+|---|---|
+| GitHub Free pays | $12 a month |
+| GitHub Pro pays | $18 a month |
+| A minute on Linux (2-core) | $0.006 |
+| A minute on Windows (2-core) | $0.010 |
+
+- **Each job is rounded to whole minutes,** so many short jobs cost more
+  than their run time.
+- **When the amount is used up** and the account has no payment method,
+  GitHub blocks further runs. No required check can pass then, so nothing
+  can be merged on Green.
+- **Every push to a pull request runs its checks again.** Before the first
+  builder of a private project starts, the owner decides which checks run
+  there and which only on the main branch (`session-rules`,
+  `references/merge.md`, "CI as a gate"), and looks at the account's usage
+  after the first busy day.
+
+Read on 2026-12-28 at
+[GitHub's page on Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+and [its prices](https://docs.github.com/en/billing/reference/actions-runner-pricing).
+Prices change: read them there before a decision.
+
 ## The permission mode
 
 There is no key for the permission mode. The script starts every builder
