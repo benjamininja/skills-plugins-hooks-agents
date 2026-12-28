@@ -32,30 +32,26 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:42 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
-Tools planner. **Prepared, at about 295K tokens.** Compacts since the last clear: 0.
+2026-12-28, 21:51 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+Tools planner. Not prepared: at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `2447bbd` (PR #597). Its tests were running at this save: no merge
-before they are green.
-The plan's weekly usage stood at 10% on 2026-12-28, 21:41 UTC. Look at it with `get_usage` before a reviewer or a
+`main` stands at `f937a7e` (PR #600). Its tests were running at this save: no merge before they are green.
+The plan's weekly usage stood at 10% on 2026-12-28, 21:45 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left. No memory was written: nothing new for it.
-This block: 163 lines, 12043 bytes.
+No subagent or background run is left.
+This block: 161 lines, 11771 bytes.
 
 ### Next
 
-1. **PR #600 (#599), the source's own license text beside `frontend-design`,** head `338b12a` at this save. The builder's
-   line that it is green may have come into this chat after the save: read the PR and its checks. Then:
-   - a full review at low, one pass (it changes `vendor-skills.json` and a file under `skills/`);
-   - the re-proof: `tools/update_vendor_skills.py` without an argument on the PR's tree, no change and no stale note for
-     `frontend-design`; the blob is `f433b1a53f5b830a205fd2df78e2b34974656c7b`; the bullet and its links;
-   - the merge word from Ben by button here, `main` green first, one line to the general manager before and after;
-   - the closeout after its pull, then `waits:planner` on #596.
-2. **#176, the audit, is done for this lane:** the table (issues/176 issuecomment-8165161240) is checked, with advice for the
-   five open rows (issuecomment-8165203907). `waits:planner` is on it: the five rulings are Ben's, by the planner's question.
-   A ticket that comes out of it, such as the fallback of `microsoft-docs`, comes back to this lane.
-3. **#596,** two small texts from the review of PR #595: low, this lane. After #599 has merged: set `waits:planner` on it, and the planner moves the card.
+1. **Closeout of `t599-apache-text`** (#599, PR #600 merged as `f937a7e`): the general manager was asked for the pull.
+   After its line: `closeout.py` for the builder, the dry run and then `--apply`, then `claude rm 4c1f3e53`. The builder
+   is stopped. Then read `main`'s run on `f937a7e`.
+2. **#596,** two small texts from the review of PR #595: low, this lane. `waits:planner` is on it since 21:49 UTC, for the
+   card to Ready (issues/596 issuecomment-8165368961). When the label is off and the card stands in Ready: dispatch it
+   under the trial of #300, from a main checkout level with `origin/main`.
+3. **#176, the audit, is done for this lane.** The five open rows are a Decision in Ben's queue, raised by the planner. A
+   ticket that comes out of it, such as a change to `microsoft-docs`, comes back to this lane.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
@@ -66,20 +62,21 @@ This block: 163 lines, 12043 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-28, 20:59 UTC: no mark.
+     2026-12-28, 21:47 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben, in the queue with session b898e71a-0afb-48d7-a543-f379a342aad3:
-  - the Action `Remove the thirteen empty skill links on this machine` (#587, #585). When it is ticked: list the Claude
+- On Ben, in the queue with session 8885e9fb-916f-491b-8d06-45a84335f1f8:
+  - the Action `Remove the thirteen empty skill links on this machine` (#587, #585); all thirteen still stood at
+    21:46 UTC. When it is ticked: list the Claude
     skills folder, and record on #585 and #587 that they are gone.
 
 ### In flight
 
-- `t599-apache-text`, #599, low, session 4c1f3e53-e822-4467-9287-3af0c332fe71, dispatched 2026-12-28 from `c220a73`.
-  PR #600 is open and waits for its review and re-proof.
+- `t599-apache-text`, #599, low, session 4c1f3e53-e822-4467-9287-3af0c332fe71: PR #600 is merged, the builder is
+  stopped, and its worktree waits for the closeout (Next, item 1). No open PR of this lane.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices` and `t176-skill-audit`; the first two branches on origin are left for the
   general manager's sweep.
 
@@ -98,7 +95,7 @@ This block: 163 lines, 12043 bytes.
   It had Ben's go too. Closed out.
 - #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
   from the ticket's own text and was fixed before the merge. Closed out.
-- #599, 2026-12-28: PR #600 open.
+- #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding.
 
 ### Peers
 
@@ -117,7 +114,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43. It had not started
-  at 21:02 UTC; GitHub starts it hours late in most weeks.
+  at 21:46 UTC; GitHub starts it hours late in most weeks.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
   lasting areas (Ben, 2026-12-26).
 
@@ -189,6 +186,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   `7017221` (pull/593 issuecomment-8162220904), and "Merge" for PR #595 at `b5814a9`
   (pull/595 issuecomment-8163790628).
 - 2026-12-28, Ben by button here: "Merge" for PR #598 at `270e10d` (pull/598 issuecomment-8165007172).
+- 2026-12-28, Ben by button here: "Merge" for PR #600 at `338b12a` (pull/600 issuecomment-8165367747).
 - 2026-12-28, Ben by button in the pane: the audit of all 18 skills starts (issues/176 issuecomment-8165062693).
 
 ## Reference
