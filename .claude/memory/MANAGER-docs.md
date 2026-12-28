@@ -32,23 +32,20 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 11:55 UTC, by session d0c93d9b-f00f-40fd-964c-a4e09244f10f, the lane's fifteenth start, made by a reset
+2026-12-28, 12:30 UTC, by session d0c93d9b-f00f-40fd-964c-a4e09244f10f, the lane's fifteenth start, made by a reset
 of the Tools planner (its app id checked against Peers). At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `e8bd51c`; `main`'s tests there ended green.
+`main` stands at `16cddcc` (PR #580), its tests there green. The pull of both checkouts from `14521f1` is asked of
+the general manager.
 
 ### Next
 
-1. **#547: the fresh builder is at work** (medium; Ben's go in the body holds; see In flight). Its brief: the plan
-   (issuecomment-8126793700) from "After Ben's run" on, with the raw updates as a first commit of their own.
-   - Until that commit exists, the updates stand only in the worktree `t547-skill-updates`: nothing there is
-     removed, restored or switched.
-   - It posts the audit tables on the ticket and sends a ready Decision for Ben: to the queue, by the general manager.
-   - The PR: likely 600 lines or more, so two review passes at `high`. At the re-proof, also the check with no
-     argument on a copy of the head's tree: no `UPDATE available` for the 18 names.
-   - Ben's word at the head: `skills/`, `plugins/` and `vendor-skills.json` change. After the merge, one line to the
-     dynasty planner (the Power BI texts were rewritten).
+1. **#547 is merged** (PR #580, `16cddcc`). Left: when the general manager says the pull is done, close out
+   `t547-skill-updates` (its session is stopped).
+   **Which skills leave** (Ben, typed here 2026-12-28, issues/547 issuecomment-8149884223): `grilling` and `wayfinder`
+   are valuable to him; find what is not needed. The count of all 37 is on #176 (issuecomment-8149896012). The list is
+   put to him by button here; after his answer a draft ticket for the planner, before #57 and #176.
 2. **Then, one at a time** (issues/545 issuecomment-8123734860), each when its card is in Ready: **#57**, **#176**
    (Ben keeps the full audit; a folder the auditor read in #547 is not read twice).
 3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
@@ -72,9 +69,7 @@ Tools planner, and after any other clear he types it again.
 
 ### In flight
 
-- `t547-skill-updates`, session 387fb31b-153d-495d-841f-f53ecdda6c48, ticket #547, medium, branch
-  `worktree-t547-skill-updates` from `a0d9e03`, started 2026-12-28, 11:45 UTC. It takes the place of f1ad644d, which
-  is stopped. No PR yet.
+- No builder. `t547-skill-updates` (session 387fb31b) is stopped and waits for its closeout.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -100,8 +95,6 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- At #547's PR: did the security-review agent read the diff? It is the first of the three builders that #574 still
-  waits for (issues/574 issuecomment-8126364677). Record it there.
 - 2026-12-28, after 13:17 UTC: the first weekly run with the new report (PR #556). It should keep #43 open with the
   waiting updates and list nothing as removed upstream, since #51 has merged. Record it on #43.
 - 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
@@ -164,6 +157,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-27, Ben by button here: "Merge" for PR #565 at `d17ec81`; the model may start the new skill
   (pull/565 issuecomment-8125532703).
 - 2026-12-27, Ben by button here: "Merge" for PR #575 at `a89f146` (pull/575 issuecomment-8126489258).
+- 2026-12-28, Ben by button here, in his own words: the recommendation for PR #580 at `03f5c6e` accepted, so merged as
+  `16cddcc`; the safety audit's table is answered with no flag change (issues/547 issuecomment-8149884223).
 
 ## Reference
 
