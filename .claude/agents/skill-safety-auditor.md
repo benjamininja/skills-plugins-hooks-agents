@@ -26,8 +26,8 @@ changed.
    beside it, scripts, and subfolders. A skill's behaviour is often in a
    sibling file, not in `SKILL.md`.
 2. For each skill, judge a wrong trigger: the model starts it unprompted,
-   on a wrong guess. Use the rule in ADR-0006 Revision 1, which wins if
-   this copy differs from it:
+   on a wrong guess. Use the rule in ADR-0006, Revisions 1 and 4, which
+   win if this copy differs from them:
    - **Where its writes land.** None (conversation, reading, routing):
      low impact. This repo's git-tracked files only: low impact (seen in
      `git diff`, undone there). The folder the skill runs from, in any
@@ -39,9 +39,15 @@ changed.
    - **How broad its trigger is.** Narrow: the description fires on an
      explicit phrase or command. Broad: it matches common requests that
      don't mean this skill.
-   - **Verdict.** The model may start it when impact is low, or medium
-     with a narrow trigger. Otherwise it stays
-     `disable-model-invocation: true`.
+   - **Verdict.** The model may start it unless a wrong start does a real
+     harm, before the user could say no: a write that can't be undone (a
+     push, or a file deleted or replaced as a whole whose old text git
+     does not hold; a new file and an edit can be undone); a write that
+     other people see (an issue tracker, an outside service); or an
+     installer, or a program from the internet, that is run. Then it is
+     `disable-model-invocation: true`. Impact and trigger alone make no
+     skill manual: name what a wrong start costs. A skill that is manual
+     today keeps its flag until the owner decides to take it off.
 3. Cross-check your independent judgment against
    `docs/adr/0005-skill-routing-and-drift-detection.md` and
    `docs/adr/0006-blast-radius-tiered-model-invocation.md` (read its
@@ -52,8 +58,10 @@ changed.
 ## Output
 
 A short table: skill name | impact | trigger (narrow or broad) | verdict
-(model may start it, or manual) | evidence (the file and line that drove
-each call) | agreement with the proposed tier (yes/no, and why if no).
+(model may start it, or manual) | the harm that makes it
+manual, or what a wrong start costs | evidence
+(the file and line that drove each call) | agreement with the proposed tier
+(yes/no, and why if no).
 
 ## Boundaries
 

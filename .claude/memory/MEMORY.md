@@ -43,10 +43,9 @@
   nudge-not-auto-invoke design, junction drift detection; status now notes
   partial supersession by ADR-0006
 - `docs/adr/0006-blast-radius-tiered-model-invocation.md` — the model may
-  start a skill when a wrong start does little harm (impact and trigger
-  breadth, Revision 1). Of the five skills it was written for, `grill-me`,
-  `grill-with-docs` and `writing-for-agents` are still here; `wayfinder`
-  stays manual (external issue-tracker writes)
+  start a skill unless a wrong start does a named real harm (Revision 4:
+  a write that can't be undone or that others see, an installer, or a
+  program from the internet); it holds the verdicts of the 18 skills audited in #176
 - `docs/adr/0007-first-subagents-vendor-sync-and-safety-audit.md` — first
   `.claude/agents/` roster in this repo: `vendor-sync-reapply` (background)
   and `skill-safety-auditor` (foreground), both born from gaps found while
