@@ -10,29 +10,30 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 18:46 UTC, during the day.
+Last state-back: 2026-12-28, 19:04 UTC, at the 300K save.
 
 ## Current
 
 ### Saved
 
-2026-12-28, 18:46 UTC, by session b8e953ed-601d-471d-a968-0eacb1ee10f4 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 18:16 UTC.
-**At work, not prepared.** Compacts since the last clear: 0. Reset by this session: the general manager (from `ad62348`), the owner-queue manager (from `f7bb9c1`) and the docs manager (from `8b63149`), all three between 18:28 and 18:34 UTC.
+2026-12-28, 19:04 UTC, by session b8e953ed-601d-471d-a968-0eacb1ee10f4 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 18:16 UTC.
+**Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. All three managers were reset by this session between 18:28 and 18:34 UTC.
+This block: 131 lines, about 16004 bytes.
 
 ### Next
 
 **The order at a start.** Managers that say in Saved that they are prepared are reset first.
 
-- **Tell Ben what waits on him:** the queue file, and both managers' chats' last lines. Expected: his merge word for PR #594, then for PR #593 and PR #529.
-- **What carries `waits:planner` comes first:** it will be PR #529, for the count at its new head (item 1).
+- **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: his merge words for PR #594 and PR #529, later for PR #593.
+- **What carries `waits:planner` comes first:** it is on #585, for dynasty's answer (item 3).
 
-1. **PR #529** (#295, medium), "Finish it small". The count at `a40c0e1` was within its limits (23, 38, 1.015; pull/529 issuecomment-8159012710). The review then found four blocking points (issuecomment-8159199697). **Ruled (issuecomment-8159234635):** R1 and R3 are fixed, R2 and R4 become named limits, and there is no second answer round. The builder is at work on it. **Due from the planner: the count at the new head,** at most 25, 40 and 1.10; the method, about five minutes, stands in the planner's local memory. A new finding worse than `main`, or a count above the limits, goes to Ben by button. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
+1. **PR #529** (#295, medium), "Finish it small", at head `eca8c2b`: the count is within all three limits, 23, 38 and 0.998 (pull/529 issuecomment-8161063120). R1 and R3 are fixed, R2 and R4 are named limits (the ruling: issuecomment-8159234635). Left, with the general manager: the re-check, the hook tests, the hygiene check, Ben's merge word. There is no second answer round: a new finding worse than `main` goes to Ben by button. After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
 2. **PR #591 is merged** (`eca969e`, #586), on Ben's word; the limit on outside pull requests is recorded as his (pull/591 issuecomment-8160196034). **Its follow-ups were stopped by Ben at their first read, and nothing of them is done; go on only on his word:**
    - the order of the skill tickets: #587 is free of #586 and shares files with #585 and #588, so it would stand right after #585;
    - Ben's `preferences-detail.md`: rounds in place of one question at a time, by a pull request in his settings repository;
    - the files of item 5.
 3. **#581 is merged** (PR #589, 18:17 UTC). What it freed:
-   - **#584** (low, owner-queue lane): PR #594 at `e2f0612`, no breach by the planner's read (pull/594 issuecomment-8160372868), no blocking finding. Left: CI and Ben's merge word, in that manager's chat. After the merge: item 6. The row of ADR-0021 in `docs/adr/README.md` lacks Revision 6: it goes into the planner's next text PR, unless #594 gets another commit.
+   - **#584** (low, owner-queue lane): PR #594 at `e2f0612`, no breach by the planner's read (pull/594 issuecomment-8160372868), no blocking finding, CI green. Left: Ben's merge word, in that manager's chat. After the merge: item 6. The row of ADR-0021 in `docs/adr/README.md` lacks Revision 6: it goes into the planner's next text PR, unless #594 gets another commit.
    - **#585** (low, docs lane): PR #593. **No merge before dynasty's comment on #585.** The dynasty planner had saved, so the question stands on its ticket (dynasty issues/884 issuecomment-8160518604), and it answers after Ben has restarted it. Then `waits:planner` comes off #585. After the merge: Ben is asked about the uploaded copies in his Claude account, `.claude/memory/MEMORY.md` is corrected, and the next skill ticket goes to Ready.
    - **#590** is done (PR #592, `5fcfe06`).
 
@@ -58,8 +59,8 @@ Last state-back: 2026-12-28, 18:46 UTC, during the day.
 
 ### Waiting
 
-- **On Ben:** the merge word for PR #594, in the owner-queue manager's chat; the restart of the dynasty planner; his word on the follow-ups of item 2. The queue was empty at 18:37 UTC. Later: the merge words for PR #593 and PR #529, the point of item 4 and the Action of item 5.
-- **On the general manager:** the round on PR #529. **On the docs manager:** PR #593. **On the owner-queue manager:** PR #594.
+- **On Ben:** the merge word for PR #594, in the owner-queue manager's chat; the restart of the dynasty planner; his word on the follow-ups of item 2. The queue was empty at 19:01 UTC; the planner's own restart comes into it by the general manager. Coming: the merge word for PR #529. Later: the merge word for PR #593, the point of item 4 and the Action of item 5.
+- **On the general manager:** the re-check and the re-proof of PR #529. **On the docs manager:** PR #593. **On the owner-queue manager:** PR #594.
 - **On the dynasty planner:** its comment on #585. An objection to the form of a map, from it or from the Dugout Standard planner, would come on #586.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
@@ -96,6 +97,8 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, the planner: #584's brief names three more files, for the version alone (issues/584 issuecomment-8160117470).
+- 2026-12-28, Ben, with PR #591: no session merges a pull request from outside the repository, also on his direct word (pull/591 issuecomment-8160196034).
 - 2026-12-28, the planner: six advisory points of PR #591's review are taken up before Ben's word, F7 is a question to the two other planners (pull/591 issuecomment-8160022067, issues/586 issuecomment-8160055394).
 - 2026-12-28, the planner: on PR #529, R1 and R3 are fixed, R2 and R4 become named limits, all inside Ben's "Finish it small", with no second answer round (pull/529 issuecomment-8159234635).
 - 2026-12-28, the planner: #574 and #359 are closed as met (issues/574 issuecomment-8159237218, issues/359 issuecomment-8159239093).
