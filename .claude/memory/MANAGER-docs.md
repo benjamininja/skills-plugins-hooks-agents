@@ -32,31 +32,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 18:16 UTC, by session 1d0ce45a-9b50-40ee-b01a-81deac62442b, the lane's fourteenth start.
-**Prepared, at the end of the day** (Ben's word, by the planner's message). Compacts since the last clear: 0.
-**Accuracy pass** made at this time: `state_refs.py`, then each item under Next, Waiting and In flight against its
-record on GitHub. Not checked: the older lines under Decided, beyond the state of the tickets they name.
-This block: 149 lines, about 10772 bytes. The read list: about 52813 bytes, the queue file's 14,019 included.
+2026-12-28, 11:55 UTC, by session d0c93d9b-f00f-40fd-964c-a4e09244f10f, the lane's fifteenth start, made by a reset
+of the Tools planner (its app id checked against Peers). At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-One builder stands idle with work left, `t547-skill-updates`: see In flight. No subagent or background run is left.
-`main`, the main checkout and the live clone stand at `e8bd51c` (PR #578, new `session-rules` text). `main`'s tests
-there: ended green.
-Worktrees: locked 3 (one of this lane), refused for another reason 5 (four `state/` ones and the planner's
-`planner-security-text`), all else 0; no loose branch.
+`main`, the main checkout and the live clone stand at `e8bd51c`; `main`'s tests there ended green.
 
 ### Next
 
-1. **#547: a fresh builder goes on with it, in the morning** (medium; Ben's go in the body holds). Ben has run the 18
-   updates and all are in (issues/547 issuecomment-8127171056).
-   - **The updates are not committed.** They stand only in the worktree `t547-skill-updates`, 77 changed paths on
-     `a0d9e03`: nothing there is removed, restored or switched.
-   - Replace the builder (`reset.md`, "Builders"; `dispatch.md`, "Follow up"): the same name, tier and ticket, with
-     `-NoSetup`. Its brief: the ticket's body, the plan (issuecomment-8126793700) and the comment above, from the
-     plan's "After Ben's run" on. Two things that text must keep: the six records the check calls stale are put back,
-     but for `semantic-model-rest-api.md`; and the bless command goes by `.venv/Scripts/python.exe`, since the text of
-     the agent `vendor-sync-reapply` names a form that is refused.
-   - Then the builder posts the audit tables on the ticket and sends a ready Decision for Ben: to the queue.
+1. **#547: the fresh builder is at work** (medium; Ben's go in the body holds; see In flight). Its brief: the plan
+   (issuecomment-8126793700) from "After Ben's run" on, with the raw updates as a first commit of their own.
+   - Until that commit exists, the updates stand only in the worktree `t547-skill-updates`: nothing there is
+     removed, restored or switched.
+   - It posts the audit tables on the ticket and sends a ready Decision for Ben: to the queue, by the general manager.
    - The PR: likely 600 lines or more, so two review passes at `high`. At the re-proof, also the check with no
      argument on a copy of the head's tree: no `UPDATE available` for the 18 names.
    - Ben's word at the head: `skills/`, `plugins/` and `vendor-skills.json` change. After the merge, one line to the
@@ -73,7 +61,7 @@ Worktrees: locked 3 (one of this lane), refused for another reason 5 (four `stat
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-27, 17:39 UTC: no mark.
+     2026-12-28, 11:45 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
@@ -84,9 +72,9 @@ Worktrees: locked 3 (one of this lane), refused for another reason 5 (four `stat
 
 ### In flight
 
-- `t547-skill-updates`, session f1ad644d-b961-48e8-9bb4-f652682578d7, ticket #547, medium, branch
-  `worktree-t547-skill-updates` at `a0d9e03`, no commit of its own and no PR. Its plan is posted; it was not woken
-  after Ben's run.
+- `t547-skill-updates`, session 387fb31b-153d-495d-841f-f53ecdda6c48, ticket #547, medium, branch
+  `worktree-t547-skill-updates` from `a0d9e03`, started 2026-12-28, 11:45 UTC. It takes the place of f1ad644d, which
+  is stopped. No PR yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
