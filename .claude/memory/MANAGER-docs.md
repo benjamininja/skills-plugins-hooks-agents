@@ -32,22 +32,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:53 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
+2026-12-28, 22:12 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
 Tools planner. Not prepared: at work. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `f937a7e` (PR #600). Its tests are green.
+`main` and the main checkout stand at `6fdffc1` (PR #601). Its tests were running at this save (run 52396332440).
 The plan's weekly usage stood at 10% on 2026-12-28, 21:45 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left.
-This block: 160 lines, 11548 bytes.
+One background run: a wait for that test run. It needs no hand-over: the run is read on GitHub.
+This block: 160 lines, 11674 bytes.
 
 ### Next
 
-1. **#596,** the count of vendor-cache mirrors and one README heading: low, this lane, being built (In flight). When its PR
-   is green: a full review at low, one pass (`tools/build_catalog.py` is code); the re-proof, with `CATALOG.md` changed in
-   the one line only; then Ben's merge word by button here, since `README.md` is outside the list that merges on Green
-   alone; one line to the general manager before and after; the closeout after its pull.
+1. **Merge PR #602 (#596) at `6a84861`,** on Ben's word (pull/602 issuecomment-8165974896), when `main`'s tests on `6fdffc1` are green:
+   review and re-proof are done (pull/602 issuecomment-8165958181). Read its Green again, one line to the general manager
+   before and after; after its pull `closeout.py` for `t596-catalog-count`, then `claude rm b5ec1d94`. The builder is stopped.
 2. **#176, the audit:** nothing comes to this lane. Ben chose that all five skills stay as they are
    (issues/176 issuecomment-8165390390). ADR-0006 is the planner's, PR #601.
 3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
@@ -73,8 +72,8 @@ This block: 160 lines, 11548 bytes.
 
 ### In flight
 
-- `t596-catalog-count`, #596, low, session b5ec1d94-0258-4dbd-88f9-e5a4d97c332c, dispatched 2026-12-28 from `f937a7e`.
-  No PR yet.
+- `t596-catalog-count`, #596, low, session b5ec1d94-0258-4dbd-88f9-e5a4d97c332c, stopped. PR #602, head `6a84861`, waits
+  for green tests on `main`.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit` and `t599-apache-text`; the branches on
   origin are left for the general manager's sweep.
 
@@ -186,6 +185,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   (pull/595 issuecomment-8163790628).
 - 2026-12-28, Ben by button here: "Merge" for PR #598 at `270e10d` (pull/598 issuecomment-8165007172).
 - 2026-12-28, Ben by button here: "Merge" for PR #600 at `338b12a` (pull/600 issuecomment-8165367747).
+- 2026-12-28, Ben by button here: "Merge" for PR #602 at `6a84861` (pull/602 issuecomment-8165974896).
 - 2026-12-28, Ben by button in the pane: the audit of all 18 skills starts (issues/176 issuecomment-8165062693).
 
 ## Reference
@@ -225,3 +225,5 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - A builder's security-review agent gets its diff only by the prompt that `references/builder.md` gives since
   PR #578; a brief need not repeat it.
 - `deep-research` is no skill of this repository: it comes with the Claude desktop app (pull/583 issuecomment-8150496333).
+- A builder's message can miss this session while it stands idle: the builder of #596 did not find it in the session
+  list (2026-12-28). The builder's state-back on its ticket holds the report: look there and at `gh pr list`.
