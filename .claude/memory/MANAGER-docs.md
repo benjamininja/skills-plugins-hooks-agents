@@ -32,36 +32,36 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 19:50 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
+2026-12-28, 20:29 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
 Tools planner. Not prepared: it works on. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `4eebfce` (PR #593). `main`'s tests there were still running:
-read them before the next merge.
-The plan's weekly usage stood at 8% at 19:46 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+`main`, the main checkout and the live clone stand at `4eebfce` (PR #593). `main`'s tests there ended green.
+The plan's weekly usage stood at 8% at 20:29 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
 
 ### Next
 
-1. **#585 is merged** (PR #593, `4eebfce`, on Ben's word). Left:
-   - read `main`'s run on `4eebfce`; red there is a revert PR and an Action for Ben;
-   - Ben's Action for the ten empty links is in the queue, with this session's id. When
-     it is ticked: list the Claude skills folder, and record on #585 that the ten are gone. The planner asks Ben about
-     the copies in his Claude account.
-2. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
+1. **#587 is being built** (In flight, below), on Ben's go (issues/587 issuecomment-8163267976). When its PR is green:
+   - read its changed lines first: 600 or more ask for two review passes, at `low`;
+   - the vendor check on the PR's tree (Facts, below): no row for the three, no fork, one known edit for `tdd`;
+   - the PR changes an ADR, so the `check-in-hygiene` result is read too;
+   - then Ben's merge word by button. The planner changes the lines under `.claude/` itself.
+   - After the merge: three more empty links for Ben, as the Action of #585 had them; then #588.
+2. **#585 is merged and closed out.** Left: Ben's Action for the ten empty links is in the queue, with this session's
+   id. When it is ticked: list the Claude skills folder, and record on #585 that the ten are gone. The planner asks Ben
+   about the copies in his Claude account.
+3. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
-   - Both stand in Backlog (2026-12-28, 19:52 UTC). The planner said that it puts #587 in Ready after the merge of
-     PR #593; a dispatch waits for that column and for the pull.
-   - **#587,** the last three skills: low, this lane. The planner is asked to take the empty tags of `manifest.json`
-     into its text (issues/587 issuecomment-8160473425).
-   - **#588,** one file with the MIT notices of the five sources: low, this lane. The manager compares the five
+   - **#588,** one file with the MIT notices of the five sources: low, this lane, after #587's PR has merged. It stands in
+     Backlog, so it waits for the planner's Ready too. The manager compares the five
      copyright lines with the sources at re-proof (`gh api repos/<source>/license`).
    - #176's own audit waited for #585, which is merged: the planner's word on its start.
-3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
@@ -76,11 +76,13 @@ No subagent or background run is left. No memory was written: nothing new for it
 
 - On Ben: the Action "Remove the ten empty skill links on this machine" (#585), in the queue with
   session d748dd45-d979-45c7-958d-6d966ddf86a4.
-- On the Tools planner: #587 in Ready.
+- On the Tools planner: #588 in Ready, after #587. It is prepared and waits for its restart: what is for it goes on the
+  ticket, with `waits:planner`.
 
 ### In flight
 
-No builder and no open PR of this lane.
+- `t587-remove-three-skills`, #587, low, session b2925b1b-5aaa-4eb4-a5d1-8339c6ac2d3e, dispatched 2026-12-28 from
+  `4eebfce`. No PR yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -93,6 +95,7 @@ No builder and no open PR of this lane.
 - #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
 - #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
 - #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding, closed out.
+- #587, 2026-12-28: being built. It has Ben's go too.
 
 ### Peers
 
