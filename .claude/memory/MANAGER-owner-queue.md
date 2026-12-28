@@ -34,16 +34,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 20:35 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
-**tools-owner-queue-manager**. **Prepared,** at the mod's ask (idle 45 minutes). No builder is at
-work, no background command, no subagent. Compacts since the last clear: 0. **It has no work until
-the live try,** so it needs no reset before that try asks for a fix or passes.
+2026-12-28, 22:23 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
+**tools-owner-queue-manager**. **Prepared, at the end of the day:** Ben has ended it for tools. No
+builder is at work, no background command, no subagent. Compacts since the last clear: 0.
+**This lane has no work in the morning, so it is not reset then.** It needs a reset when the live
+try (Next, 1) fails and asks for a fix, or when it passes.
+The accuracy pass was made at this save, with `state_refs.py`: every ticket and PR under Next,
+Waiting and In flight has the state this file gives it. Not checked: the live checks under Reads
+and checks due, which need Ben's screen.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
-`main` is green at `4eebfce`. #584's merge, `9ddcadc`, was green too and both checkouts were pulled to
-it; the pull to `4eebfce` is the general manager's.
-Worktrees: merged and still there 0, open PR 1, locked 1, refused for another reason 4; none is this
-lane's but its state worktree. Loose branches: 0.
+`main` is green at `1094d4a` (PR #602), read at this save. Both checkouts stand
+there.
+Worktrees and branches: none is this lane's but its state worktree.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
@@ -52,9 +55,11 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **The new live try of #563** is the planner's, on #426 (issuecomment-8161196252), at one of its
-   saves, once the desktop app has been opened again; Ben is asked first. The fix, #584, is
-   merged, pulled and closed out.
+1. **The new live try of #563** is the planner's, on #426, at one of its saves; Ben is asked first.
+   The pane of the chat that sends must show `owner-queue 0.24.1`, and at least one other chat is
+   open. The tools chats' processes started after the pull of 0.24.1, so they may have it without
+   the app being opened again; if the pane shows an older number, the app is opened again first
+   (issues/426 issuecomment-8166239246). The fix, #584, is merged, pulled and closed out.
 2. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
    part: a last push of its state, and the state PR of this branch, which merges on Ben's word.
 
@@ -63,10 +68,7 @@ The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417)
 ### Waiting
 
 - On Ben: nothing. No entry of this session is in the queue.
-- On the planner: the live try (Next, 1). It was itself prepared at 20:26 UTC and waits for Ben's two
-  lines (its entry in the queue), so the prepared line of this save stands on #407.
-- Running chats keep the mod they loaded, 0.24.0 or older, until the desktop app is opened again.
-- No merge here before `main` is green on its newest commit.
+- On the planner: the live try (Next, 1), on Ben's yes.
 
 ### In flight
 
