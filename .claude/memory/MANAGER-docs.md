@@ -32,26 +32,23 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 21:05 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
+2026-12-28, 21:15 UTC, by session b898e71a-0afb-48d7-a543-f379a342aad3, the lane's nineteenth start, a reset by the
 Tools planner. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 `main`, the main checkout and the live clone stand at `357dce4` (PR #595), and its tests ended green.
 The plan's weekly usage stood at 9% on 2026-12-28, about 21:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-A background watch of the free memory runs in this session. It changes nothing, and a clear may stop it.
+No subagent or background run is left.
 
 ### Next
 
-1. **Dispatch #588,** one file with the MIT notices of the five sources: low, so under the trial of #300. The start
-   check passed (open, no blocker, no hold, card in Ready), the brief passed the lint, and the dry run is right but for
-   the memory: 6,807 MB free at 21:00 UTC, floor 7,168. The watch reports two looks in a row of 7,400 MB or more. Then
-   the dry run again, `-Apply`, the dispatch line on the ticket, and the card to In Progress. Name: `t588-mit-notices`.
-   No override without Ben's word in this chat. The five copyright lines were compared with the sources on
-   2026-12-28 and match the ticket's table; the re-proof compares them with the new file.
+1. **#588 is being built** (`t588-mit-notices`). When its PR is reported green: the reviewer, where the rules ask for
+   one, the re-proof, then the merge. The re-proof compares the five copyright lines of the new file with the ticket's
+   table, which matched the sources on 2026-12-28.
 2. **#176,** the audit of the 18 skills left, no file change: medium. Ben's words stand on the ticket, but they were
    given in the planner's chat, so the go is asked as a Decision in the queue. On his yes: record it on #176, then
-   dispatch when the memory allows (`t176-skill-audit`). It shares no file with #588.
+   dispatch when the memory allows (`t176-skill-audit`; at 21:00 UTC a second builder did not fit: floor 7,168 MB). It shares no file with #588.
 3. **#596,** two small texts from the review of PR #595: low, this lane, blocked by #588. After #588's merge.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
@@ -72,13 +69,12 @@ A background watch of the free memory runs in this session. It changes nothing, 
 - On Ben, in the queue with session b898e71a-0afb-48d7-a543-f379a342aad3:
   - the Action `Remove the thirteen empty skill links on this machine` (#587, #585). When it is ticked: list the Claude
     skills folder, and record on #585 and #587 that they are gone;
-  - the Decision `Start the audit of the 18 skills now?` (#176), sent to the general manager at 21:00 UTC. Look whether
-    it stands in the queue.
-- On the machine: memory for one more builder.
+  - the Decision `Start the audit of the 18 skills now?` (#176), which stands in the queue.
 
 ### In flight
 
-- None. `t587-remove-three-skills` (#587) is closed out (issues/587 issuecomment-8164189099); its branch on origin is
+- `t588-mit-notices`, #588, low, session df84b04a-b4ea-418d-bb7b-40bb0ddfa1e5, dispatched 2026-12-28 from `357dce4`.
+- Closed out: `t587-remove-three-skills` (#587) is closed out (issues/587 issuecomment-8164189099); its branch on origin is
   left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
@@ -93,7 +89,8 @@ A background watch of the free memory runs in this session. It changes nothing, 
 - #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
 - #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding, closed out.
 - #587, 2026-12-28: went right. PR #595 merged as `357dce4` on Ben's word; tier held, two advisory findings (#596).
-  It had Ben's go too.
+  It had Ben's go too. Closed out.
+- #588, 2026-12-28: running.
 
 ### Peers
 
