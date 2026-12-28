@@ -36,27 +36,25 @@ This file stands in for `MANAGER.md` in that read list.
 Tools planner. At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main` stands at `c220a73` (PR #598); its tests were running at this save. The general manager is asked for the pulls:
-look at both checkouts' heads before a closeout or a dispatch.
+`main`, the main checkout and the live clone stand at `c220a73` (PR #598). Its tests (run 52390264949) were still
+running at this save: read them before a merge or a dispatch.
 The plan's weekly usage stood at 9% on 2026-12-28, about 21:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
 
 ### Next
 
-1. **#588 is merged** (PR #598, `c220a73`, on Ben's word). Left: the read of `main`'s tests, and the closeout of
-   `t588-mit-notices` once the general manager reports its pull.
-2. **Then #599,** the source's own license text beside `frontend-design`: low, under the trial of #300. It waits for the
+1. **#599,** the source's own license text beside `frontend-design`: low, under the trial of #300. It waits for the
    planner (`waits:planner`): the card to Ready, and a yes to how the file reaches the builder
    (issues/599 issuecomment-8165017057). It changes a file under `skills/`, so its merge needs Ben's word.
-3. **#176,** the audit of the 18 skills left, no file change: medium. Ben's words stand on the ticket, but they were
+2. **#176,** the audit of the 18 skills left, no file change: medium. Ben's words stand on the ticket, but they were
    given in the planner's chat, so the go is asked as a Decision in the queue. On his yes: record it on #176, then
    dispatch when the memory allows (`t176-skill-audit`; at 21:00 UTC a second builder did not fit: floor 7,168 MB). It shares no file with #588.
-4. **#596,** two small texts from the review of PR #595: low, this lane. After #599, by the planner's order.
-5. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
+3. **#596,** two small texts from the review of PR #595: low, this lane. After #599, by the planner's order.
+4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
-6. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **#545 holds the first full read.** This lane's part is done, its three asks are settled; the rest is
      the planner's.
@@ -74,14 +72,11 @@ No subagent or background run is left.
     skills folder, and record on #585 and #587 that they are gone;
   - the Decision `Start the audit of the 18 skills now?` (#176), which stands in the queue.
 - On the Tools planner: #599. It is prepared for its clear; its restart is an Action in the queue.
-- On the general manager: the pulls after PR #598.
 
 ### In flight
 
-- `t588-mit-notices`, #588, low, session df84b04a-b4ea-418d-bb7b-40bb0ddfa1e5, dispatched 2026-12-28 from `357dce4`.
-  PR #598 merged; closeout due.
-- Closed out: `t587-remove-three-skills` (#587) is closed out (issues/587 issuecomment-8164189099); its branch on origin is
-  left for the general manager's sweep.
+- None. `t587-remove-three-skills` and `t588-mit-notices` are closed out; their branches on origin are left for the
+  general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -97,7 +92,7 @@ No subagent or background run is left.
 - #587, 2026-12-28: went right. PR #595 merged as `357dce4` on Ben's word; tier held, two advisory findings (#596).
   It had Ben's go too. Closed out.
 - #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
-  from the ticket's own text and was fixed before the merge.
+  from the ticket's own text and was fixed before the merge. Closed out.
 
 ### Peers
 
