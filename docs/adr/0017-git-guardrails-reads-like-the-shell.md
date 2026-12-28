@@ -114,6 +114,20 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   which after a word is only `then`, `do`, `else`, `elif`, `if`, `while`,
   `until`, `time` or an exclamation mark. Ben chose this smaller way over a
   list of all syntax that the reader parses (#295, 2026-12-26).
+- Two cuts (#295, Ben's answer of 2026-12-28, "Fix it once more"). The new
+  cut above replaced the one of the hook before #295, and each review round
+  found a spelling in which the new cut loses what the old one caught, so
+  the old cut runs beside it, word for word. A piece of the old cut that
+  holds more than one command, and that the new cut did not give, is read
+  whole as well, by the readings that hook had and none of the odd-syntax
+  readings (with them, harmless scripts would be refused again); the word
+  reader of today is used, not the code of then. The text
+  with every redirection pair reduced is exactly the one of the hook before
+  #295, so it leaves input duplication alone; the first text still reduces
+  it. On the cut the hook is therefore not weaker than the hook before #295.
+  One exception was found: an option of git of its own that stands after a
+  later word that reads as git can swallow the word that was refused before;
+  git itself does not take such an option there.
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
   marks; a git name and its verb both built at run time, such as both kept
@@ -130,11 +144,10 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
 - The reader is not complete, and the search for its gaps ended (#295, Ben's
   choice of 2026-12-28). Two review rounds each closed the forms they were
   given, and the next reviewer still found a near neighbour in most classes.
-  Over 37,202 real commands of the sessions, odd syntax hid no harmful git
+  Over 40,433 real commands of the sessions, odd syntax hid no harmful git
   command. So what the reader does is kept, the one rule that refused
-  harmless commands is narrowed, and these classes stay open. The hook of
-  `main` passes each of them too, so none of them is a protection that
-  `main` had:
+  harmless commands is narrowed, the old cut runs beside the new one, and
+  these classes stay open:
   - a text nested in another whose inner quotes are escaped, and one other
     kind of quoting with an escaped quote;
   - an escaped redirection sign, or an escaped separator, inside an outer

@@ -702,7 +702,7 @@ function emit(note, text,    key) {
   seen[key] = 1
   print note US text
 }
-function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r, t) {
+function readings(seg, v0, plain,    m, mode, s, pass, cnt, k, nx, r, t) {
   if (seg ~ /^[ \t]*$/) return
   split("", seen)
   seen[collapse(seg)] = 1
@@ -723,6 +723,8 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r, t) {
       s = r
     }
   }
+  # plain: read as the hook before #295 read it, with no odd-syntax readings
+  if (plain) return
   odd(seg, 0); odd(seg, 1)
   # a quoted text that an outer command reads again as a command, with its
   # own quotes
@@ -951,6 +953,15 @@ function cmdstart(s, i,    j, k, ch, w) {
 # PowerShell argument bracket) read as a sentence. The word case opens a case
 # pattern only where a command starts, which after a word is only then, do,
 # else, elif, if, while, until, time or an exclamation mark.
+# This cut is not the only one: each of its slips can lose what the cut of the
+# hook before #295 caught, so that cut runs beside it (toplevel_main below,
+# word for word), and a piece it gives that this cut did not is read whole,
+# without the odd-syntax readings. On the cut the hook is therefore not weaker
+# than the hook before #295: what that hook refused because of how it split a
+# command, this one refuses too, and what it adds on the cut is only what that
+# hook refused. The one exception found: an option of git of its own that
+# stands after a later word that reads as git can swallow the word that was
+# refused before; git does not take such an option there.
 function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
   nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS); split("", CM)
   for (i = 1; i <= L2; i++) {
@@ -989,6 +1000,29 @@ function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
   }
   T[++nt] = substr(s, start)
 }
+# The cut of main, word for word, under a second name: its pieces go to U and
+# their number to nu. Each slip that the new cut above can have is a command
+# that this cut still splits as the hook before #295 did, so a piece it gives
+# that the new cut did not is read whole, with no odd-syntax readings.
+function toplevel_main(s,    i, c, q, depth, bt, start, L2) {
+  nu = 0; q = ""; depth = 0; bt = 0; start = 1; L2 = length(s)
+  for (i = 1; i <= L2; i++) {
+    c = substr(s, i, 1)
+    if (q != "") { if (c == q) q = ""; else if (q == DQ && c == BS) i++; continue }
+    if (c == BS) { i++; continue }
+    if (c == SQ || c == DQ) { q = c; continue }
+    if (c == BT) { bt = !bt; continue }
+    if (c == "(") { depth++; continue }
+    if (c == ")") { if (depth > 0) depth--; continue }
+    if (depth || bt) continue
+    if (c == ";" || c == "&" || c == "|") {
+      U[++nu] = substr(s, start, i - start)
+      if ((c == "&" || c == "|") && substr(s, i + 1, 1) == c) i++
+      start = i + 1
+    }
+  }
+  U[++nu] = substr(s, start)
+}
 # The top-level cwd (above, at HOOK_CWD), from the input with its line ends
 # flattened. Empty when there is none.
 function cwd_of(s,    n, depth, i, c, j, d, key, k, m) {
@@ -1023,12 +1057,21 @@ NR == 1 { print cwd_of($0); next }
 {
   print "\036"
   toplevel($0)
+  split("", GAVE)
   for (t = 1; t <= nt; t++) {
+    GAVE[T[t]] = 1
     tt = T[t]
     gsub(/(&&|\|\||;|\||&)/, "\n", tt)
     np = split(tt, P, "\n")
     for (p = 1; p <= np; p++) readings(P[p], 1)
     if (np > 1) readings(T[t], 0)
+  }
+  toplevel_main($0)
+  for (t = 1; t <= nu; t++) {
+    if (U[t] in GAVE) continue
+    tt = U[t]
+    gsub(/(&&|\|\||;|\||&)/, "\n", tt)
+    if (split(tt, P, "\n") > 1) readings(U[t], 0, 1)
   }
 }'
 
@@ -1051,10 +1094,12 @@ NR == 1 { print cwd_of($0); next }
 # A sign after an odd run of backslashes is a plain word in Bash, so its `&`
 # or `|` stays a separator: only an unescaped pair is reduced. PowerShell has
 # no backslash escape, so REDIRECTED_ALL reduces every pair, and it is read too
-# when it differs.
+# when it differs. REDIRECTED_ALL is the text of main: it reduces the pairs
+# that main reduces and not input duplication (`<&`), which only REDIRECTED
+# reduces; reducing it there took away refusals of main.
 reduce_pair() {
   local s=$REDIRECTED out='' piece run
-  REDIRECTED_ALL=${REDIRECTED_ALL//"$1"/"$2"}
+  [[ "$1" != '<&' ]] && REDIRECTED_ALL=${REDIRECTED_ALL//"$1"/"$2"}
   while [[ "$s" == *"$1"* ]]; do
     piece=${s%%"$1"*}; s=${s#*"$1"}
     run=${piece##*[!\\]}

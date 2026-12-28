@@ -143,7 +143,17 @@ this is a behavior adaptation.
   expansion in braces inside a substitution are meant not to end it, so that
   a separator there does not cut a guarded verb from its later arguments. That
   holds for the plain cases only; some forms still cut them (see the limits
-  below). Two of those rules are narrow. A comment sign counts only inside a
+  below). **There are two cuts.** The hook also cuts the command as the hook
+  before #295 did, word for word, beside the new cut. A piece of that old cut
+  which holds more than one command, and which the new cut did not give, is
+  read whole as well, by the readings that hook had and none of the
+  odd-syntax readings of #295 (those would refuse harmless scripts again);
+  the word reader of today is used, not the code of then. So on the cut
+  the hook is not weaker than the hook before #295: each slip of the new cut
+  leaves what the old cut caught still caught. One exception was found: an
+  option of git of its own that stands after a later word that reads as git
+  can swallow the word that was refused before. git itself does not take such
+  an option there. Two of the rules of the new cut are narrow. A comment sign counts only inside a
   substitution, a process substitution, backticks, or a bracket that opens
   where a command starts; in a bracket inside a sentence, such as a ticket
   number in brackets in a commit message, it is text. A comment ends where
@@ -158,11 +168,15 @@ this is a behavior adaptation.
   guarded verb, and asks for the plain command. An unknown git option of
   the form `--word` or `--word=value` right after git no longer hides the
   verb; a long flag after a later word that ends in git stays a flag of the
-  subcommand. Input duplication (`<&`) is dropped like output duplication,
-  and neither is dropped when an odd number of backslashes, or PowerShell's
-  escape (a backtick), comes right before its sign: the sign is then a
-  plain word, and the `&` or `|` still ends the command. PowerShell has no
-  backslash escape, so the command is also read with every pair dropped.
+  subcommand. Input duplication (`<&`) is dropped like output duplication
+  in the first text, and neither is dropped there when an odd number of
+  backslashes, or PowerShell's escape (a backtick), comes right before its
+  sign: the sign is then a plain word, and the `&` or `|` still ends the
+  command. PowerShell has no backslash escape, so the command is also read
+  with every pair dropped; that second text is exactly the one of the hook
+  before #295, so it drops `&>`, `>&` and `>|` and leaves `<&` alone (a
+  command of the form that the shell itself refuses keeps its `&` as a
+  separator there).
   These readings cover the forms named here and no more: the classes that
   stay open are listed under "The odd-syntax reader is not complete", below.
 - **Prose in a here-document can be refused.** The hook does not know that
@@ -262,11 +276,9 @@ It does not see:
 Each review round of the reader closed the forms it was given, and the next
 reviewer found a near neighbour in most classes. Ben chose on 2026-12-28 to
 stop there: what the reader does now is kept, the one rule that refused
-harmless commands is narrowed (above), and these classes stay open. The hook
-of `main` passes each of them too, which is why the pull request leaves them
-as limits, and none of them is a protection that `main` had. Over 37,202
-real commands of the sessions, odd syntax hid no harmful git command. The
-classes:
+harmless commands is narrowed (above), the old cut runs beside the new one
+(above), and these classes stay open. Over 40,433 real commands of the
+sessions, odd syntax hid no harmful git command. The classes:
 
 - A text nested in another, whose inner quotes are escaped, and one other
   kind of quoting with an escaped quote, can pass.

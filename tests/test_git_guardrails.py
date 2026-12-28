@@ -379,6 +379,66 @@ def test_a_comment_in_backticks_and_a_case_after_a_condition_word_hide_nothing(c
     assert b"BLOCKED" in result.stderr
 
 
+# The last re-check (#295, N1 to N3): the new cut of a command at its separators
+# lost what the cut of `main` caught, in three classes. The hook now reads the
+# old cut beside the new one. Each refuse case passed through the hook of
+# eca8c2b before this change.
+OLD_CUT_REFUSED = [
+    # a remark in brackets, with a semicolon in it, in a comment inside a substitution
+    ("n1a", "Bash", 'git reset $(true # (a; b)\necho HEAD) --hard'),
+    ("n1b", "Bash", 'git push origin $(true # (a; b)\necho feature) main'),
+    ("n1c", "Bash", 'git reset $(echo HEAD # (a; b)\n) --hard'),
+    ("n1d", "PowerShell", 'git reset $(echo HEAD # (a; b)\n) --hard'),
+    ("n1e", "Bash", 'git clean $(true # (a; b)\necho .) -fd'),
+    # apostrophes in a comment inside backticks, with an escaped one later
+    ("n2a", "Bash", "a=`true # it's; don't`; echo it\\'s; git reset `echo HEAD; true` --hard"),
+    # a number sign after a blank inside an expansion in braces
+    ("n3a", "Bash", 'git reset $(echo ${x/ #/(a;b)}; echo HEAD) --hard'),
+    # input duplication in the second text: the shell refuses this command
+    ("dup-bash", "Bash", "x <& git reset --hard"),
+    ("dup-ps", "PowerShell", "x <& git reset --hard"),
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("case", OLD_CUT_REFUSED, ids=[c[0] for c in OLD_CUT_REFUSED])
+def test_what_the_old_cut_refuses_stays_refused(case, folder, request):
+    _, tool, command = case
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("command", [
+    "git reset $(true # (a b)\necho HEAD) --hard",
+    "git reset $(true # a; b\necho HEAD) --hard",
+    "x=$(true # (a; b)\necho HEAD)\ngit reset --hard",
+    "x=$(ls # (a; b)\n); git reset --hard $x",
+    "a=`true # it's; don't`; git reset `echo HEAD; true` --hard",
+    "x=$(echo ${x/ #/(a;b)})\ngit reset --hard",
+])
+def test_the_controls_of_the_old_cut_stay_refused(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("command", [
+    "x=$(if grep -q case f; then echo a; fi)\ngit status",
+    'echo "if case (done)"; git checkout feature/x',
+    "n=$(while read l; do echo $l; done < f)\ngit add .",
+    "n=`ls # it \\\n`\ngit checkout feature/x",
+])
+def test_harmless_scripts_beside_the_old_cut_still_pass(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 0, result.stderr.decode()
+
+
 def test_branch_name_in_another_segment_does_not_block(on_feature):
     result = run_hook("git push origin my-feature && echo main", project_dir=on_feature)
     assert result.returncode == 0, result.stderr.decode()
