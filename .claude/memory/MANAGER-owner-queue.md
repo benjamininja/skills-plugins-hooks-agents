@@ -39,8 +39,7 @@ This file stands in for `MANAGER.md` in that read list.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's reset of 2026-12-28, 11:33 UTC (`references/reset.md`): the same chat, and the id on the
 message is the planner's under Peers.
-`main` is at `14521f1` (PR #579); its run 52288518837 had not ended at this save. The general
-manager was asked for the pull of both checkouts.
+`main` is green at `14521f1` (PR #579, run 52288518837), where both checkouts stand.
 
 ### Next
 
@@ -48,22 +47,18 @@ manager was asked for the pull of both checkouts.
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **Close out `t577-docs`** (In flight), once the general manager says that the pull is done and
-   `main`'s run on `14521f1` is green: `closeout.py` dry, then `--apply`, then `claude rm 40f5dc54`.
-2. **The live check of #555** (issues/555 issuecomment-8127183642): not made yet. The app opens
-   the throwaway chat only on Ben's own words typed here or his press on the card "Throwaway: live
-   check of #555" (task_2b5bd21b, up since 2026-12-28); he allowed the call, and the app still
-   refused it on a turn a message had started. Then: one clear of that chat, a note, a start line of
-   the branch `state/throwaway-555-check`, and a read of its record in the mod's `sessions/` folder.
-   By the code such a claim takes nothing from another role. No real chat can stand in for it: each
-   of the 29 role chats begun from 17:15 UTC on 2026-12-27 to 11:40 UTC on 2026-12-28 had its start
-   line first.
-3. **The live check of #563** is the planner's, on #426, at its next start; Ben is asked first.
+1. **The live check of #563** is the planner's, on #426; Ben is asked first. This manager has
+   nothing to do in it, but takes a fix that the check asks for.
+2. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
+   part: a last push of its state, and the state PR of this branch, which merges on Ben's word.
+
+The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417); the throwaway chat
+is archived. Its record for `state/throwaway-555-check` stays in the mod's `sessions/` folder and
+holds nothing up.
 
 ### Waiting
 
-- On Ben: his press on the card for the throwaway chat (Next, 2). No entry of this session is in
-  the queue.
+- On Ben: nothing. No entry of this session is in the queue.
 - **Nothing is left for opening the app again to do:** every running role chat, dff-app-manager
   too, has a process that started after the pull of mod 0.24.0 (read 2026-12-28, 11:40 UTC). Ben
   was told to wait for this manager's word on it, so he is told.
@@ -71,9 +66,8 @@ then this manager takes a fix that a check asks for.
 
 ### In flight
 
-- **`t577-docs`**, #577 (closed), session 40f5dc54-497c-4f2f-bcab-f536ddbd8141, stopped, all
-  pushed. Branch `worktree-t577-docs` at `7b1cf45ac9bf25db81bfeff2f5b34b7bdc74ff0f`, PR #579 merged
-  as `14521f1`. Only its closeout is left. It does not count for the trial of #300.
+Nothing. `t577-docs` (#577, PR #579) is closed out: worktree, branch and session removed on
+2026-12-28; its branch on GitHub is left to the general manager's sweep.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
