@@ -166,8 +166,7 @@ Every project's board has the same five columns, in this order:
   a standing record (next section).
 - **A label exists because something reads it:** a rule, a script or a
   view. A project may add its own on that condition.
-- **GitHub's default labels** stay where they are and are not used. The
-  `triage` skill needs three of them.
+- **GitHub's default labels** stay where they are and are not used.
 - **A label in use is renamed,** never deleted and made again, so its
   tickets keep it. The same holds for a milestone.
 
