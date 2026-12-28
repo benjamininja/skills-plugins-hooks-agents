@@ -8,10 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 21:20 UTC, by session
-3693c1be-4361-4a83-b526-d0df13659fbb, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started after 19:44 UTC on 2026-12-28 by its
-planner's reset. **Prepared, at the size alarm, at about 300K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in
+2026-12-28, 21:23 UTC, by session
+f4de0ad2-96a8-4ae1-85ea-d78aa805b81b (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 21:21 UTC on 2026-12-28 by its
+planner's reset. **Running, not prepared: no reset is due.** Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again. The planner is
 prepared too and waits for Ben's two lines (#426).
 
