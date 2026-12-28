@@ -31,7 +31,8 @@
 ## Decisions (ADRs)
 
 - `docs/adr/0001-vendor-cache-fork-pattern.md` — pristine-mirror fork
-  pattern for skills that must diverge from a faithful vendor copy
+  pattern for skills that must diverge from a faithful vendor copy; no
+  skill uses it since 2026-12-28 (#587)
 - `docs/adr/0002-plugin-manifests-only.md` — manifest-only cataloging for
   large upstream plugin bundles with mostly-unused content
 - `docs/adr/0003-junction-vs-symlink-fallback.md` — directory junctions as
@@ -41,11 +42,11 @@
 - `docs/adr/0005-skill-routing-and-drift-detection.md` — router-skill
   nudge-not-auto-invoke design, junction drift detection; status now notes
   partial supersession by ADR-0006
-- `docs/adr/0006-blast-radius-tiered-model-invocation.md` — flips
-  `disable-model-invocation` off for 5 skills (`grill-me`,
-  `grill-with-docs`, `teach`, `writing-great-skills`, `ask-matt`) whose
-  worst-case wrong-trigger is conversation/local-file-write only; `triage`
-  and `wayfinder` stay manual (external issue-tracker writes)
+- `docs/adr/0006-blast-radius-tiered-model-invocation.md` — the model may
+  start a skill when a wrong start does little harm (impact and trigger
+  breadth, Revision 1). Of the five skills it was written for, `grill-me`,
+  `grill-with-docs` and `writing-for-agents` are still here; `wayfinder`
+  stays manual (external issue-tracker writes)
 - `docs/adr/0007-first-subagents-vendor-sync-and-safety-audit.md` — first
   `.claude/agents/` roster in this repo: `vendor-sync-reapply` (background)
   and `skill-safety-auditor` (foreground), both born from gaps found while
