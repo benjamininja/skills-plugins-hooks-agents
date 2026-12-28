@@ -10,7 +10,7 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-28, 12:21 UTC, at the 300K save.
+Last state-back: 2026-12-28, 12:23 UTC, at the 300K save, right before the live try of #426.
 
 ## Current
 
@@ -23,7 +23,8 @@ Last state-back: 2026-12-28, 12:21 UTC, at the 300K save.
 
 **2026-12-28:** the three managers were reset at 11:35 UTC and are at work; at 12:07 none was prepared. PR #579 (`14521f1`) and PR #580 (`16cddcc`, #547) are merged.
 
-1. **First: what the managers bring.** PR #582 (item 4) waits for Ben's merge word; PR #529 (item 5) comes back with `waits:planner` for its last count.
+1. **First: the result of the live try** (item 8). Ben said yes in the planner's chat, and the planner cleared itself right after this save. The new session looks at who sent its start line (the pane, or Ben by hand) and whether the pane shows it as the planner, and posts that with the times on #426.
+2. **Then what the managers bring.** Two of them, general and docs, had a question open to Ben at this save. PR #582 (item 4) waits for his merge word; PR #529 (item 5) comes back with `waits:planner` for its last count.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
@@ -35,7 +36,7 @@ Last state-back: 2026-12-28, 12:21 UTC, at the 300K save.
    - one point for Ben alone, in the planner's local memory: by button, in a calm moment; PR #529's merge settles half of it;
    - at the end: one line without a finding on #482, and the local memory notes on the review go.
 7. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282). **Not on the first morning:** F2 of item 4 must be merged first. Then, in a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-8. **#426, the planner's restart by the pane:** #563 is merged (PR #568, mod 0.24.0). **Next is the live try, and it needs no reopening of the app** (issues/407 issuecomment-8126960360): Ben's button first, since it ends in a clear of the planner's own chat (asked in the planner's chat on 2026-12-28, not answered at this save), then at the first save at 300K. Then the planner's text PR, which also takes the seven review points of PR #582 (F3 of them before the switch of #191), lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. The small findings are settled (issues/426 issuecomment-8126827670).
+8. **#426, the planner's restart by the pane:** #563 is merged (PR #568, mod 0.24.0). **The live try runs at this save,** on Ben's yes (the last comment on #426). On a pass: Then the planner's text PR, which also takes the seven review points of PR #582 (F3 of them before the switch of #191), lifts the hold: `reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences; and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing. The small findings are settled (issues/426 issuecomment-8126827670).
    **#407: the owner-queue lane ends when this check has passed; the one of #555 has** (Ben, issues/407 issuecomment-8126410291), without a new question: "Folding a lane back" in `lanes.md`.
 9. **#427 is closed:** the look at the evening and the morning is posted (issues/427 issuecomment-8149945448). Nothing was lost. The planner had not told Ben what waited on him, so the first morning turn starts with that line.
 10. **#551, a second heavy place** (Ben by button, before the waiting line): part 1, the timing, is asked of the Dugout app manager. When the figures are posted: Ben's button, then part 2 to Ready. **#550,** the waiting line, is designed and `held` until then.
@@ -55,7 +56,7 @@ Last state-back: 2026-12-28, 12:21 UTC, at the 300K save.
 
 ### Waiting
 
-- **On Ben:** the Decision 'Should this repository get a license?' in the queue (#581; Session eb690400-0ba5-4b5d-ba83-efaeea9c09f3; it blocks nothing); his merge word for PR #582, by the general manager; in the planner's chat the button on the live try (item 8). Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
+- **On Ben:** the Decision 'Should this repository get a license?' in the queue (#581; Session eb690400-0ba5-4b5d-ba83-efaeea9c09f3; it blocks nothing); his merge word for PR #582, by the general manager; what the general and the docs manager have asked him in their chats. Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
 - **On the owner-queue manager:** nothing; the live check of #555 passed (issues/555 issuecomment-8149317417). **On the docs manager:** #57.
 - **On the Dugout app manager:** the timing of #551.
 - **Running beside this chat:** nothing.
