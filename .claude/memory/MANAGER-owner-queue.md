@@ -34,17 +34,12 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-27, 18:18 UTC, by session 183c1ead-aee2-44ee-9284-9b28613d3f77, named
-**tools-owner-queue-manager**. **Prepared, at the end of Ben's day:** it takes no new work and
-waits for its reset in the morning. No builder is at work, no background command, no subagent.
-Compacts since the last clear: 0.
+2026-12-28, during the day, by session 16b9b333-51d4-4547-95f7-2150cb3e13c7, named
+**tools-owner-queue-manager**. **At work,** not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
-planner's reset of 18:02 UTC (`references/reset.md`).
-**The accuracy pass was made** at this save: `state_refs.py`, then each item of Next, Waiting, In
-flight and "Reads and checks due" against its record. `main` is green at `e8bd51c`, where the
-general manager's line has both checkouts too. Not checked: the live checks under "Reads and
-checks due", and the older lines under Decided beyond the state of their tickets.
-The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
+planner's reset of 2026-12-28, 11:33 UTC (`references/reset.md`): the same chat, and the id on the
+message is the planner's under Peers.
+`main` is green at `e8bd51c`, where the main checkout and the live clone stand.
 
 ### Next
 
@@ -52,34 +47,34 @@ The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
 then this manager takes a fix that a check asks for.
 
-1. **#577, PR #579,** tier low, on Ben's go "Correct them". Green at `9c7db93`, the review has no
-   blocking finding (pull/579 issuecomment-8127182855). First its three advisory findings, F1 to
-   F3, three sentences in the mod's README: a fresh builder on the same branch (same `-Name
-   t577-docs`, `-NoSetup`), or one message to the old one if it still stands. Then CI at the new
-   head, the three sentences read against the code, `reproof.py`, Ben's merge word by button, the
-   merge, and the closeout after the general manager's pull. Row 0011 of `docs/adr/README.md`
-   stays out: the planner takes it in its text PR for #233.
-2. **The live check of #555** (issues/555 issuecomment-8127183642). The planner's answer: run it,
-   the app need not be opened again (issues/407 issuecomment-8126960360). A throwaway chat gets a
-   note, then a start line of a state branch no role uses, and holds that role. The result goes on
-   the ticket, and the chat is closed after it.
+1. **#577, PR #579,** tier low, on Ben's go "Correct them". A fresh builder corrects F1 to F3 of
+   the review (pull/579 issuecomment-8127182855), three sentences in the mod's README. Then CI at
+   the new head, the three sentences read against the code, `reproof.py`, Ben's merge word by
+   button, the merge, and the closeout after the general manager's pull. Row 0011 of
+   `docs/adr/README.md` stays out: the planner takes it in its text PR for #233.
+2. **The live check of #555** (issues/555 issuecomment-8127183642): not made yet. On 2026-12-28 the
+   app's auto mode refused the call that opens the throwaway chat, so it needs Ben's OK in this
+   chat. The plan: a chat on Haiku that is told to do no work, one clear, a note, then a start line
+   of the branch `state/throwaway-555-check`; read its record in the mod's `sessions/` folder. By
+   the code such a claim takes nothing from another role. No real chat can stand in for it: each of
+   the 29 role chats begun from 17:15 UTC on 2026-12-27 to 11:40 UTC on 2026-12-28 had its start
+   line first.
 3. **The live check of #563** is the planner's, on #426, at its next start; Ben is asked first.
 
 ### Waiting
 
-- On Ben: nothing. No entry of this session is in the queue.
-- **Opening the app again is not needed for the checks.** At 18:17 UTC every running role chat but
-  dff-app-manager (16:51) had started after the pull of mod 0.24.0 (17:15). If that chat is reset
-  in the morning, nothing is left for a restart to do, and this manager tells Ben so: he was told to
-  wait for its word on it.
+- On Ben: his OK for the throwaway chat of #555 (Next, 2). No entry of this session is in the queue.
+- **Nothing is left for opening the app again to do:** every running role chat, dff-app-manager
+  too, has a process that started after the pull of mod 0.24.0 (read 2026-12-28, 11:40 UTC). Ben
+  was told to wait for this manager's word on it, so he is told.
 - No merge here before `main` is green on its newest commit.
 
 ### In flight
 
-- **`t577-docs`**, #577, tier low, session 2557a581-f826-4eb8-b112-1f46320bab76, idle, all
-  pushed. Branch `worktree-t577-docs`, head `9c7db930e84d37cc2b55e33dba0a324b4175538e`, PR #579,
-  open. It waits for F1 to F3, then the merge word. It met its tier's turn cap once (issues/577
-  issuecomment-8126968423). It does not count for the trial of #300.
+- **`t577-docs`**, #577, tier low, session 40f5dc54-497c-4f2f-bcab-f536ddbd8141, dispatched
+  2026-12-28 at 11:36 UTC with `-NoSetup` (issues/577 issuecomment-8148964933). Branch
+  `worktree-t577-docs`, at `9c7db930e84d37cc2b55e33dba0a324b4175538e` when it started, PR #579, open.
+  It does not count for the trial of #300.
 
 **Second trial of #300** (to 2027-01-04): this manager dispatched seven tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
