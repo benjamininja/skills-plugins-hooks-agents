@@ -8,15 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-27, 20:03 UTC, by session
-a8cafc2e-6808-46e7-a76e-c9f9b3659157, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 18:06 UTC by its
-planner's reset. **Ben has ended the day** (the planner's message). **Prepared.** Compacts since
-the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27,** before that reset; it carries
+2026-12-28, 11:48 UTC, by session
+4b799181-051d-4808-bc73-4c2325b637ea, named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 11:33 UTC by its
+planner's reset. **At work, not prepared.** Compacts since
+the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run is green. Ben's `.claude` folder is at `337ba57`.
-No background run, no reviewer and no builder of this manager is at work.
+`origin/main` and both checkouts are at `e8bd51c` (PR #578); its test run is green. Ben's `.claude` folder was at `337ba57`
+on 2026-12-27. No reviewer and no builder of this manager is at work.
 **Accuracy pass** made on 2026-12-27, 18:20 UTC, against GitHub, with `state_refs.py`; the tickets, the PRs and the queue read
 again at 20:02 UTC, and only #295 and PR #529 had moved. Not checked: whether the timing of #551 has a date.
 Size of this block: 158 lines / about 12365 bytes (budget 300 / 18,000).
@@ -37,21 +37,20 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
    of the owner-queue lane has merged and been pulled (issues/233 issuecomment-8127210337). When it opens: one document review,
    the re-proof, Ben's word by button here, and the notices before and after the pull. **#574** stays open for the next three
    builders' review agents: each manager reads its own builders' transcripts, and says on the ticket whether the agent read the
-   diff and named its files. That of #295 may be the first, if its prompt has the new wording.
-2. **PR #529** (#295, high), at `752f03f`: `CLEAN`, and green by its builder's own check; the 13 blocking findings upheld (pull/529
-   issuecomment-8125917285) are answered, all as fixed (pull/529 issuecomment-8128244831; the state-back: issues/295
-   issuecomment-8128366413). Not re-proved yet. **No input goes on GitHub.** First set `waits:planner` for the fourth count; a
-   fresh reviewer for the re-check (the blocking findings, the answers, both heads: `567c94c` and `752f03f`); the hook tests by
-   the manager at the new head, in CI's six shards side by side (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`); then the re-proof,
-   and Ben's word. A class that cannot be closed is parked, and the design of 2026-11-29 goes back to Ben. For the planner, a
-   private point of the builder stands in the private memory note count-scripts-for-295.
+   diff and named its files. None yet: that of #295 started before PR #578 merged.
+2. **PR #529** (#295, high), at `752f03f`: **not Green, and it waits for Ben's choice through the planner.** The re-check of 2026-12-28
+   leaves 11 blocking findings upheld, F1 to F5, F8 to F12 and N1 (pull/529 issuecomment-8149130733, with three ways and the
+   manager's advice: the design of 2026-11-29). The fourth count is on hold; `waits:planner` stays on the PR for the choice. No
+   builder is started before the answer stands on the ticket. **No input goes on GitHub.** At a new head: the hook tests in CI's
+   six shards side by side, a count, a review, the re-proof and Ben's word. A private point of the builder stands in the
+   private memory note count-scripts-for-295.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
 5. **#359:** Ben has put the line in; both files are checked and the entry is out (the last comment on the ticket). Left: in the
    transcript of the first builder started after 15:45 UTC that reads a page, look for a WebFetch call of its own, and say so on
-   the ticket. The builders of this repository and of dugout-standard-app count. Read again at 18:08 UTC, every builder transcript since then: no web call yet.
+   the ticket. The builders of this repository and of dugout-standard-app count. Read again on 2026-12-28 at 11:38 UTC, every builder transcript since then: no web call yet.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets, #547, #57 and #176, belong to the
@@ -63,9 +62,10 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: "May builders run the memory-file check over their whole branch?" (issues/295 issuecomment-8129258353), with Session
-  a8cafc2e-6808-46e7-a76e-c9f9b3659157. If he keeps it refused, the planner corrects one sentence of `builder.md` in the text PR
-  for #233. It is the only entry in the queue.
+- On Ben: "Add one line to the builders' settings of the tools repository" (issues/295 issuecomment-8149003820), an Action with
+  Session 4b799181-051d-4808-bc73-4c2325b637ea. When it is ticked, check the file, then take the entry out. The planner puts the
+  same form in `builder.md`. It is the only entry in the queue.
+- On the planner: Ben's choice for #295 (Next, item 2).
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 - On the owner-queue manager: whether the app must be opened again for the short names in the pane (issues/185
   issuecomment-8120958554). A chat whose process started after 17:15 UTC on 2026-12-27 has the newest mod without it (issues/407
@@ -73,9 +73,8 @@ issuecomment-8122889755).
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session 5f5ccc1f-8d8e-4123-9a4a-3f9f6a3a3bec: high, ended at 19:16 UTC with everything
-  pushed at `752f03f`. The go: issues/295 issuecomment-8124224080. It is not started again unless the count or the re-check
-  leaves work.
+- **t295-odd-syntax,** #295, PR #529: high, ended; its worktree is clean at `752f03f`. The go: issues/295 issuecomment-8124224080;
+  if Ben chooses another way, what he would see changes and the go is asked again.
 - Not this manager's: t547-skill-updates (the docs lane) and t577-docs (the owner-queue lane).
 
 The last sweep was after PR #578; no branch and no worktree is left over.
@@ -98,7 +97,7 @@ is another one, and a clear renews it.
 - tools-owner-queue-manager (the lane, #407):
   `local_cebbdac0-e37f-4974-91ef-046c7178ad30`; queue id 4f65ff6a-0b3d-4ebd-99d7-389ddbe58059 (its message of 2026-12-27)
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 1d0ce45a-9b50-40ee-b01a-81deac62442b (its message of 2026-12-27)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id d0c93d9b-f00f-40fd-964c-a4e09244f10f (its message of 2026-12-28)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -122,6 +121,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-28: Ben's "Allow it" for the builders' memory-file check, by button in the pane (issues/295 issuecomment-8149003820).
 - 2026-12-27: Ben's word for #578, by button here (pull/578 issuecomment-8127086367); merged as `e8bd51c`, closed out.
 - 2026-12-27: Ben's word for #576, by button here (pull/576 issuecomment-8126798591); merged as `7d24a6c`, closed out.
 - 2026-12-27: Ben's word for #570, by button here (pull/570 issuecomment-8126373384); merged as `ddd6e06`, closed out. It closed
