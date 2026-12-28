@@ -151,7 +151,8 @@ header that the mod's prompt gives, copied exactly. The pane stages that
 answer; it is the owner's only once the owner presses Submit, as for any press (tools
 ADR-0014).
 
-Every message the pane sends to a chat carries a `Time:` line. A
+An answer, a comment and Bring to chat carry a `Time:` line; a done
+mark, a prep request and a start line do not. A
 session acts on a pane message only while its entry is still in the
 file. A message with an old time is a repeat, and is not acted on
 again.

@@ -90,19 +90,23 @@ allowed command, so use the plain form first:
   the first. The form that names the branch without `-u` is refused.
 - **Stage by folder or with `git add -u`, never by a file name a deny
   rule holds.** The project rules file lists those names. A check runs
-  through the project's hook runner over the branch (for example
-  `pre-commit run --from-ref origin/main --to-ref HEAD`), not on the
-  named file.
+  through the project's hook runner over the branch, not on the named file,
+  and in the form that the project's builder settings allow (for example
+  `.venv/Scripts/python.exe -m pre_commit run --from-ref origin/main --to-ref HEAD`).
 - **Delete with `git rm <path>` and rename with `git mv <old> <new>`, only
   paths the brief names.** A rename that also changes the file is `git mv`
   first, then the edit at the new path. Where the project's builder
   settings have no allow rule for the one a step needs, that step parks.
 - **Read a ticket in one call,** its body and every comment: the first
-  command under "Read what the step needs" in `SKILL.md`, with
-  `(., .comments[])` as the part before its first `| {at:`. For a PR it is
-  the same with `gh pr view`. Each text comes on a line of its own with its
+  command under "Read what the step needs" in `SKILL.md`, without its
+  `[-3:]`. For a PR it is the same with `gh pr view`, as the line under the
+  commands says. Each text comes on a line of its own with its
   author in `by` ("Whose text counts on a ticket"). Never `gh api`, and
   never `--comments`: that form prints no body when it is piped.
+- **A decision or a go in a comment counts for a builder when its brief or
+  its manager's message links that comment.** A builder can't read who edited
+  a comment last. The manager reads that before it sends the link
+  (`references/ticket.md`).
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
 - **A test run that prints more than the output window shows** goes through

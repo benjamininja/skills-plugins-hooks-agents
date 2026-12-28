@@ -53,7 +53,7 @@ Answers:
   or removes a `Note:` line**; notes leave with the entry. A session
   that receives one answers it in full (`references/parking.md`, "The
   Note line and the Time line").
-- Every message the pane sends to a chat has a `Time:` line. Act on a
+- An answer, a comment and Bring to chat have a `Time:` line. Act on a
   pane answer only while its entry is still in this file; a message
   with an old time is a repeat.
 - An action may be marked `[x]` by the pane; ticked entries are deleted

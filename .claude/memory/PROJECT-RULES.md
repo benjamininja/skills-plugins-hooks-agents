@@ -153,10 +153,10 @@ role's state branch").
 
 ## The manager
 
-No settings file of its own applies to the tools manager's session yet: a
-session started in the desktop app does not load one (#233 finds where a
-manager's rules live). Until then a call the session's mode does not let
-through is asked of the owner.
+The deny rules that bind every role alike stand in this checkout's
+`.claude/settings.local.json`, the owner's file, which every desktop session
+here loads and a builder does not (#233). No file gives a manager allow rules:
+a call its mode does not let through is asked of the owner.
 
 ## Before a dispatch
 

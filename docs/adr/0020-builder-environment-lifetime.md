@@ -1,6 +1,7 @@
 # A builder's environment: light at dispatch, removed at closeout by one script
 
-- Status: accepted, revised (Revision 1, 2026-12-26: what the script unlocks and deletes)
+- Status: accepted, revised (Revision 1, 2026-12-26: what the script unlocks and deletes;
+  Revision 2, 2026-12-27: where a manager's rules live)
 - Date: 2026-11-23
 - Scope: `plugins/session-dispatch-managers-build-review/` (`scripts/closeout.py`,
   the Closeout text of `session-dispatch`'s `SKILL.md` and
@@ -309,3 +310,15 @@ no longer held. No decision is new here.
 
 The conditions for each are in `references/dispatch.md` of
 `session-dispatch`, "The closeout script".
+
+## Revision 2 (2026-12-27): where a manager's rules live
+
+The second line under Consequences waited for #233, which has its answer:
+
+- **Allow rules:** no file gives a manager in the desktop app any. The rule
+  for the closeout call in the managers' settings template applies only in a
+  terminal start that names the file. In the desktop app the session's mode
+  judges the call, and the owner is asked where it does not let it through.
+- **Deny rules:** the ones that bind every role alike stand in the project's
+  `.claude/settings.local.json`, which the owner writes and every desktop
+  session in the folder loads. None of them concerns the closeout script.
