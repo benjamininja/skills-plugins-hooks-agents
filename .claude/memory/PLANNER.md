@@ -24,7 +24,7 @@ Last state-back: 2026-12-28, 12:58 UTC, in the turn Ben started the planner by h
 **2026-12-28:** the general and the docs manager were reset at 12:29 and 12:36 UTC. PRs #579, #580, #582 (`3946381`) and #583 (`e360aa4`) are merged, both checkouts stand at `e360aa4`.
 
 1. **After 15:00 UTC: reset the docs manager.** It is prepared at `f76f86e` and asked for it by message; its first act is the dispatch of #581, which has Ben's go (issues/581 issuecomment-8150825156). The plan's weekly usage stood at 95% at 12:56 UTC and starts again at 15:00 UTC: no builder before that.
-2. **Two questions to Ben,** asked by button at this save: the share of the week at which a manager stops starting new builders (for #586), and the notices of the five MIT sources of vendored skills (issues/581 issuecomment-8150723486). Record each answer on its ticket; the second gets a ticket of its own, docs lane.
+2. **Ben's two answers are recorded:** no fixed share of the week for new builders, a manager reads it and tells him (#586, its body), and one file with the five MIT notices: **#588** (low, docs lane), after #585.
 3. **When #581 is merged,** its two followers go to Ready: **#584** (low, owner-queue lane) and **#585** (low, docs lane). Before #585 is merged, tell the dynasty planner: its `CLAUDE.md` calls `fantasy-football-python` the primary skill, two bot files point to that skill's `data-model.md`, and its line on one question at a time goes against Ben's choice of rounds. After it: Ben is asked about the uploaded copies in his Claude account, and `.claude/memory/MEMORY.md` is corrected.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
@@ -57,10 +57,10 @@ Last state-back: 2026-12-28, 12:58 UTC, in the turn Ben started the planner by h
 
 ### Waiting
 
-- **On Ben:** the two questions of item 2, by button in the planner's chat; the `/owner role` line of Saved. The queue is empty. Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
+- **On Ben:** the `/owner role` line of Saved. The queue is empty. Coming: the point of item 6. Later: the merge word for PR #529, and the Action of item 7.
 - **On the owner-queue manager:** nothing. **On the docs manager:** #581, after its reset.
 - **On the Dugout app manager:** the timing of #551.
-- **Running beside this chat:** nothing.
+- **Running beside this chat:** a timer that wakes it at 15:01 UTC for item 1. A clear before that ends it.
 
 ### Peers
 
@@ -94,6 +94,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
+- 2026-12-28, Ben by button here: "No fixed number" for the weekly usage (#586, its comment of that day), and "Add one file" for the notices (#588).
 - 2026-12-28, Ben by button here: the go for #581, not before 15:00 UTC (issues/581 issuecomment-8150825156).
 - 2026-12-28, Ben by button in the pane: the MIT license; it is point 5 of #581 (issues/581 issuecomment-8150723486).
 - 2026-12-28, Ben by button in the docs manager's chat: 13 skills leave, three get a fixed place first, he is grilled in rounds of up to four (issues/176 issuecomment-8150594389). The planner filed #585, #586 and #587 (issuecomment-8150953936).
