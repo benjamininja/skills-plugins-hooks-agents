@@ -62,8 +62,8 @@
       "name": "grilling",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "95249b0",
-      "pinned_commit": "95249b0b49782349740fd9b8c6ce32b4e59e497a",
+      "pinned_ref": "1fffdf0",
+      "pinned_commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "source_path": "skills/productivity/grilling",
       "local_path": "skills/grilling"
     },
@@ -71,17 +71,24 @@
       "name": "domain-modeling",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "d80fa0f",
-      "pinned_commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
+      "pinned_ref": "9ea1c1c",
+      "pinned_commit": "9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280",
       "source_path": "skills/engineering/domain-modeling",
-      "local_path": "skills/domain-modeling"
+      "local_path": "skills/domain-modeling",
+      "known_local_edits": [
+        {
+          "file": "ADR-FORMAT.md",
+          "reason": "upstream's section 'When a decision changes' is left out, and the Status frontmatter bullet is kept: upstream says to delete the old ADR when a decision changes, and to delete any ADR that fails its bar. Here the old record stays, with the status 'superseded by NNNN' (docs/adr/README.md, 'How a decision changes'), and the model may start this skill in any repository, so no text of the skill may tell a session to delete a decision record (#547)",
+          "local_sha": "d7e61f30a9fd8ca70d9ee68f019c2a9ebf2d13f7"
+        }
+      ]
     },
     {
       "name": "handoff",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "0f5e033",
-      "pinned_commit": "0f5e033ebc47b142f5ffa56a582ede6d9d9bada3",
+      "pinned_ref": "4536c43",
+      "pinned_commit": "4536c43243015826ff5a107fa6379f3f2419ae6c",
       "source_path": "skills/productivity/handoff",
       "local_path": "skills/handoff"
     },
@@ -89,15 +96,15 @@
       "name": "ask-matt",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "954ee7f",
-      "pinned_commit": "954ee7fd7f1911b79bfa82589b4d35ab6c4b13b8",
+      "pinned_ref": "e8b5b03",
+      "pinned_commit": "e8b5b03b815e17fd51f0f57119fecc01928f5c22",
       "source_path": "skills/engineering/ask-matt",
       "local_path": "skills/ask-matt",
       "known_local_edits": [
         {
           "file": "SKILL.md",
-          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution; pointers to skills that are not in this catalog are taken out (#53); disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
-          "local_sha": "3e7c70917799b512e5ef880a181ee874f44dd6a2"
+          "reason": "router pointers rewritten for this catalog: code-review -> two-axis-code-review (fork rename), research -> deep-research substitution; pointers to skills that are not in this catalog are taken out (#53), and stay out where an update put them back: implement-spec, pr, retro, research, to-questionnaire, wizard, wait-what (#547); disable-model-invocation removed per ADR-0006 (low-blast-radius tier)",
+          "local_sha": "477df8fc34dd8e9bda48a620548ef00e8c739686"
         }
       ]
     },
@@ -105,8 +112,8 @@
       "name": "codebase-design",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "d80fa0f",
-      "pinned_commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
+      "pinned_ref": "7739eae",
+      "pinned_commit": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
       "source_path": "skills/engineering/codebase-design",
       "local_path": "skills/codebase-design"
     },
@@ -123,15 +130,15 @@
       "name": "implement",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "6d6a5b9",
-      "pinned_commit": "6d6a5b9072f47ee7ba1d972d8ce0ee98b7ed4394",
+      "pinned_ref": "830563b",
+      "pinned_commit": "830563b137a12139f022e76a3cdea95617620e44",
       "source_path": "skills/engineering/implement",
       "local_path": "skills/implement",
       "known_local_edits": [
         {
           "file": "SKILL.md",
           "reason": "/code-review -> /two-axis-code-review (fork rename)",
-          "local_sha": "9ead3ad32fa09445c6b7d761726cd3b2317a20d0"
+          "local_sha": "f269ecd7ad1cfb9c09fa04670f9c0b491b1e6828"
         }
       ]
     },
@@ -139,8 +146,8 @@
       "name": "improve-codebase-architecture",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "d80fa0f",
-      "pinned_commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
+      "pinned_ref": "257dd28",
+      "pinned_commit": "257dd28df846e3efef340922a6053963467a3d1f",
       "source_path": "skills/engineering/improve-codebase-architecture",
       "local_path": "skills/improve-codebase-architecture"
     },
@@ -148,8 +155,8 @@
       "name": "prototype",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "3216582",
-      "pinned_commit": "321658273cb1d20b76026717d027d505790106d4",
+      "pinned_ref": "328fd0e",
+      "pinned_commit": "328fd0e646d0e2dc2dc3ed9cbee6d88bf99be9c7",
       "source_path": "skills/engineering/prototype",
       "local_path": "skills/prototype"
     },
@@ -157,8 +164,8 @@
       "name": "setup-matt-pocock-skills",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "5b7cade",
-      "pinned_commit": "5b7cade4d68947f34dae71326a0ce89f09e22c9c",
+      "pinned_ref": "6634aff",
+      "pinned_commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "source_path": "skills/engineering/setup-matt-pocock-skills",
       "local_path": "skills/setup-matt-pocock-skills"
     },
@@ -166,15 +173,15 @@
       "name": "tdd",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "3f59913",
-      "pinned_commit": "3f599139104dfceabc7754eeb91319802f85e042",
+      "pinned_ref": "5bcbaba",
+      "pinned_commit": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
       "source_path": "skills/engineering/tdd",
       "local_path": "skills/tdd",
       "known_local_edits": [
         {
           "file": "SKILL.md",
           "reason": "code-review -> two-axis-code-review (fork rename)",
-          "local_sha": "d86aea55cb3f2da5b496e3243b9c9aeb054b3905"
+          "local_sha": "07d4a5d1c241dcff31e2605e0deda1a3f16ee372"
         }
       ]
     },
@@ -191,8 +198,8 @@
       "name": "to-tickets",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "9e2abf8",
-      "pinned_commit": "9e2abf8611a345efbf779aacb171cff015bcdeb6",
+      "pinned_ref": "255351f",
+      "pinned_commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "source_path": "skills/engineering/to-tickets",
       "local_path": "skills/to-tickets"
     },
@@ -209,8 +216,8 @@
       "name": "wayfinder",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "8295b8e",
-      "pinned_commit": "8295b8e10d4cdb6cce772a56dda7b7c37075074d",
+      "pinned_ref": "61703f8",
+      "pinned_commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
       "source_path": "skills/engineering/wayfinder",
       "local_path": "skills/wayfinder"
     },
@@ -218,15 +225,15 @@
       "name": "teach",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "ad5400b",
-      "pinned_commit": "ad5400b930b297b0c0cb231ff1ffe42a7da666aa",
+      "pinned_ref": "6227b3e",
+      "pinned_commit": "6227b3e6ec195c38463dce2f11b1ad15a4c7d383",
       "source_path": "skills/productivity/teach",
       "local_path": "skills/teach",
       "known_local_edits": [
         {
           "file": "SKILL.md",
           "reason": "disable-model-invocation removed: promoted to model-invocable per ADR-0006 (low-blast-radius tier of domain/planning routing).",
-          "local_sha": "f6f0ae1c78736f6ec04b55a70a76759962ba539a"
+          "local_sha": "c8fab0665498a8d1ccd5593ab77e895b75682021"
         }
       ]
     },
@@ -243,8 +250,8 @@
       "name": "code-review",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "3da8c01",
-      "pinned_commit": "3da8c01116264675eeefbd6e9d59c734de9095cc",
+      "pinned_ref": "665a2d0",
+      "pinned_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "source_path": "skills/engineering/code-review",
       "local_path": "vendor-cache/code-review",
       "_comment": "Pristine mirror only, deliberately outside skills/ so it's never symlinked/loaded. Never hand-edit. See forks[] for the usable version."
@@ -262,20 +269,15 @@
       "name": "semantic-model-authoring",
       "repo": "microsoft/skills-for-fabric",
       "branch": "main",
-      "pinned_ref": "a31549e",
-      "pinned_commit": "a31549e4690e03b78c507c7a81cebdbe0caefc5b",
+      "pinned_ref": "ad34067",
+      "pinned_commit": "ad34067d3ee5bbba6b636d85d6f91e58d768626f",
       "source_path": "plugins/powerbi-authoring/skills/semantic-model-authoring",
       "local_path": "skills/semantic-model-authoring",
       "known_local_edits": [
         {
           "file": "SKILL.md",
-          "reason": "../../common/ -> ../_powerbi-authoring-common/ link rewrites (common/ relocation into skills/); disable-model-invocation: true added to frontmatter (ADR-0006: skill writes to an external system, a Fabric workspace; SKILL.md:264 upstream (265 after this edit) tells the agent to delete same-named models before a deploy with no confirmation step; line 264 left as upstream wrote it; invoke with /semantic-model-authoring; ticket #49)",
-          "local_sha": "7eb291d4cba4af9893131b3dd464e448881461f7"
-        },
-        {
-          "file": "references/semantic-model-rest-api.md",
-          "reason": "../../../common/ -> ../../_powerbi-authoring-common/ link rewrites (common/ relocation into skills/)",
-          "local_sha": "990e301a8f590cebd15751538ac8976719eea0e2"
+          "reason": "../../common/ -> ../_powerbi-authoring-common/ link rewrites in the 'Service API calls' section (common/ relocation into skills/); disable-model-invocation: true added to frontmatter (ADR-0006: skill writes to an external system, a Fabric workspace, through MCP and REST; the pin ad34067 asks for explicit agreement before overwriting a deployed model and never to delete or recreate a model to get past an error, but the skill still deploys, refreshes and changes permissions on a live workspace, so it stays manual: invoke with /semantic-model-authoring; tickets #49, #547). The record of references/semantic-model-rest-api.md is gone: upstream deleted that file (#547)",
+          "local_sha": "3aa901f3d9bf1d7771a9f428d96185f25ec85237"
         }
       ]
     },
@@ -283,11 +285,11 @@
       "name": "powerbi-authoring-common",
       "repo": "microsoft/skills-for-fabric",
       "branch": "main",
-      "pinned_ref": "2b3530e",
-      "pinned_commit": "2b3530e8be2b89d0bbfe50833f24fd36b79d6397",
+      "pinned_ref": "adc4515",
+      "pinned_commit": "adc4515b24e2b9630278684b34808cc2d1f15466",
       "source_path": "plugins/powerbi-authoring/common",
       "local_path": "skills/_powerbi-authoring-common",
-      "_comment": "Shared reference docs (COMMON-CLI.md, COMMON-CORE.md, ITEM-DEFINITIONS-CORE.md) linked by the semantic-model-authoring skill above via relative paths. Nested inside skills/ (not repo root) for shorter relative paths; not itself a skill (no SKILL.md, never symlinked/junctioned on its own)."
+      "_comment": "Shared reference docs (COMMON-CLI.md, COMMON-CLI-quick-reference.md, COMMON-CLI-recipes.md, COMMON-CORE.md, ITEM-DEFINITIONS-CORE.md) linked by the semantic-model-authoring skill above via relative paths. Nested inside skills/ (not repo root) for shorter relative paths; not itself a skill (no SKILL.md, never symlinked/junctioned on its own)."
     },
     {
       "name": "ponytail",
@@ -302,8 +304,8 @@
       "name": "ponytail-debt",
       "repo": "DietrichGebert/ponytail",
       "branch": "main",
-      "pinned_ref": "2a1fe84",
-      "pinned_commit": "2a1fe842d078cf66ec7f3e6096a8ca4279c2cad7",
+      "pinned_ref": "84740e3",
+      "pinned_commit": "84740e3d344b69b4a133201fa519eb37a62a2b2a",
       "source_path": ".openclaw/skills/ponytail-debt",
       "local_path": "skills/ponytail-debt"
     },
@@ -423,8 +425,8 @@
       "name": "fabric-skills",
       "repo": "microsoft/skills-for-fabric",
       "branch": "main",
-      "pinned_ref": "2e4e559",
-      "pinned_commit": "2e4e559428360f6d1355374a014adeb64366f2d5",
+      "pinned_ref": "dd93744",
+      "pinned_commit": "dd937447c3a498a206b316f8ed975f9d1c704029",
       "source_path": "plugins/fabric-skills/.github/plugin/plugin.json",
       "local_path": "plugins/fabric-collection/fabric-skills.plugin.json",
       "_comment": "Manifest only — the full bundle (~30 skills; unused Fabric workloads: Spark, Warehouse, Eventhouse, Eventstream, Activator, medallion). See plugins/README.md."
@@ -434,7 +436,7 @@
     {
       "name": "two-axis-code-review",
       "forked_from": "code-review",
-      "forked_at_commit": "3da8c01116264675eeefbd6e9d59c734de9095cc",
+      "forked_at_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "local_path": "skills/two-axis-code-review",
       "reason": "Renamed to avoid colliding with this repo's existing general-purpose code-review skill. Diff skills/two-axis-code-review against vendor-cache/code-review after any update to see what upstream changed vs. what we changed.",
       "_comment": "tools/update_vendor_skills.py flags when vendor-cache/code-review advances past forked_at_commit (hand-merge due) and refuses --apply on this name. The merge itself stays manual: update the mirror via the normal vendor flow, hand-merge relevant changes into skills/two-axis-code-review, then bump forked_at_commit."

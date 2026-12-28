@@ -21,7 +21,8 @@ four report skills were removed on 2026-12-26 (#54): nothing used them, and
 upstream replaced them with one skill, `powerbi-report-cli`, which is not
 vendored here. One skill, `semantic-model-authoring`, stays in `skills/`,
 with shared reference docs in `skills/_powerbi-authoring-common/`
-(`COMMON-CLI.md`, `COMMON-CORE.md`, `ITEM-DEFINITIONS-CORE.md`) — not itself
+(`COMMON-CLI.md`, `COMMON-CLI-quick-reference.md`, `COMMON-CLI-recipes.md`,
+`COMMON-CORE.md`, `ITEM-DEFINITIONS-CORE.md`) — not itself
 a skill (no `SKILL.md`, never loaded/linked on its own), nested inside
 `skills/` rather than at repo root so relative links from
 `semantic-model-authoring` stay short — because Power BI/semantic
@@ -35,8 +36,8 @@ own `vendor-skills.json` / `tools/update_vendor_skills.py` mechanism.
 
 **Do not install these manifests as plugins as they stand.**
 `fabric-skills.plugin.json` declares remote MCP servers in `mcpServers`
-(FabricIQ and Power BI authoring with every tool allowed, plus a SQL endpoint
-exposing `execute_query`). Stored here they are inert — nothing loads a
+(FabricIQ with every tool allowed, Power BI authoring with 19 named tools that
+still include writes, plus a SQL endpoint exposing `execute_query`). Stored here they are inert — nothing loads a
 `*.plugin.json` from this folder — but installed as a real plugin they would
 give a session write access to Fabric items and arbitrary SQL. Review the
 `mcpServers` block first.
