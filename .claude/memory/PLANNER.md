@@ -17,7 +17,7 @@ Last state-back: 2026-12-28, 13:02 UTC, at the end-of-day save that Ben asked fo
 ### Saved
 
 2026-12-28, 13:02 UTC, by session 25d71186-c5dd-410f-a0bc-9b6187274b3a (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at 12:51 UTC.
-**Prepared, as at the end of a day.** Ben, typed here: this side stops until 9:00 his time (15:00 UTC), so that the rest of the weekly usage goes to the two other planners (#586, its second comment). Compacts since the last clear: 0. No subagent and no background run is at work.
+**Prepared, as at the end of a day.** Ben, typed here: this side stops until 9:00 his time (15:00 UTC), to spare the weekly usage (#586, its second comment). On his word the DFF planner was asked at 13:04 UTC to do the same; the message was queued, not seen read. The Dugout Standard planner goes on. Compacts since the last clear: 0. No subagent and no background run is at work.
 **Accuracy pass** made at this save with `state_refs.py`, light on Ben's word: no closed ticket stands under Next or Waiting as open work. Not checked: whether the timing of #551 has a date, and the notes of items 6 and 7.
 
 ### Next
@@ -26,7 +26,7 @@ Last state-back: 2026-12-28, 13:02 UTC, at the end-of-day save that Ben asked fo
 
 - **Tell Ben what waits on him:** nothing in the queue. Coming: his merge word for PR #529, then for #581's.
 - **tools-docs-manager: one message, no reset.** It was started again before the pause (queue id bf1b96bd-d48b-4981-ae12-8ab458ed0220; not by this planner), its start check for #581 is done and it has set no timer. It dispatches #581 on Ben's go (issues/581 issuecomment-8150825156). The message also names #585, #587 and #588 as filed.
-- **tools-builder-manager:** read its Saved. It was told at 13:01 UTC to hold PR #529 after the builder's green report, with `waits:planner` on it, and to prepare. If it is prepared: the reset. The planner's count of item 5 comes first, then the review pass and the re-proof.
+- **tools-builder-manager:** read its Saved. It is prepared at `df0d1e8` and holds PR #529 after the builder's green report, with `waits:planner` on it: the reset. The planner's count of item 5 comes first, then the review pass and the re-proof.
 - **tools-owner-queue-manager stays closed** until #584 is in Ready (item 3). Its state is pushed at `65d6313`, not marked as prepared: ask it to prepare in one line, then reset it.
 - **The planner's own work, first piece:** #586 (item 4).
 
@@ -101,7 +101,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
-- 2026-12-28, Ben, typed here: this side pauses until 15:00 UTC, the two other planners go on (#586, its second comment).
+- 2026-12-28, Ben, typed here: this side pauses until 15:00 UTC (#586, its second comment), and soon after the DFF side too.
 - 2026-12-28, Ben by button here: "No fixed number" for the weekly usage (#586, its comment of that day), and "Add one file" for the notices (#588).
 - 2026-12-28, Ben by button here: the go for #581, not before 15:00 UTC (issues/581 issuecomment-8150825156).
 - 2026-12-28, Ben by button in the pane: the MIT license; it is point 5 of #581 (issues/581 issuecomment-8150723486).
