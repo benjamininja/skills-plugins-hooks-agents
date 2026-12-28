@@ -17,7 +17,7 @@ Last state-back: 2026-12-28, 21:12 UTC, at the 300K save.
 ### Saved
 
 2026-12-28, 21:12 UTC, by session 69ffcf0b-8a9b-4c8e-b715-e004eb584626 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 20:35 UTC.
-**Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. The docs manager was reset by this session at 20:56 UTC, after its prep at `d0cf7e3`. The general manager was not: it is at work. The owner-queue manager is prepared without work.
+**Prepared, at the 300K save.** Compacts since the last clear: 0. No subagent and no background run is at work. The docs manager was reset by this session at 20:56 UTC, after its prep at `d0cf7e3`. The general manager was reset at about 21:22 UTC, after its prep at `9a7b4a1`. The owner-queue manager is prepared without work.
 This block: 128 lines, about 15886 bytes.
 
 ### Next
@@ -27,7 +27,7 @@ This block: 128 lines, about 15886 bytes.
 - **Tell Ben what waits on him:** the queue file, and the managers' chats' last lines. Expected: the choice on S1 of PR #529, the go for #176's audit, two Actions (thirteen empty links, two copies in his account), the merge words for PR #597 and PR #598.
 - **What carries `waits:planner` comes first.** Coming: PR #529, for the count after the repair (item 1), and #599's card (item 2).
 
-1. **PR #529** (#295, medium), head `152f9cd`. The count is posted and within its limits: 23, 38 and 1.04 (issuecomment-8164518495). The re-check found **S1, worse than `main`** (issuecomment-8164093682), and the planner found that the manager's small repair closes it with no extra refusal. **Ben chooses in the queue:** repair, merge with the gap named, or close.
+1. **PR #529** (#295, medium), head `152f9cd`. The count is posted and within its limits: 23, 38 and 1.04 (issuecomment-8164518495). The re-check found **S1, worse than `main`** (issuecomment-8164093682), and the planner's test found that a small repair closes it with no extra refusal. **That was its first form:** the general manager found a mirror case it opens, which the planner's random texts missed, and corrected it: the old pieces first and again last (pull/529 issuecomment-8164639602, issues/295 issuecomment-8164640211). The planner has not tested the corrected form. **Ben chooses in the queue:** repair, merge with the gap named, or close.
    - **On the repair,** the manager dispatches from the brief in issues/295 issuecomment-8164526362, without the planner. The planner's part: **the count at the new head,** at most 25, 40 and 1.10 (the trial gave 23 and 38). The short way and the scripts are in the local memory note count-scripts-for-295.
    - **On 'merge with the gap named':** a brief for the documents alone (S1 to S4), then the merge word.
    - After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
