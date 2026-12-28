@@ -8,19 +8,19 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 17:45 UTC, by session
+2026-12-28, 18:30 UTC, by session
 0dad76ee-0557-434d-abac-bfc6b75f492c, named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:36 UTC by its
 planner's reset. **At work, not prepared.** Compacts since
 the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries
 over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `e360aa4` (PR #583, the docs lane), and its test run on `main` is green.
-Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager has reported and is idle (In flight). No background run and no
-reviewer is.
+`origin/main` and both checkouts are at `abc7659` (PR #589, the docs lane), and its test run on `main` is green.
+Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager is at work (In flight). No reviewer and
+no test run of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 158 lines / about 12258 bytes (budget 300 / 18,000).
+Size of this block: 162 lines / about 12670 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -34,21 +34,26 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium since 2026-12-28), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303;
-   the brief is the ticket's body; dispatched: issuecomment-8150184977). The builder
-   reported green at `a40c0e1`; the count is asked of the planner there, with `waits:planner` (pull/529 issuecomment-8151691588).
-   The planner makes it now. Hygiene over the branch passed at this head (merge base `3946381`). After the count: one review pass over the change since `752f03f` alone, a fresh
-   `pr-code-reviewer` at `high`; the hook tests by the manager in CI's six shards side by side (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`; 19 minutes
-   last time); the re-proof, and Ben's word by button here. Ten findings stay open on purpose, as limits in
-   the documents (pull/529 issuecomment-8149130733). **No input goes on GitHub.** The private inputs and the builder's private point
-   stand in the memory note count-scripts-for-295. Then #200 and #213 on the same file, one at a time.
-2. **#574:** done, all three builders are read (issues/574 issuecomment-8158892381). The planner closes it.
+1. **PR #529** (#295, medium), the short round that Ben chose, "Finish it small" (issues/295 issuecomment-8150024303). The one
+   review pass over the change since `752f03f` is made: four blocking findings, all confirmed on the hooks as text (pull/529
+   issuecomment-8159199697). **The planner's ruling is the brief of the answer round** (pull/529 issuecomment-8159234635): R1 and
+   R3 fixed, R2 and R4 named as limits, R5 corrected, no second round. The builder was resumed for it at 17:57 UTC. **When it reports:**
+   set `waits:planner` with the new head for the count (25, 40, 1.10); a fresh `pr-code-reviewer` re-checks R1, R3 and the changed
+   lines alone; the hook tests in six shards side by side in the builder's worktree (`TEST_SHARD_COUNT`, `TEST_SHARD_INDEX`), while the
+   planner does not measure time; hygiene over the branch; the re-proof; Ben's word by button here. **Stop rule:** a new finding that
+   `main` passes too becomes a line under the limits; one worse than `main`, or a count over the limits, goes to Ben. **No input goes
+   on GitHub.** The private point of the builder stands in the memory note count-scripts-for-295. Then #200 and #213 on the
+   same file, one at a time.
+2. **PR #591** (#586, the planner's rule text), head `69fcee0`: the document review found nothing blocking (pull/591
+   issuecomment-8159376919), the planner took up six of its seven points (issuecomment-8160022067), and this manager read that change.
+   Hygiene and sizes pass at `69fcee0`. **Left:** CI at that head, the re-proof on the PR, then Ben's word by button here, with
+   #529's if that is ready soon. **The question names** that no session merges a pull request from outside the repository even when Ben
+   tells it to: that limit is new and not recorded as his. It changes `session-rules` and `session-dispatch`: a notice before
+   the pull and both heads after it (Peers). After the merge the planner sends #587 to Ready.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
 4. **#551,** part 2, only after Ben has seen the figures of part 1, which the Dugout app manager makes.
-5. **#359:** a builder's own WebFetch call is seen, refused for its host (issues/359 issuecomment-8158893327). The planner
-   rules whether that meets *Done when*; if not, the look at the builders' transcripts goes on.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -61,17 +66,14 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing; the queue is empty.
-- On the planner: the count for PR #529 at `a40c0e1` (pull/529 issuecomment-8151691588).
-- On the planner: whether #359 is met, and the close of #574 (Next, 2 and 5).
-- On the planner: F1 to F7 of PR #582's review go into its next text pull request, that of #426 (pull/582 issuecomment-8150046018).
+- On the planner: the count for PR #529 at its next head.
 - On the Dugout app manager: the timing of #551's part 1; nothing is posted there yet.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium, started at 12:26 UTC on 2026-12-28 at
-  `752f03f`, in place of the one that ended. The inputs of N1 went to it by message.
-  It reported green at 13:23 UTC at `a40c0e1` (issues/295 issuecomment-8151679726), and is kept for the review round.
-- Not this manager's: #581, of the docs lane, with a worktree since (issues/581 issuecomment-8150855101).
+- **t295-odd-syntax,** #295, PR #529, session 520014ec-b171-4106-a6ab-08a2b11458ec: medium. It reported green at `a40c0e1`
+  (issues/295 issuecomment-8151679726) and was resumed at 17:57 UTC for its answer round, the private inputs in the message.
+- Not this manager's: #581, of the docs lane, merged as `abc7659`; its manager closes it out.
 
 The last sweep was after PR #582; no merged branch and no merged worktree is left over.
 
@@ -117,6 +119,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-28: #574 and #359 are closed by the planner on this manager's reports (issues/574 issuecomment-8158892381,
+  issues/359 issuecomment-8158893327).
 - 2026-12-28: Ben's answer on the license, MIT, by button in the pane (issues/581 issuecomment-8150723486, the planner's record).
 - 2026-12-28: Ben's word for #582, by button here (pull/582 issuecomment-8150109633); merged as `3946381`, closed out. It closed #233.
 - 2026-12-28: Ben's "Finish it small" for #295, by button in the pane (issues/295 issuecomment-8150024303).
