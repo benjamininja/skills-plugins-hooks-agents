@@ -141,7 +141,15 @@ this is a behavior adaptation.
   stop that stands as a word of its own is not). When the command is split
   into its commands, the closing bracket of a case pattern, a comment and an
   expansion in braces inside a substitution do not end it, so a separator
-  there does not cut a guarded verb from its later arguments. Such a block
+  there does not cut a guarded verb from its later arguments. Two of those
+  are narrow. A comment sign counts only inside a substitution, a process
+  substitution, backticks, or a bracket that opens where a command starts;
+  in a bracket inside a sentence, such as a ticket number in brackets in a
+  commit message, it is text. A comment ends where its line ends; the hook reads a line end as a
+  semicolon, so a semicolon inside a comment ends it too, and the text after
+  it is read as commands. And the
+  word `case` opens a case pattern only where a command starts, so
+  `grep -c case` inside a substitution is plain text. Such a block
   says that the command was read as git because of shell syntax next to a
   guarded verb, and asks for the plain command. An unknown git option of
   the form `--word` or `--word=value` right after git no longer hides the
@@ -151,6 +159,8 @@ this is a behavior adaptation.
   escape (a backtick), comes right before its sign: the sign is then a
   plain word, and the `&` or `|` still ends the command. PowerShell has no
   backslash escape, so the command is also read with every pair dropped.
+  These readings cover the forms named here and no more: the classes that
+  stay open are listed under "The odd-syntax reader is not complete", below.
 - **Prose in a here-document can be refused.** The hook does not know that
   a here-document's lines are text, so a line of prose that names a guarded
   verb next to one of the marks can be read as a command. A placeholder in
@@ -243,6 +253,35 @@ It does not see:
 - a guarded verb whose word before it is plain, with the mark only further
   back, and a git global option of one dash the hook does not know
   (#200)
+
+**The odd-syntax reader is not complete, and its search has ended** (#295).
+Each review round of the reader closed the forms it was given, and the next
+reviewer found a near neighbour in most classes. Ben chose on 2026-12-28 to
+stop there: what the reader does now is kept, the one rule that refused
+harmless commands is narrowed (above), and these classes stay open. The hook
+of `main` before the odd-syntax readings passes them too, so none is made
+worse by them. Over 37,202 real commands of the sessions, odd syntax hid no
+harmful git command. The classes:
+
+- A text nested in another, whose inner quotes are escaped, and one other
+  kind of quoting with an escaped quote, can pass.
+- An escaped redirection sign, or an escaped separator, inside an outer
+  quoted command can pass.
+- An empty quoted word that touches the sign before it can be lost.
+- A global option whose value is a substitution that holds a redirection is
+  not always skipped as one value.
+- A folder with a blank in its name, and under PowerShell an unquoted
+  Windows path, can be lost.
+- A forced delete of a list of branch names, or of a name made at run time,
+  still gets the merged-PR exemption.
+- An option letter that follows another program's option can be taken for a
+  git option.
+- Some forms of a separator or a closing bracket inside a substitution still
+  cut the arguments.
+- A redirection from a substitution before a hidden verb can pass.
+
+What keeps a loss small in all of these is work that is committed and
+pushed, and the ruleset on `main` for a push to `main`.
 
 The ruleset above is the layer that cannot be bypassed locally; this hook
 is the seatbelt in front of it.

@@ -102,8 +102,14 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   between it and the verb, since the other readings parse that case. Where
   the command is split into its commands, a case pattern's closing
   bracket, a comment or an expansion in braces inside a substitution does
-  not end the substitution. Ben chose this smaller way over a list of all
-  syntax that the reader parses (#295, 2026-12-26).
+  not end the substitution. A comment sign counts there only inside a
+  substitution, a process substitution, backticks, or a bracket that opens
+  where a command starts; in a bracket inside a sentence, such as a ticket
+  number in brackets in a commit message, it is text. A comment ends where
+  its line ends; a line end reads as a semicolon by then, so a semicolon
+  inside a comment ends it too, and the text after it is read as commands.
+  The word `case` opens a case pattern only where a command starts. Ben chose this smaller way over a list of all syntax that
+  the reader parses (#295, 2026-12-26).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
   marks; a git name and its verb both built at run time, such as both kept
@@ -117,6 +123,35 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   such pair after a backslash reduced.
   A git global option of one dash that the hook does not know still can
   (#200).
+- The reader is not complete, and the search for its gaps ended (#295, Ben's
+  choice of 2026-12-28). Two review rounds each closed the forms they were
+  given, and the next reviewer still found a near neighbour in most classes.
+  Over 37,202 real commands of the sessions, odd syntax hid no harmful git
+  command. So what the reader does is kept, the one rule that refused
+  harmless commands is narrowed, and these classes stay open. The hook of
+  `main` before the odd-syntax readings passes them too, so none is made
+  worse by them:
+  - a text nested in another whose inner quotes are escaped, and one other
+    kind of quoting with an escaped quote;
+  - an escaped redirection sign, or an escaped separator, inside an outer
+    quoted command;
+  - an empty quoted word that touches the sign before it;
+  - a global option whose value is a substitution that holds a redirection,
+    which is not always skipped as one value;
+  - a folder with a blank in its name, and under PowerShell an unquoted
+    Windows path;
+  - a forced delete of a list of branch names, or of a name made at run
+    time, which still gets the merged-PR exemption;
+  - an option letter that follows another program's option, taken for a git
+    option;
+  - some forms of a separator or a closing bracket inside a substitution,
+    which still cut the arguments;
+  - a redirection from a substitution before a hidden verb.
+
+  What keeps a loss small in all of these is work that is committed and
+  pushed, and the ruleset on `main` for a push to `main`. A sentence above
+  that says the reader parses a form reads as true for the plain cases it
+  names, and for no more than that.
 - The cost: a line of prose in a here-document that names a guarded verb
   next to one of the marks can be refused, since the hook does not know
   that a here-document holds text. A placeholder in angle brackets in a

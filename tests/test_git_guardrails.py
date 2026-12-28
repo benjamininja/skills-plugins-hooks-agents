@@ -293,6 +293,70 @@ def test_allowed(command, on_feature):
     assert result.returncode == 0, result.stderr.decode()
 
 
+# --- harmless scripts the odd-syntax reader must not take for one command (#295, N1) ---
+# A comment, or the plain word that opens a case pattern, inside a substitution
+# must not stop the split of what follows it. The two prefixes below are the two
+# triggers; each body is two harmless lines that pass alone.
+
+N1_PREFIXES = {
+    "word-case": "n=$(grep -c case a.txt)",
+    "comment-in-substitution": "files=$(\n  # list the files\n  ls src\n)",
+}
+N1_BODIES = [
+    "git checkout feature/x\ngit add .",
+    "git restore --staged a.txt\ngit add .",
+    "git branch -d old\ngit push -u origin feature/x",
+    "git fetch origin main\ngit push origin feature/x",
+    "git clean -n\nrm -f a.txt",
+    "git push origin feature/x\ngit fetch origin main",
+    "git checkout -b feature\ngit add .",
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("tool", ["Bash", "PowerShell"])
+@pytest.mark.parametrize("body", N1_BODIES, ids=[f"body{i + 1}" for i in range(len(N1_BODIES))])
+@pytest.mark.parametrize("prefix", list(N1_PREFIXES))
+def test_harmless_script_after_a_substitution_passes(prefix, body, tool, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(N1_PREFIXES[prefix] + "\n" + body, project_dir=project, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+COMMIT_WITH_A_NUMBER = [
+    'git commit -m "fix(hook): the comment rule (#295)"',
+    'git commit -m "$(cat <<\'EOF\'\nfix(hook): the comment rule (#295)\n\nBody text.\nEOF\n)"\ngit push -u origin feature/x',
+    'git commit -m "fix: one (#295)" && git push -u origin feature/x',
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("command", COMMIT_WITH_A_NUMBER, ids=["plain", "heredoc", "chained"])
+def test_a_commit_message_with_a_number_in_brackets_passes(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("command", [
+    # a comment inside a substitution ends where its line ends, so what follows is read
+    "echo $(ls # note\n)\ngit push origin main",
+    "n=$(\n  # note\n  git push origin main\n)",
+    "echo $(true # note\n) && git reset --hard",
+    # a comment sign at the start of a command in a bracket still starts a comment
+    "(echo a # note\n)\ngit push origin master",
+    # the word case after a command word is text, so a real push after it is read
+    "n=$(grep -c case a.txt)\ngit push origin main",
+    "n=$(grep -c case a.txt) && git reset --hard",
+    # a bracket within a sentence holds text, so its hash sign hides nothing
+    "echo item (#1) && git push origin main",
+])
+def test_the_narrower_comment_rule_still_reads_a_hidden_push(command, on_feature):
+    result = run_hook(command, project_dir=on_feature)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
 def test_branch_name_in_another_segment_does_not_block(on_feature):
     result = run_hook("git push origin my-feature && echo main", project_dir=on_feature)
     assert result.returncode == 0, result.stderr.decode()

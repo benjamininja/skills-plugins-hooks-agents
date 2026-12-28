@@ -925,14 +925,32 @@ function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far
     for (r = 1; r <= t; r++) emit(ODD, "git " Y[r] rest)
   }
 }
+# True when a command can start at position i of s: nothing but blanks before
+# it, or a separator, an opening bracket or brace, a closing bracket (the end
+# of a case pattern), a backtick, or a word that is followed by a command.
+function cmdstart(s, i,    j, k, ch, w) {
+  j = i - 1
+  while (j >= 1 && index(" \t", substr(s, j, 1))) j--
+  if (j < 1) return 1
+  ch = substr(s, j, 1)
+  if (index(";&|({)" BT, ch)) return 1
+  k = j
+  while (k >= 1 && !index(" \t;&|(){}" BT, substr(s, k, 1))) k--
+  w = substr(s, k + 1, j - k)
+  return (w == "then" || w == "do" || w == "else" || w == "elif" || w == "!" || w == "time")
+}
 # Inside brackets or backticks, the closing bracket of a case pattern closes
-# nothing, a comment runs to the end, and an expansion in braces is one
-# bracket too, so a separator there never cuts the command.
-function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS) {
-  nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS)
+# nothing, a comment runs to the end of its line (a line end reads as a
+# semicolon by now), and an expansion in braces is one bracket too, so a
+# separator there never cuts the command. A comment sign counts only in a
+# substitution, a process substitution, backticks, or a bracket that opens
+# where a command starts: in a bracket inside a sentence it is text. The word
+# case opens a case pattern only where a command starts.
+function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
+  nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS); split("", CM)
   for (i = 1; i <= L2; i++) {
     c = substr(s, i, 1)
-    if (cm) continue
+    if (cm) { if (c != ";") continue; cm = 0 }
     if (q != "") { if (c == q) q = ""; else if (q == DQ && c == BS) i++; continue }
     if (c == BS) { i++; continue }
     if (c == SQ || c == DQ) { q = c; continue }
@@ -942,12 +960,17 @@ function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS) {
     if (depth || bt) {
       p = (i == 1) ? " " : substr(s, i - 1, 1)
       if (index(" \t;&|(", p)) {
-        if (c == "#") { cm = 1; continue }
-        if (substr(s, i, 4) == "case" && index(" \t", substr(s, i + 4, 1))) CS[depth]++
+        if (c == "#" && (bt || CM[depth])) { cm = 1; continue }
+        if (substr(s, i, 4) == "case" && index(" \t", substr(s, i + 4, 1)) && cmdstart(s, i)) CS[depth]++
         else if (substr(s, i, 4) == "esac" && index(" \t;&|)", substr(s, i + 4, 1)) && CS[depth] > 0) CS[depth]--
       }
     }
-    if (c == "(") { depth++; CS[depth] = 0; continue }
+    if (c == "(") {
+      pv = (i == 1) ? "" : substr(s, i - 1, 1)
+      depth++; CS[depth] = 0
+      CM[depth] = (pv == "$" || pv == "<" || pv == ">" || cmdstart(s, i)) ? 1 : 0
+      continue
+    }
     if (c == ")") { if (CS[depth] > 0) continue; if (depth > 0) depth--; continue }
     if (depth || bt || br) continue
     if (c == ";" || c == "&" || c == "|") {
