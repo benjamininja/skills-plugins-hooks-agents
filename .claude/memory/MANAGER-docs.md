@@ -32,8 +32,8 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 18:26 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
-pasted line. Not prepared: at work, at about 285K tokens. Compacts since the last clear: 0.
+2026-12-28, 18:30 UTC, by session bf1b96bd-d48b-4981-ae12-8ab458ed0220, the lane's seventeenth start, made by Ben's
+pasted line. Not prepared: at work, at about 295K tokens. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 `main`, the main checkout and the live clone stand at `abc7659` (PR #589); `main`'s tests there ended green.
@@ -43,18 +43,16 @@ No subagent or background run is left.
 
 ### Next
 
-1. **Dispatch #585 and #590,** both in Ready, both under the trial of #300; they share no file.
-   - At about 18:30 UTC the dispatch of #585 was refused by the memory hold (4,562 MB free, floor 7,168 MB): tests of
-     the other two projects were running. Nothing was made. Dispatch when memory stays above the floor; one at a time.
-   - Names: `t585-remove-ten-skills` (low), `t590-checks-cost` (haiku). Both bodies hold double quotes, so the prompt
-     file is the body with single quotes, and says that the ticket counts where they differ; #590's section is word for
-     word, so its builder takes it from the ticket. The prompt also names this session as the manager: #581's builder
-     sent its first report to the general manager.
-   - **#585 merges only after** the dynasty planner's answer stands on the ticket, or the Tools planner says there is
+1. **#585 and #590 are being built** (In flight, below), both under the trial of #300; they share no file. When one
+   reports its PR green: the re-proof with `tools/reproof.py` where the PR touches `plugins/owner-queue/`, one full
+   review at `low` (`skills/` and `plugins/` are gate text), then Ben's merge word by button, for both.
+   - **#585:** at re-proof the manager runs the vendor check on the PR's tree (Facts, below): no row for the eight.
+     **It merges only after** the dynasty planner's answer stands on the ticket, or the Tools planner says there is
      none. It and PR #591 both change `docs/work-standard.md`: whichever merges second takes a merge of `main`.
      When it has merged: Ben's Action for the ten empty links; the planner has Ben asked about the older copies in
      his Claude account after it.
-   - Both keep Ben's merge word (`skills/` and `plugins/`).
+   - **#590:** the section stands word for word as in the ticket, double quotes included; the prompt's copy had single
+     ones and sent the builder to the ticket for the text.
 2. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
    - **#588,** one file with the MIT notices of the five sources: low, this lane, after #585.
@@ -81,7 +79,10 @@ No subagent or background run is left.
 
 ### In flight
 
-None. `t581-setup-page` is closed out: worktree, branch and session are gone.
+- `t585-remove-ten-skills`, #585, low, session 2d43c6fc-5657-4d36-9666-df6818117fa0. No PR yet.
+- `t590-checks-cost`, #590, haiku, session 8b9de695-854d-43e5-b018-9818720035ba. No PR yet.
+
+Both dispatched 2026-12-28 at 18:29 UTC from `abc7659`.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -92,6 +93,7 @@ None. `t581-setup-page` is closed out: worktree, branch and session are gone.
 - #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
 - #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
 - #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
+- #585 (low) and #590 (haiku), 2026-12-28: being built.
 
 ### Peers
 
