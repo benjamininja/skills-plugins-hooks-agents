@@ -32,31 +32,29 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 20:29 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
+2026-12-28, 20:47 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
 Tools planner. Not prepared: it works on. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `4eebfce` (PR #593). `main`'s tests there ended green.
-The plan's weekly usage stood at 8% at 20:29 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+`main` stands at `357dce4` (PR #595). Its tests there were still running, and the pull of the two checkouts is asked of
+the general manager: read both before the next merge, dispatch or closeout.
+The plan's weekly usage stood at 9% at 20:47 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
 
 ### Next
 
-1. **#587 is being built** (In flight, below), on Ben's go (issues/587 issuecomment-8163267976). When its PR is green:
-   - read its changed lines first: 600 or more ask for two review passes, at `low`;
-   - the vendor check on the PR's tree (Facts, below): no row for the three, no fork, one known edit for `tdd`;
-   - the PR changes an ADR, so the `check-in-hygiene` result is read too;
-   - then Ben's merge word by button. The planner changes the lines under `.claude/` itself.
-   - After the merge: three more empty links for Ben, as the Action of #585 had them; then #588.
-2. **#585 is merged and closed out.** Left: Ben's Action for the ten empty links is in the queue, with this session's
-   id. When it is ticked: list the Claude skills folder, and record on #585 that the ten are gone. The planner asks Ben
-   about the copies in his Claude account.
+1. **#587 is merged** (PR #595, `357dce4`, on Ben's word). Left:
+   - read `main`'s run on `357dce4`, and tell the general manager in one line; red there is a revert PR and an Action;
+   - the closeout of `t587-remove-three-skills`, once the general manager reports its pull;
+   - Ben's Action for the empty links: one entry with all thirteen names, sent to the general manager in place of the one
+     with ten. When it is ticked: list the Claude skills folder, and record on #585 and #587 that they are gone.
+2. **#596,** two small texts from the review of PR #595: `Tier: unset`, asked of the planner on #588.
 3. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
-   - **#588,** one file with the MIT notices of the five sources: low, this lane, after #587's PR has merged. It stands in
-     Backlog, so it waits for the planner's Ready too. The manager compares the five
-     copyright lines with the sources at re-proof (`gh api repos/<source>/license`).
+   - **#588,** one file with the MIT notices of the five sources: low, this lane, next in line. It waits for the
+     planner: Ready, and the points of issues/588 issuecomment-8163815323 (`waits:planner` is set). The manager compares
+     the five copyright lines with the sources at re-proof (`gh api repos/<source>/license`).
    - #176's own audit waited for #585, which is merged: the planner's word on its start.
 4. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
@@ -74,15 +72,15 @@ No subagent or background run is left. No memory was written: nothing new for it
 
 ### Waiting
 
-- On Ben: the Action "Remove the ten empty skill links on this machine" (#585), in the queue with
+- On Ben: the Action for the empty skill links (#585, #587), in the queue with
   session d748dd45-d979-45c7-958d-6d966ddf86a4.
-- On the Tools planner: #588 in Ready, after #587. It is prepared and waits for its restart: what is for it goes on the
-  ticket, with `waits:planner`.
+- On the general manager: the pulls after PR #595, and the entry with thirteen names in place of the one with ten.
+- On the Tools planner, prepared and before its restart: the three points on #588.
 
 ### In flight
 
 - `t587-remove-three-skills`, #587, low, session b2925b1b-5aaa-4eb4-a5d1-8339c6ac2d3e, dispatched 2026-12-28 from
-  `4eebfce`. No PR yet.
+  `4eebfce`. PR #595 merged; closeout due.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -95,7 +93,8 @@ No subagent or background run is left. No memory was written: nothing new for it
 - #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
 - #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
 - #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding, closed out.
-- #587, 2026-12-28: being built. It has Ben's go too.
+- #587, 2026-12-28: went right. PR #595 merged as `357dce4` on Ben's word; tier held, two advisory findings (#596).
+  It had Ben's go too.
 
 ### Peers
 
@@ -183,7 +182,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-28, Ben by button here: "Yes, after 9:00" for #581 (issues/581 issuecomment-8150855101), and "Merge" for
   PR #589 at `ca8a0f7`, the MIT license with it (pull/589 issuecomment-8159885056).
 - 2026-12-28, Ben by button here: "Merge" for PR #592 at `12fc31c` (pull/592 issuecomment-8160471851), and "Merge" for PR #593 at
-  `7017221` (pull/593 issuecomment-8162220904).
+  `7017221` (pull/593 issuecomment-8162220904), and "Merge" for PR #595 at `b5814a9`
+  (pull/595 issuecomment-8163790628).
 
 ## Reference
 
