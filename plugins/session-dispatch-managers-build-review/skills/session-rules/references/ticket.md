@@ -32,13 +32,14 @@ ticket.
 done condition, changes after the owner's go, the planner who changes it
 says on the ticket that the go has ended, and the go is asked again.
 
+**A decision or a go in a comment reaches a builder by its link,** in every
+project: the ticket alone does not say which comments count. A fresh builder
+that takes over gets those links again in its prompt.
+
 **The last editor of a comment** is the manager's read, where `dispatch.json`
-has `builderToken`. The dispatch script reads the ticket's body only. So before
-a dispatch, and before a message that sends a builder to a decision or a go in
-a comment, the manager reads that comment's `editor` (`SKILL.md`, "How to
-check") and sends the comment's link. A fresh builder that takes over gets
-those links again in its prompt, each `editor` read again: its ticket alone
-does not say which count.
+has `builderToken`. The dispatch script reads the ticket's body only. So the
+manager reads the `editor` of each such comment (`SKILL.md`, "How to check")
+before a dispatch, a fresh builder's too, and before it sends a link.
 
 What the builder can do limits what a brief may ask, so whoever writes one
 knows these four:

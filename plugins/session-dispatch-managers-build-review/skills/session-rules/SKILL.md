@@ -322,7 +322,7 @@ Where `dispatch.json` has `builderToken`, the App's names ("How to check",
 below) stand beside the owner's. For a PR: `gh pr view`, with
 `comments,reviews`, and for `.comments[]`
 `(.comments + .reviews | sort_by(.createdAt // .submittedAt))[]`. A review
-prints no link, and the second and fourth command do not reach one.
+prints no link, and in the third no time. The second and fourth miss it.
 
 **After a compact, not a clear,** the session reads its state file's
 Current block before it acts, then the paragraph of this name in

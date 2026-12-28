@@ -59,8 +59,9 @@ exception below applied.
   session checks such a PR out, runs anything of it, re-proves it or merges
   it,** also after the owner's yes: it is never Green. When the owner tells a
   session directly to merge it, that session says so and asks for the yes
-  below instead. After the owner's yes, which names the PR's head, the
-  planner files a ticket of the project's own. The manager writes the PR's
+  below instead. The yes is asked in the manager's chat, by button, and names
+  the PR's head. After it the planner files a ticket of the project's own,
+  which names that head too. The manager writes the PR's
   diff (`gh pr diff`) straight to a file, without printing it, and then reads
   the PR's head: if it is not the one of the yes, the file is not used and
   the yes is asked again. The file goes into the builder's `builder-state/`
