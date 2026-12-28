@@ -8,20 +8,23 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, by session
+2026-12-28, 21:20 UTC, by session
 3693c1be-4361-4a83-b526-d0df13659fbb, named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started after 19:44 UTC by its
-planner's reset. **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on
-2026-12-27;** it carries over a reset by the planner; after any other clear he types it again.
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started after 19:44 UTC on 2026-12-28 by its
+planner's reset. **Prepared, at the size alarm, at about 300K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in
+this chat on 2026-12-27;** it carries over a reset by the planner; after any other clear he types it again. The planner is
+prepared too and waits for Ben's two lines (#426).
 
 `origin/main` and both checkouts are at `357dce4` (PR #595, the docs lane), and its test run on `main` is green.
 Ben's `.claude` folder was at `337ba57` on 2026-12-27. One builder of this manager has ended at its save (In flight). No reviewer, no
 test run and no background command of this manager is.
 **Accuracy pass,** a light one, made on 2026-12-28 at 13:01 UTC against GitHub with `state_refs.py`. Not checked: whether the timing
 of #551 has a date, and Reference.
-Size of this block: 163 lines / about 13017 bytes (budget 300 / 18,000).
+Size of this block: 166 lines / about 13242 bytes (budget 300 / 18,000).
 
 ### Next
+
+**First:** read the queue for Ben's answers to the two Decisions of this manager, PR #529 and PR #597 (item 1).
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
