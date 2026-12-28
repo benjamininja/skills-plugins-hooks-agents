@@ -32,29 +32,33 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 18:43 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
+2026-12-28, 19:47 UTC, by session d748dd45-d979-45c7-958d-6d966ddf86a4, the lane's eighteenth start, a reset by the
 Tools planner. Not prepared: it works on. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `5fcfe06` (PR #592); `main`'s tests there ended green.
-The plan's weekly usage stood at 5% at 18:34 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
+`main` stands at `4eebfce` (PR #593). Its tests there were still running, and the pull of the two checkouts is asked
+of the general manager: read both before the next merge, dispatch or closeout.
+The plan's weekly usage stood at 8% at 19:50 UTC on 2026-12-28. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. No memory was written: nothing new for it.
 
 ### Next
 
-1. **#585, PR #593 at `7017221`: Green, reviewed in two passes, not merged.** It waits for dynasty's comment on the
-   ticket (issues/585 issuecomment-8160520436; the question stands on dynasty's issues/884). `waits:planner` stays on
-   until then. When the comment is there: read it. If something must be kept, that goes first. Otherwise Ben's merge
-   word by button at that head, with Green read again; then the merge, the line to the other managers, and the closeout
-   after the general manager's pull. After the merge: Ben's Action for the ten empty links, by the general manager;
-   the planner has Ben asked about the older copies in his Claude account.
+1. **#585 is merged** (PR #593, `4eebfce`, on Ben's word). Left:
+   - read `main`'s run on `4eebfce`; red there is a revert PR and an Action for Ben;
+   - the closeout of `t585-remove-ten-skills`, once the general manager reports its pull;
+   - Ben's Action for the ten empty links, sent to the general manager as a ready entry with this session's id. When
+     it is ticked: list the Claude skills folder, and record on #585 that the ten are gone. The planner asks Ben about
+     the copies in his Claude account.
 2. **The other skill tickets** (issues/176 issuecomment-8150594389 and issuecomment-8150953936), one at a time, since
    they share `README.md` or the catalog:
-   - **#588,** one file with the MIT notices of the five sources: low, this lane, after #585.
-   - **#587,** the last three skills: low, this lane, after #585. #586, which blocked it, is closed. The planner is
-     asked to take the empty tags of `manifest.json` into its text (issues/587 issuecomment-8160473425).
-   - #176's own audit waits for #585.
+   - Both stand in Backlog (2026-12-28, 19:50 UTC). The planner said that it puts #587 in Ready after the merge of
+     PR #593; a dispatch waits for that column and for the pull.
+   - **#587,** the last three skills: low, this lane. The planner is asked to take the empty tags of `manifest.json`
+     into its text (issues/587 issuecomment-8160473425).
+   - **#588,** one file with the MIT notices of the five sources: low, this lane. The manager compares the five
+     copyright lines with the sources at re-proof (`gh api repos/<source>/license`).
+   - #176's own audit waited for #585, which is merged: the planner's word on its start.
 3. **The planner's start line:** still on hold (#562, PR #564): Ben types a planner's two lines. The pane can send them
    since PR #568 (#563, mod 0.24.0); the hold ends with the planner's own text PR, after a live try on #426. Until
    then, if the planner asks for its line, the lines go to the queue as an Action.
@@ -71,13 +75,14 @@ No subagent or background run is left. No memory was written: nothing new for it
 
 ### Waiting
 
-- On Ben: nothing yet. No queue entry. The merge word for PR #593 is asked when dynasty's comment is there.
-- On the dynasty planner, through the Tools planner: its comment on #585. It answers at its next start.
+- On Ben: the Action "Remove the ten empty skill links on this machine", once the general manager has written it.
+- On the general manager: the pulls after PR #593, and that entry.
+- On the Tools planner: #587 in Ready.
 
 ### In flight
 
-- `t585-remove-ten-skills`, #585, low, session 2d43c6fc-5657-4d36-9666-df6818117fa0. PR #593 at `7017221`, Green, waits
-  as Next 1 says. The builder is idle.
+- `t585-remove-ten-skills`, #585, low, session 2d43c6fc-5657-4d36-9666-df6818117fa0. PR #593 merged; closeout
+  due.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
@@ -89,7 +94,7 @@ No subagent or background run is left. No memory was written: nothing new for it
 - #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
 - #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
 - #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
-- #585, 2026-12-28: PR #593, no blocking finding; the merge is open.
+- #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding.
 
 ### Peers
 
@@ -176,7 +181,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   skills "All 13", "Those three" and "Rounds of up to 4" (issues/176 issuecomment-8150594389).
 - 2026-12-28, Ben by button here: "Yes, after 9:00" for #581 (issues/581 issuecomment-8150855101), and "Merge" for
   PR #589 at `ca8a0f7`, the MIT license with it (pull/589 issuecomment-8159885056).
-- 2026-12-28, Ben by button here: "Merge" for PR #592 at `12fc31c` (pull/592 issuecomment-8160471851).
+- 2026-12-28, Ben by button here: "Merge" for PR #592 at `12fc31c` (pull/592 issuecomment-8160471851), and "Merge" for PR #593 at
+  `7017221` (pull/593 issuecomment-8162220904).
 
 ## Reference
 
