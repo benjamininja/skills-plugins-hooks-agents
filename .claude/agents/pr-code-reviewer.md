@@ -29,7 +29,9 @@ pass's findings. The process is in the `session-rules` skill,
    ruleset pattern to it. At `low`, read the code each hunk calls. At
    `high`, also trace each changed path's callers and inputs, and look
    for the concrete input that breaks it. Report a defect outside the
-   ruleset too, as `general`.
+   ruleset too, as `general`. Then go through the ticket's done
+   conditions one by one, and report each one that the diff does not
+   meet. One that only a run or the owner's use can show is no finding.
    **Document review:** check the diff at `low` against only the rules
    the ruleset names for text (the light review, before ADR-0015's
    Revision 3).

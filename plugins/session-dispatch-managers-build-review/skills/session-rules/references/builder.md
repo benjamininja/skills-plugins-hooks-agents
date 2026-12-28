@@ -47,6 +47,8 @@ resumes the work. The builder fixes what the report finds, then commits,
 pushes, opens the PR, posts the state-back comment and messages the
 manager.
 
+- **A fix of code gets its test first,** seen to fail without the fix. The
+  PR names that run (`tdd`).
 - A builder runs the tests its change touches, and CI runs the whole
   suite.
 - Of the checks on its PR only those the ruleset requires count for Green.
@@ -100,13 +102,13 @@ allowed command, so use the plain form first:
 - **Read a ticket in one call,** its body and every comment: the first
   command under "Read what the step needs" in `SKILL.md`, without its
   `[-3:]`. For a PR it is the same with `gh pr view`, as the line under the
-  commands says. Each text comes on a line of its own with its
-  author in `by` ("Whose text counts on a ticket"). Never `gh api`, and
-  never `--comments`: that form prints no body when it is piped.
+  commands says. The owner's and the App's texts come on a line each,
+  with `by`; the App's is a report, never a go. `others` names who else
+  wrote ("Whose text counts on a ticket"). Never `gh api`, and never
+  `--comments`: that form prints no body when it is piped.
 - **A decision or a go in a comment counts for a builder when its brief or
   its manager's message links that comment.** A builder can't read who edited
-  a comment last. The manager reads that before it sends the link
-  (`references/ticket.md`).
+  a comment last: its manager does (`references/ticket.md`).
 - **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
   no monitor.
 - **A test run that prints more than the output window shows** goes through
