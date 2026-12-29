@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:14 UTC, by session
+2026-12-29, 14:16 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
@@ -35,8 +35,8 @@ manager's. How it was worked (the mod's tests, the version's five places, the me
    **no public text names an input, only its class,** a review finding included. When it reports green: one review at high effort, whose
    packet names "The end of the search" of the ticket, the hook tests run by this manager in shards, the re-proof, then Ben's merge word.
    #200 and #213 close with it. After the pull the planner sends an Action for Ben's settings.
-2. **#620** (low, the drift check sees copies of skills, in work): its pair P12 waits for Ben's answer in the docs manager's chat
-   (issues/620 issuecomment-8188297114); the builder goes on with P11 and `--only` and opens no pull request before that word. When the
+2. **#620** (low, the drift check sees copies of skills, in work): its pair P12 waits for the planner's word
+   (issues/620 issuecomment-8188297114; Ben's answers: issues/613 issuecomment-8188397423); the builder goes on with P11 and `--only` and opens no pull request before that word. When the
    word is on the ticket, this manager reads its author and editor and sends the builder the link. Then the review by
    `code-review.md` and the re-proof, in which this manager runs `tools/drift_check.py --only` here for the pairs built and counts by
    hand (P11 was 1 on 2026-12-29).
@@ -59,9 +59,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing of this manager's. Two entries of the docs manager's, `Session:` 18ec56ea-fd18-41e1-b227-f5584d1f4647,
-  leave when it says so: the Action "Remove four old skill uploads from the Claude account" (#613) and the Decision "A builder was
-  refused a search of Microsoft's documentation" (issues/611 issuecomment-8188016372), on which Ben left a comment.
+- On Ben, in the queue: nothing; it is empty. By hand, outside it: three lines for the builders' settings file, so that builders can use
+  the skill `microsoft-docs` (issues/611 issuecomment-8188213560, the docs manager's). The next dispatch after his edit shows it.
 - On the planner: the word on P12 of #620 (Next, item 2).
 
 ### In flight
