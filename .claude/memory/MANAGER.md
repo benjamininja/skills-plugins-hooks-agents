@@ -13,24 +13,28 @@ this file is state. History is git's.
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 15:41 UTC on 2026-12-29 by the planner's reset.
 **Prepared, at a relaxed end of the day.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
+**Corrected at 16:46 UTC, still prepared:** Next, items 1 and 2, and Waiting, after the planner's message (Ben's word: issues/427
+issuecomment-8192702167, a prepared session corrects and pushes its file when a message changes a fact in it).
 
 **Nothing runs past this save:** no builder, no reviewer, no test run, and no pull request is open.
 
 `origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. **The accuracy pass was made in this save:** every
 ticket and PR of this block was read with `state_refs.py`, and each open one's last comments. Not checked: the old lines under Decided one by
 one, and the Reference part. Worktrees: the main checkout and four state worktrees. The Decided list empties when the state PR merges; the
-last was #453, so one is due at a check-in with Ben. Size of this block: 176 lines / 14,552 bytes (budget 300 / 18,000).
+last was #453, so one is due at a check-in with Ben. Size of this block: 180 lines / 15,148 bytes (budget 300 / 18,000).
 
 ### Next
 
 **The morning of 2026-12-30.** No builder is left to replace. First `git fetch`, `main`'s newest run, and the queue file.
 
-1. **#627** (medium, `plugins/owner-queue/`: a restarted planner's start line got lost), first on the planner's list. It has a brief. Before
+1. **#627** (medium, `plugins/owner-queue/`: a restarted planner's start line got lost), this manager's first ticket. It has a brief, and two
+   more cases since: four lost lines of twelve restarts on 2026-12-29 (issues/627 issuecomment-8192679528), for the builder's prompt. Before
    the dispatch: its card in Ready (the planner), and Ben's go by button here, unless it stands on the ticket. It is the mod's one writer.
    If it changes `isHeard()` or `adopted()` in `register.tsx`, it also takes the remark F1 of PR #607's review (issues/407
    issuecomment-8186987953). A measurement and the version's five places: the Reference part of `MANAGER-owner-queue.md` on `main`.
-2. **The Action after #614:** the hook reads the terminal tool only when Ben's own user settings name it. The planner writes the steps;
-   this manager puts them in the queue.
+2. **The Action after #614** is written (issues/614 issuecomment-8191544862): in the morning this manager puts it in the queue with its own
+   id as `Session:`, after a look that the line it names in Ben's user settings is still the one to change. After Ben's Done: in a new chat,
+   a harmless command from the terminal tool passes and a guarded one is refused; the result goes on #614.
 3. **Step 5 of #191,** the small switch: Ben let it go on (issues/191 issuecomment-8163269138). The planner prepares the three files on a
    morning before builders start, then sends one Action (draft: issuecomment-8123587639, corrected by issuecomment-8126683332). **Until then
    nothing is entered in the queue for it.**
@@ -58,7 +62,7 @@ issuecomment-8122889755).
 - On Ben, in the queue: one Action of the docs manager, "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
   b15ffb4b-80a9-4042-bf4f-2d52c7204906). None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: the Action after #614 and the one of #191, step 5 (Next, items 2 and 3). Nothing holds this manager up.
+- On the planner: the Action of #191, step 5 (Next, item 3), and #627's card in Ready. Nothing else holds this manager up.
 
 ### In flight
 
