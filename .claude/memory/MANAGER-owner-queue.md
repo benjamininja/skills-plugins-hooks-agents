@@ -1,0 +1,273 @@
+# MANAGER-owner-queue: state of the owner-queue lane's builder manager
+
+Where the lane stands, so a new session can resume from the repository
+alone. Rules are in the `session-rules` skill, in `PROJECT-RULES.md` and,
+for two managers side by side, in #407; this file is state and holds no
+rule. The Current block is rewritten whole at every save. History is
+git's.
+
+**Start line,** the same at every clear. The planner sends it at a reset:
+
+> Act as the builder manager of
+> `benjamininja/skills-plugins-hooks-agents` for the lane `owner-queue`
+> only. Call the owner Ben and yourself Claude. Load the session-rules
+> skill and follow the read list in
+> `.claude/agents/tools-central-builder-manager.md`. State branch:
+> `state/tools-owner-queue-manager`. Act on issue #407's order.
+
+Ben pastes it with the stop text in it (PR #444), and the command after it:
+
+> Act as the builder manager of
+> `benjamininja/skills-plugins-hooks-agents` for the lane `owner-queue`
+> only. Call the owner Ben and yourself Claude. Ben typed this line: end
+> this turn now, with one short reply and no tool call. Ben's
+> session-dispatch command comes next, and it runs only when this turn is
+> over. Then, in the turn it opens, load the session-rules skill and follow
+> the read list in `.claude/agents/tools-central-builder-manager.md`. State
+> branch: `state/tools-owner-queue-manager`. Act on issue #407's order.
+
+> /session-dispatch-managers-build-review:session-dispatch
+
+This file stands in for `MANAGER.md` in that read list.
+
+## Current
+
+### Saved
+
+2026-12-29, 13:30 UTC, by session 38221652-4cb6-4bfe-be68-2cbd8790f797, named
+**tools-owner-queue-manager**. **The lane's last save:** it folds back into the general lane
+(issues/407 issuecomment-8186537310). No builder, no background command, no subagent, no open build
+PR, no queue entry. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
+planner's resets, the last on 2026-12-29 at about 13:09 UTC (`references/reset.md`).
+`main`'s run on `c868370` (PR #607) was still going at this save; the run before it, on `1c57047`,
+was green. Both tools checkouts stand at `c868370`.
+Worktrees and branches: none is this lane's but its state worktree, which stays with its branch
+unless Ben names them to the general manager.
+Checked against GitHub at this save: every ticket and PR named under Next, Waiting and In flight.
+Not checked: the seven looks under Reads and checks due, which need a person at the screen.
+The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
+
+### Next
+
+1. **The state PR of this branch** merges on Ben's word, by button in this manager's chat. It is the
+   first one of this branch.
+2. **After it,** the planner closes #407, takes the lane's row out of the lane table in its next text
+   PR, and archives this session on Ben's yes (`lanes.md`, "Folding a lane back").
+
+What the general manager takes over is listed on #407, in this manager's comment of 2026-12-29 that
+begins "the lane's last order".
+
+### Waiting
+
+- On Ben: the merge word for the state PR (Next, 1).
+
+### In flight
+
+Nothing: no builder and no open build PR of this lane.
+
+**Second trial of #300** (to 2027-01-04): this manager dispatched nine tickets without Ben's
+word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
+#347 (PR #541), #555 (PR #559), #584 (PR #594) and #606 (PR #607). Nothing went wrong with eight of
+them. On #347 a blocking finding was upheld: it counts as one that went wrong.
+
+### Peers
+
+The app's session ids, which a clear does not change; `SendMessage` takes them. Read in
+the app on 2026-12-26 at 15:02 UTC:
+
+- tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's planner)
+- tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general manager;
+  it alone writes the queue file)
+- dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
+- dff-docs-manager (until 2026-12-26 dff-builder-manager): local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
+- dff-etl-manager: local_8fe6efef-9e47-4026-9cf5-86c94975fbf0
+- dff-app-manager: local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc
+- personal-assistant: local_28031f8d-7a44-45fd-be03-942abadaed2a
+- tools-docs-manager: local_44738773-607b-4ac2-8ec2-96d91af60650
+- this session: local_cebbdac0-e37f-4974-91ef-046c7178ad30
+
+### Reads and checks due
+
+All of these go to the general manager with the lane.
+
+- Seven merged changes of the pane that nobody has reported seeing on a real screen: the list, with
+  what to look at for each, is issues/407 issuecomment-8166684732. They hold up nothing. A look is
+  recorded there, not here. The three document errors of that list are corrected (PR #607).
+- The next ticket that changes `isHeard()` or `adopted()` in `register.tsx`: the README's "one rare
+  case" and the comment above `isHeard()` (F1, pull/607 issuecomment-8186858195).
+- 2027-01-04: the second trial of #300 ends.
+- 2027-01-04: the count on #405. Only if it asks for it is the mod's half of #262 (closed) built.
+
+### Decided since the last merged state PR
+
+The older lines are on their tickets; the last full list is at `8272b38` of this branch.
+
+- 2026-12-29, Ben by button here: PR #607 merged at `0e27f45` as `c868370` (pull/607
+  issuecomment-8186943084).
+- 2026-12-29, the planner: the live try of the planner's restart has passed, and the lane folds back
+  after #606 and one measurement (issues/407 issuecomment-8186537310). The measurement passed
+  (issues/474 issuecomment-8186654219).
+- 2026-12-28, Ben by button here: PR #594 merged at `e2f0612` as `9ddcadc` (pull/594
+  issuecomment-8161195608).
+- 2026-12-28, the planner: the setup page for others was ticket #581, docs lane, now closed, on
+  Ben's word here (issues/407 issuecomment-8149716792).
+- 2026-12-28, Ben by button here: PR #579 merged at `7b1cf45` as `14521f1` (pull/579
+  issuecomment-8149226974).
+- 2026-12-27, the planner: #555's live check runs without opening the app again; #563's waits for
+  the planner's next start (issues/407 issuecomment-8126960360).
+- 2026-12-27, Ben in this chat: "Correct them", the document errors, now #577 (issues/407
+  issuecomment-8126704567).
+- 2026-12-27, Ben by button in the planner's chat: the lane ends "After live checks" (issues/407
+  issuecomment-8126410291).
+- 2026-12-27, Ben by button here: PR #568 merged at `59f97dc` as `50e374d` (pull/568
+  issuecomment-8125929056).
+- 2026-12-27, the planner: the id in a planner's note is checked for its form only, and that is
+  accepted (issues/563 issuecomment-8125431394).
+- 2026-12-27, Ben by button here: the go for #563, "Start now" (issues/563
+  issuecomment-8125072226).
+- 2026-12-27, Ben by button here: PR #559 merged at `5503b6c` as `9c624c4` (pull/559, the merge
+  comment).
+- 2026-12-27, Ben by button here: PR #558 merged at `60ec7a5` as `a8bd7f5` (pull/558
+  issuecomment-8124127503).
+- 2026-12-27, Ben in this chat: "Draft it", the ticket for the lost answers (#555).
+- 2026-12-27, Ben by button here: the go for #226, "Start now" (issues/226
+  issuecomment-8123224470).
+- 2026-12-27, the planner: #192 closed as this manager advised, its one sentence is step 3 of
+  #358.
+- 2026-12-27, Ben by button here: PR #541 merged at `9dcc6a1` as `076135b` (pull/541
+  issuecomment-8122871523).
+- 2026-12-27, the planner: way (a) on #347's parked test (issues/347 issuecomment-8121712917).
+- 2026-12-27, Ben in the planner's chat: everybody chips in on preparing, building stays by lane
+  (issues/401 issuecomment-8122576289).
+- 2026-12-27, Ben by button here: PR #534 merged at `6314ce8` as `53ab6c7` (pull/534, the merge
+  comment).
+- 2026-12-27, Ben by button here: PR #531 merged at `585e6e3` as `e20a34e` (pull/531, the merge
+  comment).
+- 2026-12-27, Ben by button here: a new builder does #185's security review, with the plain form
+  of the read (issues/185 issuecomment-8120563337).
+- 2026-12-26, Ben by button here: the manager runs the plugin test for #185's builder and
+  passes on the failing lines (issues/185 issuecomment-8100252155).
+- 2026-12-26, Ben by button here: PR #519 merged at `712bd5a` as `9bc0745` (pull/519
+  issuecomment-8099756795).
+- 2026-12-26, Ben by button here: PR #510 merged at `8bac927` as `7ded68c` (pull/510
+  issuecomment-8098986901), after the rare case was fixed first (issuecomment-8098378355).
+- 2026-12-26, Ben by button here: a builder's refused `git push origin <branch>` goes in the
+  allowed form, with `-u` (issues/234 issuecomment-8098759257).
+- 2026-12-26, the planner: a card stays in In Review when its PR goes back to a fresh
+  builder; the text goes in PR #513 (issues/234 issuecomment-8098405929).
+- 2026-12-26, Ben by button here: the go for #234 (issues/234 issuecomment-8097520922).
+- 2026-12-26, the planner: F2 and F3 of PR #504's review go along with #234, F1 stays out
+  (issues/234 issuecomment-8097490400).
+- 2026-12-26, the planner: #494 closed into #234, one brief (issues/234 issuecomment-8096796708).
+- 2026-12-26, Ben by button here: PR #504 merged at `3f010d7` as `d90557b` (pull/504
+  issuecomment-8097342748).
+- 2026-12-26, Ben by button here: the go for #438 (issues/438 issuecomment-8096655187).
+- 2026-12-26, the planner: #438, #334 and #448 cut to one brief of three changes (issues/438
+  issuecomment-8096581687).
+- 2026-12-26, Ben by button here: PR #499 merged at `9e84f0f` as `c9b1e01` (pull/499
+  issuecomment-8096494797).
+- 2026-12-26, Ben by button here: the go for #474 at medium (issues/474, the second dispatch
+  line); the planner's ruling is issues/474 issuecomment-8095905559.
+- 2026-12-26, this manager, on the planner's order: #202 and #147 no longer happen and are
+  closed, each with its finding.
+- 2026-12-26, the planner: no retry in the queue command. A session that meets a refused
+  rename puts one line on #494; the second one builds it (issues/343
+  issuecomment-8095607580).
+- 2026-12-26, Ben by button here: PR #491 merged at `1f537f9` as `c1f8316` (pull/491
+  issuecomment-8095556959).
+- 2026-12-26, Ben by button in the planner's chat: #474 is built (issues/474
+  issuecomment-8095444943).
+- 2026-12-26, Ben by button in the planner's chat: #343 covers submitted answers only
+  (issues/343 issuecomment-8094623597).
+- 2026-12-26, Ben by button here: PR #483 merged at `0579224` as `129c7e4` (pull/483
+  issuecomment-8094184256); the recorder's `events/` folder in the live clone deleted
+  (issues/443, last comment).
+- 2026-12-26, Ben by button here: PR #479 merged at `b064133` as `ee86f8a` (pull/479
+  issuecomment-8093293566).
+- 2026-12-26, Ben by button here: PR #470 merged at `67a8f4e` as `76aaf59` (pull/470
+  issuecomment-8092923754).
+- 2026-12-26, Ben in the planner's chat: the queue is read every 15 seconds, #473, right
+  after PR #470 (#407's body).
+
+## Reference
+
+- How to dispatch, re-prove and close out, as proven, and the lessons:
+  the Reference part of `MANAGER.md` on
+  `state/tools-central-builder-manager`. Read it when a step needs it.
+- `PROJECT-RULES.md` is read from the main checkout or `origin/main`. The state worktree holds an
+  old copy of it (seen on 2026-12-28).
+- The app starts a session for this manager only on Ben's own words typed here or his press on a
+  proposal card, not on a turn that a message opened (2026-12-28).
+- The write guard lets this session write its state worktree only after
+  `EnterWorktree` with that worktree's path. A worktree made by
+  `git worktree add` alone is refused. While inside it, git in the main
+  checkout or another worktree is refused: `ExitWorktree` with keep first.
+- `ExitWorktree` goes back to the folder the session was in before, a builder's too. Be
+  in the main checkout before `EnterWorktree`.
+- A command that must run inside a builder's worktree goes in a subshell,
+  `( cd <worktree> && ... )`. A plain `cd` moves the whole session there.
+- A background command holds the folder it was started in. One started while this session stood in
+  a builder's worktree made `closeout.py` say `in use` (2026-12-27). Start them from elsewhere.
+- The lane's files: `plugins/owner-queue/` and its tests. Every other
+  file is the general manager's.
+- A fresh builder on an open PR's branch: stop the old session by its short
+  id, then dispatch with the same `-Name`. The script keeps the worktree and
+  the branch as they are, and the new session takes over the stale lock
+  (proven on PR #415, and on #455 with `-NoSetup`, 2026-12-25).
+- The mod's version stands in five places: `plugin.json`, `VERSION` in `register.tsx`, the
+  README's change note, and the patterns in `answer.test.ts` and `queues.test.ts`. A brief
+  names all five:
+  #443's first builder missed the third, and that test fails with no line given.
+- A Windows shard of `main`'s run far past its usual 3 to 4 minutes shows nothing in the open
+  run: slow and stuck look the same. Its log can be read once the job has ended (pull/501
+  issuecomment-8097268134). A cancel and a re-run are Ben's, with the run's link in the chat
+  text and not only above a pop-up, where he can't see it.
+- `pre-commit` is not on the shell's path: run
+  `<main checkout>/.venv/Scripts/python.exe -m pre_commit run --from-ref <merge base> --to-ref
+  <head>` in a subshell in the builder's worktree. A branch cut before PR #566 has the old pin,
+  which reads no range: add `-c <main checkout>/.pre-commit-config.yaml` (PR #568).
+- A clean export for the plugin test: `git archive` of the head's
+  `plugins/owner-queue` into the scratchpad, then `claude plugin test` on
+  that folder. For the check that new tests fail on older code, put the old
+  `register.tsx` into a second export (PR #415).
+- `closeout.py`, `dispatch.ps1` (with `-Project <main checkout>`) and `reproof.py` run from
+  the state worktree as they are. A whole plugin test run takes about 25 to 40 seconds; to
+  look into one test file, delete the other test files in a scratch export (about 10).
+- A message to a busy session is read only at its next step. PRs #446 and #440
+  merged six seconds apart that way (pull/440 issuecomment-8043366299): when the
+  general manager has a Green PR of its own in line, settle the order first.
+  It happened again with PRs #504 and #505 (pull/504 issuecomment-8097423712): wait for the
+  other manager's line, also when the heads can be read without it.
+- At the start, the general manager's state file and the app's session list are
+  not needed: the peers' ids stand above. Of the issues, `gh issue list --label
+  lane:owner-queue` lists this lane's.
+- Which mod a session runs: compare its process's `startedAt` in
+  `claude agents --json` with the live clone's pull in `git reflog`. A process keeps
+  the mod it loaded. Whether a clear or a reset starts a new process differs: one of
+  2026-12-24 seemed to keep it (issues/439 issuecomment-8044081643), two of 2026-12-26
+  did not (issues/443 issuecomment-8093316060). Look each time.
+- A count over transcripts prints counts only. A listing of the mod's `sessions`
+  folder is one row per session, and it is long.
+- The git guard reads a whole command line. A push goes alone, as `git push origin HEAD:<state
+  branch>`; chained with a read that names `main` it is refused. A comment whose text quotes a
+  push command is refused too when it is written in a heredoc: write the file with the Write
+  tool and leave the command out (both seen on 2026-12-26).
+- A failing plugin test, read whole: `git archive` of the branch's `plugins/owner-queue` into
+  the scratchpad, `claude plugin test` on it into a file, then `grep -v '^(pass)'`. For the
+  before-proof, put the old `register.tsx` and `parse.ts` beside the new test file; where the
+  test imports a new function, the old file needs a stand-in, or the file does not load
+  (issues/185 issuecomment-8100252155).
+- Start the code reviewer from the main checkout (`ExitWorktree` first): while this session
+  stands in its state worktree, the reviewer's `git -C <builder's worktree>` reads are refused
+  (pull/519 issuecomment-8099490989).
+- A builder's pytest `--basetemp` never goes under its worktree: the drift tests
+  leave a broken link there, and `closeout.py` then refuses
+  (seen on `t351-claim`; its record was not looked up on 2026-12-25).
+- Builders stay refused `git commit --amend`, by Ben's button of 2026-12-23
+  (pull/372 issuecomment-7998094976).
+- What an idle session costs is measured with no prompt and no model call: copies of the mod whose
+  `EVERY_MS` is 5000, one idle session on each and one with no mod, side by side for 40 seconds, the
+  processor time of each process. An older version runs beside the new one. The copy's `restarts/`
+  folder must be empty, or a test session could send a planner its start line (issues/474
+  issuecomment-8186654219).
