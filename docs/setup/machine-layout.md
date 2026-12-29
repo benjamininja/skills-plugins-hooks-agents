@@ -47,9 +47,12 @@ resolving.
     checkout after every merge (#112).
 - **Inside a checkout, made on each machine and never tracked:** the
   project's `.venv`, its raw data folders, its worktrees, its owner
-  queue file, and the owner's own files in its `.claude\` folder:
-  `dispatch.json` (without it no dispatch runs), the builders' settings
-  file that `dispatch.json` names, and `settings.local.json` (the deny
+  queue file (`.claude\memory\NEEDS-OWNER.md`), and the owner's own files
+  in its `.claude\` folder: `dispatch.json` (without it no dispatch
+  runs), the builders' settings file that `dispatch.json` names, the
+  profiles file that its `buildersProfiles` key names (without it
+  `dispatch.ps1` refuses a ticket with a `Profile:` line) and any base
+  settings file a profile names, and `settings.local.json` (the deny
   rules every desktop session in the folder loads). A fresh clone has
   none of them. Where saved copies of the settings files are kept is
   #603's, not this page's. The owner's list of projects,
@@ -69,7 +72,9 @@ document owns is written out here.
    from python.org, at the version that `python-version` names in
    [.github/workflows/test.yml](../../.github/workflows/test.yml), and not
    the Microsoft Store's `python.exe` stub, which the dispatch script
-   passes over. Then sign in to GitHub with the owner's account:
+   passes over. In a new terminal, `py -3 --version` must print that
+   version: the commands below use `py -3`, the form the dispatch script
+   tries first, so that the stub is never reached. Then sign in to GitHub with the owner's account:
    `gh auth login`. The next step clones a private repository.
 2. Restore the configuration folder from the owner's private
    configuration repository, by that repository's own restore guide.
@@ -104,7 +109,7 @@ document owns is written out here.
 
      ```powershell
      cd C:\source\Github\skills-plugins-hooks-agents
-     python -m venv .venv
+     py -3 -m venv .venv
      .\.venv\Scripts\python.exe -m pip install pytest pyyaml pre-commit
      .\.venv\Scripts\python.exe -m pre_commit install
      ```
@@ -114,12 +119,16 @@ document owns is written out here.
      "Setup"): if this one is moved or rebuilt, those break.
    - **Another project** has its own `CLAUDE.md` and rules file for this.
    - **The owner's untracked files** are listed under "What depends on
-     each". A project that is already set up, such as this one, already
-     holds the files that the plugin's README, "What the project owner
-     does by hand", steps 3 and 5, would copy in (the agent files, the
-     memory files, the `.gitignore` lines), and the rulesets of its step
-     8 are held by GitHub, not by the machine. Do not copy the plugin's
-     templates over them. A fresh clone lacks only the untracked files.
+     each", the owner's queue file among them. A project that is already
+     set up, such as this one, already holds the tracked files that the
+     plugin's README, "What the project owner does by hand", steps 3 and
+     5, would copy in (the agent files, the tracked memory files, the
+     `.gitignore` lines), and the rulesets of its step 8 are held by
+     GitHub, not by the machine. Do not copy the plugin's templates over
+     them. A fresh clone lacks the untracked files only. Of step 3, the
+     queue file is one of them: start it from the plugin's
+     `templates\NEEDS-OWNER.md`, because the manager's role file reads it
+     at its start.
    - **The hooks of Claude Code** are linked by step 5. Which entries the
      settings files must hold is in [hooks/README.md](../../hooks/README.md),
      "Installing the hooks".
@@ -166,18 +175,35 @@ The rest is checked by `tools/drift_check.py` (#219), which reads and
 writes nothing. Run it from the same folder, after `git fetch origin`:
 
 ```powershell
-python tools\drift_check.py
+py -3 tools\drift_check.py
 ```
 
-It compares the two clones with `origin/main` and with each other, each
-plugin folder with the live clone, the settings templates with the real
-files, the role files with their templates, and the links in the
-configuration folder with the checkouts. It prints one line per pair, `same`,
-`differs` or `unreadable`, and never a path or a setting. Exit 0 means every
-pair is the same, 1 that one differs, 2 that a side could not be read. On a
-machine that is not set up yet, an `unreadable` line names what is missing
-(a list of projects, a live clone, the configuration folder): it lists the
-steps still to do. `--remote` adds one line that asks GitHub for `main`.
+It compares the two clones with `origin/main` and with each other (P1 to
+P3), each plugin folder with the live clone and its version (P4, P5), the
+settings templates with the real files (P6, P7), the tracked settings
+files with their uncommitted changes (P8), the role files with their
+templates (P9), and the links with the checkouts (P10, P11). It prints one
+line per pair: `same`, `differs`, `unreadable` or `skipped`, and never a
+path or a setting. `--remote` adds one line (P0) that asks GitHub for
+`main`.
+
+How to read it on a new machine:
+
+- **P1 to P5, P10 and P11 must read `same`.** They say whether the
+  clones, the plugin folders and the links are where this page puts
+  them.
+- **`differs` on P6, P7, P8 or P9 is not by itself a missing step.** The
+  owner's real settings and role files hold more than the templates, and
+  P8 counts uncommitted edits. A working machine does not end with exit 0
+  for this reason.
+- **`unreadable` names a side that is missing** (a list of projects, a
+  live clone, the configuration folder), so on a machine not yet set up
+  it points at a step still to do.
+- **The check is not the whole list.** With no links made at all P11 still
+  reads `same` (the relink dry run above is the check for those), and no
+  pair looks at the `.venv`, the commit hook or `settings.local.json`.
+- **The exit code:** 1 when any pair differs, whatever else is
+  unreadable; 2 when none differs and one is unreadable; 0 otherwise.
 
 ## When the layout changes
 
