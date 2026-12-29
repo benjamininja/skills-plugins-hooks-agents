@@ -8,26 +8,34 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 15:20 UTC, by session
+2026-12-29, 15:31 UTC, by session
 993bd3ff-7963-4054-97e3-9d1c099c6619 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:58 UTC on 2026-12-29 by the planner's reset.
-Not prepared: at work. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again.
+**Prepared, at the size alarm, at about 305K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-No run and no reviewer is at work. `origin/main` and both checkouts are at `be7fa8c` (PR #624), and `main` is
-green there. The last accuracy pass was made in the evening of 2026-12-28.
-Worktrees: the main checkout, four state worktrees, `planner-text`, `t614-guard-last` and whatever the docs lane has open.
+**One run of this manager goes on past this save:** the hook tests at PR #623's head `e6db99a`, in six shards, started at 15:28 UTC. Its
+end is posted on PR #623, and the planner gets a second line; the reset comes after that line. If no such comment is there, the run was cut
+off: run it again. No reviewer is left.
+
+`origin/main` and both checkouts are at `be7fa8c` (PR #624), and `main` is green there. The accuracy pass of this evening is **not made**:
+it belongs to the last prep of the day. The last one was in the evening of 2026-12-28. Worktrees: the main checkout, four state worktrees,
+`planner-text` and `t614-guard-last`, both with an open PR. Size of this block: about 189 lines / 15767 bytes (budget 300 / 18,000).
 
 ### Next
 
 Two PRs may go in one merge question, each at its head; `main`'s run on its newest commit is read first, and between two merges.
 
 **The day is ending, relaxed** (Ben, 2026-12-29; the planner's line, `references/day.md`): nothing new is started. In hand are the two PRs
-below. This manager writes the queue, so it prepares last, after the planner's line that its look back is done. `main` is green at `be7fa8c`.
+below. This manager writes the queue, so it prepares last; the planner's look back is done, so nothing but the two PRs is waited for. `main` is green at `be7fa8c`.
 
-**First: PR #629** (#427 and small corrections), the planner's own rule text, worktree `planner-text`, head `0e186ce`: the document review
-found F1 and F2, both blocking (pull/629 issuecomment-8190383036); the planner answers, then a fresh re-check of the two, hygiene and CI at the new head, the re-proof comment, Ben's merge word by button
-(a Decision in the queue if he is gone), the pull notice to the same peers as for #621, the pull, the closeout of `planner-text`.
+**First: Ben's merge word for the two PRs, in one question by button,** each at its head (a Decision in the queue if he is gone). They share
+no file. Order: #629, then `main`'s run on it read green, then #623.
+
+- **PR #629** (#427 and small corrections), the planner's own rule text, worktree `planner-text`, head `37ff955`: the round is over, F1 and
+  F2 closed (pull/629 issuecomment-8190506851); hygiene passed. Left: CI at this head, the re-proof comment, Ben's word. Then the pull
+  notice to the docs manager, dff-builder-manager and the planners of tools, dynasty and dugout, the pull, the closeout of `planner-text`.
+- **PR #623** (#614), item 1 below.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -37,13 +45,12 @@ the queue file, the pulls and every other ticket.
 manager's. How it was worked (the mod's tests, the version's five places, the measurement) stands in the Reference part of
 `MANAGER-owner-queue.md` on `main`. Its worktree and state branch stay, on Ben's word to archive that chat.
 
-1. **#614** (medium, the git guard's last small change), PR #623: the planner's word on F1 is to fix it here, small (pull/623
-   issuecomment-8189279260). It went to the builder by message at 14:59 UTC, with the inputs and with the advisories F4 to F10; F2 and F3
-   stay. **No public text names an input, only its class;** the findings stand in this project's private auto-memory,
-   `pr-623-review-private`. When the builder reports its new head: a fresh reviewer re-checks F1 alone, the hygiene range run, CI, the hook
-   tests in six shards (the run at `46273ae` passed, 1,691 of 1,883 with 192 skipped, and does not count for a new head). Last, Ben's merge
-   word by button (a hook's blocking rules and an ADR). #200 and #213 close with it. After the pull the planner sends an Action for Ben's
-   settings, and the private file is deleted.
+1. **#614** (medium, the git guard's last small change), PR #623 at `e6db99a`: F1 is fixed and its re-check accepted; the round is over
+   (pull/623 issuecomment-8190569763). CI and the hygiene range run passed at this head. Left: the result of the hook tests, Ben's merge
+   word by button (a hook's blocking rules and an ADR), the merge, the pull with its notice (a hook: dff-etl-manager and dff-app-manager
+   too), the closeout. #200 and #213 close with it. **No public text names an input, only its class;** the findings stand in this project's
+   private auto-memory, `pr-623-review-private`. Before that file is deleted, the planner is asked whether R2 and R3 go into the draft
+   advisory. After the pull the planner sends an Action for Ben's settings.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -71,7 +78,7 @@ issuecomment-8122889755).
 ### In flight
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
-  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). PR #623 at `46273ae`; it works on F1.
+  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). PR #623 at `e6db99a`; done and idle, it waits for the merge.
 
 The last sweep by this manager was after PR #624, on GitHub too; no merged branch and no merged worktree is left over.
 
@@ -234,6 +241,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Lessons
 
+- A plain `cd` into a builder's worktree moves this session there, and `ExitWorktree` brings it back to that place. Work there in a
+  subshell, `(cd <worktree> && ...)`, and step out with a `cd` to `manager-state`.
 - Two pull requests that raise the same version line to the same number merge without a conflict, and then two changes share one
   version. The second takes `main` in and goes one higher before its merge question (PRs #608, #609 and #616).
 - Ask for the merge word only after a look at whether the author still means to push: the planner had fixes under way for PR #608 while
