@@ -35,7 +35,7 @@ is. A builder reads its file at its start, before it acts.
 | opening a PR of rule text, starting a reviewer, or a role session's answer to or ruling on its findings | `references/code-review.md` |
 | a re-proof, a merge, a merge question, a change to a gate or a CI check | `references/merge.md` |
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
-| a reset of a manager, and a manager's first turn after one; a planner's own restart, for the planner and for the session that sends its line | `references/reset.md` |
+| a reset of a manager, and a manager's first turn after one; a planner's own restart | `references/reset.md` |
 | a dispatch, a merge or a closeout in a project whose rules file has a lane table; opening or ending a second manager | `references/lanes.md` |
 | the owner's word that the day is over, and a planner's first turn of the morning | `references/day.md` |
 
@@ -238,13 +238,13 @@ No compact is planned.
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. No
-session clears itself while a planner's own restart is on hold (below), and
+session clears itself but a planner in its own restart (below), and
 none clears another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
-#427). The owner resets the planners in the morning. A planner's own
-restart during the day (tools #426) is on hold: the owner types its two
-lines (`references/reset.md`). A planner resets each of its
+#427). The owner resets the planners in the morning. During the day a
+planner restarts itself at its save (tools #426): it clears its own chat,
+and the `owner-queue` pane sends its start line. A planner resets each of its
 managers that is prepared and has work: in its first turn after its own
 reset, and during the day when a manager says it is prepared. A manager
 replaces its builders in the morning; after a reset it still counts as

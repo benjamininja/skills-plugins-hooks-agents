@@ -702,15 +702,19 @@ planner's own note (below, "A planner's own restart").
   the pane's record does. So the same words on two entries, one marked done
   and the other given a new title, are still two comments, and a title that
   changes twice does not say a comment again. Where two cases cannot be told
-  apart, a comment is said twice and never lost. When the raising session's
-  own pane marks its entry done, the comments of an earlier Submit that it had
-  not heard are said in that Submit's message, each with its own time. A comment that a done mark
-  carries says that it is a comment and not an answer, and not that the entry
-  stays open. The first line of a Submit's message says that a comment's entry
-  stays open unless it stands under Marked done below.
-  A failed read of a session's `noted:` record, the pane's own session's
-  included, writes nothing over it, and the list of held items shows the first
-  line of a done line.
+  apart, a comment is said twice. One rare case is left in which it is lost:
+  the same words stand on two entries, and an entry gets a title that another
+  one had, before the session has read them. When the raising session's own
+  pane marks its entry done, the comments of an earlier Submit that it had not
+  heard are said in that Submit's message, each with its own time. A comment
+  that a done mark carries says that it is a comment and not an answer, and not
+  that the entry stays open. The first line of a Submit's message says that a
+  comment's entry stays open unless it stands under Marked done below.
+  When a pane submits, a failed read of a session's `noted:` record, its own
+  session's included, writes nothing over it. When a session takes in what was
+  sent to it (`deliver()`), a failed read counts as an empty record and is
+  written over: comments are then said again, and none is lost. The list of
+  held items shows the first line of a done line.
 - **The words under a flagged `Note:` line say what is known:** "The pane has
   no record of this line. Check it before anyone takes it as the owner's
   words."
