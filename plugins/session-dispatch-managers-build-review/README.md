@@ -240,7 +240,8 @@ deleting the line or writing 1. The template carries the key only as a
 note, `//heavyPlaces`, which begins with `Optional`, so
 `tools/drift_check.py` reads a real file with the key and one without it
 as the same. Any other value is refused by the dispatch script, with the
-file and the value named. A per-project number is not read.
+file and the value named, and that refusal stops every dispatch of every
+listed project, heavy or not, until the number is put right. A per-project number is not read.
 
 The script takes the profile folder from the system, not from an
 environment variable. A dry run works in any project and says whether
@@ -377,6 +378,9 @@ The script refuses, with exit code 2 and one line that begins
   is empty or missing;
 - `-Base` is not `origin/<branch>`, or starts with a hyphen;
 - `-OverrideReason` is given empty (dry run or not);
+- the `heavyPlaces` key of the owner's list of projects is no whole number
+  from 1 to 3. This refuses every dispatch, heavy or not, dry run or not,
+  in every project that uses the file, until the number is put right;
 - `-Ticket` is given empty or as something other than an issue number or a
   full issue URL, `-NoTicket` is given empty, or both are given;
 - `-Ticket` names an issue whose author or last editor is not the login `gh`
@@ -966,19 +970,21 @@ event on a transcript of 15 MB.
 
 ## Not proven
 
-A real start with `-Apply` has not been run from this plugin's tests.
-Nor has the `-Apply` refusal of a hold: `-Apply` reads the owner's real
-list of projects (a test's copy reads a list of its own), so a test
-reaches the same verdict through the dry run, and a text test checks that `-Apply` refuses on it after the first
-read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
+A start with the real `claude` program has not been run from this
+plugin's tests. The token tests do run `-Apply`, with stand-ins for
+`claude`, `gh` and `app_token.py` and a real worktree. The heavy and
+memory refusals under `-Apply` are not run: a test reaches the same
+verdict through the dry run, and a text test checks that `-Apply` refuses
+on it after the first read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
 without `-Heavy`, also run only under `-Apply`: text tests pin their
 order and the missing `Remove-Item`, and the reading of a mark, live by
 a row or by its writer's process, is run by the tests through the dry
 run. The heavy mark of another listed
 project is read by the code the tests run for this project's own
-builders, but a test cannot list a second project, so the first apply run
-with another listed project's builder live is its check: read the
-`heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
+builders, and the dry-run tests list a second project in their list of
+their own and show the count across both. No test starts a real
+`claude` program, so the first apply run with another listed project's
+builder live is its check: read the `heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
 in the owner's real file, has not been seen live: it is the owner's use
 (#551), and the managers read the times of the first two.
 One point to watch at the first one: whether `--disallowedTools` takes
