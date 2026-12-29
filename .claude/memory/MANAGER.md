@@ -8,18 +8,22 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 12:40 UTC, by session
+2026-12-29, 13:20 UTC, by session
 4e8c45ff-a7c6-4d34-9e44-d79da3d3cf40 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:25 UTC on 2026-12-29 by its
-planner's reset. At work, not prepared. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
-carries over a reset by the planner; after any other clear he types it again.
+planner's reset. **Prepared, at the size alarm, at about 305K.** Compacts since the clear: 0. The planner cleared itself at about 13:10 UTC
+and asked for no message until it is back, so this line is its notice. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
+carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-`origin/main` and both checkouts are at `1094d4a` (PR #602, the docs lane), and its test run on `main` is green.
-The last accuracy pass was made in the evening of 2026-12-28.
+`origin/main` and both checkouts are at `1c57047` (PR #604). **Its test run on `main` was still going at this save: read it first** (run
+52527676633; five of nine jobs had passed, none had failed). One builder of this manager runs (In flight). No reviewer, no test run and no
+background command of this manager is left. The last accuracy pass was made in the evening of 2026-12-28.
+Count of worktrees at this save: the main checkout, four state worktrees, `t605-heavy-texts`, and one builder's of another lane.
+Size of this block: 159 lines / about 12536 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First:** item 1, then item 3. No closeout pull is owed.
+**First:** `main`'s run at `1c57047`, then item 1. A red run there is a revert PR and an Action for Ben. No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -31,16 +35,14 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium), at `be4bd05`: the re-check is ruled (pull/529 issuecomment-8185619135), the last commit is read: comments and
-   documents alone, the same code as `ef3feae`, where the hook tests passed. CI and the hygiene hook pass. **Next:** the hook tests at `be4bd05`,
-   which run now; the re-proof on the PR; Ben's merge word, in one question with PR #604. The question names F1 (it refuses more than
-   `main`, rarely). **No input goes on GitHub.** After the merge #200 and #213 on the same file, one at a time.
+1. **#605** (low, the texts and tests around the heavy places): its builder is at work (In flight). When it reports: one review pass at low effort,
+   the hygiene hook over the branch, the re-proof, then Ben's merge word, since it changes files under `plugins/`.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **PR #604** (#551 part 2, medium), at `9228eae`: **Green, re-proved** (pull/604 issuecomment-8186114508). It waits for Ben's merge word. It says
-   `Part of #551`: after the merge his use is still to come, an Action with the exact text for his file, from the planner. The review's
-   advisories stand in #605, `tier:unset`, for the planner.
+3. **#551,** what is left: the planner sends the Action with the exact text of `"heavyPlaces": 2` for Ben's file, and this manager enters it in
+   the queue (issues/551 issuecomment-8186660328). Then the first two heavy builders side by side are read by their managers.
+4. **#200 and #213,** on the git guard's file, one at a time: the planner rewrites #200 first. Their inputs stay off GitHub.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -53,20 +55,18 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben: nothing. The queue is empty.
-- On the planner: nothing.
+- On the planner: the Action of #551 (Next, item 3) and the brief of #200. Neither holds anything up.
 
 ### In flight
 
-- **t551-heavy-places,** #551 part 2, PR #604, session c5beb382-0a6c-4e89-85c7-4bbac03a0e82: medium, branch
-  `worktree-t551-heavy-places`. It has reported green and has nothing left.
-- **t295-odd-syntax,** #295, PR #529, session edeee423-f114-4dd9-a07b-e547907e48a4: medium, branch `worktree-t295-odd-syntax`. It has
-  reported green and has nothing left. The hook tests run in its worktree.
+- **t605-heavy-texts,** #605, session 19d33ceb-ae68-4f1f-9174-310bbccf174e: low, branch `worktree-t605-heavy-texts`, from `1c57047`, started
+  2026-12-29 at 13:12 UTC (issues/605 issuecomment-8186707099).
 
-The last sweep by this manager was after PR #601, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #604, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233 and #573, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233 and #573, all merged, and #605, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -106,6 +106,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-29: Ben's word for #529 and #604, "Merge both", by button here (pull/529 issuecomment-8186370655); merged as `0054e7f` and
+  `1c57047`, both closed out. #529 closed #295; #551 stays open for his use.
 - 2026-12-28: Ben's word for #601, by button in the pane (pull/601 issuecomment-8165926824); merged as `6fdffc1`, closed out. It
   closed #176.
 - 2026-12-28: Ben's answer on PR #529, the small repair, by button in the pane (pull/529 issuecomment-8165084055).
@@ -209,6 +211,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Lessons
 
+- A dry run with `-Heavy` right after a pull that changes the dispatch script is a cheap live check: it showed the heavy builder of
+  another project and the new `places:` line (PR #604).
 - A repair by order is tried in both orders: reading the old pieces first closed S1 and opened its mirror, which 19,000 random texts had
   not shown and thirteen written rows did (PR #529).
 - The hook tests in six shards take 20 minutes when a second heavy script runs beside them, 13 alone (PR #529).
