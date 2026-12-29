@@ -15,15 +15,15 @@ planner's reset. **Prepared, at the size alarm, at about 305K.** Compacts since 
 and asked for no message until it is back, so this line is its notice. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
 carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-`origin/main` and both checkouts are at `1c57047` (PR #604). **Its test run on `main` was still going at this save: read it first** (run
-52527676633; five of nine jobs had passed, none had failed). One builder of this manager runs (In flight). No reviewer, no test run and no
-background command of this manager is left. The last accuracy pass was made in the evening of 2026-12-28.
-Count of worktrees at this save: the main checkout, four state worktrees, `t605-heavy-texts`, and one builder's of another lane.
-Size of this block: 159 lines / about 12536 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `1c57047` (PR #604), and its test run on `main` is green. One builder of this manager runs
+(In flight). No reviewer, no test run and no background command of this manager is left. The last accuracy pass was made in the evening
+of 2026-12-28. Worktrees at this save: the main checkout, four state worktrees, `t605-heavy-texts`, the planner's `planner-426`, and
+`t606-doc-sentences`, which is not this manager's.
+Size of this block: 159 lines / about 12384 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First:** `main`'s run at `1c57047`, then item 1. A red run there is a revert PR and an Action for Ben. No closeout pull is owed.
+**First:** item 1. No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
