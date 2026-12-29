@@ -55,7 +55,7 @@ Both managers were at work at 14:36 UTC and neither was prepared, so none was re
 
 ### Waiting
 
-- **On Ben:** the merge word for dotclaude pull request 34, here; the merge word for PR #621 and for PR #622, each in its manager's chat when it asks; his edit of this project's builders' settings file (#611, steps in the docs manager's chat). Later: the Action after #614, the Action of item 9.
+- **On Ben:** the merge word for dotclaude pull request 34, here; the merge word for PR #621 and for PR #622, each in its manager's chat when it asks; nothing is open in the queue (his edit of the builders' settings file for #611 is done and read back). Later: the Action after #614, the Action of item 9.
 - **On the general manager:** PR #621, PR #623 (#614) and PR #624 (#620).
 - **On the docs manager:** PR #622, then #625.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
