@@ -46,8 +46,8 @@
       "name": "grilling",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "1fffdf0",
-      "pinned_commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "pinned_ref": "5f1b898",
+      "pinned_commit": "5f1b898d6bba14deb58e3055ae5333753333b245",
       "source_path": "skills/productivity/grilling",
       "local_path": "skills/grilling"
     },
@@ -89,8 +89,8 @@
       "name": "improve-codebase-architecture",
       "repo": "mattpocock/skills",
       "branch": "main",
-      "pinned_ref": "257dd28",
-      "pinned_commit": "257dd28df846e3efef340922a6053963467a3d1f",
+      "pinned_ref": "7abba51",
+      "pinned_commit": "7abba51febbd2ba636a1b9198192ab673f650af2",
       "source_path": "skills/engineering/improve-codebase-architecture",
       "local_path": "skills/improve-codebase-architecture"
     },
