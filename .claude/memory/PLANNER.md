@@ -10,25 +10,25 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 12:51 UTC, at work.
+Last state-back: 2026-12-29, 12:55 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 12:51 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
+2026-12-29, 12:55 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
 **At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. Ben was told at 12:24 UTC what waits on him, then the general manager was reset (12:25 UTC); the docs manager and the owner-queue manager are prepared, have no work and stay closed. `main` and both checkouts stood at `1094d4a` at the start, and its tests are green.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the two draft advisories, the body of #482, and Reference.
-This block: 118 lines, about 14808 bytes.
+This block: 118 lines, about 14694 bytes.
 
 ### Next
 
 **The morning's start is done** (2026-12-29): Ben was told what waits on him, and the general manager was reset. No ticket and no PR carries `waits:planner`.
 **The switch of #191 (item 5) waits** for the first morning with no builder at work: PR #529's builder stands until its merge, and #551 starts today.
 
-1. **PR #529** (#295, medium), head `ef3feae`: the re-check is done and ruled by the general manager (pull/529 issuecomment-8185619135): S1 is closed, F1 and F2 become named limits, as Ben's answer says. **Left, the general manager's:** one last commit of text and comments alone, the hook tests at that head, the re-proof, then Ben's merge word, which names F1. The planner's count (23, 38, 1.03) holds at the new head as long as no line of code in the hook changes; if one does, it is made again (the local memory note count-scripts-for-295).
+1. **PR #529** (#295, medium), head `be4bd05`: the last commit is in, CI is green, and in the hook's file only comments changed since `ef3feae` (read by the planner), so the count (23, 38, 1.03) holds. **Left, the general manager's:** its own hook tests at that head, then one question to Ben for this merge and #604's; it names F1.
    - After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
-2. **#551, two heavy builders: at work** since 2026-12-29, 12:29 UTC, builder `t551-heavy-places`, medium (issues/551 issuecomment-8185508368). It keeps Ben's merge word. After its merge: an Action with the exact text for his file, then the first two side by side are read. **#550,** the waiting line, stays `held` until then.
+2. **#551, two heavy builders:** built as PR #604, Green at `9228eae` (pull/604 issuecomment-8186114508); it waits for Ben's merge word. After its merge: an Action with the exact text for his file, then the first two side by side are read; #551 stays open for that. **#605,** what the review left, is low and has its brief: when #604 has merged, move its card to Ready and tell the general manager (it may go under the trial of #300). **#550,** the waiting line, stays `held`, and comes after #605 on the same file.
 3. **#603:** the saved copies of the project settings files in Ben's private configuration repository are old, and some files are not saved. `held` until the switch of item 5, then one pull request there. #515, the restore guide, is done (issues/515, the planner's closing comment of 2026-12-29).
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
@@ -52,8 +52,8 @@ This block: 118 lines, about 14808 bytes.
 
 ### Waiting
 
-- **On Ben:** nothing now; his queue is empty. Coming: the merge words for PR #529 and #551. Later: the live try of item 6, the point of item 4 and the Action of item 5.
-- **On the general manager,** at work: PR #529's last commit, text alone, is with its builder (the hook tests passed at `ef3feae`, by the manager's report); then its tests, the proof and Ben's question. #551's builder is at work.
+- **On Ben:** nothing yet; his queue is empty. Coming within the hour: one question from the general manager for the merges of PR #529 and PR #604. Later: the live try of item 6, the point of item 4 and the Action of item 5.
+- **On the general manager:** its hook tests at `be4bd05`, then the merge question.
 - **On the docs manager and the owner-queue manager:** nothing.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
