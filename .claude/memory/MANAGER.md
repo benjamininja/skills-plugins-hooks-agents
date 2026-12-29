@@ -8,15 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:10 UTC, by session
+2026-12-29, 14:20 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `4b6dcb8` (PR #616); its test run on `main` was still going at this save. One builder of this
-manager runs (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
-checkout, four state worktrees, `t614-guard-last`, the planner's `planner-426`, and the docs lane's `t611-setup-walk` and
+`origin/main` and both checkouts are at `4b6dcb8` (PR #616); its test run on `main` was still going at this save. Two builders of this
+manager run (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
+checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, the planner's `planner-426`, and the docs lane's `t611-setup-walk` and
 `t612-skill-updates`.
 
 ### Next
@@ -36,15 +36,17 @@ manager's. How it was worked (the mod's tests, the version's five places, the me
    **no public text names an input, only its class,** a review finding included. When it reports green: one review at high effort, whose
    packet names "The end of the search" of the ticket, the hook tests run by this manager in shards, the re-proof, then Ben's merge word.
    #200 and #213 close with it. After the pull the planner sends an Action for Ben's settings.
-2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
+2. **#620** (low, the drift check sees copies of skills, in work): when it reports green, the review by `code-review.md`, then the
+   re-proof, in which this manager runs `tools/drift_check.py --only P11 P12` here and counts by hand (1 and 4 on 2026-12-29).
+3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
+4. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
    heavy builders side by side post their browser tests' times there; the app managers of dynasty and dugout are asked.
-4. **The worktree `planner-426`** (#426): the Decision in the queue asks Ben whether it goes. On his yes: a last `git status` there, then
+5. **The worktree `planner-426`** (#426): the Decision in the queue asks Ben whether it goes. On his yes: a last `git status` there, then
    `git worktree remove` without force, then its branch, here and on GitHub. The closeout script refuses it for two later commits, whose
    text is all on `main` (pull/616 issuecomment-8187928040).
-5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
+6. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
    changes `isHeard()` or `adopted()` in the mod's `register.tsx`; seven looks at the pane are Ben's, whenever he has it open
    (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
 
@@ -68,12 +70,14 @@ issuecomment-8122889755).
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
   started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121).
+- **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
+  started 2026-12-29 at 14:18 UTC, under the trial of #300 (the dispatch line on the ticket).
 
 The last sweep by this manager was after PR #616, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573 and #605, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573 and #605, all merged, and #620, in work. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
