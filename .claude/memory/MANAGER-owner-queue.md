@@ -34,18 +34,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 22:42 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
-**tools-owner-queue-manager**. **Prepared, at the end of the day:** Ben has ended it for tools. No
-builder is at work, no background command, no subagent. Compacts since the last clear: 0.
+2026-12-29, 13:05 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
+**tools-owner-queue-manager**. **Prepared** since the end of the day of
+2026-12-28. No builder is at work, no background command, no subagent. Compacts since the last
+clear: 1, the app's automatic one at 296,907 tokens, on 2026-12-29 at 13:02 UTC, when a message
+woke this session. Ben did not ask for it, so it is a fault, and this session is due for a clear.
 **This lane has no work in the morning, so it is not reset then.** It needs a reset when the live
 try (Next, 1) fails and asks for a fix, or when it passes.
-The accuracy pass was made at this save, with `state_refs.py`: every ticket and PR under Next,
+The accuracy pass was made at the save of 2026-12-28, 22:42 UTC, and not again, with `state_refs.py`: every ticket and PR under Next,
 Waiting and In flight has the state this file gives it. Not checked: the seven looks named under
 Reads and checks due, which need a person at the screen.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
 planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
-`main` is green at `1094d4a` (PR #602), read at this save. Both checkouts stand
-there.
+`main` was green at `1094d4a` (PR #602) at that save. On 2026-12-29 the general manager asked this
+lane to hold its merges while it merges PR #529, then PR #604, and pulls both checkouts; its
+notice with the new heads had not come at this save. This lane has no PR to hold.
 Worktrees and branches: none is this lane's but its state worktree.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
