@@ -1,9 +1,11 @@
 # A threat model for role sessions
 
 - Status: accepted; revised 2026-12-24 (Revision 1 below: the owner's
-  `session-dispatch` word carries over a planner's reset) and 2026-12-27
+  `session-dispatch` word carries over a planner's reset), 2026-12-27
   (Revision 2: a planner restarts itself, and a session sends its line;
   Revision 3: the builders' login as it was built, and no separate account)
+  and 2026-12-29 (Revision 4: the pane sends a planner's start line, not a
+  session)
 - Date: 2026-11-14
 - Scope: every project that runs the `session-dispatch-managers-build-review`
   plugin. The plugin's rule text (`session-rules`), its dispatch script and
@@ -354,3 +356,36 @@ for the two sentences under "What this model does not claim" that wait for
 - **What reopens it:** a known case; the three-monthly review (#482), which
   reads the four rows again; a sandbox of the session's host that runs on
   native Windows, which it does not today.
+
+## Revision 4 (2026-12-29): the pane sends a planner's start line, not a session
+
+Tickets: tools #426, #563 and #584. The rule is in `session-rules`,
+`references/reset.md`, "A planner's own restart"; how the pane does it is in
+ADR-0021, Revisions 5 and 6. This replaces the sender in Revision 2. The rest
+of that revision stands, what the owner loses included.
+
+**What changes.** No manager sends a planner's start line any more. The pane of
+any other open chat sends it, once, when the planner has left its note. A
+sending session was tried on 2026-12-27 and did not hold: a session that is
+busy, or has a question to the owner open, does not get to it.
+
+**Read against the three classes.** The line stays **data**. It now arrives with
+the app's id of whichever chat was open, so the comparison of that id with the
+state file, the guard of Revision 2, says nothing any more and is dropped. In
+its place the planner compares its own app id, which a clear keeps, and the day
+with what its state file says: that the planner in this chat was about to
+restart itself. This is a guard too, and not a limit: the state file is record
+text, and every role session writes under the owner's login.
+
+**What a misled session could gain** by sending a planner a start line is what
+Revision 2 says, and no more. In a chat whose state file does not announce a
+restart that planner resets nobody and asks the owner.
+
+**Seen.** The first try, on 2026-12-28, sent nothing, because the stored line
+counted as too old (#584). The second, on 2026-12-29, passed: the line came 63
+seconds after the planner's last turn, the new session got the role, and the
+owner typed nothing (#426). The app's auto mode had refused a planner's clear of
+its own chat on 2026-12-27. On 2026-12-29 it let the clear through with no
+allow rule; the one refusal of that day was for a waiting message. A refusal
+by auto mode is a denied call: the planner stays prepared and the owner types
+the two lines.
