@@ -10,15 +10,15 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 14:56 UTC.
+Last state-back: 2026-12-29, 14:57 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 14:56 UTC, by session 66eec86d-7555-4582-ae91-15e2cdfb7b2e (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:35 UTC by the pane, on the restart that the last Saved announced.
+2026-12-29, 14:57 UTC, by session 66eec86d-7555-4582-ae91-15e2cdfb7b2e (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:35 UTC by the pane, on the restart that the last Saved announced.
 **At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work.
-**The general manager is prepared** (its Saved of 14:47 UTC) and waits for its reset, which comes after its second line: the hook tests at PR #623's old head end first. The docs manager is at work. `origin/main` stands at `038f02a` (PR #622).
+The general manager was reset at 14:57 UTC and is at work; the docs manager is at work since 14:26 UTC. `origin/main` stands at `038f02a` (PR #622).
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the body of #482, and Reference.
 
 ### Next
@@ -30,7 +30,7 @@ Last state-back: 2026-12-29, 14:56 UTC.
 2. **#625, the catalog as a marketplace for Ben's Claude account,** is filed: low, docs lane, in Ready, and free since PR #622 has merged. The docs manager dispatches it. The ticket stays open after its merge for Ben's trial. After the trial: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`.
 3. **The next text pull request is written,** not pushed: worktree `planner-text`, branch `docs/planner-small-corrections`, commit `3ab7356`, 302 tests passed. It holds the four faults of the session-dispatch README, `CLAUDE.md`'s `.venv`, `program-status.md`, the Routing row, the lane table's `.claude-plugin/`, the morning read of `drift_check.py --only P11` and the three Microsoft Learn tools in the research example. **Once PR #621 and PR #624 have merged:** merge `main` into it, set the plugin's version one higher, push, open it (the body names ADR-0018, asset row 6, for the settings example), one line to the general manager, Ben's word.
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (Ben). Its planner has the ticket, benjamininja/Python-PowerBI-DynastyFantasyFootball#1149. Until the old folder is gone, P11 counts 1 on purpose.
-4. **#614, the guard hook's last small ticket,** is PR #623. The planner's word on finding F1: fixed there, small (pull/623 issuecomment-8189279260). The builder has not been told: the general manager does that after its reset. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S. After its merge: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes.
+4. **#614, the guard hook's last small ticket,** is PR #623. The planner's word on finding F1: fixed there, small (pull/623 issuecomment-8189279260). The general manager tells the builder. At the old head all hook tests passed; a new head needs them again. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S. After its merge: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes.
 5. **The docs lane:** #613 is merged (PR #622). The dynasty planner is told that the regression plan has left, and of its old compact rules.
 6. **#551, two heavy builders:** live with two places (issues/551 issuecomment-8187026005). It stays open for the times of the first two side by side. **#550,** the waiting line, stays `held`.
 7. **#603:** the saved copies of the project settings files in Ben's private configuration repository are old. `held` until the switch of item 9.
