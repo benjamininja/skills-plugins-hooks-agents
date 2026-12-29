@@ -10,18 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 16:43 UTC.
+Last state-back: 2026-12-29, 16:44 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 16:43 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
+2026-12-29, 16:44 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
 **Prepared, at a relaxed end of the day** (Ben's word at 15:08 UTC, issues/427 issuecomment-8190088301), at about 310K tokens. Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat. No restart is announced: Ben starts the morning.
-**After the save, 16:40 UTC, Ben in this chat and in the Dynasty planner's:** a saved session that still answers messages must not fall behind the facts (issues/427 issuecomment-8192611621). Until the rule is settled, a message that changes a fact here is followed by a corrected and pushed file in the same turn.
+**After the save, 16:40 UTC, Ben in this chat and in the Dynasty planner's:** a saved session that still answers messages must not fall behind the facts (issues/427 issuecomment-8192611621). He then widened it to the managers and to every session after its end-of-day save (issuecomment-8192702167); both managers and the two other planners were told at 16:44 UTC, so the managers' heads below may be newer: read their branches. Until the rule text is settled, a message that changes a fact in a saved file is followed by a corrected and pushed file in the same turn.
 **Both managers are prepared for the morning,** each with its accuracy pass: the general manager at `58f5e88`, the docs manager at `54f3938`. No builder runs and no pull request is open. `origin/main` and both checkouts stand at `fe16182` (PR #623), green.
 **The accuracy pass was made in this save:** every ticket and PR of this block read with `state_refs.py`, and the look back over all of Ben's words since 2026-12-28, 22:26 UTC (each topic has its ticket). Not checked: Reference, the cards' columns on the board, and Section J of the second draft advisory.
-Size of this block: 111 lines / 13570 bytes (budget 300 / 18,000).
+Size of this block: 111 lines / 13908 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -93,7 +93,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
-- 2026-12-29, Ben, typed here: the saved file is kept in step with the facts while a session still answers at a relaxed end; how is researched on 2026-12-30 (issues/427 issuecomment-8192611621).
+- 2026-12-29, Ben, typed here: the saved file is kept in step with the facts while a session still answers at a relaxed end; it holds for every session after its end-of-day save (issuecomment-8192702167), and how is researched on 2026-12-30 (issues/427 issuecomment-8192611621).
 - 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #629 at `37ff955` and PR #623 at `e6db99a`.
 - 2026-12-29, Ben by button here: both ends of the day go into the rules "tonight"; at an abrupt end an approved pull request waits; the morning after, recovery comes first (issues/427 issuecomment-8190088301).
 - 2026-12-29, the planner: the lost start lines are one ticket, #627; F1 of PR #626's review waits for a second skill.
