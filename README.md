@@ -13,6 +13,8 @@ Some skills are authored here; others are vendored from upstream projects and cr
 ├── manifest.json                               # top-level inventory: skills / plugins / hooks membership + stage/domain tags
 ├── CATALOG.md                                  # GENERATED one-page recap of everything here — rebuild via tools/build_catalog.py
 ├── vendor-skills.json                          # manifest: pins each vendored skill's upstream commit + forks
+├── .claude-plugin/
+│   └── marketplace.json                        # marketplace file: single skills offered to a Claude account (claude.ai, Cowork)
 ├── tools/
 │   ├── update_vendor_skills.py                 # checks upstream for updates + local drift, --apply re-vendors & re-pins
 │   └── build_catalog.py                        # regenerates CATALOG.md + drift-checks manifest vs skills/ and tags
@@ -105,6 +107,10 @@ The two plugins have a README each, and one page walks a second owner through th
 - [`plugins/session-dispatch-managers-build-review/README.md`](plugins/session-dispatch-managers-build-review/README.md): the planner / manager / builder setup, its scripts and what the owner does by hand.
 - [`plugins/owner-queue/README.md`](plugins/owner-queue/README.md): the queue pane and how to install it.
 - [`docs/handoff/baseball-session-dispatch.md`](docs/handoff/baseball-session-dispatch.md): the steps for another owner to take the setup over or catch up with it.
+
+### A Claude account (claude.ai and Cowork)
+
+`.claude-plugin/marketplace.json` offers single skills of this catalog to a Claude account, so the account can follow this repository instead of keeping hand uploads. It starts with `ponytail`; an entry brings a skill text only, with no hook, agent or server. This machine's links stay as they are. The decision and its cost are in [ADR-0011, Revision 5](docs/adr/0011-unified-distribution-architecture.md).
 
 ### Cross-tool discovery (VS Code Agents window / GitHub Copilot)
 

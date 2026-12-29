@@ -1,0 +1,12 @@
+{
+  "name": "benjamininja-skills",
+  "owner": { "name": "benjamininja" },
+  "description": "Single skills of this catalog, for a Claude account. Claude Code on this machine uses links instead.",
+  "plugins": [
+    {
+      "name": "ponytail",
+      "source": "./skills/ponytail",
+      "description": "The smallest change that fully solves it, and a reply a busy human understands in one read."
+    }
+  ]
+}
