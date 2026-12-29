@@ -31,18 +31,16 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium): **the re-check at `ef3feae` is done and ruled** (pull/529 issuecomment-8185619135). S1 is closed; F1 and F2
-   become named limits, by Ben's answer (pull/529 issuecomment-8165084055). The planner's count at `ef3feae` is inside its limits and is not
-   owed again. The hook tests at `ef3feae` pass (1,640 passed, 192 skipped). A builder makes one last commit, text and comments alone
-   (issues/295 issuecomment-8185798949). **Next, in this order:** the manager reads that diff itself, with no further review round; the hook
-   tests at the new head, in six shards side by side in the background; the re-proof; Ben's merge word there, and the question names F1 (it
-   refuses more than `main`, rarely).
-   **No input goes on GitHub.** After the merge #200 and #213 on the same file, one at a time.
+1. **PR #529** (#295, medium), at `be4bd05`: the re-check is ruled (pull/529 issuecomment-8185619135), the last commit is read: comments and
+   documents alone, the same code as `ef3feae`, where the hook tests passed. CI and the hygiene hook pass. **Next:** the hook tests at `be4bd05`,
+   which run now; the re-proof on the PR; Ben's merge word, in one question with PR #604. The question names F1 (it refuses more than
+   `main`, rarely). **No input goes on GitHub.** After the merge #200 and #213 on the same file, one at a time.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **#551,** part 2, medium: **dispatched on 2026-12-29** (issues/551 issuecomment-8185508368), see In flight. Its PR says `Part of #551` and keeps
-   Ben's merge word. After the merge his use is still to come: an Action with the exact text for his file, from the planner.
+3. **PR #604** (#551 part 2, medium), at `9228eae`: **Green, re-proved** (pull/604 issuecomment-8186114508). It waits for Ben's merge word. It says
+   `Part of #551`: after the merge his use is still to come, an Action with the exact text for his file, from the planner. The review's
+   advisories stand in #605, `tier:unset`, for the planner.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -59,10 +57,10 @@ issuecomment-8122889755).
 
 ### In flight
 
-- **t551-heavy-places,** #551 part 2, session c5beb382-0a6c-4e89-85c7-4bbac03a0e82: medium, branch `worktree-t551-heavy-places`, from
-  `1094d4a`, started 2026-12-29 at 12:29 UTC.
-- **t295-odd-syntax,** #295, PR #529, session edeee423-f114-4dd9-a07b-e547907e48a4: medium, branch `worktree-t295-odd-syntax`, from
-  `ef3feae`, started 2026-12-29 at 12:41 UTC for the last text commit.
+- **t551-heavy-places,** #551 part 2, PR #604, session c5beb382-0a6c-4e89-85c7-4bbac03a0e82: medium, branch
+  `worktree-t551-heavy-places`. It has reported green and has nothing left.
+- **t295-odd-syntax,** #295, PR #529, session edeee423-f114-4dd9-a07b-e547907e48a4: medium, branch `worktree-t295-odd-syntax`. It has
+  reported green and has nothing left. The hook tests run in its worktree.
 
 The last sweep by this manager was after PR #601, on GitHub too; no merged branch and no merged worktree is left over.
 
