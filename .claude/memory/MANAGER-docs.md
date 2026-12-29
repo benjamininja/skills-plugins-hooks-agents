@@ -32,41 +32,43 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-28, 23:28 UTC, by session 8885e9fb-916f-491b-8d06-45a84335f1f8, the lane's twentieth start, a reset by the
-Tools planner. **Prepared, at the end of the day, at about 315K tokens.** Compacts since the last clear: 0.
-**No work is left for the morning:** no builder, no open PR and no ready ticket in this lane. This session stays
-closed until there is some.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-28; that word carries over a reset by the
+2026-12-29, 13:35 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
+At work, not prepared. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stand at `1094d4a` (PR #602). Its tests are green.
-The accuracy pass was made at this save: every ticket and PR this block names was read on GitHub. Not checked: the
-other projects' session ids under Peers.
-The plan's weekly usage stood at 12% on 2026-12-28, 22:20 UTC. Look at it with `get_usage` before a reviewer or a
+`origin/main` stood at `1c57047` (PR #604) at 13:17 UTC. The main checkout was at `1094d4a` then: its closeout pull is
+the general manager's, and no dispatch goes before it.
+Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
+The plan's weekly usage stood at 15% on 2026-12-29, 13:07 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left. No memory was written: nothing new for it.
-This block: 157 lines, 11367 bytes.
+No subagent or background run is left.
 
 ### Next
 
-1. **The planner's start line, only when the planner asks:** still on hold (#562, PR #564): Ben types a planner's two
-   lines. The hold ends with the planner's own text PR, after a live try on #426. Until then the lines go to the queue
-   as an Action.
+1. **Ben's choice of 2026-12-29: "All three, setup first"** (issues/401 issuecomment-8186806418). The three drafts stand
+   on #401 and wait for the planner to check, file and tier them (`waits:planner`):
+   - **A, the walk through a new machine's setup** (issuecomment-8186847270): dispatched first.
+   - **C, the two skill updates of #43** (issuecomment-8186847921): beside A, no shared file. Ben runs `--apply`, by a
+     queue Action. The draft asks the planner whether it is `Tier: none`.
+   - **B, the README's five open plans** (issuecomment-8186848480): after A has merged, since both write `README.md`.
+     One question to Ben first; it stands in the draft.
+   - At A's re-proof the manager reads the seam with the owner's private restore guide. Nothing of it goes on GitHub.
 2. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - **The seven milestone texts were read on 2026-12-28** (issues/545 issuecomment-8166676039; #545 is closed). "Skills
-     catalog current and safe" has reached its "Done when": closing it, with #43 to Upkeep, is the planner's morning
-     question, with `waits:planner` on #43 (issuecomment-8167475007).
+   - "Skills catalog current and safe" is closed since 2026-12-29, and #43 is in Upkeep (issues/43 issuecomment-8185429589).
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-28, 22:13 UTC: no mark.
+     2026-12-29, 13:06 UTC: one mark, `held-closed` on #200. Lifting it is the planner's, who was told.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
+3. **The planner's start line:** the live try of its restart passed on 2026-12-29 (issues/426 issuecomment-8186487742).
+   Until the planner's text PR has merged, Ben still types a planner's two lines.
 
 ### Waiting
 
-- Nothing on Ben from this lane. He ticked the Action on the thirteen empty skill links; they are gone, recorded on #585
-  and #587. The ticked entry leaves the queue at the general manager's next state-back.
+- On the planner: the three drafts on #401.
+- Nothing on Ben from this lane.
 
 ### In flight
 
@@ -110,8 +112,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 - 2027-01-27: the two updates that wait since 2026-12-27, `grilling` and `improve-codebase-architecture`, are a month
   old. The weekly run of 2026-12-28 lists them as it should, and its read is on #43 (issuecomment-8166676132).
-- 2027-02-20: has a tools milestone closed, or is one close to it? If none, tools goes to
-  lasting areas (Ben, 2026-12-26).
+- 2027-02-20: whether a tools milestone has closed. Answered early: one has, on 2026-12-29 (issues/43 issuecomment-8185429589).
 
 ### Decided since the last merged state PR
 
@@ -184,6 +185,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-28, Ben by button here: "Merge" for PR #600 at `338b12a` (pull/600 issuecomment-8165367747).
 - 2026-12-28, Ben by button here: "Merge" for PR #602 at `6a84861` (pull/602 issuecomment-8165974896).
 - 2026-12-28, Ben by button in the pane: the audit of all 18 skills starts (issues/176 issuecomment-8165062693).
+- 2026-12-29, Ben by button here: "All three, setup first" (issues/401 issuecomment-8186806418).
 
 ## Reference
 
