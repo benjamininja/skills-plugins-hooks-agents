@@ -33,9 +33,10 @@ or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #
 
 1. **PR #529** (#295, medium): **the re-check at `ef3feae` is done and ruled** (pull/529 issuecomment-8185619135). S1 is closed; F1 and F2
    become named limits, by Ben's answer (pull/529 issuecomment-8165084055). The planner's count at `ef3feae` is inside its limits and is not
-   owed again. **Next, in this order:** the hook tests at `ef3feae`, which run now; a fresh builder on the same branch (`-NoSetup`) for one last
-   commit, text and comments alone, whose brief is that ruling; the manager reads that diff itself, with no further review round; the hook
-   tests at the new head and the re-proof; Ben's merge word there, and the question names F1 (it refuses more than `main`, rarely).
+   owed again. The hook tests at `ef3feae` pass (1,640 passed, 192 skipped). A builder makes one last commit, text and comments alone
+   (issues/295 issuecomment-8185798949). **Next, in this order:** the manager reads that diff itself, with no further review round; the hook
+   tests at the new head, in six shards side by side in the background; the re-proof; Ben's merge word there, and the question names F1 (it
+   refuses more than `main`, rarely).
    **No input goes on GitHub.** After the merge #200 and #213 on the same file, one at a time.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
@@ -60,7 +61,8 @@ issuecomment-8122889755).
 
 - **t551-heavy-places,** #551 part 2, session c5beb382-0a6c-4e89-85c7-4bbac03a0e82: medium, branch `worktree-t551-heavy-places`, from
   `1094d4a`, started 2026-12-29 at 12:29 UTC.
-- **PR #529,** #295, at `ef3feae`, branch `worktree-t295-odd-syntax`: its worktree stands, no builder is alive in it (Next, item 1).
+- **t295-odd-syntax,** #295, PR #529, session edeee423-f114-4dd9-a07b-e547907e48a4: medium, branch `worktree-t295-odd-syntax`, from
+  `ef3feae`, started 2026-12-29 at 12:41 UTC for the last text commit.
 
 The last sweep by this manager was after PR #601, on GitHub too; no merged branch and no merged worktree is left over.
 
