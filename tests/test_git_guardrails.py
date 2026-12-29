@@ -2718,3 +2718,185 @@ MORE_GLOBAL_OPTIONS_REFUSED = [
 def test_more_global_options_of_git_block(command, tool, on_feature):
     result = run_hook(command, project_dir=on_feature, tool=tool)
     assert result.returncode == 2, result.stderr.decode()
+
+
+# --- #614: the desktop app's terminal tool is a shell tool too ------------------
+# `mcp__terminal__run_in_terminal` types a command into a tab of the Terminal
+# panel. Its folder is the tab's, and the hook cannot know it: the top-level cwd
+# of the hook input and CLAUDE_PROJECT_DIR both say nothing about it.
+TERMINAL = "mcp__terminal__run_in_terminal"
+
+
+@pytest.mark.parametrize("command", [
+    "git reset --hard", "git clean -fd", "git checkout .", "git restore .",
+    "git push origin main", "git branch -D no-such-branch",
+])
+def test_a_guarded_command_is_refused_from_the_terminal_tool(command, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=TERMINAL)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("command", ["git status", "echo hi", "git push origin my-feature", "git log -1"])
+def test_an_ordinary_command_passes_from_the_terminal_tool(command, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=TERMINAL)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool_input", [{"description": "x"}, {}, {"cwd": "/tmp"}])
+def test_terminal_tool_input_with_no_command_is_refused(tool_input):
+    payload = json.dumps({"tool_name": TERMINAL, "tool_input": tool_input})
+    result = run_payload(payload)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("name", ["mcp__terminal__list_tabs", TERMINAL + "_history", "Read"])
+def test_another_tool_with_no_command_still_ends_with_exit_0(name):
+    result = run_payload(json.dumps({"tool_name": name, "tool_input": {"description": "x"}}))
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("command", ["git push", "git push -u origin", "git push origin HEAD", "git push origin @"])
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_push_naming_no_branch_is_refused_from_the_terminal_tool_whatever_is_checked_out(command, fixture, request):
+    repo = request.getfixturevalue(fixture)
+    result = run_hook(command, project_dir=repo, tool=TERMINAL)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"name the branch" in result.stderr
+
+
+def test_the_cwd_of_the_hook_input_does_not_save_a_bare_push_from_the_terminal_tool(on_feature):
+    result = run_hook("git push", project_dir=on_feature, tool=TERMINAL, hook_cwd=on_feature)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("command", ["git push", "git push -u origin", "git push origin HEAD"])
+def test_a_push_naming_no_branch_with_dash_C_is_judged_as_before_from_the_terminal_tool(command, on_main, on_feature):
+    on_feature_ok = run_hook(command.replace("git", f'git -C "{on_feature.as_posix()}"', 1),
+                             project_dir=on_main, tool=TERMINAL)
+    assert on_feature_ok.returncode == 0, on_feature_ok.stderr.decode()
+    on_main_blocked = run_hook(command.replace("git", f'git -C "{on_main.as_posix()}"', 1),
+                               project_dir=on_feature, tool=TERMINAL)
+    assert on_main_blocked.returncode == 2, on_main_blocked.stderr.decode()
+
+
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_push_naming_a_feature_branch_still_passes_from_the_terminal_tool(fixture, request):
+    repo = request.getfixturevalue(fixture)
+    result = run_hook("git push -u origin my-feature", project_dir=repo, tool=TERMINAL)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_force_delete_with_no_dash_C_is_refused_from_the_terminal_tool(fixture, request, gh, repo_with_branch):
+    set_pr(gh, "done-branch", tip(repo_with_branch, "done-branch"))
+    project = request.getfixturevalue(fixture)
+    result = run_hook("git branch -D done-branch", project_dir=project, tool=TERMINAL)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"-C" in result.stderr
+
+
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_force_delete_with_dash_C_is_judged_as_before_from_the_terminal_tool(fixture, request, gh, repo_with_branch):
+    project = request.getfixturevalue(fixture)
+    command = f'git -C "{repo_with_branch.as_posix()}" branch -D done-branch'
+    without_pr = run_hook(command, project_dir=project, tool=TERMINAL)
+    assert without_pr.returncode == 2
+    assert b"no merged PR for 'done-branch'" in without_pr.stderr
+    set_pr(gh, "done-branch", tip(repo_with_branch, "done-branch"))
+    with_pr = run_hook(command, project_dir=project, tool=TERMINAL)
+    assert with_pr.returncode == 0, with_pr.stderr.decode()
+
+
+def test_a_branch_command_that_is_not_a_force_delete_passes_from_the_terminal_tool(on_feature):
+    result = run_hook("git branch -a", project_dir=on_feature, tool=TERMINAL)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+def test_a_long_input_from_the_terminal_tool_is_read_the_same(on_feature):
+    command = "echo " + "a " * 1100 + "; git push"
+    result = run_hook(command, project_dir=on_feature, tool=TERMINAL)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"name the branch" in result.stderr
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_the_terminal_tools_name_in_a_command_makes_no_terminal_call(tool, on_feature):
+    # the name in the command's own text (its quotes arrive escaped) names no tool
+    result = run_hook(f'echo "{TERMINAL}" ; git push', project_dir=on_feature, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+def test_the_matcher_of_the_settings_snippet_names_the_terminal_tool():
+    snippet = json.loads((HOOK.parent / "settings-snippet.json").read_text(encoding="utf-8"))
+    matcher = snippet["hooks"]["PreToolUse"][0]["matcher"]
+    assert matcher.split("|") == ["Bash", "PowerShell", TERMINAL]
+
+
+# --- #614: a helper program that fails is not read as "nothing found" -----------
+# The stand-in ends with status 2 and prints nothing, for one call of one place;
+# every other call of the program goes to the real one. It leaves a marker file,
+# so a case cannot pass without reaching it.
+FAILING_STAND_IN = """
+{name}() {{ if {test}; then : > "{marker}"; return 2; fi; command {name} "$@"; }}
+"""
+
+
+def failing_stand_in(tmp_path, name, test):
+    marker = tmp_path / "stand-in-was-called"
+    return FAILING_STAND_IN.format(name=name, test=test, marker=marker.as_posix()), marker
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_failed_grep_over_the_readings_blocks(tool, on_feature, tmp_path):
+    body, marker = failing_stand_in(tmp_path, "grep", '[[ "$1" == -nE ]]')
+    command = "echo ok ; git reset --hard \u00e9".encode()
+    result = run_with_function_file(shell_payload(command, tool), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for grep was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_failed_grep_of_one_reading_blocks(tool, on_feature, tmp_path):
+    body, marker = failing_stand_in(tmp_path, "grep", '[[ "$1" == -qE ]]')
+    command = "git reset --hard \u00e9".encode()
+    result = run_with_function_file(shell_payload(command, tool), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for grep was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_failed_sed_of_the_dash_C_folder_blocks(tool, on_main, on_feature, tmp_path):
+    command = f"git -C {on_main.as_posix()} push".encode()
+    control = run_hook(command.decode(), project_dir=on_feature, tool=tool)
+    assert control.returncode == 2, control.stderr.decode()
+    body, marker = failing_stand_in(tmp_path, "sed", '[[ "${3-}" == \'s/.*git\'* ]]')
+    result = run_with_function_file(shell_payload(command, tool), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for sed was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_failed_sed_of_the_readings_blocks(tool, on_feature, tmp_path):
+    body, marker = failing_stand_in(tmp_path, "sed", '[[ "${3-}" == \'s/^(\'* ]]')
+    result = run_with_function_file(shell_payload(b"git reset --hard", tool), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for sed was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_failed_sed_of_a_switch_blocks(tool, on_feature, tmp_path):
+    command = b"git checkout main ; git push"
+    control = run_hook(command.decode(), project_dir=on_feature, tool=tool)
+    assert control.returncode == 2, control.stderr.decode()
+    body, marker = failing_stand_in(tmp_path, "sed", '[[ "$1" == -nE ]]')
+    result = run_with_function_file(shell_payload(command, tool), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for sed was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_harmless_command_with_a_stand_in_that_is_never_reached_still_passes(tool, on_feature, tmp_path):
+    body, marker = failing_stand_in(tmp_path, "grep", '[[ "$1" == -zzz ]]')
+    result = run_with_function_file(shell_payload(b"git status", tool), on_feature, tmp_path, body)
+    assert not marker.exists()
+    assert result.returncode == 0, result.stderr.decode(errors="replace")

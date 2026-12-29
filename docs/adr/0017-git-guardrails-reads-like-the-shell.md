@@ -68,7 +68,8 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   That is the fail-closed side.
 - Still out of reach: a refspec built at run time, F13,
   `git switch -c "$x"main`, a name built at run time that does not sit
-  before a guarded verb, and unknown git global options of one dash (#200). The
+  before a guarded verb, and unknown git global options of one dash (#200,
+  accepted as a known limit by Ben on 2026-12-29, #614). The
   ruleset covers these only when they push to `main`. For the local
   destructive commands (`reset --hard`, `clean -f`, `checkout .`,
   `restore .`, a force branch delete) nothing behind the hook covers them.
@@ -161,7 +162,7 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   PowerShell has no backslash escape, the command is also read with every
   such pair after a backslash reduced.
   A git global option of one dash that the hook does not know still can
-  (#200).
+  (#200, accepted as a known limit by Ben on 2026-12-29, #614).
 - The reader is not complete, and the search for its gaps ended (#295, Ben's
   choice of 2026-12-28). Two review rounds each closed the forms they were
   given, and the next reviewer still found a near neighbour in most classes.
