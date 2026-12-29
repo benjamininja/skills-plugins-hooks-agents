@@ -26,7 +26,7 @@ Two PRs may go in one merge question, each at its head; `main`'s run on its newe
 below. This manager writes the queue, so it prepares last, after the planner's line that its look back is done. `main` is green at `be7fa8c`.
 
 **First: PR #629** (#427 and small corrections), the planner's own rule text, worktree `planner-text`, head `0e186ce`: the document review
-started at about 16:00 UTC; the hygiene range run passed. Then its round, CI at the head, the re-proof comment, Ben's merge word by button
+started at 15:21 UTC; the hygiene range run passed. Then its round, CI at the head, the re-proof comment, Ben's merge word by button
 (a Decision in the queue if he is gone), the pull notice to the same peers as for #621, the pull, the closeout of `planner-text`.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
