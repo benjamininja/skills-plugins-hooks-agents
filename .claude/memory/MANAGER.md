@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:35 UTC, by session
+2026-12-29, 14:38 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
@@ -35,10 +35,11 @@ the queue file, the pulls and every other ticket.
 manager's. How it was worked (the mod's tests, the version's five places, the measurement) stands in the Reference part of
 `MANAGER-owner-queue.md` on `main`. Its worktree and state branch stay, on Ben's word to archive that chat.
 
-1. **#614** (medium, the git guard's last small change, in work): the detail is section S of the draft advisory GHSA-gp45-c8rq-2888, and
-   **no public text names an input, only its class,** a review finding included. When it reports green: one review at high effort, whose
-   packet names "The end of the search" of the ticket, the hook tests run by this manager in shards, the re-proof, then Ben's merge word.
-   #200 and #213 close with it. After the pull the planner sends an Action for Ben's settings.
+1. **#614** (medium, the git guard's last small change): PR #623 is reported green at `46273ae` (issues/614 issuecomment-8189013233). The
+   review (one pass, high effort) and the hook tests in six shards were started at about 14:38 UTC; both results go on the PR. **No public
+   text names an input, only its class,** a review finding included: the detail is section S of the draft advisory GHSA-gp45-c8rq-2888.
+   Then the hygiene range run, `main`'s run read, and Ben's merge word by button (a hook's blocking rules and an ADR). #200 and #213
+   close with it. After the pull the planner sends an Action for Ben's settings.
 2. **#620** (low, the drift check sees real skill folders, in work): P12 has left the ticket (issues/620 issuecomment-8188465595), and the
    builder is told to finish P11 and `--only` and open its pull request. When it reports green: the review by `code-review.md`, then the
    re-proof, in which this manager runs `tools/drift_check.py --only P11` here and counts by hand (1 on 2026-12-29).
@@ -68,7 +69,7 @@ issuecomment-8122889755).
 ### In flight
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
-  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). Its PR #623 is open at `46273ae`, Windows CI running; not reported yet.
+  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). Its PR #623 is green by its own check at `46273ae`; its turn has ended.
 - **PR #621** at `8661969`, waits for the answer to F1 (Next, first).
 - **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
   started 2026-12-29 at 14:04 UTC, under the trial of #300 (the dispatch line on the ticket). Its PR #624 is open at `b8910ce`, Windows CI running;
