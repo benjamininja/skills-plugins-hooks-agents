@@ -32,16 +32,16 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 15:06 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
-**The save is made; it waits for `main`'s run and the queue entry before it counts as prepared.** Compacts since the last clear: 0.
+2026-12-29, 15:10 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+**Prepared, at the size alarm, at about 305K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `02b0407` (PR #626); its test run was still queued at 15:03 UTC: read it first.
+`origin/main` and both checkouts stand at `02b0407` (PRs #621 and #626), and `main`'s test run on it is green.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
 The plan's weekly usage stood at 20% on 2026-12-29, 15:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-One background watch waits for `main`'s run. No subagent or builder is left. One memory was written: caveman-gone-ponytail-stays.
-This block: 168 lines, 13278 bytes.
+No subagent, background run or builder is left. One memory was written: caveman-gone-ponytail-stays.
+This block: 168 lines, 13195 bytes.
 
 ### Next
 
