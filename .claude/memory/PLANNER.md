@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 15:23 UTC.
+Last state-back: 2026-12-29, 15:27 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 15:23 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane after the planner's own restart, with nothing typed by Ben.
+2026-12-29, 15:27 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane after the planner's own restart, with nothing typed by Ben.
 **Not prepared: at work until the last manager is done.** Compacts since the last clear: 0.
 **The day is ending, relaxed, since 15:08 UTC on Ben's word** (issues/427 issuecomment-8190088301): no new work; what is in hand finishes; resets stay allowed for that; the planner stays up until its last manager is done.
 **Nothing new is started, and no manager that is prepared for the morning is reset.** The docs manager is prepared at `54f3938`, with its accuracy pass: it stays. The general manager is at work, not prepared. `origin/main` stands at `be7fa8c` (PR #624).
@@ -27,9 +27,9 @@ Size of this block: 112 lines / 12539 bytes (budget 300 / 18,000).
 
 **This evening, in this order**
 
-1. **The text pull request is open: PR #629** at `0e186ce` (worktree `planner-text`, branch `docs/planner-small-corrections`), both ends of the day and the small corrections. The security look found nothing. The general manager has it for the document review and Ben's merge word; this planner answers a blocking finding once. If Ben is gone, the question waits in the queue.
-2. **The general manager's work in hand:** PR #623 (#614), F1 fixed at `9d7feca`, then the re-check, the hook tests at the new head and Ben's word; PR #629; the closeouts. Answer what it asks, and reset it if it is full. It prepares last, after the planner's word that item 3 is done.
-3. **The planner's own prep,** last, with the accuracy pass (`scripts/state_refs.py`) and the order of the morning. The look back was made at 15:23 UTC over all of Ben's words since 2026-12-28, 22:26 UTC: each topic has its ticket. The general manager gets that line with the next answer to it.
+1. **The text pull request is open: PR #629** at `37ff955` (worktree `planner-text`, branch `docs/planner-small-corrections`), both ends of the day and the small corrections. The document review's two blocking findings are fixed and answered (pull/629 issuecomment-8190461018). Left with the general manager: the re-check, then Ben's merge word. If Ben is gone, the question waits in the queue.
+2. **The general manager's work in hand:** PR #623 (#614), F1 fixed at `9d7feca`, then the re-check, the hook tests at the new head and Ben's word; PR #629; the closeouts. Answer what it asks, and reset it if it is full. It prepares when that work is done or waits in the queue.
+3. **The planner's own prep,** last, with the accuracy pass (`scripts/state_refs.py`) and the order of the morning. The look back was made at 15:23 UTC over all of Ben's words since 2026-12-28, 22:26 UTC: each topic has its ticket. The general manager has been told.
 
 **The morning of 2026-12-30:** Ben clears this chat and pastes the start line. What waits on Ben first, then both managers are reset (both have work), then:
 
