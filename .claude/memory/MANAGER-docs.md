@@ -32,23 +32,23 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 14:55 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
-**At work, not prepared.** Compacts since the last clear: 0.
+2026-12-29, 15:06 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+**The save is made; it waits for `main`'s run and the queue entry before it counts as prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `038f02a`; `main`'s test run on it was still going at 14:53 UTC: read it first.
+`origin/main` and both checkouts stand at `02b0407` (PR #626); its test run was still queued at 15:03 UTC: read it first.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 19% on 2026-12-29, 14:50 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 20% on 2026-12-29, 15:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-Two background watches wait, for `main`'s run and for the builder of #625 to stop; a fresh session starts its own. No subagent runs.
-This block: 167 lines, 13137 bytes.
+One background watch waits for `main`'s run. No subagent or builder is left. One memory was written: caveman-gone-ponytail-stays.
+This block: 168 lines, 13278 bytes.
 
 ### Next
 
-1. **#625, the marketplace file for Ben's Claude account** (low): the builder is at work. When it reports: the review (it touches code and
-   `docs/adr/`, so full, at low), the re-proof with `claude plugin validate --strict .` in the builder's worktree and the ADR text compared
-   word for word with the ticket, then Ben's merge word. The PR says `Part of`. After the merge: the trial steps go to the general manager
-   as a queue Action (they stand in the ticket), with the page's full link and how to tell the new `ponytail` from the old upload.
+1. **#625, Ben's trial of `ponytail` in his Claude account.** The file is on `main` (PR #626). When Ben posts his comment or presses Done:
+   record his three facts on #625 (claude.ai, Cowork, was the sync switch on by itself), have the entry removed, write down what a
+   Claude Code session here then lists, and tell the planner. The ticket closes only when a later change of `skills/ponytail` on `main`
+   has reached the account (issues/625, the docs manager's newest comment). The planner then decides with Ben on the other three uploads.
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
 3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
@@ -64,16 +64,16 @@ This block: 167 lines, 13137 bytes.
 
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
   version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
+- On Ben: the Action "Try ponytail from this catalog in Ben's Claude account", `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906.
 - On the planner, nothing blocks: line 40 of `program-status.md`, the word to the dynasty planner, the README's Routing row for
-  `read-the-damn-docs`, and that the README calls ponytail auto-active while it was started 4 times in seven days.
-- The general manager was at its 300K save at 14:50 UTC: what is new for it goes on the ticket until it is reset.
+  `read-the-damn-docs`, that the README calls ponytail auto-active while it was started 4 times in seven days, and the two
+  advisory findings of PR #626 (pull/626 issuecomment-8189609686).
 
 ### In flight
 
-- `t625-account-marketplace`, #625, low, session 54d369cc-5299-4208-9ce5-c5239eebbe6d, from `038f02a`: started 14:53 UTC, no PR yet.
-  It has Ben's go, so it is not under the trial of #300.
+- No builder and no pull request.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
-  `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk` and `t613-roadmap-leaves`; the branches on
+  `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
   origin are left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
@@ -194,6 +194,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
   follow "Ben's own catalog" (issues/613 issuecomment-8188397423).
 - 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #622 at `824020c` (pull/622 issuecomment-8189200478), after three
   additions he asked for (issues/613 issuecomment-8188937587); and 'Caveman lite' stays in his preferences (issuecomment-8189217665).
+- 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #626 at `7d51daa` (pull/626 issuecomment-8189678691).
 
 ## Reference
 
@@ -239,3 +240,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - The catalog's `grill-me` and `grill-with-docs` only call `grilling` and `domain-modeling`; alone in an account they do nothing.
 - A builder's message can miss this session while it stands idle: the builder of #596 did not find it in the session
   list (2026-12-28). The builder's state-back on its ticket holds the report: look there and at `gh pr list`.
+- Claude's help pages do not say how a plugin's skill is told from an upload of the same name, in claude.ai or Cowork (issues/625): the old
+  one is switched off first. Uploads are listed at claude.ai/customize/skills/yours.
+- Whether a session reads a rule is counted by its tool calls that name the file: 1,089 of 1,094 for the preferences (issues/613
+  issuecomment-8189217665).
