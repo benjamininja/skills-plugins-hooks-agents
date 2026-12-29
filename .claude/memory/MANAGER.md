@@ -14,15 +14,20 @@ this file is state. History is git's.
 Not prepared: at work. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-No background run and no reviewer of this manager is at work. `origin/main` and both checkouts are at `be7fa8c` (PR #624); its run on
-`main` was not finished at this save, the two before it are green. The last accuracy pass was made in the evening of 2026-12-28.
+The reviewer of PR #629 is at work; no other run. `origin/main` and both checkouts are at `be7fa8c` (PR #624), and `main` is
+green there. The last accuracy pass was made in the evening of 2026-12-28.
 Worktrees: the main checkout, four state worktrees, `planner-text`, `t614-guard-last` and whatever the docs lane has open.
 
 ### Next
 
 Two PRs may go in one merge question, each at its head; `main`'s run on its newest commit is read first, and between two merges.
 
-Not read yet: `main`'s run on `be7fa8c`. No merge before it has finished green. No closeout pull is owed now.
+**The day is ending, relaxed** (Ben, 2026-12-29; the planner's line, `references/day.md`): nothing new is started. In hand are the two PRs
+below. This manager writes the queue, so it prepares last, after the planner's line that its look back is done. `main` is green at `be7fa8c`.
+
+**First: PR #629** (#427 and small corrections), the planner's own rule text, worktree `planner-text`, head `0e186ce`: the document review
+started at about 16:00 UTC; the hygiene range run passed. Then its round, CI at the head, the re-proof comment, Ben's merge word by button
+(a Decision in the queue if he is gone), the pull notice to the same peers as for #621, the pull, the closeout of `planner-text`.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
