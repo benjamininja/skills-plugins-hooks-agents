@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 15:27 UTC.
+Last state-back: 2026-12-29, 15:29 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 15:27 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane after the planner's own restart, with nothing typed by Ben.
+2026-12-29, 15:29 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane after the planner's own restart, with nothing typed by Ben.
 **Not prepared: at work until the last manager is done.** Compacts since the last clear: 0.
 **The day is ending, relaxed, since 15:08 UTC on Ben's word** (issues/427 issuecomment-8190088301): no new work; what is in hand finishes; resets stay allowed for that; the planner stays up until its last manager is done.
 **Nothing new is started, and no manager that is prepared for the morning is reset.** The docs manager is prepared at `54f3938`, with its accuracy pass: it stays. The general manager is at work, not prepared. `origin/main` stands at `be7fa8c` (PR #624).
@@ -27,14 +27,14 @@ Size of this block: 112 lines / 12539 bytes (budget 300 / 18,000).
 
 **This evening, in this order**
 
-1. **The text pull request is open: PR #629** at `37ff955` (worktree `planner-text`, branch `docs/planner-small-corrections`), both ends of the day and the small corrections. The document review's two blocking findings are fixed and answered (pull/629 issuecomment-8190461018). Left with the general manager: the re-check, then Ben's merge word. If Ben is gone, the question waits in the queue.
+1. **The text pull request is open: PR #629** at `37ff955` (worktree `planner-text`, branch `docs/planner-small-corrections`), both ends of the day and the small corrections. The document review's two blocking findings are fixed and answered (pull/629 issuecomment-8190461018). The re-check accepted both (issuecomment-8190506851). Left with the general manager: CI, then one question to Ben for PR #629 and PR #623 together. If Ben is gone, the question waits in the queue.
 2. **The general manager's work in hand:** PR #623 (#614), F1 fixed at `9d7feca`, then the re-check, the hook tests at the new head and Ben's word; PR #629; the closeouts. Answer what it asks, and reset it if it is full. It prepares when that work is done or waits in the queue.
 3. **The planner's own prep,** last, with the accuracy pass (`scripts/state_refs.py`) and the order of the morning. The look back was made at 15:23 UTC over all of Ben's words since 2026-12-28, 22:26 UTC: each topic has its ticket. The general manager has been told.
 
 **The morning of 2026-12-30:** Ben clears this chat and pastes the start line. What waits on Ben first, then both managers are reset (both have work), then:
 
 4. **#627, the lost start line** (medium, general lane): Ben's own report, first on the list. It needs its card in Ready, and one sentence to Ben that it starts.
-5. **One text change, two topics.** #401: two managers merged within two seconds; one rule to decide (its comment of 2026-12-29). #628 (new, `Tier: unset`, filed by the dynasty planner): Ben's "Change the rule", a chat works on after the app's own compact until 300K, in `SKILL.md` and `save.md`. The other half of #628, the size alarm that misses a start line behind the app's notes, is a builder's ticket: split it off, tier it, general lane.
+5. **One text change, three topics.** #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide (its comment of 2026-12-29). #628 (new, `Tier: unset`, filed by the dynasty planner): Ben's "Change the rule", a chat works on after the app's own compact until 300K, in `SKILL.md` and `save.md`. The other half of #628, the size alarm that misses a start line behind the app's notes, is a builder's ticket: split it off, tier it, general lane.
 6. **#619, a planner's own restart:** PR #621 is merged (`0bc8351`). 'Done when' asks for a second day. Two of nine restarts of 2026-12-29 went wrong: #627 issuecomment-8190333872.
 7. **#625:** PR #626 is merged (`02b0407`). Ben's trial stands in the queue. After it: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`; the ticket that offers a second skill also takes F1 of PR #626's review (a test that no entry's skill head brings a hook).
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149). Until the old folder is gone, P11 counts 1 on purpose.
