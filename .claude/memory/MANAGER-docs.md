@@ -32,18 +32,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 15:14 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
-**Prepared, at the end of Ben's day, at about 330K tokens.** Compacts since the last clear: 0.
+2026-12-29, 16:46 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+**Prepared, at the end of Ben's day, at about 345K tokens.** Compacts since the last clear: 0. Corrected at 16:46 UTC on Ben's word
+that an evening save is kept true (issues/427 issuecomment-8192702167).
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `be7fa8c` (PR #624, the general manager's); `main`'s test run on it was still going at 15:12 UTC:
-read it first. It was green at `02b0407`, this lane's last merge.
+`origin/main` and both checkouts stand at `fe16182`, and `main`'s test run on it is green. Since this lane's last merge, `02b0407`:
+PR #624 (`drift_check.py`), PR #629 (`session-rules`, `PROJECT-RULES.md`, `CLAUDE.md`, the README's ponytail lines), PR #623 (the git guard).
 **Accuracy pass: made 2026-12-29, 15:12 UTC,** with `state_refs.py` and the app's session list. Not checked: the older lines under Decided,
 beyond the state of their tickets.
 The plan's weekly usage stood at 20% on 2026-12-29, 15:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent, background run or builder is left. One memory was written: caveman-gone-ponytail-stays.
-This block: 166 lines, 12864 bytes.
+This block: 167 lines, 13000 bytes.
 
 ### Next
 
@@ -67,8 +68,8 @@ This block: 166 lines, 12864 bytes.
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
   version in his account and no start since 2026-09-26. Pair P11 of `drift_check.py` counts it since PR #624.
 - On Ben: the Action "Try ponytail from this catalog in Ben's Claude account", `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906.
-- On the planner, nothing blocks: whether the README's 'Auto-active every response' for ponytail stays (issues/625
-  issuecomment-8189985485, which also holds its ruling on PR #626's two findings).
+- On the planner: nothing. The README's ponytail lines are corrected (PR #629), and PR #626's two findings are ruled (issues/625
+  issuecomment-8189985485).
 
 ### In flight
 
@@ -198,8 +199,9 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Facts
 
-- The lane holds `docs/` without `docs/adr/`, the READMEs, and the upkeep of
-  milestones, labels and board 4. Its tickets: `gh issue list --label lane:docs`.
+- The lane's files stand in the lane table of `PROJECT-RULES.md`, `.claude-plugin/` among them since PR #629.
+  Its tickets: `gh issue list --label lane:docs`.
+- The git guard refuses a heredoc whose text looks like a git command: edit a file with the Edit tool.
 - Dugout Standard's repository is private and #487 is public: nothing of its
   tickets goes there beyond their numbers (#357).
 - `tools/board.py` can't set a view's grouping or columns: the boards token is
