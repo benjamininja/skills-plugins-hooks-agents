@@ -33,27 +33,29 @@ This file stands in for `MANAGER.md` in that read list.
 ### Saved
 
 2026-12-29, 14:25 UTC, by session 18ec56ea-fd18-41e1-b227-f5584d1f4647, the lane's twenty-second start, by the planner's reset.
-**At work, not prepared.** Compacts since the last clear: 0.
+**Prepared, at the size alarm, at about 300K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stood at `6489e0b` at 14:20 UTC; both checkouts at `f5e2249`, by the general manager's report.
+`origin/main` and both checkouts stood at `6489e0b` at 14:20 UTC; `main`'s test run on it was still going then: read it first.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 17% on 2026-12-29, 13:56 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 18% on 2026-12-29, 14:19 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
+No subagent or background run is left. One builder is at work, below. One memory was written: removal-says-what-stays.
+This block: 169 lines, 13158 bytes.
 
 ### Next
 
-1. **Close out `t611-setup-walk`** (#611) once the general manager reports the pull at `6489e0b`: `claude stop 2859cb5a`, the closeout's
-   dry run, then `--apply`, then `claude rm 2859cb5a`. Read `main`'s run on `6489e0b` first. Then tell the planner that the
-   walk table (issues/611 issuecomment-8187335731) ends with faults for it, in `CLAUDE.md` and the session-dispatch README.
-2. **#613, the README's Roadmap** (medium): it has Ben's go, and PR #617 is merged. It waits for `waits:planner` to go: its text
-   says that the clean-up of the uploads is an Action, and Ben rejected that (issuecomment-8188397423). Then dispatch.
-3. **The sync ticket** (draft: issues/613 issuecomment-8188398310): Ben's account follows this catalog, `ponytail` first. The planner
-   files and tiers it; Ben's go covers the trial. After its merge Ben gets the steps as a queue Action, and the old upload
+1. **#613, the README's Roadmap** (medium): the builder is at work. When it reports: the review (`docs/adr/` is gate text for
+   `tools-code-review`, so full, at high), the re-proof with `git grep -n -i roadmap` and the list of its step 2 read item by item,
+   and Ben's merge word (README and `docs/adr/`). After the merge the planner changes `program-status.md` and tells the dynasty planner.
+2. **`/microsoft-docs` for builders** (issues/611 issuecomment-8188213560): at 14:22 UTC the lines stood in Dugout Standard's settings
+   file and **not in this project's** `.claude/builders.settings.json`. Look again, by reading the file; if they are still missing, give Ben the
+   three lines once more, to paste under `"Skill",`. The builder of #613 was started without them. The first builder that starts with them
+   shows whether the skill works. The football project's part is its planner's (its issue 564, issuecomment-8188329561).
+3. **The sync ticket** (draft: issues/613 issuecomment-8188398310): Ben's Claude account follows this catalog, `ponytail` first. The
+   planner files and tiers it; Ben's go covers the trial. After its merge Ben gets the steps as a queue Action, and the old upload
    goes only when the new one works.
-4. **`/microsoft-docs` for builders** (issues/611 issuecomment-8188213560): Ben adds the lines to the settings files of tools and Dugout
-   Standard by hand. When he says so, check that both files parse and hold the lines. The next builder shows whether it works.
-5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
@@ -64,19 +66,18 @@ builder is started.
 
 ### Waiting
 
-- On Ben: the settings lines of Next, item 4. The steps stand in this chat, not in the queue.
+- On Ben: the settings lines of Next, item 2. The steps stand in this chat, not in the queue.
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
   version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
-- On the planner: #613 (`waits:planner`), with pair P12 of #620 and the sync ticket.
-- On the general manager: the pull after PR #617, and two settled entries to take out of the queue, both under Session
-  18ec56ea-fd18-41e1-b227-f5584d1f4647: "A builder was refused a search of Microsoft's documentation" and "Remove four old skill
-  uploads from the Claude account". Their Notes are recorded.
+- On the planner: the sync ticket, and pair P12 of #620 (`waits:planner` stands there; Ben's answer is issues/620 issuecomment-8188445511).
+- No entry of this manager was in the queue file at 14:22 UTC.
 
 ### In flight
 
-- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7: PR #617 merged as `6489e0b`; to be closed out.
+- `t613-roadmap-leaves`, #613, medium, session 5edf5aa8-a622-4a6d-a23b-e8463a7108d4, from `6489e0b`: started 14:20 UTC, no PR yet.
+  It has Ben's go, so it is not under the trial of #300.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
-  `t596-catalog-count` and `t612-skill-updates`; the branches on
+  `t596-catalog-count`, `t612-skill-updates` and `t611-setup-walk`; the branches on
   origin are left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
