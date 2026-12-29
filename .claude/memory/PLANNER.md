@@ -10,26 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 16:46 UTC.
+Last state-back: 2026-12-29, 20:03 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 16:46 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
-**Prepared, at a relaxed end of the day** (Ben's word at 15:08 UTC, issues/427 issuecomment-8190088301), at about 310K tokens. Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat. No restart is announced: Ben starts the morning.
+2026-12-29, 20:03 UTC (the full save was at 16:46), by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
+**Prepared, at a relaxed end of the day** (Ben's word at 15:08 UTC, issues/427 issuecomment-8190088301), at about 310K tokens. Compacts since the last clear: 1, by the app at 19:59 UTC, at 332,773 tokens, when a message woke the chat after 1 h 43 min idle; this block was read against the summary and agreed (issues/427 issuecomment-8198183286). No subagent and no background run is at work, and no question to Ben is open in this chat. No restart is announced: Ben starts the morning.
 **After the save, 16:40 UTC, Ben in this chat and in the Dynasty planner's:** a saved session that still answers messages must not fall behind the facts (issues/427 issuecomment-8192611621). He then widened it to the managers and to every session after its end-of-day save (issuecomment-8192702167); both managers and the two other planners were told, and the Dynasty planner has told its three managers. Until the rule text is settled, a message that changes a fact in a saved file is followed by a corrected and pushed file in the same turn.
+**After the save, 19:59 UTC, the Dugout Standard planner's chat:** it cleared itself, the app manager's start line was entered there by hand, and the pane's line for the planner came 11 seconds later (issues/627 issuecomment-8198163643). Ben has put it right: a planner runs in that chat again since about 20:01 UTC. The app manager's own chat still stands, prepared, but the pane's record of it is ended.
 **Both managers are prepared for the morning,** each with its accuracy pass: the general manager at `f058347`, the docs manager at `5a86dc8`, both corrected after Ben's word. No builder runs and no pull request is open. `origin/main` and both checkouts stand at `fe16182` (PR #623), green.
 **The accuracy pass was made in this save:** every ticket and PR of this block read with `state_refs.py`, and the look back over all of Ben's words since 2026-12-28, 22:26 UTC (each topic has its ticket). Not checked: Reference, the cards' columns on the board, and Section J of the second draft advisory.
-Size of this block: 110 lines / 13666 bytes (budget 300 / 18,000).
+Size of this block: 114 lines / 15107 bytes (budget 300 / 18,000).
 
 ### Next
 
 **The morning of 2026-12-30, in this order:** Ben clears this chat and pastes the start line. First what waits on Ben, and one line on `drift_check.py --only P11`. Then both managers are reset; both ended prepared, so no recovery is owed. The general manager first puts the Action of item 8 in the queue, then takes #627. The docs manager has #625 once Ben has tried it. Then this list; the numbers are kept, 1 to 3 were the evening's:
 
-- **Research, asked for by Ben for this morning:** saved sessions that go stale at a relaxed end (issues/427 issuecomment-8192611621): count the cases since 2026-12-26, weigh the three fixes and their cost, then his button. The Dynasty planner's case is there (issuecomment-8192668680): a cleared chat with no role follows the global `CLAUDE.md` alone, so a rule in `session-rules` does not reach it.
+- **Research, asked for by Ben for this morning:** saved sessions that go stale at a relaxed end (issues/427 issuecomment-8192611621): count the cases since 2026-12-26, weigh the three fixes and their cost, then his button. The Dynasty planner's case is there (issuecomment-8192668680): a cleared chat with no role follows the global `CLAUDE.md` alone, so a rule in `session-rules` does not reach it. New for it: three of four automatic compacts came when an idle chat was woken, at 270K to 333K (issuecomment-8198183286).
 
-4. **#627, the lost start line** (medium, general lane): Ben's own report, first on the list. Four of twelve restarts of 2026-12-29 lost their line, by the planners' reports; the fourth is Dynasty's at 15:30 UTC, over an hour without a role (issues/427 issuecomment-8192668680); the third differs, its note was gone (issuecomment-8191544813). It needs its card in Ready, and one sentence to Ben that it starts.
+- **Defect and research, asked for by Ben on 2026-12-29, in the same talk: #630.** The pane sends a planner's restart from any open chat, a saved one too; the answer woke this chat and the app compacted it. Five questions, the first: who is available, and how does a session see it.
+
+4. **#627, the lost start line** (medium, general lane): Ben's own report, first on the list. Four of twelve restarts of 2026-12-29 lost their line, by the planners' reports; the fourth is Dynasty's at 15:30 UTC, over an hour without a role (issues/427 issuecomment-8192668680); the third differs, its note was gone (issuecomment-8191544813). A case of another kind, not lost: a wrong role typed in the minute before the line (issuecomment-8198163643); decide whether the brief takes it. It needs its card in Ready, and one sentence to Ben that it starts.
 5. **One text change, four topics.** #427: the answer of the research above. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide (its comment of 2026-12-29). #628 (new, `Tier: unset`, filed by the dynasty planner): Ben's "Change the rule", a chat works on after the app's own compact until 300K, in `SKILL.md` and `save.md`. The other half of #628, the size alarm that misses a start line behind the app's notes, is a builder's ticket: split it off, tier it, general lane.
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
 7. **#625:** PR #626 is merged (`02b0407`). Ben's trial stands in the queue. After it: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`; the ticket that offers a second skill also takes F1 of PR #626's review (a test that no entry's skill head brings a hook).
@@ -42,7 +45,7 @@ Size of this block: 110 lines / 13666 bytes (budget 300 / 18,000).
 
 11. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). Left: the Action of item 8; then one line without a finding on #482, and the local memory notes on the review go. The point for Ben alone is answered (local memory).
 12. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-13. **Cards:** #426, #191, #551, #619 and #625 belong in In Progress, #627 in Ready, #614 in Done; #427 (open again) and #628 (new) have no card in a column yet.
+13. **Cards:** #426, #191, #551, #619 and #625 belong in In Progress, #627 in Ready, #614 in Done; #427 (open again) #628 and #630 (new) have no card in a column yet; this session's login may not add one to the board (refused on 2026-12-29).
 14. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -92,6 +95,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-29, Ben, typed here at about 20:01 UTC: a restart that wakes a saved session is a defect of the self-reset process, and who is available is a research topic for 2026-12-30 (#630).
 - 2026-12-29, Ben, typed here: the saved file is kept in step with the facts while a session still answers at a relaxed end; it holds for every session after its end-of-day save (issuecomment-8192702167), and how is researched on 2026-12-30 (issues/427 issuecomment-8192611621).
 - 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #629 at `37ff955` and PR #623 at `e6db99a`.
 - 2026-12-29, Ben by button here: both ends of the day go into the rules "tonight"; at an abrupt end an approved pull request waits; the morning after, recovery comes first (issues/427 issuecomment-8190088301).
