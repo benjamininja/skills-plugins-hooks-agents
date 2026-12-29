@@ -32,25 +32,25 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 14:25 UTC, by session 18ec56ea-fd18-41e1-b227-f5584d1f4647, the lane's twenty-second start, by the planner's reset.
-**Prepared, at the size alarm, at about 300K tokens.** Compacts since the last clear: 0.
+2026-12-29, 14:23 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+**At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stood at `6489e0b` at 14:20 UTC; `main`'s test run on it was still going then: read it first.
+`origin/main` and both checkouts stand at `6489e0b`, and `main`'s test run on it is green.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 18% on 2026-12-29, 14:19 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 18% on 2026-12-29, 14:22 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left. One builder is at work, below. One memory was written: removal-says-what-stays.
-This block: 169 lines, 13158 bytes.
+One background watch waits for the builder of #613 to stop; a fresh session starts its own. No subagent runs.
+This block: 168 lines, 13255 bytes.
 
 ### Next
 
 1. **#613, the README's Roadmap** (medium): the builder is at work. When it reports: the review (`docs/adr/` is gate text for
    `tools-code-review`, so full, at high), the re-proof with `git grep -n -i roadmap` and the list of its step 2 read item by item,
    and Ben's merge word (README and `docs/adr/`). After the merge the planner changes `program-status.md` and tells the dynasty planner.
-2. **`/microsoft-docs` for builders** (issues/611 issuecomment-8188213560): at 14:22 UTC the lines stood in Dugout Standard's settings
-   file and **not in this project's** `.claude/builders.settings.json`. Look again, by reading the file; if they are still missing, give Ben the
-   three lines once more, to paste under `"Skill",`. The builder of #613 was started without them. The first builder that starts with them
+2. **`/microsoft-docs` for builders** (issues/611 issuecomment-8188213560): the three lines are not in this project's
+   `.claude/builders.settings.json` (read 14:22 UTC). A ready Action went to the general manager for the queue. When Ben presses Done, read
+   the file, then have the entry removed. The builder of #613 was started without the lines. The first builder that starts with them
    shows whether the skill works. The football project's part is its planner's (its issue 564, issuecomment-8188329561).
 3. **The sync ticket** (draft: issues/613 issuecomment-8188398310): Ben's Claude account follows this catalog, `ponytail` first. The
    planner files and tiers it; Ben's go covers the trial. After its merge Ben gets the steps as a queue Action, and the old upload
@@ -60,17 +60,16 @@ This block: 169 lines, 13158 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-29, 14:00 UTC: no mark.
+     2026-12-29, 14:22 UTC: one mark, #620 in In Progress with `waits:planner`; the planner has answered there, only the label is left.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: the settings lines of Next, item 2. The steps stand in this chat, not in the queue.
+- On Ben: the Action "Add three lines so that builders of this project can use /microsoft-docs", `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906.
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
   version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
-- On the planner: the sync ticket, and pair P12 of #620 (`waits:planner` stands there; Ben's answer is issues/620 issuecomment-8188445511).
-- No entry of this manager was in the queue file at 14:22 UTC.
+- On the planner: the sync ticket, and two items the builder parked on #613 (issuecomment-8188522800): the ponytail and caveman note, and two skills missing from the README's Routing section. P12 of #620 is ruled: it leaves (issuecomment-8188465595).
 
 ### In flight
 
