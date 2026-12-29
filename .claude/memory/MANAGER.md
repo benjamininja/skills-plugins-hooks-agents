@@ -8,21 +8,21 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 13:59 UTC, by session
-4e4e576d-a66f-4798-8411-b09f6755b54f (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 13:18 UTC on 2026-12-29 by Ben himself.
-**Prepared, at the size alarm, at about 305K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
+2026-12-29, 14:10 UTC, by session
+9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
+**At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `4b6dcb8` (PR #616); **its test run on `main` was not read yet.** One builder of this manager
-runs (In flight). No reviewer, no test run and no background command of this manager is left. The last accuracy pass was made in the
-evening of 2026-12-28. Worktrees at this save (merged and still there 1, locked 3, refused for another reason 4): the main checkout,
-four state worktrees, `t614-guard-last`, the planner's `planner-426`, and the docs lane's `t611-setup-walk` and `t612-skill-updates`.
-Size of this block: 172 lines / about 14044 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `4b6dcb8` (PR #616); its test run on `main` was still going at this save. One builder of this
+manager runs (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
+checkout, four state worktrees, `t614-guard-last`, the planner's `planner-426`, and the docs lane's `t611-setup-walk` and
+`t612-skill-updates`.
 
 ### Next
 
-**First:** read `main`'s run on `4b6dcb8`, then item 1. No closeout pull is owed.
+**First:** `main`'s run on `4b6dcb8` is read to its end. Then **the closeout pulls after PR #618** (#612), when the docs manager says it
+is merged; the same after PR #617 (#611). Both are the docs lane's to merge. No pull is owed before that.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -59,8 +59,9 @@ issuecomment-8122889755).
 ### Waiting
 
 - On Ben, in the queue: the Decision "Remove the planner's old working folder planner-426?" (#426), `Session:`
-  4e4e576d-a66f-4798-8411-b09f6755b54f; and the docs manager's Action "Remove four old skill uploads from the Claude account" (#613),
-  `Session:` 675883ff-d3cc-4404-99f7-398a1485b04f, which leaves when the docs manager says so.
+  9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c; and two of the docs manager's, `Session:` 18ec56ea-fd18-41e1-b227-f5584d1f4647, which leave
+  when it says so: the Action "Remove four old skill uploads from the Claude account" (#613) and the Decision "A builder was refused a
+  search of Microsoft's documentation" (issues/611 issuecomment-8188016372).
 - On the planner: nothing that holds anything up.
 
 ### In flight
@@ -87,7 +88,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 675883ff-d3cc-4404-99f7-398a1485b04f (its entry of 2026-12-29)
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 18ec56ea-fd18-41e1-b227-f5584d1f4647
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
