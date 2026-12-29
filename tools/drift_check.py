@@ -1,6 +1,6 @@
 """Drift check (#219): a copy against its source of truth, read-only.
 
-Usage:  python tools/drift_check.py [--remote] [--home <folder>] [--only P11 P12]
+Usage:  python tools/drift_check.py [--remote] [--home <folder>] [--only P11]
 
 Prints a header, then one line per pair:
 
@@ -837,7 +837,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--remote", action="store_true", help="also ask the remote for its main (a network read)")
     parser.add_argument("--home", default=None, help="the user profile folder; for tests")
     parser.add_argument("--only", nargs="+", choices=PAIR_NAMES, metavar="PAIR",
-                        help="run and print only these pairs, for example --only P11 P12")
+                        help="run and print only these pairs, for example --only P11")
     args = parser.parse_args(argv)
     home = Path(args.home) if args.home else Path.home()
     age, results = run(home, Path(__file__).resolve().parent, args.remote, args.only)
