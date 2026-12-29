@@ -32,16 +32,18 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 15:10 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
-**Prepared, at the size alarm, at about 305K tokens.** Compacts since the last clear: 0.
+2026-12-29, 15:14 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+**Prepared, at the end of Ben's day, at about 330K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `02b0407` (PRs #621 and #626), and `main`'s test run on it is green.
-Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
+`origin/main` and both checkouts stand at `be7fa8c` (PR #624, the general manager's); `main`'s test run on it was still going at 15:12 UTC:
+read it first. It was green at `02b0407`, this lane's last merge.
+**Accuracy pass: made 2026-12-29, 15:12 UTC,** with `state_refs.py` and the app's session list. Not checked: the older lines under Decided,
+beyond the state of their tickets.
 The plan's weekly usage stood at 20% on 2026-12-29, 15:00 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent, background run or builder is left. One memory was written: caveman-gone-ponytail-stays.
-This block: 168 lines, 13195 bytes.
+This block: 166 lines, 12864 bytes.
 
 ### Next
 
@@ -56,18 +58,17 @@ This block: 168 lines, 13195 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-29, 14:22 UTC: one mark, #620 in In Progress with `waits:planner`; the planner has answered there, only the label is left.
+     2026-12-29, 15:10 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
-  version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
+  version in his account and no start since 2026-09-26. Pair P11 of `drift_check.py` counts it since PR #624.
 - On Ben: the Action "Try ponytail from this catalog in Ben's Claude account", `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906.
-- On the planner, nothing blocks: line 40 of `program-status.md`, the word to the dynasty planner, the README's Routing row for
-  `read-the-damn-docs`, that the README calls ponytail auto-active while it was started 4 times in seven days, and the two
-  advisory findings of PR #626 (pull/626 issuecomment-8189609686).
+- On the planner, nothing blocks: whether the README's 'Auto-active every response' for ponytail stays (issues/625
+  issuecomment-8189985485, which also holds its ruling on PR #626's two findings).
 
 ### In flight
 
@@ -101,7 +102,6 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - tools-planner: local_067af4c2-4976-499b-9490-ff0135bdfd03 (this manager's planner)
 - tools-builder-manager: local_16fb63ef-dbeb-445a-8e53-894900befbd4 (the general
   manager; it alone writes the queue file and pulls the checkouts)
-- tools-owner-queue-manager: local_cebbdac0-e37f-4974-91ef-046c7178ad30
 - dff-planner: local_2b9a633e-4b20-432e-9ad2-7c13190f1f54
 - dugout-standard-planner: local_c7832ab2-0100-4f84-8ce1-b1984368d05a
 - dff-docs-manager: local_fd87506e-7690-4e1f-ae83-0d6c84f5b025
@@ -109,9 +109,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- 2027-01-27: the two updates that wait since 2026-12-27, `grilling` and `improve-codebase-architecture`, are a month
-  old. The weekly run of 2026-12-28 lists them as it should, and its read is on #43 (issuecomment-8166676132).
-- 2027-02-20: whether a tools milestone has closed. Answered early: one has, on 2026-12-29 (issues/43 issuecomment-8185429589).
+- None with a date. The weekly vendor report on #43 is read when it comes; PR #618 took in the two updates that waited.
 
 ### Decided since the last merged state PR
 
