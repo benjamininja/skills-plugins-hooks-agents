@@ -417,8 +417,8 @@ def test_a_worktree_already_there_is_not_fetched_for(project):
 
 
 def test_apply_runs_the_one_worktree_command_the_dry_run_prints():
-    # -Apply cannot run in a test: it needs the owner's list in the user
-    # profile and the claude CLI. So the executed command is the printed
+    # -Apply cannot run in a test: it needs the claude CLI and a real
+    # worktree (the test copy reads a list of its own). So the executed command is the printed
     # array, and no second spelling of it may stand in the script.
     text = SCRIPT.read_text(encoding="utf-8")
 
@@ -822,8 +822,8 @@ def test_the_template_oneshot_profile_holds_one_fixed_path_rule(project):
 
 # --- The memory hold, the heavy hold and the override (#380) ---------------
 #
-# -Apply cannot run in a test (the owner's list of projects is read from the
-# real user profile), so each hold is reached through the dry run's verdict.
+# -Apply cannot run in a test (it needs the claude CLI and a real worktree; the
+# test copy reads a list of projects of its own), so each hold is reached through the dry run's verdict.
 # The verdict and the -Apply refusal are built from the one `$holds` list, and
 # a text test below checks the order of the -Apply path.
 
@@ -994,7 +994,7 @@ def test_a_heavy_dispatch_passes_when_no_live_builder_is_marked(project):
     heavy_project(project, heavy=False)
     out = dispatch(project, "-Tier", "low", "-Heavy").stdout
 
-    # The projects read are this one and the owner's list, which a test cannot set.
+    # The projects read are this one and those of the test copy's own list (none here).
     assert re.search(r"no live builder of the \d+ project\(s\) read is marked heavy", out)
     assert "would pass" in hold_line(out)
 
@@ -1131,10 +1131,10 @@ def test_a_run_that_has_ended_holds_nothing_even_when_its_window_process_lives(p
 # ---- the heavy places: the owner's list may hold heavyPlaces, 1 to 3 (#551) --------------
 
 
-def set_list(project, **keys):
+def set_list(project, projects=(), **keys):
     """Write the test copy's own list of projects, with the keys given (none: no heavyPlaces)."""
     path = stub_dir(project) / "scripts" / "dispatch-projects.json"
-    path.write_text(json.dumps({"projects": [], **keys}), encoding="utf-8")
+    path.write_text(json.dumps({"projects": [str(p) for p in projects], **keys}), encoding="utf-8")
 
 
 def places_line(out):
@@ -1264,6 +1264,86 @@ def test_the_override_lets_the_heavy_hold_pass_with_two_places(project):
     assert "the override would let it pass" in hold_line(out)
 
 
+@pytest.fixture
+def other_project(tmp_path_factory):
+    """A second listed project: a folder with its own worktrees folder."""
+    return tmp_path_factory.mktemp("other-project")
+
+
+def test_one_place_is_held_by_a_heavy_builder_of_another_listed_project(project, other_project):
+    set_list(project, [other_project])
+    set_rows(project, [make_builder(other_project, "pbi-9", heavy=True)])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builder pbi-9 (" in hold_line(out)
+    assert "held by pbi-9 in " in out
+    assert places_line(out) == "heavy:     places: 1, taken: 1"
+
+
+def test_two_places_let_a_dispatch_through_beside_a_heavy_builder_of_another_project(project, other_project):
+    set_list(project, [other_project], heavyPlaces=2)
+    set_rows(project, [make_builder(other_project, "pbi-9", heavy=True)])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 2, taken: 1"
+
+
+def test_a_heavy_builder_in_each_of_two_projects_holds_and_both_are_named(project, other_project):
+    set_list(project, [other_project], heavyPlaces=2)
+    set_rows(project, [make_builder(project, "pbi-1", heavy=True), make_builder(other_project, "pbi-9", heavy=True)])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    held = hold_line(out)
+    assert "would HOLD: heavy hold: the builders " in held
+    assert "pbi-1 (" in held and "pbi-9 (" in held
+    assert "2 of 2 heavy places" in held
+    assert places_line(out) == "heavy:     places: 2, taken: 2"
+
+
+def test_a_heavy_dispatch_in_its_setup_takes_one_place_and_one_at_work_beside_it_holds(project, running_process):
+    pid, started = running_process
+    set_list(project, heavyPlaces=2)
+    make_builder(project, "pbi-1")
+    write_mark(project / ".git" / "worktrees" / "pbi-1", True, "pbi-1", pid, started)
+    set_memory(project, availableMB=20000)
+
+    assert places_line(dispatch(project, "-Tier", "low", "-Heavy").stdout) == "heavy:     places: 2, taken: 1"
+    assert "would pass" in hold_line(dispatch(project, "-Tier", "low", "-Heavy").stdout)
+
+    set_rows(project, [make_builder(project, "pbi-2", heavy=True)])
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builders " in hold_line(out)
+    assert "pbi-1 (" in hold_line(out) and "pbi-2 (" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 2, taken: 2"
+
+
+def test_one_heavy_builder_with_two_session_rows_counts_once(project):
+    set_list(project, heavyPlaces=2)
+    row = make_builder(project, "pbi-1", heavy=True)
+    set_rows(project, [row, {**row, "pid": 101, "id": "pbi-1002"}])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 2, taken: 1"
+
+
+def test_rows_not_read_say_that_who_is_at_work_is_not_known(project):
+    (stub_dir(project) / "scripts" / "rows.json").write_text("", encoding="utf-8")
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+    lines = [line for line in out.splitlines() if line.startswith("heavy:")]
+
+    assert places_line(out) == "heavy:     places: 1, taken: not known (the session rows were not read)"
+    assert "who is at work is not known" in lines[0]
+    assert "no live builder" not in lines[0] and "no heavy builder" not in lines[0] and "free" not in lines[0]
+    assert "an apply run would refuse" in hold_line(out)
+
+
 @pytest.mark.parametrize("value", [1, 2, 3])
 def test_a_whole_number_from_one_to_three_is_read(project, value):
     set_list(project, heavyPlaces=value)
@@ -1337,7 +1417,8 @@ def test_a_dispatch_still_in_its_setup_counts_toward_the_floor_once(project, run
 
 def test_a_dry_run_in_a_project_off_the_owners_list_runs_nothing_from_its_config(project):
     # F1: the config's claude command is run only for a project on the list. A
-    # test cannot be listed, so the real script and a marker program stand in.
+    # the test copy lists no project, and the real script reads the owner's list, so the real script
+    # and a marker program stand in.
     marker = project / "ran.txt"
     program = project / "claude.cmd"
     program.write_text(f'@echo off\r\necho ran> "{marker}"\r\necho []\r\n', encoding="ascii")

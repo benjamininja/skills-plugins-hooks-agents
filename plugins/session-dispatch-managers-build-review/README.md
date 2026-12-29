@@ -240,7 +240,8 @@ deleting the line or writing 1. The template carries the key only as a
 note, `//heavyPlaces`, which begins with `Optional`, so
 `tools/drift_check.py` reads a real file with the key and one without it
 as the same. Any other value is refused by the dispatch script, with the
-file and the value named. A per-project number is not read.
+file and the value named, and that refusal stops every dispatch of every
+listed project, heavy or not, until the number is put right. A per-project number is not read.
 
 The script takes the profile folder from the system, not from an
 environment variable. A dry run works in any project and says whether
@@ -377,6 +378,9 @@ The script refuses, with exit code 2 and one line that begins
   is empty or missing;
 - `-Base` is not `origin/<branch>`, or starts with a hyphen;
 - `-OverrideReason` is given empty (dry run or not);
+- the `heavyPlaces` key of the owner's list of projects is no whole number
+  from 1 to 3. This refuses every dispatch, heavy or not, dry run or not,
+  in every project that uses the file, until the number is put right;
 - `-Ticket` is given empty or as something other than an issue number or a
   full issue URL, `-NoTicket` is given empty, or both are given;
 - `-Ticket` names an issue whose author or last editor is not the login `gh`
@@ -976,9 +980,11 @@ order and the missing `Remove-Item`, and the reading of a mark, live by
 a row or by its writer's process, is run by the tests through the dry
 run. The heavy mark of another listed
 project is read by the code the tests run for this project's own
-builders, but a test cannot list a second project, so the first apply run
-with another listed project's builder live is its check: read the
-`heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
+builders, and the dry-run tests list a second project in their list of
+their own and show the count across both. Only `-Apply`, which needs the
+`claude` program and a real worktree, can't run in these tests, so the
+first apply run with another listed project's builder live is its check:
+read the `heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
 in the owner's real file, has not been seen live: it is the owner's use
 (#551), and the managers read the times of the first two.
 One point to watch at the first one: whether `--disallowedTools` takes
