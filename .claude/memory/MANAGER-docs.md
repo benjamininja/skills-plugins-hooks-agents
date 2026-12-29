@@ -36,9 +36,9 @@ This file stands in for `MANAGER.md` in that read list.
 At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stood at `2685a6b` (PR #610) at 13:40 UTC.
+`main`, the main checkout and the live clone stood at `2685a6b` (PR #610) at 13:35 UTC.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 15% on 2026-12-29, 13:07 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 16% on 2026-12-29, 13:31 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left.
 
