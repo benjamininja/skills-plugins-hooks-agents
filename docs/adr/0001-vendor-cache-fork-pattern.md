@@ -1,6 +1,6 @@
 # Forked skills get a pristine mirror in `vendor-cache/`, never symlinked
 
-- Status: accepted, revised (the 2026-12-28 revision, #587: no skill uses the form today)
+- Status: accepted, revised (the 2026-12-28 revision, #587: no skill uses the form today; Revision 2, 2026-12-29, #613: the Roadmap it points to has left the README)
 - Date: 2026-07-11 (backfilled — decision made during Goal 2)
 - Scope: `vendor-skills.json`'s `forks[]` array, `vendor-cache/`,
   `skills/two-axis-code-review/`
@@ -61,3 +61,13 @@ one case, `two-axis-code-review` and its mirror `vendor-cache/code-review/`,
 was removed on 2026-12-28 (the owner's decision, #176), and `forks[]` is
 empty. The text above describes that case as it was when decided. A new fork
 is made the same way, and `tools/update_vendor_skills.py` still handles it.
+
+## Revision 2, 2026-12-29 (#613)
+
+The last Consequences line points at "`README.md` Roadmap" for the future work
+on automating forks. That work is done: `tools/update_vendor_skills.py`
+replaced the notebook, flags a fork whose mirror has moved past
+`forked_at_commit`, and refuses `--apply` on a fork name (see the README's
+"Maintaining vendored skills"). The Roadmap section has left the README, and
+plans now stand on tickets and milestones (`docs/work-standard.md`). The
+decision itself is unchanged.
