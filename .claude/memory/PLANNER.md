@@ -51,7 +51,7 @@ Both managers are at work and neither was prepared at 13:28 UTC, so no reset was
 
 ### Waiting
 
-- **On Ben:** the merge words for PR #616 and PR #617, in their managers' chats when those ask; the Action of #612 in the queue was ticked at 13:48 UTC. Later: the button of #619, the Action after #614, the Action of item 9.
+- **On Ben:** the merge words for PR #616 and PR #617, in their managers' chats when those ask; the Action of #612 in the queue is ticked (read at about 13:48 UTC). Later: the button of #619, the Action after #614, the Action of item 9.
 - **On the general manager:** PR #616; #614's builder.
 - **On the docs manager:** PR #617, #612, and Ben's Action to remove the four old uploads from his account.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
