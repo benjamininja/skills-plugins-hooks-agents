@@ -19,7 +19,9 @@ session's clear boundary". A builder's save is in `references/builder.md`.
 3. **State-back.** Rewrite the Current block of the role's state file
    ("A state file holds", below), trim it to its budget ("Budgets and
    the self-heal", below), commit it, push it to the role's state
-   branch and confirm the push ("A role's state branch", below).
+   branch and confirm the push ("A role's state branch", below). A planner
+   that will restart itself after this prep announces it in Saved here
+   (`references/reset.md`, "A planner's own restart", step 1).
 4. **Flush memory**, only on a real signal.
 5. **Hand over, last.** A manager ends its own background commands and
    sends its planner one line: prepared, with the pushed head. One whose
