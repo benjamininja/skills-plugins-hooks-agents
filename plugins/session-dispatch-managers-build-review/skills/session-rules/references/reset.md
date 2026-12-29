@@ -21,10 +21,13 @@ the manager reads no further here and ends its turn with one line
   of step 5 of the prep (`references/save.md`): prepared, with its pushed
   head. A planner that
   is itself prepared still does this. It opens no other work.
-- **After the owner has ended the day** nothing is reset. The prepared
-  sessions wait for the morning.
+- **While the day ends, relaxed,** a manager that still has work of that day
+  in hand is reset as during the day, for that work alone. Once it is done,
+  and at an abrupt end, nothing is reset before the morning
+  (`references/day.md`).
 - A manager with no work stays as it is. An idle manager that is not
-  prepared is asked, in one line, to prepare first.
+  prepared is asked, in one line, to prepare first, unless it owes a
+  recovery (`day.md`).
 
 ## How
 
@@ -85,8 +88,10 @@ A manager after a clear or a reset is still the session that dispatched
 the builders its state file names under In flight. It follows them up,
 relays the owner's answers to them and closes them out as before.
 
-In the morning a manager replaces each of its builders that has work
-left: a fresh builder on the same branch, on the same go
+In the morning a manager whose Saved does not say "prepared" **recovers
+first** (`references/day.md`): it starts no builder and merges nothing until
+its planner says so. Then a manager replaces each of its builders that has
+work left: a fresh builder on the same branch, on the same go
 (`session-dispatch`, `references/dispatch.md`, "Follow up"). A builder
 whose PR only waits for a review or for the merge word is not started.
 
@@ -97,8 +102,8 @@ project. It was on hold until the `owner-queue` pane could send the line,
 which it did on 2026-12-29. At its save at 300K during the day a planner
 clears its own chat, and the pane of another open chat sends its start line
 about a minute later. The owner types neither. No other role does this, and
-no planner does it once the owner has ended the day: the morning's start
-stays the owner's.
+while the day ends a planner does it only as long as a manager of its own is
+still at work (`references/day.md`). The morning's start stays the owner's.
 
 **The planner**
 
@@ -120,10 +125,11 @@ stays the owner's.
    it back: with anything but that one id in it, no pane sends and no card
    comes. Then it ends the turn.
 4. A message that waits makes the app refuse the clear, and one that comes
-   after the yes makes it drop the clear. While managers work, this is the
-   normal case (tools #619). Another session's message comes in with the next
-   tool call, the app's note that a manager has finished a turn only when the
-   planner's own turn ends. So the planner makes one small call, and if nothing
+   after the yes makes it drop the clear, or it clears all the same (tools
+   #627): so the planner never takes its note back. While managers work, this
+   is the normal case (tools #619). Another session's message comes in with the
+   next tool call, the app's note that a manager has finished a turn only when
+   the planner's own turn ends. So the planner makes one small call, and if nothing
    comes in, it ends the turn and goes on in the one that the message opens. It
    answers the message in one line, as a prepared session does, and does step 3
    again at once, the note included: six tries in all. The clear is made again

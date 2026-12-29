@@ -37,6 +37,7 @@ to trust it elsewhere and we are not there yet."
 
 ## How to apply
 
-Re-read `README.md`'s Roadmap for this program, and the planner's state
-file (`PLANNER.md`) for current state. Root `memory-architecture.md` describes the Phase 0 algorithm this
+Plans stand on tickets and milestones ([docs/work-standard.md](../../docs/work-standard.md)),
+and the planner's state file (`PLANNER.md`) says where the work stands. The README's
+Roadmap left on 2026-12-29 (#613). Root `memory-architecture.md` describes the Phase 0 algorithm this
 file's creation is an instance of.

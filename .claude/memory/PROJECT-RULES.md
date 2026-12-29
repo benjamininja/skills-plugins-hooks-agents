@@ -40,7 +40,7 @@ runs on that one role file.
 | Lane | Session name | Folders | State branch and file | Label |
 |---|---|---|---|---|
 | general | tools-builder-manager | every other file | `state/tools-central-builder-manager`, `MANAGER.md` | `lane:general` |
-| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs outside a plugin's folder, the upkeep of milestones, labels and board 4, and the skills catalog: `skills/`, `vendor-skills.json`, `manifest.json`, `CATALOG.md`, `tools/update_vendor_skills.py`, `tools/build_catalog.py`, their tests and `.github/workflows/vendor-check.yml` | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
+| docs | tools-docs-manager | `docs/` without `docs/adr/`, the READMEs outside a plugin's folder, the upkeep of milestones, labels and board 4, and the skills catalog: `skills/`, `vendor-skills.json`, `manifest.json`, `CATALOG.md`, `tools/update_vendor_skills.py`, `tools/build_catalog.py`, `.claude-plugin/`, their tests and `.github/workflows/vendor-check.yml` | `state/tools-docs-manager`, `MANAGER-docs.md` | `lane:docs` |
 
 **Preparing is shared, building goes by lane** (the owner, 2026-12-27, #401). At
 the planner's ask a manager drafts any lane's ticket, as a comment that starts
@@ -115,11 +115,12 @@ file this file names. It runs `git fetch origin` first and reads the state
 file with
 `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
 never from a worktree's copy. In the first turn of the morning it now tells the
-owner what waits on the owner (`references/day.md`). It then resets its managers
-(`session-rules`, "The reset"), runs `gh issue list --state open --limit 200` and
-`gh pr list` here. What carries the label `waits:planner` comes first, then the
-Next list. `session-rules`, "Read what the step needs", says how it reads a
-ticket's comments. The Reference part, an ADR or a brief is read at its step.
+owner what waits on the owner (`references/day.md`), and names in one line what
+`tools/drift_check.py --only P11` finds: a copy of a skill beside the links (#620).
+It then resets its managers (`session-rules`, "The reset"), runs
+`gh issue list --state open --limit 200` and `gh pr list` here. What carries the
+label `waits:planner` comes first, then the Next list. "Read what the step needs"
+there says how it reads a ticket's comments. The Reference part, an ADR or a brief is read at its step.
 
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:

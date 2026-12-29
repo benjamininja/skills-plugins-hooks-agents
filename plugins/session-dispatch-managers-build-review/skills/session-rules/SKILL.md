@@ -37,7 +37,7 @@ is. A builder reads its file at its start, before it acts.
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
 | a reset of a manager, and a manager's first turn after one; a planner's own restart | `references/reset.md` |
 | a dispatch, a merge or a closeout in a project whose rules file has a lane table; opening or ending a second manager | `references/lanes.md` |
-| the owner's word that the day is over, and a planner's first turn of the morning | `references/day.md` |
+| the owner's word that the day is over; the first turn of the morning, a planner's always, another role's when its Saved does not say "prepared" | `references/day.md` |
 
 ## A role session's first turn
 
@@ -263,10 +263,9 @@ the word, a planner's own restart and the fallback are in
   `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
 - the owner will be away for more than about an hour, or ends the day: the
-  prep before, the clear or the reset on return. At the end of the day the
-  prep waits for the work in hand (`references/day.md`) and holds the
-  accuracy pass of `references/save.md`. A manager left unprepared prepares
-  first; any other starts from the pushed state.
+  prep before, the clear or the reset on return. The day has a relaxed and
+  an abrupt end, each with its own save (`references/day.md`). A manager
+  left unprepared prepares first; any other starts from the pushed state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
 record, state-back, flush memory, hand over. A session that has not read

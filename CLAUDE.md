@@ -60,8 +60,11 @@ the glossary for the skills catalog itself.
   legitimate complement to it but not a substitute. This repo also runs one
   local `pre-commit` hook, `check-in-hygiene` (from `project-memory-template`,
   scoped to `.claude/memory/`/`CLAUDE.md`/`docs/adr/` hygiene) — a
-  different concern ADR-0004 doesn't cover. Setup: `pip install pre-commit`,
-  then `pre-commit install`.
+  different concern ADR-0004 doesn't cover.
+- **The environment** is `.venv` in the main checkout, which the owner makes,
+  with `pytest`, `pyyaml` and `pre-commit`. The commands, `pre_commit install`
+  included, are in
+  [docs/setup/machine-layout.md](docs/setup/machine-layout.md), step 6.
 
 ## Agents — when to run
 

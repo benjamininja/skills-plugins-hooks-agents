@@ -82,6 +82,9 @@
   clone. The manager's closeout pulls (#112) hold both checkouts at one
   merged commit. A machine without closeout pulls uses Revision 2's live
   clone.
+  **Revision 5 (2026-12-29, #625)**: a marketplace file after all, for the
+  owner's Claude account only, which can follow the catalog that way
+  instead of keeping hand uploads; the links of this machine stay.
 - `docs/adr/0012-retire-continual-learning.md` — hook removed: its only
   output was "tool X frequently fails", injected every session
 - `docs/adr/0013-session-dispatch-plugin.md` — plugin
