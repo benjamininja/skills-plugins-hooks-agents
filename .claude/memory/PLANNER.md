@@ -10,24 +10,23 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 16:44 UTC.
+Last state-back: 2026-12-29, 16:46 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 16:44 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
+2026-12-29, 16:46 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
 **Prepared, at a relaxed end of the day** (Ben's word at 15:08 UTC, issues/427 issuecomment-8190088301), at about 310K tokens. Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat. No restart is announced: Ben starts the morning.
-**After the save, 16:40 UTC, Ben in this chat and in the Dynasty planner's:** a saved session that still answers messages must not fall behind the facts (issues/427 issuecomment-8192611621). He then widened it to the managers and to every session after its end-of-day save (issuecomment-8192702167); both managers and the two other planners were told at 16:44 UTC, so the managers' heads below may be newer: read their branches. Until the rule text is settled, a message that changes a fact in a saved file is followed by a corrected and pushed file in the same turn.
-**Both managers are prepared for the morning,** each with its accuracy pass: the general manager at `58f5e88`, the docs manager at `54f3938`. No builder runs and no pull request is open. `origin/main` and both checkouts stand at `fe16182` (PR #623), green.
+**After the save, 16:40 UTC, Ben in this chat and in the Dynasty planner's:** a saved session that still answers messages must not fall behind the facts (issues/427 issuecomment-8192611621). He then widened it to the managers and to every session after its end-of-day save (issuecomment-8192702167); both managers and the two other planners were told, and the Dynasty planner has told its three managers. Until the rule text is settled, a message that changes a fact in a saved file is followed by a corrected and pushed file in the same turn.
+**Both managers are prepared for the morning,** each with its accuracy pass: the general manager at `f058347`, the docs manager at `5a86dc8`, both corrected after Ben's word. No builder runs and no pull request is open. `origin/main` and both checkouts stand at `fe16182` (PR #623), green.
 **The accuracy pass was made in this save:** every ticket and PR of this block read with `state_refs.py`, and the look back over all of Ben's words since 2026-12-28, 22:26 UTC (each topic has its ticket). Not checked: Reference, the cards' columns on the board, and Section J of the second draft advisory.
-Size of this block: 111 lines / 13908 bytes (budget 300 / 18,000).
+Size of this block: 110 lines / 13666 bytes (budget 300 / 18,000).
 
 ### Next
 
 **The morning of 2026-12-30, in this order:** Ben clears this chat and pastes the start line. First what waits on Ben, and one line on `drift_check.py --only P11`. Then both managers are reset; both ended prepared, so no recovery is owed. The general manager first puts the Action of item 8 in the queue, then takes #627. The docs manager has #625 once Ben has tried it. Then this list; the numbers are kept, 1 to 3 were the evening's:
 
-- **At the docs manager's reset,** the line below its start line says what changed after its save of 15:14 UTC: `main` is at `fe16182`, not `be7fa8c`; PR #629 changed `session-rules`, `PROJECT-RULES.md` and `CLAUDE.md`; PR #623 changed the git guard.
 - **Research, asked for by Ben for this morning:** saved sessions that go stale at a relaxed end (issues/427 issuecomment-8192611621): count the cases since 2026-12-26, weigh the three fixes and their cost, then his button. The Dynasty planner's case is there (issuecomment-8192668680): a cleared chat with no role follows the global `CLAUDE.md` alone, so a rule in `session-rules` does not reach it.
 
 4. **#627, the lost start line** (medium, general lane): Ben's own report, first on the list. Four of twelve restarts of 2026-12-29 lost their line, by the planners' reports; the fourth is Dynasty's at 15:30 UTC, over an hour without a role (issues/427 issuecomment-8192668680); the third differs, its note was gone (issuecomment-8191544813). It needs its card in Ready, and one sentence to Ben that it starts.
