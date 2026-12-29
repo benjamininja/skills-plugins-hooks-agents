@@ -10,25 +10,25 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 15:29 UTC.
+Last state-back: 2026-12-29, 15:49 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 15:29 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane after the planner's own restart, with nothing typed by Ben.
+2026-12-29, 15:49 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane after the planner's own restart, with nothing typed by Ben.
 **Not prepared: at work until the last manager is done.** Compacts since the last clear: 0.
 **The day is ending, relaxed, since 15:08 UTC on Ben's word** (issues/427 issuecomment-8190088301): no new work; what is in hand finishes; resets stay allowed for that; the planner stays up until its last manager is done.
-**Nothing new is started, and no manager that is prepared for the morning is reset.** The docs manager is prepared at `54f3938`, with its accuracy pass: it stays. The general manager is at work, not prepared. `origin/main` stands at `be7fa8c` (PR #624).
+**Nothing new is started, and no manager that is prepared for the morning is reset.** The docs manager is prepared at `54f3938`, with its accuracy pass: it stays. The general manager was reset at 15:41 UTC for the two pull requests below and is at work. `origin/main` stands at `8318109` (PR #629).
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. This evening's is owed: item 3 below.
-Size of this block: 112 lines / 12539 bytes (budget 300 / 18,000).
+Size of this block: 113 lines / 12584 bytes (budget 300 / 18,000).
 
 ### Next
 
 **This evening, in this order**
 
-1. **The text pull request is open: PR #629** at `37ff955` (worktree `planner-text`, branch `docs/planner-small-corrections`), both ends of the day and the small corrections. The document review's two blocking findings are fixed and answered (pull/629 issuecomment-8190461018). The re-check accepted both (issuecomment-8190506851). Left with the general manager: CI, then one question to Ben for PR #629 and PR #623 together. If Ben is gone, the question waits in the queue.
-2. **The general manager's work in hand:** PR #623 (#614), F1 fixed at `9d7feca`, then the re-check, the hook tests at the new head and Ben's word; PR #629; the closeouts. Answer what it asks, and reset it if it is full. It prepares when that work is done or waits in the queue.
+1. **The text pull request, PR #629, is merged** (`8318109`) and pulled: both ends of the day and the small corrections. #427 stays open for one relaxed evening by this text (this one) and one abrupt end with its recovery.
+2. **The general manager's work in hand:** Ben said "Merge both" in its chat. PR #623 (#614, `e6db99a`, Green) is merged when the tests on `8318109` are green; then the second pull, the closeouts, one line with both heads to this planner, and its last prep with the accuracy pass.
 3. **The planner's own prep,** last, with the accuracy pass (`scripts/state_refs.py`) and the order of the morning. The look back was made at 15:23 UTC over all of Ben's words since 2026-12-28, 22:26 UTC: each topic has its ticket. The general manager has been told.
 
 **The morning of 2026-12-30:** Ben clears this chat and pastes the start line. What waits on Ben first, then both managers are reset (both have work), then:
@@ -38,7 +38,7 @@ Size of this block: 112 lines / 12539 bytes (budget 300 / 18,000).
 6. **#619, a planner's own restart:** PR #621 is merged (`0bc8351`). 'Done when' asks for a second day. Two of nine restarts of 2026-12-29 went wrong: #627 issuecomment-8190333872.
 7. **#625:** PR #626 is merged (`02b0407`). Ben's trial stands in the queue. After it: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`; the ticket that offers a second skill also takes F1 of PR #626's review (a test that no entry's skill head brings a hook).
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149). Until the old folder is gone, P11 counts 1 on purpose.
-8. **#614,** once PR #623 is merged: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory notes `count-scripts-for-295` and `pr-623-review-private` go. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S.
+8. **#614,** once PR #623 is merged: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes (the general manager deletes `pr-623-review-private`). What stays open in the hook: the draft advisory GHSA-gp45-c8rq-2888, section T.
 9. **#551, two heavy builders:** live; the first measure is there (issues/551 issuecomment-8189108140). **#550,** the waiting line, stays `held`.
 10. **#603:** the saved copies of the project settings files in Ben's private configuration repository are old. `held` until the switch of item 12.
 
@@ -58,8 +58,8 @@ Size of this block: 112 lines / 12539 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** the Action on ponytail (#625), in the queue; one line to type in the chat dugout-standard-planner, where the pane shows no role (told to him in this chat). Coming this evening, in the general manager's chat: the merge words for PR #629 and PR #623. Later: the Action after #614, the Action of item 12.
-- **On the general manager:** PR #623 (#614), PR #629, and the closeouts.
+- **On Ben:** the Action on ponytail (#625), in the queue; one line to type in the chat dugout-standard-planner, where the pane shows no role (told to him in this chat). Later: the Action after #614, the Action of item 12.
+- **On the general manager:** the merge of PR #623 (#614), and the closeouts.
 - **On the docs manager:** nothing; it is prepared for the morning.
 - **On the two other planners:** nothing is due. Ben told the dynasty planner of the day's end himself; Dugout Standard got no message, because he did not name it and it had a release planned for that day.
 - **Running beside this chat:** nothing.
@@ -96,6 +96,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #629 at `37ff955` and PR #623 at `e6db99a`.
 - 2026-12-29, Ben by button here: both ends of the day go into the rules "tonight"; at an abrupt end an approved pull request waits; the morning after, recovery comes first (issues/427 issuecomment-8190088301).
 - 2026-12-29, the planner: the lost start lines are one ticket, #627; F1 of PR #626's review waits for a second skill.
 - 2026-12-29, Ben by button here: "Move it" for the Discord bot skill (issues/620, the planner's comment of 2026-12-29).
