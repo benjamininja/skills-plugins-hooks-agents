@@ -39,11 +39,9 @@ manager's. How it was worked (the mod's tests, the version's five places, the me
    **no public text names an input, only its class,** a review finding included. When it reports green: one review at high effort, whose
    packet names "The end of the search" of the ticket, the hook tests run by this manager in shards, the re-proof, then Ben's merge word.
    #200 and #213 close with it. After the pull the planner sends an Action for Ben's settings.
-2. **#620** (low, the drift check sees copies of skills, in work): its pair P12 waits for the planner's word
-   (issues/620 issuecomment-8188297114; Ben's answers: issues/613 issuecomment-8188397423); the builder goes on with P11 and `--only` and opens no pull request before that word. When the
-   word is on the ticket, this manager reads its author and editor and sends the builder the link. Then the review by
-   `code-review.md` and the re-proof, in which this manager runs `tools/drift_check.py --only` here for the pairs built and counts by
-   hand (P11 was 1 on 2026-12-29).
+2. **#620** (low, the drift check sees real skill folders, in work): P12 has left the ticket (issues/620 issuecomment-8188465595), and the
+   builder is told to finish P11 and `--only` and open its pull request. When it reports green: the review by `code-review.md`, then the
+   re-proof, in which this manager runs `tools/drift_check.py --only P11` here and counts by hand (1 on 2026-12-29).
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -65,7 +63,7 @@ issuecomment-8122889755).
 
 - On Ben, in the queue: nothing; it is empty. By hand, outside it: three lines for the builders' settings file, so that builders can use
   the skill `microsoft-docs` (issues/611 issuecomment-8188213560, the docs manager's). The next dispatch after his edit shows it.
-- On the planner: its answer to F1 of PR #621; the word on P12 of #620 (Next, item 2).
+- On the planner: its answer to F1 of PR #621. It was about to restart itself when the finding went out; the PR holds the ask.
 
 ### In flight
 
