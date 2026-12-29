@@ -534,6 +534,82 @@ def test_p11_live_clone_link_to_a_folder_with_no_tracked_file_differs(world):
     assert (one(results(world), "P11").status, one(results(world), "P11").count) == (dc.DIFFERS, 1)
 
 
+# ---------------------------------------------------------------- #620: real folders, --only
+
+REAL = "real folders in the live skills folder"
+
+
+def real_rows(res):
+    return [r for r in by(res, "P11") if r.label == REAL]
+
+
+def test_p11_real_folder_with_skill_md_counts(world):
+    write(world.cfg / "skills" / "hand-copy" / "SKILL.md", "s\n")
+    rows = real_rows(results(world))
+    assert [(r.status, r.count, r.unit) for r in rows] == [(dc.DIFFERS, 1, "folders")]
+    assert "hand-copy" not in rows[0].line()
+
+
+def test_p11_real_folder_without_skill_md_does_not_count(world):
+    write(world.cfg / "skills" / "synced" / "acct" / "x.txt", "x\n")
+    write(world.cfg / "skills" / "work" / "notes.txt", "n\n")
+    assert real_rows(results(world)) == []
+
+
+def test_p11_loose_file_does_not_count(world):
+    write(world.cfg / "skills" / "SKILL.md", "s\n")
+    write(world.cfg / "skills" / "loose.md", "l\n")
+    assert real_rows(results(world)) == []
+
+
+def test_p11_skill_md_one_level_down_does_not_count(world):
+    write(world.cfg / "skills" / "wrap" / "inner" / "SKILL.md", "s\n")
+    assert real_rows(results(world)) == []
+
+
+def test_p11_a_link_still_behaves_as_before(world):
+    if not world.linked:
+        pytest.skip("cannot make a link here")
+    outside = world.tmp / "not-a-listed-checkout"
+    write(outside / "SKILL.md", "x\n")
+    assert make_link(world.cfg / "skills" / "elsewhere", outside)
+    res = results(world)
+    links = [r for r in by(res, "P11") if r.label == "config folder links vs checkouts"]
+    assert [(r.status, r.count) for r in links] == [(dc.DIFFERS, 1)]
+    assert real_rows(res) == []
+
+
+def test_only_runs_the_named_pairs_alone(world):
+    _, res = dc.run(world.home, world.tools / "tools", only=["P11", "P10"])
+    assert {r.pair for r in res} == {"P10", "P11"}
+
+
+def test_only_exit_code_is_the_named_pairs_alone(world):
+    advance_origin(world)
+    git(world.tools, "fetch", "origin")  # P1 now differs
+    tools = world.tools / "tools"
+    assert dc.exit_code(dc.run(world.home, tools)[1]) == 1
+    only = dc.run(world.home, tools, only=["P10", "P11"])[1]
+    assert {r.pair for r in only} == {"P10", "P11"}
+    assert dc.exit_code(only) == 0
+
+
+def test_only_through_main_prints_only_the_named_pairs_and_no_path(world, capsys):
+    write(world.cfg / "skills" / "hand-copy" / "SKILL.md", "s\n")
+    dc.main(["--home", str(world.home), "--only", "P11", "P10"])
+    out = capsys.readouterr().out
+    lines = [ln for ln in out.splitlines()[1:]]
+    assert lines and all(ln.startswith(("P10", "P11")) for ln in lines)
+    assert any(REAL in ln for ln in lines)
+    assert str(world.tmp) not in out and "hand-copy" not in out
+
+
+def test_only_with_a_wrong_name_is_refused(world, capsys):
+    with pytest.raises(SystemExit) as exc:
+        dc.main(["--home", str(world.home), "--only", "P99"])
+    assert exc.value.code == 2
+
+
 # ---------------------------------------------------------------- the three limits
 
 
