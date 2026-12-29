@@ -50,7 +50,7 @@ Both managers were reset by this planner today and are at work: docs at 13:54 UT
 
 ### Waiting
 
-- **On Ben:** the button of #619 in this chat. In the queue: a Decision (a builder's refused documentation search), the Action on the four old uploads, and the Action that deletes the local branch of `planner-426`. Later: the Action after #614, the Action of item 9.
+- **On Ben:** the button of #619 in this chat. In the queue: a Decision (a builder's refused documentation search) and the Action on the four old uploads. Later: the Action after #614, the Action of item 9.
 - **On the general manager:** the builders of #614 and #620.
 - **On the docs manager:** the merge of PR #617.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
