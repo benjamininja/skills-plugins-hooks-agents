@@ -40,8 +40,10 @@ It runs for builders and nobody else, so it is registered only in a
 project's builders' settings file, never in `~/.claude/settings.json`.
 
 1. After the merge and the closeout pulls, link the folder into
-   `~/.claude/hooks/builder-stop-check` with `tools/relink_live.ps1 -Apply`
-   (see the repo README's Installation section).
+   `~/.claude/hooks/builder-stop-check` with `tools/relink_live.ps1`, as
+   the repo README's Installation section gives it (`-Source` names the
+   checkout; `-Apply` makes the links). A machine set up after this hook
+   was merged has the link already.
 2. In each project's builders' settings file, add this `hooks` key at the
    top level, beside `permissions` (merge into an existing `hooks.Stop`
    array if there is one):

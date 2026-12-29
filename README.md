@@ -75,17 +75,20 @@ Link each skill individually instead, as a **directory junction** (no admin or D
 - **A machine without closeout pulls: links from a live clone.** Keep a second clone that only ever holds merged `main` and is never edited by hand, and point the links at it. Keep it outside OneDrive so files are never evicted or locked mid-read.
 
 ```powershell
-# a machine without closeout pulls: make the live clone
+# make the live clone: on this machine plugins load from it, on a machine without closeout pulls the links point at it too
 git clone https://github.com/benjamininja/skills-plugins-hooks-agents.git C:\Users\benha\claude-live\skills-plugins-hooks-agents
 
+# run the script from the checkout the links point at (on this machine, the main checkout)
+cd C:\source\Github\skills-plugins-hooks-agents
+
 # dry run: prints every link it would create or re-point, changes nothing
-.\tools\relink_live.ps1 -Source <checkout the links point at>
+.\tools\relink_live.ps1 -Source C:\source\Github\skills-plugins-hooks-agents
 
 # act; -Prune also removes links to skills/hooks that no longer exist on main
-.\tools\relink_live.ps1 -Source <checkout the links point at> -Apply -Prune
+.\tools\relink_live.ps1 -Source C:\source\Github\skills-plugins-hooks-agents -Apply -Prune
 ```
 
-`-Source` is the main checkout on this machine, or the live clone on a machine without closeout pulls.
+`-Source` is the main checkout on this machine (as above), or the live clone on a machine without closeout pulls. If PowerShell refuses to run the script, start it as `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\relink_live.ps1 -Source <checkout>`, and add `-Apply -Prune` to act. A real folder where a link belongs (for instance `~\.claude\agents`) is skipped and reported; add `-BackupDir <folder>` to move it there first.
 
 `tools/relink_live.ps1` links `~/.claude/skills/<name>` (one per folder under `skills/`), `~/.claude/agents` (one junction to `.claude/agents`) and `~/.claude/hooks/<name>` (one per folder under `hooks/`). It never deletes a real directory, and it removes links without recursing into their targets.
 
