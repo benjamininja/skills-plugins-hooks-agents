@@ -1,6 +1,6 @@
 # Forked skills get a pristine mirror in `vendor-cache/`, never symlinked
 
-- Status: accepted
+- Status: accepted, revised (the 2026-12-28 revision, #587: no skill uses the form today)
 - Date: 2026-07-11 (backfilled — decision made during Goal 2)
 - Scope: `vendor-skills.json`'s `forks[]` array, `vendor-cache/`,
   `skills/two-axis-code-review/`

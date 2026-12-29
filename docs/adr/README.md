@@ -8,12 +8,12 @@ merged ADR. A row is added in the same PR that adds the ADR
 
 | No. | Title | Status | Date | Revised or superseded by |
 |---|---|---|---|---|
-| [0001](0001-vendor-cache-fork-pattern.md) | Forked skills get a pristine mirror in `vendor-cache/` | accepted | 2026-07-11 | none |
+| [0001](0001-vendor-cache-fork-pattern.md) | Forked skills get a pristine mirror in `vendor-cache/` | accepted, revised | 2026-07-11 | Revision (2026-12-28, #587) |
 | [0002](0002-plugin-manifests-only.md) | Large unused plugin bundles get manifest-only cataloging | accepted, revised | 2026-07-11 | Revision (2026-12-26, #54); Revision 2 (2026-12-27, #52) |
 | [0003](0003-junction-vs-symlink-fallback.md) | Directory junctions as the practical Windows install mechanism | accepted | 2026-07-11 | none |
 | [0004](0004-ci-over-local-pr-hook.md) | Server-side CI is the enforcement gate | accepted, revised | 2026-07-11 | Revision 1 (2026-11-25); Revision 2 (2026-11-26) |
 | [0005](0005-skill-routing-and-drift-detection.md) | Skill routing nudges, junction drift detection, bootstrap skill | accepted, partly superseded | 2026-07-12 | 0006 (for five router skills) |
-| [0006](0006-blast-radius-tiered-model-invocation.md) | Blast-radius-tiered model invocation | accepted, revised | 2026-07-17 | Revision 1 (2026-11-14); Revision 2 (2026-11-23); Revision 3 (2026-12-27) |
+| [0006](0006-blast-radius-tiered-model-invocation.md) | Blast-radius-tiered model invocation | accepted, revised | 2026-07-17 | Revision 1 (2026-11-14); Revision 2 (2026-11-23); Revision 3 (2026-12-27); Revision 4 (2026-12-28, the current rule) |
 | [0007](0007-first-subagents-vendor-sync-and-safety-audit.md) | First subagents: vendor sync and safety audit | accepted | 2026-07-17 | none |
 | [0008](0008-plan-gate-sync-auditor.md) | plan-gate-sync-auditor | superseded, no successor | 2026-07-17 | retired 2026-10-12; recorded in 0011 Revision 2 |
 | [0009](0009-security-review-at-pr-time.md) | `/security-review` before opening a PR | accepted | 2026-07-17 | Amendment (2026-07-17); the Status line does not mention it |
@@ -28,7 +28,7 @@ merged ADR. A row is added in the same PR that adds the ADR
 | [0018](0018-threat-model-for-role-sessions.md) | A threat model for role sessions | accepted, revised | 2026-11-14 | Revision 1 (2026-12-24); Revision 2 (2026-12-27); Revision 3 (2026-12-27) |
 | [0019](0019-on-call-subagents-for-niche-roles.md) | On-call subagents for niche roles | accepted | 2026-11-23 | none |
 | [0020](0020-builder-environment-lifetime.md) | A builder's environment: light at dispatch, removed at closeout by one script | accepted, revised | 2026-11-23 | Revision 1 (2026-12-26); Revision 2 (2026-12-27) |
-| [0021](0021-role-session-claim.md) | A role session is known by its kind, its project and its state branch, and claims its role | accepted, revised | 2026-12-23 | Revision 1 (2026-12-24); Revision 2 (2026-12-24); Revision 3 (2026-12-26); Revision 4 (2026-12-27); Revision 5 (2026-12-27) |
+| [0021](0021-role-session-claim.md) | A role session is known by its kind, its project and its state branch, and claims its role | accepted, revised | 2026-12-23 | Revision 1 (2026-12-24); Revision 2 (2026-12-24); Revision 3 (2026-12-26); Revision 4 (2026-12-27); Revision 5 (2026-12-27); Revision 6 (2026-12-28) |
 | [0022](0022-save-at-300k.md) | Every session saves at 300,000 tokens, as a test | accepted as a test | 2026-12-24 | none (first count 2027-01-04) |
 | [0023](0023-lanes-and-manager-templates.md) | Lanes: more than one builder manager in a project, opened for a reason and folded back | accepted | 2026-12-23 | none |
 

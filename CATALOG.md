@@ -12,7 +12,7 @@
 - **Plugins authored here** (2) — one folder per plugin under `plugins/`, each with a `.claude-plugin/plugin.json`. See `plugins/README.md`.
 - **Plugins** (1, manifest-only) — cataloged upstream bundles whose ~30 skills are deliberately not vendored (unused Fabric workloads). See `plugins/README.md` / ADR-0002.
 - **Hooks** (4, all installed on this machine) — deterministic event-triggered scripts under `hooks/`, registered in the settings file its own README names. See `hooks/README.md`.
-- **Vendor cache** (1) — pristine, never-loaded upstream mirrors of forked skills, for diffing. See ADR-0001.
+- **Vendor cache** (0) — pristine, never-loaded upstream mirrors of forked skills, for diffing. See ADR-0001.
 - **Agents** (9 here: personal-assistant, pr-code-reviewer, root-memory-propagation-auditor, skill-safety-auditor, stage-builder, supabase-consultant, supabase-router, tools-central-builder-manager, vendor-sync-reapply) — see each agent's own frontmatter `description`, and `docs/adr/` for the decision record behind it.
 
 ## Skills
