@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:23 UTC, by session
+2026-12-29, 14:35 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
@@ -61,17 +61,18 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing of this manager's. One Action of the docs manager's, `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906:
-  "Add three lines so that builders of this project can use /microsoft-docs" (#611). The next dispatch after his edit shows whether it works.
+- On Ben, in the queue: nothing; it is empty. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+  issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 - On the planner: its answer to F1 of PR #621. It was about to restart itself when the finding went out; the PR holds the ask.
 
 ### In flight
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
-  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121).
+  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). Its PR #623 is open at `46273ae`, Windows CI running; not reported yet.
 - **PR #621** at `8661969`, waits for the answer to F1 (Next, first).
 - **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
-  started 2026-12-29 at 14:04 UTC, under the trial of #300 (the dispatch line on the ticket).
+  started 2026-12-29 at 14:04 UTC, under the trial of #300 (the dispatch line on the ticket). Its PR #624 is open at `b8910ce`, Windows CI running;
+  not reported yet.
 
 The last sweep by this manager was after PR #616, on GitHub too; no merged branch and no merged worktree is left over.
 
