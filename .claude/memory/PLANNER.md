@@ -10,16 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 14:57 UTC.
+Last state-back: 2026-12-29, 14:58 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 14:57 UTC, by session 66eec86d-7555-4582-ae91-15e2cdfb7b2e (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:35 UTC by the pane, on the restart that the last Saved announced.
-**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work.
-The general manager was reset at 14:57 UTC and is at work; the docs manager is at work since 14:26 UTC. `origin/main` stands at `038f02a` (PR #622).
+2026-12-29, 14:58 UTC, by session 66eec86d-7555-4582-ae91-15e2cdfb7b2e (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:35 UTC by the pane.
+**Prepared, at the size alarm, at about 302K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat.
+**This planner is about to restart itself: announced on 2026-12-29 at 14:58 UTC, for the chat with the app id above.** It clears its own chat and the `owner-queue` pane sends the start line. How it went goes on #619.
+The general manager was reset at 14:57 UTC, the docs manager at 14:20 UTC; both are at work and neither has said that it is prepared. `origin/main` and the live clone stand at `038f02a` (PR #622).
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the body of #482, and Reference.
+Size of this block: 105 lines / about 11700 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -27,8 +29,8 @@ The general manager was reset at 14:57 UTC and is at work; the docs manager is a
    - **PR #621** at `a6f0a96`, worktree `planner-619`: F1 is fixed (pull/621 issuecomment-8189036173). The general manager has it: the re-check of F1, the re-proof, then Ben's merge word in its chat.
    - dotclaude pull request 34 is merged (`10e1207`), pulled, audited and cleaned up (issuecomment-8189309265).
    - 'Done when' asks for a second day.
-2. **#625, the catalog as a marketplace for Ben's Claude account,** is filed: low, docs lane, in Ready, and free since PR #622 has merged. The docs manager dispatches it. The ticket stays open after its merge for Ben's trial. After the trial: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`.
-3. **The next text pull request is written,** not pushed: worktree `planner-text`, branch `docs/planner-small-corrections`, commit `3ab7356`, 302 tests passed. It holds the four faults of the session-dispatch README, `CLAUDE.md`'s `.venv`, `program-status.md`, the Routing row, the lane table's `.claude-plugin/`, the morning read of `drift_check.py --only P11` and the three Microsoft Learn tools in the research example. **Once PR #621 and PR #624 have merged:** merge `main` into it, set the plugin's version one higher, push, open it (the body names ADR-0018, asset row 6, for the settings example), one line to the general manager, Ben's word.
+2. **#625, the catalog as a marketplace for Ben's Claude account,** is filed: low, docs lane, It is PR #626, open and passing CI, in the docs manager's hands; it keeps Ben's merge word. The ticket stays open after its merge for Ben's trial. After the trial: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`.
+3. **The next text pull request is written,** no PR opened yet: worktree `planner-text`, branch `docs/planner-small-corrections`, pushed at `3ab7356`, the settings, state and ADR tests passed. It holds the four faults of the session-dispatch README, `CLAUDE.md`'s `.venv`, `program-status.md`, the Routing row, the lane table's `.claude-plugin/`, the morning read of `drift_check.py --only P11` and the three Microsoft Learn tools in the research example. **Once PR #621 and PR #624 have merged:** merge `main` into it, set the plugin's version one higher, run `/security-review` on the diff, push, open it (the body names ADR-0018, asset row 6, for the settings example), one line to the general manager, Ben's word.
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (Ben). Its planner has the ticket, benjamininja/Python-PowerBI-DynastyFantasyFootball#1149. Until the old folder is gone, P11 counts 1 on purpose.
 4. **#614, the guard hook's last small ticket,** is PR #623. The planner's word on finding F1: fixed there, small (pull/623 issuecomment-8189279260). The general manager tells the builder. At the old head all hook tests passed; a new head needs them again. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S. After its merge: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes.
 5. **The docs lane:** #613 is merged (PR #622). The dynasty planner is told that the regression plan has left, and of its old compact rules.
@@ -39,7 +41,7 @@ The general manager was reset at 14:57 UTC and is at work; the docs manager is a
 
 8. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). Left: #614; then one line without a finding on #482, and the local memory notes on the review go. The point for Ben alone is answered (local memory).
 9. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-10. **Cards:** In Progress: #426, #191, #551, #614, #619, #620. In Ready: #625. PR #621, PR #623 (#614) and PR #624 (#620) are open and pass CI.
+10. **Cards:** In Progress: #426, #191, #551, #614, #619, #620, #625. In Ready: none. PR #621, PR #623 (#614), PR #624 (#620) and PR #626 (#625) are open and pass CI.
 11. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -51,9 +53,9 @@ The general manager was reset at 14:57 UTC and is at work; the docs manager is a
 
 ### Waiting
 
-- **On Ben:** the merge words for PR #621, PR #623 and PR #624, in the general manager's chat when it asks. Later: the Action after #614, the Action of item 9.
+- **On Ben:** the merge words for PR #621, PR #623 and PR #624, in the general manager's chat, and for PR #626, in the docs manager's chat, when they ask. Later: the Action after #614, the Action of item 9.
 - **On the general manager:** PR #621, PR #623 (#614) and PR #624 (#620).
-- **On the docs manager:** #625.
+- **On the docs manager:** PR #626 (#625).
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
 
