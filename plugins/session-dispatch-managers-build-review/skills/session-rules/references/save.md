@@ -36,8 +36,9 @@ session's clear boundary". A builder's save is in `references/builder.md`.
    command. Only on the owner's ask does the whole `/compact` line replace
    them; its Keep text names the role, the session's id, where the state
    is, open buttons and what is waited on. At its 300K save during the day
-   a planner then follows `references/reset.md`, "A planner's own restart";
-   at any other prep it waits for the owner.
+   a planner then follows `references/reset.md`, "A planner's own restart",
+   and reads it again for that, also when it has read it before: a pull may
+   have changed it. At any other prep it waits for the owner.
 
    Where the `owner-queue` mod has a route that stores the start line,
    the session stores it there too, as the owner pastes it. If the
