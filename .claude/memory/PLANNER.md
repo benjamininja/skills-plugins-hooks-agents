@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 12:42 UTC, at work.
+Last state-back: 2026-12-29, 12:51 UTC, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 12:42 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
+2026-12-29, 12:51 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
 **At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. Ben was told at 12:24 UTC what waits on him, then the general manager was reset (12:25 UTC); the docs manager and the owner-queue manager are prepared, have no work and stay closed. `main` and both checkouts stood at `1094d4a` at the start, and its tests are green.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the two draft advisories, the body of #482, and Reference.
-This block: 118 lines, about 14926 bytes.
+This block: 118 lines, about 14808 bytes.
 
 ### Next
 
@@ -29,7 +29,7 @@ This block: 118 lines, about 14926 bytes.
 1. **PR #529** (#295, medium), head `ef3feae`: the re-check is done and ruled by the general manager (pull/529 issuecomment-8185619135): S1 is closed, F1 and F2 become named limits, as Ben's answer says. **Left, the general manager's:** one last commit of text and comments alone, the hook tests at that head, the re-proof, then Ben's merge word, which names F1. The planner's count (23, 38, 1.03) holds at the new head as long as no line of code in the hook changes; if one does, it is made again (the local memory note count-scripts-for-295).
    - After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
 2. **#551, two heavy builders: at work** since 2026-12-29, 12:29 UTC, builder `t551-heavy-places`, medium (issues/551 issuecomment-8185508368). It keeps Ben's merge word. After its merge: an Action with the exact text for his file, then the first two side by side are read. **#550,** the waiting line, stays `held` until then.
-3. **#515, the restore guide:** Ben moved it forward on 2026-12-29 by button here ("Fix it today"). dotclaude pull request 32, head `8bb3d5f`, one file, **waits for his merge word in this chat;** on it this planner merges, pulls his `.claude` folder, removes the branch's worktree in the scratchpad and closes #515 (issues/515, its comment of that day). **#603,** found beside it: the saved copies of the project settings files are old; `held` until the switch of item 5, then one pull request there.
+3. **#603:** the saved copies of the project settings files in Ben's private configuration repository are old, and some files are not saved. `held` until the switch of item 5, then one pull request there. #515, the restore guide, is done (issues/515, the planner's closing comment of 2026-12-29).
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
@@ -40,7 +40,7 @@ This block: 118 lines, about 14926 bytes.
 5. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
 6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, with at least one other chat open. The pane of the chat that sends must show `owner-queue 0.24.1`; it may do so already, else the desktop app is opened again first (issues/426 issuecomment-8166239246). **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`.
-7. **Cards:** #295 is in In Review (PR #529). In Progress: #551, #515, #191. In Ready: none.
+7. **Cards:** #295 is in In Review (PR #529). In Progress: #551, #191. In Ready: none.
 8. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -52,8 +52,8 @@ This block: 118 lines, about 14926 bytes.
 
 ### Waiting
 
-- **On Ben:** the merge word for dotclaude pull request 32, asked by button in this chat. His queue is empty. Coming: the merge words for PR #529 and #551. Later: the live try of item 6, the point of item 4 and the Action of item 5.
-- **On the general manager,** at work since its reset: PR #529's last commit and proof, and #551's builder.
+- **On Ben:** nothing now; his queue is empty. Coming: the merge words for PR #529 and #551. Later: the live try of item 6, the point of item 4 and the Action of item 5.
+- **On the general manager,** at work: PR #529's last commit, text alone, is with its builder (the hook tests passed at `ef3feae`, by the manager's report); then its tests, the proof and Ben's question. #551's builder is at work.
 - **On the docs manager and the owner-queue manager:** nothing.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
@@ -90,7 +90,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links.
 
-- 2026-12-29, Ben by button here: "Fix it today" for #515, ahead of the count (issues/515, the planner's comment of that day).
+- 2026-12-29, Ben by button here: "Fix it today" for #515, ahead of the count, and "Merge it" for dotclaude pull request 32 at `8bb3d5f` (merged as `65b2b53`).
 - 2026-12-29, the planner: the milestone 'Skills catalog current and safe' is closed, by the work standard's own rule; both halves of its 'Done when' were read again (issues/43 issuecomment-8185429589).
 - 2026-12-28, Ben, typed here at about 22:12 UTC: the day is over for tools, softly; work in hand closes out by itself. The football project ended its day too; the Dugout managers go on until their set work is done.
 - 2026-12-28, Ben by button in the pane: (a) for #551, the setting for two heavy builders is built now and stays at one until he writes a two (issues/551 issuecomment-8165987658); and the merge of PR #601 at `d821266` (pull/601 issuecomment-8165926824).
