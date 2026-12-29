@@ -10,21 +10,22 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 12:55 UTC, at work.
+Last state-back: 2026-12-29, 12:59 UTC, at the size alarm.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 12:55 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
-**At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. Ben was told at 12:24 UTC what waits on him, then the general manager was reset (12:25 UTC); the docs manager and the owner-queue manager are prepared, have no work and stay closed. `main` and both checkouts stood at `1094d4a` at the start, and its tests are green.
+2026-12-29, 12:59 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
+**Prepared, at the size alarm, at about 310K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work. This prep is the chance for the live try of item 6: Ben was asked in this chat as it ended; without his yes he types the two lines. The general manager is at work; the docs manager and the owner-queue manager are prepared since 2026-12-28 and closed. `main` and both checkouts stood at `1094d4a` at the start of the day.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the two draft advisories, the body of #482, and Reference.
-This block: 118 lines, about 14694 bytes.
+This block: 119 lines, about 15251 bytes.
 
 ### Next
 
-**The morning's start is done** (2026-12-29): Ben was told what waits on him, and the general manager was reset. No ticket and no PR carries `waits:planner`.
-**The switch of #191 (item 5) waits** for the first morning with no builder at work: PR #529's builder stands until its merge, and #551 starts today.
+**First, for Ben: what the docs manager takes up.** He asked on 2026-12-29 what it and the owner-queue manager could advance. The candidates A, B and C and the advice (A first, C beside it, then B) stand at issues/401 issuecomment-8186277820, and he was told them in this chat. Ask him by button, unless he has answered here already; then file the tickets, tiers and cards, and reset the docs manager. The owner-queue manager starts once, after the live try, for a last measurement and three document errors, and closes its lane.
+**The morning's start is done** (2026-12-29). No ticket and no PR carries `waits:planner`.
+**The switch of #191 (item 5) waits** for a morning with no builder at work.
 
 1. **PR #529** (#295, medium), head `be4bd05`: the last commit is in, CI is green, and in the hook's file only comments changed since `ef3feae` (read by the planner), so the count (23, 38, 1.03) holds. **Left, the general manager's:** its own hook tests at that head, then one question to Ben for this merge and #604's; it names F1.
    - After the merge: tell the dynasty planner, then #200's new body and tier, then #213.
@@ -40,7 +41,7 @@ This block: 118 lines, about 14694 bytes.
 5. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
 6. **#426, the planner's restart by the pane.** The fix, #584, is merged as mod 0.24.1, and both checkouts have it (issues/426 issuecomment-8161196252). **The next live try** is at a planner's save, on Ben's yes, with at least one other chat open. The pane of the chat that sends must show `owner-queue 0.24.1`; it may do so already, else the desktop app is opened again first (issues/426 issuecomment-8166239246). **The hold stays until one has passed;** Ben types a planner's two lines. On a pass: the planner's text PR lifts the hold (`reset.md`, `save.md`, `SKILL.md`, the planner's template, ADR-0018, Ben's preferences), and Ben's one allow rule for a planner's clear is tried. That text also says that a line the pane sent is a start line only, and that its sender's id proves nothing.
    **#407: the owner-queue lane ends when this check has passed** (Ben, issues/407 issuecomment-8126410291), without a new question: 'Folding a lane back' in `lanes.md`.
-7. **Cards:** #295 is in In Review (PR #529). In Progress: #551, #191. In Ready: none.
+7. **Cards:** #295 is in In Review (PR #529). In Progress: #551, #191. In Ready: none; #605 goes there when PR #604 has merged.
 8. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -52,9 +53,9 @@ This block: 118 lines, about 14694 bytes.
 
 ### Waiting
 
-- **On Ben:** nothing yet; his queue is empty. Coming within the hour: one question from the general manager for the merges of PR #529 and PR #604. Later: the live try of item 6, the point of item 4 and the Action of item 5.
+- **On Ben:** the restart of this chat, and the choice for the docs manager (Next, first). His queue is empty. Coming: one question from the general manager for the merges of PR #529 and PR #604. Later: the point of item 4 and the Action of item 5.
 - **On the general manager:** its hook tests at `be4bd05`, then the merge question.
-- **On the docs manager and the owner-queue manager:** nothing.
+- **On the docs manager and the owner-queue manager:** nothing until Ben's choice.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
 
