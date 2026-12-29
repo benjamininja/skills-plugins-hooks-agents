@@ -8,20 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:20 UTC, by session
+2026-12-29, 14:06 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `4b6dcb8` (PR #616); its test run on `main` was still going at this save. Two builders of this
+`origin/main` and both checkouts are at `4b6dcb8` (PR #616); its test run on `main` is green. Two builders of this
 manager run (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
 checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, the planner's `planner-426`, and the docs lane's `t611-setup-walk` and
 `t612-skill-updates`.
 
 ### Next
 
-**First:** `main`'s run on `4b6dcb8` is read to its end. Then **the closeout pulls after PR #618** (#612), when the docs manager says it
+**First: the closeout pulls after PR #618** (#612), when the docs manager says it
 is merged; the same after PR #617 (#611). Both are the docs lane's to merge. No pull is owed before that.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
@@ -71,7 +71,7 @@ issuecomment-8122889755).
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
   started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121).
 - **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
-  started 2026-12-29 at 14:18 UTC, under the trial of #300 (the dispatch line on the ticket).
+  started 2026-12-29 at 14:04 UTC, under the trial of #300 (the dispatch line on the ticket).
 
 The last sweep by this manager was after PR #616, on GitHub too; no merged branch and no merged worktree is left over.
 
