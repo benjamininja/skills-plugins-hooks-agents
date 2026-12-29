@@ -41,6 +41,7 @@ STUB_READER = (
 )
 STUB_ROWS = "param([string]$Claude)\nGet-Content -LiteralPath (Join-Path $PSScriptRoot 'rows.json') -Raw\n"
 FIGURE = {"availableMB": 20000, "pagesInPerSec": 120.5, "commitPercent": 55.2}
+LIST_LINE = "$listPath = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.claude\\dispatch-projects.json'"
 _PLUGINS = {}
 
 
@@ -105,7 +106,14 @@ def project(tmp_path, tmp_path_factory):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     plugin = tmp_path_factory.mktemp("plugin")
     (plugin / "scripts").mkdir()
-    shutil.copy(SCRIPT, plugin / "scripts" / "dispatch.ps1")
+    # The copy reads the owner's list from a file of the test's own beside it, never from the
+    # owner's real file: a number the owner keeps there must not change what a test shows.
+    text = SCRIPT.read_text(encoding="utf-8")
+    assert LIST_LINE in text
+    (plugin / "scripts" / "dispatch.ps1").write_text(
+        text.replace(LIST_LINE, "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'"), encoding="utf-8"
+    )
+    (plugin / "scripts" / "dispatch-projects.json").write_text(json.dumps({"projects": []}), encoding="utf-8")
     (plugin / "scripts" / "read-memory.ps1").write_text(STUB_READER, encoding="utf-8")
     (plugin / "scripts" / "read-rows.ps1").write_text(STUB_ROWS, encoding="utf-8")
     _PLUGINS[str(tmp_path)] = plugin
@@ -1120,6 +1128,175 @@ def test_a_run_that_has_ended_holds_nothing_even_when_its_window_process_lives(p
     assert "(this project has 0 live builders)" in memory_line(out)
 
 
+# ---- the heavy places: the owner's list may hold heavyPlaces, 1 to 3 (#551) --------------
+
+
+def set_list(project, **keys):
+    """Write the test copy's own list of projects, with the keys given (none: no heavyPlaces)."""
+    path = stub_dir(project) / "scripts" / "dispatch-projects.json"
+    path.write_text(json.dumps({"projects": [], **keys}), encoding="utf-8")
+
+
+def places_line(out):
+    return next((line for line in out.splitlines() if line.startswith("heavy:     places:")), "")
+
+
+def heavy_builders(project, count, *, status="busy"):
+    """count heavy builders, pbi-1 and on, each with a row."""
+    rows = [make_builder(project, f"pbi-{n}", heavy=True, status=status) for n in range(1, count + 1)]
+    set_rows(project, rows)
+    set_memory(project, availableMB=20000)
+    return rows
+
+
+def test_the_project_fixture_copy_reads_a_list_of_its_own_not_the_owners_file(project):
+    text = (stub_dir(project) / "scripts" / "dispatch.ps1").read_text(encoding="utf-8")
+
+    assert LIST_LINE not in text
+    assert "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'" in text
+    out = dispatch(project, "-Tier", "low").stdout
+    assert f"({stub_dir(project) / 'scripts' / 'dispatch-projects.json'})" in out
+
+
+def test_no_key_is_one_place_and_the_line_says_so(project):
+    heavy_builders(project, 1)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 1, taken: 1"
+
+
+def test_no_key_and_no_heavy_builder_passes_with_one_place_free(project):
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 1, taken: 0"
+
+
+def test_two_places_let_a_second_heavy_dispatch_through(project):
+    set_list(project, heavyPlaces=2)
+    heavy_builders(project, 1)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert "held by" not in out
+    assert places_line(out) == "heavy:     places: 2, taken: 1"
+
+
+def test_two_places_hold_a_third_heavy_dispatch_and_name_both(project):
+    set_list(project, heavyPlaces=2)
+    heavy_builders(project, 2)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    held = hold_line(out)
+    assert "would HOLD: heavy hold: the builders pbi-1 (" in held
+    assert "pbi-2 (" in held
+    assert "2 of 2 heavy places" in held
+    assert "held by pbi-1 in " in out and "pbi-2 in " in out
+    assert places_line(out) == "heavy:     places: 2, taken: 2"
+
+
+def test_three_places_let_a_third_heavy_dispatch_through(project):
+    set_list(project, heavyPlaces=3)
+    heavy_builders(project, 2)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 3, taken: 2"
+
+
+def test_three_places_hold_a_fourth_heavy_dispatch(project):
+    set_list(project, heavyPlaces=3)
+    heavy_builders(project, 3)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builders pbi-1 (" in hold_line(out)
+    assert "3 of 3 heavy places" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 3, taken: 3"
+
+
+def test_one_place_with_two_heavy_builders_at_work_names_both(project):
+    # The owner may take the number back to 1 while two are at work.
+    heavy_builders(project, 2)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would HOLD: heavy hold: the builders pbi-1 (" in hold_line(out)
+    assert "pbi-2 (" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 1, taken: 2"
+
+
+def test_an_idle_heavy_builder_takes_no_place(project):
+    set_list(project, heavyPlaces=2)
+    busy = make_builder(project, "pbi-1", heavy=True, status="busy")
+    idle = make_builder(project, "pbi-2", heavy=True, status="idle")
+    set_rows(project, [busy, idle])
+    set_memory(project, availableMB=20000)
+    out = dispatch(project, "-Tier", "low", "-Heavy").stdout
+
+    assert "would pass" in hold_line(out)
+    assert places_line(out) == "heavy:     places: 2, taken: 1"
+    assert "the builder pbi-2 (" in passed_over_line(out)
+
+
+def test_places_do_not_hold_a_dispatch_that_is_not_heavy(project):
+    set_list(project, heavyPlaces=2)
+    heavy_builders(project, 2)
+
+    assert "would pass" in hold_line(dispatch(project, "-Tier", "low").stdout)
+
+
+def test_the_memory_hold_stands_with_two_places(project):
+    set_list(project, heavyPlaces=2)
+    heavy_builders(project, 1)
+    set_memory(project, availableMB=100)
+    held = hold_line(dispatch(project, "-Tier", "low", "-Heavy").stdout)
+
+    assert "memory hold: available memory is 100 MB" in held
+    assert "heavy hold" not in held
+
+
+def test_the_override_lets_the_heavy_hold_pass_with_two_places(project):
+    set_list(project, heavyPlaces=2)
+    heavy_builders(project, 2)
+    out = dispatch(project, "-Tier", "low", "-Heavy", "-OverrideReason", "the owner said so").stdout
+
+    assert "an apply run would HOLD" in hold_line(out)
+    assert "the override would let it pass" in hold_line(out)
+
+
+@pytest.mark.parametrize("value", [1, 2, 3])
+def test_a_whole_number_from_one_to_three_is_read(project, value):
+    set_list(project, heavyPlaces=value)
+    done = dispatch(project, "-Tier", "low", "-Heavy")
+
+    assert done.returncode == 0, done.stderr
+    assert places_line(done.stdout) == f"heavy:     places: {value}, taken: 0"
+
+
+@pytest.mark.parametrize("value", [0, 4, -1, 100, "2", "two", 2.5, True, None],
+                         ids=["0", "4", "minus-1", "100", "text-2", "text-two", "fraction", "true", "null"])
+def test_any_other_heavy_places_is_refused_naming_the_file_and_the_value(project, value):
+    set_list(project, heavyPlaces=value)
+    for args in ((), ("-Heavy",), ("-Apply",)):
+        done = dispatch(project, "-Tier", "low", *args)
+
+        assert done.returncode == 2, done.stdout
+        assert "dispatch refused:" in done.stderr
+        assert "heavyPlaces" in done.stderr
+        assert "dispatch-projects.json" in done.stderr
+        assert json.dumps(value) in done.stderr
+        assert "DRY RUN" not in done.stdout
+        assert not (project / ".claude" / "worktrees" / "fix-42").exists()
+
+
+def test_the_template_notes_heavy_places_as_optional_and_holds_no_live_key():
+    template = json.loads((PLUGIN / "templates" / "dispatch-projects.json").read_text(encoding="utf-8"))
+
+    assert template["//heavyPlaces"].startswith("Optional")
+    assert "heavyPlaces" not in template
+    assert "projects" in template
+
+
 def test_close_mark_drops_the_process_lines_and_keeps_the_rest(tmp_path):
     text = SCRIPT.read_text(encoding="utf-8")
     function = re.search(r"function Close-Mark \{.*?\n\}\n", text, re.S).group(0)
@@ -1498,7 +1675,6 @@ TOKEN = "ghs_" + "Ab1Cd2Ef3Gh4Ij5Kl6Mn7Op8" * 2
 JWT = "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjMifQ.c2lnbmF0dXJlYnl0ZXM"
 OWNER = "owner-login"
 FOLDER_NAME = "tokenfolder"
-LIST_LINE = "$listPath = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.claude\\dispatch-projects.json'"
 CLAUDE_CMD = (
     '@echo off\r\necho %~1 %~2 >> "%~dp0claude.log"\r\n'
     'if /i "%~1"=="agents" goto agents\r\nif /i "%~1"=="--bg" goto bg\r\nexit /b 0\r\n'
@@ -1552,12 +1728,7 @@ def tp(project, tmp_path_factory):
     t.scripts = stub_dir(project) / "scripts"
     t.folder = tmp_path_factory.mktemp("home") / FOLDER_NAME
     t.bin = tmp_path_factory.mktemp("bin")
-    # the test copy reads the owner's list from a file beside itself
-    copy = t.scripts / "dispatch.ps1"
-    text = copy.read_text(encoding="utf-8")
-    assert LIST_LINE in text
-    copy.write_text(text.replace(LIST_LINE, "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'"),
-                    encoding="utf-8")
+    # the project fixture's copy already reads the list from a file beside itself
     (t.scripts / "dispatch-projects.json").write_text(json.dumps({"projects": [str(project)]}), encoding="utf-8")
     (t.scripts / "claude.cmd").write_text(CLAUDE_CMD, encoding="ascii", newline="")
     (t.scripts / "rows-started.json").write_text(json.dumps([{

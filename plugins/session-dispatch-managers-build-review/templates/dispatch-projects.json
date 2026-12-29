@@ -1,5 +1,6 @@
 {
   "//": "The owner's file. Copy it to <user profile>/.claude/dispatch-projects.json and edit it by hand; no agent writes it. The dispatch script acts with -Apply only in a main checkout listed here.",
+  "//heavyPlaces": "Optional. Add \"heavyPlaces\": 2 beside \"projects\" to let that many heavy builders (brief line Heavy: yes) be at work at once, across every project listed here. A whole number from 1 to 3; without the key it is 1, and any other value makes the dispatch script refuse.",
   "projects": [
     "C:/path/to/the/main/checkout"
   ]

@@ -106,8 +106,12 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    printed on the same `memory:` line and decide nothing. A dry run
    prints the line and a `hold:` line, and refuses nothing on memory.
 10. With `-Heavy` (the brief's `Heavy: yes`), the heavy hold: it refuses
-    when a live builder of a listed project is marked heavy and at work,
-    and names it. A heavy builder whose rows all say `status: idle` holds
+    when as many live builders of the listed projects are marked heavy
+    and at work as there are heavy places, and names them all. The places
+    are the key `heavyPlaces` of the owner's list, a whole number from 1
+    to 3; without the key there is one, and any other value is refused,
+    with the file and the value named. The `heavy:` line prints how many
+    places there are and how many are taken. A heavy builder whose rows all say `status: idle` holds
     nothing, whatever their `state` is; the script names it as passed
     over. A row with another status or none, and a dispatch still in its
     setup, hold. The mark is a file in the builder's worktree admin folder, which
