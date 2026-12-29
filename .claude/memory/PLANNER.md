@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 13:52 UTC.
+Last state-back: 2026-12-29, 13:55 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 13:52 UTC, by session f84b6091-5d54-4693-a5b8-1afc77edfbc8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:27 UTC.
+2026-12-29, 13:55 UTC, by session f84b6091-5d54-4693-a5b8-1afc77edfbc8 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:27 UTC.
 **Prepared, at the size alarm, at about 335K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat.
-**This planner is about to restart itself: announced on 2026-12-29 at 13:52 UTC, for the chat with the app id above.** It clears its own chat and the `owner-queue` pane sends the start line. If that fails, Ben types the two lines, and the result goes on #619 in both cases.
-Both managers are at work and neither was prepared at 13:28 UTC, so no reset was made. Both checkouts stood at `5cf3665` at 13:38 UTC.
+**This planner is about to restart itself: announced on 2026-12-29 at 13:55 UTC, for the chat with the app id above.** It clears its own chat and the `owner-queue` pane sends the start line. The app refused the clear twice for a waiting message (issues/619 issuecomment-8187778760). If it fails for good, Ben types the two lines, and the result goes on #619 in both cases.
+The docs manager was reset by this planner at 13:55 UTC, from its state at `06edd90`. The general manager is at work and was not prepared. Both checkouts stood at `5cf3665` at 13:38 UTC.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the body of #482, and Reference.
 
 ### Next
