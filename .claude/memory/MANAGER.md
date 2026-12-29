@@ -8,24 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-28, 22:23 UTC, by session
-f4de0ad2-96a8-4ae1-85ea-d78aa805b81b (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 21:21 UTC on 2026-12-28 by its
-planner's reset. **Prepared, at the size alarm, at about 300K, after the word that the day is over** (the planner's message of
-about 22:20 UTC, with Ben's words); saved once more at about 325K for two small steps that Ben wanted finished tonight. Compacts
-since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it carries over a reset by the planner; after any
-other clear he types it again. What reaches this manager after this save goes on its ticket.
+2026-12-29, 12:40 UTC, by session
+4e8c45ff-a7c6-4d34-9e44-d79da3d3cf40 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:25 UTC on 2026-12-29 by its
+planner's reset. At work, not prepared. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
+carries over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `1094d4a` (PR #602, the docs lane), and its test run on `main` is green.
-Ben's `.claude` folder was at `779f46f` on 2026-12-28. One builder of this manager runs and finishes by itself (In flight). No
-reviewer, no test run and no background command of this manager is left.
-**Accuracy pass,** made at this save against GitHub with `state_refs.py`: every item of Next, Waiting and In flight was read there.
-Not checked: Reference, and whether the records under Decided still say what their lines say.
-Size of this block: 166 lines / about 13189 bytes (budget 300 / 18,000).
+The last accuracy pass was made in the evening of 2026-12-28.
 
 ### Next
 
-**First, in the morning:** item 1, then item 3. No closeout pull is owed.
+**First:** item 1, then item 3. No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -37,19 +31,17 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **PR #529** (#295, medium): **the repair that Ben chose is pushed and reported,** at `ef3feae` (pull/529 issuecomment-8166104511;
-   his answer: pull/529 issuecomment-8165084055). CI at that head at this save: Ubuntu and the catalog check pass, two of the six Windows shards were still running. The brief is issues/295
-   issuecomment-8164526362 with its correction, issuecomment-8164640211. **Next, in this order:** read the planner's count, which
-   it makes and posts on the PR on the evening of 2026-12-28 (limits 25, 40 and 1.10); one re-check by a fresh reviewer over the
-   lines since `152f9cd`; the hook tests; the re-proof; Ben's merge word at that head. What the re-check finds becomes a named
-   limit, unless an ordinary command is refused or the count is over its limits: then Ben is asked.
-   **No input goes on GitHub.** The inputs, the scripts and both trial copies: the memory note count-scripts-for-295. After the merge
-   #200 and #213 on the same file, one at a time.
+1. **PR #529** (#295, medium): **the re-check at `ef3feae` is done and ruled** (pull/529 issuecomment-8185619135). S1 is closed; F1 and F2
+   become named limits, by Ben's answer (pull/529 issuecomment-8165084055). The planner's count at `ef3feae` is inside its limits and is not
+   owed again. **Next, in this order:** the hook tests at `ef3feae`, which run now; a fresh builder on the same branch (`-NoSetup`) for one last
+   commit, text and comments alone, whose brief is that ruling; the manager reads that diff itself, with no further review round; the hook
+   tests at the new head and the re-proof; Ben's merge word there, and the question names F1 (it refuses more than `main`, rarely).
+   **No input goes on GitHub.** After the merge #200 and #213 on the same file, one at a time.
 2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **#551,** part 2, medium: Ben's go is recorded (issues/551 issuecomment-8165987658), and the planner has corrected the body in four
-   places. **It is dispatched in the morning:** the card is in Ready. It keeps Ben's merge word.
+3. **#551,** part 2, medium: **dispatched on 2026-12-29** (issues/551 issuecomment-8185508368), see In flight. Its PR says `Part of #551` and keeps
+   Ben's merge word. After the merge his use is still to come: an Action with the exact text for his file, from the planner.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -61,15 +53,14 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue, Actions alone: the planner's restart (#426), the thirteen skill links (#587, the docs manager's) and two
-  skill copies in his account (#176, the planner's; that ticket is closed).
-- On the planner: nothing, once its count stands on PR #529.
+- On Ben: nothing. The queue is empty.
+- On the planner: nothing.
 
 ### In flight
 
-- **t295-odd-syntax,** #295, PR #529, session f3c02ca8-4aad-490f-8d8d-3ad12b13c8a3: medium, branch `worktree-t295-odd-syntax`,
-  pushed at `ef3feae`. It has reported green by its own check; its worktree is clean, and it was still waiting for CI at this save. It is only needed again if the re-check asks for a
-  change, and is not replaced in the morning otherwise.
+- **t551-heavy-places,** #551 part 2, session c5beb382-0a6c-4e89-85c7-4bbac03a0e82: medium, branch `worktree-t551-heavy-places`, from
+  `1094d4a`, started 2026-12-29 at 12:29 UTC.
+- **PR #529,** #295, at `ef3feae`, branch `worktree-t295-odd-syntax`: its worktree stands, no builder is alive in it (Next, item 1).
 
 The last sweep by this manager was after PR #601, on GitHub too; no merged branch and no merged worktree is left over.
 
