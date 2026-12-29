@@ -34,53 +34,42 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 13:05 UTC, by session 29cf9f26-9485-4fbf-ad66-21b4f527a849, named
-**tools-owner-queue-manager**. **Prepared** since the end of the day of
-2026-12-28. No builder is at work, no background command, no subagent. Compacts since the last
-clear: 1, the app's automatic one at 296,907 tokens, on 2026-12-29 at 13:02 UTC, when a message
-woke this session. Ben did not ask for it, so it is a fault, and this session is due for a clear.
-**This lane has no work in the morning, so it is not reset then.** It needs a reset when the live
-try (Next, 1) fails and asks for a fix, or when it passes.
-The accuracy pass was made at the save of 2026-12-28, 22:42 UTC, and not again, with `state_refs.py`: every ticket and PR under Next,
-Waiting and In flight has the state this file gives it. Not checked: the seven looks named under
-Reads and checks due, which need a person at the screen.
+2026-12-29, 13:30 UTC, by session 38221652-4cb6-4bfe-be68-2cbd8790f797, named
+**tools-owner-queue-manager**. **The lane's last save:** it folds back into the general lane
+(issues/407 issuecomment-8186537310). No builder, no background command, no subagent, no open build
+PR, no queue entry. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-27; the word carried over the
-planner's resets of 2026-12-28, the last at about 18:28 UTC (`references/reset.md`).
-`main` was green at `1094d4a` (PR #602) at that save. On 2026-12-29 the general manager asked this
-lane to hold its merges while it merges PR #529, then PR #604, and pulls both checkouts; its
-notice with the new heads had not come at this save. This lane has no PR to hold.
-Worktrees and branches: none is this lane's but its state worktree.
+planner's resets, the last on 2026-12-29 at about 13:09 UTC (`references/reset.md`).
+`main`'s run on `c868370` (PR #607) was still going at this save; the run before it, on `1c57047`,
+was green. Both tools checkouts stand at `c868370`.
+Worktrees and branches: none is this lane's but its state worktree, which stays with its branch
+unless Ben names them to the general manager.
+Checked against GitHub at this save: every ticket and PR named under Next, Waiting and In flight.
+Not checked: the seven looks under Reads and checks due, which need a person at the screen.
 The Current block's size is what `save_state.py` printed (budget 300 / 18,000).
 
 ### Next
 
-**The lane ends when both live checks have passed** (Ben's answer, issues/407
-issuecomment-8126410291); then `lanes.md`, "Folding a lane back", runs with no new question. Until
-then this manager takes a fix that a check asks for.
+1. **The state PR of this branch** merges on Ben's word, by button in this manager's chat. It is the
+   first one of this branch.
+2. **After it,** the planner closes #407, takes the lane's row out of the lane table in its next text
+   PR, and archives this session on Ben's yes (`lanes.md`, "Folding a lane back").
 
-1. **The new live try of #563** is the planner's, on #426, at one of its saves; Ben is asked first.
-   The pane of the chat that sends must show `owner-queue 0.24.1`, and at least one other chat is
-   open. The tools chats' processes started after the pull of 0.24.1, so they may have it without
-   the app being opened again; if the pane shows an older number, the app is opened again first
-   (issues/426 issuecomment-8166239246). The fix, #584, is merged, pulled and closed out.
-2. **When it has passed,** the lane folds back (`lanes.md`, "Folding a lane back"). This manager's
-   part: a last push of its state, and the state PR of this branch, which merges on Ben's word.
-
-The live check of #555 passed on 2026-12-28 (issues/555 issuecomment-8149317417).
+What the general manager takes over is listed on #407, in this manager's comment of 2026-12-29 that
+begins "the lane's last order".
 
 ### Waiting
 
-- On Ben: nothing. No entry of this session is in the queue.
-- On the planner: the live try (Next, 1), on Ben's yes.
+- On Ben: the merge word for the state PR (Next, 1).
 
 ### In flight
 
-Nothing: no builder and no open PR of this lane.
+Nothing: no builder and no open build PR of this lane.
 
-**Second trial of #300** (to 2027-01-04): this manager dispatched eight tickets without Ben's
+**Second trial of #300** (to 2027-01-04): this manager dispatched nine tickets without Ben's
 word, #374 (PR #413), #473 (PR #479), #350 (PR #519), #185 (PR #531), #344 (PR #534),
-#347 (PR #541), #555 (PR #559) and #584 (PR #594). Nothing went wrong with seven of them. On #347 a blocking
-finding was upheld: it counts as one that went wrong.
+#347 (PR #541), #555 (PR #559), #584 (PR #594) and #606 (PR #607). Nothing went wrong with eight of
+them. On #347 a blocking finding was upheld: it counts as one that went wrong.
 
 ### Peers
 
@@ -100,10 +89,13 @@ the app on 2026-12-26 at 15:02 UTC:
 
 ### Reads and checks due
 
+All of these go to the general manager with the lane.
+
 - Seven merged changes of the pane that nobody has reported seeing on a real screen: the list, with
-  what to look at for each, is issues/407 issuecomment-8166684732, with three small errors in the
-  mod's documents. They hold up nothing. A look is recorded there, not here.
-- At the next check-in with Ben: the first state PR of this branch. None was ever opened.
+  what to look at for each, is issues/407 issuecomment-8166684732. They hold up nothing. A look is
+  recorded there, not here. The three document errors of that list are corrected (PR #607).
+- The next ticket that changes `isHeard()` or `adopted()` in `register.tsx`: the README's "one rare
+  case" and the comment above `isHeard()` (F1, pull/607 issuecomment-8186858195).
 - 2027-01-04: the second trial of #300 ends.
 - 2027-01-04: the count on #405. Only if it asks for it is the mod's half of #262 (closed) built.
 
@@ -111,6 +103,11 @@ the app on 2026-12-26 at 15:02 UTC:
 
 The older lines are on their tickets; the last full list is at `8272b38` of this branch.
 
+- 2026-12-29, Ben by button here: PR #607 merged at `0e27f45` as `c868370` (pull/607
+  issuecomment-8186943084).
+- 2026-12-29, the planner: the live try of the planner's restart has passed, and the lane folds back
+  after #606 and one measurement (issues/407 issuecomment-8186537310). The measurement passed
+  (issues/474 issuecomment-8186654219).
 - 2026-12-28, Ben by button here: PR #594 merged at `e2f0612` as `9ddcadc` (pull/594
   issuecomment-8161195608).
 - 2026-12-28, the planner: the setup page for others was ticket #581, docs lane, now closed, on
@@ -269,3 +266,8 @@ The older lines are on their tickets; the last full list is at `8272b38` of this
   (seen on `t351-claim`; its record was not looked up on 2026-12-25).
 - Builders stay refused `git commit --amend`, by Ben's button of 2026-12-23
   (pull/372 issuecomment-7998094976).
+- What an idle session costs is measured with no prompt and no model call: copies of the mod whose
+  `EVERY_MS` is 5000, one idle session on each and one with no mod, side by side for 40 seconds, the
+  processor time of each process. An older version runs beside the new one. The copy's `restarts/`
+  folder must be empty, or a test session could send a planner its start line (issues/474
+  issuecomment-8186654219).
