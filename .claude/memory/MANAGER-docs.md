@@ -32,49 +32,55 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 13:35 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
-At work, not prepared. Compacts since the last clear: 0.
+2026-12-29, 13:50 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
+**Prepared, at the size alarm, at about 300K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`main`, the main checkout and the live clone stood at `2685a6b` (PR #610) at 13:35 UTC.
+`origin/main` stood at `02bb3c4` at 13:49 UTC; both checkouts at `2685a6b` at 13:35 UTC, not read since.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 16% on 2026-12-29, 13:31 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 17% on 2026-12-29, 13:49 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left.
+No subagent or background run is left. Two builders are at work, below. No memory was written: nothing new for it.
+This block: 169 lines, 13042 bytes.
 
 ### Next
 
-1. **Ben's choice of 2026-12-29: "All three, setup first"** (issues/401 issuecomment-8186806418), filed as three tickets:
-   - **#611, the walk through a new machine's setup** (medium): at work, see In flight. At its re-proof the manager runs
-     `tools/drift_check.py` once and reads the seam with the owner's private restore guide; nothing of that goes on GitHub.
-     The PR keeps Ben's merge word.
-   - **#612, the two skill updates of #43** (low): the builder waits for Ben's run of `--apply` (the Action, under Waiting).
-     When he has ticked it, tell the builder to go on. At re-proof the manager runs the check with no argument. Merge word.
-   - **#613, the README's Roadmap** (medium): starts when #611 has merged and Ben has answered its one question, which is
-     asked by button in this chat. Until the answer stands on #613 it is owed. Merge word.
-2. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+1. **PR #617** (#611, the walk through a new machine's setup, medium), head `e9def45` when last read: the Ubuntu tests
+   were running and the builder had not yet reported green. Then the review (`tools-code-review` says which kind; it
+   touches `hooks/*/README.md`), the re-proof, and Ben's merge word (README and `hooks/`).
+   - Beside CI the manager runs `tools/drift_check.py` once and reads the seam with the owner's private restore guide:
+     does its order fit the page's new steps 1 to 5? Nothing of the guide goes on GitHub.
+   - The builder's table (issues/611 issuecomment-8187335731) ends with faults for the planner to read, in `CLAUDE.md`
+     and the session-dispatch README. Tell it when the PR has merged.
+2. **#612, the two skill updates** (low): Ben ran the block, the manager read the diff (one line and the two pins), and the
+   builder was told to go on. When it reports: re-proof with the check run once with no argument, the safety auditor's
+   table shown to Ben with the merge question. #43 then closes by its next weekly run.
+3. **#613, the README's Roadmap** (medium): waits for PR #617 to merge, and for the planner, who puts Ben's answer into the
+   body (`waits:planner`). His question is answered: "Clean up and extend check" (issuecomment-8187627929), on the findings of
+   issuecomment-8187380514. The draft of the new drift-check ticket is issuecomment-8187651756; its lane is the planner's to say.
+4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - "Skills catalog current and safe" is closed since 2026-12-29, and #43 is in Upkeep (issues/43 issuecomment-8185429589).
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-29, 13:06 UTC: one mark, `held-closed` on #200. Lifting it is the planner's, who was told.
+     2026-12-29, 13:06 UTC: one mark, `held-closed` on #200, which the planner was told.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
-3. **The planner's start line:** the live try of its restart passed on 2026-12-29 (issues/426 issuecomment-8186487742).
-   Until the planner's text PR has merged, Ben still types a planner's two lines.
 
 ### Waiting
 
-- On Ben: the Action "Run the two skill updates in the builder's worktree" (#612), sent to the general manager for the queue,
-  Session 675883ff-d3cc-4404-99f7-398a1485b04f; and #613's question, by button here.
+- On Ben: the Action "Remove four old skill uploads from the Claude account" (#613), sent to the general manager at 13:49
+  UTC as a ready entry, Session 675883ff-d3cc-4404-99f7-398a1485b04f. Not seen in the queue file yet: look there first.
+  When he ticks it, check that `plugins/synced` in the configuration folder no longer holds the four.
+- On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
+  version in his account and no start since 2026-09-26. Ask when the drift-check ticket is built.
+- On the planner: #613 (`waits:planner`).
 
 ### In flight
 
-- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7, from `2685a6b`, dispatched 2026-12-29.
-- `t612-skill-updates`, #612, low, session 77a4a543-eb26-48f2-99b5-6daad2c5e6ba, from `2685a6b`, dispatched 2026-12-29;
-  it has Ben's go, so it is not under the trial of #300. It waits.
-- No open PR of this lane.
+- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7, from `2685a6b`: PR #617, at CI.
+- `t612-skill-updates`, #612, low, session 77a4a543-eb26-48f2-99b5-6daad2c5e6ba, from `2685a6b`: at steps 4 and 5, no PR yet.
+  It has Ben's go, so it is not under the trial of #300.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text` and
   `t596-catalog-count`; the branches on
   origin are left for the general manager's sweep.
@@ -188,6 +194,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-28, Ben by button here: "Merge" for PR #602 at `6a84861` (pull/602 issuecomment-8165974896).
 - 2026-12-28, Ben by button in the pane: the audit of all 18 skills starts (issues/176 issuecomment-8165062693).
 - 2026-12-29, Ben by button here: "All three, setup first" (issues/401 issuecomment-8186806418).
+- 2026-12-29, Ben by button here: "Clean up and extend check" for the old skill copies; all five July plans leave the README
+  (issues/613 issuecomment-8187627929).
 
 ## Reference
 
@@ -225,6 +233,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - An idle builder still holds its worktree's lock: `claude stop <short id>` first, then the closeout's dry run.
 - A builder's security-review agent gets its diff only by the prompt that `references/builder.md` gives since
   PR #578; a brief need not repeat it.
+- Skill copies reach a session from three places: the live links, a real folder beside them, and Ben's account uploads under
+  `plugins/synced`. The settings file marks the uploads off, and the app offers them all the same (issues/613 issuecomment-8187380514).
 - `deep-research` is no skill of this repository: it comes with the Claude desktop app (pull/583 issuecomment-8150496333).
 - A builder's message can miss this session while it stands idle: the builder of #596 did not find it in the session
   list (2026-12-28). The builder's state-back on its ticket holds the report: look there and at `gh pr list`.
