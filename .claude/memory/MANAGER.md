@@ -8,24 +8,30 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:38 UTC, by session
+2026-12-29, 14:47 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
-**At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again.
+**Prepared, at the size alarm, at about 305K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-`origin/main` and both checkouts are at `6489e0b` (PR #617); its test run on `main` is green. Two builders of this
-manager run (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
-checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, the planner's `planner-619`, and the docs lane's `t611-setup-walk` and
-`t612-skill-updates`.
+**One run of this manager goes on past this save:** the hook tests at PR #623's head `46273ae`, in six shards, started at about 14:38 UTC.
+Its end is posted on PR #623, and the planner gets a second line; the reset comes after that line. If no such comment is there, the run was
+cut off: run it again. No reviewer is left.
+
+`origin/main` and both checkouts are at `038f02a` (PR #622, the docs lane's); its test run on `main` was not finished at this save. The last
+accuracy pass was made in the evening of 2026-12-28. Worktrees at this save (merged and still there 1, open PR 1, locked 3, refused for
+another reason 3): the main checkout, four state worktrees, `planner-619`, `t614-guard-last`, `t620-drift-copies` and the docs lane's
+`t613-roadmap-leaves`. Size of this block: 188 lines / about 15947 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First: PR #621** (#619, #611), the planner's own rule text, worktree `planner-619`: the document review at `8661969` has one blocking
-finding, F1 (pull/621 issuecomment-8188486523). When the planner says its answer is up: a fresh reviewer re-checks F1 alone, then the
-hygiene range run, CI at the new head, `main`'s run read, and Ben's merge word by button at that head. The pull's notice goes to the
-docs manager, dff-builder-manager, the planners of tools and dynasty, and dugout-standard-planner, who missed the last one
-(issues/619 issuecomment-8188047307, point 4). No closeout pull is owed.
+Two PRs may go in one merge question, each at its head; `main`'s run on its newest commit is read first, and between two merges.
+
+**First: PR #621** (#619, #611), the planner's own rule text, worktree `planner-619`, head `a6f0a96`: the review round is over and F1 is closed
+(pull/621 issuecomment-8189096772); the hygiene range run passed at this head. Left: read CI at `a6f0a96`, post the re-proof table, then
+Ben's merge word by button. After the merge the pull's notice goes to the docs manager, dff-builder-manager, the planners of tools and
+dynasty, and dugout-standard-planner, who missed the last one (issues/619 issuecomment-8188047307, point 4). Then `closeout.py` for
+`planner-619`. No closeout pull is owed now.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -35,14 +41,16 @@ the queue file, the pulls and every other ticket.
 manager's. How it was worked (the mod's tests, the version's five places, the measurement) stands in the Reference part of
 `MANAGER-owner-queue.md` on `main`. Its worktree and state branch stay, on Ben's word to archive that chat.
 
-1. **#614** (medium, the git guard's last small change): PR #623 is reported green at `46273ae` (issues/614 issuecomment-8189013233). The
-   review (one pass, high effort) and the hook tests in six shards were started at about 14:38 UTC; both results go on the PR. **No public
-   text names an input, only its class,** a review finding included: the detail is section S of the draft advisory GHSA-gp45-c8rq-2888.
-   Then the hygiene range run, `main`'s run read, and Ben's merge word by button (a hook's blocking rules and an ADR). #200 and #213
-   close with it. After the pull the planner sends an Action for Ben's settings.
-2. **#620** (low, the drift check sees real skill folders, in work): P12 has left the ticket (issues/620 issuecomment-8188465595), and the
-   builder is told to finish P11 and `--only` and open its pull request. When it reports green: the review by `code-review.md`, then the
-   re-proof, in which this manager runs `tools/drift_check.py --only P11` here and counts by hand (1 on 2026-12-29).
+1. **#614** (medium, the git guard's last small change), PR #623 at `46273ae`: the review has one finding of a blocking class, F1, and nine
+   advisory (pull/623 issuecomment-8189190731). **No public text names an input, only its class;** the findings with their inputs stand in
+   this project's private auto-memory, `pr-623-review-private`. F1 is a design question: the planner rules first (`waits:planner` is on the
+   PR). Then: accepted by class, or the builder gets the fix by message, with the input, and a fresh reviewer re-checks F1 alone. Hygiene and CI passed at
+   `46273ae`; a new head needs both again, and the hook tests. Last, Ben's merge word by button (a hook's blocking rules and an ADR). #200
+   and #213 close with it. After the pull the planner sends an Action for Ben's settings.
+2. **#620** (low, the drift check sees real skill folders), PR #624: reviewed at `b8910ce` with no blocking finding (pull/624
+   issuecomment-8189154966; cost of the review 63,564 tokens, not posted yet). Its builder corrects two help lines (F1) and sends the new head.
+   Then: read that small diff, the hygiene range run, CI, the re-proof comment with the cost. It merges on Green alone: `tools/` and
+   `tests/` only, no word of Ben's. `--only P11` gave 1 here, as the count by hand.
 3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
@@ -64,16 +72,15 @@ issuecomment-8122889755).
 
 - On Ben, in the queue: nothing; it is empty. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: its answer to F1 of PR #621. It was about to restart itself when the finding went out; the PR holds the ask.
+- On the planner: its ruling on F1 of PR #623 (label `waits:planner`).
 
 ### In flight
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
-  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). Its PR #623 is green by its own check at `46273ae`; its turn has ended.
-- **PR #621** at `8661969`, waits for the answer to F1 (Next, first).
+  started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). PR #623 at `46273ae`; its turn has ended, it waits for the ruling.
 - **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
-  started 2026-12-29 at 14:04 UTC, under the trial of #300 (the dispatch line on the ticket). Its PR #624 is open at `b8910ce`, Windows CI running;
-  not reported yet.
+  started 2026-12-29 at 14:04 UTC, under the trial of #300. PR #624 at `b8910ce`; it corrects two lines.
+- **PR #621** at `a6f0a96`, waits for CI and Ben's merge word (Next, first).
 
 The last sweep by this manager was after PR #616, on GitHub too; no merged branch and no merged worktree is left over.
 
