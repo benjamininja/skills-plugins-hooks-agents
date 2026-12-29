@@ -417,8 +417,8 @@ def test_a_worktree_already_there_is_not_fetched_for(project):
 
 
 def test_apply_runs_the_one_worktree_command_the_dry_run_prints():
-    # -Apply cannot run in a test: it needs the claude CLI and a real
-    # worktree (the test copy reads a list of its own). So the executed command is the printed
+    # No test starts the real claude program: the -Apply tests below use stand-ins for
+    # claude, gh and app_token.py and a real worktree. So the executed command is the printed
     # array, and no second spelling of it may stand in the script.
     text = SCRIPT.read_text(encoding="utf-8")
 
@@ -822,8 +822,8 @@ def test_the_template_oneshot_profile_holds_one_fixed_path_rule(project):
 
 # --- The memory hold, the heavy hold and the override (#380) ---------------
 #
-# -Apply cannot run in a test (it needs the claude CLI and a real worktree; the
-# test copy reads a list of projects of its own), so each hold is reached through the dry run's verdict.
+# The heavy and memory refusals under -Apply are not run in a test (the -Apply tests
+# below use stand-ins for claude, gh and app_token.py and a real worktree), so each hold is reached through the dry run's verdict.
 # The verdict and the -Apply refusal are built from the one `$holds` list, and
 # a text test below checks the order of the -Apply path.
 
@@ -1416,8 +1416,8 @@ def test_a_dispatch_still_in_its_setup_counts_toward_the_floor_once(project, run
 
 
 def test_a_dry_run_in_a_project_off_the_owners_list_runs_nothing_from_its_config(project):
-    # F1: the config's claude command is run only for a project on the list. A
-    # the test copy lists no project, and the real script reads the owner's list, so the real script
+    # F1: the config's claude command is run only for a project on the list. The
+    # test copy lists no project, and the real script reads the owner's list, so the real script
     # and a marker program stand in.
     marker = project / "ran.txt"
     program = project / "claude.cmd"

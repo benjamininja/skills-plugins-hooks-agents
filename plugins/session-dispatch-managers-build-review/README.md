@@ -970,21 +970,21 @@ event on a transcript of 15 MB.
 
 ## Not proven
 
-A real start with `-Apply` has not been run from this plugin's tests.
-Nor has the `-Apply` refusal of a hold: `-Apply` reads the owner's real
-list of projects (a test's copy reads a list of its own), so a test
-reaches the same verdict through the dry run, and a text test checks that `-Apply` refuses on it after the first
-read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
+A start with the real `claude` program has not been run from this
+plugin's tests. The token tests do run `-Apply`, with stand-ins for
+`claude`, `gh` and `app_token.py` and a real worktree. The heavy and
+memory refusals under `-Apply` are not run: a test reaches the same
+verdict through the dry run, and a text test checks that `-Apply` refuses
+on it after the first read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
 without `-Heavy`, also run only under `-Apply`: text tests pin their
 order and the missing `Remove-Item`, and the reading of a mark, live by
 a row or by its writer's process, is run by the tests through the dry
 run. The heavy mark of another listed
 project is read by the code the tests run for this project's own
 builders, and the dry-run tests list a second project in their list of
-their own and show the count across both. Only `-Apply`, which needs the
-`claude` program and a real worktree, can't run in these tests, so the
-first apply run with another listed project's builder live is its check:
-read the `heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
+their own and show the count across both. No test starts a real
+`claude` program, so the first apply run with another listed project's
+builder live is its check: read the `heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
 in the owner's real file, has not been seen live: it is the owner's use
 (#551), and the managers read the times of the first two.
 One point to watch at the first one: whether `--disallowedTools` takes
