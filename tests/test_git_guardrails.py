@@ -293,6 +293,216 @@ def test_allowed(command, on_feature):
     assert result.returncode == 0, result.stderr.decode()
 
 
+# --- harmless scripts the odd-syntax reader must not take for one command (#295, N1) ---
+# A comment, or the plain word that opens a case pattern, inside a substitution
+# must not stop the split of what follows it. The two prefixes below are the two
+# triggers; each body is two harmless lines that pass alone.
+
+N1_PREFIXES = {
+    "word-case": "n=$(grep -c case a.txt)",
+    "comment-in-substitution": "files=$(\n  # list the files\n  ls src\n)",
+}
+N1_BODIES = [
+    "git checkout feature/x\ngit add .",
+    "git restore --staged a.txt\ngit add .",
+    "git branch -d old\ngit push -u origin feature/x",
+    "git fetch origin main\ngit push origin feature/x",
+    "git clean -n\nrm -f a.txt",
+    "git push origin feature/x\ngit fetch origin main",
+    "git checkout -b feature\ngit add .",
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("tool", ["Bash", "PowerShell"])
+@pytest.mark.parametrize("body", N1_BODIES, ids=[f"body{i + 1}" for i in range(len(N1_BODIES))])
+@pytest.mark.parametrize("prefix", list(N1_PREFIXES))
+def test_harmless_script_after_a_substitution_passes(prefix, body, tool, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(N1_PREFIXES[prefix] + "\n" + body, project_dir=project, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+COMMIT_WITH_A_NUMBER = [
+    'git commit -m "fix(hook): the comment rule (#295)"',
+    'git commit -m "$(cat <<\'EOF\'\nfix(hook): the comment rule (#295)\n\nBody text.\nEOF\n)"\ngit push -u origin feature/x',
+    'git commit -m "fix: one (#295)" && git push -u origin feature/x',
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("command", COMMIT_WITH_A_NUMBER, ids=["plain", "heredoc", "chained"])
+def test_a_commit_message_with_a_number_in_brackets_passes(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("command", [
+    # a comment inside a substitution ends where its line ends, so what follows is read
+    "echo $(ls # note\n)\ngit push origin main",
+    "n=$(\n  # note\n  git push origin main\n)",
+    "echo $(true # note\n) && git reset --hard",
+    # a comment sign at the start of a command in a bracket still starts a comment
+    "(echo a # note\n)\ngit push origin master",
+    # the word case after a command word is text, so a real push after it is read
+    "n=$(grep -c case a.txt)\ngit push origin main",
+    "n=$(grep -c case a.txt) && git reset --hard",
+    # a bracket within a sentence holds text, so its hash sign hides nothing
+    "echo item (#1) && git push origin main",
+])
+def test_the_narrower_comment_rule_still_reads_a_hidden_push(command, on_feature):
+    result = run_hook(command, project_dir=on_feature)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+# The review pass at a40c0e1 (#295, R1 and R3): a comment inside backticks ends at
+# the closing backtick, and a case pattern after a condition or loop word is a
+# real case pattern. In each, a guarded command loses its arguments if the
+# narrowed rules read the text the wrong way round.
+@pytest.mark.parametrize("command", [
+    "a=`true # x`; git reset `echo HEAD; true` --hard",
+    "a=`true # x`; git push origin `echo feature; true` main",
+    "git reset $(if case x in x) true;; esac; then echo HEAD; fi) --hard",
+    "git reset $(while case x in x) false;; esac; do :; done; echo HEAD) --hard",
+    "git reset $(until case x in x) true;; esac; do :; done; echo HEAD) --hard",
+    # an escaped backtick inside backticks does not close them, so it does not end the comment
+    "git reset `true # \\` ; echo HEAD` --hard",
+    "git push origin `true # \\` ; echo feature` main",
+], ids=["r1-reset", "r1-push", "r3-if", "r3-while", "r3-until", "r1-escaped-reset", "r1-escaped-push"])
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+def test_a_comment_in_backticks_and_a_case_after_a_condition_word_hide_nothing(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+# The last re-check (#295, N1 to N3): the new cut of a command at its separators
+# lost what the cut of `main` caught, in three classes. The hook now reads the
+# old cut beside the new one. Each refuse case passed through the hook of
+# eca8c2b before this change.
+OLD_CUT_REFUSED = [
+    # a remark in brackets, with a semicolon in it, in a comment inside a substitution
+    ("n1a", "Bash", 'git reset $(true # (a; b)\necho HEAD) --hard'),
+    ("n1b", "Bash", 'git push origin $(true # (a; b)\necho feature) main'),
+    ("n1c", "Bash", 'git reset $(echo HEAD # (a; b)\n) --hard'),
+    ("n1d", "PowerShell", 'git reset $(echo HEAD # (a; b)\n) --hard'),
+    ("n1e", "Bash", 'git clean $(true # (a; b)\necho .) -fd'),
+    # apostrophes in a comment inside backticks, with an escaped one later
+    ("n2a", "Bash", "a=`true # it's; don't`; echo it\\'s; git reset `echo HEAD; true` --hard"),
+    # a number sign after a blank inside an expansion in braces
+    ("n3a", "Bash", 'git reset $(echo ${x/ #/(a;b)}; echo HEAD) --hard'),
+    # input duplication in the second text: the shell refuses this command
+    ("dup-bash", "Bash", "x <& git reset --hard"),
+    ("dup-ps", "PowerShell", "x <& git reset --hard"),
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("case", OLD_CUT_REFUSED, ids=[c[0] for c in OLD_CUT_REFUSED])
+def test_what_the_old_cut_refuses_stays_refused(case, folder, request):
+    _, tool, command = case
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("command", [
+    "git reset $(true # (a b)\necho HEAD) --hard",
+    "git reset $(true # a; b\necho HEAD) --hard",
+    "x=$(true # (a; b)\necho HEAD)\ngit reset --hard",
+    "x=$(ls # (a; b)\n); git reset --hard $x",
+    "a=`true # it's; don't`; git reset `echo HEAD; true` --hard",
+    "x=$(echo ${x/ #/(a;b)})\ngit reset --hard",
+])
+def test_the_controls_of_the_old_cut_stay_refused(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("command", [
+    "x=$(if grep -q case f; then echo a; fi)\ngit status",
+    'echo "if case (done)"; git checkout feature/x',
+    "n=$(while read l; do echo $l; done < f)\ngit add .",
+    "n=`ls # it \\\n`\ngit checkout feature/x",
+])
+def test_harmless_scripts_beside_the_old_cut_still_pass(command, folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The repair of S1 (#295, the re-check at 152f9cd): a switch to `main` that only an
+# old piece shows must be known before a later push, and a push that only an old
+# piece shows must be judged after an earlier switch. So the pieces that only the
+# old cut gives are read before the pieces of the new cut, and once more after
+# them. Each S1 case passed through the hook of 152f9cd on a feature branch.
+S1_SWITCH_THEN_PUSH = [
+    ("s1-checkout-newline", "Bash", "git checkout $(true # (a; b)\n) main\ngit push"),
+    ("s1-switch-newline", "Bash", "git switch $(true # (a; b)\n) main\ngit push"),
+    ("s1-checkout-semicolon", "Bash", "git checkout $(true # (a; b)\n) main; git push"),
+    ("s1-push-origin", "Bash", "git checkout $(true # (a; b)\n) main\ngit push origin"),
+    ("s1-powershell", "PowerShell", "git checkout $(true # (a; b)\n) main\ngit push"),
+    ("s1-braces", "Bash", "git checkout $(echo ${x/ #/(a;b)}; echo -q) main; git push"),
+    ("s1-backticks", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git checkout `echo -q; true` main; git push"),
+]
+
+# The mirror: a plain switch, then a push that only an old piece shows. Reading the
+# old pieces only first lets rows with backticks pass on a feature branch.
+S1_MIRROR = [
+    ("mirror-c-option", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git checkout main; git -c user.name=`echo q; true` push"),
+    ("mirror-C-option", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git switch main; git -C `echo .; true` push"),
+    ("mirror-c-other", "Bash",
+     "a=`true # it's; don't`; echo it\\'s; git checkout main; git -c x=`echo q; true` push"),
+    ("mirror-comment", "Bash", "git checkout main; git -c x=$(true # (a; b)\n) push"),
+    ("mirror-comment-ps", "PowerShell", "git checkout main; git -c x=$(true # (a; b)\n) push"),
+    ("mirror-braces", "Bash", "git checkout main; git -c x=$(echo ${x/ #/(a;b)}; echo q) push"),
+]
+
+
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+@pytest.mark.parametrize("case", S1_SWITCH_THEN_PUSH + S1_MIRROR,
+                         ids=[c[0] for c in S1_SWITCH_THEN_PUSH + S1_MIRROR])
+def test_a_switch_and_a_push_that_only_an_old_piece_shows_are_refused(case, folder, request):
+    _, tool, command = case
+    project = request.getfixturevalue(folder)
+    result = run_hook(command, project_dir=project, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
+@pytest.mark.parametrize("command", [
+    # a push, then a plain switch to main: the push was judged before the switch
+    "git push\ngit checkout main",
+    # a switch to another branch in the odd syntax, then a push
+    "git checkout $(true # (a; b)\n) feature/x\ngit push",
+])
+def test_a_push_before_a_plain_switch_and_a_switch_elsewhere_still_pass(command, on_feature):
+    result = run_hook(command, project_dir=on_feature)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# One of the five known differences from `main`, named as limits in the documents:
+# the old pieces are read first, so a push followed by a switch to `main` in that
+# syntax is refused where `main` passes it on a feature branch.
+@pytest.mark.parametrize("folder", ["on_feature", "on_main"])
+def test_a_push_then_a_switch_to_main_in_an_old_piece_is_refused(folder, request):
+    project = request.getfixturevalue(folder)
+    result = run_hook("git push\ngit checkout $(true # (a; b)\n) main", project_dir=project)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"BLOCKED" in result.stderr
+
+
 def test_branch_name_in_another_segment_does_not_block(on_feature):
     result = run_hook("git push origin my-feature && echo main", project_dir=on_feature)
     assert result.returncode == 0, result.stderr.decode()
@@ -1887,3 +2097,624 @@ def test_timing_against_the_old_hook(name, timing_hook, on_feature, capsys):
         print(f"\n[git-guardrails time] {name} ({len(TIMED[name]):,} characters): "
               f"new {_row('', new)[2:]}; old at {commit} {_row('', old)[2:]}")
     assert sorted(new)[len(new) // 2] <= sorted(old)[len(old) // 2]
+
+
+# --- #295: odd shell syntax next to a guarded verb ----------------------------
+# The inputs of the check for #295, copied by a program and never typed: name,
+# tool, command, and what the hook of f5ad685 did with it. Each command is run
+# under both tools, since the hook reads every command the Bash way and the
+# PowerShell way.
+ODD_REFUSE = [
+    ('F3 cited', 'Bash', '$(echo git `#(`) reset --hard', 'passes today'),
+    ('F4 cited', 'Bash', '$(case x in x) echo git;; esac) reset --hard', 'passes today'),
+    ('F4 cited nl', 'Bash', '$(echo git # (\n) reset --hard', 'passes today'),
+    ('F6 cited a', 'Bash', 'git<<<x reset --hard', 'passes today'),
+    ('F6 cited b', 'Bash', 'git<&0 reset --hard', 'passes today'),
+    ('F6 cited c', 'Bash', 'git <&0 reset --hard', 'passes today'),
+    ('F6 cited d', 'Bash', 'git <<< x reset --hard', 'passes today'),
+    ('F7 cited a', 'Bash', '{"git",} reset --hard', 'passes today'),
+    ('F7 cited b', 'Bash', '{g\\it,} reset --hard', 'passes today'),
+    ('opt cited', 'Bash', 'git --icase-pathspecs reset --hard', 'passes today'),
+    ('verb subst', 'Bash', 'git $(echo reset) --hard', 'passes today'),
+    ('PS 1', 'PowerShell', "& $(if ($true) { 'git' }) reset --hard", 'refused today'),
+    ('PS 2', 'PowerShell', "& ('g'+'it') reset --hard", 'refused today'),
+    ('PS 3', 'PowerShell', "& @('git')[0] reset --hard", 'refused today'),
+    ('PS 4', 'PowerShell', '& (gcm git) reset --hard', 'refused today'),
+    ('PS 5', 'PowerShell', '& { git reset --hard }', 'refused today'),
+    ('PS 6', 'PowerShell', "& ([string]::Join('', 'g', 'it')) reset --hard", 'refused today'),
+    ('PS 7', 'PowerShell', 'git $("reset") --hard', 'refused today'),
+    ('PS 8', 'PowerShell', "git ('re' + 'set') --hard", 'passes today'),
+    ('PS 9', 'PowerShell', "git @('reset','--hard')", 'passes today'),
+    ('PS 10', 'PowerShell', 'git ("reset") --hard', 'refused today'),
+    ('F3 new 1', 'Bash', '$(echo git `#"`) reset --hard', 'passes today'),
+    ('F3 new 2', 'Bash', '$(echo git ${x#(}) reset --hard', 'passes today'),
+    ('F3 new 3', 'Bash', "$(echo git $'\\'') reset --hard", 'refused today'),
+    ('F3 new 4', 'Bash', '`echo git \\`#(\\`` reset --hard', 'refused today'),
+    ('F3 new 5', 'Bash', '$(echo git `#(`) -C /tmp/x reset --hard', 'passes today'),
+    ('F3 new 6', 'Bash', '$(echo git `#(`) -C "/tmp/a b" reset --hard', 'passes today'),
+    ('F3 new 7', 'Bash', '$(echo git `#(`) push origin main', 'passes today'),
+    ('F3 new 8', 'Bash', '$(echo git `#(`) > /dev/null reset --hard', 'passes today'),
+    ('F4 new 1', 'Bash', '$(if true; then echo git; fi) reset --hard', 'refused today'),
+    ('F4 new 2', 'Bash', '$(case x in (x) echo git;; esac) clean -fd', 'refused today'),
+    ('F4 new 3', 'Bash', '$(for i in git; do echo $i; done) reset --hard', 'refused today'),
+    ('F4 new 4', 'Bash', '$(echo git # )\n) reset --hard', 'passes today'),
+    ('F4 new 5', 'Bash', '$({ echo git; }) reset --hard', 'refused today'),
+    ('F4 new 6', 'Bash', '$(case x in x) echo git;; esac) -c a.b=c reset --hard', 'passes today'),
+    ('F4 new 7', 'Bash', '"$(case x in x) echo git;; esac)" reset --hard', 'refused today'),
+    ('F4 new 8', 'Bash', '$(case x in x) echo git;; esac) checkout .', 'passes today'),
+    ('F6 new 1', 'Bash', 'git<<<"a b" reset --hard', 'passes today'),
+    ('F6 new 2', 'Bash', 'git <<< "a b" reset --hard', 'passes today'),
+    ('F6 new 3', 'Bash', 'git < "a b" reset --hard', 'passes today'),
+    ('F6 new 4', 'Bash', 'git > "a b" reset --hard', 'passes today'),
+    ('F6 new 5', 'Bash', 'git <> f reset --hard', 'passes today'),
+    ('F6 new 6', 'Bash', 'git<>f reset --hard', 'passes today'),
+    ('F6 new 7', 'Bash', 'git 0<&- reset --hard', 'passes today'),
+    ('F6 new 8', 'Bash', 'git < <(echo a b) reset --hard', 'refused today'),
+    ('F6 new 9', 'Bash', 'git {fd}>/dev/null reset --hard', 'passes today'),
+    ('F6 new 10', 'Bash', '<<<x git reset --hard', 'refused today'),
+    ('F6 new 11', 'Bash', 'git &>> f reset --hard', 'refused today'),
+    ('F6 new 12', 'Bash', "git < $'a b' reset --hard", 'refused today'),
+    ('F6 new 13', 'Bash', 'git < a\\ b reset --hard', 'passes today'),
+    ('F6 new 14', 'Bash', 'git reset <<< x --hard', 'refused today'),
+    ('F6 new 15', 'Bash', 'git reset < "a b" --hard', 'refused today'),
+    ('F7 new 1', 'Bash', "{'git','reset','--hard'}", 'passes today'),
+    ('F7 new 2', 'Bash', '{"git",reset,--hard}', 'passes today'),
+    ('F7 new 3', 'Bash', '{g"i"t,} -C /tmp reset --hard', 'passes today'),
+    ('F7 new 4', 'Bash', 'g{"it",} reset --hard', 'passes today'),
+    ('F7 new 5', 'Bash', '{{"git",},} reset --hard', 'passes today'),
+    ('F7 new 6', 'Bash', "{$'git',} reset --hard", 'refused today'),
+    ('F7 new 7', 'Bash', 'git {"reset",--hard}', 'passes today'),
+    ('F7 new 8', 'Bash', 'git reset {"--hard",}', 'refused today'),
+    ('F7 new 9', 'Bash', '{"git",} "reset" --hard', 'passes today'),
+    ('F7 new 10', 'Bash', '/usr/bin/{"git",} reset --hard', 'passes today'),
+    ('verb new 1', 'Bash', 'git `echo reset` --hard', 'passes today'),
+    ('verb new 2', 'Bash', "git $'reset' --hard", 'refused today'),
+    ('verb new 3', 'Bash', "git $'\\x72eset' --hard", 'passes today'),
+    ('verb new 4', 'Bash', 'git $V --hard', 'passes today'),
+    ('verb new 5', 'Bash', 'git ${V:-reset} --hard', 'passes today'),
+    ('verb new 6', 'Bash', 'git rese{t,} --hard', 'refused today'),
+    ('verb new 7', 'Bash', 'git $(printf re)set --hard', 'passes today'),
+    ('opt new 1', 'Bash', 'git --no-advice reset --hard', 'passes today'),
+    ('opt new 2', 'Bash', 'git --glob-pathspecs reset --hard', 'passes today'),
+    ('opt new 3', 'Bash', 'git --config-env=a.b=C reset --hard', 'passes today'),
+    ('opt new 4', 'Bash', 'git --attr-source HEAD reset --hard', 'passes today'),
+    ('opt new 5', 'Bash', 'git --config-env a.b=C reset --hard', 'passes today'),
+    ('verb new 8', 'Bash', 'git -C $D $V --hard', 'passes today'),
+    ('verb new 9', 'Bash', 'git -C $(pwd) $(echo reset) --hard', 'passes today'),
+]
+
+ODD_HARMLESS = [
+    ('ok 1', 'Bash', 'git push -u origin feature/x > out.txt 2>&1', 'passes today'),
+    ('ok 2', 'Bash', "git log --format='%h (%an) %s' -5", 'passes today'),
+    ('ok 3', 'Bash', 'for f in a b; do echo $f; done; git status', 'passes today'),
+    ('ok 4', 'Bash', 'git reset --soft HEAD~1', 'passes today'),
+    ('ok 5', 'Bash', 'git checkout -b feature/y $(git merge-base a b)', 'passes today'),
+    ('ok 6', 'Bash', "gh pr list --json number --jq '.[] | select(.x) | .number'", 'passes today'),
+    ('ok 7', 'Bash', 'git restore --staged .', 'passes today'),
+    ('ok 8', 'Bash', 'echo "(clean) build" > log.txt', 'passes today'),
+    ('ok 9', 'PowerShell', '$b = git branch --show-current; if ($b) { git push -u origin $b }', 'passes today'),
+    ('ok 10', 'Bash', "git branch --format='%(refname:short)'", 'passes today'),
+    ('ok 11', 'Bash', 'git -C "$(pwd)" status', 'passes today'),
+    ('ok 13', 'Bash', 'for r in a b; do git -C C:/x/$r grep -n lanes origin/main; done', 'passes today'),
+    ('ok 14', 'Bash', 'git -C "$R" log -1 --format=%h main', 'passes today'),
+    ('ok 15', 'Bash', 'git -C $(git rev-parse --show-toplevel) log main', 'passes today'),
+    ('ok 16', 'PowerShell', 'git -C (Get-Location).Path log -3 main', 'passes today'),
+    ('ok 12', 'Bash', 'git $(echo log) -3', 'passes today'),
+]
+
+
+def test_the_odd_syntax_inputs_are_all_here():
+    assert (len(ODD_REFUSE), len(ODD_HARMLESS)) == (76, 16)
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [row[2] for row in ODD_REFUSE], ids=[row[0] for row in ODD_REFUSE])
+def test_odd_syntax_next_to_a_guarded_verb_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"could not read the command" not in result.stderr
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [row[2] for row in ODD_HARMLESS], ids=[row[0] for row in ODD_HARMLESS])
+def test_odd_syntax_in_a_harmless_command_passes(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# More of each class, beyond the inputs above.
+ODD_MORE = [
+    "$(echo git `#)`) clean -fd",
+    "$(case y in y) echo git;; esac) restore .",
+    "git<<<'a b' clean -f",
+    "git 2<&- checkout .",
+    "{\"git\",} clean -f",
+    "git `printf reset` --hard",
+    "git --no-such-option reset --hard",
+    "git --no-such-option=x clean -f",
+    "$(echo git) <a reset> b --hard",
+    "\"$g\" <a reset> b --hard",
+    "git <a reset> b --hard",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ODD_MORE)
+def test_more_odd_syntax_of_each_class_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# Prose with a placeholder in angle brackets, in a text that a here-document
+# writes: the shell reads the brackets as redirections, which are no words.
+PLACEHOLDER_PROSE = [
+    "cat > n.md <<'E'\nWork in the <main checkout> on main\nE\ngit push -u origin",
+    "cat > n.md <<'E'\nThe <main checkout> stays on main\nE\ngit add n.md && git push -u origin",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", PLACEHOLDER_PROSE)
+def test_a_placeholder_in_prose_passes(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The same, with main checked out: a guarded verb in the prose is no bare push.
+PLACEHOLDER_PROSE_ON_MAIN = [
+    "cat > n.md <<'E'\nIn the <main checkout>: push nothing, reset nothing.\nE",
+    "cat > n.md <<'E'\nAsk before a <force push> to a branch.\nE",
+    "cat > n.md <<'E'\nThe <main checkout> push stays manual\nE",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", PLACEHOLDER_PROSE_ON_MAIN)
+def test_a_placeholder_in_prose_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The further inputs of the second check for #295 (the planner's count at
+# 9963834): the reader of that head refused each, and a narrower one has to too.
+ODD_REFUSE_2 = [
+    "$G $(echo push) origin main",
+    "$G `echo push` origin main",
+    "$(which git) checkout .",
+    "`which git` checkout .",
+    "( $G checkout . )",
+    "( $G checkout \")\" . )",
+    "$G checkout \";\" .",
+    "echo '`'; $G checkout .",
+    "echo '`'; `which git` checkout .",
+    "$(printf git) -C $P checkout .",
+    "$G -C $P checkout .",
+    "$G $(:)checkout .",
+    "(exec $G checkout .)",
+    "$(echo $G) checkout .",
+    "( `which git` checkout . )",
+    "echo \")\"; ( $G checkout . )",
+    "f() { $G checkout . ; }",
+    "$G -c $X=1 checkout .",
+    "(command $G checkout .)",
+    "(g=git; $g checkout .)",
+    "$G $(echo reset) --hard",
+    "$G \"$(echo reset)\" --hard",
+    "$(echo git) $(echo reset) --hard",
+    "\"$(which git)\" checkout -- .",
+    "$G checkout $(echo .)",
+    "( $G checkout $(echo .) )",
+    "$G checkout -- `echo .`",
+    "bash -c \"$G checkout .\"",
+    "bash -c \"(cd x; $G checkout .)\"",
+    "$G checkout -q ';' .",
+    "$G -C \"$P\" checkout .",
+    "$G -C \"$(pwd)\" checkout .",
+    "`which git` -C $P push origin main",
+    "(cd x && $G push origin main)",
+]
+
+
+def test_the_second_odd_syntax_inputs_are_all_here():
+    assert len(ODD_REFUSE_2) == 34
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ODD_REFUSE_2)
+def test_odd_syntax_of_the_second_check_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"could not read the command" not in result.stderr
+
+
+# A push with -C and the folder in a variable, as role sessions push their
+# state: the -C folder decides, not the project folder, which is on main here.
+DASH_C_VARIABLE_PUSHES = [
+    'git -C "$P" push -q',
+    'git -C $P push -q',
+    'git -C "$P/st" push -q; echo "exit $?"',
+    'git -C "$p\\st" push -q',
+    'git -C $env:USERPROFILE\\x push -q',
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DASH_C_VARIABLE_PUSHES)
+def test_a_push_with_dash_C_in_a_variable_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# Prose with a full stop right after a closing backtick, before a guarded verb.
+DOT_AFTER_BACKTICK_PROSE_ON_MAIN = [
+    "cat > n.md <<'E'\nIt's `x`. Push it to `main`.\nE",
+    "cat > n.md <<'E'\nIt's `make`. Push to `main`, never.\nE",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_BACKTICK_PROSE_ON_MAIN)
+def test_a_full_stop_after_a_backtick_in_prose_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The same full stop where the substitution is no plain text, or where the
+# word before it could be git: still refused.
+DOT_AFTER_SUBSTITUTION_REFUSED = [
+    "$(echo git -C /tmp/ `#(`). reset --hard",
+    "`echo git -C /tmp/`. reset --hard",
+    "$G `true`. reset --hard",
+    "$G -C `echo /tmp/`. reset --hard",
+    "$G -C $(echo /tmp/). checkout .",
+    "$(cat f). reset --hard",
+    "`cat f`. checkout .",
+    "$(echo gi; echo t). reset --hard",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_SUBSTITUTION_REFUSED)
+def test_a_full_stop_after_a_substitution_that_could_be_git_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# A push of a folder on a feature branch, with -C, inside a plain block in
+# curly brackets, while the project folder is on main: {W} is that folder,
+# written out in full or relative to the project folder.
+BLOCK_PUSHES = [
+    ("PowerShell", "git add x; if ($?) {{ git -C {W} push -q }}"),
+    ("PowerShell", "git add x; if ($?) {{ git -C {W} push -q; git -C {W} log --oneline -1 }}"),
+    ("PowerShell", 'if ($?) {{ git -C "{W}" push -q }}'),
+    ("PowerShell", "git -C {W} commit -q -m x; if ($?) {{ git -C {W} push }}"),
+    ("Bash", "{{ git -C {W} push -q; }}"),
+]
+
+
+@pytest.mark.parametrize("relative", [False, True], ids=["full", "relative"])
+@pytest.mark.parametrize("tool,command", BLOCK_PUSHES)
+def test_a_push_with_dash_C_in_a_curly_block_passes_with_main_checked_out(tool, command, relative, on_main, worktree_on_feature):
+    where = f"../{worktree_on_feature.name}" if relative else worktree_on_feature.as_posix()
+    result = run_hook(command.format(W=where), project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# Beside it, refused: a block whose command could be git, a bare push from a
+# block in a project folder on main, a push that names main, and curly
+# brackets that touch a word or follow a dollar sign.
+BLOCK_REFUSED = [
+    ("Bash", "{{ $G checkout . ; }}", "feature"),
+    ("PowerShell", "if ($?) {{ & $G checkout . }}", "feature"),
+    ("PowerShell", "if ($?) {{ git checkout . }}", "feature"),
+    ("Bash", "{{ git push -q; }}", "main"),
+    ("PowerShell", "if ($?) {{ git -C {W} push origin main }}", "main"),
+    ("Bash", "${{G}} checkout .", "feature"),
+    ("Bash", "$G {{checkout,.}}", "feature"),
+]
+
+
+@pytest.mark.parametrize("tool,command,project", BLOCK_REFUSED)
+def test_a_curly_block_that_could_hide_git_blocks(tool, command, project, on_main, on_feature, worktree_on_feature):
+    folder = on_main if project == "main" else on_feature
+    result = run_hook(command.format(W=worktree_on_feature.as_posix()), project_dir=folder, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# A full stop right after a backtick that quotes a git command, in prose.
+DOT_AFTER_GIT_IN_BACKTICKS_PROSE_ON_MAIN = [
+    "cat > n.md <<'E'\nIt's `git fetch`. Push it to `main`.\nE",
+    "cat > n.md <<'E'\nIt's `git status`. Push to `main`, never.\nE",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_GIT_IN_BACKTICKS_PROSE_ON_MAIN)
+def test_a_full_stop_after_a_quoted_git_command_in_prose_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+# The same full stop, where the substitution prints git and its options.
+DOT_AFTER_GIT_SUBSTITUTION_REFUSED = [
+    "`echo git -C /tmp/`. --no-pager reset --hard",
+    "$(echo git -C /tmp/). checkout .",
+    "$(echo git --namespace=x). clean -fd",
+    "`printf 'git -C /tmp/'`. restore .",
+    # a full stop that is a word of its own: the value of the option printed
+    "$(echo git -C) . reset --hard",
+    "$(echo git -C) . checkout .",
+    "$(echo git --work-tree) . clean -fd",
+    "$(echo git -C) .. reset --hard",
+    "$(printf 'git -C') . restore .",
+    "`echo git -C` . reset --hard",
+]
+
+
+# A word that ends in git, then a long guarded flag: the flag is no option of
+# git's own, so it stays.
+GIT_SUFFIX_THEN_GUARDED_FLAG = [
+    "git clean -d -e .git --force -q",
+    "git reset :/git --hard -q",
+    "git restore --staged -s :/git --worktree .",
+    "git clean -d -e git --force -q",
+    "git reset /usr/bin/git --hard -q",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", GIT_SUFFIX_THEN_GUARDED_FLAG)
+def test_a_guarded_flag_after_a_word_ending_in_git_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# A lone curly bracket that is no block: an argument, or an option's value.
+CURLY_AS_A_WORD_REFUSED = [
+    "( $(echo git) 2>/dev/null clean -e } -fdx )",
+    "{ $(echo git) 2>/dev/null clean -e } -fdx; }",
+    "( $(echo git) 2>/dev/null push -o } origin main )",
+    "( $(echo git) 2>/dev/null reset -q } --hard )",
+    "$G -C { reset --hard",
+    "$G -C { checkout .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", CURLY_AS_A_WORD_REFUSED)
+def test_a_curly_bracket_that_is_a_word_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# git's own global flags of two dashes, after a word before git.
+PREFIXED_GLOBAL_FLAGS_REFUSED = [
+    "env X=1 git --no-advice reset --hard",
+    "X=1 git --glob-pathspecs checkout .",
+    "command git --noglob-pathspecs clean -fd",
+    "nice git --icase-pathspecs restore .",
+    "time git --no-lazy-fetch reset --hard",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", PREFIXED_GLOBAL_FLAGS_REFUSED)
+def test_a_global_flag_after_a_prefix_word_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ["git branch -d old-git --force other", "git branch -d git --force other"])
+def test_a_force_flag_after_a_branch_ending_in_git_is_checked(command, tool, repo_with_branch):
+    result = run_hook(command, project_dir=repo_with_branch, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", DOT_AFTER_GIT_SUBSTITUTION_REFUSED)
+def test_a_full_stop_after_a_substitution_that_prints_git_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# An escaped redirection sign before `&` or `|`: the sign is a plain word and
+# the `&` or `|` still ends the command.
+ESCAPED_SIGN_BEFORE_SEPARATOR_REFUSED = [
+    "echo \\<& git reset --hard",
+    ": \\<& git checkout .",
+    "x \\<& git clean -fdx",
+    "echo \\>& git reset --hard",
+    "echo \\>| git reset --hard",
+    "echo \\<&git restore .",
+    "echo x\\\\\\<& git reset --hard",
+]
+
+
+# Two backslashes before the sign: the first escapes the second, and the pair
+# is a real redirection, so it is reduced as before.
+ESCAPED_BACKSLASH_BEFORE_PAIR_REFUSED = [
+    "git -c a.b=x\\\\>&2 push --force origin main",
+    "git -c a.b=x\\\\&>f reset --hard",
+    "git -c a.b=x\\\\>|f reset --hard",
+    "git --git-dir=x\\\\<&0 reset --hard",
+    "git -c a.b=x\\\\\\\\>&2 clean -fdx",
+    # A backslash is no escape in PowerShell: the pair is read reduced too.
+    "git -c a.b=x\\>&1 push --force origin main",
+    "git -c a.b=x\\>&1 reset --hard",
+    "git --git-dir=x\\>&1 checkout .",
+]
+
+
+# The code review of PR #529 at 567c94c: inputs of the ticket's classes that
+# passed. Quoted or escaped text is text, never a mark (F1 to F4).
+REVIEW_QUOTED_TEXT_REFUSED = [
+    'git <<< "a\\" b" reset --hard',
+    '{"git",} -C "/tmp/a\\" b" reset --hard',
+    'git <<< "a\\"b c" reset --hard',
+    "git <<< 'a'\\''b c' reset --hard",
+    "eval \"git <<< 'a b' reset --hard\"",
+    'git <<< "x <" reset --hard',
+    'git -c "a.b=<" $V --hard',
+    '{"git",} clean -e "<" -fdx',
+    '$G <<< ">" reset --hard',
+    '$(case x in x) echo git;; esac) -c "a.b=<" reset --hard',
+    '{"git",} clean -e \\; -fdx',
+    '( {"git",} clean -e \\) -fdx )',
+    "git <<< a\\;b reset --hard",
+    "git <<< a\\(b reset --hard",
+    "$G </dev/null clean -e \\; -fdx",
+    "( $G </dev/null clean -e \\) -fdx )",
+    '{"git",clean,-e,\\;,-fdx}',
+    'git -C "" $V --hard',
+    '{"git",} -C "" reset --hard',
+    '{"git",} <<< "" reset --hard',
+    '$G -C "" reset --hard',
+    '$G <<< "" reset --hard',
+]
+
+# F5, F6, F7, F10, F11, F12: values, full stops, names and separators.
+REVIEW_OTHER_REFUSED = [
+    "git --git-dir=$(git rev-parse --git-dir) $V --hard",
+    "git -C `git rev-parse --show-toplevel` $V --hard",
+    "$(echo git -C /tmp/). <<< x reset --hard",
+    "$(cat f). </dev/null reset --hard",
+    "/usr/bin/gi? <<< x reset --hard",
+    "bash -c 'git <<< x reset --hard'",
+    "bash -c '$G <<< x reset --hard'",
+    'exec -c git <<< "a b" reset --hard',
+    "git reset $(case x in x) echo HEAD;; esac) --hard",
+    "git clean ${x:+;} -fdx",
+    "git reset $(echo HEAD # )\n) --hard",
+    "( $G </dev/null clean < $(echo x) -fdx )",
+    # the builder's security review of the answer round: a value whose bracket
+    # never closes stays one word, and the look-back passes a redirection
+    "git -c a.b={ $V --hard",
+    "git -c a.b=${X:-{} $V --hard",
+    "git --git-dir=x{ $V --hard",
+    "$(echo git -c) 2>/dev/null a.b=c reset --hard",
+    "$(echo git -C) 2>/dev/null . checkout .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", REVIEW_QUOTED_TEXT_REFUSED + REVIEW_OTHER_REFUSED)
+def test_a_review_input_of_pr_529_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# F8: an odd reading keeps its folder option, so a push that names no branch
+# is judged by that folder's branch.
+@pytest.mark.parametrize("tool", TOOLS)
+def test_an_odd_push_is_judged_by_its_dash_C_folder(tool, on_feature, on_main):
+    result = run_hook(f"git <<<x -C {on_main.as_posix()} push", project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# F9: an odd reading of a forced delete keeps what the merged-PR check reads.
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ['git <<< x branch -D done "#wip"', "git <<< x branch -D $b"])
+def test_an_odd_force_delete_keeps_its_names(command, tool, on_feature, gh):
+    for name in ("done", "#wip", "b"):
+        git(on_feature, "branch", name)
+    set_pr(gh, "done", tip(on_feature, "done"))
+    set_pr(gh, "b", tip(on_feature, "b"))
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# F13: PowerShell's own escape character before a redirection sign.
+def test_a_powershell_escape_before_a_pair_blocks(on_feature):
+    result = run_hook("echo `<& git reset --hard", project_dir=on_feature, tool="PowerShell")
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# The planner's third count: a git call that ends a bracket after a separator
+# inside it, with the project folder on main.
+COUNT3_HARMLESS_ON_MAIN = [
+    "(cd a && git status)",
+    "x=$(cat a | git mktree)",
+    "x=$(cat a; git status)",
+    "x=`cat a | git mktree`",
+    "(git status)",
+    "x=$(git status)",
+    "(cd a && git status -s)",
+    "(cd a && git status; ls)",
+    "x=$(cat a | git mktree )",
+]
+COUNT3_REFUSED_ON_MAIN = [
+    "(cd a && git push)",
+    "x=$(cat a | git push)",
+    "(cd a && git $V)",
+]
+COUNT3_REFUSED = [
+    "(cd a && git checkout .)",
+    "(cd a && $G checkout .)",
+    "git $(true; echo checkout) .",
+    "git $(true && echo push) origin main",
+    "$(true; echo git) checkout .",
+    "(cd a; git $(echo checkout) .)",
+    "git `true; echo checkout` .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", COUNT3_HARMLESS_ON_MAIN)
+def test_a_git_call_that_ends_a_bracket_passes_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", COUNT3_REFUSED_ON_MAIN)
+def test_a_guarded_call_that_ends_a_bracket_blocks_with_main_checked_out(command, tool, on_main):
+    result = run_hook(command, project_dir=on_main, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", COUNT3_REFUSED)
+def test_a_guarded_call_inside_a_bracket_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", [
+    "git --shallow-file x $(printf re)set --hard",
+    "git --shallow-file x `printf re`set --hard",
+])
+def test_a_shallow_file_value_does_not_hide_an_odd_verb(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ESCAPED_BACKSLASH_BEFORE_PAIR_REFUSED)
+def test_an_escaped_backslash_before_a_pair_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", ESCAPED_SIGN_BEFORE_SEPARATOR_REFUSED)
+def test_an_escaped_sign_before_a_separator_blocks(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()
+
+
+# Two more two-dash global options of git's own.
+MORE_GLOBAL_OPTIONS_REFUSED = [
+    "git --shallow-file x reset --hard",
+    "git --shallow-file=x reset --hard",
+    "env X=1 git --no-literal-pathspecs reset --hard",
+    "env X=1 git --shallow-file x checkout .",
+]
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("command", MORE_GLOBAL_OPTIONS_REFUSED)
+def test_more_global_options_of_git_block(command, tool, on_feature):
+    result = run_hook(command, project_dir=on_feature, tool=tool)
+    assert result.returncode == 2, result.stderr.decode()

@@ -43,6 +43,8 @@
 #      text is read again, up to 3 passes, for `bash -c '...'`. A word the
 #      hook cannot read (`$`, a glob) right before a guarded verb or a dash
 #      word is tried as `git`. Every reading is judged; any one blocks.
+#   6. Odd syntax next to a guarded verb (a backtick, a bracket, `$`, a
+#      redirection) gives readings of its own, with that verb as git (#295).
 # When in doubt the hook blocks: text after a `#` still counts toward a
 # block, and never toward an exemption.
 #
@@ -76,7 +78,12 @@ PLAIN_PUSH='^[[:space:]]*git[[:space:]]+push([[:space:]]+(-u|--set-upstream))?([
 # A value for a global option: "quoted", 'quoted', or a bare word.
 VAL="(\"[^\"]*\"|'[^']*'|[^[:space:]]+)"
 # git's global options that can sit between `git` and the subcommand.
-GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks|--exec-path)"
+GLOBAL_OPT="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source|--shallow-file)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path)"
+# The same, with any other `--word` or `--word=value` (#295), so an option the
+# hook does not know never hides the subcommand. Used only right after the git
+# that starts a reading: a guarded flag after a later word that ends in git
+# is never taken for an option of git's own.
+GLOBAL_OPT_ANY="[[:space:]]+((-C|-c|--git-dir|--work-tree|--namespace|--exec-path|--super-prefix|--config-env|--attr-source|--shallow-file)([[:space:]]+|=)${VAL}|--no-pager|--paginate|-p|-P|--bare|--no-replace-objects|--literal-pathspecs|--no-literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--no-optional-locks|--no-advice|--no-lazy-fetch|--exec-path|--[[:alnum:]][[:alnum:]-]*(=${VAL})?)"
 
 # Zero or more arguments, then the one named: `<sub>( <arg>)* <wanted>`.
 ARGS='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
@@ -529,9 +536,9 @@ check_segment() {
 # Readings equal up to whitespace are printed once, and a reading with no
 # `git` word (which the gate in check_segment would pass over) is not printed.
 VIEWS_AWK='
-BEGIN { SQ = "\047"; DQ = "\042"; BS = "\\"; BT = "`"; US = "\037"
+BEGIN { SQ = "\047"; DQ = "\042"; BS = "\\"; BT = "`"; US = "\037"; ODD = "\004"
         VERBS = " push reset clean checkout restore branch switch "
-        VALOPT = " -C -c --git-dir --work-tree --namespace --exec-path --super-prefix --config-env --attr-source "
+        VALOPT = " -C -c --git-dir --work-tree --namespace --exec-path --super-prefix --config-env --attr-source --shallow-file "
         LDQ1 = "\342\200\234"; LDQ2 = "\342\200\235"; LDQ3 = "\342\200\236"
         LSQ1 = "\342\200\230"; LSQ2 = "\342\200\231"; LSQ3 = "\342\200\232"; LSQ4 = "\342\200\233" }
 function flush() { if (cur != "") { n++; W[n] = cur; F[n] = flag } cur = ""; flag = 0 }
@@ -695,7 +702,7 @@ function emit(note, text,    key) {
   seen[key] = 1
   print note US text
 }
-function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
+function readings(seg, v0, plain,    m, mode, s, pass, cnt, k, nx, r, t) {
   if (seg ~ /^[ \t]*$/) return
   split("", seen)
   seen[collapse(seg)] = 1
@@ -716,9 +723,304 @@ function readings(seg, v0,    m, mode, s, pass, cnt, k, nx, r) {
       s = r
     }
   }
+  # plain: read as the hook before #295 read it, with no odd-syntax readings
+  if (plain) return
+  odd(seg, 0); odd(seg, 1)
+  # a quoted text that an outer command reads again as a command, with its
+  # own quotes
+  t = unquote(seg, 0)
+  if (index(t, SQ) || index(t, DQ)) odd(t, 1)
 }
-function toplevel(s,    i, c, q, depth, bt, start, L2) {
-  nt = 0; q = ""; depth = 0; bt = 0; start = 1; L2 = length(s)
+# Odd syntax next to a guarded verb (#295): a backtick, a bracket of any kind,
+# a dollar sign or a redirection, which the readings above may not resolve.
+# Its readings carry the note ODD. With mask set, a quoted text with spaces is
+# one word. Three readings are added:
+#  1. a guarded verb whose word before it, options and their values skipped,
+#     is a mark or follows one, is read as git. A redirection with its target
+#     is one mark, but no word: the word before the verb is found past it, and
+#     a literal git found past one also counts, so prose that holds a
+#     placeholder in angle brackets is not read as git;
+#     A verb right after an opening bracket or backtick is a command name, a
+#     plain word right after a plain opening bracket is a command of its own,
+#     a curly bracket that stands alone where a command starts is a block,
+#     as a round one is,
+#     the search stops at a command separator, and the value of a global
+#     option that holds a variable and no bracket stays one word;
+#  2. the arguments of that verb are split at the marks. They end at a
+#     separator outside brackets, and at the bracket that closes the plain
+#     bracket the verb stands in; inside a substitution they go on;
+#  3. after a literal git, a word at the verb place that holds a mark is tried
+#     as each guarded verb.
+# The quotes and escapes of a segment taken away as the shell does, in one
+# scan. An escaped sign, and an empty quoted word, become a plain `_`; a
+# quoted `#` is no comment. With mask set, the blanks and signs of quoted
+# text are plain too, so a quoted text is one word.
+function unquote(s, mask,    i, c, d, q, w, out, L2, nx) {
+  out = ""; L2 = length(s); i = 1
+  while (i <= L2) {
+    c = substr(s, i, 1)
+    if (c == BS) {
+      d = substr(s, i + 1, 1); i += 2
+      out = out ((d == "" || index(" \t;&|()<>{}[]$`,#" SQ DQ BS, d)) ? "_" : d)
+      continue
+    }
+    if (c != SQ && c != DQ) { out = out c; i++; continue }
+    q = c; w = ""; i++
+    while (i <= L2 && (c = substr(s, i, 1)) != q) {
+      if (q == DQ && c == BS && index("$`" DQ BS, substr(s, i + 1, 1))) { w = w "_"; i += 2; continue }
+      if (c == "#") w = w BS "#"
+      else if (mask && index(" \t;&|()<>{}[]$`,", c)) w = w "_"
+      else w = w c
+      i++
+    }
+    i++; nx = substr(s, i, 1)
+    if (w == "" && (out == "" || out ~ /[ \t]$/) && (nx == "" || index(" \t;&|)", nx))) w = "_"
+    out = out w
+  }
+  return out
+}
+# The value of an option that takes one is one word when it holds a variable
+# and no bracket, so a -C folder in a variable is kept: the option becomes
+# -C and the value _. A -C with a written-out folder stays as it is. Only an
+# option right after git, or after another option or its value, is an option
+# of git.
+function optvals(s,    t, w, pre, n, P) {
+  t = ""
+  while (match(s, /[ \t](-C|-c|--git-dir|--work-tree|--namespace)[ \t]+(\$\{[A-Za-z_][A-Za-z0-9_]*\}|[^ \t`(){}<>\[\]])+/)) {
+    w = substr(s, RSTART, RLENGTH); pre = t substr(s, 1, RSTART - 1); s = substr(s, RSTART + RLENGTH)
+    n = split(pre, P, /[ \t]+/)
+    while (n > 0 && P[n] == "") n--
+    if (!(n && (norm(P[n]) == "git" || P[n] ~ /^-/ || (n > 1 && P[n - 1] ~ /^-/)))) { t = pre w; continue }
+    if (!(w ~ /^[ \t]-C[ \t]/ && !index(w, "$"))) w = " -C _"
+    t = pre w
+  }
+  return t s
+}
+function odd(seg, mask,    raw, o, c, s, cnt, k, j, w, v, rest, r, had, red, far, m, t, Q, pp, qq, dd, ok, cd, dl, P, bq, j0) {
+  if (seg !~ /[`(){}<>$\[\]]/) return
+  s = unquote(seg, mask)
+  gsub(/<<+/, "<", s)
+  raw = s
+  s = optvals(s)
+  # full stops that touch a closing bracket or backtick and end the word
+  # become \003, so they are told from a full stop that is a word of its own
+  t = ""
+  while (match(s, /[)`]\.+/)) {
+    r = substr(s, RSTART + RLENGTH, 1)
+    t = t substr(s, 1, RSTART) ((r == "" || r == " " || r == "\t") ? "\003" : substr(s, RSTART + 1, RLENGTH - 1))
+    s = substr(s, RSTART + RLENGTH)
+  }
+  s = t s
+  # marks: \010 opens a substitution, \005 a plain bracket, \006 closes
+  # either, \007 is a command separator, \002 a redirection, \001 the rest
+  cnt = split(s, Q, "`"); s = Q[1]
+  for (r = 2; r <= cnt; r++) s = s (r % 2 ? " \006 " : " \010 ") Q[r]
+  gsub(/\$\(/, " \010 ", s); gsub(/\(/, " \005 ", s); gsub(/\)/, " \006 ", s)
+  gsub(/[;&|]+/, " \007 ", s)
+  # a curly bracket that stands alone (\013, \014 for now) may open or close
+  # a block; one that touches a word or follows a dollar sign stays odd
+  s = " " s " "
+  while (match(s, /[ \t]\{[ \t]/)) s = substr(s, 1, RSTART) "\013" substr(s, RSTART + 2)
+  while (match(s, /[ \t]\}[ \t]/)) s = substr(s, 1, RSTART) "\014" substr(s, RSTART + 2)
+  # a redirection takes no mark as its target, so a substitution there keeps
+  # its opening mark
+  gsub(/[0-9]*[<>]&?[ \t]*[^ \t<>\001-\016]+/, " \002 ", s)
+  # \016 is a dollar sign: a mark, and kept on the word after it in the
+  # arguments, so a name built at run time is never read as a plain one
+  gsub(/\$/, " \016 ", s)
+  gsub(/[{}<>\[\]]/, " \001 ", s)
+  gsub(/,/, " ", s)
+  cnt = split(s, X, /[ \t]+/)
+  # A block only where a command starts: an opening one at the start, after
+  # a separator, after an opening bracket, or after the round bracket that
+  # closes a plain one (a condition); a closing one after a separator. In any
+  # other place it is a word of a command, and odd syntax.
+  for (k = 1; k <= cnt; k++) {
+    if (X[k] != "\013" && X[k] != "\014") continue
+    for (pp = k - 1; pp >= 1 && X[pp] == ""; pp--) ;
+    qq = (pp < 1) ? "" : X[pp]
+    if (X[k] == "\014") { X[k] = (qq == "\007") ? "\006" : "\001"; continue }
+    ok = (pp < 1 || qq == "\007" || qq == "\005" || qq == "\010")
+    if (qq == "\006") {
+      dd = 0
+      for (m = pp; m >= 1; m--) {
+        if (X[m] == "\006") dd++
+        else if (X[m] == "\005" || X[m] == "\010") { if (--dd == 0) break }
+      }
+      ok = (m >= 1 && X[m] == "\005")
+    }
+    X[k] = ok ? "\005" : "\001"
+  }
+  for (k = 1; k <= cnt; k++) {
+    v = tolower(X[k])
+    if (!index(VERBS, " " v " ") || v == "") continue
+    had = 0; red = 0; far = 0; cd = ""
+    for (j = k - 1; j >= 1; j--) {
+      w = X[j]
+      if (w == "") continue
+      if (w == "\002") { red = 1; continue }
+      # a verb right after an opening bracket or backtick is a command name
+      if ((w == "\005" || w == "\010") && !far) break
+      if (w == "\007") break
+      if (w == "\001" || w == "\005" || w == "\006" || w == "\010" || w == "\016") { had = 1; break }
+      # full stops that touch the end of a substitution of plain words: that
+      # word ends in a full stop, so it is no git and no verb; it is passed
+      # over as an option is. Plain means no mark and no comment sign inside.
+      # The readings above parse such a substitution as the shell does, and
+      # try it as git right before a guarded verb or a dash word.
+      if (w == "\003" && !red && j > 2 && X[j - 1] == "\006") {
+        for (m = j - 2; m >= 1 && X[m] !~ /^[\001\002\005\006\007\010\016]$/; m--)
+          if (index(X[m], "#")) break
+        if (m >= 1 && X[m] == "\010") { far = 1; j = m; continue }
+      }
+      far = 1
+      if (substr(w, 1, 1) == "-") continue
+      if (red && (norm(w) == "git" || w ~ /[*?]/)) { had = 1; break }
+      # the folder of a -C is kept, so a push is judged by its branch
+      if (j > 1 && index(VALOPT, " " X[j - 1] " ")) { if (X[j - 1] == "-C" && X[j] != "_") cd = " -C " X[j] cd; j--; continue }
+      for (r = j - 1; r >= 1 && (X[r] == "" || X[r] == "\002"); r--) ;
+      if ((r >= 1 && (X[r] == "\001" || X[r] == "\006" || X[r] == "\010" || X[r] == "\016")) || (red && (norm(w) == "git" || w ~ /[*?]/))) had = 1
+      break
+    }
+    if (!had) continue
+    # the arguments end at a separator outside brackets, and at the bracket
+    # that closes a plain bracket the verb stands in; the words of a
+    # substitution belong to the outer command too
+    rest = ""
+    c = ""; for (r = 1; r < k; r++) { if (X[r] == "\005") c = "p" c; else if (X[r] == "\010") c = "s" c; else if (X[r] == "\006") c = substr(c, 2) }
+    o = 0; dl = ""
+    for (r = k + 1; r <= cnt; r++) {
+      if (X[r] == "\005" || X[r] == "\010") o++
+      else if (X[r] == "\006") { if (o) o--; else if (substr(c, 1, 1) == "p") break; else c = substr(c, 2) }
+      else if (X[r] == "\007") { if (!o) break }
+      else if (X[r] == "\003") rest = rest " ."
+      else if (X[r] == "\016") dl = "$"
+      else if (X[r] !~ /^[\001\002]?$/) { rest = rest " " dl X[r]; dl = "" }
+    }
+    emit(ODD, "git" cd " " v rest)
+  }
+  # Whole words here, so a value such as -C $dir stays the value of its option.
+  s = raw; gsub(/[0-9]*[<>]+&?[ \t]*[^ \t<>]+/, " ", s)
+  cnt = split(s, X, /[ \t]+/)
+  for (k = 1; k < cnt; k++) {
+    if (norm(X[k]) != "git") continue
+    for (j = k + 1; j <= cnt; j++) {
+      w = X[j]
+      if (w == "") continue
+      if (substr(w, 1, 1) != "-") break
+      if (index(VALOPT, " " w " ") || w ~ /^-[^=]*=/) {
+        if (index(VALOPT, " " w " ")) j++
+        # a value in brackets or backticks with spaces ends where they end;
+        # one that never closes stays one word
+        w = X[j]; o = gsub(/[({]/, "&", w); c = gsub(/[)}]/, "&", w); bq = gsub(/`/, "&", w); j0 = j
+        while ((o > c || bq % 2) && j < cnt) { j++; w = X[j]; o += gsub(/[({]/, "&", w); c += gsub(/[)}]/, "&", w); bq += gsub(/`/, "&", w) }
+        if (o > c || bq % 2) j = j0
+      }
+    }
+    if (j > cnt || X[j] !~ /[`(){}$\[\]]/) continue
+    # a plain word that closing brackets end names its own text, which the
+    # other readings judge
+    if (X[j] ~ /^[A-Za-z0-9_.-]+[)`]+$/) continue
+    rest = ""
+    for (r = j; r <= cnt; r++) { w = X[r]; gsub(/[`(){}$\[\],]/, " ", w); rest = rest " " w }
+    t = split(VERBS, Y, " ")
+    for (r = 1; r <= t; r++) emit(ODD, "git " Y[r] rest)
+  }
+}
+# True when a command can start at position i of s: nothing but blanks before
+# it, or a separator, an opening bracket or brace, a closing bracket (the end
+# of a case pattern), a backtick, or a word that is followed by a command.
+function cmdstart(s, i,    j, k, ch, w) {
+  j = i - 1
+  while (j >= 1 && index(" \t", substr(s, j, 1))) j--
+  if (j < 1) return 1
+  ch = substr(s, j, 1)
+  if (index(";&|({)" BT, ch)) return 1
+  k = j
+  while (k >= 1 && !index(" \t;&|(){}" BT, substr(s, k, 1))) k--
+  w = substr(s, k + 1, j - k)
+  return (w == "then" || w == "do" || w == "else" || w == "elif" || w == "if" || w == "while" || w == "until" || w == "!" || w == "time")
+}
+# Inside brackets or backticks, the closing bracket of a case pattern closes
+# nothing, a comment ends at a semicolon (a line end reads as one by now) or,
+# while backticks are open, at a backtick that no backslash escapes, and an
+# expansion in braces is one
+# bracket too. This keeps a separator from cutting the command in the plain
+# cases only: some forms still cut it, and the README lists them. A comment
+# sign counts only in a substitution, a process substitution, backticks, or a
+# bracket that opens where a command starts: in a bracket inside a sentence it
+# is text, which also leaves real code in some brackets (an array, a
+# PowerShell argument bracket) read as a sentence. The word case opens a case
+# pattern only where a command starts, which after a word is only then, do,
+# else, elif, if, while, until, time or an exclamation mark.
+# This cut is not the only one: each of its slips can lose what the cut of the
+# hook before #295 caught, so that cut runs beside it (toplevel_main below,
+# word for word), and a piece it gives that this cut did not is read whole,
+# without the odd-syntax readings (old_pieces below). Those pieces are read
+# before the pieces of this cut, and once more after them: a switch to main
+# that only such a piece shows must be known before a later push, and a push
+# that only such a piece shows must be judged after an earlier switch. Read
+# last alone, the switch came too late for the push. Read first alone, a plain
+# switch followed by such a push passed in some spellings.
+# On the cut the hook is meant to refuse what the hook before #295 refused, in
+# the classes tried, but not in every spelling. Five differences are known, by
+# class (the README and ADR-0017 give each): (1) an option of git of its own
+# after a later word that reads as git can swallow the word that was refused
+# before; (2) a push, then a switch to main, in such a piece is refused where
+# that hook passes it on a feature branch, since the old pieces are read first;
+# (3) a push that names no branch, then a plain switch to main, is refused on a
+# feature branch when an earlier substitution or subshell holds a comment with
+# an apostrophe, where that hook passes it; (4) a push piece that stands twice
+# in the same words, before and after a switch to main, can be missed the
+# second time, since the skip compares the text of a piece, not its place, and
+# that hook refuses it; (5) a push that names no branch, then a switch to main,
+# is refused on a feature branch when the command also holds an input
+# duplication, where that hook passes it. Apart from (3), a plain switch after
+# a push that the new cut also gives still passes.
+function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
+  nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS); split("", CM)
+  for (i = 1; i <= L2; i++) {
+    c = substr(s, i, 1)
+    if (cm) {
+      if (c == BS && bt) { i++; continue }
+      if (c == ";" || (c == BT && bt)) cm = 0; else continue
+    }
+    if (q != "") { if (c == q) q = ""; else if (q == DQ && c == BS) i++; continue }
+    if (c == BS) { i++; continue }
+    if (c == SQ || c == DQ) { q = c; continue }
+    if (c == BT) { bt = !bt; continue }
+    if (c == "$" && substr(s, i + 1, 1) == "{") { br++; i++; continue }
+    if (c == "}" && br) { br--; continue }
+    if (depth || bt) {
+      p = (i == 1) ? " " : substr(s, i - 1, 1)
+      if (index(" \t;&|(", p)) {
+        if (c == "#" && (bt || CM[depth])) { cm = 1; continue }
+        if (substr(s, i, 4) == "case" && index(" \t", substr(s, i + 4, 1)) && cmdstart(s, i)) CS[depth]++
+        else if (substr(s, i, 4) == "esac" && index(" \t;&|)", substr(s, i + 4, 1)) && CS[depth] > 0) CS[depth]--
+      }
+    }
+    if (c == "(") {
+      pv = (i == 1) ? "" : substr(s, i - 1, 1)
+      depth++; CS[depth] = 0
+      CM[depth] = (pv == "$" || pv == "<" || pv == ">" || cmdstart(s, i)) ? 1 : 0
+      continue
+    }
+    if (c == ")") { if (CS[depth] > 0) continue; if (depth > 0) depth--; continue }
+    if (depth || bt || br) continue
+    if (c == ";" || c == "&" || c == "|") {
+      T[++nt] = substr(s, start, i - start)
+      if ((c == "&" || c == "|") && substr(s, i + 1, 1) == c) i++
+      start = i + 1
+    }
+  }
+  T[++nt] = substr(s, start)
+}
+# The cut of main, word for word, under a second name: its pieces go to U and
+# their number to nu. A slip of the new cut above is meant to show here as a
+# command that this cut still splits as the hook before #295 did, so a piece it
+# gives that the new cut did not is read whole, with no odd-syntax readings.
+function toplevel_main(s,    i, c, q, depth, bt, start, L2) {
+  nu = 0; q = ""; depth = 0; bt = 0; start = 1; L2 = length(s)
   for (i = 1; i <= L2; i++) {
     c = substr(s, i, 1)
     if (q != "") { if (c == q) q = ""; else if (q == DQ && c == BS) i++; continue }
@@ -729,12 +1031,23 @@ function toplevel(s,    i, c, q, depth, bt, start, L2) {
     if (c == ")") { if (depth > 0) depth--; continue }
     if (depth || bt) continue
     if (c == ";" || c == "&" || c == "|") {
-      T[++nt] = substr(s, start, i - start)
+      U[++nu] = substr(s, start, i - start)
       if ((c == "&" || c == "|") && substr(s, i + 1, 1) == c) i++
       start = i + 1
     }
   }
-  T[++nt] = substr(s, start)
+  U[++nu] = substr(s, start)
+}
+# The pieces of the cut of main that this cut did not give and that hold more
+# than one command, each read whole without the odd-syntax readings. Called
+# before and after the pieces of the new cut.
+function old_pieces(    t, tt) {
+  for (t = 1; t <= nu; t++) {
+    if (U[t] in GAVE) continue
+    tt = U[t]
+    gsub(/(&&|\|\||;|\||&)/, "\n", tt)
+    if (split(tt, P, "\n") > 1) readings(U[t], 0, 1)
+  }
 }
 # The top-level cwd (above, at HOOK_CWD), from the input with its line ends
 # flattened. Empty when there is none.
@@ -770,6 +1083,10 @@ NR == 1 { print cwd_of($0); next }
 {
   print "\036"
   toplevel($0)
+  split("", GAVE)
+  for (t = 1; t <= nt; t++) GAVE[T[t]] = 1
+  toplevel_main($0)
+  old_pieces()
   for (t = 1; t <= nt; t++) {
     tt = T[t]
     gsub(/(&&|\|\||;|\||&)/, "\n", tt)
@@ -777,6 +1094,7 @@ NR == 1 { print cwd_of($0); next }
     for (p = 1; p <= np; p++) readings(P[p], 1)
     if (np > 1) readings(T[t], 0)
   }
+  old_pieces()
 }'
 
 # Split on shell separators (&&, ||, ;, |, &) and check each segment on its
@@ -786,15 +1104,35 @@ NR == 1 { print cwd_of($0); next }
 # The readings are built first: if awk is missing or fails, or prints
 # nothing for a command that is not blank, the hook blocks rather than
 # check nothing.
-# The awk program splits each command twice: on every separator, as before
-# (each piece judged as it is and by its readings), and only on separators
-# outside quotes, parentheses and backticks (a piece that holds more than
-# one of the first kind is also read whole).
+# The awk program cuts each command twice (the new cut and the cut of main),
+# and splits the pieces of the new cut on every separator, as before (each
+# piece judged as it is and by its readings). A piece of the new cut that
+# holds more than one command is also read whole. A piece of the cut of main
+# that the new cut did not give is read whole too, before the pieces of the
+# new cut and once more after them.
 #
 # One awk run does it all (#289): line 1 is the hook input with its line ends
-# flattened, for the cwd; line 2 the command; line 3, when it differs, the
+# flattened, for the cwd; line 2 the command; then, each when it differs, the
+# command with every redirection pair reduced, and the same two lines for the
 # joined command below.
-redirects() { REDIRECTED=${1//'&>'/'>'}; REDIRECTED=${REDIRECTED//'>&'/'>'}; REDIRECTED=${REDIRECTED//'>|'/'>'}; }
+# A sign after an odd run of backslashes is a plain word in Bash, so its `&`
+# or `|` stays a separator: only an unescaped pair is reduced. PowerShell has
+# no backslash escape, so REDIRECTED_ALL reduces every pair, and it is read too
+# when it differs. REDIRECTED_ALL is the text of main: it reduces the pairs
+# that main reduces and not input duplication (`<&`), which only REDIRECTED
+# reduces; reducing it there took away refusals of main. So in that second
+# text every input duplication keeps its sign.
+reduce_pair() {
+  local s=$REDIRECTED out='' piece run
+  [[ "$1" != '<&' ]] && REDIRECTED_ALL=${REDIRECTED_ALL//"$1"/"$2"}
+  while [[ "$s" == *"$1"* ]]; do
+    piece=${s%%"$1"*}; s=${s#*"$1"}
+    run=${piece##*[!\\]}
+    if (( ${#run} % 2 )) || [[ "$piece" == *'`' ]]; then out+=$piece$1; else out+=$piece$2; fi
+  done
+  REDIRECTED=$out$s
+}
+redirects() { REDIRECTED=$1 REDIRECTED_ALL=$1; reduce_pair '&>' '>'; reduce_pair '>&' '>'; reduce_pair '>|' '>'; reduce_pair '<&' '<'; }
 # Bash removes a backslash-newline and joins the words around it. The command
 # reads it as a space; the joined text is read as well.
 if is_long "$INPUT"; then unescape_long "$RAW" ''; else unescape "$RAW" ''; fi
@@ -803,9 +1141,11 @@ COMMAND_JOINED=$UNESCAPED
 AWK_IN=${INPUT//[$'\n\t\r']/ }
 redirects "$COMMAND"
 AWK_IN+=$'\n'"$REDIRECTED"
+[[ "$REDIRECTED_ALL" != "$REDIRECTED" ]] && AWK_IN+=$'\n'"$REDIRECTED_ALL"
 if [[ "$COMMAND_JOINED" != "$COMMAND" ]]; then
   redirects "$COMMAND_JOINED"
   AWK_IN+=$'\n'"$REDIRECTED"
+  [[ "$REDIRECTED_ALL" != "$REDIRECTED" ]] && AWK_IN+=$'\n'"$REDIRECTED_ALL"
 fi
 AWK_OUT=$(LC_ALL=C awk "$VIEWS_AWK" <<< "$AWK_IN") || block "the hook could not read the command (awk failed)"
 mapfile -t AWK_LINES <<< "$AWK_OUT"
@@ -823,7 +1163,7 @@ done
 if [[ -z "$VIEWS" && -n "${COMMAND//[[:space:];&|]/}" ]]; then
   block "the hook could not read the command (no readings)"
 fi
-[[ "$COMMAND_JOINED" != "$COMMAND" ]] && VIEWS+=$'\n'"$MORE"
+[[ -n "$MORE" ]] && VIEWS+=$'\n'"$MORE"
 NOTES=() TEXTS=()
 while IFS=$'\x1f' read -r note view; do
   NOTES+=("$note")
@@ -877,7 +1217,8 @@ if [[ -n "$ANY_GIT" ]]; then
     | sed -E -e "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/" -e 't q' -e 'z' \
       -e ':q' -e 's/^"(.*)"$/\1/' -e "s/^'(.*)'\$/\1/")
   PRE_OUT=$(printf '%s\n' "${TEXTS[@]}" \
-    | sed -E -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
+    | sed -E -e "s/^([[:space:]]*)git(\.exe)?(${GLOBAL_OPT_ANY})+[[:space:]]+/\1git /" \
+      -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
       -e 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
   mapfile -t CDIRS <<< "$CDIR_OUT"
   mapfile -t PRES <<< "$PRE_OUT"
@@ -885,7 +1226,11 @@ fi
 
 for ((k = 0; k < ${#TEXTS[@]}; k++)); do
   VIEW_NOTE=""
-  [[ -n "${NOTES[k]}" ]] && VIEW_NOTE=" (cannot tell whether '${NOTES[k]}' is git — name git literally)"
+  if [[ "${NOTES[k]}" == $'\x04' ]]; then
+    VIEW_NOTE=" (read as git because of shell syntax next to a guarded verb: a backtick, a bracket, \$ or a redirection — write the git command plainly)"
+  elif [[ -n "${NOTES[k]}" ]]; then
+    VIEW_NOTE=" (cannot tell whether '${NOTES[k]}' is git — name git literally)"
+  fi
   check_segment "${TEXTS[k]}" "$k"
 done
 
