@@ -32,28 +32,26 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 14:46 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+2026-12-29, 14:55 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stands at `038f02a` (PR #622); its test run was still going at 14:46 UTC: read it first. The pull of both checkouts is
-asked of the general manager.
+`origin/main` and both checkouts stand at `038f02a`; `main`'s test run on it was still going at 14:53 UTC: read it first.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 18% on 2026-12-29, 14:22 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 19% on 2026-12-29, 14:50 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-One background watch waits for `main`'s run. No subagent runs.
-This block: 169 lines, 12954 bytes.
+Two background watches wait, for `main`'s run and for the builder of #625 to stop; a fresh session starts its own. No subagent runs.
+This block: 167 lines, 13137 bytes.
 
 ### Next
 
-1. **Close out `t613-roadmap-leaves`** once the general manager reports the pull: `closeout.py`, the dry run, then `--apply`, then
-   `claude rm 5edf5aa8`. PR #622 is merged as `038f02a` on Ben's word, and #613 is closed.
+1. **#625, the marketplace file for Ben's Claude account** (low): the builder is at work. When it reports: the review (it touches code and
+   `docs/adr/`, so full, at low), the re-proof with `claude plugin validate --strict .` in the builder's worktree and the ADR text compared
+   word for word with the ticket, then Ben's merge word. The PR says `Part of`. After the merge: the trial steps go to the general manager
+   as a queue Action (they stand in the ticket), with the page's full link and how to tell the new `ponytail` from the old upload.
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
-3. **The sync ticket** (draft: issues/613 issuecomment-8188398310): Ben's Claude account follows this catalog, `ponytail` first. The
-   planner files and tiers it; Ben's go covers the trial. After its merge Ben gets the steps as a queue Action, and the old upload
-   goes only when the new one works.
-4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
@@ -66,16 +64,16 @@ This block: 169 lines, 12954 bytes.
 
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
   version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
-- On the planner: the sync ticket; and after #613 (pull/622 issuecomment-8189200478): line 40 of `program-status.md`, the word to the
-  dynasty planner, and two skills missing from the README's Routing section.
-- On the general manager: the pull for `038f02a`.
+- On the planner, nothing blocks: line 40 of `program-status.md`, the word to the dynasty planner, the README's Routing row for
+  `read-the-damn-docs`, and that the README calls ponytail auto-active while it was started 4 times in seven days.
+- The general manager was at its 300K save at 14:50 UTC: what is new for it goes on the ticket until it is reset.
 
 ### In flight
 
-- `t613-roadmap-leaves`, #613, medium, session 5edf5aa8-a622-4a6d-a23b-e8463a7108d4: ended, merged, waits for its closeout.
-  It had Ben's go, so it is not under the trial of #300.
+- `t625-account-marketplace`, #625, low, session 54d369cc-5299-4208-9ce5-c5239eebbe6d, from `038f02a`: started 14:53 UTC, no PR yet.
+  It has Ben's go, so it is not under the trial of #300.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
-  `t596-catalog-count`, `t612-skill-updates` and `t611-setup-walk`; the branches on
+  `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk` and `t613-roadmap-leaves`; the branches on
   origin are left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
