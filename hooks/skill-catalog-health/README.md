@@ -15,11 +15,10 @@ on Windows each start is slow, and the hook's limit is 5 seconds.
 
 ## Install (global — one machine-wide install, works in every repo)
 
-1. Copy the script to a fixed, machine-wide location:
-   ```bash
-   mkdir -p "$HOME/.claude/hooks/skill-catalog-health"
-   cp check.sh "$HOME/.claude/hooks/skill-catalog-health/check.sh"
-   ```
+1. Link this folder into `~/.claude/hooks/skill-catalog-health` with
+   `tools/relink_live.ps1` (see the repo README's Installation section).
+   Do not copy the script there: a copy is never updated by a pull, and a
+   copy onto the link would overwrite the script with itself.
 2. Merge `settings-snippet.json`'s `hooks.SessionStart` array into
    `~/.claude/settings.json` — **append** to the array if a `SessionStart`
    hook already exists there, don't
