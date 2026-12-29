@@ -32,26 +32,24 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 14:23 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
+2026-12-29, 14:46 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `6489e0b`, and `main`'s test run on it is green.
+`origin/main` stands at `038f02a` (PR #622); its test run was still going at 14:46 UTC: read it first. The pull of both checkouts is
+asked of the general manager.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
 The plan's weekly usage stood at 18% on 2026-12-29, 14:22 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-One background watch waits for the builder of #613 to stop; a fresh session starts its own. No subagent runs.
-This block: 168 lines, 13255 bytes.
+One background watch waits for `main`'s run. No subagent runs.
+This block: 169 lines, 12954 bytes.
 
 ### Next
 
-1. **#613, the README's Roadmap** (medium): the builder is at work. When it reports: the review (`docs/adr/` is gate text for
-   `tools-code-review`, so full, at high), the re-proof with `git grep -n -i roadmap` and the list of its step 2 read item by item,
-   and Ben's merge word (README and `docs/adr/`). After the merge the planner changes `program-status.md` and tells the dynasty planner.
-2. **`/microsoft-docs` for builders** (issues/611 issuecomment-8188213560): the three lines are not in this project's
-   `.claude/builders.settings.json` (read 14:22 UTC). A ready Action went to the general manager for the queue. When Ben presses Done, read
-   the file, then have the entry removed. The builder of #613 was started without the lines. The first builder that starts with them
-   shows whether the skill works. The football project's part is its planner's (its issue 564, issuecomment-8188329561).
+1. **Close out `t613-roadmap-leaves`** once the general manager reports the pull: `closeout.py`, the dry run, then `--apply`, then
+   `claude rm 5edf5aa8`. PR #622 is merged as `038f02a` on Ben's word, and #613 is closed.
+2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
+   issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
 3. **The sync ticket** (draft: issues/613 issuecomment-8188398310): Ben's Claude account follows this catalog, `ponytail` first. The
    planner files and tiers it; Ben's go covers the trial. After its merge Ben gets the steps as a queue Action, and the old upload
    goes only when the new one works.
@@ -66,15 +64,16 @@ This block: 168 lines, 13255 bytes.
 
 ### Waiting
 
-- On Ben: the Action "Add three lines so that builders of this project can use /microsoft-docs", `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906.
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
   version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
-- On the planner: the sync ticket, and two items the builder parked on #613 (issuecomment-8188522800): the ponytail and caveman note, and two skills missing from the README's Routing section. P12 of #620 is ruled: it leaves (issuecomment-8188465595).
+- On the planner: the sync ticket; and after #613 (pull/622 issuecomment-8189200478): line 40 of `program-status.md`, the word to the
+  dynasty planner, and two skills missing from the README's Routing section.
+- On the general manager: the pull for `038f02a`.
 
 ### In flight
 
-- `t613-roadmap-leaves`, #613, medium, session 5edf5aa8-a622-4a6d-a23b-e8463a7108d4, from `6489e0b`: started 14:20 UTC, no PR yet.
-  It has Ben's go, so it is not under the trial of #300.
+- `t613-roadmap-leaves`, #613, medium, session 5edf5aa8-a622-4a6d-a23b-e8463a7108d4: ended, merged, waits for its closeout.
+  It had Ben's go, so it is not under the trial of #300.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
   `t596-catalog-count`, `t612-skill-updates` and `t611-setup-walk`; the branches on
   origin are left for the general manager's sweep.
@@ -195,6 +194,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-29, Ben by button here: "All three projects" for `/microsoft-docs` (issues/611 issuecomment-8188213560).
 - 2026-12-29, Ben, from the pane and by button here: the four uploads stay, which replaces the clean-up above, and his account is to
   follow "Ben's own catalog" (issues/613 issuecomment-8188397423).
+- 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #622 at `824020c` (pull/622 issuecomment-8189200478), after three
+  additions he asked for (issues/613 issuecomment-8188937587); and 'Caveman lite' stays in his preferences (issuecomment-8189217665).
 
 ## Reference
 
