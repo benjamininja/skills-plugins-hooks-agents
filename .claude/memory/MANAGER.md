@@ -8,21 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:12 UTC, by session
+2026-12-29, 14:14 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `f5e2249` (PR #618); its test run on `main` was still going at this save. Two builders of this
+`origin/main` and both checkouts are at `6489e0b` (PR #617); its test run on `main` was still going at this save. Two builders of this
 manager run (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
 checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, and the docs lane's `t611-setup-walk` and
 `t612-skill-updates`.
 
 ### Next
 
-**First: the closeout pulls after PR #617** (#611), when the docs manager says it is merged; it is that lane's to merge. The pull after
-PR #618 is made. No pull is owed before that.
+**First:** read `main`'s run on `6489e0b` before a merge. No closeout pull is owed: those after PRs #618 and #617 are made.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
