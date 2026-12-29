@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 13:35 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
+2026-12-29, 13:20 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
 At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
