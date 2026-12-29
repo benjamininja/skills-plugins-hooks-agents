@@ -962,14 +962,21 @@ function cmdstart(s, i,    j, k, ch, w) {
 # that only such a piece shows must be judged after an earlier switch. Read
 # last alone, the switch came too late for the push. Read first alone, a plain
 # switch followed by such a push passed in some spellings.
-# On the cut the hook is therefore not weaker than the hook before #295 in the
-# classes tried: what that hook refused because of how it split a command, this
-# one refuses too. Two differences are known. An option of git of its own that
-# stands after a later word that reads as git can swallow the word that was
-# refused before; git does not take such an option there. And a push followed
-# by a switch to main in such a piece is refused where the hook before #295
-# passes it on a feature branch, since the old pieces are read first; a plain
-# switch after a push that the new cut also gives still passes.
+# On the cut the hook is meant to refuse what the hook before #295 refused, in
+# the classes tried, but not in every spelling. Five differences are known, by
+# class (the README and ADR-0017 give each): (1) an option of git of its own
+# after a later word that reads as git can swallow the word that was refused
+# before; (2) a push, then a switch to main, in such a piece is refused where
+# that hook passes it on a feature branch, since the old pieces are read first;
+# (3) a push that names no branch, then a plain switch to main, is refused on a
+# feature branch when an earlier substitution or subshell holds a comment with
+# an apostrophe, where that hook passes it; (4) a push piece that stands twice
+# in the same words, before and after a switch to main, can be missed the
+# second time, since the skip compares the text of a piece, not its place, and
+# that hook refuses it; (5) a push that names no branch, then a switch to main,
+# is refused on a feature branch when the command also holds an input
+# duplication, where that hook passes it. Apart from (3), a plain switch after
+# a push that the new cut also gives still passes.
 function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
   nt = 0; q = ""; depth = 0; bt = 0; br = 0; cm = 0; start = 1; L2 = length(s); split("", CS); split("", CM)
   for (i = 1; i <= L2; i++) {
@@ -1009,9 +1016,9 @@ function toplevel(s,    i, c, q, depth, bt, br, cm, p, start, L2, CS, CM, pv) {
   T[++nt] = substr(s, start)
 }
 # The cut of main, word for word, under a second name: its pieces go to U and
-# their number to nu. Each slip that the new cut above can have is a command
-# that this cut still splits as the hook before #295 did, so a piece it gives
-# that the new cut did not is read whole, with no odd-syntax readings.
+# their number to nu. A slip of the new cut above is meant to show here as a
+# command that this cut still splits as the hook before #295 did, so a piece it
+# gives that the new cut did not is read whole, with no odd-syntax readings.
 function toplevel_main(s,    i, c, q, depth, bt, start, L2) {
   nu = 0; q = ""; depth = 0; bt = 0; start = 1; L2 = length(s)
   for (i = 1; i <= L2; i++) {

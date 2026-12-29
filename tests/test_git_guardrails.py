@@ -492,8 +492,8 @@ def test_a_push_before_a_plain_switch_and_a_switch_elsewhere_still_pass(command,
     assert result.returncode == 0, result.stderr.decode()
 
 
-# The one refusal that `main` does not make, named as a limit in the documents: the
-# old pieces are read first, so a push followed by a switch to `main` in that
+# One of the five known differences from `main`, named as limits in the documents:
+# the old pieces are read first, so a push followed by a switch to `main` in that
 # syntax is refused where `main` passes it on a feature branch.
 @pytest.mark.parametrize("folder", ["on_feature", "on_main"])
 def test_a_push_then_a_switch_to_main_in_an_old_piece_is_refused(folder, request):

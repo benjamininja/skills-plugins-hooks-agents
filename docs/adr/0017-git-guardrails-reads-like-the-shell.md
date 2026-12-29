@@ -129,14 +129,26 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   after the push was judged). The text with every redirection pair reduced is
   exactly the one of the hook before #295, so it leaves input duplication
   alone, every pair of it; the first text still reduces it. On the cut the
-  hook is therefore not weaker than the hook before #295 in the classes
-  tried. Two differences are known. An option of git of its own that stands
-  after a later word that reads as git can swallow the word that was refused
-  before; git itself does not take such an option there. And a push followed
-  by a switch to `main` in such a piece is refused, where the hook before #295
-  passes it on a feature branch, since the old pieces are read first; a plain
-  switch after a push that the new cut also gives still passes (a push that
-  only an old piece shows is judged again after the switch, and is refused).
+  hook is meant to refuse what the hook before #295 refused, in the classes
+  tried. It does not in every spelling: five differences from that hook are
+  known, by class. (1) An option of git of its own that stands after a later
+  word that reads as git can swallow the word that was refused before; git
+  itself does not take such an option there. (2) A push followed by a switch
+  to `main` in such a piece is refused, where the hook before #295 passes it
+  on a feature branch, since the old pieces are read first. (3) A push that
+  names no branch, ended by a line end or a semicolon and followed by a plain
+  switch to `main`, is refused on a feature branch when an earlier
+  substitution or subshell in the same command holds a comment with an
+  apostrophe, where the hook before #295 passes it. Way around it: the push
+  and the switch as two calls. (4) A push piece that stands twice in the same
+  words, once before and once after a switch to `main`, can be missed the
+  second time, when the new cut is out of step there: the old piece is
+  skipped by its text, not its place. The hook before #295 refuses it. (5) A
+  push that names no branch, followed by a switch to `main`, is refused on a
+  feature branch when the command also holds an input duplication, where the
+  hook before #295 passes it. Apart from (3), a plain switch after a push
+  that the new cut also gives still passes (a push that only an old piece
+  shows is judged again after the switch, and is refused).
 - What #295 does not see: a guarded verb whose word before it is plain,
   with the odd syntax only further back; a git name built with none of the
   marks; a git name and its verb both built at run time, such as both kept

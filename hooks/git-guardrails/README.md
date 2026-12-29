@@ -152,15 +152,27 @@ this is a behavior adaptation.
   read before the pieces of the new cut and once more after them: a switch to
   `main` in such a piece must be known before a later push, and a push in
   such a piece must be judged after an earlier switch. So on the cut the hook
-  is not weaker than the hook before #295 in the classes tried: each slip of
-  the new cut leaves what the old cut caught still caught. Two differences
-  are known. An option of git of its own that stands after a later word that
-  reads as git can swallow the word that was refused before; git itself does
-  not take such an option there. And a push followed by a switch to `main` in
-  such a piece is refused, where the hook before #295 passes it on a feature
-  branch, since the old pieces are read first; a plain switch after a push
+  is meant to refuse what the hook before #295 refused, in the classes tried.
+  It does not in every spelling: five differences from that hook are known,
+  by class. (1) An option of git of its own that stands after a later word
+  that reads as git can swallow the word that was refused before; git itself
+  does not take such an option there. (2) A push followed by a switch to
+  `main` in such a piece is refused, where the hook before #295 passes it on
+  a feature branch, since the old pieces are read first. (3) A push that
+  names no branch, ended by a line end or a semicolon and followed by a plain
+  switch to `main`, is refused on a feature branch when an earlier
+  substitution or subshell in the same command holds a comment with an
+  apostrophe, where the hook before #295 passes it. Way around it: the push
+  and the switch as two calls. (4) A push piece that stands twice in the same
+  words, once before and once after a switch to `main`, can be missed the
+  second time, when the new cut is out of step there: the old piece is
+  skipped by its text, not its place. The hook before #295 refuses it. (5) A
+  push that names no branch, followed by a switch to `main`, is refused on a
+  feature branch when the command also holds an input duplication, where the
+  hook before #295 passes it. Apart from (3), a plain switch after a push
   that the new cut also gives still passes (a push that only an old piece
-  shows is judged again after the switch, and is refused). Two of the rules of the new cut are narrow. A comment sign counts only inside a
+  shows is judged again after the switch, and is refused). Two of the rules
+  of the new cut are narrow. A comment sign counts only inside a
   substitution, a process substitution, backticks, or a bracket that opens
   where a command starts; in a bracket inside a sentence, such as a ticket
   number in brackets in a commit message, it is text. A comment ends where
