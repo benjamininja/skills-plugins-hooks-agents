@@ -8,22 +8,21 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 13:20 UTC, by session
-4e8c45ff-a7c6-4d34-9e44-d79da3d3cf40 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 12:25 UTC on 2026-12-29 by its
-planner's reset. **Prepared, at the size alarm, at about 305K.** Compacts since the clear: 0. The planner cleared itself at about 13:10 UTC
-and asked for no message until it is back, so this line is its notice. **Ben typed `session-dispatch` in this chat on 2026-12-27;** it
-carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
+2026-12-29, 13:27 UTC, by session
+4e4e576d-a66f-4798-8411-b09f6755b54f (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 13:18 UTC on 2026-12-29 by Ben himself.
+**At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+carries over a reset by the planner; after any other clear he types it again. The planner is prepared since 13:20 UTC and
+waits for Ben's two lines: what is for it goes on the ticket.
 
 `origin/main` and both checkouts are at `1c57047` (PR #604), and its test run on `main` is green. One builder of this manager runs
-(In flight). No reviewer, no test run and no background command of this manager is left. The last accuracy pass was made in the evening
-of 2026-12-28. Worktrees at this save: the main checkout, four state worktrees, `t605-heavy-texts`, the planner's `planner-426`, and
-`t606-doc-sentences`, which is not this manager's.
-Size of this block: 159 lines / about 12384 bytes (budget 300 / 18,000).
+(In flight). The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main checkout, four state
+worktrees, `t605-heavy-texts`, the planner's `planner-426`, and `t606-doc-sentences`, which is not this manager's.
+Size of this block: about 160 lines / 12500 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First:** item 1. No closeout pull is owed.
+**First:** item 1, then item 2. No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -35,14 +34,19 @@ never re-proves, merges or closes out its PRs. This manager keeps the queue file
 and enters what that one sends. Each tells the other in one line before a merge
 or a closeout pull. The rules are `lanes.md` of `session-rules`, live since PR #480.
 
-1. **#605** (low, the texts and tests around the heavy places): its builder is at work (In flight). When it reports: one review pass at low effort,
-   the hygiene hook over the branch, the re-proof, then Ben's merge word, since it changes files under `plugins/`.
-2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
+1. **PR #608** (#426, the planner's own rule text): Green at `dcad6b3` (pull/608 issuecomment-8186925766), its document review has five
+   advisories and nothing blocking (issuecomment-8186919562). Left: Ben's merge word by button here, the merge, the closeout of
+   `planner-426`, and the notice before and after the pull, since `session-rules` changes.
+2. **#605,** PR #609 (low, the texts and tests around the heavy places), opened by its builder at `3045ed1`. When it reports green: one
+   review pass at low effort, the hygiene hook over the branch, the re-proof, then Ben's merge word, since it changes files under
+   `plugins/`. It and PR #608 both change the version line of `plugin.json`: the second to merge takes `main` in and goes one higher.
+3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-3. **#551,** what is left: the planner sends the Action with the exact text of `"heavyPlaces": 2` for Ben's file, and this manager enters it in
-   the queue (issues/551 issuecomment-8186660328). Then the first two heavy builders side by side are read by their managers.
-4. **#200 and #213,** on the git guard's file, one at a time: the planner rewrites #200 first. Their inputs stay off GitHub.
+4. **#551,** what is left: Ben's tick on the queue's Action (Waiting). Then a dry run with `-Heavy`: its `places:` line goes on the
+   ticket, with a line to the planner, and the entry leaves. After that the first two heavy builders side by side are read by their managers.
+5. **#200 and #213,** on the git guard's file: Ben is asked in the planner's chat what becomes of them (issues/200
+   issuecomment-8186845838). Nothing here until the planner files a ticket. Their inputs stay off GitHub.
 
 **Preparing is shared by milestone since 2026-12-27, building stays by lane** (issues/401 issuecomment-8122576289): a manager posts a
 "Draft body" and sets `waits:planner`. The open catalog tickets belong to the
@@ -54,13 +58,14 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben: nothing. The queue is empty.
-- On the planner: the Action of #551 (Next, item 3) and the brief of #200. Neither holds anything up.
+- On Ben: the Action "Let two heavy builders run at once: one line in your list of projects" (#551), `Session:`
+  4e4e576d-a66f-4798-8411-b09f6755b54f; and the merge word for PR #608, by button here.
+- On the planner: nothing that holds anything up.
 
 ### In flight
 
 - **t605-heavy-texts,** #605, session 19d33ceb-ae68-4f1f-9174-310bbccf174e: low, branch `worktree-t605-heavy-texts`, from `1c57047`, started
-  2026-12-29 at 13:12 UTC (issues/605 issuecomment-8186707099).
+  2026-12-29 at 13:12 UTC (issues/605 issuecomment-8186707099). PR #609.
 
 The last sweep by this manager was after PR #604, on GitHub too; no merged branch and no merged worktree is left over.
 
