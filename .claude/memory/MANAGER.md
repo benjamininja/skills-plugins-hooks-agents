@@ -8,20 +8,20 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 13:39 UTC, by session
+2026-12-29, 13:49 UTC, by session
 4e4e576d-a66f-4798-8411-b09f6755b54f (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 13:18 UTC on 2026-12-29 by Ben himself.
-**At work, not prepared, at about 260K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+**At work, not prepared, at about 285K.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `5cf3665` (PR #608); its test run on `main` was still going at this save. Two builders of this
-manager run (In flight). The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main checkout, four
-state worktrees, `t605-heavy-texts`, `t614-guard-last`, the planner's `planner-426`, and the docs lane's builders.
+`origin/main` and both checkouts are at `02bb3c4` (PR #609); its test run on `main` was still going at this save. One builder of this
+manager runs (In flight). The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main checkout, four
+state worktrees, `t614-guard-last`, the planner's `planner-426` and `planner-restart-findings`, and the docs lane's builders.
 Size of this block: about 170 lines / 13500 bytes (budget 300 / 18,000).
 
 ### Next
 
-**First:** item 1, then item 2. No closeout pull is owed.
+**First:** item 1. No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -31,23 +31,23 @@ the queue file, the pulls and every other ticket.
 manager's. How it was worked (the mod's tests, the version's five places, the measurement) stands in the Reference part of
 `MANAGER-owner-queue.md` on `main`. The planner takes its row out of the lane table in PR #616.
 
-1. **#605,** PR #609 (low, the texts and tests around the heavy places). Reviewed at `3045ed1`: nothing blocking, three advisories
-   (pull/609 issuecomment-8187005328). Its builder was asked for one more push: `main` in, version 0.9.49, F1 to F3. When it reports
-   green: a read of what changed since `3045ed1`, the hygiene hook over the branch, the re-proof, then Ben's merge word (files under `plugins/`).
-2. **PR #616,** the planner's own rule text: the five findings of PR #608's review (#615) and the lane table without the closed lane. It
-   wants one document review, then Ben's merge word. **PR #609 merges first;** this one then takes `main` in and goes to 0.9.50.
-   After its merge: the closeout of `planner-426` and the notices around the pull, since `session-rules` changes.
-3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
+1. **PR #616,** the planner's own rule text: the five findings of PR #608's review (#615) and the lane table without the closed lane.
+   Reviewed at `d94a581`: nothing blocking, two advisories (pull/616 issuecomment-8187449342). The planner takes `main` in and goes to
+   0.9.50. At the new head: a read of what changed since `d94a581`, the hygiene hook over the branch, the sizes, the re-proof, then
+   Ben's merge word. A notice to dff-builder-manager and the docs manager before the pull, since `session-rules` changes, and the head after it.
+   Then the closeout of `planner-restart-findings`. **`planner-426` holds two commits that never went to GitHub** (169641e, bfa0479): the
+   closeout script refuses it, and the planner is asked to say on PR #616 whether that one carries them all.
+2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-4. **#614** (medium, the git guard's last small change, in work): the detail is section S of the draft advisory GHSA-gp45-c8rq-2888, and
+3. **#614** (medium, the git guard's last small change, in work): the detail is section S of the draft advisory GHSA-gp45-c8rq-2888, and
    **no public text names an input, only its class,** a review finding included. When it reports green: one review at high effort, whose
    packet names "The end of the search" of the ticket, the hook tests run by this manager in shards, the re-proof, then Ben's merge word.
    #200 and #213 close with it. After the pull the planner sends an Action for Ben's settings.
-5. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
+4. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
    heavy builders side by side post their browser tests' times there; the app managers of dynasty and dugout are asked.
-6. **#612** (docs lane): the Action in the queue is the docs manager's. It says when the entry can leave.
-7. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
+5. **#612** (docs lane): Ben ticked the Action in the queue. The entry leaves when the docs manager says so.
+6. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
    changes `isHeard()` or `adopted()` in the mod's `register.tsx`; seven looks at the pane are Ben's, whenever he has it open
    (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
 
@@ -67,16 +67,14 @@ issuecomment-8122889755).
 
 ### In flight
 
-- **t605-heavy-texts,** #605, session 19d33ceb-ae68-4f1f-9174-310bbccf174e: low, branch `worktree-t605-heavy-texts`, from `1c57047`, started
-  2026-12-29 at 13:12 UTC (issues/605 issuecomment-8186707099). PR #609.
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
   started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121).
 
-The last sweep by this manager was after PR #604, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #609, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233 and #573, all merged, and #605, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573 and #605, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -115,6 +113,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-29: Ben's word for #609, "Merge", by button here (pull/609 issuecomment-8187655096); merged as `02bb3c4`, closed out. It
+  closed #605.
 - 2026-12-29: Ben's go for #614, "Start it now", by button here (issues/614 issuecomment-8187382121).
 - 2026-12-29: Ben's word for #608, "Merge now", by button here, the review's gaps to follow (pull/608 issuecomment-8187323403); merged as
   `5cf3665`. Its worktree `planner-426` stays until PR #616 is merged.
