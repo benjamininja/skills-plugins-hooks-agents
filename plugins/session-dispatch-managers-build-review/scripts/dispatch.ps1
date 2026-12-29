@@ -925,7 +925,9 @@ $commitText = if ($null -ne $memory.Commit -and $memory.Commit -is [ValueType]) 
 $floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $liveCount))" } else { 'floor not known (the session rows were not read)' }
 Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
 if ($Heavy) {
-    if ($heavyLive.Count -ge $heavyPlaces) {
+    if (-not $first.Ok) {
+        Write-Output "heavy:     this dispatch is heavy (-Heavy); who is at work is not known"
+    } elseif ($heavyLive.Count -ge $heavyPlaces) {
         $heldBy = @($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) -join ', '
         Write-Output "heavy:     this dispatch is heavy (-Heavy); held by $heldBy"
     } elseif ($heavyLive.Count -gt 0) {
@@ -940,7 +942,8 @@ if ($Heavy) {
     Write-Output 'heavy:     this dispatch is not heavy; only the floor can hold it'
 }
 if ($Heavy) {
-    Write-Output "heavy:     places: $heavyPlaces, taken: $($heavyLive.Count)"
+    $takenText = if ($first.Ok) { "$($heavyLive.Count)" } else { 'not known (the session rows were not read)' }
+    Write-Output "heavy:     places: $heavyPlaces, taken: $takenText"
     foreach ($passed in $heavyIdle) {
         Write-Output "heavy:     passed over: the builder $($passed.Name) ($($passed.Top)) is marked heavy and idle, so it holds no slot"
     }
