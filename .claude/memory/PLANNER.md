@@ -10,32 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 14:43 UTC.
+Last state-back: 2026-12-29, 14:51 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 14:43 UTC, by session 66eec86d-7555-4582-ae91-15e2cdfb7b2e (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:35 UTC by the pane, on the restart that the last Saved announced.
+2026-12-29, 14:51 UTC, by session 66eec86d-7555-4582-ae91-15e2cdfb7b2e (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:35 UTC by the pane, on the restart that the last Saved announced.
 **At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work.
-Both managers were at work at 14:36 UTC and neither was prepared, so none was reset. `origin/main` stands at `6489e0b`.
+**The general manager is prepared** (its Saved of 14:47 UTC) and waits for its reset, which comes after its second line: the hook tests at PR #623's old head end first. The docs manager is at work. `origin/main` stands at `038f02a` (PR #622).
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the body of #482, and Reference.
 
 ### Next
 
 1. **#619, a planner's own restart.** The button's first use passed at the first try (issuecomment-8189035528).
    - **PR #621** at `a6f0a96`, worktree `planner-619`: F1 is fixed (pull/621 issuecomment-8189036173). The general manager has it: the re-check of F1, the re-proof, then Ben's merge word in its chat.
-   - **dotclaude pull request 34** at `6c837e7`: one paragraph in the user-wide `CLAUDE.md` (point 3 of #619). Ben is asked for the merge word in this planner's chat, by button. After it: pull the live folder, run `root-memory-propagation-auditor`, remove the worktree of the branch `docs/note-before-start-line`.
+   - dotclaude pull request 34 is merged (`10e1207`), pulled, audited and cleaned up (issuecomment-8189309265).
    - 'Done when' asks for a second day.
-2. **#625, the catalog as a marketplace for Ben's Claude account,** is filed: low, docs lane, in Ready. The docs manager dispatches it once PR #622 has merged. The ticket stays open after its merge for Ben's trial. After the trial: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`.
-3. **The next text pull request,** for Ben's word, once PR #621 (it sets the plugin's version) and PR #624 (#620) have merged:
-   - `PROJECT-RULES.md`: the planner runs `tools/drift_check.py --only P11` once in its first turn of the morning; the lane table's docs row gets `.claude-plugin/` (#625);
-   - `CLAUDE.md` names the `.venv` and its packages;
-   - the README of session-dispatch gets its four faults (4.1, 4.3, 4.9, 4.11 of issues/611 issuecomment-8187335731);
-   - the root `README.md`: a Routing row for `read-the-damn-docs` (issues/613 issuecomment-8189162713);
-   - `templates/research.settings.example.json`: the three Microsoft Learn tools (F7 of PR #621's review).
-4. **#614, the guard hook's last small ticket,** is with a builder of the general manager. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S. After its merge: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes.
-5. **The docs lane:** #613 is PR #622, with Ben's three additions, in the docs manager's hands. After its merge the planner changes line 40 of `program-status.md`, and tells the dynasty planner once that the regression plan has left.
+2. **#625, the catalog as a marketplace for Ben's Claude account,** is filed: low, docs lane, in Ready, and free since PR #622 has merged. The docs manager dispatches it. The ticket stays open after its merge for Ben's trial. After the trial: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`.
+3. **The next text pull request is written,** not pushed: worktree `planner-text`, branch `docs/planner-small-corrections`, commit `3ab7356`, 302 tests passed. It holds the four faults of the session-dispatch README, `CLAUDE.md`'s `.venv`, `program-status.md`, the Routing row, the lane table's `.claude-plugin/`, the morning read of `drift_check.py --only P11` and the three Microsoft Learn tools in the research example. **Once PR #621 and PR #624 have merged:** merge `main` into it, set the plugin's version one higher, push, open it (the body names ADR-0018, asset row 6, for the settings example), one line to the general manager, Ben's word.
+   - **Asked of Ben on 2026-12-29:** where the skill `discord-bot-github-fetch` goes. It stands as a real folder in the live skills folder only, in no repository, so P11 counts 1. Proposed: into the Dynasty repository, where the bot is, by a ticket of its planner.
+4. **#614, the guard hook's last small ticket,** is PR #623. The planner's word on finding F1: fixed there, small (pull/623 issuecomment-8189279260). The builder has not been told: the general manager does that after its reset. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S. After its merge: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes.
+5. **The docs lane:** #613 is merged (PR #622). The dynasty planner is told that the regression plan has left, and of its old compact rules.
 6. **#551, two heavy builders:** live with two places (issues/551 issuecomment-8187026005). It stays open for the times of the first two side by side. **#550,** the waiting line, stays `held`.
 7. **#603:** the saved copies of the project settings files in Ben's private configuration repository are old. `held` until the switch of item 9.
 
@@ -43,7 +39,7 @@ Both managers were at work at 14:36 UTC and neither was prepared, so none was re
 
 8. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). Left: #614; then one line without a finding on #482, and the local memory notes on the review go. The point for Ben alone is answered (local memory).
 9. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-10. **Cards:** In Progress: #426, #191, #551, #614, #619, #620. In Ready: #625. PR #622 (#613), PR #623 (#614) and PR #624 (#620) are open and pass CI.
+10. **Cards:** In Progress: #426, #191, #551, #614, #619, #620. In Ready: #625. PR #621, PR #623 (#614) and PR #624 (#620) are open and pass CI.
 11. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -55,9 +51,9 @@ Both managers were at work at 14:36 UTC and neither was prepared, so none was re
 
 ### Waiting
 
-- **On Ben:** the merge word for dotclaude pull request 34, here; the merge word for PR #621 and for PR #622, each in its manager's chat when it asks; nothing is open in the queue (his edit of the builders' settings file for #611 is done and read back). Later: the Action after #614, the Action of item 9.
+- **On Ben:** where the Discord bot skill goes, asked here; the merge words for PR #621, PR #623 and PR #624, in the general manager's chat when it asks. Later: the Action after #614, the Action of item 9.
 - **On the general manager:** PR #621, PR #623 (#614) and PR #624 (#620).
-- **On the docs manager:** PR #622, then #625.
+- **On the docs manager:** #625.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
 
@@ -93,6 +89,8 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-29, Ben by button here: "Merge it" for dotclaude pull request 34 at `6c837e7`.
+- 2026-12-29, the planner: F1 of PR #623 is fixed there by one line for the new tool alone (pull/623 issuecomment-8189279260).
 - 2026-12-29, Ben in the docs manager's chat: the ponytail note is brought up to date and caveman leaves the repository's text (issues/613 issuecomment-8188937587).
 - 2026-12-29, the planner: the marketplace file is a second route, for the account only; it gets Revision 5 of ADR-0011 (#625).
 - 2026-12-29, Ben by button in the docs manager's chat: builders of all three projects may use `/microsoft-docs` (issues/611 issuecomment-8188213560).
