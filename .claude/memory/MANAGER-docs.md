@@ -32,12 +32,11 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 13:20 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
+2026-12-29, 13:35 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
 At work, not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stood at `1c57047` (PR #604) at 13:17 UTC. The main checkout was at `1094d4a` then: its closeout pull is
-the general manager's, and no dispatch goes before it.
+`main`, the main checkout and the live clone stood at `2685a6b` (PR #610) at 13:40 UTC.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
 The plan's weekly usage stood at 15% on 2026-12-29, 13:07 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
@@ -45,14 +44,14 @@ No subagent or background run is left.
 
 ### Next
 
-1. **Ben's choice of 2026-12-29: "All three, setup first"** (issues/401 issuecomment-8186806418). The three drafts stand
-   on #401 and wait for the planner to check, file and tier them (`waits:planner`):
-   - **A, the walk through a new machine's setup** (issuecomment-8186847270): dispatched first.
-   - **C, the two skill updates of #43** (issuecomment-8186847921): beside A, no shared file. Ben runs `--apply`, by a
-     queue Action. The draft asks the planner whether it is `Tier: none`.
-   - **B, the README's five open plans** (issuecomment-8186848480): after A has merged, since both write `README.md`.
-     One question to Ben first; it stands in the draft.
-   - At A's re-proof the manager reads the seam with the owner's private restore guide. Nothing of it goes on GitHub.
+1. **Ben's choice of 2026-12-29: "All three, setup first"** (issues/401 issuecomment-8186806418), filed as three tickets:
+   - **#611, the walk through a new machine's setup** (medium): at work, see In flight. At its re-proof the manager runs
+     `tools/drift_check.py` once and reads the seam with the owner's private restore guide; nothing of that goes on GitHub.
+     The PR keeps Ben's merge word.
+   - **#612, the two skill updates of #43** (low): the builder waits for Ben's run of `--apply` (the Action, under Waiting).
+     When he has ticked it, tell the builder to go on. At re-proof the manager runs the check with no argument. Merge word.
+   - **#613, the README's Roadmap** (medium): starts when #611 has merged and Ben has answered its one question, which is
+     asked by button in this chat. Until the answer stands on #613 it is owed. Merge word.
 2. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - "Skills catalog current and safe" is closed since 2026-12-29, and #43 is in Upkeep (issues/43 issuecomment-8185429589).
@@ -67,12 +66,15 @@ No subagent or background run is left.
 
 ### Waiting
 
-- On the planner: the three drafts on #401.
-- Nothing on Ben from this lane.
+- On Ben: the Action "Run the two skill updates in the builder's worktree" (#612), sent to the general manager for the queue,
+  Session 675883ff-d3cc-4404-99f7-398a1485b04f; and #613's question, by button here.
 
 ### In flight
 
-- No builder and no open PR of this lane.
+- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7, from `2685a6b`, dispatched 2026-12-29.
+- `t612-skill-updates`, #612, low, session 77a4a543-eb26-48f2-99b5-6daad2c5e6ba, from `2685a6b`, dispatched 2026-12-29;
+  it has Ben's go, so it is not under the trial of #300. It waits.
+- No open PR of this lane.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text` and
   `t596-catalog-count`; the branches on
   origin are left for the general manager's sweep.
