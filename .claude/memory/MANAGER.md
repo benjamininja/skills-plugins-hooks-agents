@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:16 UTC, by session
+2026-12-29, 14:19 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
@@ -16,12 +16,16 @@ carries over a reset by the planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `6489e0b` (PR #617); its test run on `main` was still going at this save. Two builders of this
 manager run (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
-checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, and the docs lane's `t611-setup-walk` and
+checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, the planner's `planner-619`, and the docs lane's `t611-setup-walk` and
 `t612-skill-updates`.
 
 ### Next
 
-**First:** read `main`'s run on `6489e0b` before a merge. No closeout pull is owed: those after PRs #618 and #617 are made.
+**First: PR #621** (#619, #611), the planner's own rule text, worktree `planner-619`: the document review at `8661969` has one blocking
+finding, F1 (pull/621 issuecomment-8188486523). When the planner says its answer is up: a fresh reviewer re-checks F1 alone, then the
+hygiene range run, CI at the new head, `main`'s run read, and Ben's merge word by button at that head. The pull's notice goes to the
+docs manager, dff-builder-manager, the planners of tools and dynasty, and dugout-standard-planner, who missed the last one
+(issues/619 issuecomment-8188047307, point 4). No closeout pull is owed.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -61,12 +65,13 @@ issuecomment-8122889755).
 
 - On Ben, in the queue: nothing; it is empty. By hand, outside it: three lines for the builders' settings file, so that builders can use
   the skill `microsoft-docs` (issues/611 issuecomment-8188213560, the docs manager's). The next dispatch after his edit shows it.
-- On the planner: the word on P12 of #620 (Next, item 2).
+- On the planner: its answer to F1 of PR #621; the word on P12 of #620 (Next, item 2).
 
 ### In flight
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
   started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121).
+- **PR #621** at `8661969`, waits for the answer to F1 (Next, first).
 - **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
   started 2026-12-29 at 14:04 UTC, under the trial of #300 (the dispatch line on the ticket).
 
