@@ -1,6 +1,6 @@
 # Unified bidirectional distribution architecture (skills, plugins, hooks, agents)
 
-- Status: revised (2026-11-19) — Revision 4 below is current; the original text, "Revision", "Revision 2" and "Revision 3" are kept as history
+- Status: revised (2026-12-29) — Revision 5 below is current; the original text, "Revision", "Revision 2", "Revision 3" and "Revision 4" are kept as history
 - Date: 2026-07-18
 - Scope: repo-wide; introduces `distribution-registry.json`,
   `tools/manage_distribution.py`, and a junction-based install path for
@@ -273,3 +273,30 @@ The OneDrive lock risk that Revision 3 lists no longer applies to the main
 checkout, since it no longer sits inside OneDrive. A file lock can still
 stop a pull halfway, so the closeout pull's rule is unchanged: the manager
 parks the output, and the repair is the owner's.
+
+## Revision 5 (2026-12-29): a marketplace file for the owner's Claude account
+
+Ticket: #625
+
+**Why.** The links of Revisions 3 and 4 reach Claude Code on one machine. The
+owner also uses some of these skills in claude.ai and Cowork, where he had
+uploaded copies by hand. Nothing renewed them, and three of the four differed
+from the catalog.
+
+**Decision** (the owner, by button: "Ben's own catalog"). The file
+`.claude-plugin/marketplace.json` offers single skills of this catalog, and the
+owner's Claude account follows this repository through it. `ponytail` is the
+first, as a trial. An entry points at one skill folder and brings a skill text
+only: no hook, no agent, no server.
+
+**What stays.** The first revision looked at a marketplace as the way to install
+on this machine and did not adopt it. That holds: here the links stay, and
+plugins load from the live clone.
+
+**Cost accepted.** An entry follows `main`: what is merged reaches the account
+with no step between, so a change under `skills/` keeps the owner's merge word. A
+session on this machine lists such a skill twice, since the account's plugins
+reach Claude Code too.
+
+**When to reconsider.** The trial fails, or the account can follow single skills
+without a plugin around them.

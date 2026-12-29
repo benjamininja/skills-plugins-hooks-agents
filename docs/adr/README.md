@@ -18,7 +18,7 @@ merged ADR. A row is added in the same PR that adds the ADR
 | [0008](0008-plan-gate-sync-auditor.md) | plan-gate-sync-auditor | superseded, no successor | 2026-07-17 | retired 2026-10-12; recorded in 0011 Revision 2 |
 | [0009](0009-security-review-at-pr-time.md) | `/security-review` before opening a PR | accepted | 2026-07-17 | Amendment (2026-07-17); the Status line does not mention it |
 | [0010](0010-root-memory-propagation-audit.md) | Root-memory propagation check | accepted | 2026-07-18 | none |
-| [0011](0011-unified-distribution-architecture.md) | Unified bidirectional distribution architecture | revised | 2026-07-18 | Revision, Revision 2, Revision 3 (2026-11-11), Revision 4 (current, 2026-11-19) |
+| [0011](0011-unified-distribution-architecture.md) | Unified bidirectional distribution architecture | revised | 2026-07-18 | Revision, Revision 2, Revision 3 (2026-11-11), Revision 4 (2026-11-19), Revision 5 (current, 2026-12-29) |
 | [0012](0012-retire-continual-learning.md) | Retire the continual-learning hook | accepted, revised | 2026-10-12 | Revision 1 (2026-11-23); Revision 2 (2026-12-29, #613) |
 | [0013](0013-session-dispatch-plugin.md) | A plugin for dispatching builder sessions | accepted, amended, revised | 2026-10-12 | Amendment (2026-11-07); Revision 1 (2026-11-23); Revision 2 (2026-11-29, by 0014) |
 | [0014](0014-bring-to-chat-button.md) | The owner's questions on a queue entry go to its session's chat, else to the planner | accepted, revised | 2026-11-29 | Revision 1 (2026-12-25); the button changed to Bring to chat before the first merge, 2026-12-21 |
