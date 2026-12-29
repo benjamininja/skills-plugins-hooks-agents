@@ -32,60 +32,51 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 13:50 UTC, by session 675883ff-d3cc-4404-99f7-398a1485b04f, the lane's twenty-first start, by Ben's paste.
-**Prepared, at the size alarm, at about 300K tokens.** Compacts since the last clear: 0.
+2026-12-29, 14:25 UTC, by session 18ec56ea-fd18-41e1-b227-f5584d1f4647, the lane's twenty-second start, by the planner's reset.
+**At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stood at `02bb3c4` at 13:49 UTC; both checkouts at `2685a6b` at 13:35 UTC, not read since.
+`origin/main` stood at `6489e0b` at 14:20 UTC; both checkouts at `f5e2249`, by the general manager's report.
 Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' session ids under Peers.
-The plan's weekly usage stood at 17% on 2026-12-29, 13:49 UTC. Look at it with `get_usage` before a reviewer or a
+The plan's weekly usage stood at 17% on 2026-12-29, 13:56 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
-No subagent or background run is left. Two builders are at work, below. No memory was written: nothing new for it.
-This block: 172 lines, 13450 bytes.
 
 ### Next
 
-1. **PR #617** (#611, the walk through a new machine's setup, medium), head `e9def45`, **is reported green** (issues/611
-   issuecomment-8187667912); the three checks passed and the merge state was CLEAN at 13:50 UTC. Now the review (`tools-code-review` says which kind; it
-   touches `hooks/*/README.md`), the re-proof, and Ben's merge word (README and `hooks/`).
-   - Beside CI the manager runs `tools/drift_check.py` once and reads the seam with the owner's private restore guide:
-     does its order fit the page's new steps 1 to 5? The builder's open point, a `.claude` folder that Claude Code made
-     before the restore, is a case the guide does cover. Nothing of the guide goes on GitHub.
-   - One refused call of the builder: a Microsoft Learn search for the default PowerShell script policy. It goes in Ben's queue
-     as a builder's denied call. It blocks nothing: the text names no default.
-   - The builder's table (issues/611 issuecomment-8187335731) ends with faults for the planner to read, in `CLAUDE.md`
-     and the session-dispatch README. Tell it when the PR has merged.
-2. **#612, the two skill updates** (low): Ben ran the block, the manager read the diff (one line and the two pins), and the
-   builder was told to go on. When it reports: re-proof with the check run once with no argument, the safety auditor's
-   table shown to Ben with the merge question. #43 then closes by its next weekly run.
-3. **#613, the README's Roadmap** (medium): waits for PR #617 to merge, and for the planner, who puts Ben's answer into the
-   body (`waits:planner`). His question is answered: "Clean up and extend check" (issuecomment-8187627929), on the findings of
-   issuecomment-8187380514. The draft of the new drift-check ticket is issuecomment-8187651756; its lane is the planner's to say.
-4. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
+1. **Close out `t611-setup-walk`** (#611) once the general manager reports the pull at `6489e0b`: `claude stop 2859cb5a`, the closeout's
+   dry run, then `--apply`, then `claude rm 2859cb5a`. Read `main`'s run on `6489e0b` first. Then tell the planner that the
+   walk table (issues/611 issuecomment-8187335731) ends with faults for it, in `CLAUDE.md` and the session-dispatch README.
+2. **#613, the README's Roadmap** (medium): it has Ben's go, and PR #617 is merged. It waits for `waits:planner` to go: its text
+   says that the clean-up of the uploads is an Action, and Ben rejected that (issuecomment-8188397423). Then dispatch.
+3. **The sync ticket** (draft: issues/613 issuecomment-8188398310): Ben's account follows this catalog, `ponytail` first. The planner
+   files and tiers it; Ben's go covers the trial. After its merge Ben gets the steps as a queue Action, and the old upload
+   goes only when the new one works.
+4. **`/microsoft-docs` for builders** (issues/611 issuecomment-8188213560): Ben adds the lines to the settings files of tools and Dugout
+   Standard by hand. When he says so, check that both files parse and hold the lines. The next builder shows whether it works.
+5. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
    view By result): not only the marks, also whether each open ticket's text, place and need still hold.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-29, 13:06 UTC: one mark, `held-closed` on #200, which the planner was told.
+     2026-12-29, 14:00 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben: the Action "Remove four old skill uploads from the Claude account" (#613), sent to the general manager at 13:49
-  UTC as a ready entry, Session 675883ff-d3cc-4404-99f7-398a1485b04f. Not seen in the queue file yet: look there first.
-  When he ticks it, check that `plugins/synced` in the configuration folder no longer holds the four.
+- On Ben: the settings lines of Next, item 4. The steps stand in this chat, not in the queue.
 - On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
-  version in his account and no start since 2026-09-26. Ask when the drift-check ticket is built.
-- On the planner: #613 (`waits:planner`).
+  version in his account and no start since 2026-09-26. Pair P11 of #620 will count it.
+- On the planner: #613 (`waits:planner`), with pair P12 of #620 and the sync ticket.
+- On the general manager: the pull after PR #617, and two settled entries to take out of the queue, both under Session
+  18ec56ea-fd18-41e1-b227-f5584d1f4647: "A builder was refused a search of Microsoft's documentation" and "Remove four old skill
+  uploads from the Claude account". Their Notes are recorded.
 
 ### In flight
 
-- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7, from `2685a6b`: PR #617, green by its own check, waits for the review.
-- `t612-skill-updates`, #612, low, session 77a4a543-eb26-48f2-99b5-6daad2c5e6ba, from `2685a6b`: at steps 4 and 5, no PR yet.
-  It has Ben's go, so it is not under the trial of #300.
-- Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text` and
-  `t596-catalog-count`; the branches on
+- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7: PR #617 merged as `6489e0b`; to be closed out.
+- Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
+  `t596-catalog-count` and `t612-skill-updates`; the branches on
   origin are left for the general manager's sweep.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
@@ -199,6 +190,11 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-29, Ben by button here: "All three, setup first" (issues/401 issuecomment-8186806418).
 - 2026-12-29, Ben by button here: "Clean up and extend check" for the old skill copies; all five July plans leave the README
   (issues/613 issuecomment-8187627929).
+- 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #618 at `c36f8f2` (pull/618 issuecomment-8188139925), and for PR #617 at
+  `7584f5b` (pull/617 issuecomment-8188140734).
+- 2026-12-29, Ben by button here: "All three projects" for `/microsoft-docs` (issues/611 issuecomment-8188213560).
+- 2026-12-29, Ben, from the pane and by button here: the four uploads stay, which replaces the clean-up above, and his account is to
+  follow "Ben's own catalog" (issues/613 issuecomment-8188397423).
 
 ## Reference
 
@@ -239,5 +235,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - Skill copies reach a session from three places: the live links, a real folder beside them, and Ben's account uploads under
   `plugins/synced`. The settings file marks the uploads off, and the app offers them all the same (issues/613 issuecomment-8187380514).
 - `deep-research` is no skill of this repository: it comes with the Claude desktop app (pull/583 issuecomment-8150496333).
+- The account's uploads serve claude.ai and Cowork, where this machine's skill links do not reach (issues/613 issuecomment-8188397423):
+  never propose removing one as a mere copy.
+- The catalog's `grill-me` and `grill-with-docs` only call `grilling` and `domain-modeling`; alone in an account they do nothing.
 - A builder's message can miss this session while it stands idle: the builder of #596 did not find it in the session
   list (2026-12-28). The builder's state-back on its ticket holds the report: look there and at `gh pr list`.
