@@ -325,7 +325,7 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    when no chat sent, and goes when the role runs.
 8. The owner's own clear, a closed chat and a refused clear leave no note, so nothing is sent. With no other chat open
    nobody sends to a cleared chat into which the owner types the start line; if that chat's first text is another
-   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.24.0
+   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.24.1, commit 9ddcadc
 
 ## Not covered
 
