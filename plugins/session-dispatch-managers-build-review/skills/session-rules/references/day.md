@@ -71,22 +71,25 @@ and none waits for another.
 1. **The planner sends each manager one message:** the abrupt end, save now.
 2. **Nothing more is started, asked, reset or merged.** A merge that has
    already begun is finished with its pull. An approved PR waits: the
-   owner's word stands on it for that head, and it is the first merge after
-   the recovery. A question goes in the queue.
+   manager writes the owner's word on the PR, where it stands for that head,
+   and it is the first merge after the recovery. A question goes in the queue.
 3. **Each manager sends each running builder one message** that holds the
    whole order, since a builder does not read this file: commit what is
    there with "unfinished" in the message, push, post one comment on the
    ticket that says what is half done, and end the turn. If a hook refuses
    the commit, the files stay where they are and the comment says so. A
    builder that does not answer in time is left: its worktree stays.
+   **Where the project's rules keep a branch off GitHub,** such as one whose
+   ticket has its detail in a draft advisory, the message says so: commit, do
+   **not** push, and name in the comment no more than those rules allow.
 4. **No run is waited for.** The save names it, and the morning reads its
    result or makes it again.
 5. **The short save.** No trim, no accuracy pass, no look back. Each role
    session puts one block at the top of Saved, pushes and confirms the push:
-   "Abrupt end" with the time in UTC and the time of its last full save;
-   then, in one line each, what is half done and on which branch, what the
-   owner said or decided that is on no ticket yet, what still runs, and what
-   was not checked.
+   "Abrupt end" with the time in UTC, the session's id and the time of its
+   last full save; then, in one line each, what is half done and on which
+   branch, what the owner said or decided that is on no ticket yet, what
+   still runs, and what was not checked.
 6. **No "prepared" line is sent.** The planner makes its own short save,
    reads each manager's state branch once, and tells the owner in a line who
    has saved and who has not. The owner need not wait for it.
@@ -120,25 +123,27 @@ asks for its `session-dispatch` command.
    and why.
 6. **Each manager,** reset or started by the owner, replaces its
    builders that have work left
-   (`references/reset.md`, "Builders").
+   (`references/reset.md`, "Builders"), after the recovery where one is
+   owed.
 
 ## The recovery, after an abrupt end
 
-It is owed by each role session whose Saved says "Abrupt end", and by each
-one whose Saved is neither that nor "prepared": then the day ended with no
-word at all, as in a crash. It comes before any other work: **in that
-project no builder is started and nothing is merged** until the planner has
-told the owner that the recovery is done (the owner, 2026-12-29).
+It is owed in the morning by each role session whose Saved says "Abrupt
+end", and by each one whose Saved is neither that nor "prepared": then the
+day ended with no word at all, as in a crash. It comes before any other
+work: **in that project no builder is started and nothing is merged** until
+the planner has said that the recovery is done (the owner, 2026-12-29).
 
 1. The planner does steps 1 and 2 of the morning, and then its own
-   recovery. A manager that ended abruptly counts as prepared for its reset,
-   and recovers in its first turn.
+   recovery. A manager that owes one counts as prepared for its reset, and
+   recovers in its first turn. One that owes none is reset after step 5.
 2. **The session reads what came after its last full save:** the commits,
    the PRs and the ticket comments since then; the queue; and, in a
    manager's case, each builder's worktree for files that are not committed
    or not pushed.
 3. **A read-only subagent reads the old chat.** Its record stays on the
-   PC: `~/.claude/projects/<folder>/<session id>.jsonl`, by the id in Saved.
+   PC: `~/.claude/projects/<folder>/<session id>.jsonl`, by the id in Saved,
+   and a later one of the same role where Saved is older than the last chat.
    The subagent reads the part after the last full save and returns three
    short lists, each line with its time: what the owner said or decided that
    the tickets may lack, open questions, and steps half done.
@@ -148,5 +153,6 @@ told the owner that the recovery is done (the owner, 2026-12-29).
    approval that stands nowhere but in the record is asked again.
 5. **Then the full save that was skipped:** the state file is trimmed, gets
    its accuracy pass and loses the "Abrupt end" block. A manager sends its
-   planner one line, and the planner tells the owner in a line or two what
-   was found, and what could not be recovered.
+   planner one line. When the last one is in, the planner tells the owner in a
+   line or two what was found, and what could not be recovered, and tells each
+   manager that builders and merges may start.

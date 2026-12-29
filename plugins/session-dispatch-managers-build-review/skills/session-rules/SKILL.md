@@ -37,7 +37,7 @@ is. A builder reads its file at its start, before it acts.
 | a queue entry, a relay, an answer or a comment from the pane | `references/parking.md` |
 | a reset of a manager, and a manager's first turn after one; a planner's own restart | `references/reset.md` |
 | a dispatch, a merge or a closeout in a project whose rules file has a lane table; opening or ending a second manager | `references/lanes.md` |
-| the owner's word that the day is over, and a planner's first turn of the morning | `references/day.md` |
+| the owner's word that the day is over; the first turn of the morning, a planner's always, another role's when its Saved does not say "prepared" | `references/day.md` |
 
 ## A role session's first turn
 

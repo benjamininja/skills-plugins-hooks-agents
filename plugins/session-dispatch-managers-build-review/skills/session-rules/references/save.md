@@ -35,10 +35,10 @@ session's clear boundary". A builder's save is in `references/builder.md`.
    manager's with the stop text; and last a manager's `session-dispatch`
    command. Only on the owner's ask does the whole `/compact` line replace
    them; its Keep text names the role, the session's id, where the state
-   is, open buttons and what is waited on. At its 300K save during the day
-   a planner then follows `references/reset.md`, "A planner's own restart",
-   and reads it again for that, also when it has read it before: a pull may
-   have changed it. At any other prep it waits for the owner.
+   is, open buttons and what is waited on. At its 300K save, before or while
+   the day ends, a planner then follows `references/reset.md`, "A planner's
+   own restart", and reads it again for that, also when it has read it before:
+   a pull may have changed it. At any other prep it waits for the owner.
 
    Where the `owner-queue` mod has a route that stores the start line,
    the session stores it there too, as the owner pastes it. If the
@@ -48,10 +48,10 @@ session's clear boundary". A builder's save is in `references/builder.md`.
 ## The accuracy pass at the end of the day
 
 At a relaxed end of the day, step 3 of the prep holds this pass, in every
-role session (the owner, 2026-12-24, tools #427). An abrupt end has the short
-save of `references/day.md`, and the pass comes in the morning. It is made at night and
+role session (the owner, 2026-12-24, tools #427). It is made at night and
 not in the morning: it costs more then, and that is wanted, because the
-session still has the context.
+session still has the context. After an abrupt end it is part of the
+morning's recovery (`references/day.md`).
 
 First the session runs `scripts/state_refs.py` of this plugin on its state
 file. It lists every ticket and PR that the file names, with its live

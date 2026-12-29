@@ -26,7 +26,8 @@ the manager reads no further here and ends its turn with one line
   and at an abrupt end, nothing is reset before the morning
   (`references/day.md`).
 - A manager with no work stays as it is. An idle manager that is not
-  prepared is asked, in one line, to prepare first.
+  prepared is asked, in one line, to prepare first, unless it owes a
+  recovery (`day.md`).
 
 ## How
 
@@ -87,8 +88,10 @@ A manager after a clear or a reset is still the session that dispatched
 the builders its state file names under In flight. It follows them up,
 relays the owner's answers to them and closes them out as before.
 
-In the morning a manager replaces each of its builders that has work
-left: a fresh builder on the same branch, on the same go
+In the morning a manager whose Saved does not say "prepared" **recovers
+first** (`references/day.md`): it starts no builder and merges nothing until
+its planner says so. Then a manager replaces each of its builders that has
+work left: a fresh builder on the same branch, on the same go
 (`session-dispatch`, `references/dispatch.md`, "Follow up"). A builder
 whose PR only waits for a review or for the merge word is not started.
 
