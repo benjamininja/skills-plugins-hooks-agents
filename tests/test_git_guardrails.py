@@ -2826,6 +2826,75 @@ def test_the_terminal_tools_name_in_a_command_makes_no_terminal_call(tool, on_fe
     assert result.returncode == 0, result.stderr.decode()
 
 
+# From the terminal tool, a -C counts only when its value is a full path written
+# out: nothing the shell still has to fill in, and no relative folder, whose
+# meaning depends on the folder the command runs in. Any other value is read as
+# if no -C was given.
+UNFIXED_FOLDERS = [".", "../x", "sub/dir", '"$PWD"', "~/repo", '"$(pwd)"', "/tmp/*", "${HOME}",
+                   "/tmp/!x", "C:/%TEMP%"]
+
+
+@pytest.mark.parametrize("folder", UNFIXED_FOLDERS)
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_push_naming_no_branch_with_a_dash_C_that_fixes_no_folder_is_refused_from_the_terminal_tool(folder, fixture, request):
+    project = request.getfixturevalue(fixture)
+    result = run_hook(f"git -C {folder} push", project_dir=project, tool=TERMINAL)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"full path" in result.stderr
+
+
+@pytest.mark.parametrize("folder", UNFIXED_FOLDERS)
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_force_delete_with_a_dash_C_that_fixes_no_folder_is_refused_from_the_terminal_tool(folder, fixture, request, gh, repo_with_branch):
+    set_pr(gh, "done-branch", tip(repo_with_branch, "done-branch"))
+    project = request.getfixturevalue(fixture)
+    result = run_hook(f"git -C {folder} branch -D done-branch", project_dir=project, tool=TERMINAL)
+    assert result.returncode == 2, result.stderr.decode()
+    assert b"full path" in result.stderr
+
+
+@pytest.mark.parametrize("folder", [".", "../x", '"$PWD"', "~/repo"])
+@pytest.mark.parametrize("fixture", ["on_main", "on_feature"])
+def test_a_push_naming_a_feature_branch_passes_with_any_dash_C_from_the_terminal_tool(folder, fixture, request):
+    project = request.getfixturevalue(fixture)
+    result = run_hook(f"git -C {folder} push -u origin my-feature", project_dir=project, tool=TERMINAL)
+    assert result.returncode == 0, result.stderr.decode()
+
+
+def test_a_dash_C_that_fixes_no_folder_is_still_judged_as_before_from_bash_and_powershell(on_main, on_feature):
+    for tool in TOOLS:
+        ok = run_hook("git -C . push", project_dir=on_feature, tool=tool)
+        assert ok.returncode == 0, ok.stderr.decode()
+        blocked = run_hook("git -C . push", project_dir=on_main, tool=tool)
+        assert blocked.returncode == 2, blocked.stderr.decode()
+
+
+def test_a_full_path_in_a_quoted_dash_C_still_counts_from_the_terminal_tool(on_main, on_feature):
+    ok = run_hook(f'git -C "{on_feature.as_posix()}" push', project_dir=on_main, tool=TERMINAL)
+    assert ok.returncode == 0, ok.stderr.decode()
+
+
+def test_a_failed_read_of_the_tool_names_counts_as_the_terminal_tool(on_feature, tmp_path):
+    # the name is in the input, so the read runs; if its grep fails, the tool
+    # is taken for the terminal tool: a -C that fixes no folder then counts for
+    # nothing. Without the stand-in the same command passes from Bash.
+    command = b"echo mcp__terminal__run_in_terminal ; git -C . push"
+    control = run_hook(command.decode(), project_dir=on_feature)
+    assert control.returncode == 0, control.stderr.decode()
+    body, marker = failing_stand_in(tmp_path, "grep", '[[ "$1" == -oE ]]')
+    result = run_with_function_file(shell_payload(command, "Bash"), on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for grep was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
+def test_a_failed_read_of_the_tool_names_refuses_an_input_with_no_command(on_feature, tmp_path):
+    body, marker = failing_stand_in(tmp_path, "grep", '[[ "$1" == -oE ]]')
+    payload = json.dumps({"tool_name": "Read", "tool_input": {"file_path": "x"}}).encode()
+    result = run_with_function_file(payload, on_feature, tmp_path, body)
+    assert marker.exists(), "the stand-in for grep was not called"
+    assert result.returncode == 2, result.stderr.decode(errors="replace")
+
+
 def test_the_matcher_of_the_settings_snippet_names_the_terminal_tool():
     snippet = json.loads((HOOK.parent / "settings-snippet.json").read_text(encoding="utf-8"))
     matcher = snippet["hooks"]["PreToolUse"][0]["matcher"]

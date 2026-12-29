@@ -6,7 +6,8 @@
 # desktop app's terminal tool, mcp__terminal__run_in_terminal) before
 # execution. All pass the command as tool_input.command. The terminal tool's
 # folder is the tab's and unknown here, so from it a push that names no branch
-# and a force branch delete are blocked unless the command has -C (#614).
+# and a force branch delete are blocked unless the command has -C with a full
+# path written out (#614).
 #
 # What changed from upstream:
 #   - `git push` is branch-aware: blocked only when the target is
@@ -109,6 +110,11 @@ RE_SET_SWITCH="git (checkout|switch)${ARGS}(${RE_CREATE}[[:space:]]+${RE_NAMED}$
 RE_TO_MAIN="git (checkout|switch)${ARGS}${RE_NAMED}${END}"
 RE_PUSH="git push${END}"
 RE_PUSH_MAIN="(^|[[:space:]:+]|refs/heads/)(main|master)${END}"
+# A -C value that fixes a folder (#614, from the terminal tool): a full path
+# written out, from the root or a drive, with nothing the shell still has to
+# fill in (no variable, substitution, glob, brace, history or percent sign).
+FULL_PATH='^([A-Za-z]:[/\\]|[/\\]).*$'
+FULL_PATH_FILL='[]$`*?[{}()!%]'
 # --- end of patterns ---------------------------------------------------------
 
 # What the block message shows until a command has been read, and the note a
@@ -389,7 +395,7 @@ check_force_branch_delete() {
   # The terminal tool's folder is not known (TERMINAL_TOOL, above): the merged-
   # PR check would ask in the wrong folder, so the command must name it.
   if [[ -n "$TERMINAL_TOOL" && -z "$cdir" ]]; then
-    block "force branch delete from the terminal tool, whose folder the hook cannot know, so the merged-PR check could ask in the wrong folder — give the folder with -C"
+    block "force branch delete from the terminal tool, whose folder the hook cannot know, so the merged-PR check could ask in the wrong folder — give the folder with -C, as a full path written out (no variable, tilde, substitution or glob)"
   fi
 
   if [[ "$pre" == *'$'* || "$pre" == *'`'* ]]; then
@@ -537,7 +543,7 @@ check_segment() {
       # checked out cannot be read: whatever it is, the branch must be named
       # (or the folder given with -C, which is judged as below).
       if [[ -n "$TERMINAL_TOOL" && -z "$cdir" ]]; then
-        block "a push that names no branch, from the terminal tool, whose folder the hook cannot know — name the branch, as in 'git push -u origin <branch>'"
+        block "a push that names no branch, from the terminal tool, whose folder the hook cannot know — name the branch, as in 'git push -u origin <branch>', or give the folder with -C as a full path written out"
       fi
       if [[ -n "$SWITCHED_TO_MAIN" ]]; then
         block "an earlier 'git $SWITCHED_TO_MAIN' in this command puts this push on main/master — push a feature branch and open a PR instead"
@@ -1282,6 +1288,15 @@ if [[ -n "$ANY_GIT" ]]; then
     || block "a helper program failed (sed, for the readings), so the command cannot be judged"
   mapfile -t CDIRS <<< "$CDIR_OUT"
   mapfile -t PRES <<< "$PRE_OUT"
+  # The one place a reading takes its folder. From the terminal tool a -C
+  # counts only when it is a full path written out: any other value (relative,
+  # a variable, a tilde, a substitution, a glob) fixes no folder the hook can
+  # know, and is read as if no -C was given (#614).
+  if [[ -n "$TERMINAL_TOOL" ]]; then
+    for ((k = 0; k < ${#CDIRS[@]}; k++)); do
+      [[ "${CDIRS[k]}" =~ $FULL_PATH && ! "${CDIRS[k]}" =~ $FULL_PATH_FILL ]] || CDIRS[k]=""
+    done
+  fi
 fi
 
 for ((k = 0; k < ${#TEXTS[@]}; k++)); do

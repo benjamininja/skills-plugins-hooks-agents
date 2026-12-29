@@ -19,29 +19,39 @@ Code's; this is a behavior adaptation.
   neither the input's top-level `cwd` nor `CLAUDE_PROJECT_DIR` says it. So for
   this tool, with no `-C` in the command, a push that names no branch (`HEAD`
   and `@` count as none) is blocked whatever is checked out, and the message
-  asks for the branch by name; and a force branch delete is blocked, since the
-  merged-PR check would ask in the wrong folder, and the message asks for `-C`
-  with the folder. With `-C` both are judged as for the other tools, and a
-  push that names a feature branch passes. It reads this tool only when the
-  settings that name the hook name the tool in the matcher
-  (`settings-snippet.json`).
-- **A helper program that fails blocks the command** (#614). The hook asks
+  asks for the branch by name or for `-C`; and a force branch delete is
+  blocked, since the merged-PR check would ask in the wrong folder, and the
+  message asks for `-C` with the folder, even for a branch whose pull request
+  has merged. A `-C` counts only when its value is a full path written out
+  (from the root or a drive, nothing the shell still has to fill in: no
+  variable, tilde, substitution or glob); any other value, a relative folder
+  included, is read as if no `-C` was given. With such a `-C` both are judged
+  as for the other tools, and a push that names a feature branch passes. It
+  reads this tool only when the settings that name the hook name the tool in
+  the matcher (`settings-snippet.json`).
+- **A `grep` or `sed` that fails blocks the command** (#614). The hook asks
   `grep` and `sed` for its readings of a command. When one of them cannot
   start or ends with an error, its empty output is not read as "nothing
   found": `grep` must end with 0 or 1, and `sed` with 0, or the command is
   blocked, as it already is when `awk` fails. Where the hook reads a helper's
-  output and an empty answer already ends in a block, nothing changed.
+  output and an empty answer already ends in a block, nothing changed. The
+  other helpers are not covered: when the `git` run that reads the checked-out
+  branch for a push that names no branch fails, the branch comes back empty
+  and the push passes, as before.
 
 - **`git push` is branch-aware, not blanket-blocked.** Upstream blocks
   every `git push`. This repo's actual need (see the direct-to-`main`
   incident this hook exists to prevent) is narrower: block pushes that
   *target* `main`/`master`, allow feature-branch pushes through. Detection:
-  - An explicit `main`/`master` token anywhere in the push's own words, in
-    any of its readings (covers `git push origin main`,
+  - An explicit `main`/`master` word in the push's own words, in any of its
+    readings: the whole word, after a space, a colon, a plus sign or
+    `refs/heads/` (covers `git push origin main`,
     `git push origin HEAD:main`, `git push origin :main` (delete),
     `git push origin feature:main`, `refs/heads/main`) → blocked regardless
     of what's currently checked out. A `main` in another segment of the
-    command (`git status; echo main`) is not the push's word.
+    command (`git status; echo main`) is not the push's word. A target
+    spelled as a partial ref path is not that word and passes, on `main` too;
+    the ruleset on `main` is the layer for it.
   - No explicit branch named at all (`git push`, `git push origin`,
     `git push -u origin`; `HEAD` and `@` name none) → implicitly targets
     whatever's checked out (from the terminal tool, with no `-C`, it is
@@ -292,9 +302,10 @@ Every layer that stands today, from the outside in:
    one that runs it. They bind the sessions that load them, and each one is
    a pattern, not a reading of the shell.
 3. **This hook**, the seatbelt in front of those: the second layer for pushes
-   and the only layer for the local destructive commands (`reset --hard`,
-   `clean -f`, `checkout .`, `restore .`, a force branch delete), which the
-   server never sees.
+   and, for the local destructive commands (`reset --hard`, `clean -f`,
+   `checkout .`, `restore .`, a force branch delete), which the server never
+   sees, the layer for every session; the builders' settings template also
+   denies one of them.
 4. **Work that is committed and pushed**, and GitHub's own restore of a
    branch that held a pull request. What keeps a loss small once the others
    have been passed.
@@ -311,8 +322,9 @@ class; none is fixed here.
 
 - **#200:** a program start that is given git's words as a list of its own.
 - **#213:** a push that deletes a remote branch with no delete flag. What
-  limits it: the builders' settings refuse it, a branch that held a pull
-  request can be restored on GitHub, and `main` can't be deleted.
+  limits it: the builders' settings in use here refuse it (the tracked
+  template of those settings does not), a branch that held a pull request
+  can be restored on GitHub, and `main` can't be deleted.
 - **A word made at run time inside an exemption** (reported on #295, older
   than it): a substitution that prints nothing can hide a word that one of
   the hook's exemptions reads, the restore exemption and the target of a
@@ -328,7 +340,8 @@ It does not see:
   `cwd` names (where the tool call starts) unless `-C <path>` is given or the
   command is not exactly a plain push (rule B above), which falls back to
   `CLAUDE_PROJECT_DIR`. From the terminal tool the folder is unknown, so a
-  bare push and a force branch delete need `-C` or a named branch
+  bare push needs a named branch or a full-path `-C`, and a force branch
+  delete needs a full-path `-C`
 - a push typed by hand in a terminal of any kind, or from another machine
 - a git name built at run time that the hook cannot read, that does not
   sit right before a guarded verb or a dash word, and with none of the odd
@@ -377,8 +390,10 @@ pushed, and the ruleset on `main` for a push to `main`.
 The ruleset above is the layer that cannot be bypassed locally; this hook
 is the seatbelt in front of it.
 
-The force-delete exemption trusts `gh`'s answer for the current repo's remote;
-it does not see a branch deleted from a script, an alias or a terminal.
+The force-delete exemption trusts `gh`'s answer for the current repo's remote,
+asked in the folder the command names with `-C` or else the session's own
+(from the terminal tool, only with a full-path `-C`); it does not see a branch
+deleted from a script, an alias or a terminal.
 
 ## Install (global — one machine-wide install, works in every repo)
 
