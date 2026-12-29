@@ -107,8 +107,7 @@ stays the owner's.
    announces the restart: that this planner is about to restart itself, the
    time in UTC, and the app's own id of its chat (`local_...`), which a clear
    keeps. The announcement holds for one hour.
-2. It goes on only when all of these hold. Otherwise it stays prepared, and
-   the owner types the lines.
+2. It goes on only when all of these hold. Otherwise it goes to step 5.
    - No question to the owner is open in its chat, and no subagent or
      background run of its own is at work.
    - The `owner-queue` mod's line in its prompt names the file for its note,
@@ -120,12 +119,22 @@ stays the owner's.
    it back: with anything but that one id in it, no pane sends and no card
    comes. Then it ends the turn.
 4. A message that waits makes the app refuse the clear, and one that comes
-   after the yes makes it drop the clear. The planner answers that message in
-   one line, as a prepared session does, and does step 3 again, the note
-   included. After the third time it stops and stays prepared. The clear is made
-   again unchanged only for a waiting message: any other refusal, one by the
-   app's auto mode too, is a denied call (`session-rules`), and the owner
-   types the lines.
+   after the yes makes it drop the clear. While managers work, this is the
+   normal case (tools #619). Another session's message comes in with the next
+   tool call, the app's note that a manager has finished a turn only when the
+   planner's own turn ends. So the planner makes one small call, and if nothing
+   comes in, it ends the turn and goes on in the one that the message opens. It
+   answers the message in one line, as a prepared session does, and does step 3
+   again at once, the note included: six tries in all. The clear is made again
+   unchanged only for a waiting message. Any other refusal, one by the app's
+   auto mode too, is a denied call (`session-rules`).
+5. A planner that could not clear itself stays prepared and asks the owner,
+   with a button at the end of its turn and never a pop-up, whether it is to
+   clear its chat now. The owner's yes there is the word for this one clear:
+   the planner announces the restart in Saved again, pushes it and does step 3,
+   with the tries of step 4. If that fails too, the owner types the lines. The
+   message says that a `/clear` typed by hand brings no start line by itself:
+   the pane can't tell it from a chat that the app has closed for being idle.
 
 It tells no manager beforehand. The chat is back in a minute or two, and a
 line to a manager would only wake it. What a manager sends in between stands
