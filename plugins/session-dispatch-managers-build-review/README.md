@@ -232,6 +232,16 @@ is named in `<user profile>/.claude/dispatch-projects.json`:
 { "projects": ["C:/path/to/the/main/checkout"] }
 ```
 
+The file may also hold the key `heavyPlaces`, a whole number from 1 to 3:
+how many heavy builders (`-Heavy`) may be at work at once across the
+listed projects. Without it the number is 1. The owner writes it by hand
+(`{ "projects": [...], "heavyPlaces": 2 }`), and goes back to one by
+deleting the line or writing 1. The template carries the key only as a
+note, `//heavyPlaces`, which begins with `Optional`, so
+`tools/drift_check.py` reads a real file with the key and one without it
+as the same. Any other value is refused by the dispatch script, with the
+file and the value named. A per-project number is not read.
+
 The script takes the profile folder from the system, not from an
 environment variable. A dry run works in any project and says whether
 `-Apply` would be refused there. In a project that is not on the list it
@@ -443,10 +453,20 @@ as above. The script reads the key and never writes it.
   are guesses, tuned from the readings the manager posts.
 
 **`-Heavy`** marks the builder as heavy (the brief's `Heavy: yes`).
-With `-Heavy` and `-Apply` the script refuses when a live builder of
-any project on the owner's list (or this project) is marked heavy, and
-names it. A dispatch without `-Heavy` is never held by a heavy builder,
-only by the floor.
+With `-Heavy` and `-Apply` the script refuses when as many live builders
+of the projects on the owner's list (and this project) are marked heavy
+as there are heavy places, and names all of them. A dispatch without
+`-Heavy` is never held by a heavy builder, only by the floor.
+
+- **The heavy places.** The number of heavy builders that may be at work
+  at once is the key `heavyPlaces` of the owner's list of projects
+  ([The owner's list of projects](#the-owners-list-of-projects)): a whole
+  number from 1 to 3, the same for every listed project. Without the key
+  it is 1. Any other value (0, 4, a text, a fraction, `null`, `true`) is
+  refused, with the file and the value named, in a dry run too. The
+  printed `heavy:` lines say `places: N, taken: M`. The memory hold, the
+  mark, who counts as at work and `-OverrideReason` do not change with
+  the number: a second heavy builder still needs the memory floor.
 
 - **Only a builder at work holds.** A heavy builder whose rows all say
   `status: idle` does not hold the slot, whatever their `state` says (a
@@ -488,10 +508,11 @@ only by the floor.
   live (a row, or a dispatch still running) leaves the heavy mark as it
   is. Otherwise a dispatch writes its own mark over the old one.
 - **Known limit.** Two heavy dispatches whose reads of the rows come
-  before either has written its mark can both pass: the window is the
-  few seconds from one script's read to its mark, not its setup list.
-  Heavy dispatches are rare and the harm is a slow machine for a while,
-  so no lock is built for it.
+  before either has written its mark can both pass, so the places can
+  go one over the number (two builders with one place, three with two):
+  the window is the few seconds from one script's read to its mark, not
+  its setup list. Heavy dispatches are rare and the harm is a slow
+  machine for a while, so no lock is built for it.
 
 **`-OverrideReason <text>`** lets both holds pass. With a non-empty
 reason the script prints the figures it read, the word `override` and
@@ -927,7 +948,12 @@ dry run creates nothing, that `-Apply` is refused in a project
 the owner has not listed, a profile's rules, base file and header, and
 the memory hold, the floor's rise, the heavy hold and the override, each
 through the dry run's `hold:` line, with a stub memory reader and stub
-session rows (see [The memory hold](#the-memory-hold)).
+session rows (see [The memory hold](#the-memory-hold)). The copy of the
+script that each test runs reads a list of projects of the test's own,
+beside the copy, never the owner's file; the heavy places are tested
+there: no key is one place, two places let a second heavy start through
+and hold a third, three places hold a fourth, an idle heavy builder takes
+no place, and 0, 4, a text, a fraction, `true` and `null` are refused.
 
 `tests/test_closeout.py` builds throwaway repositories and runs
 `closeout.py` against them on every platform: each refusal, a removal,
@@ -942,8 +968,8 @@ event on a transcript of 15 MB.
 
 A real start with `-Apply` has not been run from this plugin's tests.
 Nor has the `-Apply` refusal of a hold: `-Apply` reads the owner's real
-list of projects, so a test reaches the same verdict through the dry
-run, and a text test checks that `-Apply` refuses on it after the first
+list of projects (a test's copy reads a list of its own), so a test
+reaches the same verdict through the dry run, and a text test checks that `-Apply` refuses on it after the first
 read of the rows and before the fetch. The writing of the mark, and its not being taken down by a dispatch
 without `-Heavy`, also run only under `-Apply`: text tests pin their
 order and the missing `Remove-Item`, and the reading of a mark, live by
@@ -952,7 +978,9 @@ run. The heavy mark of another listed
 project is read by the code the tests run for this project's own
 builders, but a test cannot list a second project, so the first apply run
 with another listed project's builder live is its check: read the
-`heavy:` line.
+`heavy:` line. Two heavy builders at work at once, with `heavyPlaces` at 2
+in the owner's real file, has not been seen live: it is the owner's use
+(#551), and the managers read the times of the first two.
 One point to watch at the first one: whether `--disallowedTools` takes
 path-scoped rules such as `Edit(.claude/settings.json)`. If it does not,
 those rules are still enforced by the builders' settings file.

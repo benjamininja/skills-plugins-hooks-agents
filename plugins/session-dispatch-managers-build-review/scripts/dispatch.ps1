@@ -40,8 +40,13 @@
        memory read that fails, refuses the run before anything is made.
        The rate of pages read in and the share of the commit limit in use
        are printed on the same line and decide nothing
-   10. the heavy hold, with -Heavy: refuse when a live builder of any
-       project on the owner's list (or this one) is marked heavy. The mark
+   10. the heavy hold, with -Heavy: refuse when as many live builders of the
+       projects on the owner's list (and this one) are marked heavy as there
+       are heavy places, and name them all. The places are the key
+       heavyPlaces of the owner's list of projects, a whole number from 1 to
+       3; without the key there is one place, and any other value is refused
+       with the file and the value named. The printed heavy: line says how
+       many places there are and how many are taken. The mark
        is the file dispatch-mark in the builder's worktree admin folder,
        the folder named by the worktree's own .git file (under the main
        checkout's .git\worktrees, never under a .claude folder). With
@@ -683,11 +688,25 @@ foreach ($line in $extraLines) { Write-Output $line }
 # session could set.
 $listPath = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.claude\dispatch-projects.json'
 $listed = @()
+$heavyPlaces = 1
 if (Test-Path -LiteralPath $listPath -PathType Leaf) {
+    $listFile = $null
     try {
-        $listed = @((Get-Content -LiteralPath $listPath -Raw -Encoding UTF8 | ConvertFrom-Json).projects)
+        $listFile = Get-Content -LiteralPath $listPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $listed = @($listFile.projects)
     } catch {
         Refuse "the owner's list of projects is not valid JSON: $listPath"
+    }
+    # heavyPlaces: how many heavy builders may be at work at once. Optional;
+    # without the key it is 1. Only a JSON whole number from 1 to 3 is read.
+    if ($listFile -and $listFile.PSObject.Properties['heavyPlaces']) {
+        $value = $listFile.heavyPlaces
+        if (($value -is [int] -or $value -is [long]) -and $value -ge 1 -and $value -le 3) {
+            $heavyPlaces = [int]$value
+        } else {
+            $shown = if ($null -eq $value) { 'null' } else { ConvertTo-Json -InputObject $value -Compress -Depth 2 }
+            Refuse "heavyPlaces in the owner's list of projects must be a whole number from 1 to 3, and it is ${shown}: $listPath"
+        }
     }
 }
 $isListed = @($listed | Where-Object { $_ -and ("$_" -replace '/', '\').TrimEnd('\') -ieq $main }).Count -gt 0
@@ -878,6 +897,7 @@ foreach ($entry in $tops.Values) {
         }
     }
 }
+$heavyLive = @($heavyLive | Sort-Object Name)
 $liveCount = $mine.Count + $starting
 $worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
 
@@ -891,8 +911,13 @@ if ($first.Ok) {
     } elseif ($memory.Available -lt $floor) {
         $holds += "memory hold: available memory is $([int][math]::Round($memory.Available)) MB, below the floor of $floor MB for a project with $(Format-Builders $liveCount)"
     }
-    if ($Heavy -and $heavyLive.Count -gt 0) {
-        $holds += "heavy hold: the builder $($heavyLive[0].Name) ($($heavyLive[0].Top)) is live and marked heavy$(if ($heavyLive.Count -gt 1) { " (and $($heavyLive.Count - 1) more)" })"
+    if ($Heavy -and $heavyLive.Count -ge $heavyPlaces) {
+        $heavyNames = @($heavyLive | ForEach-Object { "$($_.Name) ($($_.Top))" }) -join ', '
+        if ($heavyLive.Count -eq 1) {
+            $holds += "heavy hold: the builder $heavyNames is live and marked heavy"
+        } else {
+            $holds += "heavy hold: the builders $heavyNames are live and marked heavy; $($heavyLive.Count) of $heavyPlaces heavy places are taken"
+        }
     }
 }
 $pagesText = if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
@@ -900,8 +925,12 @@ $commitText = if ($null -ne $memory.Commit -and $memory.Commit -is [ValueType]) 
 $floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $liveCount))" } else { 'floor not known (the session rows were not read)' }
 Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
 if ($Heavy) {
-    if ($heavyLive.Count -gt 0) {
-        Write-Output "heavy:     this dispatch is heavy (-Heavy); held by $($heavyLive[0].Name) in $($heavyLive[0].Top)"
+    if ($heavyLive.Count -ge $heavyPlaces) {
+        $heldBy = @($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) -join ', '
+        Write-Output "heavy:     this dispatch is heavy (-Heavy); held by $heldBy"
+    } elseif ($heavyLive.Count -gt 0) {
+        $atWorkNow = @($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) -join ', '
+        Write-Output "heavy:     this dispatch is heavy (-Heavy); a heavy place is free; at work: $atWorkNow"
     } elseif ($heavyIdle.Count -gt 0) {
         Write-Output "heavy:     this dispatch is heavy (-Heavy); no heavy builder of the $($roots.Count) project(s) read is at work"
     } else {
@@ -911,6 +940,7 @@ if ($Heavy) {
     Write-Output 'heavy:     this dispatch is not heavy; only the floor can hold it'
 }
 if ($Heavy) {
+    Write-Output "heavy:     places: $heavyPlaces, taken: $($heavyLive.Count)"
     foreach ($passed in $heavyIdle) {
         Write-Output "heavy:     passed over: the builder $($passed.Name) ($($passed.Top)) is marked heavy and idle, so it holds no slot"
     }
