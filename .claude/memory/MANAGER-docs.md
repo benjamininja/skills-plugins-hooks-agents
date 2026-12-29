@@ -41,15 +41,18 @@ Last accuracy pass: 2026-12-28, 23:28 UTC. Not checked: the other projects' sess
 The plan's weekly usage stood at 17% on 2026-12-29, 13:49 UTC. Look at it with `get_usage` before a reviewer or a
 builder is started.
 No subagent or background run is left. Two builders are at work, below. No memory was written: nothing new for it.
-This block: 169 lines, 13042 bytes.
+This block: 172 lines, 13450 bytes.
 
 ### Next
 
-1. **PR #617** (#611, the walk through a new machine's setup, medium), head `e9def45` when last read: the Ubuntu tests
-   were running and the builder had not yet reported green. Then the review (`tools-code-review` says which kind; it
+1. **PR #617** (#611, the walk through a new machine's setup, medium), head `e9def45`, **is reported green** (issues/611
+   issuecomment-8187667912); the three checks passed and the merge state was CLEAN at 13:50 UTC. Now the review (`tools-code-review` says which kind; it
    touches `hooks/*/README.md`), the re-proof, and Ben's merge word (README and `hooks/`).
    - Beside CI the manager runs `tools/drift_check.py` once and reads the seam with the owner's private restore guide:
-     does its order fit the page's new steps 1 to 5? Nothing of the guide goes on GitHub.
+     does its order fit the page's new steps 1 to 5? The builder's open point, a `.claude` folder that Claude Code made
+     before the restore, is a case the guide does cover. Nothing of the guide goes on GitHub.
+   - One refused call of the builder: a Microsoft Learn search for the default PowerShell script policy. It goes in Ben's queue
+     as a builder's denied call. It blocks nothing: the text names no default.
    - The builder's table (issues/611 issuecomment-8187335731) ends with faults for the planner to read, in `CLAUDE.md`
      and the session-dispatch README. Tell it when the PR has merged.
 2. **#612, the two skill updates** (low): Ben ran the block, the manager read the diff (one line and the two pins), and the
@@ -78,7 +81,7 @@ This block: 169 lines, 13042 bytes.
 
 ### In flight
 
-- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7, from `2685a6b`: PR #617, at CI.
+- `t611-setup-walk`, #611, medium, session 2859cb5a-2306-462d-873f-8e2fd3079db7, from `2685a6b`: PR #617, green by its own check, waits for the review.
 - `t612-skill-updates`, #612, low, session 77a4a543-eb26-48f2-99b5-6daad2c5e6ba, from `2685a6b`: at steps 4 and 5, no PR yet.
   It has Ben's go, so it is not under the trial of #300.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text` and
