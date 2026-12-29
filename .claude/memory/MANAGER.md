@@ -8,22 +8,21 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 15:05 UTC, by session
+2026-12-29, 15:20 UTC, by session
 993bd3ff-7963-4054-97e3-9d1c099c6619 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:58 UTC on 2026-12-29 by the planner's reset.
 Not prepared: at work. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-No background run and no reviewer of this manager is at work. `origin/main` and both checkouts are at `02b0407` (PR #621, then the docs
-lane's PR #626, two seconds apart); the runs on `0bc8351` and `02b0407` were not finished at this save. The last accuracy pass was made in
-the evening of 2026-12-28. Worktrees: the main checkout, four state worktrees, `planner-text`, `t614-guard-last`, `t620-drift-copies` and
-the docs lane's `t625-account-marketplace`.
+No background run and no reviewer of this manager is at work. `origin/main` and both checkouts are at `be7fa8c` (PR #624); its run on
+`main` was not finished at this save, the two before it are green. The last accuracy pass was made in the evening of 2026-12-28.
+Worktrees: the main checkout, four state worktrees, `planner-text`, `t614-guard-last` and whatever the docs lane has open.
 
 ### Next
 
 Two PRs may go in one merge question, each at its head; `main`'s run on its newest commit is read first, and between two merges.
 
-Not read yet: `main`'s runs on `0bc8351` and `02b0407`. No merge before both have finished green. No closeout pull is owed now.
+Not read yet: `main`'s run on `be7fa8c`. No merge before it has finished green. No closeout pull is owed now.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`,
 the READMEs, milestones, labels and board 4, label `lane:docs`. This manager keeps
@@ -40,16 +39,12 @@ manager's. How it was worked (the mod's tests, the version's five places, the me
    tests in six shards (the run at `46273ae` passed, 1,691 of 1,883 with 192 skipped, and does not count for a new head). Last, Ben's merge
    word by button (a hook's blocking rules and an ADR). #200 and #213 close with it. After the pull the planner sends an Action for Ben's
    settings, and the private file is deleted.
-2. **#620** (low, the drift check sees real skill folders), PR #624 at `ef73e74`: reviewed at `b8910ce` with no blocking finding (pull/624
-   issuecomment-8189154966; cost 63,564 tokens, not posted yet); the later commit changes the two help lines alone, read. At `ef73e74` the
-   hygiene range run passed and `--only P11` gave 1, on purpose until dynasty's #1149 (issues/620 issuecomment-8189551527). Left: CI at
-   this head, the re-proof comment with the cost, the merge on Green alone (`tools/` and `tests/` only), the pull and the closeout.
-3. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
+2. **Step 5 of #191,** the small switch, which Ben chose (the planner's message of 2026-12-27; draft: issues/191
    issuecomment-8123587639, corrected by issuecomment-8126683332). One Action comes from the planner on a morning before builders
    start. **Until then nothing is entered in the queue for it.**
-4. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
+3. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
    heavy builders side by side post their browser tests' times there; the app managers of dynasty and dugout are asked.
-5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
+4. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
    changes `isHeard()` or `adopted()` in the mod's `register.tsx`; seven looks at the pane are Ben's, whenever he has it open
    (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
 
@@ -63,7 +58,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing; it is empty. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: one Action of the docs manager, "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
+  b15ffb4b-80a9-4042-bf4f-2d52c7204906). None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 - On the planner: nothing.
 
@@ -71,14 +67,12 @@ issuecomment-8122889755).
 
 - **t614-guard-last,** #614, session 626b33ff-c2f3-4106-b4d2-6e1325afdc06: medium, branch `worktree-t614-guard-last`, from `5cf3665`,
   started 2026-12-29 at 13:38 UTC (issues/614 issuecomment-8187382121). PR #623 at `46273ae`; it works on F1.
-- **t620-drift-copies,** #620, session 1c564b1e-2548-4980-a680-65460079ab9a: low, branch `worktree-t620-drift-copies`, from `4b6dcb8`,
-  started 2026-12-29 at 14:04 UTC, under the trial of #300. PR #624 at `ef73e74`, waits for CI.
 
-The last sweep by this manager was after PR #621, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #624, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573 and #605, all merged, and #620, in work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605 and #620, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -117,6 +111,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-29: #624 merged on Green alone as `be7fa8c` (pull/624 issuecomment-8189964268), closed out. It closed #620.
 - 2026-12-29: Ben's word for #621, "Merge", by button here (pull/621 issuecomment-8189705476); merged as `0bc8351`, its worktree closed
   out. #619 stays open with the planner (issues/619 issuecomment-8189705404).
 - 2026-12-29: Ben's "Remove it" for the folder `planner-426` and its branch, by button in the pane (issues/426 issuecomment-8188152027);
