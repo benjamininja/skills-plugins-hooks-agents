@@ -36,9 +36,18 @@ development:
   block of `~/.claude/settings.json` and nowhere else (the `owner-queue`
   README, Install, says why and how to check).
 
+For every session, `<this folder>` is the plugin's folder in the live clone
+(the central README, "Installation"), never in a checkout where work is in
+progress. A running session keeps the plugins it started with: quit the desktop
+app fully, tray icon included, and start it again.
+
 `claude plugin validate <this folder>` checks the manifest.
 
 ## What the project owner does by hand
+
+**A project that is already set up,** on a new machine: its clone brings the
+tracked files, so do not copy the templates of steps 3 and 5 over them. What it
+lacks is in the central repository's `docs/setup/machine-layout.md`, step 6.
 
 No agent creates or edits these files. The plugin's skills forbid it, and
 the builders' example settings file denies it. The managers' example file
@@ -199,6 +208,10 @@ no fetch, no branch, no worktree. A config with no `setupFull` key runs
 list's name and its lines. A missed `-FullSetup` is not caught by the
 script: the builder's work fails at the first missing package.
 
+**The main checkout's own `.venv` comes first:** the owner makes it, once per
+project. For the central repository the commands are in its
+`docs/setup/machine-layout.md`, step 6.
+
 **The light form.** A light `.venv` is a venv made with the main
 checkout's `.venv\Scripts\python.exe` and no pip, plus one `.pth` file
 in its `Lib\site-packages` that names the main checkout's
@@ -348,6 +361,13 @@ dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Ticket <number or issue URL> | -NoTicket <reason>]
              [-Project <folder>] [-Apply]
 ```
+
+It is a Windows PowerShell script in this plugin's `scripts/` folder. Name it by
+its full path in the live clone, and run it from the project's main checkout or
+give that folder with `-Project`. Where PowerShell refuses to run a script,
+start it as
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File <path>\dispatch.ps1`,
+with the same parameters after it.
 
 Without `-Apply` the script reads the config, the brief, the deny list
 and the profile, reads the session rows and the machine's memory and

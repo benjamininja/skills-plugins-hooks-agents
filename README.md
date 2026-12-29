@@ -238,6 +238,7 @@ knows what to reach for without re-deriving it.
 | **tdd** | Writing tests — red-green-refactor, seam discipline |
 | **diagnosing-bugs** | Something's broken/throwing/slow and the cause isn't obvious |
 | **ponytail** | Every code-writing turn — YAGNI ladder, auto-active by design |
+| **read-the-damn-docs** | Code against a third-party API, SDK, framework or CLI: the current official docs first |
 
 **Domain: Power BI / Microsoft Fabric** — the model layer and research
 skills; the report flow was removed 2026-12-26 (#54):
