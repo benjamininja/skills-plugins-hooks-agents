@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:07 UTC, by session
+2026-12-29, 14:09 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
@@ -43,9 +43,7 @@ manager's. How it was worked (the mod's tests, the version's five places, the me
    start. **Until then nothing is entered in the queue for it.**
 4. **#551,** what is left: two heavy places are live since 2026-12-29 (issues/551 issuecomment-8187026005). The managers of the first two
    heavy builders side by side post their browser tests' times there; the app managers of dynasty and dugout are asked.
-5. **The local branch `docs/planner-restart-426`** (#426): Ben deletes it by hand, an Action in the queue, since the git guard refuses it.
-   When he marks it done: `git branch --list` shows it gone, then the entry leaves (issues/426 issuecomment-8188152027).
-6. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
+5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): the remark F1 of PR #607's review goes with the next ticket that
    changes `isHeard()` or `adopted()` in the mod's `register.tsx`; seven looks at the pane are Ben's, whenever he has it open
    (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
 
@@ -59,10 +57,9 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: the Action "Delete the last piece of planner-426 by hand" (#426), `Session:`
-  9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c; and two of the docs manager's, `Session:` 18ec56ea-fd18-41e1-b227-f5584d1f4647, which leave
-  when it says so: the Action "Remove four old skill uploads from the Claude account" (#613) and the Decision "A builder was refused a
-  search of Microsoft's documentation" (issues/611 issuecomment-8188016372).
+- On Ben, in the queue: nothing of this manager's. Two entries of the docs manager's, `Session:` 18ec56ea-fd18-41e1-b227-f5584d1f4647,
+  leave when it says so: the Action "Remove four old skill uploads from the Claude account" (#613) and the Decision "A builder was
+  refused a search of Microsoft's documentation" (issues/611 issuecomment-8188016372), on which Ben left a comment.
 - On the planner: nothing that holds anything up.
 
 ### In flight
@@ -115,7 +112,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
-- 2026-12-29: Ben's "Remove it" for the folder `planner-426` and its branch, by button in the pane (issues/426 issuecomment-8188152027).
+- 2026-12-29: Ben's "Remove it" for the folder `planner-426` and its branch, by button in the pane (issues/426 issuecomment-8188152027);
+  all of it is gone, the local branch by his own hand (issues/426 issuecomment-8188217424).
 - 2026-12-29: Ben's word for #616, "Merge", by button here (pull/616 issuecomment-8187928040); merged as `4b6dcb8`, its worktree closed
   out. It closed #615.
 - 2026-12-29: Ben's word for #609, "Merge", by button here (pull/609 issuecomment-8187655096); merged as `02bb3c4`, closed out. It
