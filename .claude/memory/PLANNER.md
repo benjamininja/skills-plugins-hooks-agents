@@ -10,26 +10,26 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 14:18 UTC.
+Last state-back: 2026-12-29, 14:34 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 14:18 UTC, by session 87e9c4d9-d4cd-4ad5-a12d-7cce523fc187 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:57 UTC by the pane.
+2026-12-29, 14:34 UTC, by session 87e9c4d9-d4cd-4ad5-a12d-7cce523fc187 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:57 UTC by the pane.
 **Prepared, at the size alarm, at about 310K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat.
-**This planner is about to restart itself: announced on 2026-12-29 at 14:18 UTC, for the chat with the app id above.** It clears its own chat and the `owner-queue` pane sends the start line. How it went goes on #619.
-Both managers were reset today (docs 13:54 UTC, general 14:00 UTC) and are at work; neither has said that it is prepared. Both checkouts stood at `6489e0b` by the general manager's report.
+**This planner is about to restart itself: announced on 2026-12-29 at 14:34 UTC, for the chat with the app id above,** on Ben's press of 'Clear now' in this chat, after three refused clears (issues/619 issuecomment-8188524495). It clears its own chat and the `owner-queue` pane sends the start line. How it went goes on #619: it is the button's first use.
+Both managers were reset today (general 14:00 UTC, docs about 14:26 UTC) and are at work; neither has said that it is prepared. Both checkouts stood at `6489e0b` by their reports.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the body of #482, and Reference.
 Size of this block: 100 lines / about 11000 bytes (budget 300 / 18,000).
 
 ### Next
 
 1. **#619, a planner's own restart.** Ben chose the button (issuecomment-8188399206): a planner that can't clear itself asks him, and clears on his yes.
-   - **PR #621** at `8661969`, worktree `planner-619`, holds the text, with the three allow lines for `/microsoft-docs` (#611). The general manager has it: one document review, the re-proof, then Ben's merge word in its chat. No local test run was finished on it; CI at the head is the proof.
+   - **PR #621** at `8661969`, worktree `planner-619`, holds the text, with the three allow lines for `/microsoft-docs` (#611). The general manager has it: one document review, the re-proof, then Ben's merge word in its chat. No local test run was finished on it; CI at the head is the proof. **The review has one blocking finding, F1, for this planner's one answer** (pull/621 issuecomment-8188486523): after Ben's yes, step 5 of `reset.md` skips the conditions of step 2. Answer on the PR, push, then one line to the general manager.
    - **dotclaude pull request 34** at `6c837e7`: one paragraph in the user-wide `CLAUDE.md` (point 3 of #619). **Ask Ben's merge word here, by button.** After it: pull the live folder, run `root-memory-propagation-auditor`, remove the worktree of the branch `docs/note-before-start-line`.
    - Two of three projects have restarted by themselves today. 'Done when' asks for a second day.
-2. **#613 carries `waits:planner`** for a draft: the catalog as a marketplace, so that Ben's Claude account follows it for `ponytail` first (issuecomment-8188398310, on his 'Ben's own catalog'). To settle before filing: does it need a revision of ADR-0011? Then file it with a tier, and take the label off. #613 itself is corrected and in Ready; the docs manager was told.
+2. **#613 carries `waits:planner`** for a draft: the catalog as a marketplace, so that Ben's Claude account follows it for `ponytail` first (issuecomment-8188398310, on his 'Ben's own catalog'). To settle before filing: does it need a revision of ADR-0011? Then file it with a tier, and take the label off. #613 itself is PR #622, in review; its builder parked two items for the planner (issues/613 issuecomment-8188522800): the ponytail and caveman note, and two skills missing in the README's Routing. The label now stands on #620, whose ruling is posted: take it off.
 3. **The next text pull request,** for Ben's word: `PROJECT-RULES.md` says that the planner runs `tools/drift_check.py --only P11` once in its first turn of the morning (after #620 has merged); `CLAUDE.md` names the `.venv` and its packages; the README of session-dispatch gets its four faults (4.1, 4.3, 4.9, 4.11 of issues/611 issuecomment-8187335731). PR #617 has merged, so nothing holds the last two.
    **#620, the drift check,** is with a builder of the general manager. The pair P12 has left it (issuecomment-8188465595), since Ben keeps the uploads in his account.
 4. **#614, the guard hook's last small ticket,** is with a builder of the general manager. Its detail: the draft advisory GHSA-gp45-c8rq-2888, section S. After its merge: an Action for Ben with the exact matcher for his user settings, one line to the two other planners, and the local memory note `count-scripts-for-295` goes.
@@ -41,7 +41,7 @@ Size of this block: 100 lines / about 11000 bytes (budget 300 / 18,000).
 
 8. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). Left: #614; then one line without a finding on #482, and the local memory notes on the review go. The point for Ben alone is answered (local memory).
 9. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-10. **Cards:** In Progress: #426, #191, #551, #614, #619, #620. In Review: none (PR #621 is part of #619). In Ready: #613.
+10. **Cards:** In Progress: #426, #191, #551, #614, #619, #620. In Review: none (PR #621 is part of #619). In Ready: none. #613 is in review (PR #622).
 11. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -55,7 +55,7 @@ Size of this block: 100 lines / about 11000 bytes (budget 300 / 18,000).
 
 - **On Ben:** the merge word for PR #621, in the general manager's chat when it asks; the merge word for dotclaude pull request 34, not asked yet; his edit of this project's builders' settings file (#611, steps in the docs manager's chat). Later: the Action after #614, the Action of item 9.
 - **On the general manager:** PR #621, and the builders of #614 and #620.
-- **On the docs manager:** the dispatch of #613.
+- **On the docs manager:** PR #622.
 - **On the two other planners:** nothing is due. An objection to the form of a map would come on issues/586.
 - **Running beside this chat:** nothing.
 
