@@ -10,19 +10,20 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 12:59 UTC, at the size alarm.
+Last state-back: 2026-12-29, 13:03 UTC, right before the live try of the restart.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 12:59 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
-**Prepared, at the size alarm, at about 310K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work. This prep is the chance for the live try of item 6: Ben was asked in this chat as it ended; without his yes he types the two lines. The general manager is at work; the docs manager and the owner-queue manager are prepared since 2026-12-28 and closed. `main` and both checkouts stood at `1094d4a` at the start of the day.
+2026-12-29, 13:03 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
+**Prepared, at the size alarm, at about 310K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work. **The live try of item 6 runs now, on Ben's yes by button ("Try it"):** this planner clears its own chat, and the `owner-queue` pane of another open chat sends the start line (issues/426 issuecomment-8186398537). The general manager is at work; the docs manager and the owner-queue manager are prepared since 2026-12-28 and closed. `main` and both checkouts stood at `1094d4a` at the start of the day.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the two draft advisories, the body of #482, and Reference.
-This block: 119 lines, about 15251 bytes.
+This block: 120 lines, about 15626 bytes.
 
 ### Next
 
+**Before anything else: the result of the live try, on issues/426.** Did the start line come from the pane, with nothing typed by Ben, and does the pane show this session as the planner? Post it with the times. On a pass: item 6 says what follows. On a fail: what was seen, and the hold stays.
 **First, for Ben: what the docs manager takes up.** He asked on 2026-12-29 what it and the owner-queue manager could advance. The candidates A, B and C and the advice (A first, C beside it, then B) stand at issues/401 issuecomment-8186277820, and he was told them in this chat. Ask him by button, unless he has answered here already; then file the tickets, tiers and cards, and reset the docs manager. The owner-queue manager starts once, after the live try, for a last measurement and three document errors, and closes its lane.
 **The morning's start is done** (2026-12-29). No ticket and no PR carries `waits:planner`.
 **The switch of #191 (item 5) waits** for a morning with no builder at work.
