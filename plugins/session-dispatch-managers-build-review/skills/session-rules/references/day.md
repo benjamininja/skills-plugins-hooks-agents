@@ -6,12 +6,24 @@ of the steps (the owner, tools #427). How a prep and its accuracy
 pass are made is in `references/save.md`, and how a reset is made in
 `references/reset.md`.
 
-## End of day
+## Which end
 
 The owner says once, to any one planner, that the day is over. That
-planner tells the other planners in one message each, and starts its own
-part. The message only stops new work and asks for a save. It approves
-nothing, so a planner acts on it as it stands.
+planner tells the other planners in one message each, unless the owner has
+told them or named only some of the projects, and starts its own part. The
+message only stops new work and asks for a save. It approves nothing, so a
+planner acts on it as it stands.
+
+- **Relaxed,** unless the owner's words say otherwise. Work in hand
+  finishes in its own time.
+- **Abrupt,** when the owner's words say that it must be quick, such as
+  "stop now" or "I have to go". Ending comes first, and the morning pays
+  for it with a recovery. The owner can turn a relaxed end into an abrupt
+  one at any time.
+
+Every message about the end says which of the two it is.
+
+## The relaxed end
 
 1. **No new work, and nothing is forced closed** (the owner, 2026-12-27).
    From that word on no builder is started, and no ticket is taken up that
@@ -28,20 +40,58 @@ nothing, so a planner acts on it as it stands.
    step in hand and saves as `references/builder.md` says. An idle builder
    that has pushed is not woken, unless the review of its PR needs its
    answer that evening.
-4. **Each manager** reads the main branch's CI once and notes each
+4. **The planner stays up until its last manager is done** (the owner,
+   2026-12-29). It answers what a manager needs for the work in hand, and
+   takes up nothing else.
+   - A manager at its size limit that still has such work is reset as
+     during the day. The line below its start line says that the day is
+     ending and names that work.
+   - A planner at its own limit restarts itself as during the day, while a
+     manager is still at work. Its Saved says since when the day is ending,
+     and that end holds for the fresh one: it starts nothing new, and it
+     resets no manager that is prepared for the morning.
+5. **Each manager** reads the main branch's CI once and notes each
    builder's branch and head under In flight. When its work in hand has
    finished or is saved, it does the prep with the accuracy pass. A run
    that must finish is named in Saved. Where a project has more than one
    manager, the one that writes the owner's queue prepares last, when its
-   planner says that the others have and that step 5 is done: so a question
+   planner says that the others have and that step 6 is done: so a question
    of the evening still gets into the queue.
-5. **The planner looks back.** It goes through what the owner typed and
+6. **The planner looks back.** It goes through what the owner typed and
    answered that day, and checks that every topic agreed on has an issue.
-6. **The planner's own prep comes last,** with the accuracy pass. Its
+7. **The planner's own prep comes last,** with the accuracy pass. Its
    Next list then starts with the order of the morning: which managers
    have work, what each does first, and which stay closed.
 
-The owner types no clear in the evening. The prepared sessions wait, no
+## The abrupt end
+
+Ten minutes for everyone is the aim. All sessions save at the same time,
+and none waits for another.
+
+1. **The planner sends each manager one message:** the abrupt end, save now.
+2. **Nothing more is started, asked, reset or merged.** A merge that has
+   already begun is finished with its pull. An approved PR waits: the
+   owner's word stands on it for that head, and it is the first merge after
+   the recovery. A question goes in the queue.
+3. **Each manager sends each running builder one message** that holds the
+   whole order, since a builder does not read this file: commit what is
+   there with "unfinished" in the message, push, post one comment on the
+   ticket that says what is half done, and end the turn. If a hook refuses
+   the commit, the files stay where they are and the comment says so. A
+   builder that does not answer in time is left: its worktree stays.
+4. **No run is waited for.** The save names it, and the morning reads its
+   result or makes it again.
+5. **The short save.** No trim, no accuracy pass, no look back. Each role
+   session puts one block at the top of Saved, pushes and confirms the push:
+   "Abrupt end" with the time in UTC and the time of its last full save;
+   then, in one line each, what is half done and on which branch, what the
+   owner said or decided that is on no ticket yet, what still runs, and what
+   was not checked.
+6. **No "prepared" line is sent.** The planner makes its own short save,
+   reads each manager's state branch once, and tells the owner in a line who
+   has saved and who has not. The owner need not wait for it.
+
+**After either end** the owner types no clear. The saved sessions wait, no
 planner restarts itself, and nothing is reset before the morning. If the
 owner takes work up again, the session the owner writes to goes on, and
 repeats its prep after it.
@@ -71,3 +121,32 @@ asks for its `session-dispatch` command.
 6. **Each manager,** reset or started by the owner, replaces its
    builders that have work left
    (`references/reset.md`, "Builders").
+
+## The recovery, after an abrupt end
+
+It is owed by each role session whose Saved says "Abrupt end", and by each
+one whose Saved is neither that nor "prepared": then the day ended with no
+word at all, as in a crash. It comes before any other work: **in that
+project no builder is started and nothing is merged** until the planner has
+told the owner that the recovery is done (the owner, 2026-12-29).
+
+1. The planner does steps 1 and 2 of the morning, and then its own
+   recovery. A manager that ended abruptly counts as prepared for its reset,
+   and recovers in its first turn.
+2. **The session reads what came after its last full save:** the commits,
+   the PRs and the ticket comments since then; the queue; and, in a
+   manager's case, each builder's worktree for files that are not committed
+   or not pushed.
+3. **A read-only subagent reads the old chat.** Its record stays on the
+   PC: `~/.claude/projects/<folder>/<session id>.jsonl`, by the id in Saved.
+   The subagent reads the part after the last full save and returns three
+   short lists, each line with its time: what the owner said or decided that
+   the tickets may lack, open questions, and steps half done.
+4. **That list is a report.** The session checks each line against the
+   ticket. A decision that the owner's own message in that record shows is
+   put on its ticket, in the owner's words. A go, a merge word or any other
+   approval that stands nowhere but in the record is asked again.
+5. **Then the full save that was skipped:** the state file is trimmed, gets
+   its accuracy pass and loses the "Abrupt end" block. A manager sends its
+   planner one line, and the planner tells the owner in a line or two what
+   was found, and what could not be recovered.

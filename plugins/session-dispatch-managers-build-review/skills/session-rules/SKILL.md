@@ -263,10 +263,9 @@ the word, a planner's own restart and the fallback are in
   `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
 - the owner will be away for more than about an hour, or ends the day: the
-  prep before, the clear or the reset on return. At the end of the day the
-  prep waits for the work in hand (`references/day.md`) and holds the
-  accuracy pass of `references/save.md`. A manager left unprepared prepares
-  first; any other starts from the pushed state.
+  prep before, the clear or the reset on return. The day has a relaxed and
+  an abrupt end, each with its own save (`references/day.md`). A manager
+  left unprepared prepares first; any other starts from the pushed state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
 record, state-back, flush memory, hand over. A session that has not read

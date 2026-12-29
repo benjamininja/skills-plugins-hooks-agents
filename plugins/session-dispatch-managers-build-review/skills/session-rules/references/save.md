@@ -47,8 +47,9 @@ session's clear boundary". A builder's save is in `references/builder.md`.
 
 ## The accuracy pass at the end of the day
 
-When the owner ends the day, step 3 of the prep holds this pass, in every
-role session (the owner, 2026-12-24, tools #427). It is made at night and
+At a relaxed end of the day, step 3 of the prep holds this pass, in every
+role session (the owner, 2026-12-24, tools #427). An abrupt end has the short
+save of `references/day.md`, and the pass comes in the morning. It is made at night and
 not in the morning: it costs more then, and that is wanted, because the
 session still has the context.
 

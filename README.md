@@ -154,7 +154,7 @@ the personal `~/.claude/skills/`.
 
 | Skill | Description | Source |
 |-------|-------------|--------|
-| **ponytail** | YAGNI ladder for any coding task: does this need to exist → reuse what's here → stdlib → native → existing dependency → one line → minimum code. Auto-active every response, default intensity `full`. It covers both sides: the smallest change that fully solves the task, and a reply a busy human understands in one read. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| **ponytail** | YAGNI ladder for any coding task: does this need to exist → reuse what's here → stdlib → native → existing dependency → one line → minimum code. A session starts it, and it then holds for the whole session; default intensity `full`. It covers both sides: the smallest change that fully solves the task, and a reply a busy human understands in one read. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 
 **Agent discipline** (cross-cutting; model-invocable):
 
@@ -243,7 +243,7 @@ knows what to reach for without re-deriving it.
 |-------|-------------------|
 | **tdd** | Writing tests — red-green-refactor, seam discipline |
 | **diagnosing-bugs** | Something's broken/throwing/slow and the cause isn't obvious |
-| **ponytail** | Every code-writing turn — YAGNI ladder, auto-active by design |
+| **ponytail** | Every code-writing turn — YAGNI ladder; a session starts it once, and it then holds |
 | **read-the-damn-docs** | Code against a third-party API, SDK, framework or CLI: the current official docs first |
 
 **Domain: Power BI / Microsoft Fabric** — the model layer and research
