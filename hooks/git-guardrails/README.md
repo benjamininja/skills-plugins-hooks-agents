@@ -3,22 +3,59 @@
 A Claude-Code-native `PreToolUse` hook adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills)'
 [`skills/misc/git-guardrails-claude-code`](https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code).
-Intercepts the Bash and PowerShell tools and blocks dangerous git commands
-before they execute. Upstream's hook format already matches Claude Code's;
-this is a behavior adaptation.
+Intercepts the Bash and PowerShell tools, and the desktop app's terminal
+tool (`mcp__terminal__run_in_terminal`, #614), and blocks dangerous git
+commands before they execute. Upstream's hook format already matches Claude
+Code's; this is a behavior adaptation.
 
 ## What changed from upstream, and why
+
+- **The terminal tool of the desktop app is read as a shell tool** (#614).
+  It types a command into a tab of the Terminal panel; its input has the same
+  `command` key. The hook knows it by its name in the hook input, so a Bash or
+  PowerShell call starts no extra program for it, and an input of this tool
+  with no readable command is blocked. The folder the command runs in is the
+  tab's (the tool's own `cwd` for a new tab, unknown for a tab used again), and
+  neither the input's top-level `cwd` nor `CLAUDE_PROJECT_DIR` says it. So for
+  this tool, with no `-C` in the command, a push that names no branch (`HEAD`
+  and `@` count as none) is blocked whatever is checked out, and the message
+  asks for the branch by name or for `-C`; and a force branch delete is
+  blocked, since the merged-PR check would ask in the wrong folder, and the
+  message asks for `-C` with the folder, even for a branch whose pull request
+  has merged. A `-C` counts only when its value is a full path written out
+  (from the root or a drive, nothing the shell still has to fill in: no
+  variable, tilde, substitution or glob); any other value, a relative folder
+  included, is read as if no `-C` was given. With such a `-C` both are judged
+  as for the other tools, and a push that names a feature branch passes. It
+  reads this tool only when the settings that name the hook name the tool in
+  the matcher (`settings-snippet.json`).
+- **A `grep` or `sed` that fails blocks the command** (#614). The hook asks
+  `grep` and `sed` for its readings of a command. When one of them cannot
+  start or ends with an error, its empty output is not read as "nothing
+  found": `grep` must end with 0 or 1, and `sed` with 0, or the command is
+  blocked, as it already is when `awk` fails. Where the hook reads a helper's
+  output and an empty answer already ends in a block, nothing changed. The
+  other helpers are not covered: when the `git` run that reads the checked-out
+  branch for a push that names no branch fails, the branch comes back empty
+  and the push passes, as before.
 
 - **`git push` is branch-aware, not blanket-blocked.** Upstream blocks
   every `git push`. This repo's actual need (see the direct-to-`main`
   incident this hook exists to prevent) is narrower: block pushes that
   *target* `main`/`master`, allow feature-branch pushes through. Detection:
-  - An explicit `main`/`master` token anywhere in the command (covers
-    `git push origin main`, `git push origin HEAD:main`,
-    `git push origin :main` (delete), `git push origin feature:main`) →
-    blocked regardless of what's currently checked out.
+  - An explicit `main`/`master` word in the push's own words, in any of its
+    readings: the whole word, after a space, a colon, a plus sign or
+    `refs/heads/` (covers `git push origin main`,
+    `git push origin HEAD:main`, `git push origin :main` (delete),
+    `git push origin feature:main`, `refs/heads/main`) → blocked regardless
+    of what's currently checked out. A `main` in another segment of the
+    command (`git status; echo main`) is not the push's word. A target
+    spelled as a partial ref path is not that word and passes, on `main` too;
+    the ruleset on `main` is the layer for it.
   - No explicit branch named at all (`git push`, `git push origin`,
-    `git push -u origin`) → implicitly targets whatever's checked out;
+    `git push -u origin`; `HEAD` and `@` name none) → implicitly targets
+    whatever's checked out (from the terminal tool, with no `-C`, it is
+    blocked instead, above);
     falls back to `git rev-parse --abbrev-ref HEAD` and blocks only if
     that's `main`/`master`. The branch is read in this order: the
     command's own `-C` path; then the top-level `cwd` field of the hook
@@ -246,40 +283,66 @@ this is a behavior adaptation.
   `LC_ALL=C` first, so a byte that is not valid UTF-8 and an emoji read the
   same with a UTF-8 locale set and with none. An empty input ends with exit
   0. An input with no command in it is blocked, unless it names a tool that
-  is neither Bash nor PowerShell (those exit 0). So is a command that is
+  is not a shell tool (Bash, PowerShell or the terminal tool; any other
+  exits 0). So is a command that is
   empty once its escapes are read, or empty once its line continuations
   are joined (a lone backslash before a newline).
 
 ## Layered-defense note
 
-**The first layer is a GitHub ruleset on `main`**: require a pull request,
-block force pushes, block deletion. GitHub then refuses any direct push to
-`main` however the command is spelled, from any tool or machine. Set it in
-every repo this hook guards. This hook is the second layer for pushes, and
-the only layer for the local destructive commands (`reset --hard`,
-`clean -f`, `checkout .`, `restore .`, a force branch delete), which the
-server never sees.
+Every layer that stands today, from the outside in:
 
-**Known limits in a repo with no ruleset on `main`** (#168): these still
-push to `main` past the hook.
+1. **A GitHub ruleset on `main`**: require a pull request, block force
+   pushes, block deletion. GitHub then refuses any direct push to `main`
+   however the command is spelled, from any tool or machine. Set it in every
+   repo this hook guards. It is the layer that cannot be bypassed locally.
+2. **The deny rules of the settings files** (the owner's files, and the
+   builders' settings, which also leave a command that matches no allow rule
+   refused). A deny rule refuses a command that names its pattern, not only
+   one that runs it. They bind the sessions that load them, and each one is
+   a pattern, not a reading of the shell.
+3. **This hook**, the seatbelt in front of those: the second layer for pushes
+   and, for the local destructive commands (`reset --hard`, `clean -f`,
+   `checkout .`, `restore .`, a force branch delete), which the server never
+   sees, the layer for every session; the builders' settings template also
+   denies one of them.
+4. **Work that is committed and pushed**, and GitHub's own restore of a
+   branch that held a pull request. What keeps a loss small once the others
+   have been passed.
 
-- A refspec built at run time (F4): `git push origin HEAD:$b` with
-  `b=main`. A quoted refspec (`HEAD:ma''in`, `ma"in"`) is read and blocked.
-- `git switch -t origin/main` (F13), when no local `main` exists, creates a
-  local `main` without setting the switch.
-- `git switch -c "$x"main` with `$x` unset (listed on #168).
+**Known limits in a repo with no ruleset on `main`** (#168): these classes
+still push to `main` past the hook. No form is printed here.
+
+- A target name built at run time. A quoted target is read and blocked.
+- A local `main` made by a switch that does not name it, when no local
+  `main` exists.
+
+**Accepted as known limits** (the owner, 2026-12-29, #614). Each is named by
+class; none is fixed here.
+
+- **#200:** a program start that is given git's words as a list of its own.
+- **#213:** a push that deletes a remote branch with no delete flag. What
+  limits it: the builders' settings in use here refuse it (the tracked
+  template of those settings does not), a branch that held a pull request
+  can be restored on GitHub, and `main` can't be deleted.
+- **A word made at run time inside an exemption** (reported on #295, older
+  than it): a substitution that prints nothing can hide a word that one of
+  the hook's exemptions reads, the restore exemption and the target of a
+  push.
 
 This hook is a text match on one tool call made by **Claude Code itself**.
 It does not see:
 
 - git run from inside a script, a Makefile, or a shell alias/function
 - `gh api` or any other tool that writes to the remote without `git push`
-- a `cd` in an earlier tool call, or one built at run time. A bare
-  `git push` is judged against the folder the hook input's `cwd` names
-  (where the tool call starts) unless `-C <path>` is given or the command
-  is not exactly a plain push (rule B above), which falls back to
-  `CLAUDE_PROJECT_DIR`
-- a direct terminal `git push`, or another machine
+- a `cd` in an earlier tool call, or one built at run time. From Bash and
+  PowerShell a bare `git push` is judged against the folder the hook input's
+  `cwd` names (where the tool call starts) unless `-C <path>` is given or the
+  command is not exactly a plain push (rule B above), which falls back to
+  `CLAUDE_PROJECT_DIR`. From the terminal tool the folder is unknown, so a
+  bare push needs a named branch or a full-path `-C`, and a force branch
+  delete needs a full-path `-C`
+- a push typed by hand in a terminal of any kind, or from another machine
 - a git name built at run time that the hook cannot read, that does not
   sit right before a guarded verb or a dash word, and with none of the odd
   marks above next to the verb, such as a word built by syntax with no
@@ -327,8 +390,10 @@ pushed, and the ruleset on `main` for a push to `main`.
 The ruleset above is the layer that cannot be bypassed locally; this hook
 is the seatbelt in front of it.
 
-The force-delete exemption trusts `gh`'s answer for the current repo's remote;
-it does not see a branch deleted from a script, an alias or a terminal.
+The force-delete exemption trusts `gh`'s answer for the current repo's remote,
+asked in the folder the command names with `-C` or else the session's own
+(from the terminal tool, only with a full-path `-C`); it does not see a branch
+deleted from a script, an alias or a terminal.
 
 ## Install (global — one machine-wide install, works in every repo)
 
@@ -337,8 +402,10 @@ it does not see a branch deleted from a script, an alias or a terminal.
 2. Merge `settings-snippet.json`'s `hooks.PreToolUse` entry into
    `~/.claude/settings.json` (merge into the existing `PreToolUse` array if
    one is already there — don't overwrite other hooks or settings). The
-   matcher is `Bash|PowerShell`: both tools pass the command as
-   `tool_input.command`. With the snippet's `timeout` of 120 and `onFailure`
+   matcher is `Bash|PowerShell|mcp__terminal__run_in_terminal`: the three
+   tools pass the command as `tool_input.command`. A settings file whose
+   matcher is the older `Bash|PowerShell` leaves the terminal tool unread.
+   With the snippet's `timeout` of 120 and `onFailure`
    of `block`, a command is refused when the hook can't judge it, and that
    needs Claude Code 2.1.295 or later; if the hook's own file is broken,
    every shell command is refused until it is mended from a terminal outside

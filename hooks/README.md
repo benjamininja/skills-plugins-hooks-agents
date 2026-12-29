@@ -9,15 +9,15 @@ configured via `settings.json`) that belong to this central repo.
 [mattpocock/skills/misc/git-guardrails-claude-code](https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code)
 (already Claude-Code-native — no format porting needed). When this repository
 read upstream in July 2026, `mattpocock/skills` had no `hooks/` directory, so
-nothing else was left behind there. A `PreToolUse` hook intercepting the Bash and PowerShell tools:
+nothing else was left behind there. A `PreToolUse` hook intercepting the Bash and PowerShell tools and the desktop app's terminal tool:
 `git push` is now **branch-aware** — blocked only when the target is
 `main`/`master`, feature-branch pushes are allowed (upstream blanket-blocks
 all push); `reset --hard`/`clean -f(d)`/`checkout .`/`restore .`
 stay blanket-blocked, unchanged; a force branch delete (`branch -D`) passes
 only when the branch's pull request has merged. No `jq` dependency (bash's own matching, and `sed` for a long input). See its
 own README for the full adaptation rationale, the layered-defense caveat
-(only intercepts Claude Code's own Bash- and PowerShell-tool git calls, not a direct
-terminal push or another machine), and install steps.
+(only intercepts Claude Code's own Bash-, PowerShell- and terminal-tool git calls, not a push
+typed by hand in a terminal or another machine), and install steps.
 
 ## `skill-catalog-health` — installed and active
 

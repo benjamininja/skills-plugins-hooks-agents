@@ -2,8 +2,12 @@
 # git-guardrails — adapted from mattpocock/skills' git-guardrails-claude-code
 # (github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code).
 #
-# PreToolUse hook intercepting shell tool calls (Bash and PowerShell) before
-# execution. Both tools pass the command as tool_input.command.
+# PreToolUse hook intercepting shell tool calls (Bash, PowerShell and the
+# desktop app's terminal tool, mcp__terminal__run_in_terminal) before
+# execution. All pass the command as tool_input.command. The terminal tool's
+# folder is the tab's and unknown here, so from it a push that names no branch
+# and a force branch delete are blocked unless the command has -C with a full
+# path written out (#614).
 #
 # What changed from upstream:
 #   - `git push` is branch-aware: blocked only when the target is
@@ -49,8 +53,8 @@
 # block, and never toward an exemption.
 #
 # Layered-defense note: this is a text match on one tool call. It does not
-# see git run from inside a script file, `gh api`, an alias, a direct
-# terminal push, or another machine — see hooks/git-guardrails/README.md.
+# see git run from inside a script file, `gh api`, an alias, a push typed by
+# hand in a terminal, or another machine — see hooks/git-guardrails/README.md.
 # The GitHub ruleset on `main` is the layer that cannot be bypassed locally.
 
 set -uo pipefail
@@ -106,6 +110,11 @@ RE_SET_SWITCH="git (checkout|switch)${ARGS}(${RE_CREATE}[[:space:]]+${RE_NAMED}$
 RE_TO_MAIN="git (checkout|switch)${ARGS}${RE_NAMED}${END}"
 RE_PUSH="git push${END}"
 RE_PUSH_MAIN="(^|[[:space:]:+]|refs/heads/)(main|master)${END}"
+# A -C value that fixes a folder (#614, from the terminal tool): a full path
+# written out, from the root or a drive, with nothing the shell still has to
+# fill in (no variable, substitution, glob, brace, history or percent sign).
+FULL_PATH='^([A-Za-z]:[/\\]|[/\\]).*$'
+FULL_PATH_FILL='[]$`*?[{}()!%]'
 # --- end of patterns ---------------------------------------------------------
 
 # What the block message shows until a command has been read, and the note a
@@ -144,9 +153,17 @@ is_long() { ((${#1} > LONG)); }
 # #289: grep and bash's own `=~` disagree on such bytes (with `\xffgit`, grep
 # finds `git` as a word and bash does not), and grep's answer is the one the
 # rules were written against. Plain ASCII is matched by bash itself.
+#
+# A `grep` that ends with a status other than 0 or 1 did not work, and its
+# silence is not "no match" (#614): the command is blocked. The text goes in as
+# a here-string, so no pipe status is mixed into the answer.
 matches() {
   if has_high_byte "$1"; then
-    echo "$1" | grep -qE -- "${!2}"
+    local st
+    grep -qE -- "${!2}" <<< "$1"
+    st=$?
+    ((st <= 1)) || block "a helper program failed (grep ended with status $st), so the command cannot be judged"
+    ((st == 0))
   else
     [[ "$1" =~ ${!2} ]]
   fi
@@ -171,16 +188,48 @@ if is_long "$INPUT"; then
 else
   [[ "${INPUT//$'\n'/ }" =~ $RAW_RE ]] && RAW=${BASH_REMATCH[1]}
 fi
-# True when the input names a tool and none it names is Bash or PowerShell.
-names_only_other_tools() {
-  local line name found=""
+# The shell tool of the desktop app that types a command into a tab of its
+# Terminal panel (#614). It is read as Bash and PowerShell are, but the hook
+# cannot know the folder its command runs in (see TERMINAL_TOOL below).
+TERMINAL_TOOL_NAME=mcp__terminal__run_in_terminal
+# The tool names the input holds, lowercased, into TOOL_NAMES. A `grep` that
+# fails is told by TOOL_NAMES_FAILED, so a failed read is never "no tool named".
+TOOL_NAMES=() TOOL_NAMES_FAILED=""
+read_tool_names() {
+  local out st line name
+  TOOL_NAMES=() TOOL_NAMES_FAILED=""
+  out=$(printf '%s\n' "${INPUT//$'\n'/ }" | grep -oE -- "$TOOL_NAME_RE")
+  st=$?
+  ((st <= 1)) || TOOL_NAMES_FAILED=1
   while IFS= read -r line; do
     [[ -n "$line" ]] || continue
-    found=1
     name=${line#*:}; name=${name#*\"}; name=${name%\"}
-    case "${name,,}" in bash|powershell) return 1 ;; esac
-  done < <(printf '%s\n' "${INPUT//$'\n'/ }" | grep -oE -- "$TOOL_NAME_RE")
-  [[ -n "$found" ]]
+    TOOL_NAMES+=("${name,,}")
+  done <<< "$out"
+}
+# Set when the input names the terminal tool. The folder its command runs in is
+# the tab's: the tool's own `cwd` for a new tab, unknown for a tab used again.
+# The input's top-level cwd and CLAUDE_PROJECT_DIR say nothing about it. A
+# plain substring test comes first, so a Bash or PowerShell call starts no
+# program here; a read that fails counts as the terminal tool.
+TERMINAL_TOOL=""
+if [[ "${INPUT,,}" == *"$TERMINAL_TOOL_NAME"* ]]; then
+  read_tool_names
+  [[ -n "$TOOL_NAMES_FAILED" ]] && TERMINAL_TOOL=1
+  for name in "${TOOL_NAMES[@]}"; do
+    [[ "$name" == "$TERMINAL_TOOL_NAME" ]] && TERMINAL_TOOL=1
+  done
+fi
+# True when the input names a tool and none it names is a shell tool: Bash,
+# PowerShell or the terminal tool.
+names_only_other_tools() {
+  local name
+  read_tool_names
+  [[ -z "$TOOL_NAMES_FAILED" && ${#TOOL_NAMES[@]} -gt 0 ]] || return 1
+  for name in "${TOOL_NAMES[@]}"; do
+    case "$name" in bash|powershell|"$TERMINAL_TOOL_NAME") return 1 ;; esac
+  done
+  return 0
 }
 # No command in a non-empty input ends with exit 0 only for a tool that is not
 # a shell tool. An empty input ends with exit 0 too. Anything else is blocked.
@@ -343,6 +392,12 @@ check_force_branch_delete() {
   done
   [[ -n "$del" && -n "$frc" ]] || return 0
 
+  # The terminal tool's folder is not known (TERMINAL_TOOL, above): the merged-
+  # PR check would ask in the wrong folder, so the command must name it.
+  if [[ -n "$TERMINAL_TOOL" && -z "$cdir" ]]; then
+    block "force branch delete from the terminal tool, whose folder the hook cannot know, so the merged-PR check could ask in the wrong folder — give the folder with -C, as a full path written out (no variable, tilde, substitution or glob)"
+  fi
+
   if [[ "$pre" == *'$'* || "$pre" == *'`'* ]]; then
     block "force branch delete with \$ or a backtick — name each branch literally"
   fi
@@ -437,7 +492,8 @@ check_segment() {
   squeeze "$sw_all"; sw_all=$SQUEEZED
   if matches "$sw_all" RE_SWITCH; then
     local set_switch t set_hit=""
-    set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//')
+    set_switch=$(echo "$sw_all" | sed -nE 's/.*git ((checkout|switch).*)/\1/p' | sed -E 's/[[:space:]]+$//') \
+      || block "a helper program failed (sed, for a switch), so the command cannot be judged"
     # Setting reads the text both ways, quotes deleted (`ma''in`) and quotes
     # spaced (`"$x"main`, where deleting the quotes first would fuse `$x` and
     # `main`): either one matching sets the switch, which fails closed.
@@ -483,6 +539,12 @@ check_segment() {
     refs=$(uncommented "$rest" | tr ' ' '\n' | grep -vE '^(-|$)' | tail -n +2 \
       | grep -vE '^\+?(HEAD|@)$' || true)
     if [[ -z "$refs" ]]; then
+      # From the terminal tool the folder is not known, so which branch is
+      # checked out cannot be read: whatever it is, the branch must be named
+      # (or the folder given with -C, which is judged as below).
+      if [[ -n "$TERMINAL_TOOL" && -z "$cdir" ]]; then
+        block "a push that names no branch, from the terminal tool, whose folder the hook cannot know — name the branch, as in 'git push -u origin <branch>', or give the folder with -C as a full path written out"
+      fi
       if [[ -n "$SWITCHED_TO_MAIN" ]]; then
         block "an earlier 'git $SWITCHED_TO_MAIN' in this command puts this push on main/master — push a feature branch and open a PR instead"
       fi
@@ -1192,6 +1254,8 @@ for ((k = 0; k < ${#TEXTS[@]}; k++)); do
 done
 if ((${#HIGH[@]})); then
   HIGH_OUT=$(printf '%s\n' "${HIGH[@]}" | grep -nE -- "$RE_GIT" 2>&1)
+  HIGH_ST=$?
+  ((HIGH_ST <= 1)) || block "a helper program failed (grep ended with status $HIGH_ST), so the command cannot be judged"
   HIGH_READ=1
   if [[ -n "$HIGH_OUT" ]]; then
     while IFS= read -r LINE; do
@@ -1215,13 +1279,24 @@ CDIRS=() PRES=()
 if [[ -n "$ANY_GIT" ]]; then
   CDIR_OUT=$(printf '%s\n' "${TEXTS[@]}" \
     | sed -E -e "s/.*git(\.exe)?[[:space:]]+(.*[[:space:]])?-C[[:space:]]+${VAL}.*/\3/" -e 't q' -e 'z' \
-      -e ':q' -e 's/^"(.*)"$/\1/' -e "s/^'(.*)'\$/\1/")
+      -e ':q' -e 's/^"(.*)"$/\1/' -e "s/^'(.*)'\$/\1/") \
+    || block "a helper program failed (sed, for the -C folder), so the command cannot be judged"
   PRE_OUT=$(printf '%s\n' "${TEXTS[@]}" \
     | sed -E -e "s/^([[:space:]]*)git(\.exe)?(${GLOBAL_OPT_ANY})+[[:space:]]+/\1git /" \
       -e "s/git(\.exe)?(${GLOBAL_OPT})+[[:space:]]+/git /g; s/git\.exe([[:space:]]|$)/git /g" \
-      -e 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g')
+      -e 's/[0-9]*(>>?|<)[[:space:]]*[^[:space:]]*/ /g') \
+    || block "a helper program failed (sed, for the readings), so the command cannot be judged"
   mapfile -t CDIRS <<< "$CDIR_OUT"
   mapfile -t PRES <<< "$PRE_OUT"
+  # The one place a reading takes its folder. From the terminal tool a -C
+  # counts only when it is a full path written out: any other value (relative,
+  # a variable, a tilde, a substitution, a glob) fixes no folder the hook can
+  # know, and is read as if no -C was given (#614).
+  if [[ -n "$TERMINAL_TOOL" ]]; then
+    for ((k = 0; k < ${#CDIRS[@]}; k++)); do
+      [[ "${CDIRS[k]}" =~ $FULL_PATH && ! "${CDIRS[k]}" =~ $FULL_PATH_FILL ]] || CDIRS[k]=""
+    done
+  fi
 fi
 
 for ((k = 0; k < ${#TEXTS[@]}; k++)); do

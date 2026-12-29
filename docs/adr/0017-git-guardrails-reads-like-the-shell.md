@@ -1,7 +1,9 @@
 # git-guardrails reads commands by the shell's rules, and tries what it can't read as git
 
 - Status: proposed. The decision text below is a draft for Ben to accept
-  at PR review, before merge (Ben's ruling on #168, question 4).
+  at PR review, before merge (Ben's ruling on #168, question 4). Revised
+  2026-12-29 (Revision 1 below: the terminal tool, a failed helper, and the
+  accepted limits of #200 and #213).
 - Date: 2026-11-14
 - Scope: `hooks/git-guardrails/block-dangerous-git.sh`, its README and
   `tests/test_git_guardrails.py`
@@ -202,3 +204,20 @@ same next spellings waiting: `g\it`, `$'\x67it'`, `/usr/bin/g?t`,
   sentence is not read as a mark before the word after it, so the commonest
   such prose passes; right after another mark it is a real command form and
   stays refused. The rest is written with a file tool.
+
+## Revision 1 (2026-12-29): the terminal tool, a failed helper, and accepted limits
+
+Ticket: tools #614, closing #200 and #213. The decision above does not change.
+
+- The hook also reads the desktop app's terminal tool as a shell tool. Its
+  folder is the tab's and unknown to the hook, so from that tool a push that
+  names no branch and a force branch delete are refused unless the command
+  gives the folder with `-C` as a full path written out.
+- A `grep` or `sed` that fails where the hook reads its output for a reading
+  of the command refuses the command, as a failed `awk` already did.
+- The limit on a git global option of one dash that the hook does not know
+  (#200, named twice under Consequences above) is
+  accepted as a known limit by Ben on 2026-12-29, by class: a program start
+  that is given git's words as a list of its own. #213, a push that deletes a
+  remote branch with no delete flag, is accepted the same way. The hook's
+  README lists both, with what keeps a loss small.
