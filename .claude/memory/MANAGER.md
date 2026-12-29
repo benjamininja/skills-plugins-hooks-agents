@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 14:19 UTC, by session
+2026-12-29, 14:23 UTC, by session
 9efeeefb-ea8d-4f1e-a3d0-d48b4ec3943c (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 14:00 UTC on 2026-12-29 by the planner's reset.
 **At work, not prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `6489e0b` (PR #617); its test run on `main` was still going at this save. Two builders of this
+`origin/main` and both checkouts are at `6489e0b` (PR #617); its test run on `main` is green. Two builders of this
 manager run (In flight), no reviewer. The last accuracy pass was made in the evening of 2026-12-28. Worktrees at this save: the main
 checkout, four state worktrees, `t614-guard-last`, `t620-drift-copies`, the planner's `planner-619`, and the docs lane's `t611-setup-walk` and
 `t612-skill-updates`.
@@ -61,8 +61,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing; it is empty. By hand, outside it: three lines for the builders' settings file, so that builders can use
-  the skill `microsoft-docs` (issues/611 issuecomment-8188213560, the docs manager's). The next dispatch after his edit shows it.
+- On Ben, in the queue: nothing of this manager's. One Action of the docs manager's, `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906:
+  "Add three lines so that builders of this project can use /microsoft-docs" (#611). The next dispatch after his edit shows whether it works.
 - On the planner: its answer to F1 of PR #621. It was about to restart itself when the finding went out; the PR holds the ask.
 
 ### In flight
@@ -92,7 +92,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 18ec56ea-fd18-41e1-b227-f5584d1f4647
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id b15ffb4b-80a9-4042-bf4f-2d52c7204906
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
