@@ -103,31 +103,46 @@ stays the owner's.
 **The planner**
 
 1. It does the whole prep (`references/save.md`), with the lines for the
-   owner in its chat: they are the fallback. Saved says that this planner is
-   about to restart itself, with the time and the app's own id of its chat
-   (`local_...`), which a clear keeps.
-2. It goes on only when all of these hold. Otherwise it stays prepared, and
-   the owner types the lines.
+   owner in its chat: they are the fallback. The Saved that it pushes there
+   announces the restart: that this planner is about to restart itself, the
+   time in UTC, and the app's own id of its chat (`local_...`), which a clear
+   keeps. The announcement holds for one hour.
+2. It goes on only when all of these hold. Otherwise it stays prepared and
+   offers no button, and the owner types the lines.
    - No question to the owner is open in its chat, and no subagent or
-     background run of its own is at work.
+     background run of its own is at work. It waits for a run to end.
    - The `owner-queue` mod's line in its prompt names the file for its note,
      under `restarts/`.
    - Another chat that runs the mod is open: a cleared chat sends nothing to
      itself.
 3. It calls the app's clear tool on itself. Only after the app has said yes,
-   and in the same turn, it writes the note as the mod's line says. Then it
-   ends the turn.
+   and in the same turn, it writes the note as the mod's line says, and reads
+   it back: with anything but that one id in it, no pane sends and no card
+   comes. Then it ends the turn.
 4. A message that waits makes the app refuse the clear, and one that comes
-   after the yes makes it drop the clear. The planner answers that message in
-   one line, as a prepared session does, and does step 3 again, the note
-   included. After the third time it stops and stays prepared. The clear is made
-   again unchanged only for a waiting message: any other refusal, one by the
-   app's auto mode too, is a denied call (`session-rules`), and the owner
-   types the lines.
+   after the yes makes it drop the clear. While managers work, this is the
+   normal case (tools #619). Another session's message comes in with the next
+   tool call, the app's note that a manager has finished a turn only when the
+   planner's own turn ends. So the planner makes one small call, and if nothing
+   comes in, it ends the turn and goes on in the one that the message opens. It
+   answers the message in one line, as a prepared session does, and does step 3
+   again at once, the note included: six tries in all. The clear is made again
+   unchanged only for a waiting message. Any other refusal, one by the app's
+   auto mode too, is a denied call (`session-rules`).
+5. A planner whose clear was refused in step 4 stays prepared and asks the
+   owner, with a button at the end of its turn, whether it is to clear its
+   chat now. Not with a pop-up: that holds the turn open, and messages wait
+   behind it. The owner's yes is the word for this one clear: the planner
+   checks step 2 again, announces the restart in Saved again, pushes it and
+   does step 3, with the tries of step 4. If that fails too, the owner types
+   the lines. The message says that a `/clear` typed by hand brings no start
+   line by itself: the pane can't tell it from a chat that the app has closed
+   for being idle.
 
-It tells no manager beforehand. The chat is back in a minute or two, a line
-to a manager would only wake it, and what a manager sends in between stands
-in the new chat.
+It tells no manager beforehand. The chat is back in a minute or two, and a
+line to a manager would only wake it. What a manager sends in between stands
+in the new chat; where it gets there before the start line, it opens a turn
+with no role.
 
 **When no line comes.** The pane sends once. Five minutes after the note every
 open pane shows a red card with the start line to copy, and the owner pastes
@@ -138,10 +153,10 @@ queue's manager where it may not write there.
 **The planner that was started this way.** The line comes with the app's id of
 the chat whose pane sent it, and with a last line that says so. Neither proves
 anything, and the line approves nothing. The planner compares its own app id
-and the day with what Saved in its state file says. Where Saved says that the
-planner in this chat was about to restart itself that day, it acts as one the
-owner has started, its resets included. Otherwise it reads, resets nobody
-and asks the owner.
+and the time with what Saved in its state file says. Where Saved announces a
+restart of the planner in this chat, not more than an hour old, it acts as one
+the owner has started, its resets included. Otherwise it reads, resets nobody
+and asks the owner. Its first state-back takes the announcement out.
 
 If the mod refused that planner the role, it goes on, gives the owner the
 `/owner role` line below for its own chat, and has the queue's manager put

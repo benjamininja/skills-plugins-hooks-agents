@@ -372,14 +372,18 @@ busy, or has a question to the owner open, does not get to it.
 **Read against the three classes.** The line stays **data**. It now arrives with
 the app's id of whichever chat was open, so the comparison of that id with the
 state file, the guard of Revision 2, says nothing any more and is dropped. In
-its place the planner compares its own app id, which a clear keeps, and the day
-with what its state file says: that the planner in this chat was about to
-restart itself. This is a guard too, and not a limit: the state file is record
-text, and every role session writes under the owner's login.
+its place the planner compares its own app id, which a clear keeps, and the
+time with what its state file says: that the planner in this chat was about to
+restart itself, not more than an hour ago. This is a guard too, and not a
+limit: the state file is record text, and every role session writes under the
+owner's login.
 
 **What a misled session could gain** by sending a planner a start line is what
-Revision 2 says, and no more. In a chat whose state file does not announce a
-restart that planner resets nobody and asks the owner.
+Revision 2 names: a planner that starts, reads its own state file and resets
+managers that are prepared. Who can try it is wider than there: any session,
+and no longer only the one that Saved named. When it works is narrower: in the
+hour after a planner has announced its restart. At any other time that planner
+resets nobody and asks the owner.
 
 **Seen.** The first try, on 2026-12-28, sent nothing, because the stored line
 counted as too old (#584). The second, on 2026-12-29, passed: the line came 63

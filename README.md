@@ -13,6 +13,8 @@ Some skills are authored here; others are vendored from upstream projects and cr
 ├── manifest.json                               # top-level inventory: skills / plugins / hooks membership + stage/domain tags
 ├── CATALOG.md                                  # GENERATED one-page recap of everything here — rebuild via tools/build_catalog.py
 ├── vendor-skills.json                          # manifest: pins each vendored skill's upstream commit + forks
+├── .claude-plugin/
+│   └── marketplace.json                        # marketplace file: single skills offered to a Claude account (claude.ai, Cowork)
 ├── tools/
 │   ├── update_vendor_skills.py                 # checks upstream for updates + local drift, --apply re-vendors & re-pins
 │   └── build_catalog.py                        # regenerates CATALOG.md + drift-checks manifest vs skills/ and tags
@@ -75,17 +77,20 @@ Link each skill individually instead, as a **directory junction** (no admin or D
 - **A machine without closeout pulls: links from a live clone.** Keep a second clone that only ever holds merged `main` and is never edited by hand, and point the links at it. Keep it outside OneDrive so files are never evicted or locked mid-read.
 
 ```powershell
-# a machine without closeout pulls: make the live clone
+# make the live clone: on this machine plugins load from it, on a machine without closeout pulls the links point at it too
 git clone https://github.com/benjamininja/skills-plugins-hooks-agents.git C:\Users\benha\claude-live\skills-plugins-hooks-agents
 
+# run the script from the checkout the links point at (on this machine, the main checkout)
+cd C:\source\Github\skills-plugins-hooks-agents
+
 # dry run: prints every link it would create or re-point, changes nothing
-.\tools\relink_live.ps1 -Source <checkout the links point at>
+.\tools\relink_live.ps1 -Source C:\source\Github\skills-plugins-hooks-agents
 
 # act; -Prune also removes links to skills/hooks that no longer exist on main
-.\tools\relink_live.ps1 -Source <checkout the links point at> -Apply -Prune
+.\tools\relink_live.ps1 -Source C:\source\Github\skills-plugins-hooks-agents -Apply -Prune
 ```
 
-`-Source` is the main checkout on this machine, or the live clone on a machine without closeout pulls.
+`-Source` is the main checkout on this machine (as above), or the live clone on a machine without closeout pulls. If PowerShell refuses to run the script, start it as `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\relink_live.ps1 -Source <checkout>`, and add `-Apply -Prune` to act. A real folder where a link belongs (for instance `~\.claude\agents`) is skipped and reported; add `-BackupDir <folder>` to move it there first.
 
 `tools/relink_live.ps1` links `~/.claude/skills/<name>` (one per folder under `skills/`), `~/.claude/agents` (one junction to `.claude/agents`) and `~/.claude/hooks/<name>` (one per folder under `hooks/`). It never deletes a real directory, and it removes links without recursing into their targets.
 
@@ -102,6 +107,10 @@ The two plugins have a README each, and one page walks a second owner through th
 - [`plugins/session-dispatch-managers-build-review/README.md`](plugins/session-dispatch-managers-build-review/README.md): the planner / manager / builder setup, its scripts and what the owner does by hand.
 - [`plugins/owner-queue/README.md`](plugins/owner-queue/README.md): the queue pane and how to install it.
 - [`docs/handoff/baseball-session-dispatch.md`](docs/handoff/baseball-session-dispatch.md): the steps for another owner to take the setup over or catch up with it.
+
+### A Claude account (claude.ai and Cowork)
+
+`.claude-plugin/marketplace.json` offers single skills of this catalog to a Claude account, so the account can follow this repository instead of keeping hand uploads. It starts with `ponytail`; an entry brings a skill text only, with no hook, agent or server. This machine's links stay as they are. The decision and its cost are in [ADR-0011, Revision 5](docs/adr/0011-unified-distribution-architecture.md).
 
 ### Cross-tool discovery (VS Code Agents window / GitHub Copilot)
 
@@ -145,7 +154,7 @@ the personal `~/.claude/skills/`.
 
 | Skill | Description | Source |
 |-------|-------------|--------|
-| **ponytail** | YAGNI ladder for any coding task: does this need to exist → reuse what's here → stdlib → native → existing dependency → one line → minimum code. Auto-active every response, default intensity `full`. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| **ponytail** | YAGNI ladder for any coding task: does this need to exist → reuse what's here → stdlib → native → existing dependency → one line → minimum code. Auto-active every response, default intensity `full`. It covers both sides: the smallest change that fully solves the task, and a reply a busy human understands in one read. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 
 **Agent discipline** (cross-cutting; model-invocable):
 
@@ -331,25 +340,6 @@ To add a new vendored skill, copy its folder into `skills/` and add a matching e
 
 ---
 
-## Roadmap
+## Where plans stand
 
-`hooks/` holds four hooks (see `hooks/README.md`); `plugins/` holds two plugins written here and the manifest-only Fabric bundle (see `plugins/README.md`). Status:
-
-- ~~**Vendor drift fix**: `grill-with-docs` had diverged from upstream.~~ **Done** — both dependencies (`grilling`, `domain-modeling`) vendored, `grill-with-docs` realigned to upstream's thin pointer.
-- ~~**Saturate `mattpocock/skills`**: evaluate the full `productivity`/`engineering` catalog.~~ **Done** — adopted the full idea→ship engineering flow (see Skills table above) using its local-markdown tracker mode. Skipped `research` (redundant with `deep-research`). Forked `code-review` → `two-axis-code-review` (see [ADR-0001](docs/adr/0001-vendor-cache-fork-pattern.md)) using the `vendor-cache/` pristine-mirror pattern documented above.
-- ~~**mattpocock/skills hooks check**~~ **Done** — no `hooks/` directory exists upstream; nothing left behind.
-- ~~**microsoft-docs skill**~~ **Done** — vendored for Microsoft research/planning scoping.
-- ~~**continual-learning hook review**~~ **Done, ported, then retired 2026-10-12** (see [ADR-0012](docs/adr/0012-retire-continual-learning.md)) — original evaluation: a real SQLite-backed learning-capture pattern, but built for GitHub Copilot CLI's hook format, not Claude Code's. Flagged as Goal 3 input (port, don't copy).
-- ~~**skills-for-fabric plugins**~~ **Done** — `powerbi-authoring` vendored (5 skills + `common/`, real Power BI/Fabric usage in this user's projects); the four report skills were removed 2026-12-26 (#54) — unused, and upstream replaced them with one skill, `powerbi-report-cli`, which is not vendored, leaving `semantic-model-authoring` + `common/`; `fabric-skills` kept manifest-only (~30 unused-workload skills); the manifests of `fabric-authoring` and `fabric-operations` were dropped on 2026-12-27 (#52) after upstream deleted them — see `plugins/README.md`.
-- ~~**ponytail evaluation**~~ **Done, and corrected a prior claim** — earlier research called ponytail "a direct competitor to caveman"; reading the actual upstream skill disproved that. Ponytail governs code generation (YAGNI ladder), caveman governs prose — they're designed to pair, not compete (ponytail's own SKILL.md says so). Vendored `ponytail` + `ponytail-debt`; skipped `ponytail-review`/`ponytail-audit` (redundant with `code-review`/`simplify`) and `ponytail-gain`/`ponytail-help` (low value). The `plugin.json`/`marketplace.json` reference-pattern goal is superseded by `skills-for-fabric`'s more mature real-world example, already captured above.
-
-**Goal 2 (saturate skills-plugins-hooks) is complete.** Remaining work moves to Goal 3:
-
-- ~~**`update-vendor-skills.ipynb` rework**~~ **Done** (2026-07-12) — replaced by `tools/update_vendor_skills.py`: local-drift detection (blob-SHA compare against the pinned upstream tree), `forks[]` awareness (hand-merge-due flagging, `--apply` refuses fork names), and `plugin_manifests_only[]` staleness checks. First real run surfaced that all 34 vendored paths have upstream updates available and 6 skills carry *deliberate but unrecorded* local edits (fork-rename pointers, `common/` path rewrites, an added LICENSE) — recording policy for known-intentional drift is an open design question.
-- **Regression-testing standard** (raised 2026-07-11, no Pocock skill covers this directly): `Python-PowerBI-DynastyFantasyFootball` has no regression-testing discipline today. Building blocks exist — `tdd` (test discipline), `diagnosing-bugs` (regression-test-on-every-fix), upstream's report-authoring screenshot review (seed for dashboard visual-regression; since removed from this repo, #54) — but need synthesis into a Python-flavored standard (pytest + `pre-commit` + `check_sources.py`, which that repo's own `PLAN.md` already lists as a deferred pre-commit item), then retrofitted into the Dynasty repo. Especially load-bearing once dashboarding work starts there.
-- ~~**Git guardrail — never push directly to `main`**~~ **Done** (raised 2026-07-11, shipped 2026-07-12): `git-guardrails` — adapted from `mattpocock/skills/misc/git-guardrails-claude-code`, branch-aware (blocks only `main`/`master` targets, allows feature branches) — is built, merged, and active on this machine via `~/.claude/settings.json`'s global `PreToolUse` hooks. See `hooks/README.md` for the full writeup and the layered-defense caveat (a Claude Code hook alone doesn't stop a direct terminal push or a different machine).
-- **Enforcement**: hooks/subagents that scan repo structure on check-in for compliance with the agreed template, and flag any skill/plugin/hook checked in from a non-central source.
-- **Live-vs-central drift detection** (raised 2026-07-11): the distribution verification pass found `~/.claude/skills/` holding real (non-symlinked) copies of `caveman`, `grill-me`, `grill-with-docs`, `fantasy-football-python` that had silently diverged from this repo's copies in both directions (`fantasy-football-python`'s live copy was more current than central; `grill-with-docs`'s live copy was stale). A future hook/subagent should diff live `~/.claude/skills/<name>/` against `skills-plugins-hooks-agents/skills/<name>/` on some cadence (check-in, or a scheduled check) and flag divergence before it's silently overwritten in either direction.
-- **Skill distribution beyond manual symlink** (raised 2026-07-11, during `project-memory-template` planning; narrowed 2026-07-11 after confirming `.claude/skills/` is natively shared across Claude Code CLI, the VS Code extension, and VS Code's own Agents-window Skills panel — see Installation above): the remaining gap is just **new-machine bootstrap**. `tools/relink_live.ps1` does the linking (see Installation above); running it as part of onboarding a new dev environment is not automated.
-- ~~**Skill-stage/domain routing map**~~ **Done** (raised and closed 2026-07-11) — see the **Routing: which skill, when** section above: skills cross-cut by process stage (Plan/Crystallize/Execute) and domain (Power BI / Microsoft Fabric, this user's repos). The section does not list `read-the-damn-docs`, `stay-within-limits` or `tools-code-review`.
-- **Orphan project-skill detection** (raised 2026-07-11): the reverse direction of "Enforcement" above — a hook/subagent that scans a *consuming* project's own `.claude/skills/` (or `.github/skills/`, `.agents/skills/`) for skills that exist there but aren't in this central catalog. Flags candidates for promotion (a genuinely reusable skill someone built one-off in a project repo) vs. skills that are legitimately project-scoped and should stay local (e.g. `discord-bot-github-fetch`, which is intentionally Dynasty-repo-only). The check's manifest of "what's known-local-and-intentional" would live per-project, not globally, since scoping is a per-repo decision.
+Planned work is a ticket with a milestone, not a list in this file: see [docs/work-standard.md](docs/work-standard.md) for how tickets are grouped and labelled, and the repository's milestones for what is open. What is built is in the sections above, in [`hooks/README.md`](hooks/README.md), in [`plugins/README.md`](plugins/README.md) and in [`docs/adr/`](docs/adr/README.md).

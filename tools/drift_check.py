@@ -1,6 +1,6 @@
 """Drift check (#219): a copy against its source of truth, read-only.
 
-Usage:  python tools/drift_check.py [--remote] [--home <folder>]
+Usage:  python tools/drift_check.py [--remote] [--home <folder>] [--only P11]
 
 Prints a header, then one line per pair:
 
@@ -27,6 +27,16 @@ Where the sides come from (no path is written here):
   - the live clone: the CLAUDE_CODE_PLUGIN_DIRS entries of the user settings
     file (that one key is read, no rule)
   - a source of truth in git: origin/main, never a working file
+
+Copies outside the catalog (#620).
+  - P11 also counts real folders directly in the live skills folder that hold
+    a SKILL.md directly in them: a hand copy. A folder without one, and a loose
+    file, are no finding. That second P11 line is printed only when the count
+    is above 0; the line on links is always printed.
+  - --only takes one or more pair names (P0 to P11). Only those pairs run and
+    print, and the exit code is theirs alone. A name that is no pair is an
+    error of the argument parser.
+  - Not seen: a copy under another name, and a copy in the Claude account.
 
 Known gap (pair P9). A role file is compared by its front-matter keys, its
 tools list and its headings. A changed sentence under an unchanged heading is
@@ -741,7 +751,19 @@ def p11(w: World) -> list[Result]:
                 bad += 1
     except (GitError, OSError):
         return [unreadable("P11", label, "git could not read it")]
-    return [same_or_differs("P11", label, bad, "links")]
+    out = [same_or_differs("P11", label, bad, "links")]
+    # A real folder that holds a SKILL.md is a hand copy. Printed only when found.
+    skills = w.cfg / "skills"
+    folders = 0
+    if skills.is_dir():
+        for entry in skills.iterdir():
+            if entry.is_dir() and not is_link(entry) and (entry / "SKILL.md").is_file():
+                folders += 1
+    if folders:
+        out.append(Result("P11", "real folders in the live skills folder", DIFFERS, folders, "folders"))
+    return out
+
+
 
 
 # ---------------------------------------------------------------- the run
@@ -764,6 +786,7 @@ def p0(w: World) -> list[Result]:
 
 
 PAIRS = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11]
+PAIR_NAMES = ["P0"] + [f"P{n}" for n in range(1, 12)]
 PROJECT_PAIRS = (p6, p7, p8, p9, p10)  # the pairs that walk the owner's list of projects
 
 
@@ -781,13 +804,15 @@ def fetch_age(w: World) -> str:
     return "under a minute ago"
 
 
-def run(home: Path, tools_dir: Path, remote: bool = False) -> tuple[str, list[Result]]:
+def run(home: Path, tools_dir: Path, remote: bool = False, only: list[str] | None = None) -> tuple[str, list[Result]]:
     try:
         world = World.find(home, tools_dir)
     except Exception:  # a malformed file never stops the run: every pair then says unreadable
         world = World(home, home / ".claude", None, None, None, [])
     results: list[Result] = []
-    pairs = ([p0] if remote else []) + PAIRS
+    pairs = ([p0] if remote or (only and "P0" in only) else []) + PAIRS
+    if only:
+        pairs = [fn for fn in pairs if fn.__name__.upper() in only]
     for fn in pairs:
         try:
             results += fn(world)
@@ -811,9 +836,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--remote", action="store_true", help="also ask the remote for its main (a network read)")
     parser.add_argument("--home", default=None, help="the user profile folder; for tests")
+    parser.add_argument("--only", nargs="+", choices=PAIR_NAMES, metavar="PAIR",
+                        help="run and print only these pairs, for example --only P11")
     args = parser.parse_args(argv)
     home = Path(args.home) if args.home else Path.home()
-    age, results = run(home, Path(__file__).resolve().parent, args.remote)
+    age, results = run(home, Path(__file__).resolve().parent, args.remote, args.only)
     print(f"drift_check: origin/main as last fetched: {age}")
     for r in results:
         print(r.line())

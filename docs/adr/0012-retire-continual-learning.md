@@ -1,6 +1,6 @@
 # Retire the continual-learning hook
 
-- Status: accepted; Revision 1, 2026-11-23, notes a leftover empty folder
+- Status: accepted; Revision 1, 2026-11-23, notes a leftover empty folder; Revision 2, 2026-12-29, notes that the evaluation notes it kept are gone
 - Date: 2026-10-12
 - Scope: `hooks/continual-learning/` (removed), `~/.claude/settings.json` hook entries
 
@@ -51,3 +51,11 @@ folder of that name remains in the main checkout. It holds no file, but
 it with `-Apply` would remake the `~/.claude/hooks/continual-learning`
 link this decision removed. The manager removes the folder at closeout,
 before any such run. The decision is unchanged.
+
+## Revision 2 (2026-12-29): the evaluation notes are gone
+
+Ticket: #613. The last Consequences line says that the upstream evaluation
+notes in `README.md` and `PLAN.md` stay as history. Neither note stands there
+now: the Roadmap section of `README.md` has left, and plans stand on tickets
+and milestones. This record and git's history hold the evaluation. The
+decision is unchanged.

@@ -7,7 +7,9 @@ configured via `settings.json`) that belong to this central repo.
 
 [`git-guardrails/`](git-guardrails/) adapts
 [mattpocock/skills/misc/git-guardrails-claude-code](https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code)
-(already Claude-Code-native — no format porting needed). A `PreToolUse` hook intercepting the Bash and PowerShell tools and the desktop app's terminal tool:
+(already Claude-Code-native — no format porting needed). When this repository
+read upstream in July 2026, `mattpocock/skills` had no `hooks/` directory, so
+nothing else was left behind there. A `PreToolUse` hook intercepting the Bash and PowerShell tools and the desktop app's terminal tool:
 `git push` is now **branch-aware** — blocked only when the target is
 `main`/`master`, feature-branch pushes are allowed (upstream blanket-blocks
 all push); `reset --hard`/`clean -f(d)`/`checkout .`/`restore .`
@@ -49,6 +51,30 @@ transcripts can be counted by; the second stop always passes, and any read
 that fails lets the stop through. It is registered in each project's
 builders' settings file, never in `~/.claude/settings.json`. See its own
 README for the rules and the exact entry the owner adds.
+
+## Installing the hooks
+
+Two things make a hook work, and each hook's own README holds the exact
+steps:
+
+1. **The link.** `tools/relink_live.ps1` links every folder under `hooks/`
+   into `~/.claude/hooks/<name>`, so a pull updates the hook. It is one
+   step of the cold setup, for all four at once (see the repo README's
+   Installation section and
+   [docs/setup/machine-layout.md](../docs/setup/machine-layout.md)). A hook
+   folder is never copied into `~/.claude/hooks`: a copy is not updated by
+   a pull.
+2. **The settings entry.** For `git-guardrails`, `skill-catalog-health`
+   and `root-memory-propagation` it is the folder's `settings-snippet.json`,
+   merged into `~/.claude/settings.json`. A settings file restored from the
+   owner's private configuration repository already holds all three, so
+   check for the entry before adding it, and add nothing twice.
+   `builder-stop-check` is registered in each project's builders' settings
+   file instead (an untracked owner file), by its README.
+
+Until the link exists, the settings entry of `git-guardrails` refuses every
+shell command of a Claude Code session: link first, or work in a terminal
+outside Claude Code.
 
 ## Population status
 

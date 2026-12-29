@@ -138,9 +138,9 @@ call").
 
 A builder that reads a web host, by WebFetch or by a probe script, reads
 that host's `/robots.txt` in a call of its own, and reads its result
-before any other request to that host. A command or script that fetches
-`robots.txt` together with other pages of the same host does not meet
-the rule.
+before any other request to that host. One call that fetches it together
+with other pages does not meet the rule. The Microsoft Learn tools need no
+`robots.txt`.
 
 - If it disallows a Claude or Anthropic agent (ClaudeBot, Claude-User,
   Claude-SearchBot, anthropic-ai or Claude-Web) for the path, the builder
