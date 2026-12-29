@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 15:20 UTC.
+Last state-back: 2026-12-29, 15:18 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 15:20 UTC, by session 2a10d646-f9a6-4eac-b211-b6514b71b3ed (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:00 UTC by the pane.
+2026-12-29, 15:18 UTC, by session 2a10d646-f9a6-4eac-b211-b6514b71b3ed (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:00 UTC by the pane.
 **Prepared, at the size alarm, at about 305K tokens.** Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat.
 **The day is ending, relaxed, since 15:08 UTC on Ben's word** (issues/427 issuecomment-8190088301): no new work; what is in hand finishes; resets stay allowed for that; the planner stays up until its last manager is done.
-**This planner is about to restart itself: announced on 2026-12-29 at 15:20 UTC, for the chat with the app id above.** Ben allowed it for this evening in the same words. The `owner-queue` pane sends the start line. How it went goes on #619.
+**This planner is about to restart itself: announced on 2026-12-29 at 15:18 UTC, for the chat with the app id above.** Ben allowed it for this evening in the same words. The `owner-queue` pane sends the start line. How it went goes on #619.
 **The fresh planner starts nothing new and resets no manager that is prepared for the morning.** The docs manager is prepared at `54f3938`, with its accuracy pass: it stays. The general manager is at work, not prepared. `origin/main` stands at `be7fa8c` (PR #624).
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. This evening's is owed: item 3 below.
 Size of this block: 113 lines / about 12600 bytes (budget 300 / 18,000).
