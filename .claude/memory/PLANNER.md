@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 12:35 UTC, in the morning, at work.
+Last state-back: 2026-12-29, 12:27 UTC, in the morning, at work.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 12:35 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
+2026-12-29, 12:27 UTC, by session d2f7fa35-083d-4318-b543-87b93a5aa500 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started as the planner by Ben's paste at about 12:23 UTC.
 **At work, not prepared.** Compacts since the last clear: 0. No subagent and no background run is at work. Ben was told at 12:24 UTC what waits on him, then the general manager was reset (12:25 UTC); the docs manager and the owner-queue manager are prepared, have no work and stay closed. `main` and both checkouts stood at `1094d4a` at the start, and its tests are green.
 **The last accuracy pass** was made on 2026-12-28 at 22:26 UTC. Not checked since: the two draft advisories, the body of #482, and Reference.
 This block: 117 lines, about 14748 bytes.
