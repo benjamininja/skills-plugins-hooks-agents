@@ -10,24 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-29, 16:04 UTC.
+Last state-back: 2026-12-29, 16:41 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-29, 16:04 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
-**Prepared, at a relaxed end of the day** (Ben's word at 15:08 UTC, issues/427 issuecomment-8190088301), at about 290K tokens. Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat. No restart is announced: Ben starts the morning.
+2026-12-29, 16:41 UTC, by session 692dd6bc-1a27-442d-bf3f-aacc20e50c15 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:19 UTC by the pane.
+**Prepared, at a relaxed end of the day** (Ben's word at 15:08 UTC, issues/427 issuecomment-8190088301), at about 310K tokens. Compacts since the last clear: 0. No subagent and no background run is at work, and no question to Ben is open in this chat. No restart is announced: Ben starts the morning.
+**After the save, 16:40 UTC, Ben in this chat and in the Dynasty planner's:** a saved session that still answers messages must not fall behind the facts (issues/427 issuecomment-8192611621). Until the rule is settled, a message that changes a fact here is followed by a corrected and pushed file in the same turn.
 **Both managers are prepared for the morning,** each with its accuracy pass: the general manager at `58f5e88`, the docs manager at `54f3938`. No builder runs and no pull request is open. `origin/main` and both checkouts stand at `fe16182` (PR #623), green.
 **The accuracy pass was made in this save:** every ticket and PR of this block read with `state_refs.py`, and the look back over all of Ben's words since 2026-12-28, 22:26 UTC (each topic has its ticket). Not checked: Reference, the cards' columns on the board, and Section J of the second draft advisory.
-Size of this block: 106 lines / 12237 bytes (budget 300 / 18,000).
+Size of this block: 111 lines / 13399 bytes (budget 300 / 18,000).
 
 ### Next
 
 **The morning of 2026-12-30, in this order:** Ben clears this chat and pastes the start line. First what waits on Ben, and one line on `drift_check.py --only P11`. Then both managers are reset; both ended prepared, so no recovery is owed. The general manager first puts the Action of item 8 in the queue, then takes #627. The docs manager has #625 once Ben has tried it. Then this list; the numbers are kept, 1 to 3 were the evening's:
 
-4. **#627, the lost start line** (medium, general lane): Ben's own report, first on the list. Three of ten restarts of 2026-12-29 lost their line; the third differs, its note was gone (issuecomment-8191544813). It needs its card in Ready, and one sentence to Ben that it starts.
-5. **One text change, three topics.** #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide (its comment of 2026-12-29). #628 (new, `Tier: unset`, filed by the dynasty planner): Ben's "Change the rule", a chat works on after the app's own compact until 300K, in `SKILL.md` and `save.md`. The other half of #628, the size alarm that misses a start line behind the app's notes, is a builder's ticket: split it off, tier it, general lane.
+- **At the docs manager's reset,** the line below its start line says what changed after its save of 15:14 UTC: `main` is at `fe16182`, not `be7fa8c`; PR #629 changed `session-rules`, `PROJECT-RULES.md` and `CLAUDE.md`; PR #623 changed the git guard.
+- **Research, asked for by Ben for this morning:** saved sessions that go stale at a relaxed end (issues/427 issuecomment-8192611621): count the cases since 2026-12-26, weigh the three fixes and their cost, then his button. The Dynasty planner adds its cases there.
+
+4. **#627, the lost start line** (medium, general lane): Ben's own report, first on the list. Three of eleven restarts of 2026-12-29 lost their line (the last one, Dugout Standard at 16:20 UTC, went right: issues/619 issuecomment-8192153268); the third differs, its note was gone (issuecomment-8191544813). It needs its card in Ready, and one sentence to Ben that it starts.
+5. **One text change, four topics.** #427: the answer of the research above. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide (its comment of 2026-12-29). #628 (new, `Tier: unset`, filed by the dynasty planner): Ben's "Change the rule", a chat works on after the app's own compact until 300K, in `SKILL.md` and `save.md`. The other half of #628, the size alarm that misses a start line behind the app's notes, is a builder's ticket: split it off, tier it, general lane.
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
 7. **#625:** PR #626 is merged (`02b0407`). Ben's trial stands in the queue. After it: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`; the ticket that offers a second skill also takes F1 of PR #626's review (a test that no entry's skill head brings a hook).
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149). Until the old folder is gone, P11 counts 1 on purpose.
@@ -89,6 +93,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-29, Ben, typed here: the saved file is kept in step with the facts while a session still answers at a relaxed end; how is researched on 2026-12-30 (issues/427 issuecomment-8192611621).
 - 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #629 at `37ff955` and PR #623 at `e6db99a`.
 - 2026-12-29, Ben by button here: both ends of the day go into the rules "tonight"; at an abrupt end an approved pull request waits; the morning after, recovery comes first (issues/427 issuecomment-8190088301).
 - 2026-12-29, the planner: the lost start lines are one ticket, #627; F1 of PR #626's review waits for a second skill.
