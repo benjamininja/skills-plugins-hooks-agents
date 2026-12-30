@@ -91,7 +91,7 @@ subagents a role starts by name, and nobody runs them by hand:
 Three are run by hand, and only help if they are run:
 
 - **`vendor-sync-reapply`** — right after `python tools/update_vendor_skills.py
-  --apply <name>` prints a "Reapply ritual" notice. Never commit a re-vendor
+  --apply <name> --at <sha>` prints a "Reapply ritual" notice. Never commit a re-vendor
   with the ritual outstanding: the overwritten `known_local_edits` are lost
   otherwise.
 - **`skill-safety-auditor`** — before committing any change to
