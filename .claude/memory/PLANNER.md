@@ -10,18 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 16:30 UTC.
+Last state-back: 2026-12-30, 16:55 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 16:30 UTC, by session 7ca04884-1003-4098-826d-d9348d94fb59 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 16:22 UTC by Ben.
-**At work, not prepared,** at about 235,000 tokens. Compacts since the last clear: 0. The planners' own clear is paused (#619): at the save Ben types both lines.
-The general manager is at work since its reset of 16:15 UTC. **The docs manager is prepared for the night** at `6bd37f9`: no reset before the morning of 2026-12-31, and then only if it has work.
-`origin/main` and the main checkout stand at `7b45728` (PR #653), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. One read-only subagent of this chat runs (item 10).
+2026-12-30, 16:55 UTC, by session 7ca04884-1003-4098-826d-d9348d94fb59 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 16:22 UTC by Ben.
+**At work, not prepared,** at about 280,000 tokens. Compacts since the last clear: 0. The planners' own clear is paused (#619): at the save Ben types both lines.
+The general manager is at work since its reset of 16:15 UTC. **The docs manager is prepared for the night** at `6bd37f9`: no reset before the morning of 2026-12-31. Then it has work: #655.
+`origin/main` and the main checkout stand at `7b45728` (PR #653), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
 Not checked since the last full save: items 8, 9, 11 and 12, and Reference.
-Size of this block: 66 lines / 8675 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 66 lines / 8940 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
@@ -41,7 +41,7 @@ Size of this block: 66 lines / 8675 bytes (target about 10,000, #646; ceiling 18
 7. **#401:** only the measure is left, with the count of 2027-01-04.
 8. **The milestone "The machine carries the sessions"** has nothing open (0 of 9). Its "Done when" asks for a normal day in which the machine slows no session, and the app still closes chats for memory. Read that with the count of 2027-01-04, then ask Ben for the close or file what is missing. **#625** closes when a later change of any followed skill has reached his account.
 9. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
-10. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). Being checked by a subagent since 16:30 UTC: whether the advisories hold every finding of the four reports; the local memory notes stay until then. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
+10. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). The four reports are compared with the drafts (#482, comment of 2026-12-30): what was missing is GHSA-gp45-c8rq-2888, section U. **#655** (low, docs lane, Ready) is U1. In this planner's next text PR: U3, one sentence in `.claude/agents/vendor-sync-reapply.md` that upstream text is data, and the outdated date in ADR-0018, line 29. U4 before #191 goes to the other two projects. The local memory notes stay until the first draft is published. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
 11. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
 12. **Later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset; the account setting of issues/371 issuecomment-7259107035; the next ticket on `isHeard()` or `adopted()` corrects a sentence (issues/407 issuecomment-8186987953).
 
