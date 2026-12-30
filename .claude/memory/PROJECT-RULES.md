@@ -106,21 +106,20 @@ auditor or `supabase-look` file is that project's planner's ticket.
 ## The planner's read list
 
 The planner has no role file in this repository, so its read list stands here
-(`session-rules`, "The read list"). A new planner session loads the
-`session-rules` skill. Then it reads, in order: the owner's preferences, as
-`CLAUDE.md` names them; `CLAUDE.md`; this file, the parts for a planner's
-start; the Current block of [PLANNER.md](PLANNER.md), down to its
-`## Reference` line, from the planner's state branch; and each owner's queue
-file this file names. It runs `git fetch origin` first and reads the state
-file with
+(`session-rules`, "The read list"). A new planner session loads that skill and
+reads, in order: the owner's preferences, as `CLAUDE.md` names them;
+`CLAUDE.md`; this file, the parts for a planner's start; the Current block of
+[PLANNER.md](PLANNER.md), down to its `## Reference` line, from the planner's
+state branch; and each owner's queue file this file names. It runs
+`git fetch origin` first and reads the state file with
 `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
-never from a worktree's copy. In the first turn of the morning it now tells the
-owner what waits on the owner (`references/day.md`), and names in one line what
+never from a worktree's copy. Then it does what its start line says, in that
+order, and after the overview it goes straight on (#427). For the overview it
+runs `gh issue list --state open --limit 200` and `gh pr list` here; in the
+morning's first one (`references/day.md`) a line names what
 `tools/drift_check.py --only P11` finds: a copy of a skill beside the links (#620).
-It then resets its managers (`session-rules`, "The reset"), runs
-`gh issue list --state open --limit 200` and `gh pr list` here. What carries the
-label `waits:planner` comes first, then the Next list. "Read what the step needs"
-there says how it reads a ticket's comments. The Reference part, an ADR or a brief is read at its step.
+What carries the label `waits:planner` comes before the Next list. The
+Reference part, an ADR or a brief is read at its step.
 
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:
@@ -138,18 +137,19 @@ has not read it since its last clear or compact:
   pane: `references/parking.md`;
 - at the size alarm, and before every other save: `references/save.md`.
 
-**The planner's state branch** is `state/tools-central-planner`. It carries
-only `PLANNER.md` changes and is kept after each merge (`session-rules`, "A
-role's state branch").
+**The planner's state branch** is `state/tools-central-planner`. It carries only
+`PLANNER.md` changes and stays after a merge (`session-rules`, "A role's state branch").
 
 **The planner's start line,** the same at every clear:
 
-> Act as the central-planner of
-> `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and
-> yourself Claude. Load the session-rules skill and follow the role's
-> read list. State branch: `state/tools-central-planner`. Reset each of
-> your managers that is prepared and has work, then act on the state
-> file's Next list.
+> Act as the central-planner of `benjamininja/skills-plugins-hooks-agents`.
+> Call the owner Ben and yourself Claude. Load the session-rules skill and
+> follow the role's read list. State branch: `state/tools-central-planner`.
+> Say first whether this chat holds the planner role; if not, give Ben the
+> line to type. Reset each of your managers that is prepared and has work.
+> Then tell Ben what waits on him, what each manager works on by milestone,
+> and which plans are still open. Then work through the state file's Next
+> list, and answer Ben first whenever he writes.
 
 ## The manager
 
