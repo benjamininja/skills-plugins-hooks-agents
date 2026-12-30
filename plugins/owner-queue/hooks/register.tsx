@@ -90,7 +90,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.25.0'
+const VERSION = '0.25.1'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -3356,6 +3356,26 @@ async function retitle($: EngineInterface, title: string | undefined): Promise<v
 }
 
 /**
+ * A save of this chat, seen (#632): its own start line is fresh and its file
+ * time is a new one. The record keeps the file time and the tokens the chat
+ * held then, so the idle ask can leave it alone until it has grown. A moved
+ * line is not its own. With no size read, the number is dropped, and the chat
+ * is asked as before. Read before a turn's start and at each tend, while the
+ * line is still fresh.
+ */
+async function noteSave(
+  $: EngineInterface,
+  stat: { mtimeMs: number; size: number } | undefined,
+): Promise<void> {
+  if (self === undefined || stat === undefined) return
+  if (!isFreshOwn(stat, self) || stat.mtimeMs === self.savedAt) return
+  self.savedAt = stat.mtimeMs
+  if (self.tokens > 0) self.savedTokens = self.tokens
+  else delete self.savedTokens
+  await save($)
+}
+
+/**
  * Sends the prep instruction into this session's own chat, once it is idle.
  * `ran` is the request it answers, if any. A submit the host refuses takes
  * nothing: the record is put back, and the next read tries again.
@@ -3396,6 +3416,9 @@ async function tend($: EngineInterface): Promise<void> {
     const stat = await startLineStat($, self.id)
     // The idle trigger keeps its own reading of fresh; a request and the due mark
     // count a moved start line as no start line (F1 of PR #470's review).
+    await noteSave($, stat)
+    // A save that finds the role claimed by another session drops `self`.
+    if (self === undefined) return
     const isLineFresh = isFresh(stat, self)
     const isLineOwn = isFreshOwn(stat, self)
     let asked: PrepRequest | undefined
@@ -4001,6 +4024,9 @@ export const register: Register = (on, settings) => {
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) await reclaim($).catch(() => undefined)
     if (e.agentId === undefined && self !== undefined) {
+      // A save the heartbeat has not seen yet is noted before this turn makes it old (#632).
+      await noteSave($, await startLineStat($, self.id))
+      if (self === undefined) return next(e)
       self.state = 'busy'
       self.turnStart = await stamp($)
       // The turn a prep instruction asked for re-arms nothing (F1).
@@ -4027,6 +4053,14 @@ export const register: Register = (on, settings) => {
   on('session.measure', async ($, e, next) => {
     if (self !== undefined && typeof e.context.tokens === 'number') {
       self.tokens = e.context.tokens
+      // #632: a measure below the kept number is a compaction: the number is lowered
+      // to it, and the chat sleeps on from its new size. A measure after the save's own
+      // turn, before any later turn, is the number the save held.
+      if (self.savedAt !== undefined && self.tokens > 0) {
+        if (self.savedTokens !== undefined && self.tokens < self.savedTokens)
+          self.savedTokens = self.tokens
+        else if (self.savedAt >= self.turnStart) self.savedTokens = self.tokens
+      }
       await save($)
       await tend($)
     }
