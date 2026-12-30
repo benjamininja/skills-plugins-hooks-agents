@@ -10,49 +10,47 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 14:54 UTC.
+Last state-back: 2026-12-30, 15:08 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 14:54 UTC, by session c653d3e9-b613-47cc-a596-49bfdb841d46 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:31 UTC by Ben.
-**Prepared, at about 340K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
-Both managers are at work, and neither says prepared: no reset is due at this save (a late line of the general manager on `41c4ef7` was from before its reset). The general manager was reset at 14:32 UTC.
-`origin/main` and both checkouts stand at `d2f2495` (PR #645). Nothing of this chat runs, and no question to Ben is open here.
-Not checked since the last full save: items 8 and 10 to 14, and Reference.
-Size of this block: 69 lines / 8036 bytes (target about 10,000, #646; ceiling 18,000).
+2026-12-30, 15:08 UTC, by session 4f9c0f2b-4e53-4667-91bc-6e4c24072e76 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:58 UTC by Ben.
+**At work, not prepared.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
+No manager was due a reset at this start. `origin/main` and both checkouts stand at `73ce9ba` (PR #647), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2.
+Two worktrees of this chat's own stand in its scratch folder, on the branches of dotclaude#38 and dotclaude#39; they go after the merges (`git worktree list` in the dotclaude clone).
+Not checked since the last full save: items 9 to 12, and Reference.
+Size of this block: 65 lines / 7473 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
-1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: builder `t550-heavy-line` at work since 14:30 UTC, plan at issues/550 issuecomment-8224240159, nothing pushed yet. Ben's merge word is asked in the general manager's chat.
+1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: builder `t550-heavy-line` at work since 14:30 UTC, plan at issues/550 issuecomment-8224240159, no pull request yet. Ben's merge word is asked in the general manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
-2. **The rule text,** PR #647 at `db49d60` (0.9.55): CI green, the review's advisories taken in (pull/647 issuecomment-8224551329). Ben's merge word is given ("Merge both", by the general manager's report); it merges when `main` is green after PR #649. After the merge: look at #630, #427, #401 and #619 for what is left; #642 and #628 close with it.
-   - **#427:** this planner posts the look at the morning of 2026-12-30 there (the three questions in its body).
-3. **#401 is carried out** (issuecomment-8224293959). **#627 is closed** on Ben's word (issuecomment-8224715783): its live proof stands in #644. Left here: the measure, with the count of 2027-01-04.
-4. **#646,** the start packets, from the personal assistant's review. The general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
-5. **The self-resets: "Chat knows itself"** (issues/619 issuecomment-8223059492).
-   - **#643:** PR #649 has Ben's word ("Merge both", by the general manager's report) and merges first. First step here: F1 to F3 of its review go into the body of #644 (pull/649 issuecomment-8224768115).
-   - **The live check, this planner's,** after its pull (the manager's line with the new heads says when; only a chat started, cleared, resumed or compacted after it counts): the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
-   - **#644** (high): Ben's go is asked by the general manager after the check. Before its pull: this planner's pull request in dotclaude for the paragraph in his root `CLAUDE.md` ("A first message that is only the app's note ...").
+2. **The self-resets: "Chat knows itself"** (#619, its body).
+   - **#643 is live** (PR #649). **The live check, this planner's:** the first half holds, three chats of three (issues/643 issuecomment-8225144608). Left: one role chat that was **cleared after 15:04 UTC on 2026-12-30**: its record's `chat` in the mod's `sessions/` folder against the last "Mapping internal session ... to CLI session ..." line for it in the app's `main.log`. It fails: say so on #619, and #631 is next. It holds: say so on #643 and #619, close #643 and #631, and tell the general manager that #644 may be asked.
+   - **#644** (high): F1 to F3 are in its body. Ben's go is asked by the general manager after the check. The paragraph in his root `CLAUDE.md` is dotclaude#39, open, and Ben is asked for the merge word in this chat.
    - The planners' own clear stays paused in all three projects until #644 is live and two clears went well.
-6. **#632** is merged (PR #645, `d2f2495`). It stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
-7. **Who is awake, a small ticket,** designed with **#637** in one talk with Ben. New for it: the app closes idle chats when memory is short, 223 times in five days (issues/637 issuecomment-8224025869). Until then this planner compares the open pull requests with each manager's In flight between two items.
-8. **#630, idle compaction is off** (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary.
-9. **#603:** the tools files are saved and equal, by the personal assistant (issuecomment-8224746771). Left: this planner's pull request in Ben's private configuration repository with six files, five of Dugout Standard and one of Football, both named in step 6 of its guide. Then one line for the weekly sweep of #396: compare each saved copy. Merge on Ben's word.
-10. **#625** closes when a later change of any followed skill has reached his account.
-11. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
-12. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). Not checked: whether the advisories hold every finding of the four reports; the local memory notes stay until then. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
-13. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
-14. **Later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset; the account setting of issues/371 issuecomment-7259107035; the next ticket on `isHeard()` or `adopted()` corrects a sentence (issues/407 issuecomment-8186987953).
+3. **#603:** the last six files are in dotclaude#38, open, and Ben is asked for the merge word in this chat. After the merge: pull the live folder, compare each saved copy with the file in use, post the result and close.
+4. **#637, one talk with Ben:** a builder's end that nobody hears, and the list of who is awake (taken over from #630, which is closed). First to find out: whether the app's cap of 10 processes or its memory limit can be set, and what the pane's records already hold. Until then this planner compares the open pull requests with each manager's In flight between two items.
+5. **#646,** the start packets: the general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
+6. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
+7. **Idle compaction is off** (issues/630 issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary, and post it on #405.
+8. **#401:** only the measure is left, with the count of 2027-01-04.
+9. **#625** closes when a later change of any followed skill has reached his account.
+10. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
+11. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). Not checked: whether the advisories hold every finding of the four reports; the local memory notes stay until then. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
+12. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
+13. **Later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset; the account setting of issues/371 issuecomment-7259107035; the next ticket on `isHeard()` or `adopted()` corrects a sentence (issues/407 issuecomment-8186987953).
 
 **Ben's order of milestones** (issues/401 issuecomment-8122889755): "No session can do harm", then "Sessions start, clear and end smoothly", then the rest. Today the heavy work goes before all of it.
 
 ### Waiting
 
-- **On Ben:** nothing in the queue and no question here. In the general manager's chat, later: his merge word for #550 and his go for #644.
-- **On the general manager:** #550, #643 (PR #649), the merge of #647.
+- **On Ben:** one button in this chat, the merge word for dotclaude#38 and dotclaude#39. In the general manager's chat, later: his merge word for #550 and his go for #644.
+- **On the general manager:** #550.
+- **On any role chat's next clear:** the second half of the check on #643.
 
 ### Peers
 
@@ -78,8 +76,7 @@ a send by name does not (issues/356 issuecomment-8004565828). The ids hold acros
 
 Only what is in force and stands in no item above; the rest is on its tickets and in this file's history (#646).
 
-- 2026-12-29, Ben: a role session that has saved and gets a message that changes a fact in its file corrects and pushes it in that turn (issues/427 issuecomment-8192702167). It holds until item 2 is live.
-- 2026-12-30, Ben: the planners go straight on after the overview (issues/427 issuecomment-8222064735).
+- 2026-12-30, Ben: the planners go straight on after the overview (issues/427 issuecomment-8222064735). Live in the start line.
 
 ## Reference
 
