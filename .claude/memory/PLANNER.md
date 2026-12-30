@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 16:12 UTC.
+Last state-back: 2026-12-30, 16:08 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 16:12 UTC, by session 473a14f8-7144-48a6-9441-eed9a6835571 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:14 UTC by Ben.
+2026-12-30, 16:08 UTC, by session 473a14f8-7144-48a6-9441-eed9a6835571 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:14 UTC by Ben.
 **Prepared, at about 305,000 tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused (#619), so Ben types both lines.
 The general manager was reset at 15:12 UTC. **The docs manager's day has ended** on Ben's word of 16:07 UTC, relaxed: it makes its prep with the accuracy pass and stays closed until the morning.
 `origin/main` and both checkouts stand at `7b45728` (PR #653, by the general manager's state file), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
@@ -25,7 +25,7 @@ Size of this block: 65 lines / 7743 bytes (target about 10,000, #646; ceiling 18
 
 ### Next
 
-**First, on the next start:** tell Ben whether the docs manager's save is in (`state/tools-docs-manager` stood at `e472705` at 16:12 UTC), and do not reset it before the morning of 2026-12-31.
+**First, on the next start:** tell Ben whether the docs manager's save is in (`state/tools-docs-manager` stood at `e472705` at 16:08 UTC), and do not reset it before the morning of 2026-12-31.
 
 1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 is back with its builder for N1 (pull/650 issuecomment-8226706575). Then a fresh reviewer, then Ben's merge word in the general manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
