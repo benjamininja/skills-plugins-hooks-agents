@@ -1226,6 +1226,9 @@ $tryGo = {
     if ($gotGo) {
         . $judge
         if (-not ($first.Ok -and $holds.Count -eq 0)) { Close-Go }
+        # Rows not read under the lock judge nothing: that is a hold too, so a
+        # start with -Wait takes a place and waits, and one without is refused (N4).
+        if (-not $first.Ok) { $holds += "rows hold: the session rows could not be read under the go lock ($($first.Why))" }
     } else {
         $goHint = if ($Wait) { '' } else { '; -Wait takes a place in the line, and the start goes when its turn comes' }
         $holds += "go hold: another heavy start is between its last look and its mark, or the folder of the line can't be written ($lineDir)$goHint"
@@ -1237,7 +1240,7 @@ $look = {
     if ($first.Ok -and $holds.Count -eq 0) { . $tryGo }
 }
 . $judge
-$pagesText =if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
+$pagesText = if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
 $commitText = if ($null -ne $memory.Commit -and $memory.Commit -is [ValueType]) { "commit in use $($memory.Commit) %" } else { 'commit in use not read' }
 $floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $liveCount))" } else { 'floor not known (the session rows were not read)' }
 Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
@@ -1406,6 +1409,10 @@ if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
     Write-Output "line:      its turn has come after $([math]::Round(([DateTime]::UtcNow - $waitFrom).TotalMinutes, 1)) min; going on"
 }
 
+# One gate before anything is made, whatever the path and the override (N4):
+# rows that were not read at the last judge judged nothing.
+if (-not $first.Ok) { Refuse "the session rows could not be read at the last look ($($first.Why)). Nothing was made" }
+
 # The memory hold, the heavy hold and the line hold. The verdict was computed
 # above, from the first read of the rows (or the last look of a start that
 # waited) and before anything is fetched or made. An override with a reason
@@ -1513,8 +1520,10 @@ if ($Heavy) {
     Close-Place
     throw
 } finally {
-    # Only a stop reaches here with a place still open: it is left dead.
+    # Only a stop reaches here with a place still open: it is left dead. The go
+    # lock goes whatever the place, also for a direct start that has none (N5).
     if ($script:ownPlace) { Close-Place -Keep }
+    Close-Go
 }
 
 # 6. Setup.

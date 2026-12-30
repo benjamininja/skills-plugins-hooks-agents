@@ -545,15 +545,21 @@ as there are heavy places, and names all of them. A dispatch without
   mark yet, whether it has a place, an old turn back or none. The cost:
   with two places free, the second start waits one look, or is refused
   without `-Wait`, while the first sets up. An override takes no lock.
+  Rows that can't be read under the lock judge nothing: that is the rows
+  hold, so the start waits with `-Wait` and is refused without it, and no
+  start goes on, by any path or override, from a look whose rows were not
+  read.
 - **Known limit.** What is left: the instant in which a run's end rewrites
-  its mark, which a look reads as empty and so as not heavy, and a
-  builder started without this script.
+  its mark, which a look reads as empty and so as not heavy; a builder
+  started without this script; and a start with `-OverrideReason`, which
+  takes no lock, so another start can pass beside it before its mark: the
+  override is the owner's word for one more builder.
 
 ### The heavy line
 
 Heavy starts go in the order they asked (tools #550). A start made with
-`-Heavy -Wait -Apply` that meets the memory hold, the heavy hold or the line
-hold does not end: it takes a place in the line and looks again every 60
+`-Heavy -Wait -Apply` that meets the memory hold, the heavy hold, the line
+hold or the go hold does not end: it takes a place in the line and looks again every 60
 seconds, and goes on into the start when no hold stands.
 
 - **The place.** One small file for each start that waits, in the folder

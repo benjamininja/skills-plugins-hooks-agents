@@ -3072,6 +3072,40 @@ def test_a_start_let_through_holds_back_one_that_gets_an_older_turn_back(line, g
     assert "its old turn back" in done.stdout
 
 
+# The reader of the rows, for N4: its second call, the judge under the go lock, answers
+# nothing, as a CLI that fails once does; every other call answers the rows.
+SECOND_READ_FAILS_STUB_ROWS = (
+    "param([string]$Claude)\n"
+    "$count = Join-Path $PSScriptRoot 'rows-reads.txt'\n"
+    "$n = 1\n"
+    "if (Test-Path -LiteralPath $count) { $n = [int](Get-Content -LiteralPath $count -Raw) + 1 }\n"
+    "Set-Content -LiteralPath $count -Value $n -Encoding ascii\n"
+    "if ($n -eq 2) { ''; return }\n"
+    "Get-Content -LiteralPath (Join-Path $PSScriptRoot 'rows.json') -Raw\n"
+)
+
+
+def test_a_failed_read_of_the_rows_under_the_go_lock_refuses_a_start_without_wait(line):
+    write_rows_whole(line, [])
+    (line.scripts / "read-rows.ps1").write_text(SECOND_READ_FAILS_STUB_ROWS, encoding="utf-8")
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    refused(done, "could not be read", "Nothing was made")
+    assert started_names(line) == []
+    assert not (line.line / "go.lock").exists()
+
+
+def test_a_failed_read_of_the_rows_under_the_go_lock_takes_a_place_and_waits_with_wait(line):
+    write_rows_whole(line, [])
+    (line.scripts / "read-rows.ps1").write_text(SECOND_READ_FAILS_STUB_ROWS, encoding="utf-8")
+    done = tdispatch(line, *wait_line())
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert "line:      waits for a heavy place" in done.stdout
+    assert started_names(line) == ["fix-42"]
+    assert list(line.line.iterdir()) == []
+
+
 def test_a_heavy_start_without_wait_is_refused_while_another_is_let_through(line, go_holder):
     done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
 
