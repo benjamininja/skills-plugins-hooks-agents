@@ -44,7 +44,19 @@ STUB_READER = (
 STUB_ROWS = "param([string]$Claude)\nGet-Content -LiteralPath (Join-Path $PSScriptRoot 'rows.json') -Raw\n"
 FIGURE = {"availableMB": 20000, "pagesInPerSec": 120.5, "commitPercent": 55.2}
 LIST_LINE = "$listPath = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.claude\\dispatch-projects.json'"
+# The file both heavy scripts load (#648): the list's path, the folder of the line, the places,
+# the marks and the count. dispatch.ps1 loads it with a dot at this one line.
+SHARED = PLUGIN / "scripts" / "heavy-shared.ps1"
+PLACE_SCRIPT = PLUGIN / "scripts" / "heavy-place.ps1"
+SHARED_LINE = ". (Join-Path $PSScriptRoot 'heavy-shared.ps1')"
 _PLUGINS = {}
+
+
+def dispatch_text():
+    """dispatch.ps1 as it runs: the shared file's text stands at the line that loads it."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    assert text.count(SHARED_LINE) == 1
+    return text.replace(SHARED_LINE, SHARED.read_text(encoding="utf-8"))
 
 
 def stub_dir(project):
@@ -110,11 +122,18 @@ def project(tmp_path, tmp_path_factory):
     (plugin / "scripts").mkdir()
     # The copy reads the owner's list from a file of the test's own beside it, never from the
     # owner's real file: a number the owner keeps there must not change what a test shows.
+    # The path stands in the shared file alone, which both scripts load from beside themselves.
     text = SCRIPT.read_text(encoding="utf-8")
-    assert LIST_LINE in text
-    (plugin / "scripts" / "dispatch.ps1").write_text(
-        text.replace(LIST_LINE, "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'"), encoding="utf-8"
+    assert "GetFolderPath" not in text and text.count(SHARED_LINE) == 1
+    (plugin / "scripts" / "dispatch.ps1").write_text(text, encoding="utf-8")
+    shared = SHARED.read_text(encoding="utf-8")
+    assert shared.count(LIST_LINE) == 1 and shared.count("GetFolderPath") == 1
+    (plugin / "scripts" / "heavy-shared.ps1").write_text(
+        shared.replace(LIST_LINE, "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'"), encoding="utf-8"
     )
+    place = PLACE_SCRIPT.read_text(encoding="utf-8")
+    assert "GetFolderPath" not in place and place.count(SHARED_LINE) == 1
+    (plugin / "scripts" / "heavy-place.ps1").write_text(place, encoding="utf-8")
     (plugin / "scripts" / "dispatch-projects.json").write_text(json.dumps({"projects": []}), encoding="utf-8")
     (plugin / "scripts" / "read-memory.ps1").write_text(STUB_READER, encoding="utf-8")
     (plugin / "scripts" / "read-rows.ps1").write_text(STUB_ROWS, encoding="utf-8")
@@ -422,7 +441,7 @@ def test_apply_runs_the_one_worktree_command_the_dry_run_prints():
     # No test starts the real claude program: the -Apply tests below use stand-ins for
     # claude, gh and app_token.py and a real worktree. So the executed command is the printed
     # array, and no second spelling of it may stand in the script.
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
 
     assert text.count("'worktree', 'add'") == 1
     assert "worktree add" not in text
@@ -1152,7 +1171,10 @@ def heavy_builders(project, count, *, status="busy"):
 
 
 def test_the_project_fixture_copy_reads_a_list_of_its_own_not_the_owners_file(project):
+    # the path stands in the shared file the copy loads from beside itself (#648)
     text = (stub_dir(project) / "scripts" / "dispatch.ps1").read_text(encoding="utf-8")
+    assert "GetFolderPath" not in text and SHARED_LINE in text
+    text = (stub_dir(project) / "scripts" / "heavy-shared.ps1").read_text(encoding="utf-8")
 
     assert LIST_LINE not in text
     assert "$listPath = Join-Path $PSScriptRoot 'dispatch-projects.json'" in text
@@ -1380,7 +1402,7 @@ def test_the_template_notes_heavy_places_as_optional_and_holds_no_live_key():
 
 
 def test_close_mark_drops_the_process_lines_and_keeps_the_rest(tmp_path):
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
     function = re.search(r"function Close-Mark \{.*?\n\}\n", text, re.S).group(0)
     mark = tmp_path / "dispatch-mark"
     write_mark(tmp_path, True, "pbi-3", 1234, 5678)
@@ -1396,7 +1418,7 @@ def test_close_mark_drops_the_process_lines_and_keeps_the_rest(tmp_path):
 
 
 def test_every_way_a_run_ends_closes_its_mark():
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
     refuse = text[text.index("function Refuse"):text.index("if ($Name -notmatch")]
 
     assert "Close-Mark" in refuse and refuse.index("Close-Mark") < refuse.index("exit 2")
@@ -1514,7 +1536,7 @@ def test_an_override_does_not_lift_any_other_refusal(project):
 
 
 def test_the_apply_path_holds_after_the_first_read_and_before_anything_is_made():
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
     holds = text.index('Refuse "$($holds -join')
     first_read = text.index("$first = Get-FirstRows")
 
@@ -1530,7 +1552,7 @@ def test_the_apply_path_holds_after_the_first_read_and_before_anything_is_made()
 
 
 def test_the_heavy_mark_is_written_beside_the_worktree_and_never_under_a_claude_folder():
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
 
     write = "Set-Content -LiteralPath (Join-Path $admin $markFile)"
 
@@ -1546,7 +1568,7 @@ def test_the_heavy_mark_is_written_beside_the_worktree_and_never_under_a_claude_
 
 
 def test_the_memory_reader_is_found_beside_the_script_with_no_other_route():
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
     body = text.split("#>", 1)[1]
     code = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith("#"))
 
@@ -1723,7 +1745,7 @@ def test_the_texts_follow_the_script():
     rules = (skills / "session-rules" / "SKILL.md").read_text(encoding="utf-8")
     dispatch_skill = (skills / "session-dispatch" / "SKILL.md").read_text(encoding="utf-8")
     readme = (PLUGIN / "README.md").read_text(encoding="utf-8")
-    help_text = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[0]
+    help_text = dispatch_text().split("#>", 1)[0]
 
     assert "no `Heavy:` line is read as not heavy" in " ".join(rules.split())
     assert rules.count("Heavy:") == 2
@@ -2524,7 +2546,7 @@ def test_the_body_text_is_not_printed(tp):
 # the text of the script and its texts
 
 def test_the_token_start_is_one_call_after_the_holds_and_before_the_fetch():
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
     body = text.split("#>", 1)[1]
     code = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith("#"))
 
@@ -2539,7 +2561,7 @@ def test_the_token_start_is_one_call_after_the_holds_and_before_the_fetch():
 
 
 def test_the_help_text_names_the_new_parameters():
-    help_text = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[0]
+    help_text = dispatch_text().split("#>", 1)[0]
 
     for needle in ("-Ticket", "-NoTicket", "builderToken", "GH_CONFIG_DIR", "app_token.py"):
         assert needle in help_text
@@ -2999,10 +3021,13 @@ def test_a_start_handing_over_from_its_mark_to_its_row_is_seen_in_one_of_them(li
 
 
 def test_the_judge_reads_the_line_then_the_marks_then_the_rows():
-    body = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[1]
+    body = dispatch_text().split("#>", 1)[1]
     judge = body[body.index("$judge = {"):body.index(". $judge\n")]
 
-    assert judge.index("Read-Line") < judge.index("Read-Mark") < judge.index("$first = Get-FirstRows")
+    assert judge.index("Read-Line") < judge.index("Read-Tops") < judge.index("$first = Get-FirstRows") < judge.index("$count = Measure-Heavy")
+    # the marks are read with the folders, before the rows (#648 moved the loop to the shared file)
+    tops = body[body.index("function Read-Tops"):body.index("function Measure-Heavy")]
+    assert "Read-Mark" in tops and "Get-FirstRows" not in tops
 
 
 def test_a_good_start_removes_a_dead_place_of_its_own_name(line):
@@ -3164,7 +3189,7 @@ def test_a_start_without_heavy_runs_as_today_and_leaves_the_line_alone(tp, runni
 
 
 def test_the_line_folder_is_beside_the_owners_list_and_the_place_is_removed_after_the_mark():
-    text = SCRIPT.read_text(encoding="utf-8")
+    text = dispatch_text()
     body = text.split("#>", 1)[1]
 
     assert "$lineDir = Join-Path (Split-Path -Parent $listPath) 'heavy-line'" in body
@@ -3212,7 +3237,7 @@ def test_a_settings_file_changed_during_the_wait_is_judged_again(line):
 
 
 def test_one_finally_covers_the_place_from_its_writing_to_the_mark():
-    body = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[1]
+    body = dispatch_text().split("#>", 1)[1]
     opened = body.index("# The place is covered from here to the mark")
     written = body.index("if (-not (Write-Place $placePath $script:placeAsked))")
     mark = body.index("Set-Content -LiteralPath (Join-Path $admin $markFile)")
@@ -3226,7 +3251,7 @@ def test_the_texts_name_the_wait_and_the_line():
     reference = " ".join((PLUGIN / "skills" / "session-dispatch" / "references" / "dispatch.md")
                          .read_text(encoding="utf-8").split())
     skill = " ".join((PLUGIN / "skills" / "session-dispatch" / "SKILL.md").read_text(encoding="utf-8").split())
-    help_text = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[0]
+    help_text = dispatch_text().split("#>", 1)[0]
 
     for needle in ("-Wait", "heavy-line", "30 minutes", "8 hours"):
         assert needle in readme, needle
@@ -3236,3 +3261,438 @@ def test_the_texts_name_the_wait_and_the_line():
     assert "-Wait" in skill
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     assert tuple(int(part) for part in manifest["version"].split(".")) >= (0, 10, 0)
+
+
+# ---- a browser test run takes a heavy place for itself (#648) ------------------------------
+#
+# heavy-place.ps1 runs as a copy beside the line fixture's copy of dispatch.ps1, so its list,
+# its folder of the line and its reader of the rows are the test's own, never the owner's. A
+# test process is a Python that sleeps; a run is the script started in a builder's worktree.
+
+RUN_CONSTANTS = {"$runLookSeconds = ": "10", "$runLongestSeconds = ": "1800"}
+WEB_NAMES = ("web-1", "web-2", "web-3")
+
+
+def process_start(pid):
+    return subprocess.run(
+        [POWERSHELL, "-NoProfile", "-NonInteractive", "-Command",
+         f"[Diagnostics.Process]::GetProcessById({pid}).StartTime.ToFileTimeUtc()"],
+        capture_output=True, text=True, timeout=60, check=True,
+    ).stdout.strip()
+
+
+class Sleeper:
+    """A test process: it runs until it is killed."""
+
+    def __init__(self):
+        self.proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(600)"])
+        self.pid = self.proc.pid
+        self.started = process_start(self.pid)
+
+    def kill(self):
+        if self.proc.poll() is None:
+            self.proc.kill()
+        self.proc.wait()
+
+
+class PlaceRun:
+    """heavy-place.ps1 for one test process, in the background, its output in files."""
+
+    def __init__(self, t, sleeper, cwd, label="e2e"):
+        n = len(t.place_runs)
+        self.out = t.logs / f"place-{n}.out"
+        self.err = t.logs / f"place-{n}.err"
+        self.sleeper = sleeper
+        command = [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                   "-File", str(t.scripts / "heavy-place.ps1"), "-ProcessId", str(sleeper.pid), "-Label", label]
+        with open(self.out, "w") as out, open(self.err, "w") as err:
+            self.proc = subprocess.Popen(command, stdout=out, stderr=err, cwd=str(cwd), env=tenv(t))
+        t.place_runs.append(self)
+
+    def finish(self, timeout=120):
+        self.proc.wait(timeout=timeout)
+        return subprocess.CompletedProcess(self.proc.args, self.proc.returncode,
+                                           self.out.read_text(encoding="utf-8", errors="replace"),
+                                           self.err.read_text(encoding="utf-8", errors="replace"))
+
+    def running(self):
+        return self.proc.poll() is None
+
+
+@pytest.fixture
+def runs(line):
+    t = line
+    text = (t.scripts / "heavy-place.ps1").read_text(encoding="utf-8")
+    for prefix, value in RUN_CONSTANTS.items():
+        assert f"{prefix}{value}" in text, prefix
+    set_run_constant(t, "$runLookSeconds = ", 1)
+    set_run_constant(t, "$runLongestSeconds = ", 120)
+    t.place_runs = []
+    t.sleepers = []
+    t.web = {}
+    for name in WEB_NAMES:
+        make_builder(t.main, name)
+        t.web[name] = t.main / ".claude" / "worktrees" / name
+    yield t
+    for run in t.place_runs:
+        if run.running():
+            run.proc.kill()
+            run.proc.wait()
+    for sleeper in t.sleepers:
+        sleeper.kill()
+
+
+def set_run_constant(t, prefix, value):
+    path = t.scripts / "heavy-place.ps1"
+    text = path.read_text(encoding="utf-8")
+    old = re.search(re.escape(prefix) + r"\d+", text).group(0)
+    path.write_text(text.replace(old, f"{prefix}{value}", 1), encoding="utf-8")
+
+
+def sleeper(t):
+    s = Sleeper()
+    t.sleepers.append(s)
+    return s
+
+
+def place_run(t, s, name="web-1", **kw):
+    return PlaceRun(t, s, kw.pop("cwd", None) or t.web[name], **kw)
+
+
+def run_files(t):
+    """Every test run's file in the line, by its fields."""
+    if not t.line.is_dir():
+        return []
+    return [read_place(p) | {"file": p.name} for p in t.line.glob("run-*.place")]
+
+
+def held_pids(t):
+    return sorted(int(f["pid"]) for f in run_files(t) if f.get("held") == "yes")
+
+
+def write_held(t, s, label="other", project=None):
+    """A run that holds a place, as the script writes it once the place is held."""
+    t.line.mkdir(exist_ok=True)
+    now = utc(utc_ago(0))
+    path = t.line / f"run-{s.pid}-{s.started}.place"
+    path.write_bytes(("\n".join([f"project={project or t.main_name}", f"name=run-{s.pid}", "kind=run",
+                                 f"label={label}", "held=yes", f"asked={now}", f"pid={s.pid}",
+                                 f"started={s.started}", f"look={now}"]) + "\n").encode("utf-8"))
+    return path
+
+
+def place_lines(out):
+    return [l for l in out.splitlines() if l.strip()]
+
+
+def test_a_run_with_a_free_place_holds_it_for_its_test_process_and_ends(runs):
+    s = sleeper(runs)
+    done = place_run(runs, s).finish()
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    (said,) = place_lines(done.stdout)
+    assert said.startswith("heavy-place:") and "holds a heavy place" in said and "e2e" in said, said
+    (held,) = run_files(runs)
+    assert held["held"] == "yes" and held["kind"] == "run" and held["pid"] == str(s.pid)
+    assert held["started"] == s.started and held["project"] == runs.main_name
+    assert held["file"] == f"run-{s.pid}-{s.started}.place"
+    assert not (runs.line / "go.lock").exists()
+
+
+def test_the_third_run_waits_and_goes_on_when_one_of_two_ends(runs):
+    set_list(runs.project, [runs.project], heavyPlaces=2)
+    a, b, c = sleeper(runs), sleeper(runs), sleeper(runs)
+    for s, name in ((a, "web-1"), (b, "web-2")):
+        done = place_run(runs, s, name).finish()
+        assert done.returncode == 0, (done.stdout, done.stderr)
+    third = place_run(runs, c, "web-3")
+    wait_for(lambda: len(run_files(runs)) == 3, what="the third run's place")
+    time.sleep(2.5)
+    assert third.running() and held_pids(runs) == sorted([a.pid, b.pid])
+
+    a.kill()
+    done = third.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    said = place_lines(done.stdout)
+    assert "waits for a heavy place" in said[0] and "holds a heavy place" in said[-1], said
+    assert held_pids(runs) == sorted([b.pid, c.pid])
+
+
+def test_the_runs_take_the_place_in_the_order_they_asked(runs):
+    a, b, c = sleeper(runs), sleeper(runs), sleeper(runs)
+    write_held(runs, a)
+    second = place_run(runs, b, "web-1")
+    wait_for(lambda: len(run_files(runs)) == 2, what="the second run's place")
+    time.sleep(1.5)
+    third = place_run(runs, c, "web-2")
+    wait_for(lambda: len(run_files(runs)) == 3, what="the third run's place")
+
+    a.kill()
+    done = second.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    time.sleep(2.5)
+    assert third.running() and held_pids(runs) == [b.pid]
+
+    b.kill()
+    done = third.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert "number 2 of 2" in place_lines(done.stdout)[0], done.stdout
+    assert held_pids(runs) == [c.pid]
+
+
+def test_a_killed_test_process_frees_its_place_and_the_next_run_removes_its_file(runs):
+    a, b = sleeper(runs), sleeper(runs)
+    gone = write_held(runs, a)
+    a.kill()
+    done = place_run(runs, b).finish()
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert not gone.exists()
+    assert held_pids(runs) == [b.pid]
+
+
+def test_a_test_process_that_ends_while_it_waits_takes_no_place(runs):
+    a, b = sleeper(runs), sleeper(runs)
+    write_held(runs, a)
+    run = place_run(runs, b)
+    wait_for(lambda: len(run_files(runs)) == 2, what="the waiting place")
+    b.kill()
+    done = run.finish()
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert held_pids(runs) == [a.pid] and len(run_files(runs)) == 1
+
+
+def test_a_heavy_builder_at_work_and_a_held_run_share_one_count(runs):
+    set_list(runs.project, [runs.project], heavyPlaces=2)
+    heavy_busy(runs, "pbi-1")
+    a, b = sleeper(runs), sleeper(runs)
+    done = place_run(runs, a, "web-1").finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    run = place_run(runs, b, "web-2")
+    wait_for(lambda: len(run_files(runs)) == 2, what="the waiting place")
+    time.sleep(2.5)
+    assert run.running() and held_pids(runs) == [a.pid]
+
+    # the heavy start sees the same two taken, the builder and the run
+    out = tdispatch(runs, "-Tier", "medium", "-Heavy").stdout
+    assert "heavy:     places: 2, taken: 2" in out, out
+    verdict = hold_line(out)
+    assert "heavy hold" in verdict and "pbi-1" in verdict and "the test run e2e" in verdict, verdict
+
+    write_rows_whole(runs, [])
+    done = run.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert held_pids(runs) == sorted([a.pid, b.pid])
+
+
+def test_a_held_run_alone_holds_a_heavy_start_and_a_waiting_run_stands_before_it(runs):
+    a, b = sleeper(runs), sleeper(runs)
+    write_held(runs, a, label="e2e-one")
+    out = tdispatch(runs, "-Tier", "medium", "-Heavy").stdout
+    assert "heavy:     places: 1, taken: 1" in out, out
+    assert "heavy hold: 1 of 1 heavy places are taken: the test run e2e-one" in hold_line(out), out
+
+    run = place_run(runs, b)
+    wait_for(lambda: len(run_files(runs)) == 2, what="the waiting place")
+    a.kill()
+    done = run.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    # a run that waits is in the same line as the starts: the start finds it ahead while it waits
+    c = sleeper(runs)
+    write_held(runs, c, label="e2e-two")
+    waiting = place_run(runs, sleeper(runs), "web-2")
+    wait_for(lambda: len(run_files(runs)) == 3, what="the second waiting place")
+    out = tdispatch(runs, "-Tier", "medium", "-Heavy").stdout
+    assert "line hold: 1 waits" in hold_line(out) and "run-" in hold_line(out), out
+    assert waiting.running()
+
+
+def test_a_run_in_the_worktree_of_a_builder_heavy_for_its_whole_time_does_not_wait(runs):
+    a, b = sleeper(runs), sleeper(runs)
+    write_held(runs, a)
+    make_builder(runs.main, "pbi-1", heavy=True)
+    app = runs.main / ".claude" / "worktrees" / "pbi-1" / "app"
+    app.mkdir()
+    started = time.time()
+    done = place_run(runs, b, cwd=app).finish(timeout=30)
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    (said,) = place_lines(done.stdout)
+    assert "whole time" in said, said
+    assert time.time() - started < 20
+    assert held_pids(runs) == [a.pid] and len(run_files(runs)) == 1
+
+
+def test_the_longest_wait_fails_with_its_line_and_leaves_no_place(runs):
+    set_run_constant(runs, "$runLongestSeconds = ", 3)
+    a, b = sleeper(runs), sleeper(runs)
+    write_held(runs, a)
+    done = place_run(runs, b).finish()
+
+    assert done.returncode == 1, (done.stdout, done.stderr)
+    said = [l for l in place_lines(done.stdout + done.stderr) if "longest wait" in l]
+    assert len(said) == 1 and "3 seconds" in said[0], (done.stdout, done.stderr)
+    assert held_pids(runs) == [a.pid] and len(run_files(runs)) == 1
+
+
+def _fault(t, kind):
+    """Make one fault of point 6; returns the folder the run starts in."""
+    scripts = t.scripts
+    if kind == "no-list":
+        (scripts / "dispatch-projects.json").unlink()
+    elif kind == "list-not-json":
+        (scripts / "dispatch-projects.json").write_text("{", encoding="utf-8")
+    elif kind == "places-not-a-number":
+        set_list(t.project, [t.project], heavyPlaces="two")
+    elif kind == "not-listed":
+        set_list(t.project, [])
+    elif kind == "no-config":
+        (t.main / ".claude" / "dispatch.json").unlink()
+    elif kind == "folder-cannot-be-made":
+        shutil.rmtree(t.line)
+        t.line.write_text("a file, not a folder", encoding="utf-8")
+    elif kind == "rows-unread":
+        # the rows are read only when a worktree is marked heavy
+        make_builder(t.main, "pbi-9", heavy=True)
+        (scripts / "rows.json").write_text("", encoding="utf-8")
+    elif kind == "no-shared-file":
+        (scripts / "heavy-shared.ps1").unlink()
+    elif kind == "not-a-checkout":
+        folder = t.logs / "elsewhere"
+        folder.mkdir()
+        return folder
+    return None
+
+
+FAULTS = ("no-list", "list-not-json", "places-not-a-number", "not-listed", "no-config", "folder-cannot-be-made",
+          "rows-unread", "no-shared-file", "not-a-checkout", "no-process")
+
+
+@pytest.mark.parametrize("kind", FAULTS)
+def test_a_fault_of_the_script_says_one_line_and_lets_the_test_go_on(runs, kind):
+    # one place, held by another run: without the fault this run would wait
+    write_held(runs, sleeper(runs))
+    cwd = _fault(runs, kind)
+    s = sleeper(runs)
+    if kind == "no-process":
+        s.kill()
+    started = time.time()
+    done = place_run(runs, s, cwd=cwd).finish(timeout=60)
+
+    assert done.returncode == 0, (kind, done.stdout, done.stderr)
+    said = place_lines(done.stdout + done.stderr)
+    assert len(said) == 1 and said[0].startswith("heavy-place:") and "the test goes on" in said[0], said
+    assert time.time() - started < 30
+    assert s.pid not in [int(f["pid"]) for f in run_files(runs)] if runs.line.is_dir() else True
+    assert not [f for f in run_files(runs) if f.get("held") == "no"] if runs.line.is_dir() else True
+
+
+def test_rows_that_cannot_be_read_during_the_wait_end_it_with_one_line(runs):
+    make_builder(runs.main, "pbi-9", heavy=True)
+    write_held(runs, sleeper(runs))
+    run = place_run(runs, sleeper(runs))
+    wait_for(lambda: len(run_files(runs)) == 2, what="the waiting place")
+    (runs.scripts / "rows.json").write_text("", encoding="utf-8")
+    done = run.finish()
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert "the test goes on" in place_lines(done.stdout)[-1], done.stdout
+    assert len(run_files(runs)) == 1
+
+
+def test_a_heavy_apply_removes_a_dead_run_file_and_a_dry_run_leaves_it(runs):
+    a = sleeper(runs)
+    gone = write_held(runs, a)
+    a.kill()
+    tdispatch(runs, "-Tier", "medium", "-Heavy")
+    assert gone.exists()
+    done = tdispatch(runs, "-Tier", "medium", "-Heavy", "-Apply")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert not gone.exists()
+
+
+def test_the_run_reads_the_line_then_the_marks_then_the_rows():
+    body = PLACE_SCRIPT.read_text(encoding="utf-8").split("#>", 1)[1]
+    look = body[body.index("$judge = {"):body.index("$tryGo = {")]
+
+    assert look.index("Read-Line") < look.index("Read-Tops") < look.index("read-rows.ps1") < look.index("Measure-Heavy")
+    # the constants are each written once
+    for prefix, value in RUN_CONSTANTS.items():
+        assert body.count(prefix) == 1 and f"{prefix}{value}" in body
+    # the held file is written under the go lock and only there
+    go = body[body.index("$tryGo = {"):]
+    assert body.count("-Held") == 1 and go.index("go.lock") < go.index("-Held")
+
+
+def test_every_fault_goes_through_one_gate():
+    body = PLACE_SCRIPT.read_text(encoding="utf-8").split("#>", 1)[1]
+    code = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith("#"))
+
+    # one exit 0 for every fault, one exit 1 for the longest wait, and an exit 0 for each way
+    # the run ends well: the place held, the worktree heavy for its whole time, the test ended
+    assert code.count("exit 1") == 1
+    assert "trap { Fault " in code
+    assert "$env:" not in code and "GetEnvironmentVariable" not in code
+
+
+def test_a_run_with_a_free_place_costs_under_two_seconds(runs, capsys):
+    times = []
+    for name in WEB_NAMES:
+        s = sleeper(runs)
+        set_list(runs.project, [runs.project], heavyPlaces=3)
+        begun = time.perf_counter()
+        done = place_run(runs, s, name).finish()
+        times.append(time.perf_counter() - begun)
+        assert done.returncode == 0, (done.stdout, done.stderr)
+    with capsys.disabled():
+        print(f"\nheavy-place with a free place, stub rows: {', '.join(f'{x:.2f}' for x in times)} s")
+    assert min(times) < 2.0, times
+
+
+def test_the_help_names_the_go_hold_the_rows_hold_and_the_test_runs():
+    # F1 of PR #650: the help named neither hold that makes a -Wait start take a place
+    help_text = " ".join(dispatch_text().split("#>", 1)[0].split())
+
+    assert "the memory hold, the heavy hold, the line hold, the go hold or the rows hold takes a place" in help_text
+    for needle in ("go.lock", "heavy-place.ps1", "heavy-shared.ps1", "held=yes"):
+        assert needle in help_text, needle
+
+
+def test_the_rows_are_not_read_while_no_worktree_is_marked_heavy(runs):
+    # rows that can't be read would be a fault; with no heavy mark they are not read at all
+    (runs.scripts / "rows.json").write_text("", encoding="utf-8")
+    s = sleeper(runs)
+    done = place_run(runs, s).finish()
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert "holds a heavy place" in done.stdout, done.stdout
+    assert held_pids(runs) == [s.pid]
+
+
+@pytest.mark.skipif(shutil.which("claude") is None, reason="the Claude CLI is not on this machine")
+@pytest.mark.parametrize("marked", [False, True], ids=["no-heavy-mark", "a-heavy-mark"])
+def test_what_a_run_with_a_free_place_costs_with_the_real_session_list(runs, capsys, marked):
+    # The real reader of the rows and the real `claude agents --json`, a read; the list, the
+    # folder and the project are still the test's own. With a worktree marked heavy (an idle
+    # builder's) the rows are read, once; with none they are not.
+    shutil.copy(PLUGIN / "scripts" / "read-rows.ps1", runs.scripts / "read-rows.ps1")
+    path = runs.main / ".claude" / "dispatch.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["claude"] = "claude"
+    path.write_text(json.dumps(config), encoding="utf-8")
+    set_list(runs.project, [runs.project], heavyPlaces=3)
+    if marked:
+        make_builder(runs.main, "pbi-9", heavy=True)
+    times = []
+    for name in WEB_NAMES:
+        begun = time.perf_counter()
+        done = place_run(runs, sleeper(runs), name).finish()
+        times.append(time.perf_counter() - begun)
+        assert done.returncode == 0, (done.stdout, done.stderr)
+        assert "holds a heavy place" in done.stdout, done.stdout
+    with capsys.disabled():
+        print(f"\nheavy-place with a free place, real session list, {'a' if marked else 'no'} heavy mark: "
+              f"{', '.join(f'{x:.2f}' for x in times)} s")
+    assert min(times) < (10.0 if marked else 2.0), times

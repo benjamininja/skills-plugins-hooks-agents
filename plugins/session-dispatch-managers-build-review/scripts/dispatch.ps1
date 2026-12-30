@@ -77,8 +77,12 @@
        before it. So a heavy -Apply without -Wait is refused (the line hold)
        while as many wait as places are free, and the refusal names who is
        first. A heavy run of the same project and name is refused while one
-       waits. -Wait (only with -Heavy and -Apply): a start that meets the
-       memory hold, the heavy hold or the line hold takes a place and looks
+       waits. A start whose look finds no hold takes the go lock (go.lock in
+       the folder) and judges once more under it, up to its mark: a lock that
+       another start or a test run holds is the go hold, and rows that can't
+       be read under it are the rows hold. -Wait (only with -Heavy and
+       -Apply): a start that meets the memory hold, the heavy hold, the line
+       hold, the go hold or the rows hold takes a place and looks
        again every 60 seconds; when no hold stands it reads the owner's list,
        the settings file, the ticket, the rows, the memory and the worktree
        afresh (a builder of its name live in the worktree by then refuses
@@ -91,6 +95,18 @@
        the longest wait, 8 hours, which refuses. A file that can't be read
        holds nobody and gets one printed line. A start without -Heavy never
        reads the folder
+
+   12. a test run's place (tools #648): heavy-place.ps1, beside this script,
+       takes a heavy place for a browser test run and writes a file of its
+       own in the same folder, named by its test process. While it waits it
+       stands in the same first-come line; once it holds a place (held=yes)
+       it counts as taken, never as ahead. Taken places are one count in both
+       scripts: the live builders marked heavy that are at work, and the
+       test runs that hold a place; the heavy hold names both. A run's file
+       whose process has ended holds nobody, gives no turn back, and is
+       removed by the next heavy -Apply. The two scripts share
+       heavy-shared.ps1: the owner's list, the folder, the places, the marks
+       and the count
 
   -OverrideReason <text>: with a non-empty reason, the memory hold, the
   heavy hold and the line hold do not refuse, and -Wait does not wait. The script prints the figures it read, the word
@@ -176,6 +192,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# The owner's list, the heavy line, the marks and the count, shared with
+# heavy-place.ps1 (tools #648).
+. (Join-Path $PSScriptRoot 'heavy-shared.ps1')
+
 # Tier defaults; a project's dispatch.json may override a tier under "tiers".
 $tiers = @{
     haiku  = @{ model = 'claude-haiku-5-5'; effort = 'medium'; turnCap = 15 }
@@ -216,50 +236,15 @@ $script:placeLock = $null
 $script:goLock = $null
 $script:placeAsked = $null
 $script:placeStarted = 0
-$utcForm = "yyyy-MM-dd'T'HH:mm:ss.fff'Z'"
 
-function Format-Utc([datetime]$Moment) {
-    return $Moment.ToUniversalTime().ToString($utcForm, [Globalization.CultureInfo]::InvariantCulture)
-}
-
-# A place is written whole: to a file of its own, then moved over the place, so a
-# reader never meets half of it. UTF-8 with no byte-order mark. A dead place
+# A start's place, written whole (Write-WholeFile). A dead place
 # (Close-Place -Keep) names no process, and keeps its time for 30 minutes.
 function Write-Place([string]$Path, [datetime]$Asked, [switch]$Dead) {
     $procId = if ($Dead) { 0 } else { $PID }
     $started = if ($Dead) { 0 } else { $script:placeStarted }
     $text = (@("project=$main", "name=$Name", "asked=$(Format-Utc $Asked)", "pid=$procId", "started=$started",
             "look=$(Format-Utc ([DateTime]::UtcNow))") -join "`n") + "`n"
-    $spare = "$Path.$PID.tmp"
-    for ($try = 0; $try -lt 5; $try++) {
-        try {
-            [IO.File]::WriteAllText($spare, $text, (New-Object Text.UTF8Encoding($false)))
-            if ([IO.File]::Exists($Path)) {
-                [IO.File]::Replace($spare, $Path, [NullString]::Value)
-            } else {
-                [IO.File]::Move($spare, $Path)
-            }
-            return $true
-        } catch {
-            Start-Sleep -Milliseconds 100
-        }
-    }
-    try { [IO.File]::Delete($spare) } catch { }
-    return $false
-}
-
-# A place is removed with up to five tries, 100 ms apart, as Write-Place writes
-# it: another run may have it open for a read at that moment (M7).
-function Remove-PlaceFile([string]$Path) {
-    for ($try = 0; $try -lt 5; $try++) {
-        try {
-            [IO.File]::Delete($Path)
-            return
-        } catch {
-            Start-Sleep -Milliseconds 100
-        }
-    }
-    # A place that cannot be removed holds nobody once this process ends.
+    return (Write-WholeFile $Path $text)
 }
 
 # Ends this run's place: removed, or with -Keep (a stop) left as a dead place.
@@ -533,14 +518,6 @@ if ($hasToken) {
     $tokenRepository = [string]$repoProp.Value
 }
 
-# One spelling of a folder: slashes one way, no doubled or trailing slash, no case.
-function Get-DirKey([string]$Path) {
-    $q = $Path -replace '/', '\'
-    $lead = ''
-    if ($q.StartsWith('\\')) { $lead = '\\'; $q = $q.Substring(2) }
-    return ($lead + ($q -replace '\\+', '\').TrimEnd('\')).ToLowerInvariant()
-}
-
 # A. The settings file the session gets must say which GitHub login it acts with.
 # A script block, run in this scope with a dot, so that a start that has waited
 # in the heavy line judges the file again.
@@ -810,38 +787,17 @@ if ($NoSetup) {
 }
 foreach ($line in $extraLines) { Write-Output $line }
 
-# The owner's list of main checkouts where -Apply may act. The profile
-# folder comes from the system, not from an environment variable a
-# session could set.
-$listPath = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.claude\dispatch-projects.json'
-# The heavy line's folder, beside the list. Only a run with -Heavy reads it.
-$lineDir = Join-Path (Split-Path -Parent $listPath) 'heavy-line'
-# A script block, run in this scope with a dot, so that a start that waits in
-# the heavy line reads the list again at each look.
+# The owner's list of main checkouts where -Apply may act ($listPath, in
+# heavy-shared.ps1), and heavyPlaces: how many heavy places there are, 1 to 3,
+# 1 without the key. The heavy line's folder ($lineDir) is beside it; only a run
+# with -Heavy reads it. A script block, run in this scope with a dot, so that a
+# start that waits in the heavy line reads the list again at each look.
 $readList = {
-$listed = @()
-$heavyPlaces = 1
-if (Test-Path -LiteralPath $listPath -PathType Leaf) {
-    $listFile = $null
-    try {
-        $listFile = Get-Content -LiteralPath $listPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        $listed = @($listFile.projects)
-    } catch {
-        Refuse "the owner's list of projects is not valid JSON: $listPath"
-    }
-    # heavyPlaces: how many heavy builders may be at work at once. Optional;
-    # without the key it is 1. Only a JSON whole number from 1 to 3 is read.
-    if ($listFile -and $listFile.PSObject.Properties['heavyPlaces']) {
-        $value = $listFile.heavyPlaces
-        if (($value -is [int] -or $value -is [long]) -and $value -ge 1 -and $value -le 3) {
-            $heavyPlaces = [int]$value
-        } else {
-            $shown = if ($null -eq $value) { 'null' } else { ConvertTo-Json -InputObject $value -Compress -Depth 2 }
-            Refuse "heavyPlaces in the owner's list of projects must be a whole number from 1 to 3, and it is ${shown}: $listPath"
-        }
-    }
-}
-$isListed = @($listed | Where-Object { $_ -and ("$_" -replace '/', '\').TrimEnd('\') -ieq $main }).Count -gt 0
+$owner = Read-OwnerList
+if (-not $owner.Ok) { Refuse $owner.Why }
+$listed = @($owner.Listed)
+$heavyPlaces = $owner.Places
+$isListed = Test-Listed $listed $main
 }
 . $readList
 Write-Output "apply:     $(if ($isListed) { 'this project is on the list' } else { 'would be refused, this project is not on the list' }) ($listPath)"
@@ -888,67 +844,13 @@ function Get-ShortId($row) {
     if ($row.sessionId -and ([string]$row.sessionId).Length -ge 8) { return ([string]$row.sessionId).Substring(0, 8) }
     return ''
 }
-function Get-Folder([string]$Path) {
-    ($Path -replace '/', '\').TrimEnd('\')
-}
 function Test-Home($row) {
     $row -and $row.pid -and $null -ne $row.status -and $row.state -ne 'stopped' -and
         (Get-Folder ([string]$row.cwd)) -ieq (Get-Folder $worktree)
 }
 
-# The top of the builder worktree a folder is in, under <root>\.claude\worktrees,
-# or $null when the folder is not in one.
-function Get-WorktreeTop([string]$Cwd, [string]$Root) {
-    $prefix = (Get-Folder $Root) + '\.claude\worktrees\'
-    $folder = Get-Folder $Cwd
-    if ($folder.Length -le $prefix.Length -or -not $folder.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { return $null }
-    return $prefix + $folder.Substring($prefix.Length).Split('\')[0]
-}
-
-# The worktree's own admin folder (<main>\.git\worktrees\<id>), named by the
-# one line of the worktree's .git file. Git removes it with the worktree.
-function Get-AdminDir([string]$Top) {
-    $dotGit = Join-Path $Top '.git'
-    if (-not (Test-Path -LiteralPath $dotGit -PathType Leaf)) { return $null }
-    try {
-        $line = @(Get-Content -LiteralPath $dotGit -TotalCount 1 -Encoding UTF8)[0]
-    } catch {
-        return $null
-    }
-    if ("$line" -notmatch '^gitdir:\s*(.+?)\s*$') { return $null }
-    $dir = $Matches[1] -replace '/', '\'
-    if (-not [IO.Path]::IsPathRooted($dir)) { $dir = Join-Path $Top $dir }
-    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return $null }
-    return $dir
-}
-
-# The mark: a file of four lines in the admin folder, written by this script for
-# every -Apply dispatch (heavy=yes|no, name, the script's process id and start
-# time). A worktree counts as live when a session row is in it, or when the
-# process that wrote its mark still runs: that covers the setup list, before
-# the session has a row. A dead writer with no row is not live, so a stale
-# mark holds nothing.
-$markFile = 'dispatch-mark'
-function Read-Mark([string]$Admin) {
-    $path = Join-Path $Admin $markFile
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $null }
-    $fields = @{}
-    try {
-        foreach ($line in (Get-Content -LiteralPath $path -Encoding UTF8)) {
-            if ("$line" -match '^(\w+)=(.*)$') { $fields[$Matches[1]] = $Matches[2].Trim() }
-        }
-    } catch {
-        return $null
-    }
-    $inFlight = $false
-    if ($fields['pid'] -match '^\d+$' -and $fields['started'] -match '^\d+$') {
-        $proc = Get-Process -Id ([int]$fields['pid']) -ErrorAction SilentlyContinue
-        if ($proc) {
-            try { $inFlight = ($proc.StartTime.ToFileTimeUtc().ToString() -eq $fields['started']) } catch { $inFlight = $false }
-        }
-    }
-    return [pscustomobject]@{ Heavy = ($fields['heavy'] -eq 'yes'); InFlight = $inFlight; Name = "$($fields['name'])" }
-}
+# The mark of a worktree (dispatch-mark, $markFile) is read by Read-Mark, in
+# heavy-shared.ps1; this script writes it at step 5a.
 
 # The heavy line. A place's file is named for the name and the main checkout, so
 # one project and name has one place.
@@ -960,96 +862,6 @@ function Get-PlaceFile {
         $sha.Dispose()
     }
     return "$Name--" + [BitConverter]::ToString($hash).Replace('-', '').ToLowerInvariant().Substring(0, 12) + '.place'
-}
-
-function ConvertFrom-Utc([string]$Text) {
-    $styles = [Globalization.DateTimeStyles]::AssumeUniversal -bor [Globalization.DateTimeStyles]::AdjustToUniversal
-    $moment = [datetime]::MinValue
-    if ([DateTime]::TryParseExact($Text, $utcForm, [Globalization.CultureInfo]::InvariantCulture, $styles, [ref]$moment)) {
-        return $moment
-    }
-    return $null
-}
-
-# One place, or $null when there is no file. A file that can't be read, or lacks
-# a field, is Broken: it holds nobody. A place is Live while its process runs
-# (id and start time both match).
-function Read-Place([string]$Path) {
-    if (-not [IO.File]::Exists($Path)) { return $null }
-    $text = $null
-    for ($try = 0; $try -lt 3 -and $null -eq $text; $try++) {
-        try { $text = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) } catch { Start-Sleep -Milliseconds 100 }
-    }
-    $broken = [pscustomobject]@{ File = $Path; Broken = $true; Live = $false }
-    if ($null -eq $text) { return $broken }
-    $f = @{}
-    foreach ($line in ($text -split "`r?`n")) {
-        if ($line -match '^(\w+)=(.*)$') { $f[$Matches[1]] = $Matches[2].Trim() }
-    }
-    $asked = ConvertFrom-Utc "$($f['asked'])"
-    $look = ConvertFrom-Utc "$($f['look'])"
-    if (-not $f['project'] -or "$($f['name'])" -notmatch '^[a-z0-9][a-z0-9-]{0,62}$' -or $null -eq $asked -or
-        $null -eq $look -or "$($f['pid'])" -notmatch '^\d{1,10}$' -or "$($f['started'])" -notmatch '^\d{1,20}$') {
-        return $broken
-    }
-    $procId = [long]$f['pid']
-    $live = $false
-    if ($procId -gt 0 -and $procId -le [int]::MaxValue) {
-        $proc = Get-Process -Id ([int]$procId) -ErrorAction SilentlyContinue
-        if ($proc) {
-            try { $live = ($proc.StartTime.ToFileTimeUtc().ToString() -eq $f['started']) } catch { $live = $false }
-        }
-    }
-    return [pscustomobject]@{
-        File = $Path; Broken = $false; Live = $live; Project = $f['project']; Name = $f['name']
-        Asked = $asked; Look = $look; Pid = $procId
-    }
-}
-
-# Every place in the folder. With -Apply a dead place whose last look is older
-# than the time a turn is kept is removed (read twice, so a place just taken
-# again is left).
-function Read-Line([bool]$Prune) {
-    $places = @()
-    if (-not [IO.Directory]::Exists($lineDir)) { return $places }
-    foreach ($file in @([IO.Directory]::GetFiles($lineDir, '*.place') | Where-Object { $_.EndsWith('.place') })) {
-        $place = Read-Place $file
-        if ($null -eq $place) { continue }
-        if ($Prune -and -not $place.Broken -and -not $place.Live -and
-            ([DateTime]::UtcNow - $place.Look).TotalSeconds -gt $lineKeepSeconds) {
-            $again = Read-Place $file
-            if ($again -and -not $again.Broken -and -not $again.Live -and
-                ([DateTime]::UtcNow - $again.Look).TotalSeconds -gt $lineKeepSeconds) {
-                try { [IO.File]::Delete($file) } catch { }
-                continue
-            }
-        }
-        $places += $place
-    }
-    return $places
-}
-
-# The order of the line: the time first asked, then project, then name.
-function Compare-Place($A, $B) {
-    $order = $A.Asked.CompareTo($B.Asked)
-    if ($order -eq 0) { $order = [string]::Compare($A.Project, $B.Project, [StringComparison]::OrdinalIgnoreCase) }
-    if ($order -eq 0) { $order = [string]::CompareOrdinal($A.Name, $B.Name) }
-    return $order
-}
-
-function Sort-Line($Places) {
-    $sorted = New-Object System.Collections.ArrayList
-    foreach ($place in @($Places | Where-Object { $_ })) {
-        $at = 0
-        while ($at -lt $sorted.Count -and (Compare-Place $sorted[$at] $place) -le 0) { $at++ }
-        $sorted.Insert($at, $place)
-    }
-    return $sorted.ToArray()
-}
-
-function Format-Span([int]$Seconds) {
-    if ($Seconds -ge 3600 -and $Seconds % 3600 -eq 0) { return "$($Seconds / 3600) hours" }
-    return "$Seconds seconds"
 }
 
 # The machine's memory, from the reader beside this script. No parameter,
@@ -1093,15 +905,18 @@ $judge = {
 # in which Close-Mark rewrites a mark, read as empty, so not heavy (N3).
 $lineLive = @()
 $lineAhead = @()
+$heldRuns = @()
 if ($Heavy) {
-    $allPlaces = @(Read-Line ([bool]$Apply))
+    $allPlaces = @(Read-Line ([bool]$Apply) $lineKeepSeconds)
     foreach ($bad in @($allPlaces | Where-Object { $_.Broken })) {
         if (-not $brokenSaid.ContainsKey($bad.File)) {
             $brokenSaid[$bad.File] = $true
             Write-Output "line:      a place could not be read and holds nobody: $($bad.File)"
         }
     }
-    $lineLive = @(Sort-Line @($allPlaces | Where-Object { -not $_.Broken -and $_.Live }))
+    # A test run that holds a place counts as taken, never as ahead (tools #648).
+    $heldRuns = @($allPlaces | Where-Object { -not $_.Broken -and $_.Live -and $_.Held })
+    $lineLive = @(Sort-Line @($allPlaces | Where-Object { -not $_.Broken -and $_.Live -and -not $_.Held }))
     $mineNow = $null
     if ($script:ownPlace) { $mineNow = $lineLive | Where-Object { $_.File -ieq $script:ownPlace } | Select-Object -First 1 }
     if ($mineNow) {
@@ -1111,70 +926,23 @@ if ($Heavy) {
     }
 }
 
-# Every worktree of every project read, and its mark, before the rows.
-$roots = @(@($listed | Where-Object { $_ } | ForEach-Object { Get-Folder "$_" }) + $main | Select-Object -Unique)
-$tops = @{}
-foreach ($root in $roots) {
-    $dir = (Get-Folder $root) + '\.claude\worktrees'
-    if (Test-Path -LiteralPath $dir -PathType Container) {
-        foreach ($d in @(Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue)) {
-            $tops[$d.FullName.ToLowerInvariant()] = [pscustomobject]@{ Top = $d.FullName; Root = $root; Rows = @() }
-        }
-    }
-}
-$marksRead = @{}
-foreach ($key in @($tops.Keys)) {
-    $admin = Get-AdminDir $tops[$key].Top
-    $marksRead[$key] = [pscustomobject]@{ Admin = $admin; Mark = $(if ($admin) { Read-Mark $admin } else { $null }) }
-}
+# Every worktree of every project read, and its mark, before the rows; the
+# count after them (Read-Tops and Measure-Heavy, in heavy-shared.ps1).
+$roots = Get-Roots $listed $main
+$tops = Read-Tops $roots
 
 $first = Get-FirstRows $(if ($isListed) { $claude } else { '' })
 $memory = Read-Memory
 $liveRows = @($first.All | Where-Object { $_.state -ne 'stopped' -and $_.cwd })
 $mine = @($liveRows | Where-Object { Get-WorktreeTop ([string]$_.cwd) $main })
 
-# Worktrees with a live row, and those a dispatch is still setting up (a mark
-# whose writer runs).
-foreach ($row in $liveRows) {
-    foreach ($root in $roots) {
-        $top = Get-WorktreeTop ([string]$row.cwd) $root
-        if (-not $top) { continue }
-        $key = $top.ToLowerInvariant()
-        if (-not $tops.ContainsKey($key)) { $tops[$key] = [pscustomobject]@{ Top = $top; Root = $root; Rows = @() } }
-        $tops[$key].Rows += $row
-        break
-    }
-}
-$heavyLive = @()
-$heavyIdle = @()
-$markUnread = 0
-$starting = 0
-foreach ($entry in $tops.Values) {
-    $known = $marksRead[$entry.Top.ToLowerInvariant()]
-    if ($known) {
-        $admin = $known.Admin
-        $mark = $known.Mark
-    } else {
-        $admin = Get-AdminDir $entry.Top
-        $mark = if ($admin) { Read-Mark $admin } else { $null }
-    }
-    if ($entry.Rows.Count -gt 0 -and -not $admin) { $markUnread++ }
-    $running = $mark -and $mark.InFlight
-    if ($running -and $entry.Rows.Count -eq 0 -and (Get-Folder $entry.Root) -ieq $main) { $starting++ }
-    if ($mark -and $mark.Heavy -and ($entry.Rows.Count -gt 0 -or $running)) {
-        $who = if ($entry.Rows.Count -gt 0) { [string]$entry.Rows[0].name } else { $mark.Name }
-        # A builder holds the slot only while it is at work: a worktree whose
-        # rows are all idle does not, whatever their state says. A row with no
-        # status or an unknown one, and a dispatch still in its setup, hold.
-        $atWork = $running -or @($entry.Rows | Where-Object { "$($_.status)" -ine 'idle' }).Count -gt 0
-        if ($atWork) {
-            $heavyLive += [pscustomobject]@{ Name = $who; Top = $entry.Top }
-        } else {
-            $heavyIdle += [pscustomobject]@{ Name = $who; Top = $entry.Top }
-        }
-    }
-}
-$heavyLive = @($heavyLive | Sort-Object Name)
+$count = Measure-Heavy $tops $roots $liveRows $main
+$heavyLive = @($count.Live)
+$heavyIdle = @($count.Idle)
+$markUnread = $count.Unread
+$starting = $count.Starting
+# The one count of places taken: heavy builders at work and test runs that hold one.
+$taken = $heavyLive.Count + $heldRuns.Count
 $liveCount = $mine.Count + $starting
 $worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
 
@@ -1188,9 +956,12 @@ if ($first.Ok) {
     } elseif ($memory.Available -lt $floor) {
         $holds += "memory hold: available memory is $([int][math]::Round($memory.Available)) MB, below the floor of $floor MB for a project with $(Format-Builders $liveCount)"
     }
-    if ($Heavy -and $heavyLive.Count -ge $heavyPlaces) {
+    if ($Heavy -and $taken -ge $heavyPlaces) {
         $heavyNames = @($heavyLive | ForEach-Object { "$($_.Name) ($($_.Top))" }) -join ', '
-        if ($heavyLive.Count -eq 1) {
+        if ($heldRuns.Count -gt 0) {
+            $takers = @($heavyLive | ForEach-Object { "the builder $($_.Name) ($($_.Top))" }) + @($heldRuns | ForEach-Object { Format-Run $_ })
+            $holds += "heavy hold: $taken of $heavyPlaces heavy places are taken: $($takers -join ', ')"
+        } elseif ($heavyLive.Count -eq 1) {
             $holds += "heavy hold: the builder $heavyNames is live and marked heavy"
         } else {
             $holds += "heavy hold: the builders $heavyNames are live and marked heavy; $($heavyLive.Count) of $heavyPlaces heavy places are taken"
@@ -1198,7 +969,7 @@ if ($first.Ok) {
     }
     # The line hold: somebody waits before this start, and as many as places
     # are free (none, when all are full), so it is not its turn (M5).
-    $free = [math]::Max(0, $heavyPlaces - $heavyLive.Count)
+    $free = [math]::Max(0, $heavyPlaces - $taken)
     if ($Heavy -and $lineAhead.Count -gt 0 -and $lineAhead.Count -ge $free) {
         $up = $lineAhead[0]
         $verb = if ($lineAhead.Count -eq 1) { 'waits' } else { 'wait' }
@@ -1247,11 +1018,11 @@ Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
 if ($Heavy) {
     if (-not $first.Ok) {
         Write-Output "heavy:     this dispatch is heavy (-Heavy); who is at work is not known"
-    } elseif ($heavyLive.Count -ge $heavyPlaces) {
-        $heldBy = @($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) -join ', '
+    } elseif ($taken -ge $heavyPlaces) {
+        $heldBy = @(@($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) + @($heldRuns | ForEach-Object { Format-Run $_ })) -join ', '
         Write-Output "heavy:     this dispatch is heavy (-Heavy); held by $heldBy"
-    } elseif ($heavyLive.Count -gt 0) {
-        $atWorkNow = @($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) -join ', '
+    } elseif ($taken -gt 0) {
+        $atWorkNow = @(@($heavyLive | ForEach-Object { "$($_.Name) in $($_.Top)" }) + @($heldRuns | ForEach-Object { Format-Run $_ })) -join ', '
         Write-Output "heavy:     this dispatch is heavy (-Heavy); a heavy place is free; at work: $atWorkNow"
     } elseif ($heavyIdle.Count -gt 0) {
         Write-Output "heavy:     this dispatch is heavy (-Heavy); no heavy builder of the $($roots.Count) project(s) read is at work"
@@ -1262,7 +1033,7 @@ if ($Heavy) {
     Write-Output 'heavy:     this dispatch is not heavy; only the floor can hold it'
 }
 if ($Heavy) {
-    $takenText = if ($first.Ok) { "$($heavyLive.Count)" } else { 'not known (the session rows were not read)' }
+    $takenText = if ($first.Ok) { "$taken" } else { 'not known (the session rows were not read)' }
     Write-Output "heavy:     places: $heavyPlaces, taken: $takenText"
     foreach ($passed in $heavyIdle) {
         Write-Output "heavy:     passed over: the builder $($passed.Name) ($($passed.Top)) is marked heavy and idle, so it holds no slot"
