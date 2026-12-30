@@ -32,24 +32,25 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:09 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
-**At work, not prepared.** Compacts since the last clear: 0.
+2026-12-30, 13:13 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
+**Prepared, at about 295K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stands at `fe16182`, and `main`'s test run on it is green. The lane's passages that name the git guard
-or `drift_check.py` were searched and read after PR #623 and #624: none is wrong, one is incomplete (Waiting).
-The plan's weekly usage stood at 27% at this start. Look at it with `get_usage` before a reviewer or a builder is started.
-No subagent, background run or builder is left.
+`origin/main` and the main checkout stand at `fe16182`, and `main`'s test run on it is green.
+The plan's weekly usage stood at 30% on 2026-12-30, 13:10 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
+No subagent or background run is left; one builder is at work (In flight).
+This block: 172 lines, 13690 bytes.
 
 ### Next
 
-1. **#625: Ben's trial of `ponytail` is done** (issues/625 issuecomment-8221630365): the new one is in his account, the old upload is gone,
-   he turned the sync switch on himself, and he does not use Cowork. The queue entry is out.
-   - **Ben said yes here on 2026-12-30** to all three others, `grilling` and `domain-modeling` with them. The draft of the ticket is with the
-     planner (`waits:planner`, issues/625 issuecomment-8221842910). When it has filed and tiered it: dispatch, re-proof, Ben's merge word here.
-   - **Right after that merge:** a second queue entry with the steps in issues/625 issuecomment-8221708601 ("His steps"), the old three
-     uploads deleted last. Ben asked for it. If `/grill-me` fails in claude.ai, he starts `grilling` by its own name.
-   - **Still open:** a later change of `skills/ponytail` on `main` has to reach the account. Proposed to the planner: any followed skill counts.
+1. **#636, five more skills in the marketplace file** (part of #625): builder `t636-five-skills` is at work (In flight). In order:
+   - It opens no pull request before PR #634 of the general lane is merged: both change `docs/adr/README.md`. The general manager was asked
+     for one line at that merge; if none came, read `gh pr view 634`. Then tell the builder: take `main` in, prove again, open the pull request.
+   - Review, re-proof with `claude plugin validate --strict .` in its worktree, then **Ben's merge word by button here**: a root file and an ADR.
+   - **Right after the merge:** a queue entry with "His steps" of issues/625 issuecomment-8221708601; Ben asked for it. The old uploads of
+     `microsoft-docs`, `grill-me` and `grill-with-docs` go last, each only after its new one has worked. If `/grill-me` fails in claude.ai,
+     he starts `grilling` by its own name. The result goes on #625 and closes #636.
+   - #625 closes when a later change of any followed skill on `main` has reached his account (issues/625 issuecomment-8221949308).
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
 3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
@@ -67,13 +68,14 @@ No subagent, background run or builder is left.
   (issues/625 issuecomment-8221919820).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
-- On Ben: nothing. The cleanup of old copies is done and checked (issues/625 issuecomment-8221919820); its entry leaves the queue by the
-  general manager.
-- On the planner: the ticket and tier for the five entries (Next, 1); lane and milestone of #628.
+- On Ben: nothing. His cleanup of old copies is done and checked (issues/625 issuecomment-8221919820), and its entry has left the queue.
+- On the general manager: one line at the merge of PR #634 (Next, 1).
+- On the planner: lane and milestone of #628.
 
 ### In flight
 
-- No builder and no pull request.
+- `t636-five-skills`, session b8cda4c8-ea9f-4e20-89a5-17654fb559d2, ticket #636, tier low, from `fe16182`; branch
+  `worktree-t636-five-skills`. Gate: PR #634 (issues/636 issuecomment-8222003077). No pull request yet.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
   `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
   origin are left for the general manager's sweep.
@@ -95,6 +97,7 @@ No subagent, background run or builder is left.
   from the ticket's own text and was fixed before the merge. Closed out.
 - #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding, closed out.
 - #596, 2026-12-28: went right. PR #602 merged as `1094d4a` on Ben's word; tier held, no finding, closed out.
+- #636, 2026-12-30: at work. It has Ben's go too.
 
 ### Peers
 
