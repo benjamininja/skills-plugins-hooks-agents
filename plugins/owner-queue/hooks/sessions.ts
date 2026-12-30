@@ -73,6 +73,13 @@ export type SessionRecord = {
    * below it (a compaction). None when the size was not read at the save.
    */
   savedTokens?: number
+  /**
+   * The app's own id of this session's chat (`local_` and a UUID), from the
+   * environment variable `CLAUDE_CODE_HOST_SESSION_ID`; a `/clear` keeps it (#643).
+   * Set each time the mod makes or refreshes its own record, and absent when the
+   * variable is unset or holds anything else. Nothing reads it yet.
+   */
+  chat?: string
 }
 
 /** A saved chat is left alone by the idle ask until it has grown by this many tokens (#632). */

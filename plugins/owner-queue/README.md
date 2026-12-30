@@ -633,6 +633,18 @@ planner's own note (below, "A planner's own restart").
   so nothing is sent for them. With no other chat open nobody sends, not even
   the cleared chat itself when the owner types the start line into it.
 
+### What is new in 0.25.2 (#643, a record holds its chat's id)
+
+- **A session record gets one optional field, `chat`:** the app's own id of
+  the chat (`local_` and a UUID, which a `/clear` keeps), read from the
+  environment variable `CLAUDE_CODE_HOST_SESSION_ID`. It is read each time the
+  mod makes or refreshes its own record (a claim, a resume or a compact), kept
+  only when it has the form `noteIdOf()` asks for, and taken out when the
+  variable is unset, holds anything else or cannot be read. An older value is
+  never carried over, and an older record without the field reads as before.
+  **Nothing uses it yet:** no claim, send or card looks at it (#644 is to). It
+  was not seen live in this version.
+
 ### What is new in 0.25.1 (#632, a saved chat sleeps)
 
 - **The idle ask leaves a saved chat alone until it has worked on.** When a

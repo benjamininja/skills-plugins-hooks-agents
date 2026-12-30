@@ -42,6 +42,7 @@ import {
   isIdleDue,
   isUsed,
   kindOf,
+  noteIdOf,
   recordOf,
   restartOf,
   restartText,
@@ -90,7 +91,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.25.1'
+const VERSION = '0.25.2'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -1121,6 +1122,7 @@ async function claim(
     if (alone.length > 0) unbranched = { kind, ids: alone }
     else if (isRead) unbranched = undefined
     const was = self?.id === id ? self : await readRecord($, id)
+    const chat = await chatOf($)
     self = {
       id,
       role: label ?? (was?.kind === kind ? was.role : kind),
@@ -1137,6 +1139,7 @@ async function claim(
       ran: Math.max(was?.ran ?? 0, now),
       sent: was?.sent ?? {},
       ...(was?.movedAt === undefined ? {} : { movedAt: was.movedAt }),
+      ...(chat === undefined ? {} : { chat }),
     }
     pending = undefined
     lost = undefined
@@ -3281,6 +3284,20 @@ async function startLineStat(
 }
 
 /**
+ * The app's own id of this chat, from the environment, or undefined when the
+ * variable is unset, holds anything but one id, or cannot be read (#643).
+ */
+async function chatOf($: EngineInterface): Promise<string | undefined> {
+  try {
+    const raw = await $.env.get('CLAUDE_CODE_HOST_SESSION_ID')
+
+    return typeof raw === 'string' ? noteIdOf(raw) : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/**
  * At `classic.SessionStart`. A compact or a resume keeps the id, so it claims
  * nothing: a known record is kept, with its kind, project and branch, and no
  * start with no agent role drops it (#354). A compaction keeps the record as
@@ -3324,8 +3341,13 @@ async function enroll(
   if (was.state === 'cleared') return
   const now = await stamp($)
   const isCompact = source === 'compact'
+  // The chat id is read again each time: an older value is never carried over (#643).
+  const { chat: older, ...rest } = was
+  void older
+  const chat = await chatOf($)
   self = {
-    ...was,
+    ...rest,
+    ...(chat === undefined ? {} : { chat }),
     name: title?.trim() || was.name,
     // A compaction can come mid-turn: it keeps the state it found.
     state: isCompact && was.state === 'busy' ? 'busy' : 'idle',
