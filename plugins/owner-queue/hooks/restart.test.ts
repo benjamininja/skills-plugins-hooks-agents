@@ -731,7 +731,64 @@ test('a clear the app dropped: the turn after the note ended and the chat was cl
   expect(await card($)).toBe(false)
 })
 
+// F1 of PR #634's review: a resume writes `turnEnd: 0` and keeps `turnStart`, so a
+// dropped clear whose chat was resumed must not read as a crossed one.
+const RESUMED = { turnStart: START + 2500, turnEnd: 0 }
+
+test('a dropped clear whose chat was resumed and closed with no new turn (turnEnd 0): no send and no card', async ($, on) => {
+  const w = world(on)
+  cleared(w, { record: RESUMED })
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+  await w.time.advance(4 * MINUTE)
+  await read($)
+  expect(await card($)).toBe(false)
+})
+
+test('a dropped clear whose chat was resumed and runs (turnEnd 0): the note is tidied', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  cleared(w, { record: { ...RESUMED, state: 'idle', beat: w.time.now() } })
+
+  await read($)
+  expect(left(w)).toHaveLength(0)
+  expect(w.sends).toHaveLength(0)
+})
+
 // ---- #627, part 3: each send leaves a trace in its marker ----
+
+test('F2: a second judgement that gives a card but no send names why: the start line is gone', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(6 * MINUTE)
+  w.after.write = path => {
+    if (path === SENT_FILE) w.files.delete(`${DATA}/start-lines/${PLANNER}.md`)
+  }
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(marker(w)).toMatch(/^observer-1 \S+ judged again: no, the planner's own start line is not there$/m)
+})
+
+test('F3: a second read that is not whole, with a marker that cannot be removed, leaves a trace', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  w.after.write = path => {
+    if (path === SENT_FILE) {
+      w.put(CUT, '{"id": "a3f2e1d0", "ro')
+      w.faults.remove = true
+    }
+  }
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(marker(w)).toMatch(/^observer-1 \S+ judged again: no, the records could not be read whole, and the marker could not be taken back$/m)
+})
 
 const marker = (w: World) => w.files.get(SENT_FILE)?.text ?? ''
 

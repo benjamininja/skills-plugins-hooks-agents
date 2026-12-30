@@ -1243,6 +1243,19 @@ for (const [what, first] of BEFORE) {
   })
 }
 
+test('F4 of PR #634: a second refused start line in the next prompt is told too, and neither is told again after a compact', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', HOLDER)
+  w.ids.now = 'late-1'
+  await say($, 'Hello')
+  await submitted($, FRAME(MANAGER))
+  expect(await settled($, FRAME(MANAGER))).toContain(`/owner role manager ${BRANCH}`)
+  await submitted($, FRAME(MANAGER))
+  expect(await settled($, FRAME(MANAGER))).toContain(`/owner role manager ${BRANCH}`)
+  await $.classic.SessionStart({ source: 'compact', session_id: 'late-1' })
+  expect(await settled($, 'go on', 'user')).toBe('')
+})
+
 test('#627: a later start line is refused while the records cannot be read whole', async ($, on) => {
   const w = world(on)
   w.other('old-1', { state: 'closed' })

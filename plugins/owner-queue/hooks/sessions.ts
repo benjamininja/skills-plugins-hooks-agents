@@ -352,8 +352,8 @@ export function noteIdOf(text: string): string | undefined {
 
 /**
  * The line below the start line the pane sends; the one thing it adds. Nobody is
- * answered (#627). It names no kind and no state branch, so `startLineOf` reads
- * the start line above it as it is.
+ * answered (#627). It holds no "state branch", and `startLineOf` takes the kind
+ * from the start line's own first words, so the line above is read as it is.
  */
 export const SENT_LINE =
   "Sent by the owner-queue pane for this planner's own restart. No reply to the sending chat is expected. A chat that already holds another role, or that has already started from this line, does nothing with it."
@@ -373,6 +373,8 @@ export type Restart = {
   isCard: boolean
   /** The pane may send now: 1 to 30 minutes old, and the planner's own start line is there (its age is not asked, #584). */
   isSend: boolean
+  /** Why there is no send, when `isSend` is false (#627, F2 of PR #634). */
+  noSend?: string
 }
 
 /**
@@ -409,6 +411,9 @@ export type RestartArgs = {
  * A clear that a message crossed (#627): the note is older than the last turn,
  * that turn began less than `NOTE_MIN_MS` after the note, and it never ended
  * (`turnEnd` before `turnStart`). A turn that ended means the app dropped the clear.
+ * `turnEnd` must be set: a resume writes it as 0 and keeps `turnStart`, so a 0
+ * says nothing of that turn (F1 of PR #634). In the cases of the ticket the turn
+ * that wrote the note had ended, so `turnEnd` was set.
  */
 export function isCrossed(
   note: { mtimeMs: number },
@@ -417,6 +422,7 @@ export function isCrossed(
   return (
     record.turnStart > note.mtimeMs &&
     record.turnStart - note.mtimeMs < NOTE_MIN_MS &&
+    record.turnEnd > 0 &&
     record.turnEnd < record.turnStart
   )
 }
@@ -456,12 +462,12 @@ export function restartWhy(args: RestartArgs): Restart | 'tidy' | `no, ${string}
     read?.kind === record.kind &&
     read.branch === record.branch
   const isSend = age >= NOTE_MIN_MS && age <= NOTE_MAX_MS && isLine
-  if (!isCard && !isSend)
-    return isLine
-      ? 'no, the note is not 1 to 30 minutes old'
-      : "no, the planner's own start line is not there"
+  const noSend = isLine
+    ? 'the note is not 1 to 30 minutes old'
+    : "the planner's own start line is not there"
+  if (!isCard && !isSend) return `no, ${noSend}`
 
-  return { to, since: note.mtimeMs, isCard, isSend }
+  return { to, since: note.mtimeMs, isCard, isSend, ...(isSend ? {} : { noSend }) }
 }
 
 /** The word the pane draws for a session's state. */

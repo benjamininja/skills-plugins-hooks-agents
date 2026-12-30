@@ -26,7 +26,8 @@ the right file, without any session handing it over.
    - `session.start`: registers the `/owner` command, reads this session's own role record back after a reload, runs
      `refresh()`, then repeats it every `EVERY_MS` (15 seconds) and runs `beat()` every `HEARTBEAT_MS` (30 seconds).
    - `classic.SessionStart`: for the main thread only, `enroll()` (Part 4).
-   - `prompt.submit`: the session's first prompt, which `firstPrompt()` reads for a start line (Part 4).
+   - `prompt.submit`: the session's first prompt, and since 0.25.0 a later start line while the role is free, which
+     `firstPrompt()` reads (Part 4).
    - `turn.start`, `turn.complete`, `session.measure`: mark the session busy or idle and record its context size,
      through `save()` and `tend()` (Part 4).
    - `session.end`: records a `/clear` or a close (Part 4).
@@ -303,7 +304,7 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
 3. `restartOf()` answers `tidy` when the planner's record is `ended`, another record of the same kind, project and
    branch runs (`seenOf()` says busy or idle), or this record runs again with a turn begun after the note, unless that
    turn is a crossed clear (`isCrossed()`, 0.25.0, #627: it began less than a minute after the note and never ended,
-   `turnEnd` before `turnStart`); a crossed clear's note stays while the record runs and, once it is down, is judged
+   `turnEnd` set and before `turnStart`; a resume writes it as 0); a crossed clear's note stays while the record runs and, once it is down, is judged
    as a fresh one. `restartOf()` is `restartWhy()` with its `no, <condition>` answers made undefined. Otherwise,
    for a card or a send, the note holds one id of the form `local_` and a UUID (`noteIdOf()`), is as new as the
    record's last turn start (`isFresh()`), and `seenOf()` does not count the record as running (`cleared`, `closed`

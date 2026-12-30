@@ -398,7 +398,9 @@ late line that is refused says so in the one line of a refused sent line.
 
 **A clear that a message crossed counts as a clear.** A note older than the
 record's last turn, where that turn began less than a minute after the note
-and never ended (`turnEnd` before `turnStart`), is a crossed clear. In the
+and never ended (`turnEnd` set, and before `turnStart`), is a crossed clear.
+A `turnEnd` of 0 says nothing: a resume writes it so and keeps `turnStart`
+(F1 of the review of PR #634). In the
 three cases of the ticket the gap was 359 to 658 ms, and in every clean clear
 of those two days `turnEnd` was after `turnStart`, or there was none. While
 the record still looks busy or idle, the note stays: it is not tidied, and

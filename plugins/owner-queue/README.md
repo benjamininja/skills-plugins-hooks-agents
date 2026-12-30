@@ -335,7 +335,7 @@ planner's own note (below, "A planner's own restart").
     A start line after any other words, or inside such a block, claims
     nothing. The kind is read from
     the role's words, the branch from the name after `State branch:`, with
-    or without code marks. Only the first prompt is read (a role with no branch is the case below), at `prompt.submit`
+    or without code marks. The first prompt is read (a role with no branch is the case below; a later start line, at the end of this item), at `prompt.submit`
     alone (0.20.0, #443: see "Where a start line is read"), and a slash
     command is not one. A message another session sent, or a background
     task's notice, that is no start line is not that first prompt (0.23.3,
@@ -592,8 +592,8 @@ planner's own note (below, "A planner's own restart").
   UUID; it is 1 to 30 minutes old; it is as new as the record's last turn
   start (a message before the clear makes the app drop it; since 0.25.0, #627,
   a clear that a message crossed counts all the same: the last turn began
-  less than a minute after the note and never ended, its `turnEnd` before its
-  `turnStart`. While such a record still looks busy or idle the note stays,
+  less than a minute after the note and never ended, its `turnEnd` set but
+  before its `turnStart` (a resume writes `turnEnd` as 0, which says nothing). While such a record still looks busy or idle the note stays,
   neither tidied nor sent; once it is down it counts. A turn that ended still
   means the app dropped the clear); the record is a
   planner's, is not `ended` and does not count as running (closed, cleared
@@ -622,7 +622,8 @@ planner's own note (below, "A planner's own restart").
 - **The red card of a restart that did not take (0.24.0).** In every pane,
   at the top of both pages and whatever the project filter says, a card
   names a planner whose note is 5 minutes to 12 hours old, whose chat has
-  been empty since the note was written, and whose role still has no running
+  been empty since the note was written (or, since 0.25.0, since a message
+  crossed its clear), and whose role still has no running
   session, with `Copy start line`. It is read from the files alone, so it
   also comes when no chat sent, or the chat that sent was closed, and it goes
   when the role runs. Held back: the owner's own clear, a chat that the owner

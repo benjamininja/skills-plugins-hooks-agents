@@ -654,7 +654,7 @@ let pending: { kind: Kind; name: string } | undefined
 /** The title the start gave, for a record a claim writes. */
 let titled: string | undefined
 
-/** The id whose first prompt was read: no later prompt of that id is read. */
+/** The id whose first prompt was read: a later prompt of that id claims only by a start line while the role is free (#627). */
 let firstRead: string | undefined
 
 let isClaiming = false
@@ -1220,6 +1220,10 @@ function refuse(
   why: 'running' | 'unread',
 ): string {
   refused = { id, kind, branch, why, isKept: self?.id === id }
+  // Each refusal is told: one with the same words as the last is not held back as
+  // already sent (F4 of PR #634), so none is left over to be said after a compact.
+  const was = sentLines.get(id)
+  if (was !== undefined) delete was.refused
   const text = refusedLine(refused)
   $.ui.toast(text)
 
@@ -1406,8 +1410,8 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
   }
   // A prompt nobody typed (a message another session sent, the notice of a
   // background task) that is no start line uses no read up (#555): the start
-  // line of a restarted chat can come after one. A typed text still does, so a
-  // start line pasted later in an ordinary chat takes no role.
+  // line of a restarted chat can come after one. A typed text still does; a start
+  // line in a later prompt then claims only while the role is free (#627).
   if (
     pending === undefined &&
     line === undefined &&
@@ -3637,7 +3641,15 @@ async function sendRestart($: EngineInterface, base: string): Promise<void> {
   try {
     const { noted, isWhole } = await judgedNotes($, await stamp($))
     if (!isWhole) {
-      await $.fs.remove(marker).catch(() => undefined)
+      // A marker that stays bare would look like a send that left no trace (F3 of PR #634).
+      const isGone = await $.fs
+        .remove(marker)
+        .then(() => true)
+        .catch(() => false)
+      if (!isGone)
+        await trace(
+          'judged again: no, the records could not be read whole, and the marker could not be taken back',
+        )
 
       return
     }
@@ -3647,7 +3659,7 @@ async function sendRestart($: EngineInterface, base: string): Promise<void> {
     if (again.verdict === undefined)
       return await trace(`judged again: no, ${again.why ?? 'the note means nothing now'}`)
     if (!again.verdict.isSend || again.line === undefined)
-      return await trace('judged again: no, the note is no send now')
+      return await trace(`judged again: no, ${again.verdict.noSend ?? 'the note is no send now'}`)
     const sent = await $.session.send({ to: again.verdict.to, text: restartText(again.line) })
     if (sent.isDelivered) return await trace('sent')
     await trace(`refused: ${sent.reason}`)
