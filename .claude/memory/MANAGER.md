@@ -8,33 +8,29 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-29, 16:02 UTC, by session
-64745e51-0c03-495d-a606-bb80eceba55d (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 15:41 UTC on 2026-12-29 by the planner's reset.
-**Prepared, at a relaxed end of the day.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
-**Corrected at 16:46 UTC, still prepared:** Next, items 1 and 2, and Waiting, after the planner's message (Ben's word: issues/427
-issuecomment-8192702167, a prepared session corrects and pushes its file when a message changes a fact in it).
+2026-12-30, 11:53 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
+**At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
+this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
 
-**Nothing runs past this save:** no builder, no reviewer, no test run, and no pull request is open.
+**Nothing runs:** no builder, no reviewer, no test run, and no pull request is open.
 
-`origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. **The accuracy pass was made in this save:** every
-ticket and PR of this block was read with `state_refs.py`, and each open one's last comments. Not checked: the old lines under Decided one by
-one, and the Reference part. Worktrees: the main checkout and four state worktrees. The Decided list empties when the state PR merges; the
-last was #453, so one is due at a check-in with Ben. Size of this block: 180 lines / 15,148 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. The last accuracy pass was made in the save of
+2026-12-29, 16:02 UTC; what changed since was read this morning. Worktrees: the main checkout and four state worktrees. The Decided list
+empties when the state PR merges; the last was #453, so one is due at a check-in with Ben.
 
 ### Next
 
-**The morning of 2026-12-30.** No builder is left to replace. First `git fetch`, `main`'s newest run, and the queue file.
+**2026-12-30.** No builder was left to replace.
 
-1. **#627** (medium, `plugins/owner-queue/`: a restarted planner's start line got lost), this manager's first ticket. It has a brief, and two
-   more cases since: four lost lines of twelve restarts on 2026-12-29 (issues/627 issuecomment-8192679528), for the builder's prompt. Before
-   the dispatch: its card in Ready (the planner), and Ben's go by button here, unless it stands on the ticket. It is the mod's one writer.
-   If it changes `isHeard()` or `adopted()` in `register.tsx`, it also takes the remark F1 of PR #607's review (issues/407
-   issuecomment-8186987953). A measurement and the version's five places: the Reference part of `MANAGER-owner-queue.md` on `main`.
-2. **The Action after #614** is written (issues/614 issuecomment-8191544862): in the morning this manager puts it in the queue with its own
-   id as `Session:`, after a look that the line it names in Ben's user settings is still the one to change. After Ben's Done: in a new chat,
-   a harmless command from the terminal tool passes and a guarded one is refused; the result goes on #614.
+1. **#627** (medium, `plugins/owner-queue/`: a restarted planner's start line got lost), this manager's first ticket. **It waits for the
+   planner** (`waits:planner`, set this morning): its card stands in Backlog, and the planner decides whether the brief takes one more line
+   on the fifth case (issues/627 issuecomment-8198163643). Then Ben's go by button here, unless it stands on the ticket. For the prompt:
+   the four comments on the ticket, all by Ben's login. It is the mod's one writer. If it changes `isHeard()` or `adopted()` in
+   `register.tsx`, it also takes the remark F1 of PR #607's review (issues/407 issuecomment-8186987953). A measurement and the version's
+   five places: the Reference part of `MANAGER-owner-queue.md` on `main`.
+2. **The Action after #614** is in the queue since this morning. After Ben's Done: in a new chat, a harmless command from the terminal tool
+   passes and a guarded one is refused; the result goes on #614.
 3. **Step 5 of #191,** the small switch: Ben let it go on (issues/191 issuecomment-8163269138). The planner prepares the three files on a
    morning before builders start, then sends one Action (draft: issuecomment-8123587639, corrected by issuecomment-8126683332). **Until then
    nothing is entered in the queue for it.**
@@ -59,10 +55,12 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: one Action of the docs manager, "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
-  b15ffb4b-80a9-4042-bf4f-2d52c7204906). None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: this manager's Action "Let the git guard also read commands typed into the Terminal panel" (#614, `Session:`
+  9f500f0d-9d59-408e-9d1e-afca7a435e42), and the docs manager's "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
+  e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7). His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: the Action of #191, step 5 (Next, item 3), and #627's card in Ready. Nothing else holds this manager up.
+- On the planner: #627's card and brief (Next, item 1), and the Action of #191, step 5 (Next, item 3). Until #627 is ready this manager
+  has nothing to dispatch.
 
 ### In flight
 
@@ -87,7 +85,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id b15ffb4b-80a9-4042-bf4f-2d52c7204906
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
