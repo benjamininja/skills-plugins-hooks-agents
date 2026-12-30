@@ -8,9 +8,21 @@ surfaced, never auto-resolved.
 Modes:
   python tools/update_vendor_skills.py                 # full check report
   python tools/update_vendor_skills.py --no-drift      # skip local-drift scan
-  python tools/update_vendor_skills.py --apply NAME    # re-vendor one skill
-                                                       # from latest upstream
-                                                       # and re-pin the manifest
+  python tools/update_vendor_skills.py --apply NAME    # changes nothing: prints
+                                                       # the newest upstream
+                                                       # commit, a link to what
+                                                       # changed since the pin
+                                                       # and the line to run
+                                                       # next; exits non-zero
+  python tools/update_vendor_skills.py --apply NAME --at SHA
+                                                       # re-vendor one skill at
+                                                       # that full commit sha and
+                                                       # re-pin the manifest. SHA
+                                                       # must be the newest
+                                                       # commit of the entry's
+                                                       # path; if upstream has
+                                                       # moved, it stops and
+                                                       # prints the new line
                                                        # (NAME may be a
                                                        # plugin_manifests_only
                                                        # entry: one file)
@@ -389,28 +401,60 @@ def download_file(repo: str, path: str, ref: str) -> bytes:
     return fetch_bytes(item["download_url"])
 
 
-def apply_manifest_update(manifest: dict, entry: dict) -> None:
+def require_named_commit(entry: dict, latest: dict, at: str | None) -> None:
+    """Stop unless --at names the newest commit of the entry's path.
+
+    An update is applied only for a commit that was named, so the files that
+    are downloaded and the commit that is pinned are the one that was read,
+    never a second lookup of the newest. Writes nothing; exits non-zero.
+    """
+    name = entry["name"]
+    link = (f"https://github.com/{entry['repo']}/compare/"
+            f"{entry['pinned_commit']}..{latest['sha']}")
+    line = (f"python tools/update_vendor_skills.py --apply {name} "
+            f"--at {latest['sha']}")
+    if at == latest["sha"]:
+        return
+    if at is None:
+        print(f"{name}: newest upstream commit is {latest['sha']} "
+              f"({latest['date']}).")
+    else:
+        print(f"{name}: upstream has moved. You named {at}; the newest "
+              f"commit is now {latest['sha']} ({latest['date']}).")
+    print(f"What changed since the pinned commit: {link}")
+    print("After reading it, to apply that commit run:")
+    print(f"  {line}")
+    sys.exit("nothing was downloaded or written: --apply needs --at with the "
+             "newest commit.")
+
+
+def apply_manifest_update(manifest: dict, entry: dict, at: str | None = None) -> None:
     latest = latest_commit(entry["repo"], entry["source_path"], entry["branch"])
     if upstream_removed(entry, latest):
         sys.exit(f"REMOVED upstream: {entry['source_path']}")
+    if latest["sha"] == entry["pinned_commit"] and at is None:
+        print(f"{entry['name']} already at latest ({latest['sha'][:7]}); "
+              "nothing to do.")
+        return
+    require_named_commit(entry, latest, at)
     if latest["sha"] == entry["pinned_commit"]:
         print(f"{entry['name']} already at latest ({latest['sha'][:7]}); "
               "nothing to do.")
         return
     print(f"{entry['name']}: {entry['pinned_commit'][:7]} -> {latest['sha'][:7]} "
           f"({latest['date']})")
-    content = download_file(entry["repo"], entry["source_path"], latest["sha"])
+    content = download_file(entry["repo"], entry["source_path"], at)
     local = REPO_ROOT / entry["local_path"]
     local.parent.mkdir(parents=True, exist_ok=True)
     local.write_bytes(content)
-    entry["pinned_commit"] = latest["sha"]
-    entry["pinned_ref"] = latest["sha"][:7]
+    entry["pinned_commit"] = at
+    entry["pinned_ref"] = at[:7]
     save_manifest(manifest)
-    print(f"wrote {entry['local_path']}, re-pinned manifest to {latest['sha'][:7]}. "
+    print(f"wrote {entry['local_path']}, re-pinned manifest to {at[:7]}. "
           "Review `git diff` before committing.")
 
 
-def apply_update(name: str) -> None:
+def apply_update(name: str, at: str | None = None) -> None:
     manifest = load_manifest()
     entry = next((s for s in manifest["skills"] if s["name"] == name), None)
     if entry is None:
@@ -419,7 +463,7 @@ def apply_update(name: str) -> None:
         if bundle is None:
             sys.exit(f"{name!r} is not in vendor-skills.json skills[] or "
                      "plugin_manifests_only[]")
-        apply_manifest_update(manifest, bundle)
+        apply_manifest_update(manifest, bundle, at)
         return
     if any(f["name"] == name for f in manifest.get("forks", [])):
         sys.exit(f"{name!r} is a fork — update its vendor-cache mirror instead, "
@@ -428,6 +472,7 @@ def apply_update(name: str) -> None:
     latest = latest_commit(entry["repo"], entry["source_path"], entry["branch"])
     if upstream_removed(entry, latest):
         sys.exit(f"REMOVED upstream: {entry['source_path']}")
+    require_named_commit(entry, latest, at)
 
     new, known, _ = drift_report(entry)
     if new:
@@ -453,7 +498,7 @@ def apply_update(name: str) -> None:
     # (WinError 5), so a repo-local staging dir can never be cleaned up.
     staging = Path(tempfile.mkdtemp(prefix=f"vendor-{name}-"))
     try:
-        n = download_tree(entry["repo"], entry["source_path"], latest["sha"], staging)
+        n = download_tree(entry["repo"], entry["source_path"], at, staging)
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
@@ -498,10 +543,10 @@ def apply_update(name: str) -> None:
         shutil.rmtree(staging)
     except OSError:
         print(f"  note: could not remove staging dir {staging} — delete it manually.")
-    entry["pinned_commit"] = latest["sha"]
-    entry["pinned_ref"] = latest["sha"][:7]
+    entry["pinned_commit"] = at
+    entry["pinned_ref"] = at[:7]
     save_manifest(manifest)
-    print(f"wrote {n} file(s), re-pinned manifest to {latest['sha'][:7]}. "
+    print(f"wrote {n} file(s), re-pinned manifest to {at[:7]}. "
           "Review `git diff` before committing.")
     if known:
         print("\nReapply ritual for the known edits listed above:")
@@ -536,17 +581,27 @@ def bless(name: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--apply", metavar="NAME", help="re-vendor one skill from latest upstream")
+    ap.add_argument("--apply", metavar="NAME",
+                    help="show the newest upstream commit for one skill; with --at, re-vendor it")
+    ap.add_argument("--at", metavar="SHA",
+                    help="with --apply: the full 40-character commit to apply; "
+                         "must be the newest commit of the entry's path")
     ap.add_argument("--bless", metavar="NAME", help="recompute local_sha for NAME's known_local_edits")
     ap.add_argument("--no-drift", action="store_true", help="skip the local-drift scan")
     args = ap.parse_args()
+    if args.at is not None:
+        if not args.apply:
+            ap.error("--at needs --apply NAME")
+        if len(args.at) != 40 or any(c not in "0123456789abcdefABCDEF" for c in args.at):
+            ap.error("--at must be 40 hexadecimal characters (a full commit sha)")
+        args.at = args.at.lower()
     if args.bless:
         bless(args.bless)
         return
     print("authenticated (5,000/hr)" if TOKEN else "unauthenticated (60/hr) — "
           "set GITHUB_TOKEN or `gh auth login`", file=sys.stderr)
     if args.apply:
-        apply_update(args.apply)
+        apply_update(args.apply, args.at)
     else:
         check(with_drift=not args.no_drift)
 

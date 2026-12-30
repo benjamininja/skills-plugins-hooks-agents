@@ -4,8 +4,8 @@
   Revision 2, 2026-12-27: where a manager's rules live)
 - Date: 2026-11-23
 - Scope: `plugins/session-dispatch-managers-build-review/` (`scripts/closeout.py`,
-  the Closeout text of `session-dispatch`'s `SKILL.md` and
-  `references/dispatch.md`, the `MANAGER.md` and managers' settings
+  the Closeout text of `session-dispatch`'s `SKILL.md`, `references/closeout.md`
+  and `references/closeout-script.md`, the `MANAGER.md` and managers' settings
   templates); the dispatch half is tools #251
 - Ticket: tools #250 (dynasty #655 is the same gap from the dynasty side)
 
@@ -308,8 +308,8 @@ no longer held. No decision is new here.
 - **Origin:** since #389 (PR #424) the same sweep deletes merged PRs'
   branches on origin with `git push origin --delete`. It pushes nothing else.
 
-The conditions for each are in `references/dispatch.md` of
-`session-dispatch`, "The closeout script".
+The conditions for each are in `references/closeout-script.md` of
+`session-dispatch`.
 
 ## Revision 2 (2026-12-27): where a manager's rules live
 

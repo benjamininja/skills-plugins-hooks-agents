@@ -91,7 +91,7 @@ In the morning a manager whose Saved does not say "prepared" **recovers
 first** (`references/day.md`): it starts no builder and merges nothing until
 its planner says so. Then a manager replaces each of its builders that has
 work left: a fresh builder on the same branch, on the same go
-(`session-dispatch`, `references/dispatch.md`, "Follow up"). A builder
+(`session-dispatch`, `references/follow-up.md`, "Follow up"). A builder
 whose PR only waits for a review or for the merge word is not started.
 
 ## A planner's own restart

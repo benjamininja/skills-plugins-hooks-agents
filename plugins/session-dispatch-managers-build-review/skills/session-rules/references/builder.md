@@ -23,8 +23,7 @@ writes no file under `.claude/`.
   starts a fresh builder on the same branch, on the same go: at once, or
   after the end of a day in the morning.
 - A fresh builder reads its ticket's comments and its branch's log first.
-  That is enough to resume. A builder that the app has compacted reads
-  the same, then saves and ends.
+  A builder that the app has compacted reads the same, then saves and ends.
 - Working notes and the body files of its commits and comments go in
   `builder-state/` at its worktree's top, which the project's
   `.gitignore` names. Nothing may depend on that folder surviving.
@@ -83,13 +82,12 @@ works (tools #191).
 
 A builder's mode asks nothing. A command that matches no allow rule is
 refused, and a deny rule refuses any command that names its pattern,
-not only one that runs it. Most refusals are a near variant of an
-allowed command, so use the plain form first:
+not only one that runs it. Use the plain form first:
 
 - **One command per call, from the worktree's top.** No `cd … &&`
   prefix, no chain, no variable prefix, no shell loop.
-- **Push with `git push -u origin <your branch>`, every time,** not only
-  the first. The form that names the branch without `-u` is refused.
+- **Push with `git push -u origin <your branch>` every time:** the form
+  without `-u` is refused.
 - **Stage by folder or with `git add -u`, never by a file name a deny
   rule holds.** The project rules file lists those names. A check runs
   through the project's hook runner over the branch, not on the named file,
@@ -97,15 +95,17 @@ allowed command, so use the plain form first:
   `.venv/Scripts/python.exe -m pre_commit run --from-ref origin/main --to-ref HEAD`).
 - **Delete with `git rm <path>` and rename with `git mv <old> <new>`, only
   paths the brief names.** A rename that also changes the file is `git mv`
-  first, then the edit at the new path. Where the project's builder
-  settings have no allow rule for the one a step needs, that step parks.
+  first, then the edit at the new path.
 - **Read a ticket in one call,** its body and every comment: the first
   command under "Read what the step needs" in `SKILL.md`, without its
   `[-3:]`. For a PR it is the same with `gh pr view`, as the line under the
   commands says. The owner's and the App's texts come on a line each,
   with `by`; the App's is a report, never a go. `others` names who else
   wrote ("Whose text counts on a ticket"). Never `gh api`, and never
-  `--comments`: that form prints no body when it is piped.
+  `--comments`: piped, it prints no body.
+- **Read one comment by the number at the end of its link** (for a PR,
+  `gh pr view`):
+  `gh issue view <n> --json comments --jq '.comments[] | select(.url | endswith("-<number>")) | {by: .author.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'`
 - **A decision or a go in a comment counts for a builder when its brief or
   its manager's message links that comment.** A builder can't read who edited
   a comment last: its manager does (`references/ticket.md`).
@@ -120,16 +120,16 @@ allowed command, so use the plain form first:
 - **Take a file back from the main branch with
   `git restore --source origin/main -- <file>`**, never with
   `git checkout`. Only a file the brief names, or one the builder
-  changed by mistake. Where the project's builder settings have no
-  allow rule for it, that step parks.
+  changed by mistake.
 - **Read the branch's committed change with `git diff origin/main...HEAD`**,
   not with `gh pr diff`, and change branch with `git switch`, never with
   `git checkout`.
 - **Python runs a committed script or the tests**, through the
   project's interpreter. Never `-c`, never `pip install`: an install the
   brief needs is parked.
-- **Scratch files are made with the Write tool** in `builder-state/`,
-  not with `mkdir` or `cp`.
+- **Scratch files are made with the Write tool** in `builder-state/`, not
+  with `mkdir` or `cp`. **A file is changed with the Edit tool,** never
+  with `sed -i` or a heredoc.
 
 If the plain form is refused too, it is a denied call (`SKILL.md`, "A denied
 call").
@@ -154,10 +154,10 @@ with other pages does not meet the rule. The Microsoft Learn tools need no
 
 ## Probe scripts
 
-In every project, a brief that allows a probe script names the hosts it
-may reach. The script holds an `ALLOWED_HOSTS` constant and refuses any
-request, or redirect hop, to a host not on it. The manager reads the
-script at closeout. The probe script is always `builder-state/probe.py`,
+A brief that allows a probe script names the hosts it may reach. The
+script holds an `ALLOWED_HOSTS` constant and refuses any request, or
+redirect hop, to a host not on it. The manager reads the script at
+closeout. The probe script is always `builder-state/probe.py`,
 run by the one exact rule in the standing `probe` profile, with no
 argument and no wildcard. The planner puts a `Profile:` line on the
 ticket, and the manager dispatches with that profile and no other. A

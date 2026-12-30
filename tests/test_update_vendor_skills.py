@@ -152,7 +152,7 @@ def test_apply_backstop_when_download_hits_404(world, monkeypatch):
 
     monkeypatch.setattr(tus, "download_tree", gone)
     with pytest.raises(SystemExit) as exc:
-        tus.apply_update("s")
+        tus.apply_update("s", NEW)
     assert exc.value.code == f"REMOVED upstream: {SKILL_PATH}"
     assert (world.root / "skills" / "s" / "SKILL.md").read_bytes() == b"old"
 
@@ -183,7 +183,7 @@ def test_apply_manifest_entry_downloads_file_and_moves_pin(world):
     world.blobs["u:bundle"] = b"new-bundle"
     skills_before = copy.deepcopy(world.manifest["skills"])
 
-    tus.apply_update("m")
+    tus.apply_update("m", NEW)
 
     assert (world.root / "plugins" / "m.plugin.json").read_bytes() == b"new-bundle"
     saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
@@ -221,7 +221,7 @@ def test_apply_skill_still_re_vendors_and_re_pins(world):
         {"path": "skills/s/SKILL.md", "type": "blob", "sha": tus.blob_sha(b"old")}
     ]
 
-    tus.apply_update("s")
+    tus.apply_update("s", NEW)
 
     assert (world.root / "skills" / "s" / "SKILL.md").read_bytes() == b"new"
     saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
@@ -281,7 +281,7 @@ def test_apply_stops_on_unsafe_file_name(world, monkeypatch, bad, level):
             good, {"type": "dir", "name": "sub", "path": SUB_PATH}]
         world.contents[SUB_PATH] = [file_item(SUB_PATH + "/ok.md", "u:deep"), evil]
     with pytest.raises(SystemExit) as exc:
-        tus.apply_update("s")
+        tus.apply_update("s", NEW)
     assert exc.value.code not in (0, None)
     assert repr(bad) in str(exc.value.code)
     assert_untouched(world, area)
@@ -297,7 +297,7 @@ def test_apply_stops_on_unsafe_dir_name(world, monkeypatch, bad):
     ]
     world.contents[SUB_PATH] = [file_item(SUB_PATH + "/ok.md", "u:deep")]
     with pytest.raises(SystemExit) as exc:
-        tus.apply_update("s")
+        tus.apply_update("s", NEW)
     assert exc.value.code not in (0, None)
     assert repr(bad) in str(exc.value.code)
     assert_untouched(world, area)
@@ -317,7 +317,7 @@ def test_apply_stops_on_item_of_another_type(world, monkeypatch, kind, level):
             good, {"type": "dir", "name": "sub", "path": SUB_PATH}]
         world.contents[SUB_PATH] = [odd]
     with pytest.raises(SystemExit) as exc:
-        tus.apply_update("s")
+        tus.apply_update("s", NEW)
     assert exc.value.code not in (0, None)
     assert "'odd'" in str(exc.value.code)
     assert_untouched(world, area)
@@ -339,7 +339,7 @@ def test_apply_stops_on_a_file_with_no_download_address(world, monkeypatch, url,
             good, {"type": "dir", "name": "sub", "path": SUB_PATH}]
         world.contents[SUB_PATH] = [odd]
     with pytest.raises(SystemExit) as exc:
-        tus.apply_update("s")
+        tus.apply_update("s", NEW)
     assert exc.value.code not in (0, None)
     assert "'odd'" in str(exc.value.code)
     assert_untouched(world, area)
@@ -369,7 +369,7 @@ def test_apply_ordinary_nested_folder_still_downloads(world, monkeypatch):
     ]
     world.contents[SUB_PATH + "/more"] = [file_item(SUB_PATH + "/more/x.md", "u:deep")]
 
-    tus.apply_update("s")
+    tus.apply_update("s", NEW)
 
     base = world.root / "skills" / "s"
     assert (base / "SKILL.md").read_bytes() == b"new"
@@ -377,3 +377,116 @@ def test_apply_ordinary_nested_folder_still_downloads(world, monkeypatch):
     assert (base / "sub" / "more" / "x.md").read_bytes() == b"deep"
     saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
     assert saved["skills"][0]["pinned_commit"] == NEW
+
+
+# ------------------------------------------------- the named commit (--at) --
+
+OTHER = "c" * 40
+
+
+def set_up_both(world):
+    world.latest[SKILL_PATH] = NEW
+    world.contents[SKILL_PATH] = [file_item("skills/s/SKILL.md", "u:skill")]
+    world.blobs["u:skill"] = b"new"
+    world.trees[OLD] = [
+        {"path": "skills/s/SKILL.md", "type": "blob", "sha": tus.blob_sha(b"old")}
+    ]
+    world.latest[BUNDLE_PATH] = NEW
+    world.contents[BUNDLE_PATH] = file_item(BUNDLE_PATH, "u:bundle")
+    world.blobs["u:bundle"] = b"new-bundle"
+
+
+def snapshot(world):
+    return (
+        world.manifest_path.read_bytes(),
+        (world.root / "skills" / "s" / "SKILL.md").read_bytes(),
+        (world.root / "plugins" / "m.plugin.json").read_bytes(),
+    )
+
+
+def downloads(world):
+    # The branch-ref lookup is the removed-upstream check, not a download.
+    return [c for c in world.calls
+            if "/contents/" in c[0] and c[1] != {"ref": "main"}]
+
+
+@pytest.mark.parametrize("name", ["s", "m"])
+def test_apply_without_at_changes_nothing_and_prints_the_line(world, capsys, name):
+    set_up_both(world)
+    before = snapshot(world)
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update(name)
+    assert exc.value.code not in (0, None)
+    out = capsys.readouterr().out
+    assert NEW in out
+    assert "2026-11-01" in out
+    assert f"https://github.com/o/r/compare/{OLD}..{NEW}" in out
+    assert f"https://github.com/o/r/compare/{OLD}...{NEW}" not in out
+    assert f"--apply {name} --at {NEW}" in out
+    assert snapshot(world) == before
+    assert downloads(world) == []
+
+
+@pytest.mark.parametrize("name", ["s", "m"])
+def test_apply_at_the_newest_commit_applies_that_commit(world, name):
+    set_up_both(world)
+    tus.apply_update(name, NEW)
+    saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
+    section = "skills" if name == "s" else "plugin_manifests_only"
+    assert saved[section][0]["pinned_commit"] == NEW
+    assert saved[section][0]["pinned_ref"] == NEW[:7]
+    assert downloads(world)
+    assert all(c[1] == {"ref": NEW} for c in downloads(world))
+
+
+@pytest.mark.parametrize("name", ["s", "m"])
+def test_apply_at_a_commit_that_is_no_longer_newest_changes_nothing(world, capsys, name):
+    set_up_both(world)
+    before = snapshot(world)
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update(name, OTHER)
+    assert exc.value.code not in (0, None)
+    out = capsys.readouterr().out
+    assert OTHER in out and NEW in out
+    assert f"https://github.com/o/r/compare/{OLD}..{NEW}" in out
+    assert f"https://github.com/o/r/compare/{OLD}...{NEW}" not in out
+    assert f"--apply {name} --at {NEW}" in out
+    assert snapshot(world) == before
+    assert downloads(world) == []
+
+
+def run_main(monkeypatch, *args):
+    monkeypatch.setattr(sys, "argv", ["update_vendor_skills.py", *args])
+    return pytest.raises(SystemExit)
+
+
+def test_at_without_apply_is_refused(world, monkeypatch, capsys):
+    with run_main(monkeypatch, "--at", NEW) as exc:
+        tus.main()
+    assert exc.value.code not in (0, None)
+    assert "--at needs --apply" in capsys.readouterr().err
+    assert world.calls == []
+
+
+@pytest.mark.parametrize(
+    "bad",
+    ["", "abc", NEW[:39], NEW + "b", "g" * 40, NEW[:7], "main", "-" + "b" * 39],
+)
+@pytest.mark.parametrize("name", ["s", "m"])
+def test_at_that_is_not_a_full_sha_is_refused(world, monkeypatch, capsys, name, bad):
+    set_up_both(world)
+    before = snapshot(world)
+    with run_main(monkeypatch, "--apply", name, "--at=" + bad) as exc:
+        tus.main()
+    assert exc.value.code not in (0, None)
+    assert "40 hexadecimal" in capsys.readouterr().err
+    assert world.calls == []
+    assert snapshot(world) == before
+
+
+def test_main_passes_the_named_commit_through(world, monkeypatch):
+    set_up_both(world)
+    monkeypatch.setattr(sys, "argv", ["update_vendor_skills.py", "--apply", "m", "--at", NEW])
+    tus.main()
+    saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
+    assert saved["plugin_manifests_only"][0]["pinned_commit"] == NEW

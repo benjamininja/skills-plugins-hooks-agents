@@ -25,7 +25,8 @@ The same in every project.
    until the tests on that branch's newest commit have finished green
    (`references/lanes.md`, "Merging while two or more managers run").
 4. **One word may name several PRs.** Where the owner's word is needed
-   (below), one line may name a list of PRs, each at its head. The
+   (below), one line may name a list of PRs, each at its head or in
+   advance (below). The
    manager merges them in the order named, reads each one's Green again
    just before its merge and stops at the first that is not Green.
 
@@ -75,6 +76,24 @@ The word is given for one head, in the manager's chat, by button. An
 approval the owner gave in another session, or at another head, is
 context for that question and never the word. A project's rules file
 may keep the owner's word for more; it never keeps it for less.
+
+**A word in advance** (the owner, tools #659). The owner may name a PR, or a
+ticket whose PR is still to come, before its review. The word then counts at
+the head that turns Green, when all of these hold:
+
+- the PR needs the word only for a path that no required check covers, or
+  because the project's rules file keeps it for more, and not as a gate. On any
+  other line of the list above it is asked at its head;
+- every changed path is one that the ticket or its brief names;
+- what the owner would see and the done condition are as they were at the word.
+
+It holds over a merge of the main branch too, where `lanes.md` or the rules
+file has the word asked again at the new head.
+
+It is given by button, to the manager or to the project's planner. The
+planner puts the question and the answer on the ticket, word for word, and the
+manager finds the answer in that planner's transcript before it acts. Its line
+at the merge links the record. The owner takes the word back in either chat.
 
 **One word covers the merge and the publish** (tools #486). The owner is
 asked at most twice for one change: the go at its start

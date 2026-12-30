@@ -23,8 +23,8 @@ the shared steps unless a line here says otherwise.
 
 | Lane | Session name | Folders | State branch and file | Builder prefix | Label |
 |---|---|---|---|---|---|
-| general | `<name>` | every other file | `state/<role>`, `MANAGER.md` | none | `lane:general` |
-| `<lane>` | `<name>` | `<folders and their tests>` | `state/<role>-<lane>`, `MANAGER-<lane>.md` | `<lane>-` | `lane:<lane>` |
+| general | `<name>` | every other file | `state/<role>`, `MANAGER.md` | `<project>-g` | `lane:general` |
+| `<lane>` | `<name>` | `<folders and their tests>` | `state/<role>-<lane>`, `MANAGER-<lane>.md` | `<project>-<letter>` | `lane:<lane>` |
 
 ## Green means all of
 

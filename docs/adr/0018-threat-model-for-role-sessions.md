@@ -26,7 +26,7 @@ and each fix was judged one rule at a time.
 A read-only review of the settings and dispatch profiles on 2026-11-14
 found the same class of gap in several files. Its public findings are in
 dynasty #564. Its security findings are in a draft advisory in this
-repository, published when its fixes land or on 2026-11-28. This ADR names
+repository, published when its fixes land. This ADR names
 classes only. The advisory's detail is added as a revision after it is
 published.
 

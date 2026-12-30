@@ -16,7 +16,7 @@ Some skills are authored here; others are vendored from upstream projects and cr
 ├── .claude-plugin/
 │   └── marketplace.json                        # marketplace file: single skills offered to a Claude account (claude.ai, Cowork)
 ├── tools/
-│   ├── update_vendor_skills.py                 # checks upstream for updates + local drift, --apply re-vendors & re-pins
+│   ├── update_vendor_skills.py                 # checks upstream for updates + local drift, --apply NAME --at SHA re-vendors & re-pins (--apply alone only prints the commit and the line to run)
 │   └── build_catalog.py                        # regenerates CATALOG.md + drift-checks manifest vs skills/ and tags
 ├── skills/                                     # every folder here gets symlinked/loaded as one library
 │   ├── ponytail/                                # YAGNI/minimal-diff discipline for code generation
@@ -322,7 +322,7 @@ The work written in this repository is under the MIT license: see [LICENSE](LICE
    - This is the **three-state ontology** (grilled 2026-07-12): *faithful vendor* (any drift is NEW) / *vendored-with-known-edits* (upstream still source of truth, listed deviations must survive updates) / *fork* (never auto-applied, hand-merge via `vendor-cache/`).
    - `plugin_manifests_only[]`: staleness check on each cataloged plugin manifest.
    - `forks[]`: flags when a fork's pristine `vendor-cache/` mirror has advanced past `forked_at_commit` (hand-merge due).
-2. **Update** (`--apply <name>`) — re-downloads that skill's folder from the latest upstream commit, replaces the local copy, and re-pins `vendor-skills.json`. Warns first which known edits it will overwrite (with reasons) and flags NEW drift loudly; refuses fork names (update the mirror instead, then hand-merge). Afterwards it prints the **reapply ritual**: `git diff HEAD -- <path>` shows your edits as the removed lines (git HEAD *is* the backup — no patch machinery); reapply by hand, then `--bless <name>`.
+2. **Update** (`--apply <name>`, then `--apply <name> --at <full commit sha>`) — `--apply <name>` alone changes nothing: it prints the newest upstream commit with its date, a link that shows what changed since the pinned one, and the whole line to run next, and exits non-zero. That line names the commit, and only it applies the update: it re-downloads that skill's folder at that commit, replaces the local copy, and re-pins `vendor-skills.json` to it. If upstream has moved since the sha was read, it stops, names both commits and prints the new link and line. `--at` without `--apply`, or with anything but 40 hexadecimal characters, is refused. Warns first which known edits it will overwrite (with reasons) and flags NEW drift loudly; refuses fork names (update the mirror instead, then hand-merge). Afterwards it prints the **reapply ritual**: `git diff HEAD -- <path>` shows your edits as the removed lines (git HEAD *is* the backup — no patch machinery); reapply by hand, then `--bless <name>`.
 3. **Bless** (`--bless <name>`) — recomputes `local_sha` for that skill's `known_local_edits` (CRLF-normalized, so hashes survive checkout line-ending rewrites). Run once when annotating, and as the last step of every reapply.
 4. Review the resulting `git diff` before committing — upstream skills can change structure or licensing.
 
