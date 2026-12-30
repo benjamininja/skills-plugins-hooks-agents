@@ -8,24 +8,23 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 13:41 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 13:50 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Working, not
 prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
 planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `6600864` (PR #639, right after the docs lane's #640, `ba66ecd`). **`main`'s checks on it still
-ran at this save: read them before any merge** (`dd01d22` was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees, the builder of #638 and the docs lane's builder. The Decided list empties when
-the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 189 lines / 16,151 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `0e89f2a` (PR #641). **`main`'s checks on it still ran at this save: read them before any
+merge** (`6600864` was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout and four state worktrees. The Decided list empties when
+the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 187 lines / 15,758 bytes (budget 300 / 18,000).
 
 ### Next
 
 **2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
-1. **#638** (low): **PR #641** at `10e2b40`. The code review has no finding (pull/641 issuecomment-8222736686) and `check-in-hygiene`
-   passed. Left: its CI at that head, `main` green, the re-proof comment, then Ben's word by button (a hook), the notice before the pull
-   (a hook changes) and the closeout.
-2. **PR #639 is merged** (`6600864`), closed out; #427 stays with the planner (issues/427 issuecomment-8222722632).
+1. **Nothing is ready to start here:** #631 and #632 wait (item 3). The planner is told (2026-12-30, 13:47 UTC).
+2. **PR #639** (`6600864`) **and PR #641** (`0e89f2a`, #638) **are merged,** pulled and closed out; #427 stays with the planner
+   (issues/427 issuecomment-8222722632).
 3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
    restarts by the pane in a row. The planners' own clear is paused until then (#619). **Then #631 (high), then #632 (medium),** the same
    files, one writer at a time, each on Ben's go by button; #631 waits for that live use, the planner's answer of 2026-12-30
@@ -63,15 +62,13 @@ issuecomment-8122889755).
 
 ### In flight
 
-`t638-context-alarm`, session bba100d2-2063-44c5-84d4-98e21e8f5d21, worktree and branch `worktree-t638-context-alarm`, low, not heavy
-(issues/638 issuecomment-8222505816). Its PR is #641. PR #640 is the docs lane's, merged;
-that manager closes its builder out.
+No builder, no reviewer, no open PR.
 
-The last sweep by this manager was after PR #639, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #641, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605 and #620, all merged, and #638, at work. **Six count as gone wrong,** each for a blocking finding upheld: #436
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620 and #638, all merged. **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
 #495 (pull/497 issuecomment-8095985240) and #496 (pull/505 issuecomment-8097096466).
@@ -110,6 +107,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's word for #641, "Merge", by button here (pull/641 issuecomment-8222883670); merged as `0e89f2a`, closed out. It
+  closed #638.
 - 2026-12-30: Ben's word for #639, "Merge", by button here (pull/639 issuecomment-8222683562); merged as `6600864`, closed out.
 - 2026-12-30: Ben's word for #634, "Merge", by button here (pull/634 issuecomment-8222273341); merged as `dd01d22`, closed out.
 - 2026-12-30: Ben's word for #635, "Time again, then merge", by button here (pull/635 issuecomment-8222162146): 0.64 seconds; merged as
