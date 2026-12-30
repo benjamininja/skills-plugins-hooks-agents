@@ -26,7 +26,7 @@ Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 1
 ### Next
 
 **Tonight, before all below** (`references/day.md`, "The relaxed end"): nothing new starts, and no manager that is prepared is reset.
-- **Answer only what the work in hand needs:** #648 (general manager), #661 and PR #662 (docs manager).
+- **Answer only what the work in hand needs:** #648 (general manager), the closeout of #661 (docs manager).
 - **When the docs manager has prepared:** look back over the day (step 6, by a subagent over this chat's transcripts of 2026-12-30: has every topic Ben agreed on a ticket?), then tell the general manager to prepare, the last of the two.
 - **Then this planner's own prep** with the accuracy pass, and the order of the morning on top of Next in place of this block. The trim is about 10,000 bytes (Ben, by the personal assistant, for every state file tonight).
 
@@ -43,7 +43,7 @@ Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 1
 4. **What PR #658 left** (merged and live as `d84bc29`, 18:00 UTC; `session-dispatch` 0.10.1):
    - **benjamininja/dotclaude#40,** one line on the word in advance in Ben's preferences. His yes was asked at 18:03 UTC and is **not answered: ask it again.** On it this planner merges and pulls it, runs `root-memory-propagation-auditor`, and closes #659. dff-planner has the line that the word is live, and dff-etl-manager reads it on Python-PowerBI-DynastyFantasyFootball#884 (issuecomment-8229899272).
    - **#646** and **#657** stay open: each role's Current block at its next save (target 10,000 bytes), and the first new builder of each project in the app's list (Ben sees it).
-5. **#661** (low, docs lane), what the review of PR #660 left: the builder's PR is #663, and the docs manager may finish it tonight. **PR #662** is this planner's text for it (the weekly issue's steps, `CLAUDE.md`, the agent file, one README line; worktree branch `planner/t661-apply-texts`). Its review has no blocking finding and three advisories (pull/662 issuecomment-8229974011). **It gets a new head, then Ben's word is asked:** take in F2 and F3. On F1, the order of the two agents, choose one that lets the auditor read the final text too, for example the auditor last, or before and after; no reason for the order goes on GitHub (GHSA-gp45-c8rq-2888, U2), and the script's own printed lines (`tools/update_vendor_skills.py`, 555 to 560) then need a ticket. Still to come: dff-planner's read of the workflow change. All before 2027-01-04.
+5. **#661 is closed** (PR #663, `c1b018a`); two small wording points of its review go into one ticket (pull/663 issuecomment-8230217026). **PR #662** is this planner's text for it (the weekly issue's steps, `CLAUDE.md`, the agent file, one README line; worktree branch `planner/t661-apply-texts`). Its review has no blocking finding and three advisories (pull/662 issuecomment-8229974011). **It gets a new head, then Ben's word is asked:** take in F2 and F3. On F1, the order of the two agents, choose one that lets the auditor read the final text too, for example the auditor last, or before and after; no reason for the order goes on GitHub (GHSA-gp45-c8rq-2888, U2), and the script's own printed lines (`tools/update_vendor_skills.py`, 555 to 560) then need a ticket. Still to come: dff-planner's read of the workflow change. All before 2027-01-04.
 6. **How-to notes for all managers,** from dff-app-manager (Python-PowerBI-DynastyFantasyFootball#884 issuecomment-8224348191, places in issuecomment-8225275900): notes 4 in part, 11, 12 and 13 go into `session-dispatch`'s `references/manager.md` with the next text PR. Notes 1 and 5 are out of date since #550 and #652: check, then say so there. The same PR takes the advisories F8 and F9 of PR #658 (pull/658 issuecomment-8229122981).
 7. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 8. **Idle compaction is off,** and the check is met once (issues/405 issuecomment-8227313241): 1 chat after the line, none summarised; 2 of 7 before it. The same count goes with those of 2027-01-04.
@@ -60,7 +60,7 @@ Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 1
 ### Waiting
 
 - **On Ben:** his yes for benjamininja/dotclaude#40 (item 4), open since 18:03 UTC. Nothing in the queue. Coming later: his word for PR #662, in the docs manager's chat.
-- **On the general manager:** #648. **On the docs manager:** PR #663 (#661). **On dff-planner:** its read of PR #662.
+- **On the general manager:** #648. **On the docs manager:** the closeout of #661. **On dff-planner:** its read of PR #662.
 
 ### Peers
 
