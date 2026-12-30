@@ -10,13 +10,13 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 16:55 UTC.
+Last state-back: 2026-12-30, 16:35 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 16:55 UTC, by session 7ca04884-1003-4098-826d-d9348d94fb59 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 16:22 UTC by Ben.
+2026-12-30, 16:35 UTC, by session 7ca04884-1003-4098-826d-d9348d94fb59 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 16:22 UTC by Ben.
 **At work, not prepared,** at about 280,000 tokens. Compacts since the last clear: 0. The planners' own clear is paused (#619): at the save Ben types both lines.
 The general manager is at work since its reset of 16:15 UTC. **The docs manager is prepared for the night** at `6bd37f9`: no reset before the morning of 2026-12-31. Then it has work: #655.
 `origin/main` and the main checkout stand at `7b45728` (PR #653), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
