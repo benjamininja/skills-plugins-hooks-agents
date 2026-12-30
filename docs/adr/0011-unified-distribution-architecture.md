@@ -1,6 +1,6 @@
 # Unified bidirectional distribution architecture (skills, plugins, hooks, agents)
 
-- Status: revised (2026-12-29) — Revision 5 below is current; the original text, "Revision", "Revision 2", "Revision 3" and "Revision 4" are kept as history
+- Status: revised (2026-12-30) — Revision 6 below is current; the original text, "Revision", "Revision 2", "Revision 3", "Revision 4" and "Revision 5" are kept as history
 - Date: 2026-07-18
 - Scope: repo-wide; introduces `distribution-registry.json`,
   `tools/manage_distribution.py`, and a junction-based install path for
@@ -300,3 +300,22 @@ reach Claude Code too.
 
 **When to reconsider.** The trial fails, or the account can follow single skills
 without a plugin around them.
+
+## Revision 6 (2026-12-30): five more skills in the marketplace file
+
+Ticket: #625
+
+**Why.** The trial of Revision 5 worked: the owner's account shows `ponytail`
+with the catalog's text, and the hand upload is gone. The switch that syncs by
+itself was off until he turned it on.
+
+**Decision** (the owner). `microsoft-docs`, `grill-me` and `grill-with-docs`
+follow the catalog too. `grilling` and `domain-modeling` come with them, because
+the two `grill` skills only call those.
+
+**What stays.** Everything else of Revision 5: one entry, one skill folder, a
+skill text only, and `main` is what the account gets.
+
+**Not known yet.** Whether claude.ai follows a skill that only calls another
+one, and how soon a change on `main` reaches the account. If the call fails
+there, `grilling` is started by its own name.

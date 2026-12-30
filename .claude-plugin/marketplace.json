@@ -7,6 +7,31 @@
       "name": "ponytail",
       "source": "./skills/ponytail",
       "description": "The smallest change that fully solves it, and a reply a busy human understands in one read."
+    },
+    {
+      "name": "microsoft-docs",
+      "source": "./skills/microsoft-docs",
+      "description": "Answers about Microsoft technologies from the official documentation."
+    },
+    {
+      "name": "grill-me",
+      "source": "./skills/grill-me",
+      "description": "A relentless interview to sharpen a plan or design. Needs grilling."
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "./skills/grill-with-docs",
+      "description": "The same interview, which also writes decision records and a glossary. Needs grilling and domain-modeling."
+    },
+    {
+      "name": "grilling",
+      "source": "./skills/grilling",
+      "description": "The interview itself: questions in rounds, each with a recommended answer."
+    },
+    {
+      "name": "domain-modeling",
+      "source": "./skills/domain-modeling",
+      "description": "Sharpens a project's terms, its glossary and its decision records."
     }
   ]
 }
