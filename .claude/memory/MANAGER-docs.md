@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:50 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+2026-12-30, 14:12 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
@@ -52,7 +52,10 @@ No subagent, background run or builder of this lane is left.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-30, 13:15 UTC: no mark.
+     2026-12-30, 14:09 UTC: no mark, 27 open tickets.
+   - **At work, on Ben's ask of 2026-12-30** (the planner's message of that day): a full read of the 27 open tickets, the texts by one read-only
+     subagent started at 14:11 UTC. What is outdated, with the change proposed, goes in one comment on #401, one line per ticket, with
+     `waits:planner` there. This manager closes nothing and rewrites no body. Then a few lines to Ben here, and one line to the planner.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
