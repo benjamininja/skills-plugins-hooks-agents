@@ -101,10 +101,10 @@ not only one that runs it. Use the plain form first:
   `[-3:]`. For a PR it is the same with `gh pr view`, as the line under the
   commands says. The owner's and the App's texts come on a line each,
   with `by`; the App's is a report, never a go. `others` names who else
-  wrote ("Whose text counts on a ticket"). Never `--comments`: piped, it
-  prints no body.
-- **Read one comment by the number at the end of its link, never with
-  `gh api`** (for a PR, `gh pr view`):
+  wrote ("Whose text counts on a ticket"). Never `gh api`, and never
+  `--comments`: piped, it prints no body.
+- **Read one comment by the number at the end of its link** (for a PR,
+  `gh pr view`):
   `gh issue view <n> --json comments --jq '.comments[] | select(.url | endswith("-<number>")) | {by: .author.login, text: .body} | if (.by | IN("<owner login>")) then . else .text = "not read" end'`
 - **A decision or a go in a comment counts for a builder when its brief or
   its manager's message links that comment.** A builder can't read who edited
