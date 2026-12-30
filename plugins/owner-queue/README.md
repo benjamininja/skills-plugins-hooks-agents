@@ -335,13 +335,14 @@ planner's own note (below, "A planner's own restart").
     A start line after any other words, or inside such a block, claims
     nothing. The kind is read from
     the role's words, the branch from the name after `State branch:`, with
-    or without code marks. Only the first prompt is read (a role with no branch is the case below), at `prompt.submit`
+    or without code marks. The first prompt is read (a role with no branch is the case below; a later start line, at the end of this item), at `prompt.submit`
     alone (0.20.0, #443: see "Where a start line is read"), and a slash
     command is not one. A message another session sent, or a background
     task's notice, that is no start line is not that first prompt (0.23.3,
     #555): the next prompt is read. A start line another session sent (origin kind
     `peer`) claims only when the role is free, as "Who may claim by a sent
-    line" says;
+    line" says. Since 0.25.0 (#627) a start line that opens a later prompt,
+    sent or typed, claims too, also only while the role is free;
   - `/owner role <kind> [<state branch>]`. Any other word is refused, with
     a toast naming the three kinds. With no branch named, the one branch
     the project's records of that kind name is taken; with more than one,
@@ -455,8 +456,15 @@ planner's own note (below, "A planner's own restart").
   **A prompt nobody typed uses no read up (0.23.3, #555).** When the origin
   kind is `peer` or `task-notification`, the text is no start line and no
   agent role waits for its first prompt, the next prompt is read as the first.
-  A text the owner types, or a refused start line, still uses it up, so a
-  start line pasted later in an ordinary chat takes no role from a running one.
+  A text the owner types, or a refused start line, still uses it up.
+  **A later start line claims while the role is free (0.25.0, #627).** After
+  the first prompt is used up, a start line that opens a later prompt, sent
+  or typed, claims under the condition of a sent line: no record of the role
+  runs, and the records are read whole. So the app's own note (a session it
+  started finished a turn), another session's message, a typed word or a
+  refused line before it no longer cost the chat its role, and a start line
+  pasted later in an ordinary chat still takes no role from a running one. A
+  late line that is refused says so in the one line of a refused sent line.
 - **Who may claim by a sent line (0.20.0, #443, the owner's decision of
   F11).** A start line whose origin kind at `prompt.submit` is `peer` claims
   only when the role is free: no record of the same kind, project and state
@@ -466,8 +474,8 @@ planner's own note (below, "A planner's own restart").
   is told once, in one line with the next prompt, the `/owner role <kind>
   <state branch>` command that takes the role. A typed start line, an agent
   role and `/owner role` are not asked, so the owner can still take a role
-  from a running session. A refused line uses up the first prompt: a later
-  message does not claim. A role whose session records cannot be read whole
+  from a running session. A refused line uses up the first prompt, but since
+  0.25.0 a later start line claims once the role is free (#627). A role whose session records cannot be read whole
   is not known to be free: the mod reads them up to three times over a short
   wait (a record read while its session rewrites it passes), and if they are
   still not whole it refuses the sent line, with a line that says the records
@@ -582,17 +590,29 @@ planner's own note (below, "A planner's own restart").
   role, and the owner may be typing the start line into it). It acts on a
   note only when all of these hold: the note holds one id of the form `local_` and a
   UUID; it is 1 to 30 minutes old; it is as new as the record's last turn
-  start (a message before the clear makes the app drop it); the record is a
+  start (a message before the clear makes the app drop it; since 0.25.0, #627,
+  a clear that a message crossed counts all the same: the last turn began
+  less than a minute after the note and never ended, its `turnEnd` set but
+  before its `turnStart` (a resume writes `turnEnd` as 0, which says nothing). While such a record still looks busy or idle the note stays,
+  neither tidied nor sent; once it is down it counts. A turn that ended still
+  means the app dropped the clear); the record is a
   planner's, is not `ended` and does not count as running (closed, cleared
   and stopped records, and a `busy` one with a heartbeat more than 90 seconds
   old, all pass); no other record of the same kind, project and branch runs;
   and the planner's own start line is there, not empty, and names the record's
   kind and branch (its age is not asked since 0.24.1). The chat that creates `restarts/<id>.sent` with `ifVersion: 0`
   sends, once, after reading the records again: the start line word for word,
-  and below it `Sent by the owner-queue pane for this planner's own restart.`
+  and below it one line: `Sent by the owner-queue pane for this planner's own
+  restart.`, and since 0.25.0 that no reply to the sending chat is expected,
+  and that a chat that already holds another role, or has already started
+  from this line, does nothing with it.
   The start-line file goes whole, so what stands below the line in it goes too.
   There is no second send, whatever comes back (`isDelivered` says only that
-  the message was queued). If a record can't be read whole, at that read or at
+  the message was queued). Since 0.25.0 the sending chat writes into the
+  marker how the try ended: its session id, the time, and `sent`, `judged
+  again: no, <condition>`, `refused: <reason>` or `fault: <text>`. It writes
+  with the version its own creation of the marker gave, so a marker removed
+  meanwhile does not come back. The start line is never in it. If a record can't be read whole, at that read or at
   the second one right before the send, nothing is sent and no marker stays;
   the next read tries again. The new chat takes the role as any sent start line
   does. When the role runs again (another session of the role runs, the record
@@ -602,13 +622,30 @@ planner's own note (below, "A planner's own restart").
 - **The red card of a restart that did not take (0.24.0).** In every pane,
   at the top of both pages and whatever the project filter says, a card
   names a planner whose note is 5 minutes to 12 hours old, whose chat has
-  been empty since the note was written, and whose role still has no running
+  been empty since the note was written (or, since 0.25.0, since a message
+  crossed its clear), and whose role still has no running
   session, with `Copy start line`. It is read from the files alone, so it
   also comes when no chat sent, or the chat that sent was closed, and it goes
   when the role runs. Held back: the owner's own clear, a chat that the owner
   or the app closes, the evening, and a clear the app refuses leave no note,
   so nothing is sent for them. With no other chat open nobody sends, not even
   the cleared chat itself when the owner types the start line into it.
+
+### What is new in 0.25.0 (#627, the role comes back, a crossed clear, a trace)
+
+- **A chat gets its role whenever its start line comes.** After the first
+  prompt was used up, by the app's own note, another session's message, a
+  typed word or a refused line, a later start line still claims, but only
+  while the role is free. A typed start line as the first prompt still takes
+  the role from a running session.
+- **A clear that a message crossed counts as a clear.** Its note is no longer
+  tidied while the record looks busy, and once the record is down the pane
+  sends the start line. A clear that the app dropped, whose turn ended, still
+  sends nothing.
+- **Each send leaves a trace** in its `.sent` marker: who tried, when, and
+  how it ended. No start line is in it.
+- **The sent line asks for no answer,** and says that a chat with another
+  role, or one that already started from it, does nothing with it.
 
 ### What is new in 0.24.1 (#584, a start line's age no longer stops the send)
 

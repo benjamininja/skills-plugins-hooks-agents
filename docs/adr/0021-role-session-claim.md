@@ -1,11 +1,11 @@
 # A role session is known by its kind, its project and its state branch, and claims its role
 
-- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up; Revision 5, 2026-12-27: the pane sends a cleared planner its start line, on the planner's own note; Revision 6, 2026-12-28: the start line's age is no condition of the send)
+- Status: accepted, revised (Revision 1, 2026-12-24: how the session is told; Revision 2, 2026-12-24: where a start line is read; Revision 3, 2026-12-26: one place to read, who may claim by a sent line, the app's blocks; Revision 4, 2026-12-27: a prompt nobody typed uses no read up; Revision 5, 2026-12-27: the pane sends a cleared planner its start line, on the planner's own note; Revision 6, 2026-12-28: the start line's age is no condition of the send; Revision 7, 2026-12-30: a later start line claims while the role is free, a crossed clear counts, each send leaves a trace)
 - Date: 2026-12-23
 - Scope: `plugins/owner-queue/` (`hooks/sessions.ts`, `hooks/register.tsx`,
   the README); the rule text on the Session line across a clear in
   `session-rules`' `references/parking.md` and `templates/NEEDS-OWNER.md`
-- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555; Revision 5: #563 (parent #426); Revision 6: #584
+- Ticket: tools #351, with #354, #225, #345 and #395; Revision 1: #439; Revisions 2 and 3: #443; Revision 4: #555; Revision 5: #563 (parent #426); Revision 6: #584; Revision 7: #627
 
 ## Context
 
@@ -368,3 +368,58 @@ names the record's kind and branch. Every other condition stays. A start line
 the planner stored earlier may now be sent. The text above stays as written;
 where it names a fresh start line as a condition of the send, this section is
 current.
+
+## Revision 7 (2026-12-30): a later start line claims while the role is free, a crossed clear counts, each send leaves a trace
+
+Ticket: tools #627, mod 0.25.0. This section replaces the rule of one read
+of Revisions 2 to 4, and one condition of Revision 5's list. Where it differs
+from the text above, this section is current.
+
+**Why.** In two days six of about fifteen restarts by the pane failed (the
+ticket's table). In one case the line came and the role did not: another
+session's message opened the chat, then the app's own note that a session it
+started had finished a turn, then the pane's line. The app's note has no
+origin, so it used the one read up, and the line claimed nothing. Ben's own
+words can come in one message behind such a note, so the kind of the origin
+can't tell the two apart safely. In three other cases a message crossed the
+clear: it opened a turn under the old id, the note counted as older than that
+turn, one note was tidied while the record looked busy, and no pane sent.
+
+**A later start line claims while the role is free.** After the first prompt
+is used up, a start line that opens a later prompt, sent or typed, claims
+under the condition of a sent line (Revision 3, F11): no record of the same
+kind, project and branch runs, and the records are read whole. So a note of
+the app, another session's message, a typed word or a refused line before it
+no longer cost the chat its role. The first prompt keeps its rule: a start
+line typed there still takes the role from a running session, and an agent
+role claims there. The reason of Revision 4's "Not built" holds: a start line
+pasted later into an ordinary chat takes no role from a session that runs. A
+late line that is refused says so in the one line of a refused sent line.
+
+**A clear that a message crossed counts as a clear.** A note older than the
+record's last turn, where that turn began less than a minute after the note
+and never ended (`turnEnd` set, and before `turnStart`), is a crossed clear.
+A `turnEnd` of 0 says nothing: a resume writes it so and keeps `turnStart`
+(F1 of the review of PR #634). In the
+three cases of the ticket the gap was 359 to 658 ms, and in every clean clear
+of those two days `turnEnd` was after `turnStart`, or there was none. While
+the record still looks busy or idle, the note stays: it is not tidied, and
+nothing is sent. Once the record is down or cleared, the note is judged as a
+fresh one, by every other condition of Revision 5. A turn that ended means the
+app dropped the clear, and nothing changes then: a closed record alone proves
+nothing, since the app closes a waiting chat too.
+
+**Each send leaves a trace.** The chat that created the `.sent` marker adds
+one line to it: its own session id, the time, and how the try ended, as
+`sent`, `judged again: no, <condition>`, `refused: <reason>` (the reason
+`$.session.send` gave) or `fault: <text>`. It writes with the version that
+its creation of the marker gave, so a marker removed meanwhile is not made
+again. The start line is never in it. A send that left no trace before (two
+cases with no known cause) now explains itself the next time.
+
+**Nobody is answered.** The line below the start line also says that no reply
+to the sending chat is expected, and that a chat that already holds another
+role, or has already started from this line, does nothing with it.
+
+**Not in this revision:** a second try, who may send, a reason on the card
+(#631); the idle ask (#632).

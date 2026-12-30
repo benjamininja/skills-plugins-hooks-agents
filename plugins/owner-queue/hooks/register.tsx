@@ -45,6 +45,7 @@ import {
   recordOf,
   restartOf,
   restartText,
+  restartWhy,
   seenOf,
   startLineOf,
   thousands,
@@ -89,7 +90,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.24.1'
+const VERSION = '0.25.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -653,7 +654,7 @@ let pending: { kind: Kind; name: string } | undefined
 /** The title the start gave, for a record a claim writes. */
 let titled: string | undefined
 
-/** The id whose first prompt was read: no later prompt of that id is read. */
+/** The id whose first prompt was read: a later prompt of that id claims only by a start line while the role is free (#627). */
 let firstRead: string | undefined
 
 let isClaiming = false
@@ -1207,7 +1208,7 @@ function refusedLine(one: NonNullable<typeof refused>): string {
       ? 'the session records could not be read, so the role is not known to be free'
       : 'another session holds that role and is running'
 
-  return `owner-queue: the start line sent to this session did not give it the ${one.kind} role (${branchWords(one.branch)}): ${why}.${one.isKept ? ' This session keeps its own role.' : ''} To take the role over, type /owner role ${one.kind}${one.branch === undefined ? '' : ` ${one.branch}`}`
+  return `owner-queue: the start line in this chat did not give it the ${one.kind} role (${branchWords(one.branch)}): ${why}.${one.isKept ? ' This session keeps its own role.' : ''} To take the role over, type /owner role ${one.kind}${one.branch === undefined ? '' : ` ${one.branch}`}`
 }
 
 /** A refused claim: nothing is written or moved; the toast and the one line say so. */
@@ -1219,6 +1220,10 @@ function refuse(
   why: 'running' | 'unread',
 ): string {
   refused = { id, kind, branch, why, isKept: self?.id === id }
+  // Each refusal is told: one with the same words as the last is not held back as
+  // already sent (F4 of PR #634), so none is left over to be said after a compact.
+  const was = sentLines.get(id)
+  if (was !== undefined) delete was.refused
   const text = refusedLine(refused)
   $.ui.toast(text)
 
@@ -1374,7 +1379,9 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * is not a prompt here. A message another session sent, or a background task's
  * notice, that is no start line uses the read up no more (#555); a typed text does. A start line whose origin kind is `peer` (a message
  * another session sent) claims only when the role is free (F11 of #443); a
- * typed one, an agent role and `/owner role` are not asked.
+ * typed one, an agent role and `/owner role` are not asked. After the read is
+ * used up, a start line that opens a later prompt, sent or typed, still claims,
+ * only while the role is free (#627; ADR-0021, Revision 7).
  */
 async function firstPrompt($: EngineInterface, text: string, origin?: string): Promise<void> {
   if (self !== undefined) {
@@ -1391,12 +1398,20 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
     return
   }
   const id = await me($)
-  if (id === undefined || firstRead === id) return
+  if (id === undefined) return
   const line = startLineOf(text)
+  // After the first read, a start line still claims, but only while the role is
+  // free, as a sent one does (#627): no note of the app, message, typed word or
+  // refused line before it costs the chat its role, and no running holder loses it.
+  if (firstRead === id) {
+    if (line?.kind !== undefined) await claim($, line.kind, line.branch, undefined, true)
+
+    return
+  }
   // A prompt nobody typed (a message another session sent, the notice of a
   // background task) that is no start line uses no read up (#555): the start
-  // line of a restarted chat can come after one. A typed text still does, so a
-  // start line pasted later in an ordinary chat takes no role.
+  // line of a restarted chat can come after one. A typed text still does; a start
+  // line in a later prompt then claims only while the role is free (#627).
   if (
     pending === undefined &&
     line === undefined &&
@@ -3464,6 +3479,8 @@ type Noted = {
   /** The planner's start line, when it holds text. */
   line: string | undefined
   verdict: ReturnType<typeof restartOf>
+  /** The condition that failed, when `verdict` is undefined (#627). */
+  why?: string
 }
 
 /**
@@ -3530,18 +3547,18 @@ async function judgedNotes($: EngineInterface, now: number): Promise<Judged> {
     const stat = await startLineStat($, record.id)
     const line =
       stat !== undefined && stat.size > 0 ? await slurp($, startLinePath($, record.id)) : undefined
-    noted.push({
-      base,
+    const judged = restartWhy({
+      note: { text, mtimeMs: file.mtimeMs },
       record,
-      line,
-      verdict: restartOf({
-        note: { text, mtimeMs: file.mtimeMs },
-        record,
-        isOtherRunning,
-        line: line === undefined || stat === undefined ? undefined : { text: line, ...stat },
-        now,
-      }),
+      isOtherRunning,
+      line: line === undefined || stat === undefined ? undefined : { text: line, ...stat },
+      now,
     })
+    noted.push(
+      typeof judged === 'string' && judged !== 'tidy'
+        ? { base, record, line, verdict: undefined, why: judged.slice('no, '.length) }
+        : { base, record, line, verdict: judged },
+    )
   }
 
   return { noted, names, isWhole }
@@ -3599,31 +3616,59 @@ async function restart(
  * the one that sends, and what is sent is judged again right before, from the
  * records as they are then. If they can't all be read whole then, nothing is sent
  * and the marker is taken back, so that the next read tries again. There is no
- * second send, whatever comes back.
+ * second send, whatever comes back. The marker then gets one more line, how the
+ * try ended (#627): this chat's session id, the time, and `sent`, `judged again:
+ * no, <condition>`, `refused: <reason>` or `fault: <text>`. It is written with the
+ * version the marker's own write gave, so a marker removed meanwhile is not made
+ * again. The start line is never in it.
  */
 async function sendRestart($: EngineInterface, base: string): Promise<void> {
   const marker = `${dataDir($)}/${RESTARTS}/${base}.sent`
-  const made = await $.fs.write(marker, `${await stamp($)}\n`, { ifVersion: 0 })
+  const first = `${await stamp($)}\n`
+  const made = await $.fs.write(marker, first, { ifVersion: 0 })
   if (!made.isSet) return
-  const { noted, isWhole } = await judgedNotes($, await stamp($))
-  if (!isWhole) {
-    await $.fs.remove(marker).catch(() => undefined)
-
-    return
+  // The version the claim of the marker gave: a write with it fails once the marker is gone.
+  const version: number | undefined =
+    (made as { version?: number }).version ??
+    (await $.fs.stat(marker).then(one => one.version).catch(() => undefined))
+  const trace = async (end: string) => {
+    // With no version known, no trace: a plain write could make a removed marker again.
+    if (version === undefined) return
+    const at = new Date(await stamp($)).toISOString()
+    const line = `${(await me($)) ?? 'no session id'} ${at} ${end}`.replace(/[\r\n]+/g, ' ')
+    await $.fs.write(marker, `${first}${line}\n`, { ifVersion: version }).catch(() => undefined)
   }
-  const again = noted.find(one => one.base === base)
-  if (
-    again?.line === undefined ||
-    again.verdict === undefined ||
-    again.verdict === 'tidy' ||
-    !again.verdict.isSend
-  )
-    return
-  const sent = await $.session.send({ to: again.verdict.to, text: restartText(again.line) })
-  if (!sent.isDelivered)
+  try {
+    const { noted, isWhole } = await judgedNotes($, await stamp($))
+    if (!isWhole) {
+      // A marker that stays bare would look like a send that left no trace (F3 of PR #634).
+      const isGone = await $.fs
+        .remove(marker)
+        .then(() => true)
+        .catch(() => false)
+      if (!isGone)
+        await trace(
+          'judged again: no, the records could not be read whole, and the marker could not be taken back',
+        )
+
+      return
+    }
+    const again = noted.find(one => one.base === base)
+    if (again === undefined) return await trace('judged again: no, the note or its record is gone')
+    if (again.verdict === 'tidy') return await trace('judged again: no, the role runs again')
+    if (again.verdict === undefined)
+      return await trace(`judged again: no, ${again.why ?? 'the note means nothing now'}`)
+    if (!again.verdict.isSend || again.line === undefined)
+      return await trace(`judged again: no, ${again.verdict.noSend ?? 'the note is no send now'}`)
+    const sent = await $.session.send({ to: again.verdict.to, text: restartText(again.line) })
+    if (sent.isDelivered) return await trace('sent')
+    await trace(`refused: ${sent.reason}`)
     $.ui.toast(
       `owner-queue: the start line of ${again.record.name} was not delivered (${sent.reason}); the pane shows it as a card in a few minutes`,
     )
+  } catch (fault) {
+    await trace(`fault: ${fault instanceof Error ? fault.message : String(fault)}`)
+  }
 }
 
 /** The red cards: the planners whose note shows a restart that did not take. */
