@@ -8,27 +8,29 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 15:14 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 15:38 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 15:12 UTC by the planner's reset. **At work, not prepared.**
 Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
 by the planner; after any other clear he types it again.
 
-**One builder runs** (In flight). No reviewer, no test run and no background command of this manager.
+**Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
 
 `origin/main` and both checkouts are at `73ce9ba` (PR #647); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees and the builder of #550.
+Worktrees: the main checkout, four state worktrees and the builders of #550 and #652.
 Size of this block: 99 lines / 6,843 bytes (ceiling 300 / 18,000; target of #646: 10,000).
 
 ### Next
 
 Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#191).
 
-1. **#550** (high, Ben's priority of today): its builder `t550-heavy-line` works on the waiting line for heavy builders. At its PR: **two
-   review passes** at `high`, started at once, one list; CI, the hygiene hook, `claude plugin validate`; then Ben's word. Before the pull
-   the usual notice, after it one line to the managers of the other two projects, as the ticket's last part says. #551 is closed.
-2. **#644** (high, no profile, `venv: no`, not heavy) is free: #643 and #631 are closed (issues/643 issuecomment-8225270842). **Ask Ben for its go
-   by button once the two reviews of #550 are started,** not before (the planner's order, 2026-12-30). F1 to F3 are in its body. Before its
-   pull, read that the root `CLAUDE.md` line it needs is live (reported as dotclaude#39, not read yet).
+1. **#550**, PR #650 (high, Ben's priority of today): the two passes of the first review are in, one list (pull/650 issuecomment-8225977427).
+   **M1 is blocking**; M2 to M5 are lines of the ticket, asked for in the same push. Then a **fresh reviewer re-checks M1**, CI, the hygiene
+   hook over the range, `claude plugin validate`, the threat-model line in the PR body, and Ben's word. Before the pull the usual notice,
+   after it one line to the managers of the other two projects, as the ticket's last part says.
+2. **#644** (high, no profile, `venv: no`, not heavy): Ben's go was asked in the queue. The entry holds `(a) Start it now` from the pane, 15:35 UTC;
+   it is acted on once the pane says it in this chat. Then: record it on the ticket, remove the entry, move the card from Backlog to
+   Ready (the planner's leave, issues/644 issuecomment-8225898736), dispatch. Before its pull, read that the root `CLAUDE.md` line it needs is live.
+   **#652** (low, under the trial of #300) is dispatched; a PR of `tools/` and `tests/` alone merges on Green.
 3. **PR #647** (`73ce9ba`, session-rules 0.9.55) is merged, pulled and closed out; it closed #642 and #628. This session runs on it.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
    `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
@@ -46,21 +48,21 @@ the rest (issues/401 issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing; the file is empty.
+- On Ben, in the queue: nothing open; the answered entry of #644 (above) leaves when it is recorded.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 
 ### In flight
 
 - `t550-heavy-line`, session a1ce4b66-64f4-4fd3-9502-1fcf83ee0f8d, worktree and branch `worktree-t550-heavy-line`, high, not heavy, light
-  environment. No PR yet; its plan: issues/550 issuecomment-8224240159. Told to take
-  `main` in at `73ce9ba` and keep its version, 0.10.0.
+  environment. PR #650, plugin 0.10.0; at work on M1 to M5.
+- `t652-board-second-read`, session 297f93b6-2b20-450e-9d3e-4267f404ecd3, branch `worktree-t652-board-second-read`, low, light environment.
 
 The last sweep was after PR #647, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620, #638 and #643, all merged.
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620, #638 and #643, all merged; #652, at work.
 **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
