@@ -18,7 +18,7 @@ Last state-back: 2026-12-30, 14:35 UTC.
 
 2026-12-30, 14:35 UTC, by session 5d9cb49e-8903-4c96-abe0-c09cab468195 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:13 UTC by Ben.
 **Prepared, at about 310K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
-The general manager is at work. The docs manager is prepared at 312K and has no work until item 3 gives it some; then it is reset.
+The general manager is at work. The docs manager was cleared by Ben after this save and has started again: no reset. It has no work until item 3 is answered.
 `origin/main` stands at `0e89f2a` (PR #641). Nothing of this chat runs, and no question to Ben is open here.
 Not checked since the last full save: items 9 to 14, and Reference.
 Size of this block: 71 lines / 8834 bytes (target about 10,000, #646; ceiling 18,000).
@@ -31,7 +31,7 @@ Size of this block: 71 lines / 8834 bytes (target about 10,000, #646; ceiling 18
    - F4 of PR #645: `SKILL.md`, "A clear also comes", the line on 45 minutes idle: not for a saved chat that has grown by less than 20,000 tokens. Trim as much as it adds.
    - the timing tests by themselves; `tools/build_catalog.py`, then `git diff CATALOG.md`; `/security-review`; the pull request; one document review by the general manager. #550 raises the same version line: whoever merges second goes above it.
    - **Ben sees the wording before the merge** (#642). Say to him that the rule on crossed merges in `lanes.md` is this planner's own choice.
-3. **`waits:planner` on #401:** the docs manager read all 27 open tickets, and 18 have an outdated line (issues/401 issuecomment-8223745372). #550 and #551 are done since. Answer there line by line; the docs manager may carry the accepted ones out after its reset. Five cards go back from In Progress. **One question for Ben by button:** whether the live proof of #627 moves to #644, so that #627 closes.
+3. **`waits:planner` on #401:** the docs manager read all 27 open tickets, and 18 have an outdated line (issues/401 issuecomment-8223745372). #550 and #551 are done since. Answer there line by line; the docs manager is awake, waits for that answer and asks whether it is to carry the accepted ones out. Five cards go back from In Progress. **One question for Ben by button:** whether the live proof of #627 moves to #644, so that #627 closes.
 4. **#646,** the start packets, from the personal assistant's review. Its reply was sent. In the next reset line of each manager: trim Decided as point 2 there says.
 5. **The self-resets: "Chat knows itself"** (issues/619 issuecomment-8223059492).
    - **#643** (low, no word of Ben's needed): its card goes to Ready when #632 is merged.
