@@ -17,9 +17,9 @@ Last state-back: 2026-12-30, 14:54 UTC.
 ### Saved
 
 2026-12-30, 14:54 UTC, by session c653d3e9-b613-47cc-a596-49bfdb841d46 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:31 UTC by Ben.
-**Prepared, at about 310K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
-Both managers are at work, and neither says prepared: no reset is due at this save. The general manager was reset at 14:32 UTC.
-`origin/main` stands at `d2f2495` (PR #645). Nothing of this chat runs, and no question to Ben is open here.
+**Prepared, at about 340K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
+Both managers are at work, and neither says prepared: no reset is due at this save (a late line of the general manager on `41c4ef7` was from before its reset). The general manager was reset at 14:32 UTC.
+`origin/main` and both checkouts stand at `d2f2495` (PR #645). Nothing of this chat runs, and no question to Ben is open here.
 Not checked since the last full save: items 8 and 10 to 14, and Reference.
 Size of this block: 69 lines / 8036 bytes (target about 10,000, #646; ceiling 18,000).
 
@@ -68,7 +68,7 @@ a send by name does not (issues/356 issuecomment-8004565828). The ids hold acros
 
 ### Reads and checks due
 
-- **2026-12-30:** the assistant's first weekly report goes on #396. A baseline that is up two weeks running goes to Ben by button.
+- **2027-01-06:** the assistant's second weekly report goes on #396; the first is issuecomment-8224792611. A first-reply average that is up two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405 issuecomment-8036603942); the trial of #300 with Ben's button (its dispatches that went wrong are listed in the managers' state files); the wave-manager trial (#323); one button on the model, then #403 is lifted; and #456, late and lost messages before and after `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314) and the refusals counted on #637. Leave the exam's sessions out: `exam-old` and `exam-new`.
 - **2027-01-06:** Ben's button on the builders' login (item 11).
 - **End of January:** ADR-0022's count for planners alone.
