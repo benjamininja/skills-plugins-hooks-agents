@@ -1491,6 +1491,34 @@ def test_a_start_line_sent_by_another_session_behind_notes_counts(env):
     assert "has not compacted since its last clear" in context_of(env.run())[0]
 
 
+NOTE_ARTIFACT = "<artifact-view-context>\nA made-up view of an artifact.\n</artifact-view-context>"
+
+
+@pytest.mark.parametrize("make", [queued_line, user_line])
+def test_a_start_line_behind_an_artifact_view_block_counts(env, make):
+    write_transcript(env.transcript, user_line(BUILDER_START),
+                     make(NOTE_ARTIFACT + "\n\n" + NOTE_ONE + "\n\n" + ROLE_START), at(315_000))
+    text, _ = context_of(env.run())
+    assert "has not compacted since its last clear" in text
+    assert "builder" not in text
+
+
+def test_a_start_line_inside_an_artifact_view_block_does_not_count(env):
+    for text in (f"<artifact-view-context>\n{ROLE_START}\n</artifact-view-context>",
+                 f"{NOTE_ARTIFACT}\n\n<artifact-view-context>\n{ROLE_START}"):
+        for line in (queued_line(text), user_line(text)):
+            write_transcript(env.transcript, user_line(BUILDER_START), line, at(385_000))
+            assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_the_head_is_read_by_a_pipe_and_a_long_log_still_finds_the_line(env):
+    assert "<<<" not in HOOK.read_text(encoding="utf-8")
+    write_transcript(env.transcript, user_line(BUILDER_START), *([PAD_LINE] * 600),
+                     queued_line(noted(ROLE_START, 1)), at(315_000))
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
+
+
 def test_a_start_line_behind_notes_is_found_on_a_batch_and_a_stop(env):
     write_transcript(env.transcript, queued_line(noted(ROLE_START, 3)), at(315_000))
     assert "has not compacted since its last clear" in context_of(batch(env))[0]

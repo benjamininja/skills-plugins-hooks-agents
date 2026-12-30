@@ -12,8 +12,8 @@
 #        the argument of a typed command, or delivered inside a running turn
 #        (a queued message); or the same words behind the app's own notes: a
 #        user message or a queued message whose text opens with whole blocks
-#        (<system-reminder>, <side-sessions-event>, only blanks and line breaks
-#        between them), then "Act as the " or the peer frame (#633); a start
+#        (<system-reminder>, <side-sessions-event>, <artifact-view-context>,
+#        only blanks and line breaks between them), then "Act as the " or the peer frame (#633); a start
 #        line inside a block, behind other words, or in a tool result is none;
 #        or the FIRST user message of the session holds
 #        a line "Task:" followed at once by a line that begins "Act as the "
@@ -188,8 +188,8 @@ re_command='"(content|text)":"(<command-(message|name)>[^"<]*</command-(message|
 # A queued peer message: the content string itself opens with the peer line.
 re_queued_peer='"content":"Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
 # The app's own notes in front of a start line (#633): a text that opens with
-# whole blocks of the app (system-reminder, side-sessions-event, nothing but
-# blanks and line breaks between them), then the words, or the peer frame and
+# whole blocks of the app (system-reminder, side-sessions-event,
+# artifact-view-context, nothing but blanks and line breaks between them), then the words, or the peer frame and
 # then the words. One PCRE over the head, in one program: a bash cut for each
 # block costs time that grows with the square of the line (strlen at every
 # position), and a block's body may be tens of kilobytes. The block is atomic,
@@ -198,7 +198,7 @@ re_queued_peer='"content":"Another Claude session sent a message:(\\n|[[:space:]
 # line only inside a block gives no match. The type of the record (a queued
 # message, or a user message that is no tool result) is tested in the same
 # pattern, and a user message with the peer frame needs the peer record.
-NOTE_BLOCK='<(system-reminder|side-sessions-event)(?:\s[^>]*)?>(?>.*?</@@>)(?:\\[nrt]|\s)*+'
+NOTE_BLOCK='<(system-reminder|side-sessions-event|artifact-view-context)(?:\s[^>]*)?>(?>.*?</@@>)(?:\\[nrt]|\s)*+'
 BACKREF_1='\1' BACKREF_2='\2'
 NOTE_PEER='(?:Another Claude session sent a message:(?:\\n|\s)*)?<cross-session-message[^>]*>(?:\\n|\s)*Act as the '
 RE_NOTED='^(?:\{"type":"queue-operation","operation":"enqueue"[^\n]*?"content":"(?:'"${NOTE_BLOCK//@@/$BACKREF_1}"')++(?:Act as the |'"$NOTE_PEER"')'
@@ -241,9 +241,12 @@ session_kind() {
     done
   done < <(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER")
   # The app's notes in front of the start line (#633): one grep over the head
-  # already read, no second pass over the log. A grep without -P, or one that
+  # of the log, read by a pipe from head (a here-string would write a temporary
+  # file for a long head). The exit code tested is grep's: without pipefail a
+  # pipe's status is that of its last command, so head's broken pipe after
+  # grep -q's first match cannot change it. A grep without -P, or one that
   # fails, finds no role.
-  if LC_ALL=C grep -qaP -e "$RE_NOTED" <<<"$data"; then
+  if head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | LC_ALL=C grep -qaP -e "$RE_NOTED"; then
     KIND=role
     return 0
   fi
