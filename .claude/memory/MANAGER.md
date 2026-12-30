@@ -8,13 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 16:31 UTC, by session 5623a8ab-bbe3-48b1-b763-688975f14956 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 16:34 UTC, by session 5623a8ab-bbe3-48b1-b763-688975f14956 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 16:15 UTC by the planner's reset. **At work, not prepared.**
 Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
 carries over a reset by the planner; after any other clear he types it again.
 
-**One builder runs** (#550, In flight); the one of #644 has saved at 300K and ended. No reviewer, no test run and no background command
-of this manager.
+**Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
 
 `origin/main` and both checkouts are at `7b45728` (PR #653); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
 Worktrees: the main checkout, four state worktrees and the builders of #550 and #644.
@@ -29,11 +28,10 @@ Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#19
    hook over the range from `73ce9ba`, `claude plugin validate`, then Ben's word by button. Before the pull the usual notice, after it one line
    to the managers of the other two projects, as the ticket's last part says. Then #648 comes free; the planner reads its body first.
 2. **#644**, PR #654 (high, `owner-queue` 0.26.0; Ben's go: issues/644 issuecomment-8226011491) at `dd32be5`. M1, M2 and M8 are closed.
-   **M9 waits for the planner** (issues/644 issuecomment-8227453494, `waits:planner`). At its answer: `claude stop` the ended builder, then a
-   fresh one on the same branch (same name and tier, `-Ticket 644`, `-NoSetup`) for M9 as ruled and M10, M11, M12, M14
-   (pull/654 issuecomment-8227446242). Then a fresh reviewer on those lines; `tools/reproof.py 654 <head>` from the live clone, CI, the hygiene
-   hook, Ben's word. The root `CLAUDE.md` paragraph it needs is live (read on 2026-12-30). At the pull the planner looks at each planner's
-   `chat` field.
+   M9 is a known limit by the planner's ruling (issues/644 issuecomment-8227468043). **With its second builder** for M9 (text), M10, M11, M12
+   and M14 (pull/654 issuecomment-8227446242). At its message: a fresh reviewer on those lines; `tools/reproof.py 654 <head>` from the live
+   clone, CI, the hygiene hook, Ben's word. The root `CLAUDE.md` paragraph it needs is live (read on 2026-12-30). At the pull the planner
+   looks at each planner's `chat` field.
 3. **Closed today:** #652 (PR #653, `7b45728`), pulled and closed out.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
    `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
@@ -52,7 +50,7 @@ the rest (issues/401 issuecomment-8122889755).
 ### Waiting
 
 - On Ben, in the queue: nothing; the file is empty.
-- On the planner: the choice on M9 (issues/644 issuecomment-8227453494).
+- On the planner: nothing.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 
@@ -60,8 +58,8 @@ the rest (issues/401 issuecomment-8122889755).
 
 - `t550-heavy-line`, session 0c337af2-17ff-4e94-b767-e63fe485a288 (the second; the first, a1ce4b66, saved at 300K and is stopped), worktree and
   branch `worktree-t550-heavy-line`, high, not heavy. PR #650, plugin 0.10.0. At closeout `claude rm` both ids.
-- `t644-chat-knows-itself`, session 5ed88b7a-a67d-48a5-a757-6383b44a7357 (saved at 300K, ended, all pushed), branch
-  `worktree-t644-chat-knows-itself`, high, no venv.
+- `t644-chat-knows-itself`, session b3a0e5c2-2736-48d9-abb5-af7491ed7bd4 (the second; the first, 5ed88b7a, saved at 300K and is stopped),
+  branch `worktree-t644-chat-knows-itself`, high, no venv. At closeout `claude rm` both ids.
 
 The last sweep was after PR #653, on GitHub too; no merged branch and no merged worktree is left over.
 
