@@ -8,10 +8,10 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 15:10 UTC, by session 2ca580c0-3d75-4cf5-92cd-2df5fc4136cd (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 14:31 UTC by the planner's reset. **Prepared,** at
-about 285,000 tokens, before the reviews of #550. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
-by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
+2026-12-30, 15:20 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 15:12 UTC by the planner's reset. **At work, not prepared.**
+Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
+by the planner; after any other clear he types it again.
 
 **One builder runs** (In flight). No reviewer, no test run and no background command of this manager.
 
@@ -26,11 +26,10 @@ Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#19
 1. **#550** (high, Ben's priority of today): its builder `t550-heavy-line` works on the waiting line for heavy builders. At its PR: **two
    review passes** at `high`, started at once, one list; CI, the hygiene hook, `claude plugin validate`; then Ben's word. Before the pull
    the usual notice, after it one line to the managers of the other two projects, as the ticket's last part says. #551 is closed.
-2. **#643** (merged as `002c1b2`, `owner-queue` 0.25.2) waits for the planner's live check, on a chat started, cleared, resumed or
-   compacted after the pull (issues/643 issuecomment-8225067163). **#644** (high) is blocked by it, takes the same files, and needs Ben's
+2. **#643** (merged as `002c1b2`, `owner-queue` 0.25.2): both halves of the live check hold (issues/643 issuecomment-8225144608 and
+   issuecomment-8225288726); its closing is the planner's. **#644** (high) then comes free, takes the same files, and needs Ben's
    go by button. F1 to F3 of PR #649's review belong in its body (pull/649 issuecomment-8224768115). Both replace #631, which is held.
-3. **PR #647** (`73ce9ba`, session-rules 0.9.55) is merged, pulled and closed out; it closed #642 and #628. This session runs on the text
-   it loaded before; its next clear brings the new one.
+3. **PR #647** (`73ce9ba`, session-rules 0.9.55) is merged, pulled and closed out; it closed #642 and #628. This session runs on it.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
    `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
 5. **#191:** if the App's login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
