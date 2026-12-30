@@ -105,9 +105,10 @@ It stands in the role file, is the same at every clear and holds no state,
 no list, no peers, no rule and no local path: a session finds its checkout
 and its worktree by the branch's name. It names the role and its
 repository, how to name the parties, the skill to load, the read list to
-follow and the role's state branch. A planner's also asks, in this order, for
-the resets, an overview for the owner, and the Next list (tools #427). In the one pasted in a manager's chat the **stop text** replaces
-the `Load` sentence:
+follow and the role's state branch. A planner's also asks, in this order,
+for the resets, an overview for the owner and the Next list (tools #427).
+In the one pasted in a manager's chat the **stop text** replaces the `Load`
+sentence:
 
 > `<name>` typed this line: end this turn now, with one short reply and
 > no tool call. `<name>`'s session-dispatch command comes next, and it

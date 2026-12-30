@@ -100,11 +100,11 @@ whose PR only waits for a review or for the merge word is not started.
 The owner's rule of 2026-12-27 (tools #426), for the planner of every
 project. **On hold since 2026-12-30** (the owner, tools #619): until that
 ticket says otherwise a planner stays prepared and the owner types the lines.
-At its save at 300K during the day a planner
-clears its own chat, and the pane of another open chat sends its start line
-about a minute later. The owner types neither. No other role does this, and
-while the day ends a planner does it only as long as a manager of its own is
-still at work (`references/day.md`). The morning's start stays the owner's.
+At its save at 300K during the day a planner clears its own chat, and the
+pane of another open chat sends its start line about a minute later. No
+other role does this, and while the day ends a planner does it only as long
+as a manager of its own is still at work (`references/day.md`). The
+morning's start stays the owner's.
 
 **The planner**
 

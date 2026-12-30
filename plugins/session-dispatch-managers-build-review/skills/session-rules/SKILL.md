@@ -199,8 +199,7 @@ What is left in chat alone is lost. This holds for every role.
 - **What must outlast a session, and is private,** goes to the owner's
   private repository and mailbox, never to a gitignored folder in a
   project. A reusable script is made generic and becomes tracked code.
-  Secrets stay in `.env` or a credential store. Throwaway work stays in
-  the session's scratchpad.
+  Secrets stay in `.env` or a credential store.
 - **Which repo:** project work in the project's repo, role and rules
   work in the central repo.
 - A state file (`PLANNER.md`, `MANAGER.md`) and the queue file are
@@ -227,17 +226,16 @@ No compact is planned.
 - **The app's automatic compact is only a safety net,** at the size the
   owner has set. One that comes is a fault: the session saves at once and
   notes it in Saved. Then it works on until 300K, as after a clear (the
-  owner, 2026-12-29, tools #628).
-- **A prepared session sleeps** (the owner, 2026-12-30, tools #630). Others
+  owner, tools #628).
+- **A prepared session sleeps** (the owner, tools #630). Others
   put what they have for it on the ticket, where its next start reads it.
-  Three things may wake it: the owner's words, the end of a builder or a
-  run of its own, and the word that the day is over. Whatever wakes it, it
-  corrects its state file and pushes it in that turn if a fact in it has
-  changed. It answers a session in one line and does no work, except that a
-  prepared planner still resets a manager that asks. Only the owner's own
-  words reopen it. A hand-over asks the owner nothing but the clear, and
-  gives the session's size: an open question waits in the state file or the
-  queue.
+  Only these may wake it: the owner's words, the end of its own builder or
+  run, the word that the day is over and, for a planner, a manager's
+  "prepared" line, whose reset it still makes. If a fact in its state file
+  has changed, it corrects and pushes the file in that turn. It answers a
+  session in one line and does no other work until the owner's own words
+  reopen it. A hand-over asks the owner nothing but the clear, and gives the
+  session's size: an open question waits in the state file or the queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. No
@@ -245,17 +243,15 @@ session clears itself but a planner in its own restart (below), and
 none clears another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
-#427). The owner resets the planners in the morning. During the day a
-planner restarts itself at its save (tools #426): it clears its own chat,
-and the `owner-queue` pane sends its start line. A planner resets each of its
-managers that is prepared and has work: in its first turn after its own
-reset, and during the day when a manager says it is prepared. A manager
-replaces its builders in the morning; after a reset it still counts as
-the session that dispatched them. The owner's `session-dispatch`
-word carries over a reset by the manager's own planner, and then counts
-as invoked wherever a rule asks for that. The steps, the conditions for
-the word, a planner's own restart and the fallback are in
-`references/reset.md`.
+#427). The owner resets the planners. A planner's own restart at its save
+(tools #426) is on hold. A planner resets each of its managers that is
+prepared and has work: in its first turn after its own reset, and during
+the day when a manager says it is prepared. A manager replaces its
+builders in the morning; after a reset it still counts as the session that
+dispatched them. The owner's `session-dispatch` word carries over a reset
+by the manager's own planner, and then counts as invoked wherever a rule
+asks for that. The steps, the conditions for the word, a planner's own
+restart and the fallback are in `references/reset.md`.
 
 **A clear also comes,** at the session's next step, when:
 
@@ -267,12 +263,10 @@ the word, a planner's own restart and the fallback are in
   end of the work in hand;
 - the owner will be away for more than about an hour, or ends the day
   (`references/day.md`): the prep before, the clear or the reset on return.
-  A manager left unprepared prepares first; any other starts from the pushed
-  state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
-record, state-back, flush memory, hand over. It is read
-before the first of these steps, whoever asked for the save.
+record, state-back, flush memory, hand over. It is read before the first
+of these steps, whoever asked for the save.
 
 **Kept current between preps.** When a turn adds or finishes an item of
 the state file's Next list, the session pushes the state file to its state
@@ -383,8 +377,8 @@ file is never committed. Always parked, never decided by an agent:
   the ask after a denied call.
 - **Each option is a real alternative** with its trade-off, never a
   single option.
-- **A date that holds work is its own question** (the owner, 2026-12-30,
-  tools #642), never part of another option's text. It says what the date
+- **A date that holds work is its own question** (the owner, tools
+  #642), never part of another option's text. It says what the date
   protects, what waits for it, and what happens if it is lifted. A report
   that names a date gives its reason and who set it.
 - **A plan is grilled in rounds:** up to four questions in one pop-up. One
@@ -413,8 +407,7 @@ only after that, and only in a session where the owner has invoked the
 failing output. Nothing reaches the main branch on one session's own
 report.
 
-The rest is in `references/merge.md`, read before the step: "Four merge
-points", "Merging on Green", "The owner's word stays for" (the list of PRs
+The rest is in `references/merge.md`: "Four merge points", "Merging on Green", "The owner's word stays for" (the list of PRs
 that keep it) and "CI as a gate" (five lines). A planner's or a manager's
 own PR always keeps the owner's word.
 
@@ -431,7 +424,7 @@ file names that message.
   its ticket, not in a message.
 - **What is on GitHub is sent as a link.** One line says what happened
   and what the receiver is to do, then the link. The record's text is
-  not repeated in the message.
+  not repeated.
 - **Several items for one session go in one message.**
 - **Before a message to another project's session** the sender reads the
   head of its Saved, from its state branch. A prepared one gets the ticket
@@ -486,9 +479,8 @@ structure of its live database (tools ADR-0019).
   a host, a file, a database or a result its own rules keep from it. A
   role file that says it runs only as a session's main agent is never
   started as a subagent.
-- **Its `tools` line is a guard, not a limit.** It narrows what passes
-  through that one subagent. The rules of the session that started it
-  still hold.
+- **Its `tools` line is a guard, not a limit:** the rules of the session
+  that started it still hold.
 
 ## Whose text counts on a ticket
 

@@ -144,17 +144,17 @@ starts with its lane, for example "App manager:".
 That is while a second manager is at work. One that runs per wave counts
 only during its wave. **One merge at a time:** a manager tells the others
 in one line before its merge and after it, and reads the main branch's
-newest commit again right before it. Two merges can still cross, since a
-session at work reads a line late (tools #401). Then the run on the newer
-commit proves both, and if it is red the later merge is reverted first.
+newest commit again right before it. Two merges can still cross (tools
+#401). Then the run on the newer commit proves both, and if it is red the
+later merge is reverted first.
 
 **Where tests run on each push to the main branch:** no manager merges
 until the tests on its newest commit have finished green. Only the fix or the
 revert of a red main branch goes before that. (`references/merge.md`, merge point 3.)
 
 **Where no test runs on a push to the main branch** (a run at night does
-not count), there is nothing to wait for. Before a merge the manager reads what reached the main branch since the
-commit its re-proof ran against:
+not count), the manager reads before a merge what reached the main branch
+since the commit its re-proof ran against:
 
 - if any of it is a file the PR changes, or one the PR's tests read, the
   main branch is merged into the PR's branch and the proof is run again
