@@ -17,7 +17,7 @@ Last state-back: 2026-12-30, 13:33 UTC.
 ### Saved
 
 2026-12-30, 13:33 UTC, by session 482b73ae-a8e7-4c9a-8409-37a2d711ea21 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:18 UTC by Ben with the new start line.
-**At work, not prepared.** At about 0K tokens. Compacts since the last clear: 0. The planners' own clear is paused (item 1), so Ben types the lines at the next save.
+**At work, not prepared.** At about 271K tokens. Compacts since the last clear: 0. The planners' own clear is paused (item 1), so Ben types the lines at the next save.
 The general manager was reset here at 13:31 UTC (`d0c92be`) and is at work; the docs one is at work since 13:14 UTC. `origin/main` stands at `dd01d22`, its checks still running at this save. P11 reads "same". Nothing runs beside this chat.
 Not checked in this save: the older items under Next one by one, and Reference.
 Size of this block: 123 lines / 16726 bytes (budget 300 / 18,000).
