@@ -8,21 +8,22 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 18:45 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:14 UTC by the planner's reset. **Not prepared yet:** the day
-is ending, relaxed, since 18:05 UTC, and this manager prepares last, on the planner's word that the docs manager is prepared and the look back is
-done. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the planner; after any
+2026-12-30, 18:52 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:14 UTC by the planner's reset. **Prepared** for the
+night, at about 285,000 tokens: a relaxed end of the day, since 18:05 UTC. What reaches this manager after this save goes on its ticket. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the planner; after any
 other clear he types it again.
 
-`origin/main` and both checkouts are at `c1b018a` (PR #663, the docs lane's); `main` is green there.
+`origin/main` and both checkouts are at `c1b018a` (PR #663, the docs lane's); `main` is green there. PR #662 is the docs lane's, for the morning.
 **Accuracy pass:** made on 2026-12-30, 18:45 UTC, with `state_refs.py` and each open ticket's last comment. Not checked: Reference.
 Worktrees: the main checkout, four state worktrees, the planner's `t661-apply-texts` and `tls-g648-heavy-place`.
+Size of this block: 92 lines / 6,176 bytes (target 10,000, ceiling 18,000).
 
 ### Next
 
 1. **PR #664** (#648, part A, high), head `7de3765`, CI green, the builder has ended. The order of the morning is on it (pull/664
    issuecomment-8230963606): two cold passes of the full review at `high`; one answer round by a fresh builder on the same branch, on the same
-   go; the re-proof; Ben's merge word. `waits:planner` is on it for the cost of a run (up to 5.4 s against "under 2 seconds"). After the merge
+   go; the re-proof; Ben's merge word. The planner takes the cost of a run as it is; the README names the slow case as a known limit, in the
+   answer round (pull/664 issuecomment-8231002106). After the merge
    #648 stays open: parts B and C, then this manager reads one working day's waits.
 2. **#651** (high): Ben's go stands, "after #648" (issues/651 issuecomment-8229655210). The planner moves its card to Ready then. It holds what
    the review of PR #654 left. Builder name: `tls-g651-<subject>`.
@@ -41,7 +42,7 @@ worktree and state branch stay until Ben's word to archive its chat. **Ben's ord
 - On Ben's use, nothing to do here before it: #632, one evening with no needless ask (issues/632 issuecomment-8224297200); #644, two clears of
   a planner in a row with nothing pasted, which that planner posts; seven looks at the pane, whenever he has it open (issues/407
   issuecomment-8166684732).
-- On the planner: the point on PR #664.
+- On the planner: nothing.
 
 ### In flight
 
