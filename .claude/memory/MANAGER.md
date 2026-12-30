@@ -8,52 +8,48 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 18:03 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:14 UTC by the planner's reset. **Working,** not prepared.
-Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the planner; after any
+2026-12-30, 18:45 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:14 UTC by the planner's reset. **Not prepared yet:** the day
+is ending, relaxed, since 18:05 UTC, and this manager prepares last, on the planner's word that the docs manager is prepared and the look back is
+done. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the planner; after any
 other clear he types it again.
 
-`origin/main` and both checkouts are at `d84bc29` (PR #658, after the docs lane's PR #660); `main`'s tests there were still running at 18:02 UTC. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees, the planner's `t661-apply-texts`, the docs lane's `tls-d655-apply-commit` and `tls-g648-heavy-place`.
+`origin/main` and both checkouts are at `c1b018a` (PR #663, the docs lane's); `main` is green there.
+**Accuracy pass:** made on 2026-12-30, 18:45 UTC, with `state_refs.py` and each open ticket's last comment. Not checked: Reference.
+Worktrees: the main checkout, four state worktrees, the planner's `t661-apply-texts` and `tls-g648-heavy-place`.
 
 ### Next
 
-Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#191).
-
-1. **#648** (high, In Progress): its builder runs, see In flight. Ben's use after part C: this manager reads one working day's waits.
-   **Names (#657):** a ticket's first builder is `tls-g<ticket>-<subject>` in this lane.
-2. **#651** (high, in Backlog): not to be dispatched before the planner has moved it to Ready and Ben's go stands on it. It holds what the review
-   of PR #654 left (#656, closed into it).
-3. **Closed today:** #652 (PR #653). PR #658 (`d84bc29`) is merged, pulled and closed out. **Merged, pulled and closed out today, tickets open for Ben's use:** #550 (PR #650, `297851c`) and #644
-   (PR #654, `b514f9c`). For #550 **this manager reads the first two heavy starts of different projects that wait at the same time and posts
-   their order there.** For #644 the cleared planner says on the ticket whether two clears in a row needed no pasted line.
-4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
-   `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
-5. **#191:** if the App's login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
+1. **PR #664** (#648, part A, high), head `7de3765`, CI green, the builder has ended. The order of the morning is on it (pull/664
+   issuecomment-8230963606): two cold passes of the full review at `high`; one answer round by a fresh builder on the same branch, on the same
+   go; the re-proof; Ben's merge word. `waits:planner` is on it for the cost of a run (up to 5.4 s against "under 2 seconds"). After the merge
+   #648 stays open: parts B and C, then this manager reads one working day's waits.
+2. **#651** (high): Ben's go stands, "after #648" (issues/651 issuecomment-8229655210). The planner moves its card to Ready then. It holds what
+   the review of PR #654 left. Builder name: `tls-g651-<subject>`.
+3. **#550:** this manager reads the first two heavy starts of different projects that wait at the same time, and posts their order there.
+4. **#191, held:** if the App's login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
    dispatch; `app_token.py status` says so. On 2027-01-06 Ben decides whether the switch stays (the planner asks).
-6. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
-   (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
+5. **#405, 2027-01-04:** the mod's half of #262 is built only if that day's count asks for it (issues/407 issuecomment-8186987953).
 
-How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`. Its lane has folded (#407): the mod's files
-and tickets are this manager's, and its worktree and state branch stay until Ben's word to archive that chat.
-
-**The docs lane** (#487) holds the files and labels its row in the lane table names. This manager keeps the queue file, the pulls and
-every other ticket. **Ben's order of the milestones:** "No session can do harm" first, then "Sessions start, clear and end smoothly", then
-the rest (issues/401 issuecomment-8122889755).
+The docs lane (#487) has its row in the lane table; this manager keeps the queue file, the pulls and every other ticket. The mod's files are this
+manager's since #407 closed; how the mod is tested and measured is in the Reference part of `MANAGER-owner-queue.md` on `main`. That lane's
+worktree and state branch stay until Ben's word to archive its chat. **Ben's order of the milestones:** issues/401 issuecomment-8122889755.
 
 ### Waiting
 
 - On Ben, in the queue: nothing; the file is empty.
-- On the planner: nothing. The last steps of #646, #657 and #659 are its own.
-- His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
-  issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
+- On Ben's use, nothing to do here before it: #632, one evening with no needless ask (issues/632 issuecomment-8224297200); #644, two clears of
+  a planner in a row with nothing pasted, which that planner posts; seven looks at the pane, whenever he has it open (issues/407
+  issuecomment-8166684732).
+- On the planner: the point on PR #664.
 
 ### In flight
 
-- **`tls-g648-heavy-place`** (#648, high, session 050953c2, started 17:25 UTC from `b514f9c`; dispatch line: issues/648
-  issuecomment-8228947557). It takes `main` in before its text (PR #658 is there since 18:00 UTC), and its PR says `Part of #648`.
+- **PR #664,** branch `worktree-tls-g648-heavy-place` at `7de3765`, pushed, nothing uncommitted. Its builder (session 050953c2) is past 300K and
+  has ended its work; its state-back is issues/648 issuecomment-8230759096. A fresh one goes on in its worktree.
+- No reviewer, no test run and no background command.
 
-The last sweep was after PR #658, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep was after PR #658, on GitHub too.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -97,8 +93,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
-Trimmed on 2026-12-30 (#646, point 2): each go, merge word and closing stands on its ticket or PR, and the older list is in this
-branch's history (`41c4ef7`). In force and written nowhere else: nothing; two older answers moved to the Reference part.
+In force and written nowhere else: nothing. Each go, merge word and closing stands on its ticket or PR.
 
 ## Reference
 
