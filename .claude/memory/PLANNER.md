@@ -21,7 +21,7 @@ Last state-back: 2026-12-30, 15:13 UTC.
 The general manager was reset at 15:12 UTC, on its line at `6769356`, and is at work. The docs manager is idle with no work. No reset is due.
 `origin/main` and both checkouts stand at `73ce9ba` (PR #647), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
 Not checked since the last full save: items 8 to 11, and Reference.
-Size of this block: 63 lines / 7002 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 64 lines / 7355 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
@@ -34,6 +34,7 @@ Size of this block: 63 lines / 7002 bytes (target about 10,000, #646; ceiling 18
    - The planners' own clear stays paused in all three projects until those two went well.
 3. **#637, one talk with Ben:** a builder's end that nobody hears, and the list of who is awake (taken over from #630, which is closed). The facts, a first proposal and his two choices are in issues/637 issuecomment-8225218112. **He was asked at the end of a turn whether to hold the talk now, and has not answered:** ask once more by button in the first turn. Until then this planner compares the open pull requests with each manager's In flight between two items.
 4. **#646,** the start packets: the general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
+   - **From dff-planner, 2026-12-30, no hurry, not read yet:** seven how-to notes of its app manager hold for every manager and belong in `session-dispatch`, one of them in `tools/board.py`. Which ones: Python-PowerBI-DynastyFantasyFootball#884 issuecomment-8225275900; their text: issuecomment-8224348191 there. Weigh them with the sizes of this item.
 5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 6. **Idle compaction is off** (issues/630 issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary, and post it on #405.
 7. **#401:** only the measure is left, with the count of 2027-01-04.
