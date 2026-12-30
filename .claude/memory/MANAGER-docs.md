@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:07 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
+2026-12-30, 13:09 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
@@ -63,12 +63,12 @@ No subagent, background run or builder is left.
 
 ### Waiting
 
-- The Discord skill's move is done (Python-PowerBI-DynastyFantasyFootball#1149, closed 2026-12-30). Ben deletes the old upload in his account
-  (issues/625 issuecomment-8221869153).
+- The Discord skill's move is done (Python-PowerBI-DynastyFantasyFootball#1149, closed 2026-12-30). The old upload in his account is gone too
+  (issues/625 issuecomment-8221919820).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
-- On Ben: the Action "Clean up old skill copies: one upload and four files", `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, sent to the
-  general manager on 2026-12-30; look in the queue file whether it stands there. When it is done: check that the four files are gone.
+- On Ben: nothing. The cleanup of old copies is done and checked (issues/625 issuecomment-8221919820); its entry leaves the queue by the
+  general manager.
 - On the planner: the ticket and tier for the five entries (Next, 1); lane and milestone of #628.
 
 ### In flight
