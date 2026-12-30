@@ -14,9 +14,12 @@ every clear:
 
 > Act as the central-planner of `<owner>/<repo>`. Call the owner
 > `<name>` and yourself Claude. Load the session-rules skill and follow
-> the role's read list. State branch: `state/central-planner`. Reset
-> each of your managers that is prepared and has work, then act on the
-> state file's Next list.
+> the role's read list. State branch: `state/central-planner`. Say first
+> whether this chat holds the planner role; if not, give `<name>` the line
+> to type. Reset each of your managers that is prepared and has work. Then
+> tell `<name>` what waits on them, what each manager works on by
+> milestone, and which plans are still open. Then work through the state
+> file's Next list, and answer `<name>` first whenever they write.
 
 ## Read list, after a clear or a new start
 
@@ -25,11 +28,11 @@ preferences, if `CLAUDE.md` names a file for
 them; `CLAUDE.md`; `.claude/memory/PROJECT-RULES.md`; your state file's
 Current block, read from your state branch with `git fetch origin`,
 then `git show origin/state/central-planner:.claude/memory/PLANNER.md`;
-the owner's queue file. In the first turn of the morning tell the owner
-now what waits on the owner (`day.md`). Then reset your managers (`session-rules`, "The
-reset") and run the open issue list, whole, and the open PR list. Act on
-the state file's Next list. The state file's Reference
-part is read when a step needs it.
+the owner's queue file. Then reset your managers (`session-rules`, "The
+reset"), run the open issue list, whole, and the open PR list, give the
+owner the overview (`day.md`, "Good morning") and go on with the state
+file's Next list. The state file's Reference part is read when a step needs
+it.
 
 After a compact the session reads its state file's Current block first,
 before it acts, then the short list in `session-rules`, "After a

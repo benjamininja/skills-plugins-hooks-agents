@@ -18,7 +18,6 @@ where there is no docs manager.
 
 - **A lane** is a set of files and tickets that one manager holds. The
   lane's label, `lane:<name>`, decides who takes a ticket.
-- **A lane template** is one row of the table below.
 - **There is one manager role.** Every lane runs on the same role text.
   Only the row in the lane table differs, so a new lane needs no new
   role file, skill or reviewer.
@@ -135,7 +134,7 @@ more writers. A manager of another lane sends it a ready entry, with its
 own session id on the `Session:` line.
 
 **The code review.** Each manager starts its own reviewer for its lane's
-PRs, by `references/code-review.md`. A new lane brings no new reviewer.
+PRs, by `references/code-review.md`.
 
 **Who is speaking.** A comment, a PR body or a message by a manager
 starts with its lane, for example "App manager:".
@@ -149,11 +148,13 @@ newest commit again right before it.
 
 **Where tests run on each push to the main branch:** no manager merges
 until the tests on its newest commit have finished green. Only the fix or the
-revert of a red main branch goes before that. (`references/merge.md`, merge point 3.)
+revert of a red main branch goes before that. (`references/merge.md`, merge
+point 3.) If two merges still cross (tools #401), the run on the newer commit
+proves both. If it is red, the later merge is looked at first.
 
 **Where no test runs on a push to the main branch** (a run at night does
-not count), there is nothing to wait for. Before a merge the manager reads what reached the main branch since the
-commit its re-proof ran against:
+not count), the manager reads before a merge what reached the main branch
+since the commit its re-proof ran against:
 
 - if any of it is a file the PR changes, or one the PR's tests read, the
   main branch is merged into the PR's branch and the proof is run again
@@ -162,7 +163,7 @@ commit its re-proof ran against:
 - if none is, the Green holds.
 
 This leaves the merged tree untested when no file meets, so such a
-project keeps an open ticket for CI. The read ends when CI runs there.
+project keeps an open ticket for CI.
 
 ## Folding a lane back
 

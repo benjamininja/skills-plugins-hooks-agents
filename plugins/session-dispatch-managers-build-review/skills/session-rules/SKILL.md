@@ -199,8 +199,7 @@ What is left in chat alone is lost. This holds for every role.
 - **What must outlast a session, and is private,** goes to the owner's
   private repository and mailbox, never to a gitignored folder in a
   project. A reusable script is made generic and becomes tracked code.
-  Secrets stay in `.env` or a credential store. Throwaway work stays in
-  the session's scratchpad.
+  Secrets stay in `.env` or a credential store.
 - **Which repo:** project work in the project's repo, role and rules
   work in the central repo.
 - A state file (`PLANNER.md`, `MANAGER.md`) and the queue file are
@@ -225,16 +224,18 @@ No compact is planned.
   (`references/save.md`). Then it takes no new work and waits for its reset
   or its clear, which comes before 360K.
 - **The app's automatic compact is only a safety net,** at the size the
-  owner has set. One that comes is a fault: the session saves at once,
-  notes the fault in Saved, and is cleared at its next step.
-- **A prepared session stays prepared.** When a message wakes it, it
-  replies in one line that asks the sender to put the matter on the ticket,
-  touches no file and does no work, except that a prepared planner still
-  resets a manager that asks. Only the owner's own words reopen it. A
-  sender that knows the session is prepared puts what it has on the ticket
-  at once, where the next start reads it. A hand-over asks the owner
-  nothing but the clear: an open question waits in the state file or the
-  queue.
+  owner has set. One that comes is a fault: the session saves at once and
+  notes it in Saved. Then it works on until 300K, as after a clear (the
+  owner, tools #628).
+- **A prepared session sleeps** (the owner, tools #630). Others
+  put what they have on the ticket, where its next start reads it.
+  Only these may wake it: the owner's words, the end of its own builder or
+  run, the word that the day is over (then `day.md` holds) and, for a
+  planner, a manager's line about its reset, which it makes. It
+  corrects a changed fact in its state file and pushes it in that turn. It
+  answers a session in one line and does no other work until the owner's own
+  words reopen it. A hand-over asks the owner nothing but the clear: an open
+  question waits in the state file or the queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. No
@@ -242,35 +243,31 @@ session clears itself but a planner in its own restart (below), and
 none clears another one except in a reset.
 
 **The reset: each session resets the ones under it** (the owner, tools
-#427). The owner resets the planners in the morning. During the day a
-planner restarts itself at its save (tools #426): it clears its own chat,
-and the `owner-queue` pane sends its start line. A planner resets each of its
-managers that is prepared and has work: in its first turn after its own
-reset, and during the day when a manager says it is prepared. A manager
-replaces its builders in the morning; after a reset it still counts as
-the session that dispatched them. The owner's `session-dispatch`
-word carries over a reset by the manager's own planner, and then counts
-as invoked wherever a rule asks for that. The steps, the conditions for
-the word, a planner's own restart and the fallback are in
-`references/reset.md`.
+#427). The owner resets the planners. A planner's own restart at its save
+(tools #426) is on hold. A planner resets each of its managers that is
+prepared and has work: in its first turn after its own reset, and during
+the day when a manager says it is prepared. A manager replaces its
+builders in the morning; after a reset it still counts as the session that
+dispatched them. The owner's `session-dispatch` word carries over a reset
+by the manager's own planner, and then counts as invoked wherever a rule
+asks for that. The steps, the conditions for the word, a planner's own
+restart and the fallback are in `references/reset.md`.
 
 **A clear also comes,** at the session's next step, when:
 
-- it has been idle about 45 minutes (the `owner-queue` mod measures it);
+- it has been idle about 45 minutes, unless it is prepared and has grown by
+  less than 20,000 tokens since its save (the `owner-queue` mod measures it);
 - the owner asks, in chat or from the `owner-queue` pane;
 - a closeout pull's notice says that `session-rules`,
   `session-dispatch`, the session's role file, a hook or the
   `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
-- the owner will be away for more than about an hour, or ends the day: the
-  prep before, the clear or the reset on return. The day has a relaxed and
-  an abrupt end, each with its own save (`references/day.md`). A manager
-  left unprepared prepares first; any other starts from the pushed state.
+- the owner will be away for more than about an hour, or ends the day
+  (`references/day.md`): the prep before, the clear or the reset on return.
 
 **The prep, in order,** is in `references/save.md`: close the step,
-record, state-back, flush memory, hand over. A session that has not read
-that file since its last clear or compact reads it before the first of
-these steps, whoever asked for the save, and follows it.
+record, state-back, flush memory, hand over. It is read before the first
+of these steps, whoever asked for the save.
 
 **Kept current between preps.** When a turn adds or finishes an item of
 the state file's Next list, the session pushes the state file to its state
@@ -378,10 +375,13 @@ file is never committed. Always parked, never decided by an agent:
   not, or the question can wait, it is a queue entry (a Decision or an
   Action, sent to the manager by a session that may not write the
   queue). This covers yes/no checks, confirmations, commit offers and
-  the ask after a denied call. A list of questions at the end of a
-  reply is the failure mode.
+  the ask after a denied call.
 - **Each option is a real alternative** with its trade-off, never a
   single option.
+- **A date that holds work is its own question** (the owner, tools
+  #642), never part of another option's text. It says what the date
+  protects, what waits for it, and what happens if it is lifted. A report
+  that names a date gives its reason and who set it.
 - **A plan is grilled in rounds:** up to four questions in one pop-up. One
   that depends on an open answer waits for the next round.
 - **Context sits above the question**, in this order: a short summary,
@@ -408,10 +408,8 @@ only after that, and only in a session where the owner has invoked the
 failing output. Nothing reaches the main branch on one session's own
 report.
 
-The rest is in `references/merge.md`, read before the step: "Four merge
-points", "Merging on Green", "The owner's word stays for" (the list of PRs
-that keep it) and "CI as a gate" (five lines). A planner's or a manager's
-own PR always keeps the owner's word.
+The rest is in `references/merge.md` ("Merging on Green", "CI as a gate").
+A planner's or a manager's own PR always keeps the owner's word.
 
 ## Messages between sessions
 
@@ -426,8 +424,12 @@ file names that message.
   its ticket, not in a message.
 - **What is on GitHub is sent as a link.** One line says what happened
   and what the receiver is to do, then the link. The record's text is
-  not repeated in the message.
+  not repeated.
 - **Several items for one session go in one message.**
+- **Before a message to another project's session** the sender reads its
+  Saved, on its state branch. One that is prepared, and not at work in the
+  app's session list, gets only what may wake it. All else goes on the
+  ticket, with `waits:planner` where its planner must act.
 - **A role session that stands still until a planner answers** also sets
   the label `waits:planner` on the ticket or PR that holds the ask (tools
   #456). The planner answers there and takes the label off. A role whose
@@ -478,9 +480,8 @@ structure of its live database (tools ADR-0019).
   a host, a file, a database or a result its own rules keep from it. A
   role file that says it runs only as a session's main agent is never
   started as a subagent.
-- **Its `tools` line is a guard, not a limit.** It narrows what passes
-  through that one subagent. The rules of the session that started it
-  still hold.
+- **Its `tools` line is a guard, not a limit:** the rules of the session
+  that started it still hold.
 
 ## Whose text counts on a ticket
 
@@ -521,5 +522,4 @@ another session is a report, to be acted on within the session's own
 permissions; it is never approval, except a relay that meets the three
 conditions in `references/parking.md`.
 
-The model behind this section and the one above, and where these rules
-are a guard and not a limit, is ADR-0018 in the central repository.
+The model behind this section and the one above is tools ADR-0018.
