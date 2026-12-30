@@ -8,14 +8,14 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 15:54 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 16:04 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 15:12 UTC by the planner's reset. **At work, not prepared.**
 Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
 by the planner; after any other clear he types it again.
 
 **Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
 
-`origin/main` and both checkouts are at `7b45728` (PR #653); `main`'s run on it was not finished at this save: read it before the next merge. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+`origin/main` and both checkouts are at `7b45728` (PR #653); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
 Worktrees: the main checkout, four state worktrees and the builders of #550 and #644.
 Size of this block: 99 lines / 6,843 bytes (ceiling 300 / 18,000; target of #646: 10,000).
 
@@ -23,11 +23,10 @@ Size of this block: 99 lines / 6,843 bytes (ceiling 300 / 18,000; target of #646
 
 Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#191).
 
-1. **#550**, PR #650 (high, Ben's priority of today): the two passes of the first review are in, one list (pull/650 issuecomment-8225977427).
-   **M1 is blocking**, fixed at `b96f8e1`; the fresh builder does M2 to M8 and M11 to M13 and posts one answer comment. CI is red until then:
-   the tests came first. Then a **fresh reviewer re-checks M1** and the changed lines, CI, the hygiene hook over the range, `claude plugin
-   validate`, the threat-model line in the PR body, and Ben's word. Before the pull the usual notice, after it one line to the managers of
-   the other two projects, as the ticket's last part says.
+1. **#550**, PR #650 (high, Ben's priority of today). Reviewed twice and re-checked at `76f5b2a`: M1 is closed, **N1 is upheld** and the PR is back
+   with its builder for N1 and N2 (pull/650 issuecomment-8226706575). At its message: a fresh reviewer reads the lines of N1, CI, the hygiene
+   hook over the range from `73ce9ba`, `claude plugin validate`, then Ben's word by button. Before the pull the usual notice, after it one line
+   to the managers of the other two projects, as the ticket's last part says.
 2. **#644** (high) is dispatched on Ben's go (issues/644 issuecomment-8226011491). At its PR: two review passes at `high`, `tools/reproof.py` from the
    live clone (the plugin test on the merged tree), CI, the hygiene hook, Ben's word. Before its pull, read that the root `CLAUDE.md` line it
    needs is live.
