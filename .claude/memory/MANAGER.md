@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 12:46 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 12:49 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
 **At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
@@ -31,15 +31,17 @@ his button here, item 1).
    (ADR-0021 gets a revision, and the mod goes live at the pull). The pull request does not close the ticket: Ben's use, two restarts in a
    row, comes after the merge. **Then #631 (high), then #632 (medium),** the same files, one writer at a time, each on Ben's go by button;
    #631 is marked as blocked by #627. How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`.
-   **The private evidence is in the builder's prompt;** a fresh builder gets it again. The app's log is `main.log` in
-   `AppData\Local\Claude\logs` of Ben's user folder (local time, UTC minus 6), the chats' records are in `.claude\projects` there, and
-   the pane's files in the live clone's `plugins\owner-queue\` (`restarts`, `sessions`, `start-lines`). Never on GitHub.
+   **The builder's prompt also names private evidence,** which a fresh builder gets again. Its places stand in this machine's memory of this
+   project, not here.
 2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
-3. **Step 5 of #191,** the small switch, A to D (issues/191 issuecomment-8123587639, corrected by issuecomment-8126683332). The planner
-   writes the three files and sends one ready Action for the queue. After Ben's Done: a dry run of `dispatch.ps1`, then #627's builder,
-   whose pull request must show the App as its author; the second live check is in issues/191 issuecomment-8126410282. Then **#633**
-   (medium, the context-alarm hook, another file than #627), in Ready, on Ben's go by button.
+3. **Step 5 of #191,** the small switch, A to D, is Ben's Action in the queue since this morning (issues/191 issuecomment-8221345231). After
+   his Done **the planner checks it** (`app_token.py start` has to say `renewed`) and tells this manager when #627's builder may start.
+   Then the dry run of `dispatch.ps1` and that builder, now with the App's login, so `-Ticket` is a must. Its live checks: the pull request
+   shows the App as its author, and a change of a repository variable with the App's token is refused (lines 1 and 2, issues/191
+   issuecomment-8123587639). The way back: the owner keeps a private copy of
+   the three files as they were.
+   Then **#633** (medium, the context-alarm hook, another file than #627), in Ready, on Ben's go by button.
 4. **#551,** what is left: the managers of the first two heavy builders side by side post their browser tests' times there. Dynasty's first
    measure is in (issues/551 issuecomment-8189108140); Dugout Standard's app manager is asked.
 5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
@@ -61,12 +63,12 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: the planner's Action "Stop the app from summarizing chats that wait" (#630, `Session:`
-  c4f9df31-bd82-4fa3-a226-92a54881abc0; the planner restarts, so its id changes). The docs manager's "Try ponytail from this catalog in
-  Ben's Claude account" (#625, `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked: it leaves once that manager has recorded it.
-  None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: the planner's Action "Give this repository's builders their own GitHub login" (#191, `Session:`
+  43a7c4d1-a507-489f-94d6-3c5c1978ed40, which the mod moves when the planner is cleared). The docs manager's "Try ponytail from this
+  catalog in Ben's Claude account" (#625, `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked and holds a Note of Ben's: it leaves
+  once that manager has recorded both. None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: the Action of #191, step 5 (Next, item 3), and the blocked-by link of #631.
+- On the planner: its word after the switch that #627's builder may start, and the blocked-by link of #631.
 
 ### In flight
 
