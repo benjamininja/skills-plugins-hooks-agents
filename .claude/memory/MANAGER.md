@@ -8,12 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 16:13 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 15:12 UTC by the planner's reset. **Prepared,** at about
-340,000 tokens, after the review of PR #654. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
+2026-12-30, 16:15 UTC, by session 5623a8ab-bbe3-48b1-b763-688975f14956 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 16:15 UTC by the planner's reset. **At work, not prepared.**
+Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+carries over a reset by the planner; after any other clear he types it again.
 
-**Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
+**Two builders run** (In flight), each with its review list; this manager is told when one goes idle. No reviewer, no test run and no
+background command of this manager.
 
 `origin/main` and both checkouts are at `7b45728` (PR #653); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
 Worktrees: the main checkout, four state worktrees and the builders of #550 and #644.
