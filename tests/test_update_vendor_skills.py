@@ -490,3 +490,79 @@ def test_main_passes_the_named_commit_through(world, monkeypatch):
     tus.main()
     saved = json.loads(world.manifest_path.read_text(encoding="utf-8"))
     assert saved["plugin_manifests_only"][0]["pinned_commit"] == NEW
+
+
+# ---------------------------------------- up to date, second link, two dots --
+
+def up_to_date(world, upstream_text=b"old"):
+    """The skill's pinned commit is the newest; upstream text is given."""
+    world.latest[SKILL_PATH] = OLD
+    world.trees[OLD] = [
+        {"path": "skills/s/SKILL.md", "type": "blob",
+         "sha": tus.blob_sha(upstream_text)}
+    ]
+
+
+def annotate_known_edit(world):
+    world.manifest["skills"][0]["known_local_edits"] = [
+        {"file": "SKILL.md", "reason": "blessed",
+         "local_sha": tus.blob_sha(b"old")}
+    ]
+    world.manifest_path.write_text(json.dumps(world.manifest, indent=2) + "\n",
+                                   encoding="utf-8")
+
+
+def test_apply_up_to_date_without_drift_says_so_and_stops(world, capsys):
+    up_to_date(world)
+    before = snapshot(world)
+    tus.apply_update("s")
+    out = capsys.readouterr().out
+    assert "already at latest" in out and "nothing to do" in out
+    assert "github.com" not in out
+    assert "--at" not in out
+    assert snapshot(world) == before
+    assert downloads(world) == []
+
+
+@pytest.mark.parametrize("known", [False, True])
+def test_apply_up_to_date_with_drift_names_files_and_exits_nonzero(world, capsys, known):
+    up_to_date(world, upstream_text=b"upstream")
+    if known:
+        annotate_known_edit(world)
+    before = snapshot(world)
+    with pytest.raises(SystemExit) as exc:
+        tus.apply_update("s")
+    assert exc.value.code not in (0, None)
+    out = capsys.readouterr().out
+    assert "SKILL.md" in out
+    assert "put the pinned text back" in out
+    assert f"--apply s --at {OLD}" in out
+    assert "compare/" not in out
+    assert snapshot(world) == before
+    assert downloads(world) == []
+
+
+def test_apply_up_to_date_with_drift_at_still_applies(world):
+    up_to_date(world, upstream_text=b"upstream")
+    world.contents[SKILL_PATH] = [file_item("skills/s/SKILL.md", "u:skill")]
+    world.blobs["u:skill"] = b"upstream"
+    tus.apply_update("s", OLD)
+    assert (world.root / "skills" / "s" / "SKILL.md").read_bytes() == b"upstream"
+
+
+@pytest.mark.parametrize("name, path", [("s", SKILL_PATH), ("m", BUNDLE_PATH)])
+def test_apply_without_at_prints_the_path_commits_link(world, capsys, name, path):
+    set_up_both(world)
+    with pytest.raises(SystemExit):
+        tus.apply_update(name)
+    out = capsys.readouterr().out
+    assert f"https://github.com/o/r/commits/{NEW}/{path}" in out
+    assert "300" in out
+
+
+def test_check_prints_compare_links_with_two_dots(world, capsys):
+    set_up_both(world)
+    tus.check(with_drift=False)
+    out = capsys.readouterr().out
+    assert f"https://github.com/o/r/compare/{OLD[:7]}..{NEW[:7]}" in out
+    assert f"{OLD[:7]}...{NEW[:7]}" not in out
