@@ -357,7 +357,7 @@ the config's `tiers`.
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
-             [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-FullSetup] [-NoSetup] [-Heavy [-Wait]] [-OverrideReason <text>]
              [-Ticket <number or issue URL> | -NoTicket <reason>]
              [-Project <folder>] [-Apply]
 ```
@@ -418,8 +418,12 @@ The script refuses, with exit code 2 and one line that begins
   `env.GH_CONFIG_DIR`;
 - `-Apply` is given and the project is not on the owner's list;
 - `-Apply` is given and the first read of the session rows fails;
-- `-Apply` is given and the memory hold or the heavy hold stands, with no
-  override (see [The memory hold](#the-memory-hold));
+- `-Apply` is given and the memory hold, the heavy hold or the line hold
+  stands, with no override and no `-Wait` (see
+  [The memory hold](#the-memory-hold) and [The heavy line](#the-heavy-line));
+- `-Wait` is given without both `-Heavy` and `-Apply`; a run of the same
+  project and name already waits in the heavy line; or a start that waited
+  meets a refusal when it is judged again, or waits the longest wait;
 - the config's `memoryFloors` is not a list of numbers above zero;
 - `-Apply` is given, the worktree is not there yet, and `git fetch origin`
   fails in the main checkout, or the base (`refs/remotes/<base>`, so a
@@ -531,14 +535,84 @@ as there are heavy places, and names all of them. A dispatch without
 - A dispatch without `-Heavy` into a worktree where a heavy builder is
   live (a row, or a dispatch still running) leaves the heavy mark as it
   is. Otherwise a dispatch writes its own mark over the old one.
-- **Known limit.** Two heavy dispatches whose reads of the rows come
-  before either has written its mark can both pass, so the places can
-  go one over the number (two builders with one place, three with two):
-  the window is the few seconds from one script's read to its mark, not
-  its setup list. Heavy dispatches are rare and the harm is a slow
-  machine for a while, so no lock is built for it.
+- **Heavy starts go one at a time to their mark** (tools #550, N1). A
+  heavy `-Apply`, with or without `-Wait`, whose look finds no hold opens
+  the go lock, `go.lock` in the folder of the line (below), with no
+  sharing, judges once more under it, and holds it until its mark is
+  written. A start that finds it taken meets the **go hold**: with
+  `-Wait` it keeps or takes a place and looks again; without it, it is
+  refused. So no start passes beside one that was let through and has no
+  mark yet, whether it has a place, an old turn back or none. The cost:
+  with two places free, the second start waits one look, or is refused
+  without `-Wait`, while the first sets up. An override takes no lock.
+  Rows that can't be read under the lock judge nothing: that is the rows
+  hold, so the start waits with `-Wait` and is refused without it, and no
+  start goes on, by any path or override, from a look whose rows were not
+  read.
+- **Known limit.** What is left: the instant in which a run's end rewrites
+  its mark, which a look reads as empty and so as not heavy; a builder
+  started without this script; and a start with `-OverrideReason`, which
+  takes no lock, so another start can pass beside it before its mark: the
+  override is the owner's word for one more builder.
 
-**`-OverrideReason <text>`** lets both holds pass. With a non-empty
+### The heavy line
+
+Heavy starts go in the order they asked (tools #550). A start made with
+`-Heavy -Wait -Apply` that meets the memory hold, the heavy hold, the line
+hold or the go hold does not end: it takes a place in the line and looks again every 60
+seconds, and goes on into the start when no hold stands.
+
+- **The place.** One small file for each start that waits, in the folder
+  `heavy-line` beside the owner's list of projects
+  (`<user profile>\.claude\heavy-line\`), named for the name and the main
+  checkout. It holds the project, the name, when it first asked, the
+  process id and start time of the run, and the time of its last look,
+  in UTC (`yyyy-MM-ddTHH:mm:ss.fffZ`), as UTF-8 with no byte-order mark. It
+  is written to a file of its own and then moved over the place, so a
+  reader never meets half of one.
+- **The order** is the time it first asked, then project, then name. A
+  start's turn has come when fewer places stand before it than heavy places
+  are free: with two places free, the first two go. A start with no place
+  has every place before it, so a heavy `-Apply` without `-Wait` is refused
+  with the line hold while anybody waits and as many wait as places are
+  free, also when a place is free; with every place full the line hold
+  stands beside the heavy hold. The refusal names who is first and how
+  many wait.
+- **A place counts while its process runs** (id and start time match). A
+  turn outlives its process for 30 minutes: when the same project and name
+  asks again with `-Wait` within 30 minutes of the last look, it gets its old
+  time back; later it starts at the end. A dead place older than that is
+  removed by the next heavy run with `-Apply`. A stop (Ctrl-C) leaves a dead
+  place, as a killed run does.
+- **One run per project and name.** A second heavy run of the same project
+  and name, with or without `-Wait`, is refused while one waits, and nothing
+  is made. A run without `-Heavy` does not read the line, so it is not
+  refused; when the waiting run's turn comes and a builder of its name runs
+  in the worktree by then (a row there, or a dispatch of it still running),
+  the waiting run is refused and starts no second one.
+- **Read again after the wait.** Before anything is made, the owner's list,
+  the settings file the session gets, the ticket (body, author, editor), the
+  rows, the memory and whether the worktree is there are judged afresh. A ticket that would be refused now is
+  refused. A look whose read of the rows fails keeps the place and waits
+  on, with one line, up to the longest wait; a memory read that fails is a
+  memory hold and keeps the place too.
+- **Its place and the go lock go** right after the heavy mark is written,
+  so there is no moment in which neither shows, and at a refusal, an error
+  and the longest wait, 8 hours, which refuses.
+- **What it prints while it waits:** one line when it takes its place, one
+  when its number in the line changes, one when it goes on. A place that
+  can't be read, or is half written, holds nobody, stops no start and gets
+  one line. The dry run writes nothing; with `-Heavy` it prints who waits,
+  in order, with name, project and since when.
+- **`-OverrideReason`** passes the line as it passes the holds, prints that
+  it did, and a run with it does not wait.
+- **A start without `-Heavy`** never reads the folder.
+- **Known limits.** A waiting run lives in the chat that started it: a chat
+  that the app closes, or that a tool clears, loses its waiting run and nobody
+  is told; the place keeps its turn for 30 minutes for a fresh ask. A place
+  can stand free for up to a minute, the time between two looks.
+
+**`-OverrideReason <text>`** lets the holds pass. With a non-empty
 reason the script prints the figures it read, the word `override` and
 the reason, and goes on. An empty reason is refused. It changes nothing
 else: every other refusal stands, and it is passed only on the owner's
@@ -984,6 +1058,13 @@ beside the copy, never the owner's file; the heavy places are tested
 there: no key is one place, two places let a second heavy start through
 and hold a third, three places hold a fourth, an idle heavy builder takes
 no place, and 0, 4, a text, a fraction, `true` and `null` are refused.
+The heavy line's folder is beside that copy too, and the copy's look and
+longest wait are cut short. Its tests run `-Apply` with fakes for `claude`
+and `gh`, start some runs in the background, and show the order of two
+that wait, two that go with two places free, a dead place, the old turn
+within 30 minutes and not after it, the memory hold that keeps a place, a
+ticket edited during the wait, the override, the dry run, a broken place,
+and that a start without `-Heavy` runs as before and leaves the folder alone.
 
 `tests/test_closeout.py` builds throwaway repositories and runs
 `closeout.py` against them on every platform: each refusal, a removal,
