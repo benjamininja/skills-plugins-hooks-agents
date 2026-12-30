@@ -1,9 +1,9 @@
 # Lanes: more than one builder manager in a project
 
 Read this only where the project's rules file has a **lane table**, or
-when a planner thinks a second manager would help. A project with no
-lane table has one builder manager, and nothing below applies to it.
-The decision is ADR-0023 of the central repository.
+when a planner thinks a second manager would help. Nothing below applies
+to any other project.
+The decision: ADR-0023 of the central repository.
 
 ## The resting state
 
@@ -38,8 +38,7 @@ to its row here, in the planner's next text PR.
 
 ## When a manager helps
 
-Look at what holds the work first. Only the first row calls for a
-manager.
+Only the first row calls for a manager.
 
 | What holds the work | What fixes it | A new manager? |
 |---|---|---|
@@ -90,8 +89,11 @@ On the owner's yes, in this order:
 ## The rules while a lane is open
 
 **The lane table** stands in the project's rules file. Its columns:
-lane, session name, folders, state branch and file, builder prefix if the
-project uses one, label. The general manager holds every label with no manager of its own.
+lane, session name, folders, state branch and file, builder prefix, label.
+**A builder's name** (tools #657) is `<project>-<lane letter><ticket>-<subject>`,
+such as `dff-a1107-team-page`: one list shows whose each builder is.
+The prefix is all that stands before the ticket's number. A fresh builder in
+an old worktree keeps the old name. The general manager holds every label with no manager of its own.
 A lane's manager has the same role file as the general one. Its start
 line adds "for the lane `<name>` only" and names its own state branch.
 
@@ -141,8 +143,7 @@ starts with its lane, for example "App manager:".
 
 ## Merging while two or more managers run
 
-That is while a second manager is at work. One that runs per wave counts
-only during its wave. **One merge at a time:** a manager tells the others
+One that runs per wave counts only during its wave. **One merge at a time:** a manager tells the others
 in one line before its merge and after it, and reads the main branch's
 newest commit again right before it.
 
@@ -162,8 +163,8 @@ since the commit its re-proof ran against:
   at that head;
 - if none is, the Green holds.
 
-This leaves the merged tree untested when no file meets, so such a
-project keeps an open ticket for CI.
+The merged tree is then untested, so such a project keeps an open ticket
+for CI.
 
 ## Folding a lane back
 
@@ -176,8 +177,7 @@ build lane is asked about when its parent ticket closes.
 lane's manager runs per wave, only the session ends: the row, the label
 and the state branch stay, and the next wave needs no new opening.
 
-On the owner's yes to end the lane, so that no label, branch,
-worktree or session is left that nobody holds:
+On the owner's yes to end the lane:
 
 1. The manager pushes its state a last time. It has no builder alive or
    parked, no open PR and no open queue entry.

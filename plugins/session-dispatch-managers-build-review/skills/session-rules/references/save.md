@@ -89,15 +89,16 @@ these sections in this order:
 - **Peers:** names, and the app's own id of each session (`local_...`),
   which a clear keeps. A manager's file always holds its planner's.
 - **Reads and checks due:** each with its date or trigger.
-- **Decided since the last merged state PR:** one line per decision,
-  linked to its ticket comment. It is emptied when the state PR merges.
+- **Decided since the last merged state PR:** only a decision in force that
+  a fresh session must know before it opens the ticket, one line each,
+  linked to its comment. Any other decision, a go and a merge stand on
+  GitHub alone and leave at the next save (tools #646).
 
 Below it stands one **Reference** block for what changes slowly: maps,
 milestones and standing facts of the project. Nothing is stacked, and
 no dated block is kept: history is git's. The state PR's diff shows
-what moved and what was decided, and that diff is what the owner reads
-before the merge. A state file holds no rule and no item without a
-GitHub record: it points to the record and does not stand in for it.
+what moved, and the owner reads it before the merge. A state file holds
+no rule and no item without a GitHub record: it points to the record.
 
 ## The start line is a committed constant
 
@@ -130,20 +131,19 @@ The branch, its name and how a new session reads it are in `SKILL.md`.
 
 ## Budgets and the self-heal
 
-A state file's Current block has 300 lines / 18,000 bytes, its Decided
-section included (tools #390). The budgets of the rules files stand in
+A state file's Current block is trimmed to about 10,000 bytes at each save
+(tools #646); one above that says in Saved why. Its ceiling is 300 lines /
+18,000 bytes (tools #390). The budgets of the rules files stand in
 `references/code-review.md`, "The size of rule text". Bytes are those of
 the committed file (`git show <ref>:<path>`), not of a Windows working
 copy, whose line endings can add one byte a line.
 
 - At the state-back before every clear the session trims its Current
-  block: a done item leaves once its GitHub record exists, linked by
-  one line under Decided or not at all.
+  block: a done item leaves once its GitHub record exists.
 - Saved records the block's lines and bytes, and the total bytes of the
   read list, with the state file counted by its Current block.
 - When a number is over its budget, or more than about 5% above the
   last trimmed value, the session trims before it takes new work. A
-  block over budget because of Decided asks for its state PR's merge. A
   file that is not its own goes on the weekly sweep's report.
 - **A role's context at its first reply has a ceiling of 90,000 tokens.**
   The weekly sweep reads it from the transcripts, with the size after the

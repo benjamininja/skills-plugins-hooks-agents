@@ -8,7 +8,7 @@
   earlier text is kept as history
 - Date: 2026-11-09
 - Scope: `plugins/session-dispatch-managers-build-review/` (`session-rules`
-  `references/code-review.md`, the close out in `dispatch.md`, the
+  `references/code-review.md`, the close out in `closeout.md`, the
   `pr-code-reviewer` agent template, the `PROJECT-RULES.md` template);
   each repo's ruleset skill (`tools-code-review` here)
 - Ticket: tools #113

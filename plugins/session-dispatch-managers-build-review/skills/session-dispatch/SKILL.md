@@ -12,10 +12,13 @@ manager's planner (`session-rules`, `references/reset.md`). The rules
 every role keeps are in the `session-rules` skill of this plugin; load
 it first.
 
-Everything here changes something outside the conversation: a session is
-started, a PR is merged, a branch or a worktree is deleted. So each step
-is taken for a named ticket, in the order written, and never on the
-session's own guess that it would help.
+Everything here changes something outside the conversation. So each step is
+taken for a named ticket, in the order written, and never on the session's
+own guess that it would help.
+
+Every call names absolute paths, and git runs as `git -C <path>`. Never `cd`
+into a worktree: it moves the whole session there, and cuts a running
+subagent off from its shell.
 
 ## Before a dispatch
 
@@ -45,7 +48,7 @@ All of these hold, or there is no dispatch:
   asked again.
   A fresh builder in place of one that ended at its save at 300K, or when
   the owner ended the day, needs no new word: the go on its ticket holds,
-  unless the ticket has been held since (`references/dispatch.md`,
+  unless the ticket has been held since (`references/follow-up.md`,
   "Follow up").
   **One exception.** A project rules file may name tiers, never above
   low, whose tickets are dispatched without that word. It holds only
@@ -81,8 +84,8 @@ All of these hold, or there is no dispatch:
   dry run prints the available memory, the floor, the project's live
   builders and whether an apply run would hold. A held dispatch is not
   tried again unchanged. A heavy start made with `-Wait`, which waits in
-  the heavy line, is not a held dispatch and does not go to the owner
-  (`references/dispatch.md`, "A heavy start waits in the line"). At a hold the manager tells the owner the
+  the heavy line, is not a held dispatch and does not go to the owner.
+  At a hold the manager tells the owner the
   figure, the floor and how many role sessions stand, since each
   standing session holds about 0.3 GB before any builder runs; closing
   or archiving one is the owner's. The override, `-OverrideReason
@@ -93,7 +96,9 @@ All of these hold, or there is no dispatch:
 
 ## Dispatch
 
-Read `references/dispatch.md` before the first dispatch of a session.
+Read `references/dispatch.md` before the first dispatch of a session, and
+`references/follow-up.md` before the first follow-up, and when GitHub refuses
+a builder or its commit changes a workflow file.
 
 1. Dry run, always first:
    `scripts/dispatch.ps1 -Name <name> -Tier <tier> -Ticket <n> -PromptFile <file>`
@@ -106,9 +111,8 @@ Read `references/dispatch.md` before the first dispatch of a session.
    `origin/main`, fetched at `-Apply`.
    **When a brief names a profile** (a `Profile:` line), add
    `-Profile <name>`, and check that the printed rules are what the
-   ticket needs. A brief with no `Profile:` line gets no profile. A
-   profile the script does not know is refused: ask the owner to add it,
-   never widen the shared settings file instead. A session never writes
+   ticket needs. A profile the script does not know is refused: ask the
+   owner to add it, never widen the shared settings file. A session never writes
    the profiles file or a base settings file.
 2. Only if the dry run shows what the ticket asked for: the same command
    with `-Apply`. A heavy start adds `-Wait` and runs in the background
@@ -118,8 +122,8 @@ Read `references/dispatch.md` before the first dispatch of a session.
    same ticket. An idle builder may be waiting for its security review's
    report: its last lines are read before a follow-up.
 
-A refusal by the script is not worked around. It is fixed at its cause
-or parked.
+A refusal by the script is fixed at its cause or parked, never worked
+around.
 
 **The main checkout's packages change only while no builder is
 running.** A light environment reads the main checkout's packages, so
@@ -156,7 +160,8 @@ the code review and keeps the owner's word ("Merging on Green" in `references/me
 
 Only for a builder this session dispatched, only when it has stopped,
 or for the worktree of a planner's or a manager's own PR this session
-merged on the owner's word, and in the order of `references/dispatch.md`.
+merged on the owner's word, and in the order of `references/closeout.md`,
+which is read before the first one.
 Right after the merge, as
 one step with no separate word from the owner, the manager runs
 `scripts/closeout.py` for that builder or worktree: a dry run, then the same line
