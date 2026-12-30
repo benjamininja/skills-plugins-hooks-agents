@@ -1060,62 +1060,9 @@ function Format-Builders([int]$Count) {
 # heavy line judges all of it again at each look.
 $brokenSaid = @{}
 $judge = {
-$first = Get-FirstRows $(if ($isListed) { $claude } else { '' })
-$memory = Read-Memory
-$roots = @(@($listed | Where-Object { $_ } | ForEach-Object { Get-Folder "$_" }) + $main | Select-Object -Unique)
-$liveRows = @($first.All | Where-Object { $_.state -ne 'stopped' -and $_.cwd })
-$mine = @($liveRows | Where-Object { Get-WorktreeTop ([string]$_.cwd) $main })
-
-# Every worktree of every project read: those with a live row, and those a
-# dispatch is still setting up (a mark whose writer runs).
-$tops = @{}
-foreach ($root in $roots) {
-    $dir = (Get-Folder $root) + '\.claude\worktrees'
-    if (Test-Path -LiteralPath $dir -PathType Container) {
-        foreach ($d in @(Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue)) {
-            $tops[$d.FullName.ToLowerInvariant()] = [pscustomobject]@{ Top = $d.FullName; Root = $root; Rows = @() }
-        }
-    }
-}
-foreach ($row in $liveRows) {
-    foreach ($root in $roots) {
-        $top = Get-WorktreeTop ([string]$row.cwd) $root
-        if (-not $top) { continue }
-        $key = $top.ToLowerInvariant()
-        if (-not $tops.ContainsKey($key)) { $tops[$key] = [pscustomobject]@{ Top = $top; Root = $root; Rows = @() } }
-        $tops[$key].Rows += $row
-        break
-    }
-}
-$heavyLive = @()
-$heavyIdle = @()
-$markUnread = 0
-$starting = 0
-foreach ($entry in $tops.Values) {
-    $admin = Get-AdminDir $entry.Top
-    $mark = if ($admin) { Read-Mark $admin } else { $null }
-    if ($entry.Rows.Count -gt 0 -and -not $admin) { $markUnread++ }
-    $running = $mark -and $mark.InFlight
-    if ($running -and $entry.Rows.Count -eq 0 -and (Get-Folder $entry.Root) -ieq $main) { $starting++ }
-    if ($mark -and $mark.Heavy -and ($entry.Rows.Count -gt 0 -or $running)) {
-        $who = if ($entry.Rows.Count -gt 0) { [string]$entry.Rows[0].name } else { $mark.Name }
-        # A builder holds the slot only while it is at work: a worktree whose
-        # rows are all idle does not, whatever their state says. A row with no
-        # status or an unknown one, and a dispatch still in its setup, hold.
-        $atWork = $running -or @($entry.Rows | Where-Object { "$($_.status)" -ine 'idle' }).Count -gt 0
-        if ($atWork) {
-            $heavyLive += [pscustomobject]@{ Name = $who; Top = $entry.Top }
-        } else {
-            $heavyIdle += [pscustomobject]@{ Name = $who; Top = $entry.Top }
-        }
-    }
-}
-$heavyLive = @($heavyLive | Sort-Object Name)
-$liveCount = $mine.Count + $starting
-$worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
-
-# The heavy line, read only with -Heavy: the live places in order, and those
-# before this run's own place (all of them, while it has none).
+# Read in the order a start hands over (tools #550, M1): its place in the line,
+# then its mark, then its row. A start that moves on between two reads is then
+# seen in one of them, never in none; one seen twice costs one more look.
 $lineLive = @()
 $lineAhead = @()
 if ($Heavy) {
@@ -1135,6 +1082,73 @@ if ($Heavy) {
         $lineAhead = @($lineLive)
     }
 }
+
+# Every worktree of every project read, and its mark, before the rows.
+$roots = @(@($listed | Where-Object { $_ } | ForEach-Object { Get-Folder "$_" }) + $main | Select-Object -Unique)
+$tops = @{}
+foreach ($root in $roots) {
+    $dir = (Get-Folder $root) + '\.claude\worktrees'
+    if (Test-Path -LiteralPath $dir -PathType Container) {
+        foreach ($d in @(Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue)) {
+            $tops[$d.FullName.ToLowerInvariant()] = [pscustomobject]@{ Top = $d.FullName; Root = $root; Rows = @() }
+        }
+    }
+}
+$marksRead = @{}
+foreach ($key in @($tops.Keys)) {
+    $admin = Get-AdminDir $tops[$key].Top
+    $marksRead[$key] = [pscustomobject]@{ Admin = $admin; Mark = $(if ($admin) { Read-Mark $admin } else { $null }) }
+}
+
+$first = Get-FirstRows $(if ($isListed) { $claude } else { '' })
+$memory = Read-Memory
+$liveRows = @($first.All | Where-Object { $_.state -ne 'stopped' -and $_.cwd })
+$mine = @($liveRows | Where-Object { Get-WorktreeTop ([string]$_.cwd) $main })
+
+# Worktrees with a live row, and those a dispatch is still setting up (a mark
+# whose writer runs).
+foreach ($row in $liveRows) {
+    foreach ($root in $roots) {
+        $top = Get-WorktreeTop ([string]$row.cwd) $root
+        if (-not $top) { continue }
+        $key = $top.ToLowerInvariant()
+        if (-not $tops.ContainsKey($key)) { $tops[$key] = [pscustomobject]@{ Top = $top; Root = $root; Rows = @() } }
+        $tops[$key].Rows += $row
+        break
+    }
+}
+$heavyLive = @()
+$heavyIdle = @()
+$markUnread = 0
+$starting = 0
+foreach ($entry in $tops.Values) {
+    $known = $marksRead[$entry.Top.ToLowerInvariant()]
+    if ($known) {
+        $admin = $known.Admin
+        $mark = $known.Mark
+    } else {
+        $admin = Get-AdminDir $entry.Top
+        $mark = if ($admin) { Read-Mark $admin } else { $null }
+    }
+    if ($entry.Rows.Count -gt 0 -and -not $admin) { $markUnread++ }
+    $running = $mark -and $mark.InFlight
+    if ($running -and $entry.Rows.Count -eq 0 -and (Get-Folder $entry.Root) -ieq $main) { $starting++ }
+    if ($mark -and $mark.Heavy -and ($entry.Rows.Count -gt 0 -or $running)) {
+        $who = if ($entry.Rows.Count -gt 0) { [string]$entry.Rows[0].name } else { $mark.Name }
+        # A builder holds the slot only while it is at work: a worktree whose
+        # rows are all idle does not, whatever their state says. A row with no
+        # status or an unknown one, and a dispatch still in its setup, hold.
+        $atWork = $running -or @($entry.Rows | Where-Object { "$($_.status)" -ine 'idle' }).Count -gt 0
+        if ($atWork) {
+            $heavyLive += [pscustomobject]@{ Name = $who; Top = $entry.Top }
+        } else {
+            $heavyIdle += [pscustomobject]@{ Name = $who; Top = $entry.Top }
+        }
+    }
+}
+$heavyLive = @($heavyLive | Sort-Object Name)
+$liveCount = $mine.Count + $starting
+$worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
 
 $holds = @()
 $floor = $null

@@ -2942,11 +2942,86 @@ def test_the_place_is_gone_after_an_error_while_it_waits(line):
     run = Run(line, "fix-42", wait_line())
     wait_for(lambda: own_place(line).exists(), what="the place")
 
-    (line.scripts / "rows.json").write_text("", encoding="utf-8")
+    # a figure no whole number holds: the hold's text then fails, an error no Refuse catches
+    set_memory(line.main, availableMB=-1e30)
     done = run.finish()
-    refused(done, "nothing was started")
+    assert done.returncode != 0, (done.stdout, done.stderr)
+    assert "dispatch refused" not in done.stderr
     assert started_names(line) == []
     assert not own_place(line).exists()
+
+
+def test_a_look_whose_rows_cannot_be_read_keeps_the_place_and_the_next_look_goes_on(line):
+    heavy_busy(line, "pbi-1")
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+
+    (line.scripts / "rows.json").write_text("", encoding="utf-8")
+    time.sleep(3.5)
+    assert run.running() and own_place(line).exists() and started_names(line) == []
+
+    write_rows_whole(line, [])
+    done = run.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert started_names(line) == ["fix-42"]
+
+
+# The reader of the rows, for one test: after it has read them, a start that is still
+# in flight finds its row and closes its mark, as a real one does in those seconds.
+HANDOVER_STUB_ROWS = (
+    "param([string]$Claude)\n"
+    "$text = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'rows.json') -Raw\n"
+    "$trigger = Join-Path $PSScriptRoot 'handover.txt'\n"
+    "if (Test-Path -LiteralPath $trigger) {\n"
+    "    $mark = (Get-Content -LiteralPath $trigger -Raw).Trim()\n"
+    "    Set-Content -LiteralPath $mark -Value @('heavy=yes', 'name=pbi-1') -Encoding ascii\n"
+    "    Remove-Item -LiteralPath $trigger\n"
+    "}\n"
+    "$text\n"
+)
+
+
+def test_a_start_handing_over_from_its_mark_to_its_row_is_seen_in_one_of_them(line, running_process):
+    # pbi-1 is a heavy start in flight: its mark names a running process and its row is not
+    # there yet. While this run reads the rows, pbi-1 gets its row and closes its mark. Read
+    # as the hand-over goes (line, marks, rows), the mark is read in flight: one is seen.
+    pid, started = running_process
+    make_builder(line.main, "pbi-1")
+    mark = line.main / ".git" / "worktrees" / "pbi-1" / "dispatch-mark"
+    write_mark(mark.parent, True, "pbi-1", pid, started)
+    write_rows_whole(line, [])
+    (line.scripts / "read-rows.ps1").write_text(HANDOVER_STUB_ROWS, encoding="utf-8")
+    (line.scripts / "handover.txt").write_text(str(mark), encoding="utf-8")
+    out = tdispatch(line, "-Tier", "medium", "-Heavy").stdout
+
+    assert not (line.scripts / "handover.txt").exists()
+    assert "would HOLD: heavy hold: the builder pbi-1 (" in hold_line(out), out
+
+
+def test_the_judge_reads_the_line_then_the_marks_then_the_rows():
+    body = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[1]
+    judge = body[body.index("$judge = {"):body.index(". $judge\n")]
+
+    assert judge.index("Read-Line") < judge.index("Read-Mark") < judge.index("$first = Get-FirstRows")
+
+
+def test_a_good_start_removes_a_dead_place_of_its_own_name(line):
+    old = write_place(line, "fix-42", utc_ago(20), utc_ago(5))
+    done = tdispatch(line, *wait_line())
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert started_names(line) == ["fix-42"]
+    assert not old.exists()
+
+
+def test_with_every_place_full_a_start_without_wait_is_told_who_waits(line, running_process):
+    pid, started = running_process
+    heavy_busy(line, "pbi-1")
+    write_place(line, "other-1", utc_ago(3), utc_ago(0), pid=pid, started=started, project=OTHER_PROJECT)
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    refused(done, "heavy hold", "line hold", "1 waits", "other-1", "-Wait takes a place")
+    assert started_names(line) == []
 
 
 def test_a_broken_place_holds_nobody_and_is_named_in_one_line(line):
