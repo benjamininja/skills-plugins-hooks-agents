@@ -21,17 +21,17 @@ Last state-back: 2026-12-30, 16:30 UTC.
 The general manager is at work since its reset of 16:15 UTC. **The docs manager is prepared for the night** at `6bd37f9`: no reset before the morning of 2026-12-31, and then only if it has work.
 `origin/main` and the main checkout stand at `7b45728` (PR #653), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. One read-only subagent of this chat runs (item 10).
 Not checked since the last full save: items 8, 9, 11 and 12, and Reference.
-Size of this block: 66 lines / 8630 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 66 lines / 8675 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
 **Between two items:** `waits:planner`, and the open pull requests against each manager's In flight (until #651 is live).
 
-1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 has its fix for N1 at `24d6a13` with green checks, and a fresh reviewer of the general manager reads it. Then Ben's merge word in that manager's chat.
+1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 is back with its builder for N4 (pull/650 issuecomment-8227391152), the third gap in the same check; the manager points at one gate for all of them. Then a fresh reviewer, then Ben's merge word in that manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
 2. **The self-resets: "Chat knows itself"** (#619, its body). #643 is checked live and closed (issues/643 issuecomment-8225270842), and #631 is closed, replaced by #644.
-   - **#644** (high): PR #654 is with its builder. The last open point, M8, is ruled (issuecomment-8227281351): a session with `CLAUDE_CODE_CHILD_SESSION` set has no chat id. Then a fresh reviewer re-checks M1, M2 and M8, then Ben's merge word. The paragraph in his root `CLAUDE.md` is live (dotclaude#39).
+   - **#644** (high): PR #654: M1, M2 and M8 are accepted (issuecomment-8227281351). M9 is ruled a known limit, and a fresh builder does M10 to M12 and M14 (issuecomment-8227468043). Then a reviewer, then Ben's merge word. The paragraph in his root `CLAUDE.md` is live (dotclaude#39).
    - **At the pull of #644:** the three planners' records have their `chat` field (read 2026-12-30, 16:24 UTC). Then two clears in a row of any planner, one of them typed by hand, are the proof, of #627 too. After it, a text PR: `references/reset.md` still says that the pane sends about a minute later and that a `/clear` by hand brings no start line (pull/654 issuecomment-8226949850).
    - The planners' own clear stays paused in all three projects until those two went well.
 3. **#651** (high), the pane wakes a closed manager whose builder was not heard, and the Sessions cards say "saved": Ben's two choices of 2026-12-30 (issues/637 issuecomment-8225668190; #637 is closed). Blocked by #644. When that is merged: read the body against what #644 built, move the card to Ready and have the general manager ask for the go. After its live proof: the rule text. **Until then this planner compares the open pull requests with each manager's In flight between two items.**
