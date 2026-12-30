@@ -32,14 +32,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 14:18 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
-**Prepared, at about 312K tokens.** Compacts since the last clear: 0.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
+2026-12-30, 14:38 UTC, by session 2214f425-3d3a-4859-8a50-198e9eb0108d, the lane's twenty-sixth start, after a clear by Ben.
+**At work, not prepared:** a push of the Next list between two saves. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-30; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stood at `0e89f2a` (PR #641) at 14:13 UTC; the general manager had pulled both checkouts. PR #645 (#632) is open, the general lane's.
+PR #645 (#632), the general lane's, merged at 14:36 UTC as `d2f2495`. Whether the checkouts are pulled was not checked.
 The plan's weekly usage stood at 34% on 2026-12-30, 14:17 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 No subagent, background run or builder of this lane is left.
-This block: 171 lines, 13573 bytes.
+This block: 170 lines, 13334 bytes.
 
 ### Next
 
@@ -53,11 +53,10 @@ This block: 171 lines, 13573 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-30, 14:09 UTC: no mark, 27 open tickets.
-   - **The full read of 2026-12-30 is done,** on Ben's ask: 27 open tickets, 18 with an outdated line, each with a proposed change
-     (issues/401 issuecomment-8223745372, `waits:planner` is on #401). Moved to In Progress: #628, #642 and #401; #637's link to #627 is off.
-     Next: read the planner's answer there. It may ask this manager to carry changes out; without that ask no body is rewritten and nothing closed.
-     #625 is this lane's: a top line and a shorter title are proposed for it too.
+     2026-12-30, 14:38 UTC: no mark.
+   - **The full read of 2026-12-30 is done and carried out,** at the planner's answer (issues/401 issuecomment-8224187418): 13 bodies,
+     three titles, `held` on #191 and #430, #426 closed, the cards. The report is issues/401 issuecomment-8224293959.
+     Left: #627's text, only when Ben has answered there and the planner asks for it.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone. It cost about 590,000 tokens for three milestones, and 246,423 for the 27 tickets of 2026-12-30.
 
@@ -69,7 +68,7 @@ This block: 171 lines, 13573 bytes.
   and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: nothing.
 - On the general manager: nothing.
-- On the planner: the answer to the comment on #401 (Next, 3). Its question about #603 is answered: the hold is off (issues/603 issuecomment-8222557596).
+- On the planner: nothing. Ben's answer on #627's live proof is asked in the planner's chat.
 
 ### In flight
 
