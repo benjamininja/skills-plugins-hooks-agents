@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 11:54 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
+2026-12-30, 13:15 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
@@ -43,10 +43,12 @@ No subagent, background run or builder is left.
 
 ### Next
 
-1. **#625, Ben's trial of `ponytail` in his Claude account.** The file is on `main` (PR #626). When Ben posts his comment or presses Done:
-   record his three facts on #625 (claude.ai, Cowork, was the sync switch on by itself), have the entry removed, write down what a
-   Claude Code session here then lists, and tell the planner. The ticket closes only when a later change of `skills/ponytail` on `main`
-   has reached the account (issues/625, the docs manager's newest comment). The planner then decides with Ben on the other three uploads.
+1. **#625: Ben's trial of `ponytail` is done** (issues/625 issuecomment-8221630365): the new one is in his account, the old upload is gone,
+   he turned the sync switch on himself, and he does not use Cowork. The queue entry is out.
+   - **With the planner** (`waits:planner`): his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`, prepared in issues/625
+     issuecomment-8221708601. The planner asks him once for all three; no button here. On his yes: a ticket with a tier, one pull request
+     with five entries, then his hand step from that comment.
+   - **Still open:** a later change of `skills/ponytail` on `main` has to reach the account. Proposed to the planner: any followed skill counts.
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
 3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
@@ -65,9 +67,8 @@ No subagent, background run or builder is left.
   account is looked at after the trial of #625.
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
-- On Ben: the Action "Try ponytail from this catalog in Ben's Claude account", `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7 (moved by the mod, read in the file).
-- On the planner: nothing. The README's ponytail lines are corrected (PR #629), and PR #626's two findings are ruled (issues/625
-  issuecomment-8189985485).
+- On Ben: nothing.
+- On the planner: the ruling and the question to Ben on #625 (Next, 1); lane and milestone of #628.
 
 ### In flight
 
