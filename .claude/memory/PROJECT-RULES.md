@@ -113,13 +113,13 @@ reads, in order: the owner's preferences, as `CLAUDE.md` names them;
 state branch; and each owner's queue file this file names. It runs
 `git fetch origin` first and reads the state file with
 `git show origin/state/tools-central-planner:.claude/memory/PLANNER.md`,
-never from a worktree's copy. Then it does what its start line says, in that
-order, and after the overview it goes straight on (#427). For the overview it
-runs `gh issue list --state open --limit 200` and `gh pr list` here; in the
-morning's first one (`references/day.md`) a line names what
+never from a worktree's copy. Then it does what its start line says, in that order,
+and goes straight on after the overview (#427), unless `references/day.md` (a recovery)
+or `references/reset.md` stops it. The overview comes from the managers' state files,
+`gh issue list --state open --limit 200 --json number,title,milestone,labels` and
+`gh pr list`; in the morning's first one a line names what
 `tools/drift_check.py --only P11` finds: a copy of a skill beside the links (#620).
-What carries the label `waits:planner` comes before the Next list. The
-Reference part, an ADR or a brief is read at its step.
+`waits:planner` comes before the Next list; the Reference part, an ADR or a brief at its step.
 
 **Before a step** the planner reads the file of `session-rules` for it, if it
 has not read it since its last clear or compact:
