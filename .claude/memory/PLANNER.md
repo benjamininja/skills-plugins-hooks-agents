@@ -10,25 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 14:55 UTC.
+Last state-back: 2026-12-30, 14:54 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 14:55 UTC, by session c653d3e9-b613-47cc-a596-49bfdb841d46 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:31 UTC by Ben. **At work, not prepared.** Compacts since the last clear: 0. The planners' own clear is paused, so Ben types both lines.
-The general manager was reset at 14:32 UTC and is at work; the docs manager carries out the answer on #401.
-`origin/main` stands at `d2f2495` (PR #645). Nothing of this chat runs in the background.
-Not checked since the last full save: items 9 to 14, and Reference.
+2026-12-30, 14:54 UTC, by session c653d3e9-b613-47cc-a596-49bfdb841d46 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:31 UTC by Ben.
+**Prepared, at about 310K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
+Both managers are at work, and neither says prepared: no reset is due at this save. The general manager was reset at 14:32 UTC.
+`origin/main` stands at `d2f2495` (PR #645). Nothing of this chat runs, and no question to Ben is open here.
+Not checked since the last full save: items 8 and 10 to 14, and Reference.
+Size of this block: 69 lines / 8036 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
-1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: its builder `t550-heavy-line` is at work since 14:30 UTC, plan at issues/550 issuecomment-8224240159. Ben's merge word is asked in the general manager's chat.
-   - **#648,** a browser test run takes the place, not the builder for its whole time: planned, read by both other planners (Python-PowerBI-DynastyFantasyFootball#1178, Dugout-Standard-App#439), their points worked in, blocked by #550. **Ben's go is asked here by button.** New fact in it: 17 of 18 heavy builders were heavy for browser tests alone, so the line of #550 will mostly order test runs. After the go and the merge of #550: read the body again against what #550 built, then Ready.
-2. **The rule text,** PR #647 at `db49d60` (0.9.55): the document review's advisories are taken in. Left: Ben's merge word in the general manager's chat; he sees the wording there and here (#642), and that the rule on crossed merges is this planner's own choice. After the merge: remove the worktree and branch `docs/saved-chats-sleep` by the closeout, and look at #630, #427, #401 and #619 for what is left.
-   - **#427:** this planner posts the look at the morning of 2026-12-30 there (three questions in the body).
-3. **#401 is answered** (issuecomment-8224187418), and the docs manager carries it out: one comment there when it is done. **Open: #627,** whether its live proof moves to #644 so that it closes. Asked of Ben here by button; the answer goes on #627, and the docs manager does the rest.
-4. **#646,** the start packets, from the personal assistant's review. Its reply was sent. In the next reset line of each manager: trim Decided as point 2 there says.
+1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: builder `t550-heavy-line` at work since 14:30 UTC, plan at issues/550 issuecomment-8224240159, nothing pushed yet. Ben's merge word is asked in the general manager's chat.
+   - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
+   - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
+2. **The rule text,** PR #647 at `db49d60` (0.9.55): CI green, the review's advisories taken in (pull/647 issuecomment-8224551329). Left: Ben's merge word in the general manager's chat. He sees the wording first (#642), and that the rule on crossed merges is this planner's own choice. After the merge: look at #630, #427, #401 and #619 for what is left; #642 and #628 close with it.
+   - **#427:** this planner posts the look at the morning of 2026-12-30 there (the three questions in its body).
+3. **#401 is carried out** (issuecomment-8224293959). **#627 is closed** on Ben's word (issuecomment-8224715783): its live proof stands in #644. Left here: the measure, with the count of 2027-01-04.
+4. **#646,** the start packets, from the personal assistant's review. The general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
 5. **The self-resets: "Chat knows itself"** (issues/619 issuecomment-8223059492).
    - **#643:** built, PR #649 is open; the general manager reviews and merges it.
    - **The live check, this planner's,** after its pull: the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
@@ -37,7 +40,7 @@ Not checked since the last full save: items 9 to 14, and Reference.
 6. **#632** is merged (PR #645, `d2f2495`). It stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 7. **Who is awake, a small ticket,** designed with **#637** in one talk with Ben. New for it: the app closes idle chats when memory is short, 223 times in five days (issues/637 issuecomment-8224025869). Until then this planner compares the open pull requests with each manager's In flight between two items.
 8. **#630, idle compaction is off** (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary.
-9. **#603:** Football has answered (issuecomment-8223061648); Dugout Standard's answer is due there. Then the planner's own pull request in Ben's private configuration repository, with the settings files as in use, `dispatch-projects.json` too.
+9. **#603:** the tools files are saved and equal, by the personal assistant (issuecomment-8224746771). Left: this planner's pull request in Ben's private configuration repository with six files, five of Dugout Standard and one of Football, both named in step 6 of its guide. Then one line for the weekly sweep of #396: compare each saved copy. Merge on Ben's word.
 10. **#625** closes when a later change of any followed skill has reached his account.
 11. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
 12. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). Not checked: whether the advisories hold every finding of the four reports; the local memory notes stay until then. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
@@ -48,9 +51,8 @@ Not checked since the last full save: items 9 to 14, and Reference.
 
 ### Waiting
 
-- **On Ben:** nothing in the queue. Here, by button: the go for #648 and the question on #627. In the general manager's chat: his merge word for #647, later for #550, and his go for #644.
+- **On Ben:** nothing in the queue and no question here. In the general manager's chat: his merge word for #647, later for #550, and his go for #644.
 - **On the general manager:** #550, #643 (PR #649), the merge of #647.
-- **On the Dugout Standard planner:** its answer on #603.
 
 ### Peers
 
