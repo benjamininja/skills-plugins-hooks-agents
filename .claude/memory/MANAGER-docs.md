@@ -32,24 +32,22 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:31 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+2026-12-30, 13:39 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stands at `dd01d22` (PR #634); its test run was still going at 13:30 UTC. The general manager pulls both checkouts.
+`origin/main` stands at `ba66ecd` (PR #640); its test run had just started at this save. The general manager pulls both checkouts.
 The plan's weekly usage stood at 31% on 2026-12-30, 13:28 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 No subagent or background run is left; one builder waits (In flight).
 
 ### Next
 
-1. **#636, five more skills in the marketplace file** (part of #625) **is PR #640** at `ecd8c36`, with `main` at `dd01d22` in it. In order:
-   - The code review is posted: no blocking finding (pull/640 issuecomment-8222438304). Checked by this manager at that head:
-     `claude plugin validate --strict .`, `check-in-hygiene`, and the entries and Revision 6 word for word with the ticket.
-   - Left: CI at that head and `main`'s run on `dd01d22`, both green. Then the re-proof comment, and **Ben's merge word by button here**:
-     a root file and an ADR. One line to the general manager before the merge and after it.
-   - **Right after the merge:** a queue entry with "His steps" of issues/625 issuecomment-8221708601; Ben asked for it. The old uploads of
-     `microsoft-docs`, `grill-me` and `grill-with-docs` go last, each only after its new one has worked. If `/grill-me` fails in claude.ai,
-     he starts `grilling` by its own name. The result goes on #625 and closes #636.
+1. **#636, five more skills in the marketplace file** (part of #625): PR #640 is merged as `ba66ecd` on Ben's word
+   (pull/640 issuecomment-8222696439). Left:
+   - Read `main`'s run on `ba66ecd`. Red means a revert.
+   - Close out `t636-five-skills` once the general manager has reported its pull: `claude stop` first, then the closeout script.
+   - Ben's steps are with the general manager as a ready entry, 'Add the five new skills to your Claude account and try them'. When he
+     has pressed Done, the result goes on #625 and closes #636. If `/grill-me` fails in claude.ai, he starts `grilling` by its own name.
    - #625 closes when a later change of any followed skill on `main` has reached his account (issues/625 issuecomment-8221949308).
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
@@ -68,14 +66,14 @@ No subagent or background run is left; one builder waits (In flight).
   (issues/625 issuecomment-8221919820).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
-- On Ben: nothing. His cleanup of old copies is done and checked (issues/625 issuecomment-8221919820), and its entry has left the queue.
-- On the general manager: nothing.
+- On Ben: his try of the five new skills (Next, 1), by the entry that names session 60b930e1-bfbb-4810-b5da-74395d0bde85.
+- On the general manager: that entry in the queue, and one line when both checkouts are pulled.
 - On the planner: whether #603 stays held, since the switch it waited for is made (issues/603 issuecomment-8222374539).
 
 ### In flight
 
 - `t636-five-skills`, session b8cda4c8-ea9f-4e20-89a5-17654fb559d2, ticket #636, tier low, from `fe16182`; branch
-  `worktree-t636-five-skills`. PR #640 at `ecd8c36`, reviewed; it says when its CI is green.
+  `worktree-t636-five-skills`. PR #640 is merged; closeout is left.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
   `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
   origin are left for the general manager's sweep.
@@ -97,7 +95,7 @@ No subagent or background run is left; one builder waits (In flight).
   from the ticket's own text and was fixed before the merge. Closed out.
 - #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding, closed out.
 - #596, 2026-12-28: went right. PR #602 merged as `1094d4a` on Ben's word; tier held, no finding, closed out.
-- #636, 2026-12-30: at work. It has Ben's go too.
+- #636, 2026-12-30: went right. PR #640 merged as `ba66ecd` on Ben's word; tier held, one advisory finding. It had Ben's go too.
 
 ### Peers
 
@@ -199,6 +197,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #626 at `7d51daa` (pull/626 issuecomment-8189678691).
 - 2026-12-30, Ben, typed here: the three other skills are added "the same way" (issues/625 issuecomment-8221842910); by button here: "Delete the
   old upload (Recommended)" for the Discord skill and "Yes, delete all four (Recommended)" for the packed files (issuecomment-8221869153).
+- 2026-12-30, Ben by button here: "Merge (Recommended)" for PR #640 at `ecd8c36` (pull/640 issuecomment-8222696439).
 
 ## Reference
 
