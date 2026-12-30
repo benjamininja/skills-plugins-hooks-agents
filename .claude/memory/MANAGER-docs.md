@@ -32,20 +32,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:13 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
-**Prepared, at about 295K tokens.** Compacts since the last clear: 0.
+2026-12-30, 13:16 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+**At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 `origin/main` and the main checkout stand at `fe16182`, and `main`'s test run on it is green.
 The plan's weekly usage stood at 30% on 2026-12-30, 13:10 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
-No subagent or background run is left; one builder is at work (In flight).
-This block: 172 lines, 13690 bytes.
+No subagent or background run is left; one builder waits (In flight).
 
 ### Next
 
-1. **#636, five more skills in the marketplace file** (part of #625): builder `t636-five-skills` is at work (In flight). In order:
-   - It opens no pull request before PR #634 of the general lane is merged: both change `docs/adr/README.md`. The general manager was asked
-     for one line at that merge; if none came, read `gh pr view 634`. Then tell the builder: take `main` in, prove again, open the pull request.
+1. **#636, five more skills in the marketplace file** (part of #625): builder `t636-five-skills` is done at `2cb612b`, pushed, and waits
+   (issues/636 issuecomment-8222039772). In order:
+   - It opens no pull request before PR #634 of the general lane is merged: both change `docs/adr/README.md`. At 2026-12-30, 13:15 UTC, #634
+     was open, its Windows checks running at `7f6bef9`. The general manager was asked for one line at that merge; if none came, read
+     `gh pr view 634`. Then tell the builder: take `main` in, prove again, open the pull request.
    - Review, re-proof with `claude plugin validate --strict .` in its worktree, then **Ben's merge word by button here**: a root file and an ADR.
    - **Right after the merge:** a queue entry with "His steps" of issues/625 issuecomment-8221708601; Ben asked for it. The old uploads of
      `microsoft-docs`, `grill-me` and `grill-with-docs` go last, each only after its new one has worked. If `/grill-me` fails in claude.ai,
@@ -58,7 +59,7 @@ This block: 172 lines, 13690 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-30, 11:54 UTC: one mark, #628, which the planner has set since.
+     2026-12-30, 13:15 UTC: no mark.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
@@ -75,7 +76,7 @@ This block: 172 lines, 13690 bytes.
 ### In flight
 
 - `t636-five-skills`, session b8cda4c8-ea9f-4e20-89a5-17654fb559d2, ticket #636, tier low, from `fe16182`; branch
-  `worktree-t636-five-skills`. Gate: PR #634 (issues/636 issuecomment-8222003077). No pull request yet.
+  `worktree-t636-five-skills`, built and pushed at `2cb612b`. Gate: PR #634 (issues/636 issuecomment-8222003077). No pull request yet.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
   `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
   origin are left for the general manager's sweep.
