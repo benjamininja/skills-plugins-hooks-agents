@@ -32,21 +32,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:39 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+2026-12-30, 13:43 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stands at `ba66ecd` (PR #640); its test run had just started at this save. The general manager pulls both checkouts.
+`origin/main` and both checkouts stand at `6600864` (PR #639, nine seconds after PR #640); its test run was going at 13:42 UTC.
 The plan's weekly usage stood at 31% on 2026-12-30, 13:28 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
-No subagent or background run is left; one builder waits (In flight).
+No subagent, background run or builder of this lane is left.
 
 ### Next
 
 1. **#636, five more skills in the marketplace file** (part of #625): PR #640 is merged as `ba66ecd` on Ben's word
    (pull/640 issuecomment-8222696439). Left:
-   - Read `main`'s run on `ba66ecd`. Red means a revert.
-   - Close out `t636-five-skills` once the general manager has reported its pull: `claude stop` first, then the closeout script.
-   - Ben's steps are with the general manager as a ready entry, 'Add the five new skills to your Claude account and try them'. When he
+   - Read `main`'s run on `6600864`, which covers PR #639 too. Red means a revert. No merge before it is green; the crossed merges are on
+     #401 (issuecomment-8222719680).
+   - Ben's steps stand in the queue: 'Add the five new skills to your Claude account and try them'. When he
      has pressed Done, the result goes on #625 and closes #636. If `/grill-me` fails in claude.ai, he starts `grilling` by its own name.
    - #625 closes when a later change of any followed skill on `main` has reached his account (issues/625 issuecomment-8221949308).
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
@@ -67,14 +67,13 @@ No subagent or background run is left; one builder waits (In flight).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: his try of the five new skills (Next, 1), by the entry that names session 60b930e1-bfbb-4810-b5da-74395d0bde85.
-- On the general manager: that entry in the queue, and one line when both checkouts are pulled.
+- On the general manager: nothing.
 - On the planner: whether #603 stays held, since the switch it waited for is made (issues/603 issuecomment-8222374539).
 
 ### In flight
 
-- `t636-five-skills`, session b8cda4c8-ea9f-4e20-89a5-17654fb559d2, ticket #636, tier low, from `fe16182`; branch
-  `worktree-t636-five-skills`. PR #640 is merged; closeout is left.
-- Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
+- No builder.
+- Closed out: `t636-five-skills`, `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
   `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
   origin are left for the general manager's sweep.
 
