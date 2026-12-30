@@ -28,13 +28,13 @@ Size of this block: 69 lines / 8036 bytes (target about 10,000, #646; ceiling 18
 1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: builder `t550-heavy-line` at work since 14:30 UTC, plan at issues/550 issuecomment-8224240159, nothing pushed yet. Ben's merge word is asked in the general manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
-2. **The rule text,** PR #647 at `db49d60` (0.9.55): CI green, the review's advisories taken in (pull/647 issuecomment-8224551329). Left: Ben's merge word in the general manager's chat. He sees the wording first (#642), and that the rule on crossed merges is this planner's own choice. After the merge: look at #630, #427, #401 and #619 for what is left; #642 and #628 close with it.
+2. **The rule text,** PR #647 at `db49d60` (0.9.55): CI green, the review's advisories taken in (pull/647 issuecomment-8224551329). Ben's merge word is given ("Merge both", by the general manager's report); it merges when `main` is green after PR #649. After the merge: look at #630, #427, #401 and #619 for what is left; #642 and #628 close with it.
    - **#427:** this planner posts the look at the morning of 2026-12-30 there (the three questions in its body).
 3. **#401 is carried out** (issuecomment-8224293959). **#627 is closed** on Ben's word (issuecomment-8224715783): its live proof stands in #644. Left here: the measure, with the count of 2027-01-04.
 4. **#646,** the start packets, from the personal assistant's review. The general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
 5. **The self-resets: "Chat knows itself"** (issues/619 issuecomment-8223059492).
-   - **#643:** built, PR #649 is open; the general manager reviews and merges it.
-   - **The live check, this planner's,** after its pull: the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
+   - **#643:** PR #649 has Ben's word ("Merge both", by the general manager's report) and merges first. First step here: F1 to F3 of its review go into the body of #644 (pull/649 issuecomment-8224768115).
+   - **The live check, this planner's,** after its pull (the manager's line with the new heads says when; only a chat started, cleared, resumed or compacted after it counts): the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
    - **#644** (high): Ben's go is asked by the general manager after the check. Before its pull: this planner's pull request in dotclaude for the paragraph in his root `CLAUDE.md` ("A first message that is only the app's note ...").
    - The planners' own clear stays paused in all three projects until #644 is live and two clears went well.
 6. **#632** is merged (PR #645, `d2f2495`). It stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
@@ -51,7 +51,7 @@ Size of this block: 69 lines / 8036 bytes (target about 10,000, #646; ceiling 18
 
 ### Waiting
 
-- **On Ben:** nothing in the queue and no question here. In the general manager's chat: his merge word for #647, later for #550, and his go for #644.
+- **On Ben:** nothing in the queue and no question here. In the general manager's chat, later: his merge word for #550 and his go for #644.
 - **On the general manager:** #550, #643 (PR #649), the merge of #647.
 
 ### Peers
