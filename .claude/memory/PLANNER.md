@@ -10,18 +10,18 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 17:13 UTC.
+Last state-back: 2026-12-30, 17:16 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 17:13 UTC, by session 349d5dec-380f-4733-bfca-0f7b5a67e6d3 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 17:00 UTC by Ben.
+2026-12-30, 17:16 UTC, by session 349d5dec-380f-4733-bfca-0f7b5a67e6d3 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 17:00 UTC by Ben.
 **At work, not prepared.** Compacts since the last clear: 0. The planners' own clear is paused (#619): Ben types both lines.
-The general manager waits for the tests on `b514f9c`, then pulls, closes out #550 and #644, saves and says that it is prepared: at about 329,000 tokens, so its reset comes right after. The docs manager was started again by Ben at about 17:01 UTC and waits for the same pull.
-`origin/main` stands at `b514f9c` (PR #654, `owner-queue` 0.26.0); both checkouts were at `7b45728` at 17:09 UTC. Of this planner: PR #658, nothing else runs.
+The general manager has pulled and now closes out #550 and #644, saves and says that it is prepared: at about 329,000 tokens, so its reset comes right after. The docs manager was started again by Ben at about 17:01 UTC and starts #655's builder after this pull.
+`origin/main`, the main checkout and the live clone stand at `b514f9c` (PR #654, `owner-queue` 0.26.0). Of this planner: PR #658 and benjamininja/dotclaude#40, nothing runs.
 Not checked since the last full save: items 8, 9, 11 and 12, and Reference.
-Size of this block: 66 lines / 7922 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 66 lines / 8348 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
@@ -31,11 +31,11 @@ Size of this block: 66 lines / 7922 bytes (target about 10,000, #646; ceiling 18
    - **#648 is in Ready,** with Ben's go (issuecomment-8224715104). Its body was read against `297851c`; what he sees and the done condition are unchanged, so the go holds. Its builder is `tls-g648-...`. **The general manager hears it at its reset.**
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
 2. **The self-resets: "Chat knows itself"** (#619, its body).
-   - **#644** is merged (PR #654, `b514f9c`) and not yet pulled. The three planners' records have their `chat` field. After the pull, two clears in a row of any planner, one of them typed by hand, are the proof, of #627 too. Then a text PR: `references/reset.md` still says that the pane sends about a minute later and that a `/clear` by hand brings no start line (pull/654 issuecomment-8226949850).
+   - **#644** is merged and live since 17:12 UTC (PR #654, `b514f9c`). The three planners' records have their `chat` field. Now two clears in a row of any planner, one of them typed by hand, are the proof, of #627 too. Then a text PR: `references/reset.md` still says that the pane sends about a minute later and that a `/clear` by hand brings no start line (pull/654 issuecomment-8226949850).
    - What its review left (#656, closed) is part 3 of #651.
    - The planners' own clear stays paused in all three projects until those two went well.
 3. **#651** (high), the pane wakes a closed manager whose builder was not heard, and the Sessions cards say "saved" (Ben's two choices: issues/637 issuecomment-8225668190). Its body was read against `b514f9c`. **It needs Ben's go,** asked in this chat on 2026-12-30. It comes after #648, which shares the README and the version of `session-dispatch`: then the card goes to Ready. After its live proof: the rule text. **Until then this planner compares the open pull requests with each manager's In flight between two items.**
-4. **PR #658,** this planner's text for #646 and #657, `session-dispatch` 0.10.1: `dispatch.md` cut in four, the budgets, the target of 10,000 bytes for a Current block, builder names `<project>-<lane letter><ticket>-<subject>`. **It needs one document review by the general manager, then Ben's merge word.** After it: each role's Current block at its next save (#646), and the first new builder of each project in the app's list (#657). Dugout's planner has the names by message, football's by Python-PowerBI-DynastyFantasyFootball#1200.
+4. **PR #658,** this planner's text for #646, #657 and #659, `session-dispatch` 0.10.1: `dispatch.md` cut in four, the budgets, the target of 10,000 bytes for a Current block, builder names `<project>-<lane letter><ticket>-<subject>`. **It needs one document review by the general manager, then Ben's merge word.** It also holds #659, a merge word in advance (Ben, in dff-planner's chat, 17:08 UTC, read there). After its merge and pull: a line to dff-planner and dff-etl-manager that it is live; benjamininja/dotclaude#40, the same line in his preferences, on his word for that PR, then `root-memory-propagation-auditor` and the removal of its worktree and branch. After it too: each role's Current block at its next save (#646), and the first new builder of each project in the app's list (#657). Dugout's planner has the names by message, football's by Python-PowerBI-DynastyFantasyFootball#1200.
 5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 6. **Idle compaction is off,** and the check is met once (issues/405 issuecomment-8227313241): 1 chat after the line, none summarised; 2 of 7 before it. The same count goes with those of 2027-01-04.
 7. **#401:** the measure is left, with the count of 2027-01-04.
@@ -49,8 +49,8 @@ Size of this block: 66 lines / 7922 bytes (target about 10,000, #646; ceiling 18
 
 ### Waiting
 
-- **On Ben:** the go for #651, asked in this chat. Nothing in the queue.
-- **On the general manager:** the pull and the closeouts of #550 and #644, its "prepared" line, then the review of PR #658.
+- **On Ben:** the go for #651, asked in this chat. Nothing in the queue. Coming later: his word for PR #658 and for benjamininja/dotclaude#40.
+- **On the general manager:** the closeouts of #550 and #644, its "prepared" line, then the review of PR #658.
 
 ### Peers
 
