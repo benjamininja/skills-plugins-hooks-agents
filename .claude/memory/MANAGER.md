@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 12:15 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 12:25 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
 **At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
@@ -23,12 +23,16 @@ empties when the state PR merges; the last was #453, so one is due at a check-in
 
 **2026-12-30.** No builder was left to replace.
 
-1. **#627** (medium, `plugins/owner-queue/`: a restarted planner's start line got lost), this manager's first ticket. **It waits for the
-   planner** (`waits:planner`, set this morning): its card stands in Backlog, and the planner decides whether the brief takes one more line
-   on the fifth case (issues/627 issuecomment-8198163643). Then Ben's go by button here, unless it stands on the ticket. For the prompt:
-   the four comments on the ticket, all by Ben's login. It is the mod's one writer. If it changes `isHeard()` or `adopted()` in
-   `register.tsx`, it also takes the remark F1 of PR #607's review (issues/407 issuecomment-8186987953). A measurement and the version's
-   five places: the Reference part of `MANAGER-owner-queue.md` on `main`.
+1. **#627** (**high** since 2026-12-30, `plugins/owner-queue/`: the restart list, and the role that comes back late), this manager's first
+   ticket. New body, with the planner's answers in issues/627 issuecomment-8220714105. **It waits for the planner** (`waits:planner`):
+   a second critic's findings go into the body first, then the card goes from Backlog to Ready. No dispatch and no question to Ben before
+   that; then his go by button here. It is the mod's one writer. If it changes `isHeard()` or `adopted()`, it also takes the remark F1 of
+   PR #607's review (issues/407 issuecomment-8186987953). A measurement and the version's five places: the Reference part of
+   `MANAGER-owner-queue.md` on `main`. High tier: two review passes.
+   **For the builder's prompt, never on GitHub:** the app's log is `main.log` in `AppData\Local\Claude\logs` of Ben's user folder (local
+   time, UTC minus 6), the chats' records are in `.claude\projects` there, and the pane's files in the live clone's
+   `plugins\owner-queue\` (`restarts`, `sessions`, `start-lines`). The builders' settings allow the Read and Grep tools with no path
+   limit; past builders read the records and the live clone that way. The log's folder is covered by the same rule, not tried.
 2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
 3. **Step 5 of #191,** the small switch: Ben let it go on (issues/191 issuecomment-8163269138). The planner prepares the three files on a
@@ -55,8 +59,10 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: the docs manager's Action "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
-  e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7). None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: the planner's Action "Stop the app from summarizing chats that wait" (#630, `Session:`
+  c4f9df31-bd82-4fa3-a226-92a54881abc0; the planner restarts, so its id changes). The docs manager's "Try ponytail from this catalog in
+  Ben's Claude account" (#625, `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked: it leaves once that manager has recorded it.
+  None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 - On the planner: #627's card and brief (Next, item 1), and the Action of #191, step 5 (Next, item 3). Until #627 is ready this manager
   has nothing to dispatch.
