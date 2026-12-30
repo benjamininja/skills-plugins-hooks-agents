@@ -328,7 +328,7 @@ def check(with_drift: bool = True) -> None:
         for s in outdated:
             latest = latest_commit(s["repo"], s["source_path"], s["branch"])
             print(f"  {s['name']}: https://github.com/{s['repo']}/compare/"
-                  f"{s['pinned_commit'][:7]}...{latest['sha'][:7]}")
+                  f"{s['pinned_commit'][:7]}..{latest['sha'][:7]}")
     if new_drift:
         print("\nNEW drift (local copy vs pinned upstream — decide revert, "
               "annotate in known_local_edits + --bless, or promote to "
@@ -411,6 +411,8 @@ def require_named_commit(entry: dict, latest: dict, at: str | None) -> None:
     name = entry["name"]
     link = (f"https://github.com/{entry['repo']}/compare/"
             f"{entry['pinned_commit']}..{latest['sha']}")
+    path_link = (f"https://github.com/{entry['repo']}/commits/"
+                 f"{latest['sha']}/{entry['source_path']}")
     line = (f"python tools/update_vendor_skills.py --apply {name} "
             f"--at {latest['sha']}")
     if at == latest["sha"]:
@@ -422,7 +424,10 @@ def require_named_commit(entry: dict, latest: dict, at: str | None) -> None:
         print(f"{name}: upstream has moved. You named {at}; the newest "
               f"commit is now {latest['sha']} ({latest['date']}).")
     print(f"What changed since the pinned commit: {link}")
-    print("After reading it, to apply that commit run:")
+    print("That link covers the whole upstream repository, and GitHub shows at "
+          "most 300 files of it. The commits that touch this entry's path: "
+          f"{path_link}")
+    print("After reading them, to apply that commit run:")
     print(f"  {line}")
     sys.exit("nothing was downloaded or written: --apply needs --at with the "
              "newest commit.")
@@ -472,6 +477,21 @@ def apply_update(name: str, at: str | None = None) -> None:
     latest = latest_commit(entry["repo"], entry["source_path"], entry["branch"])
     if upstream_removed(entry, latest):
         sys.exit(f"REMOVED upstream: {entry['source_path']}")
+    if at is None and latest["sha"] == entry["pinned_commit"]:
+        new, known, _ = drift_report(entry)
+        if not (new or known):
+            print(f"{name} already at latest ({latest['sha'][:7]}); "
+                  "nothing to do.")
+            return
+        print(f"{name}: already at the newest commit ({latest['sha']}), but the "
+              "local copy differs from it in:")
+        for p in new + known:
+            print(f"  - {p}")
+        print("Applying would put the pinned text back over these files. If "
+              "that is what you want, run:")
+        print(f"  python tools/update_vendor_skills.py --apply {name} "
+              f"--at {latest['sha']}")
+        sys.exit("nothing was downloaded or written.")
     require_named_commit(entry, latest, at)
 
     new, known, _ = drift_report(entry)
