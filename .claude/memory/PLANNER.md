@@ -10,18 +10,17 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 15:08 UTC.
+Last state-back: 2026-12-30, 15:10 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 15:08 UTC, by session 4f9c0f2b-4e53-4667-91bc-6e4c24072e76 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:58 UTC by Ben.
+2026-12-30, 15:10 UTC, by session 4f9c0f2b-4e53-4667-91bc-6e4c24072e76 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:58 UTC by Ben.
 **At work, not prepared.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
 No manager was due a reset at this start. `origin/main` and both checkouts stand at `73ce9ba` (PR #647), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2.
-Two worktrees of this chat's own stand in its scratch folder, on the branches of dotclaude#38 and dotclaude#39; they go after the merges (`git worktree list` in the dotclaude clone).
 Not checked since the last full save: items 9 to 12, and Reference.
-Size of this block: 65 lines / 7473 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 64 lines / 7189 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
@@ -30,10 +29,10 @@ Size of this block: 65 lines / 7473 bytes (target about 10,000, #646; ceiling 18
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
 2. **The self-resets: "Chat knows itself"** (#619, its body).
    - **#643 is live** (PR #649). **The live check, this planner's:** the first half holds, three chats of three (issues/643 issuecomment-8225144608). Left: one role chat that was **cleared after 15:04 UTC on 2026-12-30**: its record's `chat` in the mod's `sessions/` folder against the last "Mapping internal session ... to CLI session ..." line for it in the app's `main.log`. It fails: say so on #619, and #631 is next. It holds: say so on #643 and #619, close #643 and #631, and tell the general manager that #644 may be asked.
-   - **#644** (high): F1 to F3 are in its body. Ben's go is asked by the general manager after the check. The paragraph in his root `CLAUDE.md` is dotclaude#39, open, and Ben is asked for the merge word in this chat.
+   - **#644** (high): F1 to F3 are in its body. Ben's go is asked by the general manager after the check. The paragraph in his root `CLAUDE.md` is dotclaude#39, merged on Ben's word and live.
    - The planners' own clear stays paused in all three projects until #644 is live and two clears went well.
-3. **#603:** the last six files are in dotclaude#38, open, and Ben is asked for the merge word in this chat. After the merge: pull the live folder, compare each saved copy with the file in use, post the result and close.
-4. **#637, one talk with Ben:** a builder's end that nobody hears, and the list of who is awake (taken over from #630, which is closed). First to find out: whether the app's cap of 10 processes or its memory limit can be set, and what the pane's records already hold. Until then this planner compares the open pull requests with each manager's In flight between two items.
+3. **#603 is done:** dotclaude#38 is merged on Ben's word, and every saved copy equals the file in use. The weekly sweep compares them from now on (#396).
+4. **#637, one talk with Ben:** a builder's end that nobody hears, and the list of who is awake (taken over from #630, which is closed). The facts, a first proposal and his two choices are in issues/637 issuecomment-8225218112; next is the talk itself, by button, when Ben has time for it. Until then this planner compares the open pull requests with each manager's In flight between two items.
 5. **#646,** the start packets: the general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
 6. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 7. **Idle compaction is off** (issues/630 issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary, and post it on #405.
@@ -48,7 +47,7 @@ Size of this block: 65 lines / 7473 bytes (target about 10,000, #646; ceiling 18
 
 ### Waiting
 
-- **On Ben:** one button in this chat, the merge word for dotclaude#38 and dotclaude#39. In the general manager's chat, later: his merge word for #550 and his go for #644.
+- **On Ben:** nothing in the queue and no question here. In the general manager's chat, later: his merge word for #550 and his go for #644.
 - **On the general manager:** #550.
 - **On any role chat's next clear:** the second half of the check on #643.
 
