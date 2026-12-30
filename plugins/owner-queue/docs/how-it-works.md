@@ -246,18 +246,27 @@ start line across the clear, and a new session must be able to take a role over.
 12. **A chat that knows itself (0.26.0, #644).** At each prompt of any origin (typed, another session's, a background
     task's notice, the app's own note) that is no start line, while the session holds no role and no agent role is
     pending, `firstPrompt()` calls `knowSelf()`. A slash command is no such prompt: the `prompt.submit` hook skips each
-    prompt with a command, so it gives no role. Any start line read while the session holds no role, of a tracked
-    role or not, taken or refused, sets `looked` first, so the chat no longer takes the planner's role by its id. It
+    prompt with a command, so it gives no role. The first start line read while the session holds no role, of a
+    tracked role or not, taken or refused, is kept in `lined` with its kind and branch: the chat then takes back by
+    its id only a record of that kind and branch, so a refused line of the planner itself leaves the take-back on
+    (M10). A line of any other role, one with no kind, or a second line that names another role sets `looked`, and
+    the chat no longer takes the planner's role by its id. This holds until the chat's process starts again, for
+    example after the app has closed the chat for being idle, or the mod is reloaded: `looked` and `lined` live in
+    the process. After that, the chat can take the planner's role back at its next prompt, unless another chat has
+    claimed it since (M9, a known limit). The way out: clear the chat and give the line of the role it is for. It
     reads the chat's id (`chatOf()`; none, nothing) and every record (`records()`, up to `SENT_READS` times while one
-    is cut, under the claim lock `isClaiming`, which it gives back before its own claim; a read that is still not whole
-    tries again at the next prompt). A role taken this way sets `firstRead`, so a later start line claims only while
+    is cut or the read throws, under the claim lock `isClaiming`, which it gives back before its own claim; a read
+    that is still not whole tries again at the next prompt). `looked` and `lined` are read again after the records,
+    with nothing awaited before the claim, so a start line that came in during the read counts (M11). A role taken
+    this way sets `firstRead`, so a later start line claims only while
     the role is free (#627). A session with a
     record of its own is left alone. `chatRoleOf()` takes this project's records with the same `chat` field and, of
     these, the one with the newest `beat`; it counts only when it is a planner's, names a branch, is not `ended`, and is
     also the newest record of that role (kind, project, branch) that no claim has ended. Then `claim()` runs with the
     guard of a sent start line (`isSent`, only while no session of the role runs) and `isQuiet`. A session started from a
     chat's shell never counts as that chat, whether the planner runs or not: `chatOf()` gives no id when
-    `CLAUDE_CODE_CHILD_SESSION` is set or cannot be read (M8), so its record holds no `chat` either. With `isQuiet`: a refusal toasts nothing and adds no line, and the next prompt tries again. One whole
+    `CLAUDE_CODE_CHILD_SESSION` is set or cannot be read (M8), so its record holds no `chat` either. Under `isQuiet`
+    a refused claim toasts nothing and adds no line, and the next prompt tries again. One whole
     read with no match sets `looked`, and that id does not look again. A claim that went through sets `knownBy`, and
     `dueLines()` adds the fixed text `CHAT_KNOWN` once, after the role lines and outside `sentLines`, so a compact does
     not send it again. The text holds nothing read from a file.
@@ -332,7 +341,8 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    **The record's `chat` field (0.25.2, #643):** the app's own id of the chat, from `CLAUDE_CODE_HOST_SESSION_ID`
    when it has the form `noteIdOf()` asks for. `claim()` and `enroll()` set it from the environment each time they
    write the record and leave it out when the variable is absent, wrong in form or unreadable; an older value is
-   never carried over. Since 0.26.0 (#644) a cleared planner's chat takes its role back by it (Part 4, step 12);
+   never carried over. A session started from a chat's shell, whose `CLAUDE_CODE_CHILD_SESSION` is set or cannot
+   be read, gets none: the id it inherited is that chat's (M8 of PR #654). Since 0.26.0 (#644) a cleared planner's chat takes its role back by it (Part 4, step 12);
    `restartOf()` and the send still do not read it, so a record from before the field gets its line too.
 2. `refresh()` calls `judgedNotes()` at every read of every open chat, role or not. It lists `restarts/`, reads each
    note, its record and every other record (`allRecords()`; `isWhole` says none was cut), and hands each to `restartOf()`.

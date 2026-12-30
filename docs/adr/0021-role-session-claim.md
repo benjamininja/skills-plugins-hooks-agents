@@ -449,12 +449,27 @@ a planner's, names a branch, is not `ended`, and is also the newest record of
 that role that no claim has ended: a paused chat never takes back a role that
 another chat has held since. It claims under the condition of a sent line
 (Revision 3, F11): only while no session of the role runs. A refused try is quiet, with no toast and
-no line, and the next prompt tries again; after one whole read with no match
-the session does not look again. A slash command is no such prompt. A start
-line of any role read in the chat, tracked or not, taken or refused, turns it
-off for the session, so a role the owner names is never replaced by the
-planner's. A role taken by the id uses up the first prompt: a later start line
-claims only while the role is free, as Revision 7 says.
+no line, and the next prompt tries again; a read that was cut or threw is
+read again within the prompt, as a claim's is. After one whole read with no
+match the session does not look again. A slash command is no such prompt. A
+start line read in the chat names the role the chat is for, taken or refused:
+the chat then takes back by its id only a record of that line's kind and
+branch, so a refused line of the planner itself leaves the take-back on (M10
+of PR #654). A line of any other role, tracked or not, or a second line that
+names another role, turns it off, so a role the owner names is never replaced
+by the planner's. A line read while the records are read counts the same (M11).
+A role taken by the id uses up the first prompt: a later start line claims
+only while the role is free, as Revision 7 says.
+
+**Known limit, accepted (M9 of PR #654, the planner's ruling on tools
+#644).** A start line of another role turns the take-back off until the
+chat's process starts again, for example after the app has closed the chat
+for being idle: what the mod remembers of the line lives in that process.
+After that, the chat can take the planner's role back at its next prompt,
+unless another chat has claimed it since. The way out: clear the chat and
+give the line of the role it is for. It is opened again at the first real
+case; then the way to look at first is that the old record forgets the chat
+when another role's line is read.
 
 **What the chat is told,** once, beside its role line and outside the lines
 that come again after a compact: a fixed text of the mod, with no text from a

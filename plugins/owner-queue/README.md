@@ -355,8 +355,13 @@ planner's own note (below, "A planner's own restart").
   - since 0.26.0 (#644), a cleared planner's chat takes back its role by the
     app's own id of the chat, at a prompt that is no start line and no slash
     command, as "A cleared planner's chat knows itself" says below. A start
-    line of any role in that chat, a tracked one or not, taken or refused,
-    turns this off for the session.
+    line of the planner itself, taken or refused, leaves this on; a line of
+    any other role in that chat, a tracked one or not, taken or refused,
+    turns it off until the chat's process starts again, for example after the
+    app has closed the chat for being idle. After that the chat can take the
+    planner's role back at its next prompt, unless another chat has claimed it
+    since: a known limit. The way out is to clear the chat and give the line
+    of the role it is for.
 
   Two toasts: a planner's start line that was not delivered, and a session
   that cannot write its own record, which other panes may then draw as
@@ -679,7 +684,12 @@ planner's own note (below, "A planner's own restart").
   role it held while no session of the role runs. The rules and the text it
   is told are under "Where a start line is read" above. Nothing is to be
   pasted after a clear. A slash command is no such message: it gives no
-  role. A start line of any role in the chat turns it off for that session.
+  role. A refused start line of the planner itself leaves it on. A start
+  line of any other role in the chat turns it off until the chat's process
+  starts again, for example after the app has closed the chat for being
+  idle; after that the chat can take the planner's role back at its next
+  prompt, unless another chat has claimed it since (a known limit). Clear
+  the chat and give the line of the role it is for, to have that role there.
   A manager's chat is not covered.
 - **A pasted start line counts.** A start line inside the app's
   `<pasted_content>` tag, as the first text, gives its own role.

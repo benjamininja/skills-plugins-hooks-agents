@@ -2161,3 +2161,63 @@ test('#644 (F2 of PR #649): a reload of the mod gives an open role chat its chat
   expect(w.record('old-1')?.kind).toBe('manager')
 })
 
+test("#644 M10: a refused start line of the planner itself leaves the take-back on, and the next prompt takes the role", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1', { state: 'busy', beat: NOW })
+  w.ids.now = 'new-1'
+  await submitted($, FRAME(PLANNER))
+  expect(w.record('new-1')).toBe(undefined)
+  planned(w, 'old-1', { state: 'closed' })
+  const said = await told($, 'go on')
+  expect(w.record('new-1')?.kind).toBe('planner')
+  expect(w.record('new-1')?.branch).toBe(PBRANCH)
+  expect(count(said, KNOWN)).toBe(1)
+})
+
+test("#644 M10: a refused line of another role before the planner's own still turns the take-back off", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1', { state: 'busy', beat: NOW })
+  w.other('mgr-1', { state: 'idle', beat: NOW })
+  w.ids.now = 'new-1'
+  await submitted($, FRAME(MANAGER))
+  await submitted($, FRAME(PLANNER))
+  expect(w.record('new-1')).toBe(undefined)
+  planned(w, 'old-1', { state: 'closed' })
+  expect(await told($, 'go on')).not.toContain(KNOWN)
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+})
+
+test("#644 M11: a start line of another role that comes in while the records are read stops the take-back", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.other('mgr-1', { state: 'idle', beat: NOW })
+  w.ids.now = 'new-1'
+  w.during.list = async () => {
+    await submitted($, FRAME(MANAGER))
+  }
+  expect(await told($, 'Hello')).not.toContain(KNOWN)
+  expect(w.record('new-1')?.kind).not.toBe('planner')
+  expect(w.record('old-1')?.state).toBe('closed')
+})
+
+test("#644 M11: the planner's own line that comes in while the records are read leaves the take-back on", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  w.during.list = async () => {
+    await submitted($, FRAME(PLANNER))
+  }
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
+test('#644 M12: a read of a record that throws is tried again, and the chat takes its role at the same prompt', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.faults.once = 'sessions/old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+

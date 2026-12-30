@@ -77,8 +77,10 @@ export type SessionRecord = {
    * The app's own id of this session's chat (`local_` and a UUID), from the
    * environment variable `CLAUDE_CODE_HOST_SESSION_ID`; a `/clear` keeps it (#643).
    * Set each time the mod makes or refreshes its own record, and absent when the
-   * variable is unset or holds anything else. A cleared planner's chat finds its
-   * role again by it (`chatRoleOf`, #644).
+   * variable is unset or holds anything else, and in a session started from a
+   * chat's shell (`CLAUDE_CODE_CHILD_SESSION` set or not readable, M8 of PR #654),
+   * whose inherited id is that chat's. A cleared planner's chat finds its role
+   * again by it (`chatRoleOf`, #644).
    */
   chat?: string
 }

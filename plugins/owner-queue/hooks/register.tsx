@@ -663,6 +663,12 @@ let firstRead: string | undefined
 /** The id that read every record whole and found no role by the app's id of its chat: it does not look again (#644). */
 let looked: string | undefined
 
+/**
+ * The kind and branch of the first start line an id with no role read (M10 of PR
+ * #654): the take-back goes on only for the role that line names, taken or refused.
+ */
+let lined: { id: string; kind?: Kind; branch?: string } | undefined
+
 /** The id that took its role back by the app's id of its chat: it is told `CHAT_KNOWN` once, with its next prompt (#644). */
 let knownBy: string | undefined
 
@@ -1411,9 +1417,12 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * own takes back the planner's role its chat held, by the app's own id of the
  * chat (`chatRoleOf`), with the guard of a sent start line: only while no session
  * of the role runs. A session started from a chat's shell never counts as that
- * chat, whether the planner runs or not (`chatOf`, M8). A
- * refused try is quiet, and the next prompt tries again; a read that was not
- * whole tries again too. After one whole read with no match the id looks no more.
+ * chat, whether the planner runs or not (`chatOf`, M8). A start line of that
+ * role, taken or refused, leaves the take-back on; a line of any other role turns
+ * it off (M10), also one read while the records are (M11). A refused try is quiet,
+ * and the next prompt tries again; a read that was cut or threw is tried again
+ * within the prompt (M4, M12), and at the next prompt when it stays so. After one
+ * whole read with no match the id looks no more.
  */
 async function knowSelf($: EngineInterface, id: string): Promise<void> {
   if (looked === id || isClaiming) return
@@ -1429,10 +1438,15 @@ async function knowSelf($: EngineInterface, id: string): Promise<void> {
     // A record read while its session rewrites it is read again, as a claim does (M4).
     all = []
     isWhole = false
+    // A read that throws is tried again too, as a claim does (M12).
     for (let tries = 0; tries < SENT_READS && !isWhole; tries++) {
       if (tries > 0) await new Promise(done => setTimeout(done, SENT_WAIT_MS))
-      all = await records($)
-      isWhole = recordsRead
+      try {
+        all = await records($)
+        isWhole = recordsRead
+      } catch {
+        all = []
+      }
     }
     project = (await source($)).file
   } catch {
@@ -1446,7 +1460,13 @@ async function knowSelf($: EngineInterface, id: string): Promise<void> {
     return
   }
   const found = chatRoleOf(all, chat, one => one.project !== undefined && sameFile(one.project, project))
-  if (found?.kind === undefined) {
+  // A start line read while the records were (M11) counts as one read before:
+  // nothing is awaited between this check and the claim.
+  if (
+    looked === id ||
+    found?.kind === undefined ||
+    (lined?.id === id && (lined.kind !== found.kind || lined.branch !== found.branch))
+  ) {
     looked = id
     return
   }
@@ -1477,8 +1497,12 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
   // A prompt of any origin that is no start line, with no agent role held, lets a
   // cleared planner's chat take its role back by the app's id (#644).
   // Any start line, of a role the mod tracks or not, taken or refused, says which
-  // role this chat is for: the chat no longer takes the planner's by its id (M1).
-  if (line !== undefined) looked = id
+  // role this chat is for: the chat takes back by its id only the role of that
+  // line (M1, M10). A second line that names another role turns it off.
+  if (line !== undefined) {
+    if (lined?.id !== id) lined = { id, kind: line.kind, branch: line.branch }
+    else if (lined.kind !== line.kind || lined.branch !== line.branch) looked = id
+  }
   if (line === undefined && pending === undefined) {
     await knowSelf($, id)
     // A role taken by the id uses the first read up, so a later start line claims
@@ -4072,6 +4096,7 @@ export const register: Register = (on, settings) => {
   titled = undefined
   firstRead = undefined
   looked = undefined
+  lined = undefined
   knownBy = undefined
   refused = undefined
   sentLines.clear()
