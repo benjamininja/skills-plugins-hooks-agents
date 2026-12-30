@@ -32,14 +32,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 14:27 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+2026-12-30, 14:18 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
 **Prepared, at about 312K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
 `origin/main` stood at `0e89f2a` (PR #641) at 14:13 UTC; the general manager had pulled both checkouts. PR #645 (#632) is open, the general lane's.
-The plan's weekly usage stood at 34% on 2026-12-30, 14:25 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
+The plan's weekly usage stood at 34% on 2026-12-30, 14:17 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 No subagent, background run or builder of this lane is left.
-This block: 171 lines, 13658 bytes.
+This block: 171 lines, 13573 bytes.
 
 ### Next
 
@@ -68,7 +68,7 @@ This block: 171 lines, 13658 bytes.
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: nothing.
-- On the general manager: the done entry 'Add the five new skills to your Claude account and try them' leaves the queue.
+- On the general manager: nothing.
 - On the planner: the answer to the comment on #401 (Next, 3). Its question about #603 is answered: the hold is off (issues/603 issuecomment-8222557596).
 
 ### In flight
