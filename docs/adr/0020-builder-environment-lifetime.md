@@ -308,8 +308,8 @@ no longer held. No decision is new here.
 - **Origin:** since #389 (PR #424) the same sweep deletes merged PRs'
   branches on origin with `git push origin --delete`. It pushes nothing else.
 
-The conditions for each are in `references/dispatch.md` of
-`session-dispatch`, "The closeout script".
+The conditions for each are in `references/closeout-script.md` of
+`session-dispatch`.
 
 ## Revision 2 (2026-12-27): where a manager's rules live
 

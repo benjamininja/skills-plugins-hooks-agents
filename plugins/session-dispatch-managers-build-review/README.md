@@ -629,7 +629,7 @@ two stub readers. A real run has no such route.
 passes it on. The default is `origin/main`.
 
 Follow-up is not in the script. Its commands are in
-`skills/session-dispatch/references/dispatch.md`.
+`skills/session-dispatch/references/follow-up.md`.
 
 ## Closeout
 
@@ -700,8 +700,7 @@ file applies only in a terminal start with it named; in the desktop app
 the deny rules that bind every role alike stand in the project's local
 settings file, and the manager's "Never" lines hold also where no rule
 does. The full rules are in
-`skills/session-dispatch/references/dispatch.md`, "The closeout
-script", and the decision in ADR-0020 of the tools repository.
+`skills/session-dispatch/references/closeout-script.md`, and the decision in ADR-0020 of the tools repository.
 
 ## Profiles
 
