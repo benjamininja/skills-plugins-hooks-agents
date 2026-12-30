@@ -10,25 +10,27 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 13:11 UTC.
+Last state-back: 2026-12-30, 13:15 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 13:11 UTC, by session 321729e9-d8a0-4b6a-8564-3c249b591ae1 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:55 UTC by Ben.
-**At work, not prepared:** a state-back, no prep. Compacts since the last clear: 0. No restart is announced, and none is made while item 1's pause holds.
-**Ben stopped this chat's run through the list at about 12:58 UTC** (item 0). He turned down "one item per turn" as a rule; what he writes is answered first.
-The general manager was reset here at 13:02 UTC and is at work; pull requests #634 (for #627) and #635 (for #633) are open, both its. The docs one is not prepared and has #636 to dispatch. `origin/main` stands at `fe16182`, green.
-P11 reads "same" on 2026-12-30 (item 7).
+2026-12-30, 13:15 UTC, by session 321729e9-d8a0-4b6a-8564-3c249b591ae1 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:55 UTC by Ben.
+**Prepared, at about 300K tokens.** Compacts since the last clear: 0. No restart is announced: the planners' own clear is paused (item 1), so Ben types the lines. Nothing runs beside this chat, and no question to Ben is open.
+Both managers were reset here and are at work with their roles: the general one at 13:02 UTC (`e1ecbab`), the docs one at 13:14 UTC (`2f24b2a`). Pull requests #634 (for #627) and #635 (for #633) are open, both the general manager's; the builder of #636 is done and holds its pull request until #634 is merged.
+`origin/main` stands at `fe16182`, green. P11 reads "same".
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
+Size of this block: 122 lines / 15860 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-0. **The planner's start line** (issues/427 issuecomment-8221907910: the evaluation and the text). One pasted line gives the role, 166 of 166 times as a first message, so no second step. Ben is asked by button whether a planner waits after the overview when he pasted the line (recommended), or always goes on. On his answer: one pull request here (`PROJECT-RULES.md`, the template `central-planner.md`, `day.md`), and one message to each of the two other planners for theirs. It can go in one pull request with item 5.
+0. **The planner's start line, first of all.** Ben chose "go straight on" (issues/427 issuecomment-8222064735, with the text): one pasted line gives the role, then the overview, then the list. No more question on it. The line stored for this chat is already the new one. Left:
+   - One pull request for "The planner's start line" in `PROJECT-RULES.md` (own worktree, `/security-review`, one document review by the general manager, Ben's merge word). The file is full, 320 lines / 19,638 bytes: trim as much as it adds.
+   - With item 5, since they raise the plugin's version and #635 takes 0.9.53: the template `central-planner.md`, step 5 of "Good morning" in `day.md`, and `save.md`, "The start line is a committed constant" (it says about 50 words).
+   - After the merge: one message to each of the two other planners for their own line.
 1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. It goes back on when #627 is live and two restarts went well while Ben watched: this planner says so on #619. The plans of both builders were read on 2026-12-30 and fit their tickets.
    - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. When #627 is merged: read #631 again before its card moves. **#633** (medium, the size alarm behind the app's notes) is in Ready too, another file.
 2. **The two steps owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836): the settings file goes into his configuration repository by a pull request; the line of item 3 is in it now, so it can be made (one more look at the file for a secret first); one line to the two other planners, on a ticket or when they are awake; the local memory note `count-scripts-for-295` goes.
@@ -59,7 +61,7 @@ Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** by button in this chat, the start line of item 0. Nothing in the queue; the ticked ponytail entry leaves with the docs manager's record.
+- **On Ben:** the clear of this chat. Nothing in the queue. Coming later: his merge words for #634 and #635 (general manager) and #636 (docs manager).
 - **On the general manager:** the pull requests #634 and #635, and the last line of item 12's live check.
 - **On the docs manager:** #636, then Ben's steps for the new skills; later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
@@ -97,6 +99,8 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-30, Ben here: "go straight on" for the planners' start line, one line for role, overview and work (issues/427 issuecomment-8222064735).
+- 2026-12-30, Ben in the docs manager's chat: yes to the three skills, filed as #636; two old copies cleaned up (issues/625 issuecomment-8221869153).
 - 2026-12-30, Ben by button here: "Pause it" for the planners' own clear, in all three projects (issues/619 issuecomment-8221629721).
 - 2026-12-30, Ben by button here: "Switch first", the builders' login before the day's first builder; done the same morning (issues/191 issuecomment-8221416596).
 - 2026-12-30, the planner: #627 is cut in three, and a late start line gives the role while it is free, in place of a rule by the origin's kind (issues/627 issuecomment-8221031653).
