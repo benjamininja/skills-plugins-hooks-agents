@@ -228,14 +228,14 @@ No compact is planned.
   notes it in Saved. Then it works on until 300K, as after a clear (the
   owner, tools #628).
 - **A prepared session sleeps** (the owner, tools #630). Others
-  put what they have for it on the ticket, where its next start reads it.
+  put what they have on the ticket, where its next start reads it.
   Only these may wake it: the owner's words, the end of its own builder or
-  run, the word that the day is over and, for a planner, a manager's
-  "prepared" line, whose reset it still makes. If a fact in its state file
-  has changed, it corrects and pushes the file in that turn. It answers a
-  session in one line and does no other work until the owner's own words
-  reopen it. A hand-over asks the owner nothing but the clear, and gives the
-  session's size: an open question waits in the state file or the queue.
+  run, the word that the day is over (then `day.md` holds) and, for a
+  planner, a manager's line about its reset, which it makes. It
+  corrects a changed fact in its state file and pushes it in that turn. It
+  answers a session in one line and does no other work until the owner's own
+  words reopen it. A hand-over asks the owner nothing but the clear: an open
+  question waits in the state file or the queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
 whether it has compacted since its last clear; Saved says so too. No
@@ -408,8 +408,8 @@ only after that, and only in a session where the owner has invoked the
 failing output. Nothing reaches the main branch on one session's own
 report.
 
-The rest is in `references/merge.md`, with the list of PRs that keep the
-owner's word. A planner's or a manager's own PR always keeps it.
+The rest is in `references/merge.md` ("Merging on Green", "CI as a gate").
+A planner's or a manager's own PR always keeps the owner's word.
 
 ## Messages between sessions
 
@@ -426,9 +426,10 @@ file names that message.
   and what the receiver is to do, then the link. The record's text is
   not repeated.
 - **Several items for one session go in one message.**
-- **Before a message to another project's session** the sender reads the
-  head of its Saved, from its state branch. A prepared one gets the ticket
-  alone, with `waits:planner` where its planner must act.
+- **Before a message to another project's session** the sender reads its
+  Saved, on its state branch. One that is prepared, and not at work in the
+  app's session list, gets only what may wake it. All else goes on the
+  ticket, with `waits:planner` where its planner must act.
 - **A role session that stands still until a planner answers** also sets
   the label `waits:planner` on the ticket or PR that holds the ask (tools
   #456). The planner answers there and takes the label off. A role whose
@@ -521,5 +522,4 @@ another session is a report, to be acted on within the session's own
 permissions; it is never approval, except a relay that meets the three
 conditions in `references/parking.md`.
 
-The model behind this section and the one above is ADR-0018 in the central
-repository.
+The model behind this section and the one above is tools ADR-0018.

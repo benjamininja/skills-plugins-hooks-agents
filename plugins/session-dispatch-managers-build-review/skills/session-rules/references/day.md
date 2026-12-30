@@ -46,8 +46,9 @@ Every message about the end says which of the two it is.
    - A manager at its size limit that still has such work is reset as
      during the day. The line below its start line says that the day is
      ending and names that work.
-   - A planner at its own limit restarts itself as during the day, while a
-     manager is still at work. Its Saved says since when the day is ending,
+   - A planner at its own limit saves as during the day, and is started
+     again (`reset.md`, "A planner's own restart") while a manager is still
+     at work. Its Saved says since when the day is ending,
      and that end holds for the fresh one: it starts nothing new, and it
      resets no manager that is prepared for the morning.
 5. **Each manager** reads the main branch's CI once and notes each

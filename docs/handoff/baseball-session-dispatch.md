@@ -354,17 +354,17 @@ clear boundary"; [`save.md`][save]; [`reset.md`][reset];
   `session-dispatch` command last). No compact is planned; an automatic one
   is a fault to be noted. Then it takes no new work until reset or cleared.
 - **Each session resets the ones under it.** In the morning the owner clears
-  the planners. During the day a planner restarts itself at its save: it clears
-  its own chat, and the `owner-queue` pane sends its start line
-  ([`reset.md`][reset]). A planner resets each prepared manager that has work; a
-  manager replaces its builders in the morning. The `session-dispatch` word
-  carries over only as `reset.md` says. A prepared session points to the ticket.
+  the planners. A planner's own restart at its save during the day is on hold
+  since 2026-12-30 ([`reset.md`][reset]). A planner resets each prepared
+  manager that has work; a manager replaces its builders in the morning. The
+  `session-dispatch` word carries over only as `reset.md` says. A prepared
+  session points to the ticket.
 - **The daily routine** ([`day.md`][day]). At the owner's word that the day
   is over nobody starts new work, and work in hand may finish, its merges
   too. Each manager preps with an accuracy pass (each item checked against
   its record), then the planner looks back at what was agreed and preps last.
-  In the morning the owner clears each planner, which says first what waits on
-  the owner, then resets its managers and gives the rest of a short brief.
+  In the morning the owner clears each planner, which resets its managers,
+  then says what waits on the owner and gives the rest of a short brief.
 
 **Merging** ([`merge.md`][merge]; [`SKILL.md`][sr], "Green, and the
 two-key merge")

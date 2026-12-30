@@ -29,7 +29,7 @@ session's clear boundary". A builder's save is in `references/builder.md`.
    line. The run's end wakes it: it puts the result on the run's ticket
    and sends its planner one line more, that the run has ended. The reset
    comes after that line. After the prepared line every role session, a
-   manager too, gives the owner what to type, in one message in its chat,
+   manager too, gives the owner its size and what to type, in one message in its chat,
    each in a code block of its own: `/clear`; the
    state file's full path on this machine; the role's start line, a
    manager's with the stop text; and last a manager's `session-dispatch`

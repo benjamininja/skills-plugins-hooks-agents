@@ -19,15 +19,14 @@ the manager reads no further here and ends its turn with one line
   managers that is prepared and has work.
 - **During the day.** A planner resets a manager that sends it the line
   of step 5 of the prep (`references/save.md`): prepared, with its pushed
-  head. A planner that
-  is itself prepared still does this. It opens no other work.
+  head. So does a planner that is itself prepared.
 - **While the day ends, relaxed,** a manager that still has work of that day
   in hand is reset as during the day, for that work alone. Once it is done,
   and at an abrupt end, nothing is reset before the morning
   (`references/day.md`).
-- A manager with no work stays as it is. An idle manager that is not
-  prepared is asked, in one line, to prepare first, unless it owes a
-  recovery (`day.md`).
+- A manager that owes a recovery is reset for it (`day.md`). Any other with
+  no work stays as it is. An idle one that is not prepared is asked, in one
+  line, to prepare first.
 
 ## How
 
