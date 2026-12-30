@@ -4053,11 +4053,14 @@ export const register: Register = (on, settings) => {
   on('session.measure', async ($, e, next) => {
     if (self !== undefined && typeof e.context.tokens === 'number') {
       self.tokens = e.context.tokens
-      // A measure after the save's own turn, before any later turn: the number the save held (#632).
-      // A smaller size is a compaction, not the save's: the number stays.
-      if (self.savedAt !== undefined && self.savedAt >= self.turnStart)
-        if (self.tokens > 0 && self.tokens >= (self.savedTokens ?? 0))
+      // #632: a measure below the kept number is a compaction: the number is lowered
+      // to it, and the chat sleeps on from its new size. A measure after the save's own
+      // turn, before any later turn, is the number the save held.
+      if (self.savedAt !== undefined && self.tokens > 0) {
+        if (self.savedTokens !== undefined && self.tokens < self.savedTokens)
           self.savedTokens = self.tokens
+        else if (self.savedAt >= self.turnStart) self.savedTokens = self.tokens
+      }
       await save($)
       await tend($)
     }

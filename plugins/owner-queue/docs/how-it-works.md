@@ -236,10 +236,12 @@ start line across the clear, and a new session must be able to take a role over.
     marks a card; nothing is sent at that size. The session writes its start line to the file `startLinePath()` names.
     Since 0.25.1 (#632) `noteSave()` sees that write (at each `tend()` and before a turn's start, while the line is
     `isFreshOwn()`, so a moved line never counts) and keeps the file time and the tokens in the record (`savedAt`,
-    `savedTokens`; a measure before the next turn updates the number). `isSleeping()` is true while the chat has grown
-    by less than `WAKE_GROWTH` (20,000 tokens) since; then `isIdleDue()` and the idle mark of `dueOf()` leave it alone.
-    A size not read, a size below the saved one, 300,000 tokens or more, and a record with no save (a claim, a clear)
-    are not asleep: they get the ask as before. A request and `CONTEXT_DUE` do not read it.
+    `savedTokens`: the size at the end of the save's turn, or at a later measure before the next turn; a measure below
+    it, a compaction, lowers it). `isSleeping()` is true while the chat has grown by less than `WAKE_GROWTH` (20,000
+    tokens) since, at every size; then `isIdleDue()` and the idle mark of `dueOf()` leave it alone, and a compacted chat
+    sleeps on from its new size. A size not read and a record with no save (a claim, a clear) are not asleep: they get
+    the ask as before. A request does not read it. The size mark of `CONTEXT_DUE` stays on a card at 300,000 tokens or
+    more, asleep or not (`dueOf()` checks it first).
 
 Read at version 0.24.0, commit 50e374d
 

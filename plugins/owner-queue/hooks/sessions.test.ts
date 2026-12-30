@@ -1289,25 +1289,54 @@ test('#632: tokens that were not read at the save leave the chat asked as today'
   expect(w.sent).toHaveLength(1)
 })
 
-test('#632: tokens that fall below the saved number (a compaction) leave the chat asked as today', async ($, on) => {
+test('#632: a saved chat that was compacted and did nothing since is not asked', async ($, on) => {
   const w = world(on)
   await enroll($)
-  await saves($, w, 't1', 100000)
+  await saves($, w, 't1', 200000)
   await w.time.advance(MINUTE)
-  await turn($, w, 't2', 50000)
+  await turn($, w, 't2', 40000)
+  expect(w.record('planner-1')?.savedTokens).toBe(40000)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(await marks($, w)).toEqual({ idle: false, context: false })
+  expect(w.sent).toHaveLength(0)
+})
+
+test('#632, F1: a saved chat that was compacted and worked on to 205,000 tokens is asked and marked', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 200000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 40000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't3', 205000)
+  expect(w.record('planner-1')?.savedTokens).toBe(40000)
   await w.time.advance(46 * MINUTE)
   await read($)
   expect(await marks($, w)).toEqual({ idle: true, context: false })
   expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('idle 45 minutes')
 })
 
-test('#632: a saved chat at 300,000 tokens or more is marked and asked as today', async ($, on) => {
+test('#632, M1: a saved chat at 300,000 tokens or more is marked for its size and not asked for being idle', async ($, on) => {
   const w = world(on)
   await enroll($)
   await saves($, w, 't1', 310000)
   expect(w.record('planner-1')?.savedTokens).toBe(310000)
   await w.time.advance(MINUTE)
   await turn($, w, 't2', 311000)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(await marks($, w)).toEqual({ idle: false, context: true })
+  expect(w.sent).toHaveLength(0)
+})
+
+test('#632, M1: a saved chat at 300,000 tokens or more that grew by 20,000 is asked', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 310000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 330000)
   await w.time.advance(46 * MINUTE)
   await read($)
   expect(await marks($, w)).toEqual({ idle: false, context: true })
@@ -1357,13 +1386,13 @@ test('#632: a save that no heartbeat or turn end saw is noted at the next turn\'
   expect(w.record('planner-1')?.savedTokens).toBe(100000)
 })
 
-test('#632: a smaller size measured before the next turn (a compaction) leaves the saved number', async ($, on) => {
+test('#632, F1: a smaller size measured before the next turn (a compaction) lowers the saved number', async ($, on) => {
   const w = world(on)
   await enroll($)
   await saves($, w, 't1', 100000)
   await w.time.advance(1000)
   await measure($, 30000)
-  expect(w.record('planner-1')?.savedTokens).toBe(100000)
+  expect(w.record('planner-1')?.savedTokens).toBe(30000)
 })
 
 /** A read that is neither the pane opening nor Refresh: `/owner show`. */

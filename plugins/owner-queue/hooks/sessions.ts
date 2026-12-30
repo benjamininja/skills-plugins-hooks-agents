@@ -67,7 +67,11 @@ export type SessionRecord = {
   movedAt?: number
   /** The file time of the chat's own start line when its save was seen (#632). */
   savedAt?: number
-  /** The context tokens the record held then; none when the size was not read. */
+  /**
+   * The size the idle ask counts growth from: the tokens at the end of the save's
+   * turn, or at a later measure before the next turn, and lowered by any measure
+   * below it (a compaction). None when the size was not read at the save.
+   */
   savedTokens?: number
 }
 
@@ -255,16 +259,15 @@ export function isArmed(one: SessionRecord, trigger: Trigger): boolean {
 
 /**
  * A chat that has saved and has grown by less than `WAKE_GROWTH` tokens since
- * (#632). Anything not read leaves it awake, as before: no number at the save,
- * a size not read now, a size below the saved one (a compaction), and 300,000
- * tokens or more, where the ask stays as it was.
+ * (#632), at every size. Anything not read leaves it awake, as before: no number
+ * at the save and a size not read now. A measure below the kept number lowers
+ * it (register.tsx), so a compacted chat sleeps on from its new size.
  */
 export function isSleeping(
   one: Pick<SessionRecord, 'tokens' | 'savedTokens'>,
 ): boolean {
   if (one.savedTokens === undefined || one.savedTokens <= 0) return false
-  if (!(one.tokens > 0) || one.tokens >= CONTEXT_DUE || one.tokens < one.savedTokens)
-    return false
+  if (!(one.tokens > 0)) return false
 
   return one.tokens - one.savedTokens < WAKE_GROWTH
 }
