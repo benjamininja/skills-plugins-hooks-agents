@@ -448,8 +448,7 @@ takes the one with the newest heartbeat. It goes on only when that record is
 a planner's, names a branch, is not `ended`, and is also the newest record of
 that role that no claim has ended: a paused chat never takes back a role that
 another chat has held since. It claims under the condition of a sent line
-(Revision 3, F11): only while no session of the role runs, which also stops a
-nested session that inherits the id. A refused try is quiet, with no toast and
+(Revision 3, F11): only while no session of the role runs. A refused try is quiet, with no toast and
 no line, and the next prompt tries again; after one whole read with no match
 the session does not look again. A slash command is no such prompt. A start
 line of any role read in the chat, tracked or not, taken or refused, turns it
@@ -475,12 +474,15 @@ then a typed one: as the first prompt it takes the role even from a session
 that runs (Revision 7), and later only while the role is free. Before this, a
 paste claimed nothing.
 
-**Open, parked on the ticket:** a child `claude` process that a planner starts
-from its shell inherits the chat's id. While the planner runs, the guard stops
-it; after the planner's clear its record is down, and such a child could take
-the planner's role, after which the cleared chat is refused at every prompt.
-How a child is told from the chat itself is a choice that waits for the
-planner.
+**A session started from a chat's shell never counts as that chat,** whether
+the planner runs or not (the planner's ruling on M8 of PR #654, tools #644).
+Claude Code sets `CLAUDE_CODE_CHILD_SESSION` in what it starts through its
+shell tools, hooks and status line; a chat the app starts has it unset. When
+it is set, or cannot be read, the mod reads no chat id: such a session takes
+no role by the id, and its record holds no `chat` that could hide the
+planner's. Known limit, accepted: a process started with the marker taken out
+of its environment is not told apart. Not seen live: that the chat's own
+process has it unset.
 
 **The pane's line** comes after 20 seconds, no longer 60, as a nudge for a
 chat to which nothing comes, and still only once the old record is down. A

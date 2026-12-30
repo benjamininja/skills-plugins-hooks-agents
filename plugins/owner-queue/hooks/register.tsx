@@ -1410,7 +1410,8 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * A chat that knows itself (#644): a session with no role and no record of its
  * own takes back the planner's role its chat held, by the app's own id of the
  * chat (`chatRoleOf`), with the guard of a sent start line: only while no session
- * of the role runs, which also stops a nested session that inherits the id. A
+ * of the role runs. A session started from a chat's shell never counts as that
+ * chat, whether the planner runs or not (`chatOf`, M8). A
  * refused try is quiet, and the next prompt tries again; a read that was not
  * whole tries again too. After one whole read with no match the id looks no more.
  */
@@ -3369,10 +3370,15 @@ async function startLineStat(
 
 /**
  * The app's own id of this chat, from the environment, or undefined when the
- * variable is unset, holds anything but one id, or cannot be read (#643).
+ * variable is unset, holds anything but one id, or cannot be read (#643). A
+ * session started from a chat's shell (`CLAUDE_CODE_CHILD_SESSION` not empty,
+ * or not readable) has no chat id of its own: the one it inherited is that
+ * chat's, whether that chat's session runs or not (M8 of PR #654, the planner's ruling).
  */
 async function chatOf($: EngineInterface): Promise<string | undefined> {
   try {
+    const child = await $.env.get('CLAUDE_CODE_CHILD_SESSION')
+    if (typeof child === 'string' && child !== '') return undefined
     const raw = await $.env.get('CLAUDE_CODE_HOST_SESSION_ID')
 
     return typeof raw === 'string' ? noteIdOf(raw) : undefined

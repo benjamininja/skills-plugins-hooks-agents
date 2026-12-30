@@ -481,8 +481,10 @@ planner's own note (below, "A planner's own restart").
   when that record is a planner's, names a state branch, is not `ended`, and
   is also the newest record of that role that no claim has ended, so a chat
   never takes back a role another chat has held since. It then claims under
-  the condition of a sent line: only while no session of the role runs,
-  which also stops a nested session that inherits the id. A refused try is
+  the condition of a sent line: only while no session of the role runs. A
+  session started from a chat's shell (`CLAUDE_CODE_CHILD_SESSION` set, or
+  not readable) never counts as that chat, whether the planner runs or not:
+  it has no chat id, and its record no `chat` field. A refused try is
   quiet, with no toast and no line, and the next prompt tries again; after
   one whole read with no match the session does not look again. A role taken
   this way uses up the first prompt, so a later start line claims only while

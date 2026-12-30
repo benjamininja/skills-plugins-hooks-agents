@@ -2104,6 +2104,39 @@ test('#644 M4: a record caught in the middle of a write at the first message is 
   expect(w.record('new-1')?.kind).toBe('planner')
 })
 
+// M8 (the planner's ruling, issuecomment-8227281351): a session started from a
+// chat's shell carries `CLAUDE_CODE_CHILD_SESSION` and never counts as that chat.
+const CHILD = 'CLAUDE_CODE_CHILD_SESSION'
+
+for (const [what, marker] of [['set', '1'], ['unreadable', THROWS]] as const) {
+  test(`#644 M8: a session whose child marker is ${what} takes no role by the id, and its record has no chat`, async ($, on) => {
+    const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT, [CHILD]: marker })
+    planned(w, 'old-1')
+    w.ids.now = 'child-1'
+    expect(await told($, 'Hello')).toBe('')
+    expect(w.record('child-1')).toBe(undefined)
+    expect(w.record('old-1')?.state).toBe('closed')
+    w.ids.now = 'child-2'
+    await say($, MANAGER)
+    expect(w.record('child-2')?.kind).toBe('manager')
+    expect(w.record('child-2')).not.toHaveProperty('chat')
+  })
+}
+
+test('#644 M8: after a child session ran in a cleared planner\'s chat, the chat still takes its role back', async ($, on) => {
+  const env: Record<string, string> = { [CHAT_VAR]: CHAT, [CHILD]: '1' }
+  const w = world(on, undefined, {}, env)
+  planned(w, 'old-1')
+  w.ids.now = 'child-1'
+  await say($, MANAGER)
+  expect(w.record('child-1')?.kind).toBe('manager')
+  await $.session.end({ reason: 'other', sessionId: 'child-1' } as never)
+  delete env[CHILD]
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
 test('#644: a claim that starts while the chat reads its records waits its turn: the read is not shared', async ($, on) => {
   const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
   planned(w, 'old-1')

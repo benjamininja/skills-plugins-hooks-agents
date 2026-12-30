@@ -255,8 +255,9 @@ start line across the clear, and a new session must be able to take a role over.
     record of its own is left alone. `chatRoleOf()` takes this project's records with the same `chat` field and, of
     these, the one with the newest `beat`; it counts only when it is a planner's, names a branch, is not `ended`, and is
     also the newest record of that role (kind, project, branch) that no claim has ended. Then `claim()` runs with the
-    guard of a sent start line (`isSent`, only while no session of the role runs, which also stops a nested session that
-    inherits the id) and `isQuiet`: a refusal toasts nothing and adds no line, and the next prompt tries again. One whole
+    guard of a sent start line (`isSent`, only while no session of the role runs) and `isQuiet`. A session started from a
+    chat's shell never counts as that chat, whether the planner runs or not: `chatOf()` gives no id when
+    `CLAUDE_CODE_CHILD_SESSION` is set or cannot be read (M8), so its record holds no `chat` either. With `isQuiet`: a refusal toasts nothing and adds no line, and the next prompt tries again. One whole
     read with no match sets `looked`, and that id does not look again. A claim that went through sets `knownBy`, and
     `dueLines()` adds the fixed text `CHAT_KNOWN` once, after the role lines and outside `sentLines`, so a compact does
     not send it again. The text holds nothing read from a file.
