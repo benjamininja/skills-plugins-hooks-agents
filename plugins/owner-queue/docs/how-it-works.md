@@ -180,12 +180,13 @@ start line across the clear, and a new session must be able to take a role over.
 
 1. A role is its kind (`kindOf()`), its project (the queue file's path) and its state branch. A session holds one in
    the module variable `self`, a `SessionRecord` from `sessions.ts`. A claim comes from a start line that
-   `firstPrompt()` reads (`startLineOf()`: text that begins "Act as the" and holds "state branch"; a message another
+   `firstPrompt()` reads (`startLineOf()`: text that begins "Act as the" and holds "state branch", behind any leading
+   blocks of the app and, since 0.26.0, a `<pasted_content>` opening tag; a message another
    session sent, or a background task's notice, that is no start line is not the first prompt, so it reads the next
    one, unless an agent role is waiting, when it is; after the first prompt is used up, a start line that opens a later
    prompt, sent or typed, claims with `claim()`'s `isSent`, so only while the role is free (0.25.0, #627); a session
-   that holds a role with no branch takes the branch of a later start line of its kind), from an agent role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
-   `reclaim()` after a clear; each ends in `claim()`. `enroll()` itself never claims: on a resume or a compact it
+   that holds a role with no branch takes the branch of a later start line of its kind), from an agent role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, from
+   `reclaim()` after a clear, or, since 0.26.0, from the app's own id of the chat (step 12); each ends in `claim()`. `enroll()` itself never claims: on a resume or a compact it
    restores `self` from the session's record and saves it (a record that says `cleared` is left alone, and one that
    says `ended` becomes the `lost` line of step 10), and on any other start it only holds the kind.
 2. The record: `save()` writes the session's own `sessions/<id>.json` in the mod's data folder, with state `busy`,
@@ -242,8 +243,38 @@ start line across the clear, and a new session must be able to take a role over.
     sleeps on from its new size. A size not read and a record with no save (a claim, a clear) are not asleep: they get
     the ask as before. A request does not read it. The size mark of `CONTEXT_DUE` stays on a card at 300,000 tokens or
     more, asleep or not (`dueOf()` checks it first).
+12. **A chat that knows itself (0.26.0, #644).** At each prompt of any origin (typed, another session's, a background
+    task's notice, the app's own note) that is no start line, while the session holds no role and no agent role is
+    pending, `firstPrompt()` calls `knowSelf()`. A slash command is no such prompt: the `prompt.submit` hook skips each
+    prompt with a command, so it gives no role. The first start line read while the session holds no role, of a
+    tracked role or not, taken or refused, is kept in `lined` with its kind and branch: the chat then takes back by
+    its id only a record of that kind and branch, so a refused line of the planner itself leaves the take-back on
+    (M10). A line of any other role, one with no kind, or a second line that names another role sets `looked`, and
+    the chat no longer takes the planner's role by its id. This holds until the chat's process starts again, for
+    example after the app has closed the chat for being idle, or the mod is reloaded: `looked` and `lined` live in
+    the process. After that, the chat can take the planner's role back at its next prompt, unless another chat has
+    claimed it since (M9, a known limit). The way out: clear the chat and give the line of the role it is for. It
+    reads the chat's id (`chatOf()`; none, nothing) and every record (`records()`, up to `SENT_READS` times while one
+    is cut or the read throws, under the claim lock `isClaiming`, which it gives back before its own claim; a read
+    that is still not whole tries again at the next prompt). `looked` and `lined` are read again after the records,
+    with nothing awaited before the claim, so a start line that came in during the read counts (M11). A role taken
+    this way sets `firstRead`, so a later start line claims only while
+    the role is free (#627). A session with a
+    record of its own is left alone. `chatRoleOf()` takes this project's records with the same `chat` field and, of
+    these, the one with the newest `beat`; it counts only when it is a planner's, names a branch, is not `ended`, and is
+    also the newest record of that role (kind, project, branch) that no claim has ended. Then `claim()` runs with the
+    guard of a sent start line (`isSent`, only while no session of the role runs) and `isQuiet`. A session started from a
+    chat's shell never counts as that chat, whether the planner runs or not: `chatOf()` gives no id when
+    `CLAUDE_CODE_CHILD_SESSION` is set or cannot be read (M8), so its record holds no `chat` either. Under `isQuiet`
+    a refused claim toasts nothing and adds no line, and the next prompt tries again. One whole
+    read with no match sets `looked`, and that id does not look again. A claim that went through sets `knownBy`, and
+    `dueLines()` adds the fixed text `CHAT_KNOWN` once, after the role lines and outside `sentLines`, so a compact does
+    not send it again. The text holds nothing read from a file.
+    `enroll()` reads the chat's id before it copies the record (F1 of PR #649), and `session.start`, which takes a
+    chat's own record back after a reload of the mod, reads it too and saves the record when the field changed (F2).
+    `recordOf()` keeps `chat` only in the app's form (F3).
 
-Read at version 0.24.0, commit 50e374d
+Read at version 0.26.0 for step 12; the rest at 0.24.0, commit 50e374d
 
 ## Part 5: carrying an answer to the session that raised it, and Bring to chat
 
@@ -310,7 +341,9 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    **The record's `chat` field (0.25.2, #643):** the app's own id of the chat, from `CLAUDE_CODE_HOST_SESSION_ID`
    when it has the form `noteIdOf()` asks for. `claim()` and `enroll()` set it from the environment each time they
    write the record and leave it out when the variable is absent, wrong in form or unreadable; an older value is
-   never carried over. It is only kept: `restartOf()` and the send do not read it yet.
+   never carried over. A session started from a chat's shell, whose `CLAUDE_CODE_CHILD_SESSION` is set or cannot
+   be read, gets none: the id it inherited is that chat's (M8 of PR #654). Since 0.26.0 (#644) a cleared planner's chat takes its role back by it (Part 4, step 12);
+   `restartOf()` and the send still do not read it, so a record from before the field gets its line too.
 2. `refresh()` calls `judgedNotes()` at every read of every open chat, role or not. It lists `restarts/`, reads each
    note, its record and every other record (`allRecords()`; `isWhole` says none was cut), and hands each to `restartOf()`.
 3. `restartOf()` answers `tidy` when the planner's record is `ended`, another record of the same kind, project and
@@ -320,7 +353,8 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    as a fresh one. `restartOf()` is `restartWhy()` with its `no, <condition>` answers made undefined. Otherwise,
    for a card or a send, the note holds one id of the form `local_` and a UUID (`noteIdOf()`), is as new as the
    record's last turn start (`isFresh()`), and `seenOf()` does not count the record as running (`cleared`, `closed`
-   and `stopped` pass). A note 5 minutes to 12 hours old is a card. One 1 to 30 minutes old is also a send when the
+   and `stopped` pass). A note 5 minutes to 12 hours old is a card. One 20 seconds (`SEND_AFTER_MS`, 60 before
+   0.26.0, #644; `isCrossed()` keeps its minute as `CROSSED_MS`) to 30 minutes old is also a send when the
    planner's own start line is there, not empty, and `startLineOf()` reads the record's kind and branch from it. Its
    age is not asked (0.24.1, #584): a start line is a committed constant, and the note shows that a clear is meant.
 4. `restart()` runs where the read may prep (not in a `command.run` hook), with a guard (`isRestarting`). It removes
@@ -339,14 +373,17 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    `fault: <text>`, written with the version the marker's creation gave (or `fs.stat`'s; none known, no trace), so a
    marker removed meanwhile is not made again. The start line is never in it.
 6. The new chat's first prompt, or a later one (0.25.0), is a start line another session sent: `firstPrompt()` and `claim()` give it the role
-   (Part 4), and the claim ends the old record, so the next `restartOf()` says `tidy`.
+   (Part 4), and the claim ends the old record, so the next `restartOf()` says `tidy`. Since 0.26.0 any first
+   message gives the chat its role by the app's id of the chat (Part 4, step 12), so the line is a nudge for a chat
+   to which nothing comes.
 7. **The card.** `refresh()` hands `restartCards()` the same judged notes, and `roll()` puts the result in the
    roster. The pane draws each red card at its top, on both pages and whatever the project filter says, with the
    planner's name, when its chat was cleared and `Copy start line`. It is read from the files alone, so it comes
    when no chat sent, and goes when the role runs.
 8. The owner's own clear, a closed chat and a refused clear leave no note, so nothing is sent. With no other chat open
    nobody sends to a cleared chat into which the owner types the start line; if that chat's first text is another
-   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.25.0 (#627)
+   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.25.0 (#627); steps 1, 3 and 6 at
+   0.26.0 (#644)
 
 ## Not covered
 
