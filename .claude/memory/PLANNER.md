@@ -25,7 +25,7 @@ Size of this block: 65 lines / 7743 bytes (target about 10,000, #646; ceiling 18
 
 ### Next
 
-**First, on the next start:** tell Ben whether the docs manager's save is in (`state/tools-docs-manager` stood at `e472705` at 16:08 UTC), and do not reset it before the morning of 2026-12-31.
+**First, on the next start:** the docs manager is prepared for the night at `6bd37f9`; do not reset it before the morning of 2026-12-31, and then only if it has work.
 
 1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 is back with its builder for N1 (pull/650 issuecomment-8226706575). Then a fresh reviewer, then Ben's merge word in the general manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
@@ -50,7 +50,7 @@ Size of this block: 65 lines / 7743 bytes (target about 10,000, #646; ceiling 18
 ### Waiting
 
 - **On Ben:** nothing in the queue and nothing here. In the general manager's chat, later: his merge words for PR #650 and PR #654.
-- **On the general manager:** #550 and #644. **On the docs manager:** its "prepared" line of today.
+- **On the general manager:** #550 and #644.
 
 ### Peers
 
