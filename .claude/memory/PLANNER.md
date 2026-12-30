@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 13:01 UTC.
+Last state-back: 2026-12-30, 13:11 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 13:01 UTC, by session 321729e9-d8a0-4b6a-8564-3c249b591ae1 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:55 UTC by Ben.
+2026-12-30, 13:11 UTC, by session 321729e9-d8a0-4b6a-8564-3c249b591ae1 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:55 UTC by Ben.
 **At work, not prepared:** a state-back, no prep. Compacts since the last clear: 0. No restart is announced, and none is made while item 1's pause holds.
-**Ben stopped this chat's run through the list at about 12:58 UTC** (item 0): one item per turn, and Ben is answered before the next.
-The general manager was reset here at 13:02 UTC, from its prepared save `e1ecbab`; its two builders, #627 and #633, work on. The docs one is not prepared and has the follow-up of #625. No pull request is open here. `origin/main` stands at `fe16182`, green.
+**Ben stopped this chat's run through the list at about 12:58 UTC** (item 0). He turned down "one item per turn" as a rule; what he writes is answered first.
+The general manager was reset here at 13:02 UTC and is at work; pull requests #634 (for #627) and #635 (for #633) are open, both its. The docs one is not prepared and has #636 to dispatch. `origin/main` stands at `fe16182`, green.
 P11 reads "same" on 2026-12-30 (item 7).
 Not checked in this save: the older items under Next one by one, and Reference.
 Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
@@ -28,7 +28,7 @@ Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-0. **The planner's start line stops after the brief** (Ben's words, issues/427 issuecomment-8221663374): the proposed text stands there, and he is asked by button. On a yes: one pull request here (`PROJECT-RULES.md`, the template `central-planner.md`, `day.md`), and one message to each of the two other planners for theirs. It can go in one pull request with item 5.
+0. **The planner's start line** (issues/427 issuecomment-8221907910: the evaluation and the text). One pasted line gives the role, 166 of 166 times as a first message, so no second step. Ben is asked by button whether a planner waits after the overview when he pasted the line (recommended), or always goes on. On his answer: one pull request here (`PROJECT-RULES.md`, the template `central-planner.md`, `day.md`), and one message to each of the two other planners for theirs. It can go in one pull request with item 5.
 1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. It goes back on when #627 is live and two restarts went well while Ben watched: this planner says so on #619. The plans of both builders were read on 2026-12-30 and fit their tickets.
    - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. When #627 is merged: read #631 again before its card moves. **#633** (medium, the size alarm behind the app's notes) is in Ready too, another file.
 2. **The two steps owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836): the settings file goes into his configuration repository by a pull request; the line of item 3 is in it now, so it can be made (one more look at the file for a secret first); one line to the two other planners, on a ticket or when they are awake; the local memory note `count-scripts-for-295` goes.
@@ -37,7 +37,7 @@ Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
    - **One ask of the Dynasty planner is open:** Ben's global `CLAUDE.md`, "Token-gating loop", and `memory/token-gating-loop.md` still plan a compact, against #405 (dynasty's pull/1156 issuecomment-8220118104, F4): a pull request in his configuration repository, together with item 2.
 5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
-7. **#625:** Ben's trial is done (issues/625 issuecomment-8221630365). The docs manager prepares his choice on `microsoft-docs`, `grill-me` and `grill-with-docs` and sets `waits:planner`; Ben is asked once, for all three. The ticket that offers a second skill also takes F1 of PR #626's review (a test that no entry's skill head brings a hook).
+7. **#625:** Ben's trial is done, and he said yes to `microsoft-docs`, `grill-me` and `grill-with-docs` (issues/625 issuecomment-8221842910). The five entries are #636 (low, docs, Ready), with F1 of PR #626's review in it. After its merge Ben gets his steps in the queue, from the docs manager. #625 closes when a later change of any followed skill has reached his account.
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149).
 8. **What stays open in the git hook** after #614: the draft advisory GHSA-gp45-c8rq-2888, section T.
 9. **#551, two heavy builders:** live; the first measure is there (issues/551 issuecomment-8189108140). **#550,** the waiting line, stays `held`.
@@ -60,8 +60,8 @@ Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
 ### Waiting
 
 - **On Ben:** by button in this chat, the start line of item 0. Nothing in the queue; the ticked ponytail entry leaves with the docs manager's record.
-- **On the general manager:** the pull requests of #627 and #633, the parked measurement of #633's builder, and the last line of item 12's live check.
-- **On the docs manager:** the follow-up of #625 (item 7); later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
+- **On the general manager:** the pull requests #634 and #635, and the last line of item 12's live check.
+- **On the docs manager:** #636, then Ben's steps for the new skills; later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
 
 ### Peers
