@@ -10,7 +10,12 @@
 #      - a role session: a user message in the transcript starts with
 #        "Act as the", typed, sent as a message from another session, given as
 #        the argument of a typed command, or delivered inside a running turn
-#        (a queued message); or the FIRST user message of the session holds
+#        (a queued message); or the same words behind the app's own notes: a
+#        user message or a queued message whose text opens with whole blocks
+#        (<system-reminder>, <side-sessions-event>, only blanks and line breaks
+#        between them), then "Act as the " or the peer frame (#633); a start
+#        line inside a block, behind other words, or in a tool result is none;
+#        or the FIRST user message of the session holds
 #        a line "Task:" followed at once by a line that begins "Act as the "
 #        (a session its planner opened with the app's own start; the agent
 #        record decides first, #496);
@@ -182,6 +187,22 @@ COMMAND_MARKER='<command-args>Act as the '
 re_command='"(content|text)":"(<command-(message|name)>[^"<]*</command-(message|name)>(\\n|[[:space:]])*){1,2}<command-args>Act as the '
 # A queued peer message: the content string itself opens with the peer line.
 re_queued_peer='"content":"Another Claude session sent a message:(\\n|[[:space:]])*<cross-session-message[^>]*>(\\n|[[:space:]])*Act as the '
+# The app's own notes in front of a start line (#633): a text that opens with
+# whole blocks of the app (system-reminder, side-sessions-event, nothing but
+# blanks and line breaks between them), then the words, or the peer frame and
+# then the words. One PCRE over the head, in one program: a bash cut for each
+# block costs time that grows with the square of the line (strlen at every
+# position), and a block's body may be tens of kilobytes. The block is atomic,
+# so it ends at its first closing tag and a block can't swallow words that
+# stand between two blocks; a block never closed, other words in front, or the
+# line only inside a block gives no match. The type of the record (a queued
+# message, or a user message that is no tool result) is tested in the same
+# pattern, and a user message with the peer frame needs the peer record.
+NOTE_BLOCK='<(system-reminder|side-sessions-event)(?:\s[^>]*)?>(?>.*?</@@>)(?:\\[nrt]|\s)*+'
+BACKREF_1='\1' BACKREF_2='\2'
+NOTE_PEER='(?:Another Claude session sent a message:(?:\\n|\s)*)?<cross-session-message[^>]*>(?:\\n|\s)*Act as the '
+RE_NOTED='^(?:\{"type":"queue-operation","operation":"enqueue"[^\n]*?"content":"(?:'"${NOTE_BLOCK//@@/$BACKREF_1}"')++(?:Act as the |'"$NOTE_PEER"')'
+RE_NOTED+='|(?=[^\n]*"type":"user")(?![^\n]*tool_result)[^\n]*?"(?:content|text)":"(?:'"${NOTE_BLOCK//@@/$BACKREF_2}"')++(?:Act as the |(?=[^\n]*"kind":"peer")'"$NOTE_PEER"'))'
 role_line() {
   local queued=0
   if [[ $1 == "$QUEUE_LINE"* ]]; then
@@ -219,6 +240,13 @@ session_kind() {
       fi
     done
   done < <(head -c "$HEAD_BYTES" -- "$TRANSCRIPT" | grep -a -F -m 20 -e '"content":"Act as the ' -e '"text":"Act as the ' -e "$COMMAND_MARKER" -e "$PEER_MARKER")
+  # The app's notes in front of the start line (#633): one grep over the head
+  # already read, no second pass over the log. A grep without -P, or one that
+  # fails, finds no role.
+  if LC_ALL=C grep -qaP -e "$RE_NOTED" <<<"$data"; then
+    KIND=role
+    return 0
+  fi
   if [[ $data == *'"agentSetting":"'"$BUILDER_AGENT"'"'* ]]; then
     KIND=builder
     return 0

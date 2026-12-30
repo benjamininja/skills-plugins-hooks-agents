@@ -1429,3 +1429,178 @@ def test_a_task_line_not_followed_at_once_by_the_start_line_does_not_count(env):
         write_transcript(env.transcript, user_line(first), at(385_000))
         assert_silent(env.run())
     assert env.marks() == []
+
+
+# The start line behind the app's own notes (#633): a queued message and a plain user message
+
+NOTE_ONE = "<system-reminder>\nA made-up note about another session.\n</system-reminder>"
+NOTE_TWO = "<side-sessions-event>\nA made-up event of a side session.\n</side-sessions-event>"
+NOTE_THREE = '<system-reminder foo="bar">\nA third made-up note, with a tag < inside.\n</system-reminder>'
+
+
+def noted(text, blocks=1, between="\n\n"):
+    """The text with `blocks` whole blocks of the app in front, as the app joins them."""
+    notes = [NOTE_ONE, NOTE_TWO, NOTE_THREE][:blocks]
+    return between.join(notes) + between + text
+
+
+@pytest.mark.parametrize("blocks", [1, 3])
+def test_a_start_line_behind_notes_in_a_queued_message_counts(env, blocks):
+    write_transcript(env.transcript, user_line(BUILDER_START), queued_line(noted(ROLE_START, blocks)),
+                     at(315_000))
+    text, _ = context_of(env.run())
+    assert "has not compacted since its last clear" in text
+    assert "builder" not in text
+
+
+@pytest.mark.parametrize("blocks", [1, 3])
+def test_a_start_line_behind_notes_in_a_user_message_counts(env, blocks):
+    write_transcript(env.transcript, user_line(BUILDER_START), user_line(noted(ROLE_START, blocks)),
+                     at(315_000))
+    text, _ = context_of(env.run())
+    assert "has not compacted since its last clear" in text
+    assert "builder" not in text
+
+
+@pytest.mark.parametrize("between", ["\n", "\n\n", " ", "\r\n\r\n", ""])
+def test_blanks_and_line_breaks_between_the_notes_and_the_line_count(env, between):
+    write_transcript(env.transcript, user_line(noted(ROLE_START, 2, between)), at(315_000))
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
+    write_transcript(env.transcript, queued_line(noted(ROLE_START, 2, between)), at(315_000))
+    for mark in (env.tmp / "claude-context-alarm").glob("*"):
+        mark.unlink()
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
+
+
+def test_a_start_line_behind_notes_in_a_text_block_counts(env):
+    first = j({"isSidechain": False, "type": "user", "message": {
+        "role": "user", "content": [{"type": "text", "text": noted(ROLE_START, 3)}]}})
+    write_transcript(env.transcript, user_line(BUILDER_START), first, at(315_000))
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
+
+
+def test_a_start_line_sent_by_another_session_behind_notes_counts(env):
+    write_transcript(env.transcript, queued_line(noted(queued_peer_text(ROLE_START), 2)), at(315_000))
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
+    line = peer_line(ROLE_START, wrapper_text=ROLE_START).replace(
+        "Another Claude session sent a message:",
+        (NOTE_ONE + "\n\n").replace("\n", "\\n") + "Another Claude session sent a message:", 1)
+    write_transcript(env.transcript, user_line(BUILDER_START), line, at(315_000))
+    for mark in (env.tmp / "claude-context-alarm").glob("*"):
+        mark.unlink()
+    assert "has not compacted since its last clear" in context_of(env.run())[0]
+
+
+def test_a_start_line_behind_notes_is_found_on_a_batch_and_a_stop(env):
+    write_transcript(env.transcript, queued_line(noted(ROLE_START, 3)), at(315_000))
+    assert "has not compacted since its last clear" in context_of(batch(env))[0]
+    write_transcript(env.transcript, user_line(noted(ROLE_START, 3)), at(345_000))
+    assert json.loads(out(env.run("Stop")))["decision"] == "block"
+
+
+def test_a_start_line_inside_a_block_does_not_count(env):
+    inside = [f"<system-reminder>\n{ROLE_START}\n</system-reminder>",
+              f"<system-reminder>\nA note.\n{ROLE_START}\n</system-reminder>",
+              f"{NOTE_ONE}\n\n<side-sessions-event>\n{ROLE_START}\n</side-sessions-event>",
+              f"<system-reminder>\n{ROLE_START}"]  # a block that is never closed
+    for text in inside:
+        for line in (queued_line(text), user_line(text)):
+            write_transcript(env.transcript, user_line(BUILDER_START), line, at(385_000))
+            assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_a_start_line_behind_other_words_after_notes_does_not_count(env):
+    behind = [noted("Please Act as the planner", 1), noted("Ask the other one: " + ROLE_START, 3),
+              NOTE_ONE + " words " + ROLE_START, NOTE_ONE + "\n\nx\n\n" + ROLE_START,
+              noted(queued_peer_text("Ask the other one to Act as the planner."), 2)]
+    for text in behind:
+        for line in (queued_line(text), user_line(text)):
+            write_transcript(env.transcript, user_line(BUILDER_START), line, at(385_000))
+            assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_words_in_front_of_the_notes_do_not_count(env):
+    text = "Some words first. " + noted(ROLE_START, 1)
+    for line in (queued_line(text), user_line(text)):
+        write_transcript(env.transcript, user_line(BUILDER_START), line, at(385_000))
+        assert_silent(env.run())
+
+
+def test_notes_with_the_start_line_in_a_tool_result_do_not_count(env):
+    write_transcript(env.transcript, user_line(BUILDER_START), tool_result_line(noted(ROLE_START, 3)),
+                     at(385_000))
+    assert_silent(env.run())
+    write_transcript(env.transcript, user_line(BUILDER_START), tool_result_line(queued_line(noted(ROLE_START))),
+                     at(385_000))
+    assert_silent(env.run())
+    assert env.marks() == []
+
+
+def test_notes_alone_make_no_role(env):
+    for text in (noted("A plain question.", 3), NOTE_ONE):
+        for line in (queued_line(text), user_line(text)):
+            write_transcript(env.transcript, user_line(BUILDER_START), line, at(385_000))
+            assert_silent(env.run())
+
+
+def test_a_builder_whose_notes_quote_the_start_line_stays_a_builder(env):
+    quote = noted("Build ticket 633. The line Act as the planner is missed.", 2)
+    for lines in ([user_line(quote)], [queued_line(quote)],
+                  [user_line(f"<system-reminder>\n{ROLE_START}\n</system-reminder>")]):
+        builder_transcript(env.transcript, *lines, at(315_000))
+        text, _ = context_of(env.run())
+        assert "builder" in text and "prepare for a clear" not in text
+        for mark in (env.tmp / "claude-context-alarm").glob("*"):
+            mark.unlink()
+
+
+def test_long_notes_in_the_head_are_judged_in_time(env, capsys):
+    long_note = "<system-reminder>\n" + "A made-up note line. " * 2500 + "\n</system-reminder>"
+    assert len(long_note) > 50_000
+    others = [user_line(noted("Words, not a start line.", 1).replace(NOTE_ONE, long_note)) for _ in range(12)]
+    write_transcript(env.transcript, *others, queued_line(long_note + "\n\n" + ROLE_START),
+                     *([PAD_LINE] * 300), at(LIMIT))
+    assert env.transcript.stat().st_size > 700_000
+    start = time.monotonic()
+    result = env.run()
+    took = time.monotonic() - start
+    with capsys.disabled():
+        print(f"\n[context-alarm time] 13 long note lines in the head: {took:.3f}s")
+    assert took < 5
+    assert "prepare for a clear" in context_of(result)[0]
+
+
+def test_time_of_a_session_of_no_kind_with_a_full_head(env, capsys):
+    # The path every session without a start line takes: the whole head is judged and no role found.
+    write_transcript(env.transcript, user_line(BUILDER_START), user_line(noted("A plain question.", 3)),
+                     *([PAD_LINE] * 1300), at(LIMIT))
+    assert env.transcript.stat().st_size > 1_048_576
+    times = []
+    for _ in range(3):
+        start = time.monotonic()
+        assert_silent(env.run())
+        times.append(time.monotonic() - start)
+    with capsys.disabled():
+        print("\n[context-alarm time] no kind, full head: " + ", ".join(f"{t:.3f}s" for t in times))
+    assert min(times) < 3
+
+
+@pytest.mark.parametrize("closed", [True, False])
+def test_one_very_long_note_is_judged_in_time(env, closed, capsys):
+    # One line of about 900 KB fills the head: a closed block with the start line behind
+    # it counts, a block that is never closed gives no role, both in about the same time.
+    body = "A made-up note line. " * 43_000
+    note = "<system-reminder>\n" + body + ("\n</system-reminder>" if closed else "")
+    builder_transcript(env.transcript, queued_line(note + "\n\n" + ROLE_START), at(LIMIT))
+    assert env.transcript.stat().st_size > 900_000
+    start = time.monotonic()
+    result = env.run()
+    took = time.monotonic() - start
+    with capsys.disabled():
+        print(f"\n[context-alarm time] one note of 900 KB, closed={closed}: {took:.3f}s")
+    assert took < 5
+    text = context_of(result)[0]
+    assert ("prepare for a clear" in text) == closed
+    assert ("post your state on your ticket" in text) == (not closed)
