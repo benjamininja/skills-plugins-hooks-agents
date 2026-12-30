@@ -32,69 +32,56 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 14:38 UTC, by session 2214f425-3d3a-4859-8a50-198e9eb0108d, the lane's twenty-sixth start, after a clear by Ben.
-**At work, not prepared:** a push of the Next list between two saves. Compacts since the last clear: 0.
+2026-12-30, 16:10 UTC, by session 2214f425-3d3a-4859-8a50-198e9eb0108d, the lane's twenty-sixth start, after a clear by Ben.
+**Prepared for the night, at about 215K tokens.** Compacts since the last clear: 0. Ben ended the day for this lane alone at about
+16:07 UTC, by the planner's report: a relaxed end. No reset follows today.
+**The accuracy pass was made** at this save: every ticket and PR named here by `state_refs.py`, the board, `main` and the milestones live.
+Not checked: whether the milestone under Waiting is really done, which is the planner's to judge.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-30; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-PR #645 (#632), the general lane's, merged at 14:36 UTC as `d2f2495`. Whether the checkouts are pulled was not checked.
-The plan's weekly usage stood at 34% on 2026-12-30, 14:17 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
-No subagent, background run or builder of this lane is left.
-This block: 170 lines, 13334 bytes.
+`origin/main` stands at `7b45728` (PR #653), its tests green. Both checkouts were at `73ce9ba` by the general manager's line; the main
+checkout is at `7b45728`.
+The plan's weekly usage stood at 39% at this save. Look at it with `get_usage` before a reviewer or a builder is started.
+No subagent, background run, builder or open PR of this lane is left.
+This block: 83 lines, 5311 bytes. The read list: 42380 bytes, this block in it.
 
 ### Next
 
-1. **#625, the account follows the catalog:** six skills do, and Ben's try is done (issues/625 issuecomment-8222940257); #636 is closed.
-   Left: a later change of any followed skill on `main` reaches his account (issues/625 issuecomment-8221949308). After such a merge,
-   compare the account's copy with the catalog's. At the next change of ADR-0011: Revision 6 calls the skill call 'not known', and it works.
-2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
-   issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
-3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
-   view By result): not only the marks, also whether each open ticket's text, place and need still hold.
-   - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
-     --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
-     then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-30, 14:38 UTC: no mark.
-   - **The full read of 2026-12-30 is done and carried out,** at the planner's answer (issues/401 issuecomment-8224187418): 13 bodies,
-     three titles, `held` on #191 and #430, #426 closed, the cards. The report is issues/401 issuecomment-8224293959.
-     Left: #627's text, only when Ben has answered there and the planner asks for it.
-   - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
-     texts, by milestone. It cost about 590,000 tokens for three milestones, and 246,423 for the 27 tickets of 2026-12-30.
+1. **The work check, at each start:** save the output of `tools/board.py items benjamininja 4 --limit 400` to a file from Git Bash
+   (PowerShell adds a byte-order mark that the check can't read), then
+   `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run 2026-12-30, 16:09 UTC: no ticket
+   has a mark, one milestone has nothing open (Waiting). Ben wants everything within each milestone up to date, not only the
+   board (issues/401 issuecomment-8226844641).
+2. **#625, the account follows the catalog:** six skills do. Left: a later change of any of them on `main` reaches Ben's account
+   (issues/625 issuecomment-8221949308). None had changed by `7b45728`. After such a merge, compare the account's copy with the catalog's.
+   At the next change of ADR-0011: its Revision 6 still calls the skill call "Not known yet", and it works.
+3. **`/microsoft-docs` for builders:** Ben's three lines are in (issues/611 issuecomment-8188955810). No session has used the skill since,
+   by the transcripts. The first builder that does shows whether it works: one line on #611.
+4. **A full read of the tickets' texts:** only when Ben asks. The last was on 2026-12-30, carried out the same day (issues/401
+   issuecomment-8224293959). Method: the marks by script, then read-only subagents over the texts, by milestone. It cost 246,423
+   tokens for 27 tickets.
 
 ### Waiting
 
-- The Discord skill's move is done (Python-PowerBI-DynastyFantasyFootball#1149, closed 2026-12-30). The old upload in his account is gone too
-  (issues/625 issuecomment-8221919820).
-- For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
-  and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: nothing.
 - On the general manager: nothing.
-- On the planner: nothing. Ben's answer on #627's live proof is asked in the planner's chat.
+- On the planner: the milestone "The machine carries the sessions" has nothing open and nine closed tickets. The planner closes a
+  milestone when its "Done when" is true (`docs/work-standard.md`, "Milestones").
+- For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
+  and `--only P11` runs one pair (PR #624); the page does not name `--only`.
 
 ### In flight
 
-- No builder.
-- Closed out: `t636-five-skills`, `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
-  `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
-  origin are left for the general manager's sweep.
+- No builder and no open PR.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
-- #528, 2026-12-27: went right. PR #542 merged as `3ff1f60` on Ben's word; tier held, no blocking finding.
-- #55, 2026-12-27: went right. PR #553 merged on Green as `8ab8f66`; tier held, no blocking finding, closed out.
-- #567, 2026-12-27: **counts as gone wrong:** three blocking findings, one of them upheld after the round
-  (pull/569 issuecomment-8126066486). The tier held. PR #569 merged on Green as `36ef831`.
-- #571, 2026-12-27: went right. PR #572 merged on Green as `dfb1b99`; tier held, no blocking finding, closed out.
-- #432, 2026-12-27: went right. PR #575 merged as `a0d9e03` on Ben's word; tier held, no finding, closed out.
-- #57, 2026-12-28: went right. PR #583 merged as `e360aa4` on Ben's word; tier held, one advisory finding, closed out.
-- #590, 2026-12-28: went right. PR #592 merged as `5fcfe06` on Ben's word; tier held, no finding, closed out.
-- #585, 2026-12-28: went right. PR #593 merged as `4eebfce` on Ben's word; tier held, no blocking finding, closed out.
-- #587, 2026-12-28: went right. PR #595 merged as `357dce4` on Ben's word; tier held, two advisory findings (#596).
-  It had Ben's go too. Closed out.
-- #588, 2026-12-28: went right. PR #598 merged as `c220a73` on Ben's word; tier held, one advisory finding, which came
-  from the ticket's own text and was fixed before the merge. Closed out.
-- #599, 2026-12-28: went right. PR #600 merged as `f937a7e` on Ben's word; tier held, no finding, closed out.
-- #596, 2026-12-28: went right. PR #602 merged as `1094d4a` on Ben's word; tier held, no finding, closed out.
-- #636, 2026-12-30: went right. PR #640 merged as `ba66ecd` on Ben's word; tier held, one advisory finding. It had Ben's go too.
+Thirteen, each merged and closed out; the tier held in every one.
+
+- **Went right, twelve:** #528 (PR #542), #55 (PR #553), #571 (PR #572), #432 (PR #575), #57 (PR #583), #590 (PR #592), #585 (PR #593),
+  #587 (PR #595), #588 (PR #598), #599 (PR #600), #596 (PR #602), #636 (PR #640). #587 and #636 had Ben's go too.
+- **Counts as gone wrong, one:** #567 (PR #569), three blocking findings, one of them upheld after the round
+  (pull/569 issuecomment-8126066486).
 
 ### Peers
 
@@ -110,93 +97,19 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- None with a date. The weekly vendor report on #43 is read when it comes; PR #618 took in the two updates that waited.
+- **2027-01-04, Monday:** the weekly vendor report on #43. PR #618 took in the two updates that waited.
+- **2027-02-20:** has a milestone of this repository closed, or is one close to it (`docs/work-standard.md`, "What keeps it true")?
 
 ### Decided since the last merged state PR
 
-- 2026-12-26, Ben, by the planner's report: a docs manager, with #487 first.
-- 2026-12-26, Ben by button here: results plus Upkeep, seven for tools
-  (issues/487 issuecomment-8094615279). Its third answer, on kinds, is replaced below.
-- 2026-12-26, Ben here: the shared columns, if they passed a stress test, and they did;
-  tools waits for the planners (issuecomment-8094747641). By button: links for order of
-  work, one view per project (issuecomment-8094839641).
-- 2026-12-26, Ben by button here: links only for real needs, the `backlog` label goes, and
-  yes to dynasty's ten, Dugout Standard's six and the tools regroup
-  (issuecomment-8095060674). Tools was regrouped the same day; the read-back is there.
-- 2026-12-26, Ben by button here: an assignee is always a person (issuecomment-8095194268);
-  PR #492 merged at `8d5b7e1` as `7309444` (pull/492 issuecomment-8095295578).
-- 2026-12-26, Ben by button here: what no lane covers goes to the docs manager first, who drafts a
-  proposal; the planner decides (issues/487 issuecomment-8096013073).
-- 2026-12-26, Ben by button in the planner's chat: five columns, GitHub fills In Review
-  (issues/487 issuecomment-8096406121). PR #502 merged at `1fb6021` as `f0ee3d0` on his word here
-  (pull/502 issuecomment-8096706983). In Review is proven on board 4 (issuecomment-8096840185).
-- 2026-12-26: PR #506 is on `main`; the clean-up of #487 is done but for PR #514: lanes, the Ready
-  column, `held` and colors (issues/487 issuecomment-8098370997).
-- 2026-12-26, Ben by button in the planner's chat: `human-led` in place of `owner-led`, and the
-  Assignee says who (issuecomment-8098300810). In tools it stands on nine tickets (8098537874).
-- 2026-12-26, Ben here: every ticket has a kind, closed ones too, in all three projects, and the
-  history holds no bad precedent (issuecomment-8098699503). Tools is done: 232 tickets have a kind.
-- 2026-12-26, Ben by button here: "Close all 16". Closed, with 24 closed tickets marked `Replaced:`
-  (issuecomment-8098834903).
-- 2026-12-26, Ben by button here: PR #514 merged at `211dee4` as `37965db`
-  (pull/514 issuecomment-8098987854).
-- 2026-12-26, Ben by button here, the seven talks and the boards' columns (issues/487
-  issuecomment-8099370618): #54 remove, #53 pointers out, #50 into #176 with natural use first,
-  #215 closed, #426 a one-day trial, #226 the full walkthrough later, #382 the long guide now, the same
-  columns on all three boards, no view by lane.
-- 2026-12-26, Ben in the Tools planner's chat: a soft end of the day, and the docs managers bring
-  everything up to date (issues/427 issuecomment-8100272320).
-- 2026-12-27, Ben by button here: "Close it now". #487 is closed, and #528 holds the rest
-  (issues/487 issuecomment-8120193513).
-- 2026-12-27, Ben by button here: the handoff guide stays for SpunkyLlama only, and is updated once,
-  after #185 merges (#533, its body).
-- 2026-12-27, Ben, typed here: "go ahead with the handoff guide now", so #533 goes before #528
-  (issues/533 issuecomment-8120985036).
-- 2026-12-27, Ben, typed here, on the view By result: "Let's make sure that everything remains up to date
-  within here. Not just the project view. I mean, everything within each of our milestones."
-- 2026-12-27, Ben by button here: "Merge" for PR #542 at `a3b98c3` (pull/542 issuecomment-8122260060), and
-  "Correct, then merge" for the title of PR #537 (pull/537 issuecomment-8121750498).
-- 2026-12-27, Ben by button here: "Close the map" for #472, closed with the full-machine half not
-  measured (issues/472 issuecomment-8122471041).
-- 2026-12-27, Ben by button here: "Both, PR 546 first" (issues/545 issuecomment-8122884460), and "Merge" for
-  PR #546 at `16a18d4` (pull/546 issuecomment-8123164033).
-- 2026-12-27, Ben by button here: "Merge now" for PR #554 at `316c155` (pull/554 issuecomment-8123977039).
-- 2026-12-27, Ben by button here: "Merge now" for PR #556 at `a8fe2ab`, which closed #52
-  (pull/556 issuecomment-8124792372).
-- 2026-12-27, Ben by button in the planner's chat, by its report: "All 18, full audit" for #547 and #176
-  (issues/545 issuecomment-8123734860).
-- 2026-12-27, Ben by button here: "Start, keep the line" for #51 (issues/51 issuecomment-8125002690).
-- 2026-12-27, Ben by button here: "Merge" for PR #565 at `d17ec81`; the model may start the new skill
-  (pull/565 issuecomment-8125532703).
-- 2026-12-27, Ben by button here: "Merge" for PR #575 at `a89f146` (pull/575 issuecomment-8126489258).
-- 2026-12-28, Ben by button here, in his own words: the recommendation for PR #580 at `03f5c6e` accepted, so merged as
-  `16cddcc`; the safety audit's table is answered with no flag change (issues/547 issuecomment-8149884223).
-  The three updates newer than his run wait for the next round on #43.
-- 2026-12-28, Ben by button here: "Merge" for PR #583 at `eed0da3` (pull/583 issuecomment-8150593827), and on the
-  skills "All 13", "Those three" and "Rounds of up to 4" (issues/176 issuecomment-8150594389).
-- 2026-12-28, Ben by button here: "Yes, after 9:00" for #581 (issues/581 issuecomment-8150855101), and "Merge" for
-  PR #589 at `ca8a0f7`, the MIT license with it (pull/589 issuecomment-8159885056).
-- 2026-12-28, Ben by button here: "Merge" for PR #592 at `12fc31c` (pull/592 issuecomment-8160471851), and "Merge" for PR #593 at
-  `7017221` (pull/593 issuecomment-8162220904), and "Merge" for PR #595 at `b5814a9`
-  (pull/595 issuecomment-8163790628).
-- 2026-12-28, Ben by button here: "Merge" for PR #598 at `270e10d` (pull/598 issuecomment-8165007172).
-- 2026-12-28, Ben by button here: "Merge" for PR #600 at `338b12a` (pull/600 issuecomment-8165367747).
-- 2026-12-28, Ben by button here: "Merge" for PR #602 at `6a84861` (pull/602 issuecomment-8165974896).
-- 2026-12-28, Ben by button in the pane: the audit of all 18 skills starts (issues/176 issuecomment-8165062693).
-- 2026-12-29, Ben by button here: "All three, setup first" (issues/401 issuecomment-8186806418).
-- 2026-12-29, Ben by button here: "Clean up and extend check" for the old skill copies; all five July plans leave the README
-  (issues/613 issuecomment-8187627929).
-- 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #618 at `c36f8f2` (pull/618 issuecomment-8188139925), and for PR #617 at
-  `7584f5b` (pull/617 issuecomment-8188140734).
-- 2026-12-29, Ben by button here: "All three projects" for `/microsoft-docs` (issues/611 issuecomment-8188213560).
-- 2026-12-29, Ben, from the pane and by button here: the four uploads stay, which replaces the clean-up above, and his account is to
-  follow "Ben's own catalog" (issues/613 issuecomment-8188397423).
-- 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #622 at `824020c` (pull/622 issuecomment-8189200478), after three
-  additions he asked for (issues/613 issuecomment-8188937587); and 'Caveman lite' stays in his preferences (issuecomment-8189217665).
-- 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #626 at `7d51daa` (pull/626 issuecomment-8189678691).
-- 2026-12-30, Ben, typed here: the three other skills are added "the same way" (issues/625 issuecomment-8221842910); by button here: "Delete the
-  old upload (Recommended)" for the Discord skill and "Yes, delete all four (Recommended)" for the packed files (issuecomment-8221869153).
-- 2026-12-30, Ben by button here: "Merge (Recommended)" for PR #640 at `ecd8c36` (pull/640 issuecomment-8222696439).
+Only what a fresh session must know before it opens the ticket; every other decision stands on its own ticket and in this file's history.
+
+- 2026-12-26: a session assigns no person without that person's word (issues/487 issuecomment-8095194268), and every ticket has a kind,
+  closed ones too (issuecomment-8098699503).
+- 2026-12-27: the handoff guide is written for SpunkyLlama only (#533, its body).
+- 2026-12-29 and 2026-12-30: his Claude account follows "Ben's own catalog" for six skills (issues/613 issuecomment-8188397423), and
+  their old uploads are gone. The three uploads left, `react-expert`, `github-mastery` and `k12-dashboard-mockup`, stay: this
+  catalog holds no version of them (issues/625 issuecomment-8221869153, issuecomment-8222940257).
 
 ## Reference
 
