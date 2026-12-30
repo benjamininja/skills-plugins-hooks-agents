@@ -36,17 +36,15 @@ This file stands in for `MANAGER.md` in that read list.
 not prepared. Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-30, after the clear; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stands at `297851c` (PR #650), its tests still running at 17:02 UTC. The main checkout and the live clone are at `7b45728`.
+`origin/main`, the main checkout and the live clone are at `b514f9c` (PR #654), its tests green. The general manager merges nothing more
+today before its reset.
 The plan's weekly usage stood at 42% at 17:02 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 
 ### Next
 
-0. **#655, dispatch the builder `tls-d655-apply-commit`** (tier low, under the trial of #300; the name is Ben's, #657). The start check
-   passed at 17:02 UTC: open, no blocker, no mark, card in Ready, author and editor the owner, commands allowed by the builders'
-   settings, dry run clean. It waits only for the main checkout to be level with `origin/main`; the general manager was asked at
-   17:03 UTC to send both heads after its pulls. Then: `-Apply`, the row U1 of section U of the draft advisory to the builder by
-   message (never on GitHub), the dispatch line on the ticket, the card to In Progress. The builders' settings refuse any shell line
-   that names the script before `--apply`, a search or a commit message too: the brief says to use the Grep tool and body files.
+0. **#655, watch the builder** (In flight, below). It messages this session when its PR is green, at a park, at a denied call and at its
+   end; one look after 60 quiet minutes. Then the code review if the ruleset covers it, the re-proof, the merge on Green alone, the
+   closeout. The private part (section U, U1 of the draft advisory) was sent to it by message and never goes on GitHub.
 1. **The work check, at each start:** save the output of `tools/board.py items benjamininja 4 --limit 400` to a file from Git Bash
    (PowerShell adds a byte-order mark that the check can't read), then
    `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run 2026-12-30, 17:01 UTC: only #656
@@ -64,7 +62,7 @@ The plan's weekly usage stood at 42% at 17:02 UTC. Look at it with `get_usage` b
 ### Waiting
 
 - On Ben: nothing.
-- On the general manager: the line with both heads after its closeout pulls (#655, above).
+- On the general manager: nothing.
 - On the planner: the milestone "The machine carries the sessions" has nothing open and nine closed tickets. The planner closes a
   milestone when its "Done when" is true (`docs/work-standard.md`, "Milestones").
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
@@ -72,11 +70,12 @@ The plan's weekly usage stood at 42% at 17:02 UTC. Look at it with `get_usage` b
 
 ### In flight
 
-- No builder and no open PR.
+- `tls-d655-apply-commit`, #655, tier low, dispatched 2026-12-30 from `b514f9c`; session 5411fb62-91e7-4d6f-81b1-7edeabb76009,
+  branch `worktree-tls-d655-apply-commit`. No PR yet.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
-Thirteen, each merged and closed out; the tier held in every one.
+Fourteen. #655 is running; the thirteen others are merged and closed out, and the tier held in every one.
 
 - **Went right, twelve:** #528 (PR #542), #55 (PR #553), #571 (PR #572), #432 (PR #575), #57 (PR #583), #590 (PR #592), #585 (PR #593),
   #587 (PR #595), #588 (PR #598), #599 (PR #600), #596 (PR #602), #636 (PR #640). #587 and #636 had Ben's go too.
