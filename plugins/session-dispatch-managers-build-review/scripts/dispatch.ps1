@@ -76,11 +76,13 @@
        than heavy places are free; a start with no place has every place
        before it. So a heavy -Apply without -Wait is refused (the line hold)
        while as many wait as places are free, and the refusal names who is
-       first. A run of the same project and name is refused while one waits.
-       -Wait (only with -Heavy and -Apply): a start that meets the memory
-       hold, the heavy hold or the line hold takes a place and looks again
-       every 60 seconds; when no hold stands it reads the owner's list, the
-       ticket, the rows, the memory and the worktree afresh, then goes on. A
+       first. A heavy run of the same project and name is refused while one
+       waits. -Wait (only with -Heavy and -Apply): a start that meets the
+       memory hold, the heavy hold or the line hold takes a place and looks
+       again every 60 seconds; when no hold stands it reads the owner's list,
+       the settings file, the ticket, the rows, the memory and the worktree
+       afresh (a builder of its name live in the worktree by then refuses
+       it), then goes on. A
        place whose process ended holds nobody, but the same project and name
        that asks again with -Wait within 30 minutes of its last look gets its
        old time back; later it starts at the end. A dead place older than
@@ -513,6 +515,9 @@ function Get-DirKey([string]$Path) {
 }
 
 # A. The settings file the session gets must say which GitHub login it acts with.
+# A script block, run in this scope with a dot, so that a start that has waited
+# in the heavy line judges the file again.
+$readSettings = {
 try {
     $sessionSettings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
 } catch {
@@ -551,6 +556,8 @@ if ($hasToken) {
 } elseif ($ghDirSet) {
     Refuse "$settingsPath has env.GH_CONFIG_DIR, but the config file has no builderToken, so the token would not be made for it. The owner adds builderToken to the config file, or takes the env line out"
 }
+}
+. $readSettings
 
 # The Python for app_token.py: py -3, python, then python3, the first that runs
 # a one-line version check as 3.8 or later. app_token.py uses the standard
@@ -1250,6 +1257,9 @@ if ($Heavy) {
 # -Wait: a start that meets a hold takes a place in the line and looks again,
 # until no hold stands. The memory hold keeps the place too. With an override
 # nothing waits.
+# The place is covered from here to the mark by one finally: a stop (Ctrl-C)
+# anywhere in between leaves a dead place, as a killed run does, never a live one.
+try {
 if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
     try {
         [void][IO.Directory]::CreateDirectory($lineDir)
@@ -1275,40 +1285,43 @@ if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
     . $judge
     $number = $lineAhead.Count + 1
     Write-Output "line:      waits for a heavy place: number $number of $($lineLive.Count) in the line, since $(Format-Utc $script:placeAsked)$back"
-    $waited = $false
-    try {
-        while ($true) {
-            if (-not $first.Ok) { Refuse "nothing was started: $($first.Why)" }
-            if ($holds.Count -eq 0) { break }
-            if ($lineAhead.Count + 1 -ne $number) {
-                $number = $lineAhead.Count + 1
-                Write-Output "line:      number $number of $($lineLive.Count) in the line now"
-            }
-            if (([DateTime]::UtcNow - $waitFrom).TotalSeconds -ge $lineLongestSeconds) {
-                Refuse "this start waited $(Format-Span $lineLongestSeconds), the longest wait, for a heavy place, and its turn did not come ($($holds -join '; ')). Nothing was made"
-            }
-            Start-Sleep -Seconds $lineLookSeconds
-            [void](Write-Place $placePath $script:placeAsked)
-            . $readList
-            if (-not $isListed) { Refuse "this project is not on the owner's list any more ($listPath). Nothing was made" }
-            . $judge
+    while ($true) {
+        if (-not $first.Ok) { Refuse "nothing was started: $($first.Why)" }
+        if ($holds.Count -eq 0) { break }
+        if ($lineAhead.Count + 1 -ne $number) {
+            $number = $lineAhead.Count + 1
+            Write-Output "line:      number $number of $($lineLive.Count) in the line now"
         }
-        $waited = $true
-    } finally {
-        # A stop (Ctrl-C) leaves a dead place, as a killed run does.
-        if (-not $waited -and $script:ownPlace) { Close-Place -Keep }
+        if (([DateTime]::UtcNow - $waitFrom).TotalSeconds -ge $lineLongestSeconds) {
+            Refuse "this start waited $(Format-Span $lineLongestSeconds), the longest wait, for a heavy place, and its turn did not come ($($holds -join '; ')). Nothing was made"
+        }
+        Start-Sleep -Seconds $lineLookSeconds
+        [void](Write-Place $placePath $script:placeAsked)
+        . $readList
+        if (-not $isListed) { Refuse "this project is not on the owner's list any more ($listPath). Nothing was made" }
+        . $judge
     }
 
     # Its turn: what was judged before the wait is judged afresh before anything
     # is made. The rows, the memory and the list were read at the last look.
-    if ($ticketGiven) {
-        $extraLines = @()
-        . $readTicket
-    }
+    $extraLines = @()
+    . $readSettings
+    if ($ticketGiven) { . $readTicket }
     $hasWorktree = Test-Path -LiteralPath $worktree -PathType Container
     $worktreeAdmin = if ($hasWorktree) { Get-AdminDir $worktree } else { $null }
     if ($hasWorktree -and -not $worktreeAdmin) {
         Refuse "-Heavy was passed, but the worktree $worktree names no admin folder in its .git file, so the heavy mark cannot be kept. Nothing was made"
+    }
+    # A builder of this name started in the worktree during the wait (a row in
+    # it, or a dispatch of it still running) is not joined by a second one.
+    if ($hasWorktree) {
+        $rowsHere = @($first.All | Where-Object {
+            $_.state -ne 'stopped' -and $_.cwd -and (Get-WorktreeTop ([string]$_.cwd) $main) -ieq (Get-Folder $worktree)
+        })
+        $markHere = if ($worktreeAdmin) { Read-Mark $worktreeAdmin } else { $null }
+        if ($rowsHere.Count -gt 0 -or ($markHere -and $markHere.InFlight)) {
+            Refuse "a builder named $Name runs in $worktree now, started while this start waited, so a second one is not started. Nothing was made"
+        }
     }
     Write-Output "line:      its turn has come after $([math]::Round(([DateTime]::UtcNow - $waitFrom).TotalMinutes, 1)) min; going on"
 }
@@ -1409,6 +1422,10 @@ if ($admin) {
 }
 # The mark holds the heavy place now, so this run's place in the line goes.
 Close-Place
+} finally {
+    # Only a stop reaches here with a place still open: it is left dead.
+    if ($script:ownPlace) { Close-Place -Keep }
+}
 
 # 6. Setup.
 if (-not $NoSetup) {

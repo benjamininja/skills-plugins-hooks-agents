@@ -571,12 +571,15 @@ seconds, and goes on into the start when no hold stands.
   time back; later it starts at the end. A dead place older than that is
   removed by the next heavy run with `-Apply`. A stop (Ctrl-C) leaves a dead
   place, as a killed run does.
-- **One run per project and name.** A second run of the same project and
-  name, with or without `-Wait`, is refused while one waits, and nothing is
-  made.
+- **One run per project and name.** A second heavy run of the same project
+  and name, with or without `-Wait`, is refused while one waits, and nothing
+  is made. A run without `-Heavy` does not read the line, so it is not
+  refused; when the waiting run's turn comes and a builder of its name runs
+  in the worktree by then (a row there, or a dispatch of it still running),
+  the waiting run is refused and starts no second one.
 - **Read again after the wait.** Before anything is made, the owner's list,
-  the ticket (body, author, editor), the rows, the memory and whether the
-  worktree is there are judged afresh. A ticket that would be refused now is
+  the settings file the session gets, the ticket (body, author, editor), the
+  rows, the memory and whether the worktree is there are judged afresh. A ticket that would be refused now is
   refused. A read of the rows that fails ends the wait with that refusal;
   a memory read that fails is a memory hold and keeps the place.
 - **Its place goes** right after the heavy mark is written, so there is no

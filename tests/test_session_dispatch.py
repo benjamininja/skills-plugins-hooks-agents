@@ -3014,6 +3014,49 @@ def test_the_line_folder_is_beside_the_owners_list_and_the_place_is_removed_afte
     assert "UTF8Encoding($false)" in body and "[IO.File]::Move(" in body and "[IO.File]::Replace(" in body
 
 
+def test_a_builder_of_the_same_name_started_during_the_wait_refuses_the_waiting_run(line):
+    heavy_busy(line, "pbi-1")
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+
+    # the heavy builder ends, and a builder named fix-42 was started in the worktree meanwhile
+    write_rows_whole(line, [line.rows["fix-42"]])
+    done = run.finish()
+
+    refused(done, "fix-42", "runs in")
+    assert started_names(line) == []
+    assert not (line.main / ".git" / "worktrees" / "fix-42" / "dispatch-mark").exists()
+    assert not own_place(line).exists()
+
+
+def test_a_settings_file_changed_during_the_wait_is_judged_again(line):
+    keyed(line)
+    heavy_busy(line, "pbi-1")
+    run = Run(line, "fix-42", wait_line("-NoTicket", "test job"))
+    wait_for(lambda: own_place(line).exists(), what="the place")
+
+    path = line.main / ".claude" / "builders.settings.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["env"]["GH_TOKEN"] = "x"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    write_rows_whole(line, [])
+    done = run.finish()
+
+    refused(done, "GH_TOKEN")
+    assert started_names(line) == [] and token_calls(line) == []
+    assert not own_place(line).exists()
+
+
+def test_one_finally_covers_the_place_from_its_writing_to_the_mark():
+    body = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[1]
+    opened = body.index("# The place is covered from here to the mark")
+    written = body.index("if (-not (Write-Place $placePath $script:placeAsked))")
+    mark = body.index("Set-Content -LiteralPath (Join-Path $admin $markFile)")
+    closed = body.index("if ($script:ownPlace) { Close-Place -Keep }")
+
+    assert opened < written < mark < body.index("Close-Place", mark) < closed < body.index("# 6. Setup")
+
+
 def test_the_texts_name_the_wait_and_the_line():
     readme = " ".join((PLUGIN / "README.md").read_text(encoding="utf-8").split())
     reference = " ".join((PLUGIN / "skills" / "session-dispatch" / "references" / "dispatch.md")
