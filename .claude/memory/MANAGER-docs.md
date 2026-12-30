@@ -58,7 +58,7 @@ This block: 172 lines, 13690 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-30, 11:54 UTC: one mark, #628 has no lane and no milestone, told to the planner.
+     2026-12-30, 11:54 UTC: one mark, #628, which the planner has set since.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
@@ -70,7 +70,7 @@ This block: 172 lines, 13690 bytes.
   and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: nothing. His cleanup of old copies is done and checked (issues/625 issuecomment-8221919820), and its entry has left the queue.
 - On the general manager: one line at the merge of PR #634 (Next, 1).
-- On the planner: lane and milestone of #628.
+- On the planner: nothing.
 
 ### In flight
 
