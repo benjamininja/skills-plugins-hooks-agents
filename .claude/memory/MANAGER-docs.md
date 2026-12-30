@@ -32,53 +32,48 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 17:05 UTC, by session c4fe8e34-b21a-4de4-b6bc-4a7b89e67287, the lane's twenty-seventh start, after a clear by Ben. At work,
-not prepared. Compacts since the last clear: 0.
+2026-12-30, 18:23 UTC, by session c4fe8e34-b21a-4de4-b6bc-4a7b89e67287, the lane's twenty-seventh start, after a clear by Ben.
+**Prepared for the night, at about 310K tokens.** Compacts since the last clear: 0. The day is over since 18:05 UTC, by the planner's
+report: a relaxed end. No builder, reviewer, background run or worktree of a builder is left in this lane.
+**The accuracy pass was made** at this save: every ticket and PR named here by `state_refs.py`, the work check over the tickets and the
+board, `main` and both checkouts live. Not checked: the new head of PR #662, which the planner has still to push.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-30, after the clear; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main`, the main checkout and the live clone are at `d84bc29` (PR #658); its tests were running at the last look. `a00cb0f` is green.
-The plan's weekly usage stood at 42% at 17:02 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
+`origin/main` stands at `c1b018a` (PR #663), its tests green; the main checkout and the live clone are level with it.
+The plan's weekly usage stood at 44% at this save.
+This block: 80 lines, 5562 bytes. The read list: 42672 bytes, this block in it.
 
 ### Next
 
-0. **#661, watch the builder** (In flight, below). It messages this session when its PR is green, at a park, at a denied call and at its
-   end; one look after 60 quiet minutes. Then one code review at `low`, the re-proof, the merge on Green alone (only `tools/` and
-   `tests/` change), one line to the general manager for the pull, the closeout.
-1. **The work check, at each start:** save the output of `tools/board.py items benjamininja 4 --limit 400` to a file from Git Bash
-   (PowerShell adds a byte-order mark that the check can't read), then
-   `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run 2026-12-30, 17:01 UTC: only #656
-   has marks (new, `tier:unset`, the planner's to fill), one milestone has nothing open (Waiting). Ben wants everything within each milestone up to date, not only the
-   board (issues/401 issuecomment-8226844641).
-2. **#625, the account follows the catalog:** six skills do. Left: a later change of any of them on `main` reaches Ben's account
-   (issues/625 issuecomment-8221949308). None had changed by `297851c`. After such a merge, compare the account's copy with the catalog's.
+1. **PR #662, the planner's texts on `--apply`** (the weekly issue, `CLAUDE.md`, the agent file, one README line). The first review stands
+   at `7e7eb94`: no blocking finding, three advisories (pull/662 issuecomment-8229974011), and the planner takes them in with a new head.
+   Then: read what changed since `7e7eb94` and have it reviewed if it is rule text, the read of the workflow change by dff-planner,
+   which the Tools planner asks for, the re-proof, and Ben's merge word by button at that head. Best before the weekly issue of 2027-01-04.
+2. **One follow-up ticket, `tier:unset`,** for the two advisories of PR #663 (pull/663 issuecomment-8230217026): the wording for a
+   local-only file, and the usage text at the script's head. Not filed tonight, because the day was over. If the planner settles
+   F1 of PR #662 with the auditor first, the order the script prints (its reapply ritual) belongs in it too.
+3. **#625, the account follows the catalog:** six skills do. Left: a later change of any of them on `main` reaches Ben's account
+   (issues/625 issuecomment-8221949308). None had changed by `c1b018a`. After such a merge, compare the account's copy with the catalog's.
    At the next change of ADR-0011: its Revision 6 still calls the skill call "Not known yet", and it works.
-3. **`/microsoft-docs` for builders:** Ben's three lines are in (issues/611 issuecomment-8188955810). No session has used the skill since,
-   by the transcripts. The first builder that does shows whether it works: one line on #611.
-4. **A full read of the tickets' texts:** only when Ben asks. The last was on 2026-12-30, carried out the same day (issues/401
-   issuecomment-8224293959). Method: the marks by script, then read-only subagents over the texts, by milestone. It cost 246,423
-   tokens for 27 tickets.
 
 ### Waiting
 
-- On Ben: nothing.
-- On the general manager: nothing.
-- On the planner: nothing. The milestone "The machine carries the sessions" stays open until the count of 2027-01-04, by the planner's
-  word of 2026-12-30: its "Done when" asks for a normal day. The outdated lines on `--apply` in the weekly issue, `CLAUDE.md`,
-  `vendor-sync-reapply.md` and the README come in a pull request of the planner's own (#661).
+- On Ben: nothing. The merge question for PR #662 comes with its new head.
+- On the planner: the new head of PR #662.
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page does not name `--only`.
 
 ### In flight
 
-- `tls-d661-up-to-date`, #661, tier low, dispatched 2026-12-30 from `d84bc29`; session f240543f-2183-450f-bdaa-510270c17902, branch
-  `worktree-tls-d661-up-to-date`. No PR yet.
+- No builder. Open PR: #662, the planner's, at `7e7eb94`, waiting for its new head.
 
 ### Dispatched under the trial of #300 (to 2027-01-04)
 
-Fifteen. #661 is running; the fourteen others are merged and closed out, and the tier held in every one.
+Fifteen, each merged and closed out; the tier held in every one.
 
-- **Went right, thirteen:** #655 (PR #660; one blocking finding, fixed in the round; one refused call, settled by Ben), #528 (PR #542), #55 (PR #553), #571 (PR #572), #432 (PR #575), #57 (PR #583), #590 (PR #592), #585 (PR #593),
-  #587 (PR #595), #588 (PR #598), #599 (PR #600), #596 (PR #602), #636 (PR #640). #587 and #636 had Ben's go too.
+- **Went right, fourteen:** #528 (PR #542), #55 (PR #553), #571 (PR #572), #432 (PR #575), #57 (PR #583), #590 (PR #592), #585 (PR #593),
+  #587 (PR #595), #588 (PR #598), #599 (PR #600), #596 (PR #602), #636 (PR #640), #655 (PR #660), #661 (PR #663). #587 and #636 had
+  Ben's go too. #655 had one blocking finding, fixed in the round, and one refused call, settled by Ben.
 - **Counts as gone wrong, one:** #567 (PR #569), three blocking findings, one of them upheld after the round
   (pull/569 issuecomment-8126066486).
 
@@ -96,15 +91,18 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 
 ### Reads and checks due
 
-- **2027-01-04, Monday:** the weekly vendor report on #43. PR #618 took in the two updates that waited.
+- **At each start, the work check:** save the output of `tools/board.py items benjamininja 4 --limit 400` to a file from Git Bash
+  (PowerShell adds a byte-order mark that the check can't read), then
+  `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run 2026-12-30, 18:20 UTC: no ticket has
+  a mark; the milestone "The machine carries the sessions" has nothing open and stays open until the planner's count of 2027-01-04.
+- **2027-01-04, Monday:** the weekly vendor report on #43.
 - **2027-02-20:** has a milestone of this repository closed, or is one close to it (`docs/work-standard.md`, "What keeps it true")?
+- **The first builder that uses `/microsoft-docs`** shows whether it works: one line on #611 (issuecomment-8188955810).
+- **A full read of the tickets' texts:** only when Ben asks; the method and the cost are on #401 (issuecomment-8224293959).
 
 ### Decided since the last merged state PR
 
-Only what a fresh session must know before it opens the ticket; every other decision stands on its own ticket and in this file's history.
-
-- 2026-12-26: a session assigns no person without that person's word (issues/487 issuecomment-8095194268), and every ticket has a kind,
-  closed ones too (issuecomment-8098699503).
+- 2026-12-26: every ticket has a kind, closed ones too (issues/487 issuecomment-8098699503).
 - 2026-12-27: the handoff guide is written for SpunkyLlama only (#533, its body).
 - 2026-12-29 and 2026-12-30: his Claude account follows "Ben's own catalog" for six skills (issues/613 issuecomment-8188397423), and
   their old uploads are gone. The three uploads left, `react-expert`, `github-mastery` and `k12-dashboard-mockup`, stay: this
@@ -160,3 +158,6 @@ Only what a fresh session must know before it opens the ticket; every other deci
   one is switched off first. Uploads are listed at claude.ai/customize/skills/yours.
 - Whether a session reads a rule is counted by its tool calls that name the file: 1,089 of 1,094 for the preferences (issues/613
   issuecomment-8189217665).
+- The builders' settings allow `git restore` with `--source origin/main` only, and Ben kept it so for #655 (issuecomment-8228928944): a brief
+  says to run the new tests before the script is changed, so that no file has to be taken back. They also refuse a shell line that
+  names `update_vendor_skills.py` before `--apply`, a search or a commit message too: the Grep tool and body files do it.
