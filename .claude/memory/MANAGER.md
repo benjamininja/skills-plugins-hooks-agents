@@ -8,42 +8,40 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 13:30 UTC, by session 8b437349-64e6-40ff-8312-2a6e8d724f1c (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:01 UTC by the planner's reset. **At work, not
-prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
-planner; after any other clear he types it again.
+2026-12-30, 13:28 UTC, by session 8b437349-64e6-40ff-8312-2a6e8d724f1c (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:01 UTC by the planner's reset. **Prepared,** a
+little past 300,000 tokens. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
+by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-**Two builders run on,** `t627-role-back` and `t633-alarm-forms` (In flight). No reviewer and no test run of this manager runs. Open:
-PR #634 (#627) and PR #635 (#633).
+**Nothing of this manager runs:** no builder, no reviewer, no test run, no background command. Open: PR #639, the planner's own.
 
-`origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. The last accuracy pass was made in the save of
-2026-12-29, 16:02 UTC. Worktrees: the main checkout, four state worktrees and the two builders'. The Decided list empties when the state PR
-merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 191 lines / 16,160 bytes (budget 300 / 18,000).
+`origin/main` and both checkouts are at `dd01d22` (PR #634). **`main`'s checks on that commit were still running at this save: read them
+first,** before any merge (`6148d90`, PR #635, was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout, four state worktrees, the planner's of PR #639 and the docs lane's builder. The Decided list empties when
+the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 189 lines / 16,151 bytes (budget 300 / 18,000).
 
 ### Next
 
 **2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
-1. **#627** (high, `plugins/owner-queue/`) **is PR #634**, on Ben's go (issues/627 issuecomment-8221283003). The first review is posted:
-   one blocking finding, F1 (pull/634 issuecomment-8221850772), and the builder has pushed `7f6bef9`. **Next:** a fresh reviewer
-   re-checks F1 at the new head, then `tools/reproof.py`, the hygiene range and CI there, the record on the PR, then Ben's merge word
-   by button (ADR-0021 gets a revision, and the mod goes live at the pull). The PR does not close the ticket: Ben's use, two restarts
-   in a row, comes after the merge. **Right after the merge one line goes to tools-docs-manager,** at its ask: its builder of #636
-   changes `docs/adr/README.md` too and holds its PR until then. **Then #631 (high), then #632 (medium),** the same files, one
-   writer at a time, each on Ben's go by button; #631 is marked as blocked by #627. How the mod is tested and measured: the Reference
-   part of `MANAGER-owner-queue.md` on `main`. **The builder's prompt also names private evidence,** which a fresh builder gets again. Its
-   places stand in this machine's memory of this project, not here.
-   **#633** (medium, `hooks/context-alarm.sh` of the dispatch plugin) **is PR #635**, on Ben's go (issues/633 issuecomment-8221500564).
-   Next: the review (one pass, high), the timing on one real log, on Ben's word (issues/633 issuecomment-8221895050; the seconds alone go
-   on the ticket), the re-proof, then Ben's merge word (a hook).
-2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
+1. **PR #639** (`docs/planner-start-line`, `PROJECT-RULES.md` alone, the planner's own, #427), at `0d1ba1f` when it was named: one document
+   review, the re-proof, then Ben's merge word by button. The planner answers the findings, this manager rules.
+2. **#638** (low, Ready, `hooks/context-alarm.sh` once more: one more block name, no temporary file): **dispatch it,** `venv: light`, not
+   heavy, under the trial of #300, so with no word of Ben's; count it below. The start check passed at 13:23 UTC but for the card's
+   move and the dry run. The prompt names one file more than the body: the plugin's README, only where it names the two blocks of today.
+3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
+   restarts by the pane in a row. The planners' own clear is paused until then (#619). **Then #631 (high), then #632 (medium),** the same
+   files, one writer at a time, each on Ben's go by button; #631 is marked as blocked by #627, and the planner decides whether it waits
+   for the live use. How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`. The prompt of #631
+   also names private evidence; its places stand in this machine's memory of this project, not here.
+4. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
-3. **Step 5 of #191, the live check is done and recorded** (issues/191 issuecomment-8221776557): both lines hold. If the login fails, the
+5. **Step 5 of #191, the live check is done and recorded** (issues/191 issuecomment-8221776557): both lines hold. If the login fails, the
    builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last dispatch; `app_token.py status` says
    so. On 2027-01-06 Ben decides whether the switch stays (the planner asks).
-4. **#551,** what is left: the managers of the first two heavy builders side by side post their browser tests' times there. Dynasty's first
+6. **#551,** what is left: the managers of the first two heavy builders side by side post their browser tests' times there. Dynasty's first
    measure is in (issues/551 issuecomment-8189108140); Dugout Standard's app manager is asked.
-5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
+7. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
    (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`, the READMEs, `.claude-plugin/`, milestones, labels
@@ -65,18 +63,13 @@ issuecomment-8122889755).
 - On Ben, in the queue: nothing; the file is empty.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: the blocked-by link of #631. It is prepared for its clear: what needs it goes on the ticket with `waits:planner`.
+- On the planner: whether #631 waits for the live use of #627 (its blocked-by link).
 
 ### In flight
 
-Both plans are posted and read: issues/627 issuecomment-8221508311, issues/633 issuecomment-8221576674.
+No builder. PR #639 waits for its document review (Next, item 1).
 
-- **`t627-role-back`** (#627, high, not heavy, `-NoSetup`), session 55120815-f0fb-42a1-beaf-081428d9d2a5, branch
-  `worktree-t627-role-back` from `fe16182`. The first with the App's login. PR #634, first reviewed at `09eedc0`.
-- **`t633-alarm-forms`** (#633, medium, not heavy, light setup), session 72ce8761-6766-49e5-b484-7187e9f9391b, branch
-  `worktree-t633-alarm-forms` from `fe16182`. PR #635, opened at `78b4fae`.
-
-The last sweep by this manager was after PR #623, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #634, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -95,7 +88,7 @@ is another one, and a clear renews it.
 - **tools-planner, this manager's planner:**
   `local_067af4c2-4976-499b-9490-ff0135bdfd03`. A reset counts only from it.
 - tools-docs-manager (the docs lane, #487):
-  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7
+  `local_44738773-607b-4ac2-8ec2-96d91af60650`; queue id 60b930e1-bfbb-4810-b5da-74395d0bde85
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dff-builder-manager, shown by the app as dff-docs-manager since 2026-12-26: `local_fd87506e-7690-4e1f-ae83-0d6c84f5b025`
 - dff-app-manager: `local_ea34bdb7-4f5c-4dca-bdd1-8291d74466dc`
@@ -119,6 +112,9 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's word for #634, "Merge", by button here (pull/634 issuecomment-8222273341); merged as `dd01d22`, closed out.
+- 2026-12-30: Ben's word for #635, "Time again, then merge", by button here (pull/635 issuecomment-8222162146): 0.64 seconds; merged as
+  `6148d90`, closed out. It closed #633.
 - 2026-12-30: Ben's yes to one timing of #633's hook on a real log, by button in the pane (issues/633 issuecomment-8221895050).
 - 2026-12-30: Ben's go for #633, "Start it now", by button here (issues/633 issuecomment-8221500564).
 - 2026-12-30: Ben's "Stop it, switch first" for the builder of #627, by button here (issues/627 issuecomment-8221319492).
@@ -245,6 +241,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Lessons
 
+- A timing counts only when the run reached the code it is for: a small `grep` in front of the real one on PATH left a mark, and showed it
+  (PR #635; the first run had ended before the new search).
 - A plain `cd` into a builder's worktree moves this session there, and `ExitWorktree` brings it back to that place. Work there in a
   subshell, `(cd <worktree> && ...)`, and step out with a `cd` to `manager-state`.
 - Two pull requests that raise the same version line to the same number merge without a conflict, and then two changes share one
