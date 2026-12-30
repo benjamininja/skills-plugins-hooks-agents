@@ -8,12 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 13:40 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 13:32 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Working, not
 prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
 planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `dd01d22` (PR #634). **`main`'s checks on that commit were still running at 13:35 UTC: read them
+`origin/main` and both checkouts are at `dd01d22` (PR #634). **`main`'s checks on that commit were still running at 13:32 UTC: read them
 before any merge** (`6148d90`, PR #635, was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
 Worktrees: the main checkout, four state worktrees, the planner's of PR #639 and the docs lane's builder. The Decided list empties when
 the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 189 lines / 16,151 bytes (budget 300 / 18,000).
@@ -25,7 +25,7 @@ the state PR merges; the last was #453, so one is due at a check-in with Ben. Si
 1. **PR #639** (`PROJECT-RULES.md` alone, the planner's own, #427): the document review at `0d1ba1f` is done, nothing blocking, two
    advisories (pull/639 issuecomment-8222505276). The planner is asked whether it adds the clause of F1 first. Then the re-proof at the
    head it leaves, and Ben's merge word by button.
-2. **#638** (low): its builder `t638-context-alarm` runs since 13:34 UTC. At its PR: a full review at `low`, the hook tests by this
+2. **#638** (low): its builder `t638-context-alarm` runs since 13:31 UTC. At its PR: a full review at `low`, the hook tests by this
    manager, the re-proof, then Ben's word (a hook).
 3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
    restarts by the pane in a row. The planners' own clear is paused until then (#619). **Then #631 (high), then #632 (medium),** the same
