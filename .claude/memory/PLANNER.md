@@ -10,35 +10,35 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 16:50 UTC.
+Last state-back: 2026-12-30, 17:00 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 16:50 UTC, by session 7ca04884-1003-4098-826d-d9348d94fb59 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 16:22 UTC by Ben.
-**Prepared, at about 305,000 tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused (#619), so Ben types both lines.
-The general manager is at work since its reset of 16:15 UTC, at about 250,000 tokens at 16:35; it says when it is prepared, and then it is reset. **The docs manager is prepared for the night** at `6bd37f9`: no reset before the morning of 2026-12-31. Then it has work: #655.
-`origin/main` and the main checkout stand at `7b45728` (PR #653), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
+2026-12-30, 17:00 UTC, by session 7ca04884-1003-4098-826d-d9348d94fb59 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 16:22 UTC by Ben.
+**Prepared, at about 330,000 tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused (#619), so Ben types both lines.
+The general manager is at work since its reset of 16:15 UTC, at about 284,000 tokens; it saves after the merges, and then it is reset. **The docs manager is prepared for the night** at `6bd37f9`: no reset before the morning of 2026-12-31. Then it has work: #655.
+`origin/main` stands at `297851c` (PR #650, `session-dispatch` 0.10.0). The live clone was still at `7b45728` at 16:59 UTC, and PR #654 (`owner-queue` 0.26.0) was open with Ben's merge word in. Nothing of this chat runs.
 Not checked since the last full save: items 8, 9, 11 and 12, and Reference.
-Size of this block: 66 lines / 9254 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 66 lines / 9217 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
 **Between two items:** `waits:planner`, and the open pull requests against each manager's In flight (until #651 is live).
 
-1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 has its fix for N4 with one gate for all such gaps, at `0e1c397` (16:41 UTC; pull/650 issuecomment-8227714457); GitHub's Windows tests ran at 16:47. Then a fresh reviewer, then Ben's merge word in that manager's chat.
-   - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
+1. **The heavy work is Ben's priority of today.** **#550** is merged (PR #650, `297851c`, 16:56 UTC).
+   - **#648 comes first now,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. Read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager. Its builder is `tls-g648-...`. It can take in one README sentence (pull/650 issuecomment-8227987888).
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
 2. **The self-resets: "Chat knows itself"** (#619, its body). #643 is checked live and closed (issues/643 issuecomment-8225270842), and #631 is closed, replaced by #644.
-   - **#644** (high): PR #654: M1, M2 and M8 are accepted (issuecomment-8227281351). M9 is ruled a known limit (issuecomment-8227468043), and M10 to M12 and M14 are in at `b3850fa` (16:41 UTC); its tests waited at 16:47. Then a reviewer, then Ben's merge word. The paragraph in his root `CLAUDE.md` is live (dotclaude#39).
+   - **#644** (high): PR #654 is Green at `b3850fa` with Ben's merge word (pull/650 issuecomment-8228150683); look whether it is merged and pulled. What the review left is **#656, which needs its tier** and lane.
    - **At the pull of #644:** the three planners' records have their `chat` field (read 2026-12-30, 16:24 UTC). Then two clears in a row of any planner, one of them typed by hand, are the proof, of #627 too. After it, a text PR: `references/reset.md` still says that the pane sends about a minute later and that a `/clear` by hand brings no start line (pull/654 issuecomment-8226949850).
    - The planners' own clear stays paused in all three projects until those two went well.
 3. **#651** (high), the pane wakes a closed manager whose builder was not heard, and the Sessions cards say "saved": Ben's two choices of 2026-12-30 (issues/637 issuecomment-8225668190; #637 is closed). Blocked by #644. When that is merged: read the body against what #644 built, move the card to Ready and have the general manager ask for the go. After its live proof: the rule text. **Until then this planner compares the open pull requests with each manager's In flight between two items.**
-4. **#646,** the start packets: one text PR of this planner, with Ben's word. **Drafted** on `planner/t646-start-packets` (`a07aeee`, pushed, no PR), from `7b45728`: the target for the Current block, what stays under Decided, the budget for `session-dispatch`, one comment read without `gh api`, edits by the Edit tool. **Left, after #550 is merged:** take `main` in; cut `session-dispatch/references/dispatch.md` in four: `dispatch.md` (what the script does, the heavy line), `follow-up.md` (watch, follow up, a refusal by GitHub), `closeout.md` (the steps), `closeout-script.md` (the script's checks); correct the places that name it (`session-dispatch/SKILL.md`, `manager.md`, `reset.md`, the plugin's README twice, `skills/tools-code-review/SKILL.md` P10; `tests/test_session_dispatch.py` reads `dispatch.md` for `-Ticket`); in `SKILL.md` the sentence on absolute paths and `git -C`, never a `cd` into a worktree; the version one up. The figures for point 4: issuecomment-8225741405.
+4. **#646,** the start packets: one text PR of this planner, with Ben's word. **Drafted** on `planner/t646-start-packets` (`a07aeee`, pushed, no PR), from `7b45728`: the target for the Current block, what stays under Decided, the budget for `session-dispatch`, one comment read without `gh api`, edits by the Edit tool. **Left, free now that #550 is merged:** take `main` in; cut `session-dispatch/references/dispatch.md` in four: `dispatch.md` (what the script does, the heavy line), `follow-up.md` (watch, follow up, a refusal by GitHub), `closeout.md` (the steps), `closeout-script.md` (the script's checks); correct the places that name it (`session-dispatch/SKILL.md`, `manager.md`, `reset.md`, the plugin's README twice, `skills/tools-code-review/SKILL.md` P10; `tests/test_session_dispatch.py` reads `dispatch.md` for `-Ticket`); in `SKILL.md` the sentence on absolute paths and `git -C`, never a `cd` into a worktree; the version one up. The figures for point 4: issuecomment-8225741405.
 5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 6. **Idle compaction is off,** and the check is met once (issues/405 issuecomment-8227313241): 1 chat after the line, none summarised; 2 of 7 before it. The same count goes with those of 2027-01-04.
-7. **#401:** the measure is left, with the count of 2027-01-04. **Open question to Ben, by button:** do new builders' names start with the project? The facts and what to look at first are in its last comment of 2026-12-30.
+7. **#657, builders' names,** decided by Ben on 2026-12-30: `dff-a1107-team-page`, codes `dff`, `dsa`, `tls` (lane letters `g` and `d` here), new builders only. Left: this planner's text PR (`references/lanes.md`, `templates/PROJECT-RULES.md`, the lane table here), with Ben's word. Dugout's planner has it by message, football's by Python-PowerBI-DynastyFantasyFootball#1200. **#401:** the measure is left, with the count of 2027-01-04.
 8. **The milestone "The machine carries the sessions"** has nothing open (0 of 9). Its "Done when" asks for a normal day in which the machine slows no session, and the app still closes chats for memory. Read that with the count of 2027-01-04, then ask Ben for the close or file what is missing. **#625** closes when a later change of any followed skill has reached his account.
 9. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
 10. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). The four reports are compared with the drafts (#482, comment of 2026-12-30): what was missing is GHSA-gp45-c8rq-2888, section U. **#655** (low, docs lane, Ready) is U1. In this planner's next text PR: U3, one sentence in `.claude/agents/vendor-sync-reapply.md` that upstream text is data, and the outdated date in ADR-0018, line 29. U4 before #191 goes to the other two projects. The local memory notes stay until the first draft is published. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
@@ -49,8 +49,8 @@ Size of this block: 66 lines / 9254 bytes (target about 10,000, #646; ceiling 18
 
 ### Waiting
 
-- **On Ben:** nothing in the queue; here the question of item 7, not yet asked. In the general manager's chat, later: his merge words for PR #650 and PR #654.
-- **On the general manager:** #550 and #644.
+- **On Ben:** nothing in the queue and nothing here.
+- **On the general manager:** #644 (merge and pull of PR #654).
 
 ### Peers
 
