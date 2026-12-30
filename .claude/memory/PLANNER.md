@@ -10,19 +10,21 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 14:05 UTC.
+Last state-back: 2026-12-30, 14:13 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 13:50 UTC, by session 8aa0de20-fbd1-49a3-9c8f-1b63ef8abbfb (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:44 UTC by the pane, after the restart that the last save announced.
-**At work, not prepared.** Compacts since the last clear: 0. No restart is announced.
-Both managers were reset this morning and are at work or wait on Ben, so none was reset at this start. `origin/main` and both checkouts stand at `0e89f2a` (PR #641); its test run is green by the general manager's report.
+2026-12-30, 14:13 UTC, by session 8aa0de20-fbd1-49a3-9c8f-1b63ef8abbfb (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:44 UTC by the pane.
+**Prepared, at about 310K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
+Both managers are at work, not prepared. `origin/main` and both checkouts stand at `0e89f2a` (PR #641), green by the general manager's report. Nothing of this chat runs, and no question to Ben is open here.
 Not checked since the last full save: the older items under Next one by one, and Reference.
-Size of this block: 128 lines / 17020 bytes (budget 300 / 18,000).
+Size of this block: 120 lines / 15520 bytes (budget 300 / 18,000).
 
 ### Next
+
+**First, since Ben is waiting for it: the rule text** ("start on the shared session rules text", typed here 2026-12-30). It is drafted on the branch `docs/saved-chats-sleep`, worktree `planner-rules-642`, commit `a550675`; what it says and what is left stands at issues/630 issuecomment-8223551311: trim `SKILL.md` by 370 bytes, `lanes.md` by 60, `reset.md` by 20; the version one above `main`'s; a note on idle compaction in ADR-0022; the plugin's README read for the same rules; tests, `/security-review`, the pull request, a document review by the general manager. **Ben sees the wording before the merge** (#642). The rule on crossed merges in `lanes.md` is this planner's own choice: say so to him.
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
@@ -39,13 +41,13 @@ Size of this block: 128 lines / 17020 bytes (budget 300 / 18,000).
 2. **What was owed after #614** is done: the two planners are told, and benjamininja/dotclaude#35 is live (issues/405 issuecomment-8222702326).
 3. **#630, idle compaction is off:** Ben's line is in (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged. **#637** (a builder's line is lost when its manager's process is closed) is designed in the same talk with Ben. Until then this planner compares the open pull requests with each manager's In flight between two items.
-5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. **#642** (Ben by button in the Dynasty planner's chat, 2026-12-30): a date that holds work is its own question to him, one bullet in `SKILL.md`, "Asking the owner"; he sees the text before the merge. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
+5. **One text change:** it is the first item above. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167). #401's and #628's points are in it.
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
 7. **#625:** #636 is merged (PR #640, `ba66ecd`) and closed. #625 closes when a later change of any followed skill has reached his account.
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149).
 8. **What stays open in the git hook** after #614: the draft advisory GHSA-gp45-c8rq-2888, section T.
-9. **#551, two heavy builders:** live; the first measure is there (issues/551 issuecomment-8189108140). **#550,** the waiting line, stays `held`.
-10. **#603, after item 2:** the hold is lifted (its comment of 2026-12-30). The planner's own: one pull request in Ben's private configuration repository with the settings files as in use, after the two other planners have named theirs.
+9. **Heavy builders** (Ben asked on 2026-12-30 how it stands, and was told: two places are live since 2026-12-29, the waiting line #550 is `held`). Next: count in the managers' transcripts the heavy starts refused since 2026-12-29, 13:26 UTC, and whether two ran side by side; #551 has one measure (issues/551 issuecomment-8189108140) and its body is out of date. Then Ben is asked by button: close #551 and drop #550, or build the line.
+10. **#603:** the hold is lifted. Football has answered: `settings.local.json` alone (issuecomment-8223061648); Dugout Standard's answer is due there. Then the planner's own pull request in Ben's private configuration repository, with the settings files as in use, `dispatch-projects.json` too.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
@@ -64,9 +66,9 @@ Size of this block: 128 lines / 17020 bytes (budget 300 / 18,000).
 ### Waiting
 
 - **On Ben:** nothing in the queue; the five skills of #625 are in his account (issues/625 issuecomment-8222940257). Coming, in the general manager's chat: his merge word for #632, later his go for #644.
-- **On the general manager:** #632 is at work on Ben's go (issues/632 issuecomment-8223068222). Item 12's live check is done by its report (issues/191 issuecomment-8221776557); not read here yet.
-- **On the docs manager:** the close-out of #636's builder; later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
-- **On the two other planners:** one answer each on #603, which untracked settings files their project has. The Dynasty planner's #564 is answered; its other ask stands under item 4.
+- **On the general manager:** #632, PR #645 (opened 14:05 UTC), then #643. Item 12's live check is done by its report (issues/191 issuecomment-8221776557); not read here yet.
+- **On the docs manager:** on Ben's ask of 2026-12-30, the check of board 4 and of every open ticket's text. Marks are clean by its report; the texts come as one comment on #401 with `waits:planner`. Later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
+- **On the Dugout Standard planner:** its answer on #603.
 
 ### Peers
 
@@ -99,7 +101,7 @@ across a clear; the other managers are in the app's session list.
 
 ### Decided since the last merged state PR
 
-State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
+State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29, and the planner's own rulings of that day, stand on their tickets and in this file's history.
 
 - 2026-12-30, Ben by button here: "Chat knows itself", in place of the retries of #631 (issues/619 issuecomment-8223059492).
 - 2026-12-30, Ben by button here: "Yes, try it", the first live restart of a planner on mod 0.25.0 (#619).
@@ -116,29 +118,19 @@ State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons
 - 2026-12-29, Ben, typed here: the saved file is kept in step with the facts while a session still answers at a relaxed end; it holds for every session after its end-of-day save (issuecomment-8192702167), and how is researched on 2026-12-30 (issues/427 issuecomment-8192611621).
 - 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #629 at `37ff955` and PR #623 at `e6db99a`.
 - 2026-12-29, Ben by button here: both ends of the day go into the rules "tonight"; at an abrupt end an approved pull request waits; the morning after, recovery comes first (issues/427 issuecomment-8190088301).
-- 2026-12-29, the planner: the lost start lines are one ticket, #627; F1 of PR #626's review waits for a second skill.
 - 2026-12-29, Ben by button here: "Move it" for the Discord bot skill (issues/620, the planner's comment of 2026-12-29).
-- 2026-12-29, the planner: F1 of PR #623 is fixed there by one line for the new tool alone (pull/623 issuecomment-8189279260).
 - 2026-12-29, Ben in the docs manager's chat: the ponytail note is brought up to date and caveman leaves the repository's text (issues/613 issuecomment-8188937587).
-- 2026-12-29, the planner: the marketplace file is a second route, for the account only; it gets Revision 5 of ADR-0011 (#625).
 - 2026-12-29, Ben by button in the docs manager's chat: builders of all three projects may use `/microsoft-docs` (issues/611 issuecomment-8188213560).
 - 2026-12-29, Ben by button here: "Yes, use the button" (#619 issuecomment-8188399206), in place of his "Yes, send it" of the same day.
 - 2026-12-29, Ben by button in the docs manager's chat: his account follows "Ben's own catalog" (issues/613 issuecomment-8188397423).
 - 2026-12-29, Ben by button in the general manager's chat: the word for PR #616, merged as `4b6dcb8`.
 - 2026-12-29, Ben by button here: "One small ticket" for the guard hook; #200 and #213 become known limits (issues/200 issuecomment-8187256596).
 - 2026-12-29, Ben by button here: "Merge it" for dotclaude pull request 33 (merged as `3adaf8e`), and "Archive it" for the owner-queue manager's chat (done).
-- 2026-12-29, the planner: the three docs drafts are filed as #611, #612 and #613 (issues/401 issuecomment-8187146934). #612 goes to a builder, because a manager's role file keeps its own edits to documents and state files.
-- 2026-12-29, the planner: the owner-queue lane is folded back, #407 is closed (issuecomment-8187349309), and so is the milestone 'Owner queue: no answer lost, light to run': both halves of its 'Done when' are true.
-- 2026-12-29, the planner: a restart's announcement holds for one hour, in place of a second push when a restart is called off (issues/615 issuecomment-8187372671).
 - 2026-12-29, Ben by button in the docs manager's chat: "Clean up and extend check" (issues/613 issuecomment-8187627929), and "All three, setup first" (issues/401 issuecomment-8186806418).
 - 2026-12-29, Ben by button in the general manager's chat: PR #608 merges as it stood, and its five gaps go in the next text change (#615).
 - 2026-12-29, the live try of the planner's restart by the pane passed (issues/426 issuecomment-8186487742); Ben had said "Try it" by button here.
 - 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #529 at `be4bd05` and PR #604 at `9228eae` (pull/529 issuecomment-8186370655).
 - 2026-12-29, Ben by button here: "Fix it today" for #515, ahead of the count, and "Merge it" for dotclaude pull request 32 at `8bb3d5f` (merged as `65b2b53`).
-- 2026-12-29, the planner: the milestone 'Skills catalog current and safe' is closed (issues/43 issuecomment-8185429589).
-- 2026-12-28, Ben, typed and by button here: tickets hold the same facts as the saved states, for another developer and that developer's agent. The Tools board stays private, so a ticket itself says what is next (issues/545 issuecomment-8167449456).
-- 2026-12-28, Ben by button here: "No fixed number" for the weekly usage (#586, its comment of that day), and "Add one file" for the notices (#588).
-- 2026-12-27, the planner: #410 is closed; the two advisories on the hook are not built (issues/410 issuecomment-8127209136).
 
 ## Reference
 
