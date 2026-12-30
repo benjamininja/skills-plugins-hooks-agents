@@ -112,7 +112,7 @@ a builder or its commit changes a workflow file.
    **When a brief names a profile** (a `Profile:` line), add
    `-Profile <name>`, and check that the printed rules are what the
    ticket needs. A profile the script does not know is refused: ask the
-   owner to add it, never widen the shared settings file instead. A session never writes
+   owner to add it, never widen the shared settings file. A session never writes
    the profiles file or a base settings file.
 2. Only if the dry run shows what the ticket asked for: the same command
    with `-Apply`. A heavy start adds `-Wait` and runs in the background
