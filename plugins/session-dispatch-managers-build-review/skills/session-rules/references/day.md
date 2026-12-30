@@ -46,8 +46,9 @@ Every message about the end says which of the two it is.
    - A manager at its size limit that still has such work is reset as
      during the day. The line below its start line says that the day is
      ending and names that work.
-   - A planner at its own limit restarts itself as during the day, while a
-     manager is still at work. Its Saved says since when the day is ending,
+   - A planner at its own limit saves as during the day, and is started
+     again (`reset.md`, "A planner's own restart") while a manager is still
+     at work. Its Saved says since when the day is ending,
      and that end holds for the fresh one: it starts nothing new, and it
      resets no manager that is prepared for the morning.
 5. **Each manager** reads the main branch's CI once and notes each
@@ -103,25 +104,25 @@ repeats its prep after it.
 
 The owner clears each planner's chat and pastes its start line. That is
 the "Good morning", and nothing else has to be typed, unless a manager
-asks for its `session-dispatch` command.
+asks for its `session-dispatch` command. The order is that of the start
+line (the owner, 2026-12-30, tools #427).
 
-1. **The planner reads** the files of its read list.
-2. **It tells the owner what waits on the owner,** at once in its chat and
-   before any other step: from the state file's Waiting and the queue
-   files it has just read, in the order of what it sets free.
-3. **It resets each manager** that is prepared and has work, one after
+1. **The planner reads** the files of its read list, and says whether its
+   chat holds the role.
+2. **It resets each manager** that is prepared and has work, one after
    the other. Before each clear it looks for what reached that chat after
    its last push. The app's list of a chat's events does not show an
    unread message, so it also reads the tickets of that manager's
    builders for a report that came late. A manager that the owner has
    already started is left alone. One with no work stays closed.
-4. **It runs the issue and PR lists** of its read list, reads what moved
-   since its save, and answers what waits for it (`waits:planner`),
-   before its own Next list.
-5. **It gives the owner the rest of the brief:** what the lists added to
-   what waits on the owner; what each lane does next; what was not reset,
-   and why.
-6. **Each manager,** reset or started by the owner, replaces its
+3. **It runs the issue and PR lists** of its read list, reads what moved
+   since its save, and compares its state file with them and with the queue:
+   a saved session slept, so this is where a fact that changed is caught.
+4. **It gives the owner the overview:** what waits on the owner, in the
+   order of what it sets free; what each manager works on, by milestone;
+   which plans are open; what was not reset, and why. Then it answers what
+   waits for it (`waits:planner`) and goes on with its Next list.
+5. **Each manager,** reset or started by the owner, replaces its
    builders that have work left
    (`references/reset.md`, "Builders"), after the recovery where one is
    owed.
@@ -134,9 +135,11 @@ day ended with no word at all, as in a crash. It comes before any other
 work: **in that project no builder is started and nothing is merged** until
 the planner has said that the recovery is done (the owner, 2026-12-29).
 
-1. The planner does steps 1 and 2 of the morning, and then its own
-   recovery. A manager that owes one counts as prepared for its reset, and
-   recovers in its first turn. One that owes none is reset after step 5.
+1. The planner reads its list, tells the owner that a recovery comes first
+   and what waits on the owner, and makes its own recovery. A manager that
+   owes one is reset as a prepared one with work, also when it has no other
+   work, and recovers in its first turn. One that owes none is reset after
+   step 5.
 2. **The session reads what came after its last full save:** the commits,
    the PRs and the ticket comments since then; the queue; and, in a
    manager's case, each builder's worktree for files that are not committed

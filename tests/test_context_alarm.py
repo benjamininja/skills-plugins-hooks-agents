@@ -366,14 +366,14 @@ def test_session_start_after_a_compact_tells_a_role_to_read_its_state_first(env)
     assert event == "SessionStart"
     assert "state file Current block first" in text
     assert "did not ask for this compact it is a fault" in text
-    assert "note it in Saved and hand over for the clear" in text
+    assert "note it in Saved, then work on until the size alarm" in text
 
 
 def test_session_start_for_a_peer_started_role_reads_its_state_first(env):
     write_transcript(env.transcript, peer_line(ROLE_START), COMPACT, COMPACT_SUMMARY)
     text = context_of(env.run("SessionStart"))[0]
     assert "state file Current block first" in text
-    assert "it is a fault: save at once" in text and "hand over for the clear" in text
+    assert "it is a fault: save at once" in text and "work on until the size alarm" in text
 
 
 def test_session_start_for_another_session_is_silent(env):
