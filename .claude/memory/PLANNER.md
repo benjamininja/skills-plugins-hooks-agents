@@ -10,30 +10,29 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 12:30 UTC.
+Last state-back: 2026-12-30, 12:37 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 12:30 UTC, by session c4f9df31-bd82-4fa3-a226-92a54881abc0 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 11:50 UTC by Ben.
-**Prepared, at about 345K tokens.** Compacts since the last clear: 0. No restart is announced. The critic of #627's design has reported, and nothing runs beside this chat. No question to Ben is open.
-Both managers were reset at 11:51 UTC and are at work: the general one at `da7552e`, the docs one at `7053cab`. No builder runs and no pull request is open here. `origin/main` stands at `fe16182`, green.
-The restart list has failed once more this morning (Dynasty, 12:01 UTC), so this restart may lose its line too: the pane's red card, or Ben, brings it.
+2026-12-30, 12:37 UTC, by session 43a7c4d1-a507-489f-94d6-3c5c1978ed40 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:29 UTC by Ben.
+**At work, not prepared:** a state-back, not a prep. Compacts since the last clear: 0. No restart is announced, and nothing runs beside this chat.
+Both managers were reset at 11:51 UTC and stand idle, not prepared: the general one at `da7552e`, the docs one at `7053cab`. No builder runs and no pull request is open here. `origin/main` stands at `fe16182`, green.
+P11 counts one real folder, on purpose (item 7).
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 112 lines / 14536 bytes (budget 300 / 18,000).
+Size of this block: 113 lines / 14109 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-1. **#627, the restart list and the lost role** (high, general lane): the body is new and holds the whole brief; Ben's words of 12:25 UTC are in it. **Left before the card goes to Ready:** the critic has reported (issues/627 issuecomment-8220824255): not as written, and three pull requests in place of one. Check its points against the code. The first pull request (its points 1, 2, 3 and 5, with the send's result in the marker) is this ticket's body; the tries and the idle ask become a ticket each. Work its findings into the body; what changes what Ben would see goes to him by button. Then `waits:planner` off, the card to Ready, one line to the general manager, who asks Ben for the go.
+1. **The restart repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high, card in Ready: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). The general manager was told at 12:35 UTC and asks Ben for the go. When #627 is merged: read #631 again before its card moves. **#633** (medium, the size alarm behind the app's notes, split from #628) is in Ready too, another file; the general manager has not been told of it.
 2. **The two steps owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836): the settings file goes into his configuration repository by a pull request, after the line of item 3 is in too, so that it is one; one line to the two other planners, on a ticket or when they are awake; the local memory note `count-scripts-for-295` goes.
 3. **The Action on `idleCompaction`** is in the queue. After Ben's Done: a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged.
-   - **Two asks of the Dynasty planner, 2026-12-30, both open:** (a) does any fix still stand between dynasty's first draft advisory and its publishing, now that #295, #213 and #200 are closed? Yes or no on benjamininja/Python-PowerBI-DynastyFantasyFootball#564 (its issuecomment-7239843007), with no detail of the gap; read section T of the draft advisory (item 8) before the answer. (b) Ben's global `CLAUDE.md`, "Token-gating loop", and `memory/token-gating-loop.md` still plan a compact, against #405 (dynasty's pull/1156 issuecomment-8220118104, F4): a pull request in his configuration repository, together with item 2.
+   - **One ask of the Dynasty planner is open:** Ben's global `CLAUDE.md`, "Token-gating loop", and `memory/token-gating-loop.md` still plan a compact, against #405 (dynasty's pull/1156 issuecomment-8220118104, F4): a pull request in his configuration repository, together with item 2.
 5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
-   - The other half of #628, the size alarm that misses a start line behind the app's notes: split it off, tier it, general lane; #628 itself still needs its lane, milestone and tier.
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
 7. **#625:** PR #626 is merged (`02b0407`). Ben's trial stands in the queue. After it: his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`; the ticket that offers a second skill also takes F1 of PR #626's review (a test that no entry's skill head brings a hook).
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149). Until the old folder is gone, P11 counts 1 on purpose.
@@ -45,7 +44,7 @@ Size of this block: 112 lines / 14536 bytes (budget 300 / 18,000).
 
 11. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). Left: one line without a finding on #482, and the local memory notes on the review go. The point for Ben alone is answered (local memory).
 12. **#191, step 5: Ben chose the small switch** (steps A to D, here only, for a week; issuecomment-8126410282) and let it go on (issuecomment-8163269138). In a morning, before the managers start builders: write the three finished files (both builders' settings files with the `env` line, `dispatch.json` with `builderToken`) into `builder-state/proposed` from the ones in use at that moment, a dry run of `dispatch.ps1`, then one Action through the general manager. The steps and their two corrections: issuecomment-8123587639 and issuecomment-8126683332. A week later: Ben's button.
-13. **Cards:** #630 is In Progress; #627 goes to Ready with item 1; #427 is open again and stands in Done, so it goes back to In Progress; #628 is in Backlog.
+13. **The first draft advisory is published** only after #191 and #193: then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420).
 14. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
 **Later, each with its trigger**
@@ -57,10 +56,10 @@ Size of this block: 112 lines / 14536 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** the Action on ponytail (#625) is ticked, and the docs manager records its result; the Action on `idleCompaction` (#630, "Stop the app from summarizing chats that wait", `Session:` c4f9df31-bd82-4fa3-a226-92a54881abc0), is in the queue. Later: the Action of item 12. By hand, told in this chat: the Dynasty planner's start line and its `/owner role` line.
-- **On the general manager:** nothing is owed; it waits for #627's card. Builders can read the logs that #627 needs.
+- **On Ben:** the Action on ponytail (#625) is ticked, and the docs manager records its result; the Action on `idleCompaction` (#630, "Stop the app from summarizing chats that wait", `Session:` 43a7c4d1-a507-489f-94d6-3c5c1978ed40), is in the queue. By button in this chat: whether the switch of item 12 comes before the first builder today. Later: the Action of item 12. By hand, told in this chat: `/owner role planner` with the state branch, in the Dynasty planner's chat and in the Dugout Standard planner's; both work without their role.
+- **On the general manager:** the go for #627, asked of Ben in its chat.
 - **On the docs manager:** nothing. It has room for a ticket; it offers a line on `docs/setup/machine-layout.md` (P11 and `--only`).
-- **On the two other planners:** nothing is due from them. The Dynasty planner waits for the answer on its #564 (under item 4).
+- **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
 
 ### Peers
 
@@ -94,6 +93,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-30, the planner: #627 is cut in three, and a late start line gives the role while it is free, in place of a rule by the origin's kind (issues/627 issuecomment-8221031653).
 - 2026-12-30, Ben, typed here at about 12:25 UTC: the loss of a role by a planner that clears itself has to be accommodated (#627, its body).
 - 2026-12-30, Ben by button here, after a stress test he asked for: idle compaction off, "Let them sleep", "Build it", and the list of who is awake after the repair (issues/630 issuecomment-8220713481); the plan approved as a whole.
 - 2026-12-29, Ben, typed here at about 20:01 UTC: a restart that wakes a saved session is a defect of the self-reset process, and who is available is a research topic for 2026-12-30 (#630).
