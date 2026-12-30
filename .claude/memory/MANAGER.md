@@ -8,13 +8,13 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 13:53 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 14:21 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Working, not
 prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
 planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `0e89f2a` (PR #641). **`main`'s checks on it still ran at this save: read them before any
-merge** (`6600864` was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+`origin/main` and both checkouts are at `0e89f2a` (PR #641). `main` is green there.
+The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
 Worktrees: the main checkout, four state worktrees and the builder of #632. The Decided list empties when
 the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 187 lines / 15,758 bytes (budget 300 / 18,000).
 
@@ -22,9 +22,12 @@ the state PR merges; the last was #453, so one is due at a check-in with Ben. Si
 
 **2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
-1. **#632** (medium): its builder `t632-idle-ask` runs since 13:52 UTC, on Ben's go (issues/632 issuecomment-8223068222). At its PR:
-   a full review at `high` (two passes from 600 lines on), `reproof.py` for the plugin test, the hygiene hook, then Ben's word. The PR
-   says `Part of #632`: the ticket stays open for his use, one evening with no needless ask.
+1. **#632** (medium): **PR #645** went back to its builder `t632-idle-ask` at `cdd1192`, with the one message of its round: F1 (blocking) and
+   M1, this manager's own find (pull/645 issuecomment-8223636782), on the planner's ruling (pull/645 issuecomment-8223815197). Next, at the
+   new head: a fresh reviewer re-checks F1 and M1 alone, then CI, `reproof.py`, the hygiene hook, Ben's word. The first review cost
+   100,638 tokens (for the ruling comment). The ticket stays open for his use, one evening with no needless ask.
+   **After it the next builder place is for the heavy-builder work (#551, #550),** Ben's priority of today by the planner's report; it
+   sends the ticket.
 2. **PR #639** (`6600864`) **and PR #641** (`0e89f2a`, #638) **are merged,** pulled and closed out; #427 stays with the planner
    (issues/427 issuecomment-8222722632).
 3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
@@ -65,7 +68,7 @@ issuecomment-8122889755).
 ### In flight
 
 `t632-idle-ask`, session 394420da-b1e0-4447-b020-c2bb72ffac63, worktree and branch `worktree-t632-idle-ask`, medium, not heavy, started
-with `-NoSetup`. No open PR.
+with `-NoSetup`, idle until its round began. Its PR is #645.
 
 The last sweep by this manager was after PR #641, on GitHub too; no merged branch and no merged worktree is left over.
 
@@ -243,6 +246,8 @@ dff-etl-manager and dff-app-manager too.
 
 ### Lessons
 
+- A line in a builder's prompt that goes beyond the ticket is checked against the ticket and the code first. One about chats past 300,000
+  tokens was a wrong reading, and the builder built it with a test (PR #645, M1).
 - A timing counts only when the run reached the code it is for: a small `grep` in front of the real one on PATH left a mark, and showed it
   (PR #635; the first run had ended before the new search).
 - A plain `cd` into a builder's worktree moves this session there, and `ExitWorktree` brings it back to that place. Work there in a
