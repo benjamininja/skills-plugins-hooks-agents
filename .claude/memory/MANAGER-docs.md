@@ -32,7 +32,7 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:01 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
+2026-12-30, 13:07 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
@@ -45,9 +45,10 @@ No subagent, background run or builder is left.
 
 1. **#625: Ben's trial of `ponytail` is done** (issues/625 issuecomment-8221630365): the new one is in his account, the old upload is gone,
    he turned the sync switch on himself, and he does not use Cowork. The queue entry is out.
-   - **With the planner** (`waits:planner`): his choice on `microsoft-docs`, `grill-me` and `grill-with-docs`, prepared in issues/625
-     issuecomment-8221708601. The planner asks him once for all three; no button here. On his yes: a ticket with a tier, one pull request
-     with five entries, then his hand step from that comment.
+   - **Ben said yes here on 2026-12-30** to all three others, `grilling` and `domain-modeling` with them. The draft of the ticket is with the
+     planner (`waits:planner`, issues/625 issuecomment-8221842910). When it has filed and tiered it: dispatch, re-proof, Ben's merge word here.
+   - **Right after that merge:** a second queue entry with the steps in issues/625 issuecomment-8221708601 ("His steps"), the old three
+     uploads deleted last. Ben asked for it. If `/grill-me` fails in claude.ai, he starts `grilling` by its own name.
    - **Still open:** a later change of `skills/ponytail` on `main` has to reach the account. Proposed to the planner: any followed skill counts.
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
@@ -62,13 +63,13 @@ No subagent, background run or builder is left.
 
 ### Waiting
 
-- On dff-planner, not on Ben: `discord-bot-github-fetch`. Ben chose "Move it" and the short form on 2026-12-29; the work and his
-  one hand step are Python-PowerBI-DynastyFantasyFootball#1149. Until it is done, P11 of `drift_check.py` counts one folder. The copy in his
-  account is looked at after the trial of #625.
+- The Discord skill's move is done (Python-PowerBI-DynastyFantasyFootball#1149, closed 2026-12-30). Ben deletes the old upload in his account
+  (issues/625 issuecomment-8221869153).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
-- On Ben: nothing.
-- On the planner: the ruling and the question to Ben on #625 (Next, 1); lane and milestone of #628.
+- On Ben: the Action "Clean up old skill copies: one upload and four files", `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, sent to the
+  general manager on 2026-12-30; look in the queue file whether it stands there. When it is done: check that the four files are gone.
+- On the planner: the ticket and tier for the five entries (Next, 1); lane and milestone of #628.
 
 ### In flight
 
@@ -193,6 +194,8 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #622 at `824020c` (pull/622 issuecomment-8189200478), after three
   additions he asked for (issues/613 issuecomment-8188937587); and 'Caveman lite' stays in his preferences (issuecomment-8189217665).
 - 2026-12-29, Ben by button here: "Merge (Recommended)" for PR #626 at `7d51daa` (pull/626 issuecomment-8189678691).
+- 2026-12-30, Ben, typed here: the three other skills are added "the same way" (issues/625 issuecomment-8221842910); by button here: "Delete the
+  old upload (Recommended)" for the Discord skill and "Yes, delete all four (Recommended)" for the packed files (issuecomment-8221869153).
 
 ## Reference
 
