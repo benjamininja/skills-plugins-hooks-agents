@@ -32,23 +32,19 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:43 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+2026-12-30, 13:50 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `6600864` (PR #639, nine seconds after PR #640); its test run was going at 13:42 UTC.
+`origin/main` and both checkouts stand at `6600864` (PR #639), and `main`'s test run on it is green.
 The plan's weekly usage stood at 31% on 2026-12-30, 13:28 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 No subagent, background run or builder of this lane is left.
 
 ### Next
 
-1. **#636, five more skills in the marketplace file** (part of #625): PR #640 is merged as `ba66ecd` on Ben's word
-   (pull/640 issuecomment-8222696439). Left:
-   - Read `main`'s run on `6600864`, which covers PR #639 too. Red means a revert. No merge before it is green; the crossed merges are on
-     #401 (issuecomment-8222719680).
-   - Ben's steps stand in the queue: 'Add the five new skills to your Claude account and try them'. When he
-     has pressed Done, the result goes on #625 and closes #636. If `/grill-me` fails in claude.ai, he starts `grilling` by its own name.
-   - #625 closes when a later change of any followed skill on `main` has reached his account (issues/625 issuecomment-8221949308).
+1. **#625, the account follows the catalog:** six skills do, and Ben's try is done (issues/625 issuecomment-8222940257); #636 is closed.
+   Left: a later change of any followed skill on `main` reaches his account (issues/625 issuecomment-8221949308). After such a merge,
+   compare the account's copy with the catalog's. At the next change of ADR-0011: Revision 6 calls the skill call 'not known', and it works.
 2. **`/microsoft-docs` for builders:** Ben added the three lines on 2026-12-29, and the file was read back (issues/611
    issuecomment-8188955810). Left: the first builder that uses the skill shows whether it works, with one line on #611.
 3. **Everything within each milestone stays up to date** (Ben, typed here 2026-12-27, on the board's
@@ -66,8 +62,8 @@ No subagent, background run or builder of this lane is left.
   (issues/625 issuecomment-8221919820).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
-- On Ben: his try of the five new skills (Next, 1), by the entry that names session 60b930e1-bfbb-4810-b5da-74395d0bde85.
-- On the general manager: nothing.
+- On Ben: nothing.
+- On the general manager: the done entry 'Add the five new skills to your Claude account and try them' leaves the queue.
 - On the planner: whether #603 stays held, since the switch it waited for is made (issues/603 issuecomment-8222374539).
 
 ### In flight
@@ -243,6 +239,7 @@ The app's session ids, which a clear does not change; `SendMessage` takes them.
 - The catalog's `grill-me` and `grill-with-docs` only call `grilling` and `domain-modeling`; alone in an account they do nothing.
 - A builder's message can miss this session while it stands idle: the builder of #596 did not find it in the session
   list (2026-12-28). The builder's state-back on its ticket holds the report: look there and at `gh pr list`.
+- `ListPlugins` and `ListSkills` show what Ben's account holds: a catalog skill is a plugin there, an upload has an id that begins with `skill_`.
 - Claude's help pages do not say how a plugin's skill is told from an upload of the same name, in claude.ai or Cowork (issues/625): the old
   one is switched off first. Uploads are listed at claude.ai/customize/skills/yours.
 - Whether a session reads a rule is counted by its tool calls that name the file: 1,089 of 1,094 for the preferences (issues/613
