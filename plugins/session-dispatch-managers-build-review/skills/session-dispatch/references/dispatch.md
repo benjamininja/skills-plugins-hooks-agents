@@ -142,10 +142,13 @@ that starts with a slash into a path.
   the line, and the manager tries nothing again by hand, writes to no
   other manager about a turn and asks the owner nobody's turn.
 - **Its Saved names the waiting run** (the builder's name and since when).
-  A reset does not wait for that run. A cleared or closed chat ends it, and
-  the place keeps its turn for 30 minutes: the fresh session reads its
-  Saved and starts the same line again within 30 minutes, and gets the old
-  turn back.
+  A reset does not wait for that run. A clear by tool and a chat that the
+  app closes end it; a `/clear` typed by the owner does not
+  (`session-rules`, `references/reset.md`). An ended run's place keeps its
+  turn for 30 minutes: the fresh session reads its Saved and starts the
+  same line again within 30 minutes, and gets the old turn back. If that
+  start is refused with "already waits", the run still waits: it stays
+  named in Saved and is not asked again.
 - **The manager stops its waiting run** when the day ends, when the ticket
   is held, and when its go is taken back.
 
@@ -176,7 +179,8 @@ A builder that ended at its save at 300K, or when the owner ended the day
 (`session-rules`, `references/builder.md`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
 that the row has left `claude agents --json`, and that its commits are
 pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
-`-Profile`, with `-Heavy` if its brief says so, with `-NoSetup`, and, in a
+`-Profile`, with `-Heavy -Wait` if its brief says so, in the background as
+"A heavy start waits in the line" says, with `-NoSetup`, and, in a
 project whose `dispatch.json` has `builderToken`, with the same `-Ticket` (or
 `-NoTicket '<reason>'` for a job in no plan), which `-Apply` needs there: the
 worktree keeps its branch, its files and the environment of the first

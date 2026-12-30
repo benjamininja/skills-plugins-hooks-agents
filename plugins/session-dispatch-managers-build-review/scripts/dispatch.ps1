@@ -245,15 +245,29 @@ function Write-Place([string]$Path, [datetime]$Asked, [switch]$Dead) {
     return $false
 }
 
+# A place is removed with up to five tries, 100 ms apart, as Write-Place writes
+# it: another run may have it open for a read at that moment (M7).
+function Remove-PlaceFile([string]$Path) {
+    for ($try = 0; $try -lt 5; $try++) {
+        try {
+            [IO.File]::Delete($Path)
+            return
+        } catch {
+            Start-Sleep -Milliseconds 100
+        }
+    }
+    # A place that cannot be removed holds nobody once this process ends.
+}
+
 # Ends this run's place: removed, or with -Keep (a stop) left as a dead place.
 function Close-Place([switch]$Keep) {
     $path = $script:ownPlace
     $script:ownPlace = $null
     if ($path) {
-        try {
-            if ($Keep) { [void](Write-Place $path $script:placeAsked -Dead) } else { [IO.File]::Delete($path) }
-        } catch {
-            # A place that cannot be removed holds nobody once this process ends.
+        if ($Keep) {
+            try { [void](Write-Place $path $script:placeAsked -Dead) } catch { }
+        } else {
+            Remove-PlaceFile $path
         }
     }
     if ($script:placeLock) {
@@ -1168,10 +1182,10 @@ if ($first.Ok) {
             $holds += "heavy hold: the builders $heavyNames are live and marked heavy; $($heavyLive.Count) of $heavyPlaces heavy places are taken"
         }
     }
-    # The line hold: a place is free, but as many wait before this start as
-    # places are free, so it is not its turn.
-    $free = $heavyPlaces - $heavyLive.Count
-    if ($Heavy -and $free -gt 0 -and $lineAhead.Count -ge $free) {
+    # The line hold: somebody waits before this start, and as many as places
+    # are free (none, when all are full), so it is not its turn (M5).
+    $free = [math]::Max(0, $heavyPlaces - $heavyLive.Count)
+    if ($Heavy -and $lineAhead.Count -gt 0 -and $lineAhead.Count -ge $free) {
         $up = $lineAhead[0]
         $verb = if ($lineAhead.Count -eq 1) { 'waits' } else { 'wait' }
         $hint = if ($Wait) { '' } else { '; -Wait takes a place in the line, and the start goes when its turn comes' }
@@ -1299,15 +1313,23 @@ if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
     . $judge
     $number = $lineAhead.Count + 1
     Write-Output "line:      waits for a heavy place: number $number of $($lineLive.Count) in the line, since $(Format-Utc $script:placeAsked)$back"
+    # A look whose rows can't be read counts as a look that found a hold: the
+    # place is kept, and the longest wait still bounds it (M6).
+    $unreadSaid = $false
     while ($true) {
-        if (-not $first.Ok) { Refuse "nothing was started: $($first.Why)" }
-        if ($holds.Count -eq 0) { break }
+        if ($first.Ok -and $holds.Count -eq 0) { break }
+        if (-not $first.Ok -and -not $unreadSaid) {
+            $unreadSaid = $true
+            Write-Output "line:      the session rows could not be read at a look ($($first.Why)); the place is kept and the next look reads them again"
+        }
+        if ($first.Ok) { $unreadSaid = $false }
         if ($lineAhead.Count + 1 -ne $number) {
             $number = $lineAhead.Count + 1
             Write-Output "line:      number $number of $($lineLive.Count) in the line now"
         }
         if (([DateTime]::UtcNow - $waitFrom).TotalSeconds -ge $lineLongestSeconds) {
-            Refuse "this start waited $(Format-Span $lineLongestSeconds), the longest wait, for a heavy place, and its turn did not come ($($holds -join '; ')). Nothing was made"
+            $stillHeld = if ($first.Ok) { $holds -join '; ' } else { "the session rows could not be read: $($first.Why)" }
+            Refuse "this start waited $(Format-Span $lineLongestSeconds), the longest wait, for a heavy place, and its turn did not come ($stillHeld). Nothing was made"
         }
         Start-Sleep -Seconds $lineLookSeconds
         [void](Write-Place $placePath $script:placeAsked)
@@ -1334,7 +1356,7 @@ if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
         })
         $markHere = if ($worktreeAdmin) { Read-Mark $worktreeAdmin } else { $null }
         if ($rowsHere.Count -gt 0 -or ($markHere -and $markHere.InFlight)) {
-            Refuse "a builder named $Name runs in $worktree now, started while this start waited, so a second one is not started. Nothing was made"
+            Refuse "a builder named $Name runs in $worktree now, so a second one is not started. Nothing was made"
         }
     }
     Write-Output "line:      its turn has come after $([math]::Round(([DateTime]::UtcNow - $waitFrom).TotalMinutes, 1)) min; going on"
@@ -1434,8 +1456,18 @@ if ($admin) {
 } else {
     Write-Output 'mark:      the worktree names no admin folder in its .git file, so this dispatch is not recorded'
 }
-# The mark holds the heavy place now, so this run's place in the line goes.
+# The mark holds the heavy place now, so this run's place in the line goes, and
+# so does a dead place of this name that a start without a hold never took over
+# (M4): its old turn is used up.
 Close-Place
+if ($Heavy) {
+    $left = Read-Place $placePath
+    if ($left -and -not $left.Live) { Remove-PlaceFile $placePath }
+}
+} catch {
+    # An error removes the place; only a stop leaves it dead (M3).
+    Close-Place
+    throw
 } finally {
     # Only a stop reaches here with a place still open: it is left dead.
     if ($script:ownPlace) { Close-Place -Keep }

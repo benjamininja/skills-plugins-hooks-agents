@@ -542,7 +542,10 @@ as there are heavy places, and names all of them. A dispatch without
   mark, not its setup list. Starts that wait in the line don't meet it
   with each other: each one's place stands until its mark is written, and
   only one is first. A start without `-Wait` that reads the rows in the
-  same few seconds as a waiting one goes on can still pass beside it.
+  same few seconds as a waiting one goes on can still pass beside it. So
+  can a `-Wait` start that meets no hold, since it takes no place: two of
+  them in the same seconds with one place free can both pass, as two
+  starts without `-Wait` can.
 
 ### The heavy line
 
@@ -563,8 +566,10 @@ seconds, and goes on into the start when no hold stands.
   start's turn has come when fewer places stand before it than heavy places
   are free: with two places free, the first two go. A start with no place
   has every place before it, so a heavy `-Apply` without `-Wait` is refused
-  with the line hold while as many wait as places are free, also when a
-  place is free; the refusal names who is first and how many wait.
+  with the line hold while anybody waits and as many wait as places are
+  free, also when a place is free; with every place full the line hold
+  stands beside the heavy hold. The refusal names who is first and how
+  many wait.
 - **A place counts while its process runs** (id and start time match). A
   turn outlives its process for 30 minutes: when the same project and name
   asks again with `-Wait` within 30 minutes of the last look, it gets its old
@@ -594,7 +599,7 @@ seconds, and goes on into the start when no hold stands.
   it did, and a run with it does not wait.
 - **A start without `-Heavy`** never reads the folder.
 - **Known limits.** A waiting run lives in the chat that started it: a chat
-  that the app closes, or that is cleared, loses its waiting run and nobody
+  that the app closes, or that a tool clears, loses its waiting run and nobody
   is told; the place keeps its turn for 30 minutes for a fresh ask. A place
   can stand free for up to a minute, the time between two looks.
 
