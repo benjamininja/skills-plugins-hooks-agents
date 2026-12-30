@@ -32,19 +32,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-29, 16:46 UTC, by session b15ffb4b-80a9-4042-bf4f-2d52c7204906, the lane's twenty-third start, by the planner's reset.
-**Prepared, at the end of Ben's day, at about 345K tokens.** Compacts since the last clear: 0. Corrected at 16:46 UTC on Ben's word
-that an evening save is kept true (issues/427 issuecomment-8192702167).
+2026-12-30, 11:54 UTC, by session e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7, the lane's twenty-fourth start, by the planner's reset.
+**At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `fe16182`, and `main`'s test run on it is green. Since this lane's last merge, `02b0407`:
-PR #624 (`drift_check.py`), PR #629 (`session-rules`, `PROJECT-RULES.md`, `CLAUDE.md`, the README's ponytail lines), PR #623 (the git guard).
-**Accuracy pass: made 2026-12-29, 15:12 UTC,** with `state_refs.py` and the app's session list. Not checked: the older lines under Decided,
-beyond the state of their tickets.
-The plan's weekly usage stood at 20% on 2026-12-29, 15:00 UTC. Look at it with `get_usage` before a reviewer or a
-builder is started.
-No subagent, background run or builder is left. One memory was written: caveman-gone-ponytail-stays.
-This block: 167 lines, 13000 bytes.
+`origin/main` stands at `fe16182`, and `main`'s test run on it is green. The lane's passages that name the git guard
+or `drift_check.py` were searched and read after PR #623 and #624: none is wrong, one is incomplete (Waiting).
+The plan's weekly usage stood at 27% at this start. Look at it with `get_usage` before a reviewer or a builder is started.
+No subagent, background run or builder is left.
 
 ### Next
 
@@ -59,15 +54,18 @@ This block: 167 lines, 13000 bytes.
    - **At each start:** the work check: save the output of `tools/board.py items benjamininja 4
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
-     2026-12-29, 15:10 UTC: no mark.
+     2026-12-30, 11:54 UTC: one mark, #628 has no lane and no milestone, told to the planner.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
      texts, by milestone; it cost about 590,000 tokens for three.
 
 ### Waiting
 
-- On Ben, not asked yet: what becomes of `discord-bot-github-fetch`, a real folder in the live skills folder, with a second
-  version in his account and no start since 2026-09-26. Pair P11 of `drift_check.py` counts it since PR #624.
-- On Ben: the Action "Try ponytail from this catalog in Ben's Claude account", `Session:` b15ffb4b-80a9-4042-bf4f-2d52c7204906.
+- On dff-planner, not on Ben: `discord-bot-github-fetch`. Ben chose "Move it" and the short form on 2026-12-29; the work and his
+  one hand step are Python-PowerBI-DynastyFantasyFootball#1149. Until it is done, P11 of `drift_check.py` counts one folder. The copy in his
+  account is looked at after the trial of #625.
+- For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
+  and `--only P11` runs one pair (PR #624); the page names neither.
+- On Ben: the Action "Try ponytail from this catalog in Ben's Claude account", `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7 (moved by the mod, read in the file).
 - On the planner: nothing. The README's ponytail lines are corrected (PR #629), and PR #626's two findings are ruled (issues/625
   issuecomment-8189985485).
 
