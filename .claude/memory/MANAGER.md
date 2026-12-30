@@ -8,14 +8,16 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 14:41 UTC, by session 2ca580c0-3d75-4cf5-92cd-2df5fc4136cd (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 14:31 UTC by the planner's reset. **Not prepared:** at
-work, about 215,000 tokens. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
-by the planner; after any other clear he types it again.
+2026-12-30, 15:10 UTC, by session 2ca580c0-3d75-4cf5-92cd-2df5fc4136cd (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 14:31 UTC by the planner's reset. **Prepared,** at
+about 285,000 tokens, before the reviews of #550. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
+by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-`origin/main` and both checkouts are at `d2f2495` (PR #645). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees, the planner's `planner-rules-642` (PR #647) and the builders of #550 and #643.
-Size of this block: 100 lines / 7,139 bytes (ceiling 300 / 18,000; target of #646: 10,000).
+**One builder runs** (In flight). No reviewer, no test run and no background command of this manager.
+
+`origin/main` and both checkouts are at `73ce9ba` (PR #647); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout, four state worktrees and the builder of #550.
+Size of this block: 99 lines / 6,843 bytes (ceiling 300 / 18,000; target of #646: 10,000).
 
 ### Next
 
@@ -24,13 +26,11 @@ Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#19
 1. **#550** (high, Ben's priority of today): its builder `t550-heavy-line` works on the waiting line for heavy builders. At its PR: **two
    review passes** at `high`, started at once, one list; CI, the hygiene hook, `claude plugin validate`; then Ben's word. Before the pull
    the usual notice, after it one line to the managers of the other two projects, as the ticket's last part says. #551 is closed.
-2. **PR #647**, the planner's own rule text (0.9.55; closes #642 and #628), head `abd7650`: reviewed, no blocking finding, nine advisories (pull/647 issuecomment-8224380655; 139,151 tokens). The planner is asked whether it pushes for them; Ben is not asked before its answer. Then CI, the
-   hygiene hook, Ben's word; its rule on two merges that cross is the planner's own choice, so the question names it (Ben has not been
-   asked about it). It raises the same version line as #550: whoever merges second goes above it.
-3. **#643** (low, no word needed under #300): its builder `t643-chat-id` gives a session record its chat's app id. At its PR: one review at
-   `low`, `reproof.py`, the hygiene hook, Ben's word (a path under `plugins/`). After the pull the planner checks it live. **#644** (high)
-   is blocked by it, takes the same files after it, and needs Ben's go by button. Both replace #631, which is held (issues/619
-   issuecomment-8223059492).
+2. **#643** (merged as `002c1b2`, `owner-queue` 0.25.2) waits for the planner's live check, on a chat started, cleared, resumed or
+   compacted after the pull (issues/643 issuecomment-8225067163). **#644** (high) is blocked by it, takes the same files, and needs Ben's
+   go by button. F1 to F3 of PR #649's review belong in its body (pull/649 issuecomment-8224768115). Both replace #631, which is held.
+3. **PR #647** (`73ce9ba`, session-rules 0.9.55) is merged, pulled and closed out; it closed #642 and #628. This session runs on the text
+   it loaded before; its next clear brings the new one.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
    `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
 5. **#191:** if the App's login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
@@ -54,15 +54,14 @@ the rest (issues/401 issuecomment-8122889755).
 ### In flight
 
 - `t550-heavy-line`, session a1ce4b66-64f4-4fd3-9502-1fcf83ee0f8d, worktree and branch `worktree-t550-heavy-line`, high, not heavy, light
-  environment. No PR yet; its plan: issues/550 issuecomment-8224240159.
-- `t643-chat-id`, session 65c9a7ab-5502-4e7e-b3c9-6d2210202fe8, worktree and branch `worktree-t643-chat-id`, low, not heavy, `-NoSetup`.
-  No PR yet.
+  environment. No PR yet; its plan: issues/550 issuecomment-8224240159. Told to take
+  `main` in at `73ce9ba` and keep its version, 0.10.0.
 
-The last sweep was after PR #645, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep was after PR #647, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620 and #638, all merged; #643 runs.
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620, #638 and #643, all merged.
 **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
@@ -154,6 +153,10 @@ branch's history (`41c4ef7`). In force and written nowhere else: nothing; two ol
 
 ### Lessons
 
+- Two pulls side by side are read back with `git log -1` on each checkout before a closeout applies: a failed print command had hidden
+  both results (2026-12-30, PR #647).
+- Several PRs that become Green within minutes go to Ben in one question, in merge order; between two merges `main`'s run is waited for
+  (PRs #649 and #647).
 - A line in a builder's prompt that goes beyond the ticket is checked against the ticket and the code first. One about chats past 300,000
   tokens was a wrong reading, and the builder built it with a test (PR #645, M1).
 - A timing counts only when the run reached the code it is for: a small `grep` in front of the real one on PATH left a mark, and showed it
