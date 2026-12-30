@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 12:59 UTC.
+Last state-back: 2026-12-30, 13:01 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 12:59 UTC, by session 321729e9-d8a0-4b6a-8564-3c249b591ae1 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:55 UTC by Ben.
+2026-12-30, 13:01 UTC, by session 321729e9-d8a0-4b6a-8564-3c249b591ae1 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:55 UTC by Ben.
 **At work, not prepared:** a state-back, no prep. Compacts since the last clear: 0. No restart is announced, and none is made while item 1's pause holds.
 **Ben stopped this chat's run through the list at about 12:58 UTC** (item 0): one item per turn, and Ben is answered before the next.
-Neither manager was reset at this start: both were reset at 11:51 UTC and are not prepared. The general one (`b9ab462`) has two builders at work, #627 and #633; the docs one got the follow-up of #625. No pull request is open here. `origin/main` stands at `fe16182`, green.
+The general manager was reset here at 13:02 UTC, from its prepared save `e1ecbab`; its two builders, #627 and #633, work on. The docs one is not prepared and has the follow-up of #625. No pull request is open here. `origin/main` stands at `fe16182`, green.
 P11 reads "same" on 2026-12-30 (item 7).
 Not checked in this save: the older items under Next one by one, and Reference.
 Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
@@ -60,7 +60,7 @@ Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
 ### Waiting
 
 - **On Ben:** by button in this chat, the start line of item 0. Nothing in the queue; the ticked ponytail entry leaves with the docs manager's record.
-- **On the general manager:** #627's builder and the live check of item 12; then #633.
+- **On the general manager:** the pull requests of #627 and #633, the parked measurement of #633's builder, and the last line of item 12's live check.
 - **On the docs manager:** the follow-up of #625 (item 7); later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
 
