@@ -53,10 +53,13 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
     list?: boolean
   } = {}
   const time = mock.clock(on, { now: NOW })
+  // A test's own step, run while a variable is read (#644, F1 of PR #649).
+  const during: { env?: () => Promise<unknown>; list?: () => Promise<unknown> } = {}
   // `env` holds the variables; a value of `THROWS` is a variable whose read fails (#643).
-  on('env.get', (_$, e) => {
+  on('env.get', async (_$, e) => {
     const name = (e as { name?: string; key?: string }).name ?? (e as { key?: string }).key ?? ''
     const value = { USERPROFILE: 'C:/home', ...env }[name]
+    if (name === 'CLAUDE_CODE_HOST_SESSION_ID' && during.env !== undefined) await during.env()
     if (value === THROWS) throw new Error('the environment is gone')
 
     return { value }
@@ -90,7 +93,12 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
 
     return !files.has(one) && one.endsWith(`/${OWN}`) ? OWN : one
   }
-  on('fs.list', ($$, e) => {
+  on('fs.list', async ($$, e) => {
+    if (during.list !== undefined) {
+      const step = during.list
+      during.list = undefined
+      await step()
+    }
     if (!slash(e.path ?? '').endsWith('/sessions') || records.size === 0) throw new Error('ENOENT')
     if (faults.list === true) throw new Error('EBUSY')
 
@@ -202,7 +210,7 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
   /** How many times a session's own record was written. */
   const saved = (id: string) => writes.filter(path => path.endsWith(`/sessions/${id}.json`)).length
 
-  return { files, records, lines, store, sent, toasts, ids, faults, time, record, other, writes, saved }
+  return { files, records, lines, store, sent, toasts, ids, faults, time, record, other, writes, saved, during }
 }
 
 /** A prompt as the owner types it, or as a peer's message arrives. */
@@ -1875,5 +1883,341 @@ test('#438 rekeyed: a failed write of a queue file says that the take-over stopp
   const first = await settled($, 'go on', 'user')
   expect(first.split('stopped part way')).toHaveLength(2)
   expect(await settled($, 'go on', 'user')).toBe('')
+})
+
+// #644: a cleared planner's chat knows itself by the app's own id of the chat,
+// and takes its role back at any first message.
+const PBRANCH = 'state/tools-central-planner'
+/** Words of the fixed text a chat that took its role back is told, once. */
+const KNOWN = "this chat is the planner's by the app's own id of the chat"
+/** A planner's record in this chat, as its mod left it at the clear. */
+const planned = (w: ReturnType<typeof world>, id: string, fields: Record<string, unknown> = {}) =>
+  w.other(id, {
+    kind: 'planner',
+    role: 'central-planner',
+    branch: PBRANCH,
+    state: 'closed',
+    chat: CHAT,
+    beat: NOW - 10000,
+    ...fields,
+  })
+const count = (text: string, part: string) => text.split(part).length - 1
+
+const ORIGINS: [string, ($: Engine) => Promise<string>][] = [
+  ['a typed word', $ => told($, 'Hello')],
+  ["another session's message", async $ => {
+    await submitted($, FRAME('What is open today?'))
+    return settled($, FRAME('What is open today?'))
+  }],
+  ['a note of the app', async $ => {
+    await appNote($)
+    return settled($, 'The session you started has finished a turn.')
+  }],
+  ["a background task's notice", async $ => {
+    await notice($, '<task-notification>\nA task ended.\n</task-notification>')
+    return settled($, '<task-notification>\nA task ended.\n</task-notification>')
+  }],
+]
+
+for (const [what, first] of ORIGINS) {
+  test(`#644: ${what} gives a cleared planner's chat its role and the text, once`, async ($, on) => {
+    const w = world(on, new Map([[OWN, queue('old-1')]]), {}, { [CHAT_VAR]: CHAT })
+    planned(w, 'old-1')
+    w.ids.now = 'new-1'
+    const said = await first($)
+    const one = w.record('new-1')
+    expect(one?.kind).toBe('planner')
+    expect(one?.branch).toBe(PBRANCH)
+    expect(one?.role).toBe('central-planner')
+    expect(one?.chat).toBe(CHAT)
+    expect(w.record('old-1')?.state).toBe('ended')
+    expect(w.files.get(OWN)).toBe(queue('new-1'))
+    expect(count(said, KNOWN)).toBe(1)
+    expect(said).toContain('holds the planner role')
+    expect(await settled($, 'go on', 'user')).not.toContain(KNOWN)
+  })
+}
+
+test('#644: after a compact the role lines come again and the text does not', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  await $.classic.SessionStart({ source: 'compact', session_id: 'new-1' })
+  const after = await settled($, 'go on', 'user')
+  expect(after).toContain('holds the planner role')
+  expect(after).not.toContain(KNOWN)
+})
+
+const NO_ROLE: [string, (w: ReturnType<typeof world>) => void, Record<string, string>?][] = [
+  ["another chat's record", w => planned(w, 'old-1', { chat: CHAT_OLD })],
+  ['a record of another kind that is newer in the same chat', w => {
+    planned(w, 'old-1', { beat: NOW - 60000 })
+    w.other('mgr-1', { state: 'closed', chat: CHAT, beat: NOW - 10000 })
+  }],
+  ['a record a claim has ended', w => planned(w, 'old-1', { state: 'ended', endedAt: NOW - 5000 })],
+  ['a role that runs', w => planned(w, 'old-1', { state: 'idle', beat: NOW })],
+  ["a role whose newest record is another chat's", w => {
+    planned(w, 'old-1', { beat: NOW - 120000 })
+    planned(w, 'old-2', { beat: NOW - 60000, chat: CHAT_OLD })
+  }],
+  ['a session that has a record of its own', w => {
+    planned(w, 'old-1')
+    w.other('new-1', { state: 'closed', beat: NOW - 600000 })
+  }],
+  ['a record that names no branch', w => planned(w, 'old-1', { branch: undefined })],
+  ['a chat with no id', w => planned(w, 'old-1'), {}],
+]
+
+for (const [what, set, env] of NO_ROLE) {
+  test(`#644: no role, and nothing said, for ${what}`, async ($, on) => {
+    const w = world(on, undefined, {}, env ?? { [CHAT_VAR]: CHAT })
+    set(w)
+    const before = w.record('new-1')
+    w.ids.now = 'new-1'
+    const said = await told($, 'Hello')
+    expect(w.record('new-1')).toEqual(before)
+    expect(said).toBe('')
+    expect(w.toasts).toEqual([])
+  })
+}
+
+test('#644: a refused try says nothing, and the next prompt takes the role', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1', { state: 'busy', beat: NOW })
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toBe('')
+  expect(w.toasts).toEqual([])
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('busy')
+  planned(w, 'old-1', { state: 'closed' })
+  const said = await told($, 'go on')
+  expect(w.record('new-1')?.kind).toBe('planner')
+  expect(count(said, KNOWN)).toBe(1)
+})
+
+test('#644: a read of the records that was not whole looks again at the next prompt', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.faults.list = true
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toBe('')
+  expect(w.toasts).toEqual([])
+  expect(w.record('new-1')).toBe(undefined)
+  w.faults.list = false
+  expect(await told($, 'go on')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
+test('#644: after one whole read with no match the session does not look again', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1', { chat: CHAT_OLD })
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toBe('')
+  planned(w, 'old-1')
+  expect(await told($, 'go on')).toBe('')
+  expect(w.record('new-1')).toBe(undefined)
+})
+
+for (const [what, wrap] of [
+  ['bare', (text: string) => text],
+  ['inside a paste tag', (text: string) => `<pasted_content>\n${text}\n</pasted_content>`],
+] as const) {
+  test(`#644: a manager's start line as first text, ${what}, gives the manager's role in a planner's chat`, async ($, on) => {
+    const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+    planned(w, 'old-1')
+    w.other('mgr-1', { state: 'closed', beat: NOW - 60000 })
+    w.ids.now = 'new-1'
+    const said = await told($, wrap(MANAGER))
+    expect(w.record('new-1')?.kind).toBe('manager')
+    expect(w.record('new-1')?.branch).toBe(BRANCH)
+    expect(w.record('old-1')?.state).toBe('closed')
+    expect(w.record('mgr-1')?.state).toBe('ended')
+    expect(said).not.toContain(KNOWN)
+  })
+}
+
+test('#644 (F1 of PR #649): a record keeps a change made while the chat id is read', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  on('session.measure', ($$, e) => ({ changed: e.changed }))
+  w.other('old-1', {})
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('new-1')?.kind).toBe('manager')
+  w.during.env = async () => {
+    w.during.env = undefined
+    await $.session.measure({ context: { tokens: 123456, window: 1000000 }, rateLimits: [], changed: ['context'] } as never)
+  }
+  await $.classic.SessionStart({ source: 'compact', session_id: 'new-1' })
+  expect(w.record('new-1')?.tokens).toBe(123456)
+  expect(w.record('new-1')?.chat).toBe(CHAT)
+})
+
+const CONSULTANT =
+  "Act as the Supabase consultant of `benjamininja/skills-plugins-hooks-agents`. Load the session-rules skill. No state branch: it keeps no state file."
+
+test('#644 M1: a start line of a role the mod does not track stops the chat taking the planner role by its id', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]), {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  await told($, CONSULTANT)
+  expect(await told($, 'go on')).toBe('')
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+  expect(w.files.get(OWN)).toBe(queue('old-1'))
+})
+
+test('#644 M1: a start line of another role that was refused stops it too', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.other('mgr-1', { state: 'idle', beat: NOW })
+  w.ids.now = 'new-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('new-1')).toBe(undefined)
+  await told($, 'go on')
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+})
+
+test('#644 M2: a chat that took its role by its id and lost it takes it back by a typed start line only while the role is free', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  await told($, 'Hello')
+  expect(w.record('new-1')?.kind).toBe('planner')
+  // Another chat takes the role with /owner role planner: this record is ended, and that one runs.
+  const mine = w.record('new-1')
+  w.records.set('new-1.json', JSON.stringify({ ...mine, state: 'ended', endedAt: NOW }))
+  planned(w, 'other-2', { state: 'idle', beat: NOW, chat: CHAT_OLD })
+  await $.turn.start({ text: '', turnId: 't2' })
+  await say($, PLANNER)
+  expect(w.record('new-1')?.state).toBe('ended')
+  expect(w.record('other-2')?.state).toBe('idle')
+})
+
+test('#644 M4: a record caught in the middle of a write at the first message is read again, and the chat takes its role', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.faults.cut = 'old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
+// M8 (the planner's ruling, issuecomment-8227281351): a session started from a
+// chat's shell carries `CLAUDE_CODE_CHILD_SESSION` and never counts as that chat.
+const CHILD = 'CLAUDE_CODE_CHILD_SESSION'
+
+for (const [what, marker] of [['set', '1'], ['unreadable', THROWS]] as const) {
+  test(`#644 M8: a session whose child marker is ${what} takes no role by the id, and its record has no chat`, async ($, on) => {
+    const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT, [CHILD]: marker })
+    planned(w, 'old-1')
+    w.ids.now = 'child-1'
+    expect(await told($, 'Hello')).toBe('')
+    expect(w.record('child-1')).toBe(undefined)
+    expect(w.record('old-1')?.state).toBe('closed')
+    w.ids.now = 'child-2'
+    await say($, MANAGER)
+    expect(w.record('child-2')?.kind).toBe('manager')
+    expect(w.record('child-2')).not.toHaveProperty('chat')
+  })
+}
+
+test('#644 M8: after a child session ran in a cleared planner\'s chat, the chat still takes its role back', async ($, on) => {
+  const env: Record<string, string> = { [CHAT_VAR]: CHAT, [CHILD]: '1' }
+  const w = world(on, undefined, {}, env)
+  planned(w, 'old-1')
+  w.ids.now = 'child-1'
+  await say($, MANAGER)
+  expect(w.record('child-1')?.kind).toBe('manager')
+  await $.session.end({ reason: 'other', sessionId: 'child-1' } as never)
+  delete env[CHILD]
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
+test('#644: a claim that starts while the chat reads its records waits its turn: the read is not shared', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  let said = ''
+  w.during.list = async () => {
+    said = JSON.stringify(await $.command.run({ command: 'owner', args: 'role manager' }))
+  }
+  await told($, 'Hello')
+  expect(said).toContain('A claim is already running.')
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
+test('#644 (F2 of PR #649): a reload of the mod gives an open role chat its chat field', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  on('session.start', ($$, e) => ({ cwd: (e as { cwd?: string }).cwd }))
+  on('command.register', () => ({ value: undefined }))
+  w.other('old-1', { state: 'idle' })
+  expect(w.record('old-1')).not.toHaveProperty('chat')
+  await $.session.start({ cwd: 'C:/work/here', source: 'startup' } as never)
+  expect(w.record('old-1')?.chat).toBe(CHAT)
+  expect(w.record('old-1')?.kind).toBe('manager')
+})
+
+test("#644 M10: a refused start line of the planner itself leaves the take-back on, and the next prompt takes the role", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1', { state: 'busy', beat: NOW })
+  w.ids.now = 'new-1'
+  await submitted($, FRAME(PLANNER))
+  expect(w.record('new-1')).toBe(undefined)
+  planned(w, 'old-1', { state: 'closed' })
+  const said = await told($, 'go on')
+  expect(w.record('new-1')?.kind).toBe('planner')
+  expect(w.record('new-1')?.branch).toBe(PBRANCH)
+  expect(count(said, KNOWN)).toBe(1)
+})
+
+test("#644 M10: a refused line of another role before the planner's own still turns the take-back off", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1', { state: 'busy', beat: NOW })
+  w.other('mgr-1', { state: 'idle', beat: NOW })
+  w.ids.now = 'new-1'
+  await submitted($, FRAME(MANAGER))
+  await submitted($, FRAME(PLANNER))
+  expect(w.record('new-1')).toBe(undefined)
+  planned(w, 'old-1', { state: 'closed' })
+  expect(await told($, 'go on')).not.toContain(KNOWN)
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+})
+
+test("#644 M11: a start line of another role that comes in while the records are read stops the take-back", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.other('mgr-1', { state: 'idle', beat: NOW })
+  w.ids.now = 'new-1'
+  w.during.list = async () => {
+    await submitted($, FRAME(MANAGER))
+  }
+  expect(await told($, 'Hello')).not.toContain(KNOWN)
+  expect(w.record('new-1')?.kind).not.toBe('planner')
+  expect(w.record('old-1')?.state).toBe('closed')
+})
+
+test("#644 M11: the planner's own line that comes in while the records are read leaves the take-back on", async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  w.during.list = async () => {
+    await submitted($, FRAME(PLANNER))
+  }
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
+test('#644 M12: a read of a record that throws is tried again, and the chat takes its role at the same prompt', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.faults.once = 'sessions/old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
 })
 
