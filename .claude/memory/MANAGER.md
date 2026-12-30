@@ -8,27 +8,30 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 14:21 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Working, not
-prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
-planner; after any other clear he types it again.
+2026-12-30, 14:31 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Prepared,** at
+300,000 tokens. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
+planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
+
+**Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
 
 `origin/main` and both checkouts are at `0e89f2a` (PR #641). `main` is green there.
 The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees and the builder of #632. The Decided list empties when
-the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 187 lines / 15,758 bytes (budget 300 / 18,000).
+Worktrees: the main checkout, four state worktrees and the builders of #632 and #550. The Decided list empties when
+the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 198 lines / 16,976 bytes (budget 300 / 18,000).
 
 ### Next
 
 **2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
 1. **#632** (medium): **PR #645** went back to its builder `t632-idle-ask` at `cdd1192`, with the one message of its round: F1 (blocking) and
-   M1, this manager's own find (pull/645 issuecomment-8223636782), on the planner's ruling (pull/645 issuecomment-8223815197). Next, at the
+   M1, this manager's own find (pull/645 issuecomment-8223636782), on the planner's ruling (pull/645 issuecomment-8223815197). Its answer: pull/645 issuecomment-8223901972, new head `6eef497`; it reports when CI is green. Next, at the
    new head: a fresh reviewer re-checks F1 and M1 alone, then CI, `reproof.py`, the hygiene hook, Ben's word. The first review cost
    100,638 tokens (for the ruling comment). The ticket stays open for his use, one evening with no needless ask.
-   **After it the next builder place is for the heavy-builder work (#551, #550),** Ben's priority of today by the planner's report; it
-   sends the ticket.
-2. **PR #639** (`6600864`) **and PR #641** (`0e89f2a`, #638) **are merged,** pulled and closed out; #427 stays with the planner
+2. **#550** (high, Ben's priority of today): its builder `t550-heavy-line` works on the waiting line for heavy builders. At its PR: **two
+   review passes** at `high`, started at once, one list; CI, the hygiene hook, `claude plugin validate`; then Ben's word. Before the pull
+   the usual notice, after it one line to the managers of the other two projects, as the ticket's last part says. #551 is closed.
+   **PR #639** (`6600864`) **and PR #641** (`0e89f2a`, #638) **are merged,** pulled and closed out; #427 stays with the planner
    (issues/427 issuecomment-8222722632).
 3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
    restarts by the pane in a row. The planners' own clear is paused until then (#619). **#631 (high) comes after #632,**
@@ -40,9 +43,7 @@ the state PR merges; the last was #453, so one is due at a check-in with Ben. Si
 5. **Step 5 of #191, the live check is done and recorded** (issues/191 issuecomment-8221776557): both lines hold. If the login fails, the
    builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last dispatch; `app_token.py status` says
    so. On 2027-01-06 Ben decides whether the switch stays (the planner asks).
-6. **#551,** what is left: the managers of the first two heavy builders side by side post their browser tests' times there. Dynasty's first
-   measure is in (issues/551 issuecomment-8189108140); Dugout Standard's app manager is asked.
-7. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
+6. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
    (issues/407 issuecomment-8166684732); the mod's half of #262 is built only if the count on #405 (2027-01-04) asks for it.
 
 **A docs lane is open** (#487): tools-docs-manager holds `docs/` without `docs/adr/`, the READMEs, `.claude-plugin/`, milestones, labels
@@ -68,7 +69,9 @@ issuecomment-8122889755).
 ### In flight
 
 `t632-idle-ask`, session 394420da-b1e0-4447-b020-c2bb72ffac63, worktree and branch `worktree-t632-idle-ask`, medium, not heavy, started
-with `-NoSetup`, idle until its round began. Its PR is #645.
+with `-NoSetup`. Its PR is #645.
+`t550-heavy-line`, session a1ce4b66-64f4-4fd3-9502-1fcf83ee0f8d, worktree and branch `worktree-t550-heavy-line`, high, not heavy, light
+environment.
 
 The last sweep by this manager was after PR #641, on GitHub too; no merged branch and no merged worktree is left over.
 
@@ -113,6 +116,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's go for #550, "Start it now", by button here (issues/550 issuecomment-8224091417).
 - 2026-12-30: Ben's go for #632, "Start it now", by button here (issues/632 issuecomment-8223068222).
 - 2026-12-30: Ben's word for #641, "Merge", by button here (pull/641 issuecomment-8222883670); merged as `0e89f2a`, closed out. It
   closed #638.
