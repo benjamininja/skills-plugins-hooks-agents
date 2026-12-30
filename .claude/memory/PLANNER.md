@@ -10,30 +10,28 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 13:33 UTC.
+Last state-back: 2026-12-30, 13:39 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 13:33 UTC, by session 482b73ae-a8e7-4c9a-8409-37a2d711ea21 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:18 UTC by Ben with the new start line.
-**At work, not prepared.** At about 271K tokens. Compacts since the last clear: 0. The planners' own clear is paused (item 1), so Ben types the lines at the next save.
-The general manager was reset here at 13:31 UTC (`d0c92be`) and is at work; the docs one is at work since 13:14 UTC. `origin/main` stands at `dd01d22`, its checks still running at this save. P11 reads "same". Nothing runs beside this chat.
+2026-12-30, 13:39 UTC, by session 482b73ae-a8e7-4c9a-8409-37a2d711ea21 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:18 UTC by Ben with the new start line.
+**At work, not prepared.** At about 288K tokens. Compacts since the last clear: 0. The planners' own clear is paused (item 1), so Ben types the lines at the next save.
+The general manager was reset here at 13:31 UTC (`d0c92be`) and is at work; the docs one is at work since 13:14 UTC. `origin/main` stands at `dd01d22`, its checks still running at this save. P11 reads "same". One subagent runs: `root-memory-propagation-auditor`, over the merge of benjamininja/dotclaude#35; it changes nothing, and its report comes into this chat.
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 123 lines / 16817 bytes (budget 300 / 18,000).
+Size of this block: 121 lines / 16399 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-0. **The planner's start line** (Ben, "go straight on", issues/427 issuecomment-8222064735). **PR #639** changes `PROJECT-RULES.md`: open, asked of the general manager for one document review and Ben's merge word. The worktree of branch `docs/planner-start-line` goes at its closeout. Left after it:
+0. **The planner's start line** (Ben, "go straight on", issues/427 issuecomment-8222064735). **PR #639** changes `PROJECT-RULES.md`: reviewed, at `4c38684` with both advisories taken up; the general manager asks Ben for the merge word when CI is green. The worktree of branch `docs/planner-start-line` goes at its closeout. Left after it:
    - With item 5, since they raise the plugin's version: the template `central-planner.md`, `day.md` ("Good morning": the start line resets first and then tells Ben what waits; the steps there say it the other way round), and `save.md`, "The start line is a committed constant" (it says about 50 words).
    - One message to each of the two other planners for their own line.
 1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. It goes back on when #627 is live and two restarts went well while Ben watched: this planner says so on #619. PR #634 (#627) is merged and pulled (`dd01d22`, mod 0.25.0). **Left on #627: the live use.** Propose to Ben at this planner's next save that it clears itself while he watches: the first of the two restarts. A chat that was open before the pull runs the new mod only once it has loaded it again; whether a clear does that is not known, so look first.
    - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. #631 waits for the two live restarts (its comment of 2026-12-30), then it is read again and Ben is asked for the go. **#633** is merged (PR #635, `6148d90`). **#638** (low, one more block in front of a start line) is in Ready, another file: 1 of 721 role chats was missed.
-2. **What is owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836):
-   - **benjamininja/dotclaude#35** at `0139d8c`, opened on Ben's "Open it": his settings file as in use, and "no compact is planned" in the global `CLAUDE.md` and `token-gating-loop.md`. **Next: his merge word by button here.** Then merge; in the live folder `~/.claude`: `git add settings.json` (it equals the merged one, and the pull refuses a changed file otherwise), `pull --ff-only`, and look that the settings file is unchanged; remove the branch and its worktree (`git -C ~/.claude worktree list` shows it); start `root-memory-propagation-auditor` with the merge range. A search of the other checkouts' `main` found no copy of the old text.
-   - One line to the two other planners about the terminal guard, on a ticket or when they are awake.
+2. **What is owed after #614:** benjamininja/dotclaude#35 is merged on Ben's word (`035a8c5`) and live, his settings file unchanged (issues/405, the comment of 2026-12-30). Left: the auditor's table, and one line to the two other planners about the terminal guard, on a ticket or when they are awake.
 3. **#630, idle compaction is off:** Ben's line is in (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged. **#637** (a builder's line is lost when its manager's process is closed) is designed in the same talk with Ben. Until then this planner compares the open pull requests with each manager's In flight between two items.
 5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. The version comes after #638's. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
@@ -60,7 +58,7 @@ Size of this block: 123 lines / 16817 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** his merge word for benjamininja/dotclaude#35, by button here (item 2). Nothing in the queue. His merge words come in the managers' chats: #639 (general manager), #636 (docs manager).
+- **On Ben:** nothing here, nothing in the queue. His merge words come in the managers' chats: #639 (general manager), #636 (docs manager).
 - **On the general manager:** PR #639, then #638, and the last line of item 12's live check.
 - **On the docs manager:** #636 (PR #640, reviewed, waits for CI), then Ben's steps for the new skills; later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
@@ -98,7 +96,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
-- 2026-12-30, Ben by button here: "Open it", one pull request for his settings file and the compact text (benjamininja/dotclaude#35).
+- 2026-12-30, Ben by button here: "Open it", then "Merge it", for his settings file and the compact text (benjamininja/dotclaude#35, merged as `035a8c5`).
 - 2026-12-30, the planner: #638 is cut to its one real case and a temporary file, low (its body); #637 waits for #627 (issues/637 issuecomment-8222276834).
 - 2026-12-30, Ben here: "go straight on" for the planners' start line, one line for role, overview and work (issues/427 issuecomment-8222064735).
 - 2026-12-30, Ben in the docs manager's chat: yes to the three skills, filed as #636; two old copies cleaned up (issues/625 issuecomment-8221869153).
