@@ -307,6 +307,10 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
 1. A planner is told, by `restartSentence()` in its role line (Part 4, step 10), to write `restarts/<session id>.md`
    after the app has said yes to its clear, holding the app's id of its chat (not the session id) and nothing else.
    Only a planner's line has it. With no note nothing here happens.
+   **The record's `chat` field (0.25.2, #643):** the app's own id of the chat, from `CLAUDE_CODE_HOST_SESSION_ID`
+   when it has the form `noteIdOf()` asks for. `claim()` and `enroll()` set it from the environment each time they
+   write the record and leave it out when the variable is absent, wrong in form or unreadable; an older value is
+   never carried over. It is only kept: `restartOf()` and the send do not read it yet.
 2. `refresh()` calls `judgedNotes()` at every read of every open chat, role or not. It lists `restarts/`, reads each
    note, its record and every other record (`allRecords()`; `isWhole` says none was cut), and hands each to `restartOf()`.
 3. `restartOf()` answers `tidy` when the planner's record is `ended`, another record of the same kind, project and
