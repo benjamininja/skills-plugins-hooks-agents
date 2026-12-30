@@ -534,7 +534,8 @@ planner's own note (below, "A planner's own restart").
   for a clear. The session's own mod sends it into its own chat, and only
   while the session is idle, so a busy session gets it right after its
   current turn:
-  - it has been idle 45 minutes after a turn;
+  - it has been idle 45 minutes after a turn, unless it has saved and
+    grown by less than 20,000 tokens since (0.25.1, below);
   - the owner pressed End of Day;
   - the owner pressed Prepare on its card (0.18.0, below).
 
@@ -630,6 +631,23 @@ planner's own note (below, "A planner's own restart").
   or the app closes, the evening, and a clear the app refuses leave no note,
   so nothing is sent for them. With no other chat open nobody sends, not even
   the cleared chat itself when the owner types the start line into it.
+
+### What is new in 0.25.1 (#632, a saved chat sleeps)
+
+- **The idle ask leaves a saved chat alone until it has worked on.** When a
+  chat writes its own start line, its record keeps the file time and the
+  tokens the chat held then (`savedAt`, `savedTokens`). Until the chat has
+  grown by 20,000 tokens since, the 45-minute idle ask is not sent, and its
+  card carries no idle mark. From 20,000 on it is sent as before. A new save
+  sets the number again.
+- **Asked as before:** a chat that never saved; a start line a claim moved
+  (it is not a save); a chat with a new id after a `/clear` or a claim; a
+  chat whose size was not read at the save or is not read now; a chat whose
+  size fell below the saved one (a compaction); and a chat at 300,000
+  tokens or more. End of Day, Prepare and the mark at 300,000 tokens are
+  unchanged.
+- The release was not seen live: that no saved chat is asked over one evening
+  is Ben's use, on #632.
 
 ### What is new in 0.25.0 (#627, the role comes back, a crossed clear, a trace)
 

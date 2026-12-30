@@ -1164,6 +1164,208 @@ test('F1, guard: the idle trigger sends nothing new in that state; it works as i
   expect([...w.files.keys()].filter(path => path.includes('/requests/'))).toEqual([])
 })
 
+// ---- #632: a saved chat sleeps until it has grown by 20,000 tokens ----
+
+/** A turn of work that ends with `tokens` measured, as the app does. */
+const turn = async ($: Engine, w: ReturnType<typeof world>, id: string, tokens?: number) => {
+  await start($, id)
+  await w.time.advance(1000)
+  if (tokens !== undefined) await measure($, tokens)
+  await end($, id)
+}
+
+/** A turn that writes the chat's own start line: a save, at `tokens` when given. */
+const saves = async ($: Engine, w: ReturnType<typeof world>, id: string, tokens?: number, id2 = 'planner-1') => {
+  await start($, id)
+  await w.time.advance(1000)
+  if (tokens !== undefined) await measure($, tokens)
+  w.files.set(w.lineOf(id2), { text: `the start line of ${id}`, mtime: w.time.now() })
+  await end($, id)
+}
+
+/** The Start lines page's marks, as text, for the session that is open. */
+const marks = async ($: Engine, w: ReturnType<typeof world>) => {
+  // The clock moved without a heartbeat: the record is written as running, as the pane reads it.
+  w.other('planner-1', { ...w.record('planner-1'), beat: w.time.now() })
+  const ui = await mount($)
+  await ui.press({ key: 'refresh' })
+  await ui.press({ key: 'page:lines' })
+  const idle = (await ui.find({ text: /Due to prepare: idle/ })) !== undefined
+  const context = (await ui.find({ text: /Due to prepare: context/ })) !== undefined
+  await ui.unmount()
+
+  return { idle, context }
+}
+
+test('#632: a saved chat that answered one message gets no idle ask and no mark', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await turn($, w, 't1', 100000)
+  await saves($, w, 't2', 100000)
+  expect(w.record('planner-1')?.savedTokens).toBe(100000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't3', 100800)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+  expect(await marks($, w)).toEqual({ idle: false, context: false })
+  await w.time.advance(50 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+})
+
+test('#632: a saved chat that grew by 20,000 tokens gets the idle ask and the mark; 19,999 does not', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 100000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 119999)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+  expect(await marks($, w)).toEqual({ idle: false, context: false })
+
+  await turn($, w, 't3', 120000)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(await marks($, w)).toEqual({ idle: true, context: false })
+  expect(w.sent).toHaveLength(1)
+  expect(w.sent[0]).toContain('idle 45 minutes')
+})
+
+test('#632: a chat that never saved gets the idle ask and the mark as today, with any size', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await turn($, w, 't1', 100000)
+  await w.time.advance(46 * MINUTE)
+  expect(w.record('planner-1')?.savedTokens).toBe(undefined)
+  await read($)
+  expect(await marks($, w)).toEqual({ idle: true, context: false })
+  expect(w.sent).toHaveLength(1)
+})
+
+test('#632: a moved start line does not count as a save; the chat\'s own line does', async ($, on) => {
+  const w = world(on)
+  await takeOver($, w)
+  await w.time.advance(1000)
+  await turn($, w, 't1', 100000)
+  expect(w.record('hand-2')?.savedAt).toBe(undefined)
+  expect(w.record('hand-2')?.savedTokens).toBe(undefined)
+  // The moved line is not fresh after a turn: the idle ask goes as today.
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(1)
+
+  await w.time.advance(1000)
+  await saves($, w, 't2', 100000, 'hand-2')
+  expect(w.record('hand-2')?.savedTokens).toBe(100000)
+})
+
+test('#632: a new save sets the number again', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 100000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 150000)
+  await w.time.advance(MINUTE)
+  await saves($, w, 't3', 150000)
+  expect(w.record('planner-1')?.savedTokens).toBe(150000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't4', 150500)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+})
+
+test('#632: tokens that were not read at the save leave the chat asked as today',async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1')
+  expect(w.record('planner-1')?.savedTokens).toBe(undefined)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 100800)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(1)
+})
+
+test('#632: tokens that fall below the saved number (a compaction) leave the chat asked as today', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 100000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 50000)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(await marks($, w)).toEqual({ idle: true, context: false })
+  expect(w.sent).toHaveLength(1)
+})
+
+test('#632: a saved chat at 300,000 tokens or more is marked and asked as today', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 310000)
+  expect(w.record('planner-1')?.savedTokens).toBe(310000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 311000)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(await marks($, w)).toEqual({ idle: false, context: true })
+  expect(w.sent).toHaveLength(1)
+})
+
+test('#632: a size measured after the save\'s turn ended, before the next turn, is the number the save held', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 100000)
+  await w.time.advance(1000)
+  await measure($, 130000)
+  expect(w.record('planner-1')?.savedTokens).toBe(130000)
+  await w.time.advance(MINUTE)
+  await turn($, w, 't2', 140000)
+  // A later turn's measure no longer changes it.
+  expect(w.record('planner-1')?.savedTokens).toBe(130000)
+  await w.time.advance(46 * MINUTE)
+  await read($)
+  expect(w.sent).toHaveLength(0)
+})
+
+test('#632: a chat that a clear started anew has no save', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 100000)
+  expect(w.record('planner-1')?.savedTokens).toBe(100000)
+  await $.session.end({ reason: 'clear', sessionId: 'planner-1' })
+  w.ids.now = 'planner-2'
+  await enroll($, 'planner-2', 'central-planner', 'clear')
+  await turn($, w, 't2', 5000)
+  const one = w.record('planner-2')
+  expect(one).toBeDefined()
+  expect(one?.savedAt).toBe(undefined)
+  expect(one?.savedTokens).toBe(undefined)
+})
+
+test('#632: a save that no heartbeat or turn end saw is noted at the next turn\'s start', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await turn($, w, 't1', 100000)
+  await w.time.advance(1000)
+  w.files.set(w.lineOf('planner-1'), { text: 'the start line', mtime: w.time.now() })
+  expect(w.record('planner-1')?.savedTokens).toBe(undefined)
+  await w.time.advance(1000)
+  await start($, 't2')
+  expect(w.record('planner-1')?.savedTokens).toBe(100000)
+})
+
+test('#632: a smaller size measured before the next turn (a compaction) leaves the saved number', async ($, on) => {
+  const w = world(on)
+  await enroll($)
+  await saves($, w, 't1', 100000)
+  await w.time.advance(1000)
+  await measure($, 30000)
+  expect(w.record('planner-1')?.savedTokens).toBe(100000)
+})
+
 /** A read that is neither the pane opening nor Refresh: `/owner show`. */
 const plain = ($: Engine) => $.command.run({ command: 'owner', args: 'show' })
 const times = (opened: string[], name: string) => opened.filter(one => one === name).length
