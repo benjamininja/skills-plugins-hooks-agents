@@ -10,25 +10,25 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 12:49 UTC.
+Last state-back: 2026-12-30, 12:50 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 12:49 UTC, by session 43a7c4d1-a507-489f-94d6-3c5c1978ed40 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:29 UTC by Ben.
-**Prepared, at about 310K tokens.** Compacts since the last clear: 0. No restart is announced: Ben types the lines. Nothing runs beside this chat. One question is open in it, by button: whether the planners' own clear is paused (item 1).
-Both managers were reset at 11:51 UTC and are not prepared: the general one (`c0e1e9b`) is awake and enters item 12's Action in the queue, the docs one (`7053cab`) is idle. No builder runs and no pull request is open here. `origin/main` stands at `fe16182`, green.
+2026-12-30, 12:50 UTC, by session 43a7c4d1-a507-489f-94d6-3c5c1978ed40 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 12:29 UTC by Ben.
+**Prepared, at about 320K tokens.** Compacts since the last clear: 0. No restart is announced: Ben types the lines. Nothing runs beside this chat. One question is open in it, by button: whether the planners' own clear is paused (item 1).
+Both managers were reset at 11:51 UTC and are not prepared: the general one (`c0e1e9b`) is at work and starts #627's builder, the docs one (`7053cab`) is idle. No builder runs and no pull request is open here. `origin/main` stands at `fe16182`, green.
 P11 counts one real folder, on purpose (item 7).
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 114 lines / 15200 bytes (budget 300 / 18,000).
+Size of this block: 116 lines / 14792 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-1. **#191's switch comes first (item 12), then why the planners lose their roles** (Ben's words of 12:49 UTC, issues/627 issuecomment-8221378605). He doubts that the planners' own clear is good at this time. The advice given: pause it in all three projects until #627 is merged and two restarts in a row were clean. **His answer by button decides.** On a yes: record it on #619, one message to each of the two other planners, and a line in the text change of item 5; no planner clears itself until then.
-   - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one starts after the switch with no new question. When #627 is merged: read #631 again before its card moves. **#633** (medium, the size alarm behind the app's notes) is in Ready too, another file.
+1. **#191's switch is made (item 12); next is why the planners lose their roles** (Ben's words of 12:49 UTC, issues/627 issuecomment-8221378605). He doubts that the planners' own clear is good at this time. The advice given: pause it in all three projects until #627 is merged and two restarts in a row were clean. **His answer by button decides.** On a yes: record it on #619, one message to each of the two other planners, and a line in the text change of item 5; no planner clears itself until then.
+   - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. When #627 is merged: read #631 again before its card moves. **#633** (medium, the size alarm behind the app's notes) is in Ready too, another file.
 2. **The two steps owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836): the settings file goes into his configuration repository by a pull request; the line of item 3 is in it now, so it can be made (one more look at the file for a secret first); one line to the two other planners, on a ticket or when they are awake; the local memory note `count-scripts-for-295` goes.
 3. **#630, idle compaction is off:** Ben's line is in (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged.
@@ -44,7 +44,7 @@ Size of this block: 114 lines / 15200 bytes (budget 300 / 18,000).
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
 11. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). Left: one line without a finding on #482, and the local memory notes on the review go. The point for Ben alone is answered (local memory).
-12. **#191, step 5, comes first today** (Ben by button, 2026-12-30: "Switch first"; issues/191 issuecomment-8221345231). The three files are in `builder-state/proposed` of the main checkout, this morning's originals in `before-191` there; the dry run passed. **Ben's three steps** are an Action in the queue ("Give this repository's builders their own GitHub login", its text is `entry-191.md` beside the files) and stand in this planner's chat. At this save none was made. **When he says done:** read the three files in `.claude/` against the proposals, look at the task `Builders GitHub token` (last result 0), run `app_token.py start` on the main checkout once (it has to say `renewed`; this is also the proof of the App), a dry run of `dispatch.ps1`; then one line to the general manager, who starts #627's builder: the live check, lines 1 and 2 of the table in issuecomment-8123587639. Step E stays out. **2027-01-06:** Ben's button, whether it stays.
+12. **#191, step 5: the switch is made and checked** (issues/191 issuecomment-8221416596). Left: the live check on #627's builder, by the general manager: the App is the author of its pull request, and a change of a variable is refused with 403. The way back: this morning's three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off. Step E stays out. **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back.
 13. **The first draft advisory is published** only after #191 and #193: then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420).
 14. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
 
@@ -57,8 +57,8 @@ Size of this block: 114 lines / 15200 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** in the queue, the Action of item 12, `Session:` 43a7c4d1-a507-489f-94d6-3c5c1978ed40; the general manager was asked to enter it at this save, so look that it is there. By button in this chat: the pause of item 1. By hand, told in this chat: `/owner role planner state/planner` in the Dugout Standard planner's chat, which works without its role; the Dynasty planner's note is gone, so its role is back. The ticked Action on ponytail (#625) is the docs manager's to record.
-- **On the general manager:** nothing; it starts no builder until the planner says that the switch is done.
+- **On Ben:** By button in this chat: the pause of item 1. By hand, told in this chat: `/owner role planner state/planner` in the Dugout Standard planner's chat, which works without its role; the Dynasty planner's note is gone, so its role is back. The ticked Action on ponytail (#625) is the docs manager's to record.
+- **On the general manager:** #627's builder and the live check of item 12; then #633.
 - **On the docs manager:** nothing. It has room for a ticket; it offers a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
 
@@ -78,6 +78,7 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
+- **2027-01-06:** Ben's button on the builders' login (item 12).
 - **2026-12-30:** the assistant's first weekly report goes on #396. A baseline that is up
   two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
@@ -94,6 +95,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-30, Ben by button here: "Switch first", the builders' login before the day's first builder; done the same morning (issues/191 issuecomment-8221416596).
 - 2026-12-30, the planner: #627 is cut in three, and a late start line gives the role while it is free, in place of a rule by the origin's kind (issues/627 issuecomment-8221031653).
 - 2026-12-30, Ben, typed here at about 12:25 UTC: the loss of a role by a planner that clears itself has to be accommodated (#627, its body).
 - 2026-12-30, Ben by button here, after a stress test he asked for: idle compaction off, "Let them sleep", "Build it", and the list of who is awake after the repair (issues/630 issuecomment-8220713481); the plan approved as a whole.
