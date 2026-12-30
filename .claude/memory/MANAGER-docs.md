@@ -32,22 +32,21 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 13:16 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+2026-12-30, 13:31 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
 **At work, not prepared.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and the main checkout stand at `fe16182`, and `main`'s test run on it is green.
-The plan's weekly usage stood at 30% on 2026-12-30, 13:10 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
+`origin/main` stands at `dd01d22` (PR #634); its test run was still going at 13:30 UTC. The general manager pulls both checkouts.
+The plan's weekly usage stood at 31% on 2026-12-30, 13:28 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 No subagent or background run is left; one builder waits (In flight).
 
 ### Next
 
-1. **#636, five more skills in the marketplace file** (part of #625): builder `t636-five-skills` is done at `2cb612b`, pushed, and waits
-   (issues/636 issuecomment-8222039772). In order:
-   - It opens no pull request before PR #634 of the general lane is merged: both change `docs/adr/README.md`. At 2026-12-30, 13:15 UTC, #634
-     was open, its Windows checks running at `7f6bef9`. The general manager was asked for one line at that merge; if none came, read
-     `gh pr view 634`. Then tell the builder: take `main` in, prove again, open the pull request.
-   - Review, re-proof with `claude plugin validate --strict .` in its worktree, then **Ben's merge word by button here**: a root file and an ADR.
+1. **#636, five more skills in the marketplace file** (part of #625) **is PR #640** at `ecd8c36`, with `main` at `dd01d22` in it. In order:
+   - The code review is posted: no blocking finding (pull/640 issuecomment-8222438304). Checked by this manager at that head:
+     `claude plugin validate --strict .`, `check-in-hygiene`, and the entries and Revision 6 word for word with the ticket.
+   - Left: CI at that head and `main`'s run on `dd01d22`, both green. Then the re-proof comment, and **Ben's merge word by button here**:
+     a root file and an ADR. One line to the general manager before the merge and after it.
    - **Right after the merge:** a queue entry with "His steps" of issues/625 issuecomment-8221708601; Ben asked for it. The old uploads of
      `microsoft-docs`, `grill-me` and `grill-with-docs` go last, each only after its new one has worked. If `/grill-me` fails in claude.ai,
      he starts `grilling` by its own name. The result goes on #625 and closes #636.
@@ -70,13 +69,13 @@ No subagent or background run is left; one builder waits (In flight).
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
   and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: nothing. His cleanup of old copies is done and checked (issues/625 issuecomment-8221919820), and its entry has left the queue.
-- On the general manager: one line at the merge of PR #634 (Next, 1).
-- On the planner: nothing.
+- On the general manager: nothing.
+- On the planner: whether #603 stays held, since the switch it waited for is made (issues/603 issuecomment-8222374539).
 
 ### In flight
 
 - `t636-five-skills`, session b8cda4c8-ea9f-4e20-89a5-17654fb559d2, ticket #636, tier low, from `fe16182`; branch
-  `worktree-t636-five-skills`, built and pushed at `2cb612b`. Gate: PR #634 (issues/636 issuecomment-8222003077). No pull request yet.
+  `worktree-t636-five-skills`. PR #640 at `ecd8c36`, reviewed; it says when its CI is green.
 - Closed out: `t587-remove-three-skills`, `t588-mit-notices`, `t176-skill-audit`, `t599-apache-text`,
   `t596-catalog-count`, `t612-skill-updates`, `t611-setup-walk`, `t613-roadmap-leaves` and `t625-account-marketplace`; the branches on
   origin are left for the general manager's sweep.
