@@ -8,29 +8,28 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 13:32 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 13:41 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Working, not
 prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
 planner; after any other clear he types it again.
 
-`origin/main` and both checkouts are at `dd01d22` (PR #634). **`main`'s checks on that commit were still running at 13:32 UTC: read them
-before any merge** (`6148d90`, PR #635, was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees, the planner's of PR #639 and the docs lane's builder. The Decided list empties when
+`origin/main` and both checkouts are at `6600864` (PR #639, right after the docs lane's #640, `ba66ecd`). **`main`'s checks on it still
+ran at this save: read them before any merge** (`dd01d22` was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout, four state worktrees, the builder of #638 and the docs lane's builder. The Decided list empties when
 the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 189 lines / 16,151 bytes (budget 300 / 18,000).
 
 ### Next
 
 **2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
-1. **PR #639** (`PROJECT-RULES.md` alone, the planner's own, #427): the document review at `0d1ba1f` is done, nothing blocking, two
-   advisories (pull/639 issuecomment-8222505276). The planner is asked whether it adds the clause of F1 first. Then the re-proof at the
-   head it leaves, and Ben's merge word by button.
-2. **#638** (low): its builder `t638-context-alarm` runs since 13:31 UTC. At its PR: a full review at `low`, the hook tests by this
-   manager, the re-proof, then Ben's word (a hook).
+1. **#638** (low): **PR #641** at `10e2b40`. The code review has no finding (pull/641 issuecomment-8222736686) and `check-in-hygiene`
+   passed. Left: its CI at that head, `main` green, the re-proof comment, then Ben's word by button (a hook), the notice before the pull
+   (a hook changes) and the closeout.
+2. **PR #639 is merged** (`6600864`), closed out; #427 stays with the planner (issues/427 issuecomment-8222722632).
 3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
    restarts by the pane in a row. The planners' own clear is paused until then (#619). **Then #631 (high), then #632 (medium),** the same
-   files, one writer at a time, each on Ben's go by button; #631 is marked as blocked by #627, and the planner decides whether it waits
-   for the live use. How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`. The prompt of #631
+   files, one writer at a time, each on Ben's go by button; #631 waits for that live use, the planner's answer of 2026-12-30
+   (issues/631 issuecomment-8222453498). How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`. The prompt of #631
    also names private evidence; its places stand in this machine's memory of this project, not here.
 4. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
@@ -58,17 +57,17 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing; the file is empty.
+- On Ben, in the queue: the docs lane's Action, the five new skills in his Claude account (#625); its answer goes to that manager.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: whether #631 waits for the live use of #627 (its blocked-by link).
 
 ### In flight
 
 `t638-context-alarm`, session bba100d2-2063-44c5-84d4-98e21e8f5d21, worktree and branch `worktree-t638-context-alarm`, low, not heavy
-(issues/638 issuecomment-8222505816). PR #639 waits for the planner's answer (Next, item 1). PR #640 is the docs lane's.
+(issues/638 issuecomment-8222505816). Its PR is #641. PR #640 is the docs lane's, merged;
+that manager closes its builder out.
 
-The last sweep by this manager was after PR #634, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep by this manager was after PR #639, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -111,6 +110,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's word for #639, "Merge", by button here (pull/639 issuecomment-8222683562); merged as `6600864`, closed out.
 - 2026-12-30: Ben's word for #634, "Merge", by button here (pull/634 issuecomment-8222273341); merged as `dd01d22`, closed out.
 - 2026-12-30: Ben's word for #635, "Time again, then merge", by button here (pull/635 issuecomment-8222162146): 0.64 seconds; merged as
   `6148d90`, closed out. It closed #633.
@@ -280,7 +280,8 @@ dff-etl-manager and dff-app-manager too.
   Use the Grep tool.
 - Auto mode may refuse a merge call that the rules let through on Green alone (PR #523, four times). It went through on
   Ben's own permission for that command. After his word by button for named PRs the calls passed.
-- Another lane can merge within seconds: read `main` in the same call as the merge (pull/505 issuecomment-8097440277). A
+- Another lane can merge within seconds: read `main` in the same call as the merge (pull/505 issuecomment-8097440277; missed again at
+  PR #639, nine seconds after #640). A
   pull that fails with "no such ref was fetched" met another session's fetch: check that nothing moved, then run it again.
 - The git-guardrails hook blocks a chained command that holds a push:
   one git command per call, and push with
