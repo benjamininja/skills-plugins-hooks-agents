@@ -8,24 +8,24 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 17:13 UTC, by session 5623a8ab-bbe3-48b1-b763-688975f14956 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 16:15 UTC by the planner's reset. **Prepared,** at about
-340,000 tokens, after the merges of PRs #650 and #654. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
-
-**No builder runs.** No reviewer, no test run and no background command of this manager.
+2026-12-30, 17:27 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:14 UTC by the planner's reset. **Working,** not prepared.
+Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the planner; after any
+other clear he types it again.
 
 `origin/main` and both checkouts are at `b514f9c` (PR #654); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees and the planner's `t646-start-packets`.
-Size of this block: 99 lines / 6,600 bytes (ceiling 300 / 18,000; target of #646: 10,000).
+Worktrees: the main checkout, four state worktrees, the planner's `t646-start-packets`, the docs lane's `tls-d655-apply-commit` and `tls-g648-heavy-place`.
 
 ### Next
 
 Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#191).
 
-1. **#648** (high, Ready; Ben's go: issues/648 issuecomment-8224715104; the planner read its body again after the merge of #550): dispatch it, as
-   `tls-g648-<subject>`. **Names, Ben's word of today (#657):** a ticket's first builder is `tls-g<ticket>-<subject>` in this lane. It can take
-   F1 of PR #650 along, one README sentence (pull/650 issuecomment-8227987888), if the planner agrees.
+1. **PR #658,** the planner's rule text (#646, #657, #659), head `419cbf4`. Its document review found two blocking points, F1 and F2
+   (pull/658 issuecomment-8228758199). It waits for the planner's answer (`waits:planner`). Then: a fresh reviewer re-checks F1 and F2 alone,
+   the re-proof at the new head, and Ben's merge word by button. All checks passed at `419cbf4`. It changes `session-rules` and `session-dispatch`,
+   so the pull notice goes out before the pull; after it, the closeout of `t646-start-packets`.
+   **#648** (high, In Progress): its builder runs, see In flight. Ben's use after part C: this manager reads one working day's waits.
+   **Names (#657):** a ticket's first builder is `tls-g<ticket>-<subject>` in this lane.
 2. **#651** (high, in Backlog): not to be dispatched before the planner has moved it to Ready and Ben's go stands on it. It holds what the review
    of PR #654 left (#656, closed into it).
 3. **Closed today:** #652 (PR #653). **Merged, pulled and closed out today, tickets open for Ben's use:** #550 (PR #650, `297851c`) and #644
@@ -48,13 +48,14 @@ the rest (issues/401 issuecomment-8122889755).
 ### Waiting
 
 - On Ben, in the queue: nothing; the file is empty.
-- On the planner: nothing.
+- On the planner: its answer to F1 and F2 on PR #658. It sleeps, so Ben starts it.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 
 ### In flight
 
-- No builder and no open PR of this lane.
+- **`tls-g648-heavy-place`** (#648, high, session 050953c2, started 17:25 UTC from `b514f9c`; dispatch line: issues/648
+  issuecomment-8228947557). It writes its text after PR #658 is in `main`, and its PR says `Part of #648`.
 
 The last sweep was after PR #654, on GitHub too; no merged branch and no merged worktree is left over.
 
