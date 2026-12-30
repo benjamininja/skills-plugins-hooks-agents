@@ -8,12 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 12:25 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 12:45 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
 **At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
 
-**Nothing runs:** no builder, no reviewer, no test run, and no pull request is open.
+**One builder runs,** `t627-role-back` (In flight). No reviewer, no test run and no pull request is open.
 
 `origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. The last accuracy pass was made in the save of
 2026-12-29, 16:02 UTC; what changed since was read this morning. Worktrees: the main checkout and four state worktrees. The Decided list
@@ -23,16 +23,14 @@ empties when the state PR merges; the last was #453, so one is due at a check-in
 
 **2026-12-30.** No builder was left to replace.
 
-1. **#627** (**high** since 2026-12-30, `plugins/owner-queue/`: the restart list, and the role that comes back late), this manager's first
-   ticket. New body, with the planner's answers in issues/627 issuecomment-8220714105. **It waits for the planner** (`waits:planner`):
-   a second critic's findings go into the body first, then the card goes from Backlog to Ready. No dispatch and no question to Ben before
-   that; then his go by button here. It is the mod's one writer. If it changes `isHeard()` or `adopted()`, it also takes the remark F1 of
-   PR #607's review (issues/407 issuecomment-8186987953). A measurement and the version's five places: the Reference part of
-   `MANAGER-owner-queue.md` on `main`. High tier: two review passes.
-   **For the builder's prompt, never on GitHub:** the app's log is `main.log` in `AppData\Local\Claude\logs` of Ben's user folder (local
-   time, UTC minus 6), the chats' records are in `.claude\projects` there, and the pane's files in the live clone's
-   `plugins\owner-queue\` (`restarts`, `sessions`, `start-lines`). The builders' settings allow the Read and Grep tools with no path
-   limit; past builders read the records and the live clone that way. The log's folder is covered by the same rule, not tried.
+1. **#627** (high, `plugins/owner-queue/`: the role comes back, a crossed clear counts, a send leaves a trace) **is in flight** on Ben's go
+   (issues/627 issuecomment-8221283003). At its pull request: two review passes side by side, the plugin test on the merged tree, then Ben's merge word
+   (ADR-0021 gets a revision, and the mod goes live at the pull). The pull request does not close the ticket: Ben's use, two restarts in a
+   row, comes after the merge. **Then #631 (high), then #632 (medium),** the same files, one writer at a time, each on Ben's go by button;
+   #631 is marked as blocked by #627. How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`.
+   **The private evidence is in the builder's prompt;** a fresh builder gets it again. The app's log is `main.log` in
+   `AppData\Local\Claude\logs` of Ben's user folder (local time, UTC minus 6), the chats' records are in `.claude\projects` there, and
+   the pane's files in the live clone's `plugins\owner-queue\` (`restarts`, `sessions`, `start-lines`). Never on GitHub.
 2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
 3. **Step 5 of #191,** the small switch: Ben let it go on (issues/191 issuecomment-8163269138). The planner prepares the three files on a
@@ -64,12 +62,12 @@ issuecomment-8122889755).
   Ben's Claude account" (#625, `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked: it leaves once that manager has recorded it.
   None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: #627's card and brief (Next, item 1), and the Action of #191, step 5 (Next, item 3). Until #627 is ready this manager
-  has nothing to dispatch.
+- On the planner: the Action of #191, step 5 (Next, item 3), and the blocked-by link of #631.
 
 ### In flight
 
-Nothing: no builder, no open pull request.
+- **`t627-role-back`** (#627, high, not heavy, no profile, `-NoSetup`), session e412f482-cfb6-483b-943a-c251c737ba7f, branch
+  `worktree-t627-role-back` from `fe16182`, started on 2026-12-30. No pull request yet.
 
 The last sweep by this manager was after PR #623, on GitHub too; no merged branch and no merged worktree is left over.
 
@@ -114,6 +112,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's go for #627, "Start it now", by button here (issues/627 issuecomment-8221283003).
 - 2026-12-30: Ben pressed Done on the settings line of #614; tested and recorded (issues/614 issuecomment-8220530836).
 - 2026-12-29: Ben's word for #629 and #623, "Merge both", by button here (pull/629 issuecomment-8191081819, pull/623
   issuecomment-8191285579); merged as `8318109` and `fe16182`, both closed out. #623 closed #614, #200 and #213; #427 stays open with
