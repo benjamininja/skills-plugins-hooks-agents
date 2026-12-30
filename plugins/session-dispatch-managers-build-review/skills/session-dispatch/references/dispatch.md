@@ -127,8 +127,11 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
     place in the line when a hold stands, looks again every 60 seconds and
     goes on when no hold stands; before anything is made it reads the
     owner's list, the ticket, the rows, the memory and the worktree again.
-    The longest wait is 8 hours. The override passes the line, and a run
-    with it does not wait. See the plugin README, The heavy line.
+    The longest wait is 8 hours. Heavy starts go one at a time from their
+    last look to their mark (the go lock); one that meets another in those
+    seconds waits a look, or without `-Wait` is refused. The override
+    passes the line, and a run with it does not wait. See the plugin README,
+    The heavy line.
 
 Run it from PowerShell, never from Git Bash: Git Bash rewrites a prompt
 that starts with a slash into a path.

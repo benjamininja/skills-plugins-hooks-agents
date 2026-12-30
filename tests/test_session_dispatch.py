@@ -3024,6 +3024,61 @@ def test_with_every_place_full_a_start_without_wait_is_told_who_waits(line, runn
     assert started_names(line) == []
 
 
+@pytest.fixture
+def go_holder(line):
+    """A start let through and not yet at its mark: its process holds the line's go lock."""
+    line.line.mkdir(exist_ok=True)
+    lock = line.line / "go.lock"
+    child = subprocess.Popen([POWERSHELL, "-NoProfile", "-NonInteractive", "-Command",
+                              f"$f = [IO.File]::Open('{lock}', 'OpenOrCreate', 'ReadWrite', 'None'); Start-Sleep -Seconds 120"])
+    try:
+        started = subprocess.run(
+            [POWERSHELL, "-NoProfile", "-NonInteractive", "-Command",
+             f"[Diagnostics.Process]::GetProcessById({child.pid}).StartTime.ToFileTimeUtc()"],
+            capture_output=True, text=True, timeout=60, check=True,
+        ).stdout.strip()
+
+        def held():
+            try:
+                with open(lock, "r+b"):
+                    return False
+            except PermissionError:
+                return True
+            except FileNotFoundError:
+                return False
+
+        wait_for(held, what="the go lock")
+        yield child, child.pid, started
+    finally:
+        child.kill()
+        child.wait()
+
+
+def test_a_start_let_through_holds_back_one_that_gets_an_older_turn_back(line, go_holder):
+    # N1: A asked later and was let through; it has no mark yet. D's run ended, and D asks
+    # again within the time, so it gets its older turn back and A counts as behind it.
+    child, pid, started = go_holder
+    write_place(line, "fix-43", utc_ago(5), utc_ago(0), pid=pid, started=started)
+    write_place(line, "fix-42", utc_ago(10), utc_ago(1))
+    run = Run(line, "fix-42", wait_line())
+    time.sleep(4)
+    assert run.running() and started_names(line) == []
+
+    child.kill()
+    child.wait()
+    done = run.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert started_names(line) == ["fix-42"]
+    assert "its old turn back" in done.stdout
+
+
+def test_a_heavy_start_without_wait_is_refused_while_another_is_let_through(line, go_holder):
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    refused(done, "go hold", "-Wait takes a place")
+    assert started_names(line) == []
+
+
 def test_a_broken_place_holds_nobody_and_is_named_in_one_line(line):
     line.line.mkdir()
     (line.line / "broken-1--000000000000.place").write_bytes(b"\x00\x01 not a place")

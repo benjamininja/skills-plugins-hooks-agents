@@ -211,6 +211,9 @@ $lineKeepSeconds = 1800
 $lineLongestSeconds = 28800
 $script:ownPlace = $null
 $script:placeLock = $null
+# The go lock (N1): one file in the folder of the line, held with no sharing by
+# the one heavy start that is between its last look and its mark.
+$script:goLock = $null
 $script:placeAsked = $null
 $script:placeStarted = 0
 $utcForm = "yyyy-MM-dd'T'HH:mm:ss.fff'Z'"
@@ -273,6 +276,16 @@ function Close-Place([switch]$Keep) {
     if ($script:placeLock) {
         try { $script:placeLock.Dispose() } catch { }
         $script:placeLock = $null
+    }
+    Close-Go
+}
+
+# Lets the go lock go; the file is deleted on close. The system lets it go too
+# when the process ends.
+function Close-Go {
+    if ($script:goLock) {
+        try { $script:goLock.Dispose() } catch { }
+        $script:goLock = $null
     }
 }
 trap { Close-Mark; Close-Place; break }
@@ -1076,7 +1089,8 @@ $brokenSaid = @{}
 $judge = {
 # Read in the order a start hands over (tools #550, M1): its place in the line,
 # then its mark, then its row. A start that moves on between two reads is then
-# seen in one of them, never in none; one seen twice costs one more look.
+# seen in one of them; one seen twice costs one more look. Left open: the instant
+# in which Close-Mark rewrites a mark, read as empty, so not heavy (N3).
 $lineLive = @()
 $lineAhead = @()
 if ($Heavy) {
@@ -1193,8 +1207,37 @@ if ($first.Ok) {
     }
 }
 }
+
+# The go lock (tools #550, N1). A heavy -Apply whose look finds no hold opens it
+# and judges once more under it; it holds it until its mark is written. Heavy
+# starts so go one at a time from their last look to their mark: one that has
+# an old turn back can't pass beside one let through that has no mark yet. A
+# start that finds it taken meets the go hold.
+$tryGo = {
+    $gotGo = $false
+    try {
+        [void][IO.Directory]::CreateDirectory($lineDir)
+        $script:goLock = New-Object -TypeName IO.FileStream -ArgumentList (Join-Path $lineDir 'go.lock'), ([IO.FileMode]::OpenOrCreate),
+            ([IO.FileAccess]::ReadWrite), ([IO.FileShare]::None), 4096, ([IO.FileOptions]::DeleteOnClose)
+        $gotGo = $true
+    } catch {
+        $script:goLock = $null
+    }
+    if ($gotGo) {
+        . $judge
+        if (-not ($first.Ok -and $holds.Count -eq 0)) { Close-Go }
+    } else {
+        $goHint = if ($Wait) { '' } else { '; -Wait takes a place in the line, and the start goes when its turn comes' }
+        $holds += "go hold: another heavy start is between its last look and its mark, or the folder of the line can't be written ($lineDir)$goHint"
+    }
+}
+# One look of a start that waits: the judge, then the go lock when no hold stands.
+$look = {
+    . $judge
+    if ($first.Ok -and $holds.Count -eq 0) { . $tryGo }
+}
 . $judge
-$pagesText = if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
+$pagesText =if ($null -ne $memory.Pages -and $memory.Pages -is [ValueType]) { "pages read in $($memory.Pages) /s" } else { 'pages read in not read' }
 $commitText = if ($null -ne $memory.Commit -and $memory.Commit -is [ValueType]) { "commit in use $($memory.Commit) %" } else { 'commit in use not read' }
 $floorText = if ($first.Ok) { "floor $floor MB (this project has $(Format-Builders $liveCount))" } else { 'floor not known (the session rows were not read)' }
 Write-Output "memory:    $figureText, $floorText, $pagesText, $commitText"
@@ -1288,6 +1331,7 @@ if ($Heavy) {
 # The place is covered from here to the mark by one finally: a stop (Ctrl-C)
 # anywhere in between leaves a dead place, as a killed run does, never a live one.
 try {
+if ($Heavy -and -not $overridden -and $holds.Count -eq 0) { . $tryGo }
 if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
     try {
         [void][IO.Directory]::CreateDirectory($lineDir)
@@ -1310,7 +1354,7 @@ if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
     }
     $script:ownPlace = $placePath
     $waitFrom = [DateTime]::UtcNow
-    . $judge
+    . $look
     $number = $lineAhead.Count + 1
     Write-Output "line:      waits for a heavy place: number $number of $($lineLive.Count) in the line, since $(Format-Utc $script:placeAsked)$back"
     # A look whose rows can't be read counts as a look that found a hold: the
@@ -1335,7 +1379,7 @@ if ($Wait -and $holds.Count -gt 0 -and -not $overridden) {
         [void](Write-Place $placePath $script:placeAsked)
         . $readList
         if (-not $isListed) { Refuse "this project is not on the owner's list any more ($listPath). Nothing was made" }
-        . $judge
+        . $look
     }
 
     # Its turn: what was judged before the wait is judged afresh before anything

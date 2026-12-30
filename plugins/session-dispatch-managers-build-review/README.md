@@ -535,17 +535,19 @@ as there are heavy places, and names all of them. A dispatch without
 - A dispatch without `-Heavy` into a worktree where a heavy builder is
   live (a row, or a dispatch still running) leaves the heavy mark as it
   is. Otherwise a dispatch writes its own mark over the old one.
-- **Known limit.** Two heavy dispatches without `-Wait` whose reads of the
-  rows come before either has written its mark can both pass, so the
-  places can go one over the number (two builders with one place, three
-  with two): the window is the few seconds from one script's read to its
-  mark, not its setup list. Starts that wait in the line don't meet it
-  with each other: each one's place stands until its mark is written, and
-  only one is first. A start without `-Wait` that reads the rows in the
-  same few seconds as a waiting one goes on can still pass beside it. So
-  can a `-Wait` start that meets no hold, since it takes no place: two of
-  them in the same seconds with one place free can both pass, as two
-  starts without `-Wait` can.
+- **Heavy starts go one at a time to their mark** (tools #550, N1). A
+  heavy `-Apply`, with or without `-Wait`, whose look finds no hold opens
+  the go lock, `go.lock` in the folder of the line (below), with no
+  sharing, judges once more under it, and holds it until its mark is
+  written. A start that finds it taken meets the **go hold**: with
+  `-Wait` it keeps or takes a place and looks again; without it, it is
+  refused. So no start passes beside one that was let through and has no
+  mark yet, whether it has a place, an old turn back or none. The cost:
+  with two places free, the second start waits one look, or is refused
+  without `-Wait`, while the first sets up. An override takes no lock.
+- **Known limit.** What is left: the instant in which a run's end rewrites
+  its mark, which a look reads as empty and so as not heavy, and a
+  builder started without this script.
 
 ### The heavy line
 
@@ -585,11 +587,12 @@ seconds, and goes on into the start when no hold stands.
 - **Read again after the wait.** Before anything is made, the owner's list,
   the settings file the session gets, the ticket (body, author, editor), the
   rows, the memory and whether the worktree is there are judged afresh. A ticket that would be refused now is
-  refused. A read of the rows that fails ends the wait with that refusal;
-  a memory read that fails is a memory hold and keeps the place.
-- **Its place goes** right after the heavy mark is written, so there is no
-  moment in which neither shows, and at a refusal, an error and the longest
-  wait, 8 hours, which refuses.
+  refused. A look whose read of the rows fails keeps the place and waits
+  on, with one line, up to the longest wait; a memory read that fails is a
+  memory hold and keeps the place too.
+- **Its place and the go lock go** right after the heavy mark is written,
+  so there is no moment in which neither shows, and at a refusal, an error
+  and the longest wait, 8 hours, which refuses.
 - **What it prints while it waits:** one line when it takes its place, one
   when its number in the line changes, one when it goes on. A place that
   can't be read, or is half written, holds nobody, stops no start and gets
