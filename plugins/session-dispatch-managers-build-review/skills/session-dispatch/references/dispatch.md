@@ -7,7 +7,7 @@
 ```
 dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
              [-Profile <name>] [-TurnCap <n>] [-Base origin/<branch>]
-             [-FullSetup] [-NoSetup] [-Heavy] [-OverrideReason <text>]
+             [-FullSetup] [-NoSetup] [-Heavy [-Wait]] [-OverrideReason <text>]
              [-Ticket <number or full issue URL> | -NoTicket <reason>]
              [-Project <folder>] [-Apply]
 ```
@@ -117,12 +117,43 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
     setup, hold. The mark is a file in the builder's worktree admin folder, which
     the script writes and git removes with the worktree. With
     `-OverrideReason <text>` (the owner's word, for that dispatch only)
-    both holds print the figures, `override` and the reason, and let the
+    the holds print the figures, `override` and the reason, and let the
     run go on; every other refusal stands. See the plugin README, The
     memory hold.
+11. With `-Heavy`, the heavy line (tools #550): heavy starts go in the
+    order they asked. A heavy `-Apply` without `-Wait` is refused (the line
+    hold) while as many starts wait as heavy places are free; the refusal
+    names who is first. `-Wait`, only with `-Heavy` and `-Apply`, takes a
+    place in the line when a hold stands, looks again every 60 seconds and
+    goes on when no hold stands; before anything is made it reads the
+    owner's list, the ticket, the rows, the memory and the worktree again.
+    The longest wait is 8 hours. Heavy starts go one at a time from their
+    last look to their mark (the go lock); one that meets another in those
+    seconds waits a look, or without `-Wait` is refused. The override
+    passes the line, and a run with it does not wait. See the plugin README,
+    The heavy line.
 
 Run it from PowerShell, never from Git Bash: Git Bash rewrites a prompt
 that starts with a slash into a path.
+
+## A heavy start waits in the line
+
+- **The start check and the owner's go come first,** as for every start.
+  Then a heavy start (the brief's `Heavy: yes`) is made with `-Heavy -Wait
+  -Apply`, in the background, so that the app wakes the manager when the
+  run ends. A run that waits is no held dispatch for the owner: it is in
+  the line, and the manager tries nothing again by hand, writes to no
+  other manager about a turn and asks the owner nobody's turn.
+- **Its Saved names the waiting run** (the builder's name and since when).
+  A reset does not wait for that run. A clear by tool and a chat that the
+  app closes end it; a `/clear` typed by the owner does not
+  (`session-rules`, `references/reset.md`). An ended run's place keeps its
+  turn for 30 minutes: the fresh session reads its Saved and starts the
+  same line again within 30 minutes, and gets the old turn back. If that
+  start is refused with "already waits", the run still waits: it stays
+  named in Saved and is not asked again.
+- **The manager stops its waiting run** when the day ends, when the ticket
+  is held, and when its go is taken back.
 
 ## Watch
 
@@ -151,7 +182,8 @@ A builder that ended at its save at 300K, or when the owner ended the day
 (`session-rules`, `references/builder.md`, "A builder's state"), is replaced, not resumed. Run `claude stop <its short id>`, check
 that the row has left `claude agents --json`, and that its commits are
 pushed. Then run `dispatch.ps1` with the same `-Name`, tier and
-`-Profile`, with `-Heavy` if its brief says so, with `-NoSetup`, and, in a
+`-Profile`, with `-Heavy -Wait` if its brief says so, in the background as
+"A heavy start waits in the line" says, with `-NoSetup`, and, in a
 project whose `dispatch.json` has `builderToken`, with the same `-Ticket` (or
 `-NoTicket '<reason>'` for a job in no plan), which `-Apply` needs there: the
 worktree keeps its branch, its files and the environment of the first

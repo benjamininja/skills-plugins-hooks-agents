@@ -80,14 +80,16 @@ All of these hold, or there is no dispatch:
   `Heavy: yes` (a brief with no `Heavy:` line is not heavy), and the
   dry run prints the available memory, the floor, the project's live
   builders and whether an apply run would hold. A held dispatch is not
-  tried again unchanged. At a hold the manager tells the owner the
+  tried again unchanged. A heavy start made with `-Wait`, which waits in
+  the heavy line, is not a held dispatch and does not go to the owner
+  (`references/dispatch.md`, "A heavy start waits in the line"). At a hold the manager tells the owner the
   figure, the floor and how many role sessions stand, since each
   standing session holds about 0.3 GB before any builder runs; closing
   or archiving one is the owner's. The override, `-OverrideReason
   <reason>`, is passed only on the owner's word for that dispatch,
   given in the manager's chat, and the manager then posts one line on
   the ticket with the figure, the floor and the reason. It lifts the
-  memory hold and the heavy hold and nothing else.
+  memory hold, the heavy hold and the line hold, and nothing else.
 
 ## Dispatch
 
@@ -109,7 +111,8 @@ Read `references/dispatch.md` before the first dispatch of a session.
    never widen the shared settings file instead. A session never writes
    the profiles file or a base settings file.
 2. Only if the dry run shows what the ticket asked for: the same command
-   with `-Apply`.
+   with `-Apply`. A heavy start adds `-Wait` and runs in the background
+   (`references/dispatch.md`, "A heavy start waits in the line").
 3. Watch by events, not by polling. A follow-up (`stop`, then
    `--resume`) is only for a builder this session dispatched, on the
    same ticket. An idle builder may be waiting for its security review's
