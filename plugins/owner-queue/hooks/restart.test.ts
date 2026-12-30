@@ -25,7 +25,7 @@ const LINE =
   "Act as the central-planner of `benjamininja/skills-plugins-hooks-agents`. Call the owner Ben and yourself Claude. Load the session-rules skill and follow the role's read list. State branch: `state/tools-central-planner`. Act on the state file's Next list."
 const MANAGER_LINE =
   "Act as the builder manager of `benjamininja/skills-plugins-hooks-agents`. Load the session-rules skill. State branch: `state/tools-central-builder-manager`. Act on the Next list."
-const SENT = `${LINE}\n\nSent by the owner-queue pane for this planner's own restart.`
+const SENT = `${LINE}\n\nSent by the owner-queue pane for this planner's own restart. No reply to the sending chat is expected. A chat that already holds another role, or that has already started from this line, does nothing with it.`
 
 const PANE = {
   plugin: 'owner-queue',
@@ -51,7 +51,7 @@ function world(on: On) {
   const toasts: string[] = []
   const copied: string[] = []
   const ids = { now: 'observer-1' }
-  const faults = { remove: false, removeNote: false }
+  const faults = { remove: false, removeNote: false, send: false }
   const answer: { value: Delivery } = { value: { isDelivered: true } }
   /** A test's own step, run right after a write has landed. */
   const after: { write?: (path: string) => void } = {}
@@ -136,6 +136,7 @@ function world(on: On) {
   on('prompt.submit', ($$, e) => ({ text: e.text }))
   on('session.send', ($$, e) => {
     sends.push({ to: e.to, text: e.text })
+    if (faults.send) throw new Error('the send broke')
 
     return answer.value
   })
@@ -328,7 +329,10 @@ type Fail = { name: string; plan?: Plan; wait?: number; after?: (w: World) => vo
 const FAILS: Fail[] = [
   { name: 'no note', plan: { note: null } },
   // The start line is kept fresh, so only the note is older than the last turn.
-  { name: "a note older than the record's last turn", plan: { record: { turnStart: START + 5000 }, lineAt: START + 6000 } },
+  // #627: the turn after the note ended, so the app dropped the clear.
+  { name: "a note older than the record's last turn, which ended", plan: { record: { turnStart: START + 5000, turnEnd: START + 7000 }, lineAt: START + 6000 } },
+  // #627: a turn that never ended, but began more than a minute after the note, is no crossed clear.
+  { name: 'a note older than an unfinished turn that began over a minute after it', plan: { record: { turnStart: START + 2000 + MINUTE + 1000 } } },
   { name: 'a note under a minute old', wait: 30000 },
   { name: 'a note over 30 minutes old', wait: 31 * MINUTE },
   { name: 'a planner that still runs: an idle record with a fresh heartbeat', after: w => cleared(w, { record: { state: 'idle', beat: w.time.now() } }) },
@@ -445,8 +449,9 @@ test('a note older than the last turn of its own record, while that session runs
   cleared(w)
   w.put(SENT_FILE, '')
   await w.time.advance(2 * MINUTE)
-  // The old conversation is resumed under the same id: it runs, and its turn began after the note.
-  cleared(w, { record: { state: 'idle', beat: w.time.now(), turnStart: START + 5000 }, lineAt: START + 6000 })
+  // The old conversation is resumed under the same id: it runs, and its turn began after the note and
+  // ended (#627: a turn that never ended may be a clear that a message crossed).
+  cleared(w, { record: { state: 'idle', beat: w.time.now(), turnStart: START + 5000, turnEnd: START + 8000 }, lineAt: START + 6000 })
   expect(left(w)).toHaveLength(2)
 
   await read($)
@@ -590,7 +595,8 @@ test('a planner that still runs gives no card, and neither does a note older tha
   await read($)
   expect(await card($)).toBe(false)
 
-  cleared(w, { record: { turnStart: START + 5000 }, lineAt: START + 6000 })
+  // #627: a turn after the note that ended; one that never ended is a crossed clear.
+  cleared(w, { record: { turnStart: START + 5000, turnEnd: START + 7000 }, lineAt: START + 6000 })
   await read($)
   expect(await card($)).toBe(false)
 })
@@ -655,6 +661,140 @@ test('a note that cannot be removed keeps its .sent file: the marker never goes 
   w.put(`${DATA}/sessions/${PLANNER}.json`, record(PLANNER, { state: 'closed' }), START + 3000)
   await read($)
   expect(w.sends).toHaveLength(1)
+})
+
+// ---- #627, part 2: a clear that a message crossed counts as a clear ----
+
+/**
+ * The shape of cases B, 3 and 4: the turn that wrote the note ended (START + 2100), a
+ * message opened a turn half a second after the note (START + 2500), and that turn never
+ * ended, so `turnEnd` is before `turnStart`.
+ */
+const CROSSED = { turnStart: START + 2500, turnEnd: START + 2100 }
+
+test('a clear that a message crossed, with the record closed (cases B and 4): one send', async ($, on) => {
+  const w = world(on)
+  cleared(w, { record: CROSSED })
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+  await read($)
+  expect(w.sends).toHaveLength(1)
+})
+
+test('a clear that a message crossed, with the record cleared: one send', async ($, on) => {
+  const w = world(on)
+  cleared(w, { record: { ...CROSSED, state: 'cleared' } })
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+})
+
+test('a clear that a message crossed, while the record still looks busy (case 3): the note stays and nothing is sent; once it is down, one send', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(MINUTE)
+  // The crossed turn's record keeps beating for a while, as busy.
+  cleared(w, { record: { ...CROSSED, state: 'busy', beat: w.time.now() } })
+
+  await read($)
+  expect(left(w)).toEqual([`${DATA}/restarts/${PLANNER}.md`])
+  expect(w.sends).toHaveLength(0)
+
+  // Its heartbeat stops: more than 90 seconds old, the record counts as stopped.
+  await w.time.advance(2 * MINUTE)
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+})
+
+test('a clear that a message crossed, while the record looks idle: the note stays and nothing is sent', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  cleared(w, { record: { ...CROSSED, state: 'idle', beat: w.time.now() } })
+
+  await read($)
+  expect(left(w)).toEqual([`${DATA}/restarts/${PLANNER}.md`])
+  expect(w.sends).toHaveLength(0)
+})
+
+test('a clear the app dropped: the turn after the note ended and the chat was closed later; no send and no card', async ($, on) => {
+  const w = world(on)
+  cleared(w, { record: { turnStart: START + 2500, turnEnd: START + 40000, beat: START + 40000 } })
+  await w.time.advance(6 * MINUTE)
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(w.files.has(SENT_FILE)).toBe(false)
+  expect(await card($)).toBe(false)
+})
+
+// ---- #627, part 3: each send leaves a trace in its marker ----
+
+const marker = (w: World) => w.files.get(SENT_FILE)?.text ?? ''
+
+test('a send that went: the marker names the sending session, the time and "sent", and holds no start line', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toHaveLength(1)
+  expect(marker(w)).toMatch(/^observer-1 \d{4}-\d\d-\d\dT[\d:.]+Z sent$/m)
+  expect(marker(w)).not.toContain('Act as the')
+})
+
+test('a send judged again and no: the marker names the condition that failed', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  w.after.write = path => {
+    if (path === SENT_FILE) running(w)
+  }
+
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  expect(marker(w)).toMatch(/^observer-1 \S+ judged again: no, the role runs again$/m)
+})
+
+test('a send that session.send refused: the marker gives its reason', async ($, on) => {
+  const w = world(on)
+  w.answer.value = { isDelivered: false, reason: 'nobody by that id' }
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(marker(w)).toMatch(/^observer-1 \S+ refused: nobody by that id$/m)
+})
+
+test('a send that broke: the marker gives the fault', async ($, on) => {
+  const w = world(on)
+  w.faults.send = true
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+
+  await read($)
+  expect(w.sends).toHaveLength(1)
+  // The engine words the fault of a hook that throws in its own way.
+  expect(marker(w)).toMatch(/^observer-1 \S+ fault: \S.*$/m)
+  // The fault costs no second send.
+  await read($)
+  expect(w.sends).toHaveLength(1)
+})
+
+test('a marker removed while the send runs is not made again by its trace', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  await w.time.advance(2 * MINUTE)
+  w.after.write = path => {
+    if (path === SENT_FILE) w.files.delete(SENT_FILE)
+  }
+
+  await read($)
+  expect(w.sends).toHaveLength(1)
+  expect(w.files.has(SENT_FILE)).toBe(false)
 })
 
 // ---- the planner's own line ----

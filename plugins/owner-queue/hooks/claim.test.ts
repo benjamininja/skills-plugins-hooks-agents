@@ -218,8 +218,10 @@ const told = async ($: Engine, text = 'go on') => (await live($, text)).join('\n
 const LINES = ['owner-queue:start-line', 'owner-queue:stopped', 'owner-queue:unbranched', 'owner-queue:lost']
 const CLEAR = (id: string) => ({ reason: 'clear', sessionId: id, resume: { id } }) as const
 
-test('a first prompt that is a start line claims; another first prompt, and a start line as a second prompt, change nothing', async ($, on) => {
+test('a first prompt that is a start line claims; another first prompt, and a start line as a second prompt while the role runs, change nothing', async ($, on) => {
   const w = world(on)
+  // #627: a later start line claims while the role is free, so a holder runs here.
+  w.other('old-1', { state: 'idle' })
   w.ids.now = 'new-1'
   await say($, 'What is open today?')
   await say($, MANAGER)
@@ -1174,7 +1176,7 @@ test('#555: two notes, then a start line, claim', async ($, on) => {
   expect(w.record('old-1')?.state).toBe('ended')
 })
 
-test('#555: a refused start line uses the read up: a second one claims nothing', async ($, on) => {
+test('#627: a refused start line costs no role: a second one claims nothing while the holder runs, a third claims once it is down', async ($, on) => {
   const w = world(on, new Map([[OWN, queue('old-1')]]))
   w.other('old-1', HOLDER)
   w.ids.now = 'peer-1'
@@ -1183,6 +1185,83 @@ test('#555: a refused start line uses the read up: a second one claims nothing',
   expect(w.record('peer-1')).toBe(undefined)
   expect(w.record('old-1')?.state).toBe('idle')
   expect(w.files.get(OWN)).toBe(queue('old-1'))
+  w.other('old-1', { state: 'closed' })
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('peer-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('peer-1'))
+})
+
+// #627: the role comes back whenever the start line comes. A later start line
+// claims while the role is free, whatever came before it.
+/** The app's own note that a session it started finished a turn: it has no origin. */
+const appNote = ($: Engine) =>
+  $.prompt.submit({ text: 'The session you started has finished a turn.', wait: false } as never)
+
+const BEFORE: [string, ($: Engine) => Promise<unknown>][] = [
+  ['a note of the app', appNote],
+  ["another session's message", $ => submitted($, FRAME('What is open today?'))],
+  ['a typed word', $ => say($, 'Hello')],
+]
+
+for (const [what, first] of BEFORE) {
+  test(`#627: after ${what}, a start line another session sends claims while the role is free`, async ($, on) => {
+    const w = world(on, new Map([[OWN, queue('old-1')]]))
+    w.other('old-1', { state: 'closed' })
+    w.ids.now = 'peer-1'
+    await first($)
+    await appNote($)
+    await submitted($, FRAME(MANAGER))
+    expect(w.record('peer-1')?.kind).toBe('manager')
+    expect(w.record('peer-1')?.branch).toBe(BRANCH)
+    expect(w.record('old-1')?.state).toBe('ended')
+    expect(w.files.get(OWN)).toBe(queue('peer-1'))
+    expect(await settled($, 'go on', 'user')).toContain('holds the manager role')
+  })
+
+  test(`#627: after ${what}, a typed start line claims while the role is free`, async ($, on) => {
+    const w = world(on)
+    w.other('old-1', { state: 'idle', beat: NOW - 4 * 30000 })
+    w.ids.now = 'typed-1'
+    await first($)
+    await say($, MANAGER)
+    expect(w.record('typed-1')?.kind).toBe('manager')
+    expect(w.record('old-1')?.state).toBe('ended')
+  })
+
+  test(`#627: after ${what}, a later start line gives no role while a holder runs, sent or typed, and says so`, async ($, on) => {
+    const w = world(on, new Map([[OWN, queue('old-1')]]))
+    w.other('old-1', { state: 'busy' })
+    w.ids.now = 'late-1'
+    await first($)
+    await submitted($, FRAME(MANAGER))
+    await say($, MANAGER)
+    expect(w.record('late-1')).toBe(undefined)
+    expect(w.record('old-1')?.state).toBe('busy')
+    expect(w.files.get(OWN)).toBe(queue('old-1'))
+    expect(await settled($, 'go on', 'user')).toContain(`/owner role manager ${BRANCH}`)
+  })
+}
+
+test('#627: a later start line is refused while the records cannot be read whole', async ($, on) => {
+  const w = world(on)
+  w.other('old-1', { state: 'closed' })
+  w.faults.list = true
+  w.ids.now = 'late-1'
+  await say($, 'Hello')
+  await say($, MANAGER)
+  expect(w.record('late-1')).toBe(undefined)
+  expect(await settled($, 'go on', 'user')).toContain('could not be read')
+})
+
+test('#627: a start line typed as the first prompt still takes over from a running holder', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]))
+  w.other('old-1', { state: 'busy' })
+  w.ids.now = 'typed-1'
+  await say($, MANAGER)
+  expect(w.record('typed-1')?.kind).toBe('manager')
+  expect(w.record('old-1')?.state).toBe('ended')
+  expect(w.files.get(OWN)).toBe(queue('typed-1'))
 })
 
 const APP_BLOCKS =

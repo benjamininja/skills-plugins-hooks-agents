@@ -181,8 +181,9 @@ start line across the clear, and a new session must be able to take a role over.
    the module variable `self`, a `SessionRecord` from `sessions.ts`. A claim comes from a start line that
    `firstPrompt()` reads (`startLineOf()`: text that begins "Act as the" and holds "state branch"; a message another
    session sent, or a background task's notice, that is no start line is not the first prompt, so it reads the next
-   one, unless an agent role is waiting, when it is; a session that holds a role with no branch takes the branch of a
-   later start line of its kind), from an agent role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
+   one, unless an agent role is waiting, when it is; after the first prompt is used up, a start line that opens a later
+   prompt, sent or typed, claims with `claim()`'s `isSent`, so only while the role is free (0.25.0, #627); a session
+   that holds a role with no branch takes the branch of a later start line of its kind), from an agent role's kind that `enroll()` held for the first prompt, from `/owner role <kind> [<state branch>]`, or from
    `reclaim()` after a clear; each ends in `claim()`. `enroll()` itself never claims: on a resume or a compact it
    restores `self` from the session's record and saves it (a record that says `cleared` is left alone, and one that
    says `ended` becomes the `lost` line of step 10), and on any other start it only holds the kind.
@@ -300,7 +301,10 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
 2. `refresh()` calls `judgedNotes()` at every read of every open chat, role or not. It lists `restarts/`, reads each
    note, its record and every other record (`allRecords()`; `isWhole` says none was cut), and hands each to `restartOf()`.
 3. `restartOf()` answers `tidy` when the planner's record is `ended`, another record of the same kind, project and
-   branch runs (`seenOf()` says busy or idle), or this record runs again with a turn begun after the note. Otherwise,
+   branch runs (`seenOf()` says busy or idle), or this record runs again with a turn begun after the note, unless that
+   turn is a crossed clear (`isCrossed()`, 0.25.0, #627: it began less than a minute after the note and never ended,
+   `turnEnd` before `turnStart`); a crossed clear's note stays while the record runs and, once it is down, is judged
+   as a fresh one. `restartOf()` is `restartWhy()` with its `no, <condition>` answers made undefined. Otherwise,
    for a card or a send, the note holds one id of the form `local_` and a UUID (`noteIdOf()`), is as new as the
    record's last turn start (`isFresh()`), and `seenOf()` does not count the record as running (`cleared`, `closed`
    and `stopped` pass). A note 5 minutes to 12 hours old is a card. One 1 to 30 minutes old is also a send when the
@@ -315,9 +319,13 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    nothing. It then judges the note again from the records as they are (not whole: the marker goes, nothing is
    sent, the next read tries again), and sends once: `$.session.send` to the id in the note, as a plain string (the
    `{ sessionId }` form does not reach a cleared chat), with `restartText()`: the start-line file whole, so what
-   stands below the line in it goes too, and one line below it. There is no second send, whatever comes back; a
-   `false` answer is toasted. `isDelivered` says only that the message was queued, never that it was read.
-6. The new chat's first prompt is a start line another session sent: `firstPrompt()` and `claim()` give it the role
+   stands below the line in it goes too, and one line below it (`SENT_LINE`, which since 0.25.0 also asks for no
+   reply). There is no second send, whatever comes back; a `false` answer is toasted. `isDelivered` says only that the
+   message was queued, never that it was read. Since 0.25.0 (#627) `trace()` adds one line to the marker: the chat's
+   session id, the time and `sent`, `judged again: no, <condition>` (from `Noted.why`), `refused: <reason>` or
+   `fault: <text>`, written with the version the marker's creation gave (or `fs.stat`'s; none known, no trace), so a
+   marker removed meanwhile is not made again. The start line is never in it.
+6. The new chat's first prompt, or a later one (0.25.0), is a start line another session sent: `firstPrompt()` and `claim()` give it the role
    (Part 4), and the claim ends the old record, so the next `restartOf()` says `tidy`.
 7. **The card.** `refresh()` hands `restartCards()` the same judged notes, and `roll()` puts the result in the
    roster. The pane draws each red card at its top, on both pages and whatever the project filter says, with the
@@ -325,7 +333,7 @@ leaves the record `closed`, and one record has stayed `busy`), so it never guess
    when no chat sent, and goes when the role runs.
 8. The owner's own clear, a closed chat and a refused clear leave no note, so nothing is sent. With no other chat open
    nobody sends to a cleared chat into which the owner types the start line; if that chat's first text is another
-   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.24.1, commit 9ddcadc
+   one, its own clock's read may send the line (A2 of PR #568). Read at version 0.25.0 (#627)
 
 ## Not covered
 
