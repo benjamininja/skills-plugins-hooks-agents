@@ -4,6 +4,8 @@ Only the dry run is tested: it reads, refuses or prints, and changes nothing.
 A real start needs the Claude CLI and a login, so it is proven by hand
 (docs/adr/0013). Windows only: the script is Windows PowerShell.
 """
+import datetime
+import hashlib
 import json
 import os
 import re
@@ -1398,7 +1400,8 @@ def test_every_way_a_run_ends_closes_its_mark():
     refuse = text[text.index("function Refuse"):text.index("if ($Name -notmatch")]
 
     assert "Close-Mark" in refuse and refuse.index("Close-Mark") < refuse.index("exit 2")
-    assert "trap { Close-Mark; break }" in text
+    assert "trap { Close-Mark; Close-Place; break }" in text
+    assert "Close-Place" in refuse and refuse.index("Close-Place") < refuse.index("exit 2")
     assert text.index("$script:ownMark = Join-Path $admin $markFile") > text.index("Set-Content -LiteralPath (Join-Path $admin $markFile)")
     assert text.index("Close-Mark\n$copies") > text.index("Refuse \"the session is not running in its worktree")
 
@@ -1855,7 +1858,7 @@ def keyed(t, **kw):
     settings_env(t, str(t.folder))
 
 
-def tdispatch(t, *args, no_python=False, path_only=None, shell_env=None):
+def tenv(t, no_python=False, shell_env=None):
     if no_python:
         # the machine's own PATH without any folder that holds a Python or the py launcher
         keep = [p for p in os.environ["PATH"].split(";")
@@ -1865,12 +1868,19 @@ def tdispatch(t, *args, no_python=False, path_only=None, shell_env=None):
         path = str(t.bin) + ";" + str(Path(sys.executable).parent) + ";" + os.environ["PATH"]
     # the machine's own token variables are never the test's business
     env = {k: v for k, v in os.environ.items() if k.upper() not in ("GH_TOKEN", "GITHUB_TOKEN")}
-    env = {**env, "PATH": path, **(shell_env or {})}
+    return {**env, "PATH": path, **(shell_env or {})}
+
+
+def tcommand(t, name, args):
+    return [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+            "-File", str(t.scripts / "dispatch.ps1"), "-Name", name, "-Project", str(t.main),
+            "-PromptFile", str(t.main / "brief.txt"), "-NoSetup", *args]
+
+
+def tdispatch(t, *args, no_python=False, path_only=None, shell_env=None, name="fix-42"):
     done = subprocess.run(
-        [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
-         "-File", str(t.scripts / "dispatch.ps1"), "-Name", "fix-42", "-Project", str(t.main),
-         "-PromptFile", str(t.main / "brief.txt"), "-NoSetup", *args],
-        capture_output=True, text=True, timeout=180, env=env,
+        tcommand(t, name, args), capture_output=True, text=True, timeout=180,
+        env=tenv(t, no_python, shell_env),
     )
     # whatever a fake printed, no token is ever in what the script shows
     for secret in (TOKEN, JWT):
@@ -2556,3 +2566,466 @@ def test_the_readme_and_the_skill_text_name_the_ticket_and_the_key():
         assert needle in reference, needle
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     assert tuple(int(part) for part in manifest["version"].split(".")) >= (0, 9, 35)
+
+
+# ---- the heavy line: -Wait takes a place, first come, first started (#550) ---------------
+#
+# These run -Apply on the tp fixture's copy. The line's folder is beside the copy (the copy
+# reads its list of projects from beside itself), never the owner's. The copy's look and
+# longest wait are cut short by replacing their constants. The worktrees are made before a
+# run, so two runs never meet in git, and the claude fake has a row for each name.
+
+LINE_CONSTANTS = {"$lineLookSeconds = ": "60", "$lineKeepSeconds = ": "1800", "$lineLongestSeconds = ": "28800"}
+LINE_CLAUDE_CMD = (
+    '@echo off\r\necho %~1 %~2 %~3 >> "%~dp0claude.log"\r\n'
+    'if /i "%~1"=="agents" goto agents\r\nif /i "%~1"=="--bg" goto bg\r\nexit /b 0\r\n'
+    ':agents\r\ntype "%~dp0rows-started.json"\r\nexit /b 0\r\n'
+    # a started builder shows in the rows the next look reads, as a real one does
+    ':bg\r\nif not exist "%~dp0rows-after-%~3.json" exit /b 0\r\nset n=0\r\n'
+    ':again\r\ncopy /y "%~dp0rows-after-%~3.json" "%~dp0rows.json" >nul 2>nul && exit /b 0\r\n'
+    'set /a n+=1\r\nif %n% lss 50 (ping -n 1 127.0.0.1 >nul & goto again)\r\nexit /b 0\r\n'
+)
+# The first read of the rows tries again while the file is being written, as a CLI that
+# answers whole would; an empty file is still an unreadable answer after a second.
+LINE_STUB_ROWS = (
+    "param([string]$Claude)\n"
+    "$path = Join-Path $PSScriptRoot 'rows.json'\n"
+    "for ($i = 0; $i -lt 20; $i++) {\n"
+    "    try { $t = [IO.File]::ReadAllText($path); if ($t.Trim()) { $null = $t | ConvertFrom-Json; $t; return } } catch {}\n"
+    "    Start-Sleep -Milliseconds 50\n"
+    "}\n"
+    "Get-Content -LiteralPath $path -Raw\n"
+)
+LINE_NAMES = ("fix-42", "fix-43")
+UTC_FORM = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$")
+OTHER_PROJECT = "C:\\elsewhere\\other-project"
+
+
+def utc(moment):
+    return moment.strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
+
+
+def utc_ago(minutes):
+    return datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=minutes)
+
+
+def main_of(project):
+    """The main checkout as the script names it: from git's common folder, its parent."""
+    common = subprocess.run(["git", "-C", str(project), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                            check=True, capture_output=True, text=True).stdout.strip().replace("/", "\\")
+    return common.rsplit("\\", 1)[0].rstrip("\\")
+
+
+def place_name(main, name):
+    key = re.sub(r"\\+", r"\\", main.replace("/", "\\")).rstrip("\\").lower()
+    return f"{name}--{hashlib.sha256(key.encode('utf-8')).hexdigest()[:12]}.place"
+
+
+def set_constant(t, prefix, value):
+    path = t.scripts / "dispatch.ps1"
+    text = path.read_text(encoding="utf-8")
+    old = re.search(re.escape(prefix) + r"\d+", text).group(0)
+    path.write_text(text.replace(old, f"{prefix}{value}", 1), encoding="utf-8")
+
+
+def write_rows_whole(t, rows):
+    """Write rows.json by a rename, tried again while a reader has it open."""
+    path = t.scripts / "rows.json"
+    spare = t.scripts / "rows.json.new"
+    spare.write_text(json.dumps(rows), encoding="utf-8")
+    for _ in range(100):
+        try:
+            os.replace(spare, path)
+            return
+        except PermissionError:
+            time.sleep(0.05)
+    raise AssertionError("rows.json could not be replaced")
+
+
+def write_place(t, name, asked, look, pid=0, started=0, project=None):
+    project = project or t.main_name
+    path = t.line / place_name(project, name)
+    t.line.mkdir(exist_ok=True)
+    text = "\n".join([f"project={project}", f"name={name}", f"asked={utc(asked)}", f"pid={pid}",
+                      f"started={started}", f"look={utc(look)}"]) + "\n"
+    path.write_bytes(text.encode("utf-8"))
+    return path
+
+
+def read_place(path):
+    fields = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        fields[key] = value
+    return fields
+
+
+def wait_for(test, timeout=90.0, what="the condition"):
+    end = time.time() + timeout
+    while time.time() < end:
+        if test():
+            return
+        time.sleep(0.2)
+    raise AssertionError(f"timed out waiting for {what}")
+
+
+class Run:
+    """A dispatch run in the background, its output in files."""
+
+    def __init__(self, t, name, args):
+        self.out = t.logs / f"{name}-{len(t.runs)}.out"
+        self.err = t.logs / f"{name}-{len(t.runs)}.err"
+        with open(self.out, "w") as out, open(self.err, "w") as err:
+            self.proc = subprocess.Popen(tcommand(t, name, args), stdout=out, stderr=err, env=tenv(t))
+        t.runs.append(self)
+
+    def finish(self, timeout=120):
+        self.proc.wait(timeout=timeout)
+        return subprocess.CompletedProcess(self.proc.args, self.proc.returncode,
+                                           self.out.read_text(encoding="utf-8", errors="replace"),
+                                           self.err.read_text(encoding="utf-8", errors="replace"))
+
+    def running(self):
+        return self.proc.poll() is None
+
+
+@pytest.fixture
+def line(tp, tmp_path_factory):
+    t = tp
+    text = (t.scripts / "dispatch.ps1").read_text(encoding="utf-8")
+    for prefix, value in LINE_CONSTANTS.items():
+        assert f"{prefix}{value}" in text, prefix
+    set_constant(t, "$lineLookSeconds = ", 1)
+    set_constant(t, "$lineLongestSeconds = ", 120)
+    (t.scripts / "claude.cmd").write_text(LINE_CLAUDE_CMD, encoding="ascii", newline="")
+    (t.scripts / "read-rows.ps1").write_text(LINE_STUB_ROWS, encoding="utf-8")
+    t.line = t.scripts / "heavy-line"
+    t.logs = tmp_path_factory.mktemp("runs")
+    t.runs = []
+    t.main_name = main_of(t.main)
+    t.rows = {}
+    for name in LINE_NAMES:
+        t.rows[name] = make_builder(t.main, name)
+        (t.scripts / f"rows-after-{name}.json").write_text(json.dumps([t.rows[name]]), encoding="utf-8")
+    (t.scripts / "rows-started.json").write_text(json.dumps(list(t.rows.values())), encoding="utf-8")
+    yield t
+    for run in t.runs:
+        if run.running():
+            run.proc.kill()
+            run.proc.wait()
+
+
+def own_place(t, name="fix-42"):
+    return t.line / place_name(t.main_name, name)
+
+
+def heavy_busy(t, *names):
+    rows = [make_builder(t.main, n, heavy=True) for n in names]
+    write_rows_whole(t, rows)
+    return rows
+
+
+def started_names(t):
+    return [c.split()[2] for c in calls(t, "claude.log") if c.startswith("--bg")]
+
+
+def wait_line(*args):
+    return ("-Tier", "medium", "-Heavy", "-Wait", "-Apply", *args)
+
+
+def line_lines(out):
+    return [line for line in out.splitlines() if line.startswith("line:")]
+
+
+def test_wait_without_heavy_or_without_apply_is_refused_and_makes_nothing(line):
+    for args in (["-Wait"], ["-Wait", "-Heavy"], ["-Wait", "-Apply"]):
+        refused(tdispatch(line, "-Tier", "medium", *args), "-Wait", "-Heavy", "-Apply")
+    assert started_names(line) == []
+    assert not line.line.exists()
+
+
+def test_a_waiting_start_goes_on_when_a_heavy_builder_ends(line):
+    heavy_busy(line, "pbi-1")
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+    time.sleep(2.5)
+    assert run.running() and started_names(line) == []
+    assert read_place(own_place(line))["pid"] == str(run.proc.pid)
+
+    write_rows_whole(line, [])
+    done = run.finish()
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert "started:   fix-42" in done.stdout
+    assert started_names(line) == ["fix-42"]
+    assert list(line.line.iterdir()) == []
+    said = line_lines(done.stdout)
+    assert len(said) == 2, said
+    assert "number 1 of 1" in said[0] and "going on" in said[1]
+
+
+def test_of_two_that_wait_for_one_place_the_earlier_goes_first(line):
+    heavy_busy(line, "pbi-1")
+    first = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line, "fix-42").exists(), what="the first place")
+    second = Run(line, "fix-43", wait_line())
+    wait_for(lambda: own_place(line, "fix-43").exists(), what="the second place")
+
+    write_rows_whole(line, [])
+    done = first.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    time.sleep(2.5)
+    # the first is at work now, in the one place: the second still waits, now first in the line
+    assert second.running() and started_names(line) == ["fix-42"]
+    assert own_place(line, "fix-43").exists() and not own_place(line, "fix-42").exists()
+
+    write_rows_whole(line, [{**line.rows["fix-42"], "status": "idle"}])
+    done = second.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert started_names(line) == ["fix-42", "fix-43"]
+    said = line_lines(done.stdout)
+    assert "number 2 of 2" in said[0] and "number 1" in said[1] and "going on" in said[-1], said
+
+
+def test_with_two_places_free_both_that_wait_go(line):
+    set_list(line.project, [line.project], heavyPlaces=2)
+    heavy_busy(line, "pbi-1", "pbi-2")
+    runs = []
+    for name in LINE_NAMES:
+        runs.append(Run(line, name, wait_line()))
+        wait_for(lambda: own_place(line, name).exists(), what=f"the place of {name}")
+
+    write_rows_whole(line, [])
+    for run in runs:
+        done = run.finish()
+        assert done.returncode == 0, (done.stdout, done.stderr)
+    assert sorted(started_names(line)) == sorted(LINE_NAMES)
+    assert list(line.line.iterdir()) == []
+
+
+def test_a_dead_place_holds_nobody(line):
+    write_place(line, "pbi-9", utc_ago(5), utc_ago(0), pid=4000001, started=1, project=OTHER_PROJECT)
+    assert "nobody waits" in " ".join(line_lines(tdispatch(line, "-Tier", "medium", "-Heavy").stdout))
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert started_names(line) == ["fix-42"]
+
+
+@pytest.mark.parametrize("minutes, kept", [(10, True), (40, False)], ids=["within-30-minutes", "after"])
+def test_the_same_name_gets_its_old_turn_back_within_the_time_and_not_after(line, running_process, minutes, kept):
+    pid, started = running_process
+    heavy_busy(line, "pbi-1")
+    write_place(line, "other-1", utc_ago(60), utc_ago(0), pid=pid, started=started, project=OTHER_PROJECT)
+    old = write_place(line, "fix-42", utc_ago(120), utc_ago(minutes))
+    old_asked = read_place(old)["asked"]
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists() and read_place(own_place(line)).get("pid") == str(run.proc.pid),
+             what="the place taken by the run")
+
+    asked = read_place(own_place(line))["asked"]
+    run.proc.kill()
+    run.proc.wait()
+    assert (asked == old_asked) is kept, (asked, old_asked)
+    if not kept:
+        moment = datetime.datetime.strptime(asked, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=datetime.timezone.utc)
+        assert abs((moment - utc_ago(0)).total_seconds()) < 120
+
+
+def test_a_second_run_of_the_same_project_and_name_is_refused_while_the_first_waits(line):
+    heavy_busy(line, "pbi-1")
+    first = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+
+    for args in (wait_line(), ("-Tier", "medium", "-Heavy", "-Apply")):
+        refused(tdispatch(line, *args), "already waits")
+    assert first.running()
+    assert read_place(own_place(line))["pid"] == str(first.proc.pid)
+    assert started_names(line) == []
+
+
+def test_a_start_without_wait_is_refused_while_somebody_waits_and_passes_with_more_places(line, running_process):
+    pid, started = running_process
+    write_place(line, "other-1", utc_ago(3), utc_ago(0), pid=pid, started=started, project=OTHER_PROJECT)
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    refused(done, "line hold", "1 wait", "other-1", OTHER_PROJECT, "-Wait takes a place")
+    assert started_names(line) == []
+    assert not (line.main / ".git" / "worktrees" / "fix-42" / "dispatch-mark").exists()
+
+    set_list(line.project, [line.project], heavyPlaces=2)
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert started_names(line) == ["fix-42"]
+
+
+def test_the_override_passes_the_line_and_says_so(line, running_process):
+    pid, started = running_process
+    write_place(line, "other-1", utc_ago(3), utc_ago(0), pid=pid, started=started, project=OTHER_PROJECT)
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Wait", "-Apply", "-OverrideReason", "owner word")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert any(l.startswith("override:") and "line hold" in l for l in done.stdout.splitlines()), done.stdout
+    assert not own_place(line).exists()
+
+
+def test_the_memory_hold_keeps_the_place_and_does_not_end_the_run(line):
+    set_memory(line.main, availableMB=100)
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+    time.sleep(2.5)
+    assert run.running() and own_place(line).exists() and started_names(line) == []
+
+    set_memory(line.main, availableMB=20000)
+    done = run.finish()
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert not own_place(line).exists()
+
+
+def test_a_ticket_another_login_edited_during_the_wait_is_refused_and_nothing_is_made(line):
+    heavy_busy(line, "pbi-1")
+    url = "https://github.com/someone/project/issues/7"
+    run = Run(line, "fix-42", wait_line("-Ticket", url))
+    wait_for(lambda: own_place(line).exists(), what="the place")
+    assert len(calls(line, "gh.log")) == 1
+
+    set_answer(line, answer_json(editor=("someone-else", "User")))
+    write_rows_whole(line, [])
+    done = run.finish()
+
+    refused(done, "last editor")
+    assert len(calls(line, "gh.log")) == 2
+    assert started_names(line) == []
+    assert not (line.main / ".git" / "worktrees" / "fix-42" / "dispatch-mark").exists()
+    assert not own_place(line).exists()
+
+
+def test_the_dry_run_writes_nothing_and_prints_who_waits_in_order(line, running_process):
+    out = tdispatch(line, "-Tier", "medium", "-Heavy").stdout
+    assert line_lines(out) == ["line:      nobody waits for a heavy place"]
+    assert not line.line.exists()
+
+    pid, started = running_process
+    write_place(line, "later-1", utc_ago(2), utc_ago(0), pid=pid, started=started, project=OTHER_PROJECT)
+    write_place(line, "early-1", utc_ago(9), utc_ago(0), pid=pid, started=started, project=OTHER_PROJECT)
+    write_place(line, "gone-1", utc_ago(200), utc_ago(120), project=OTHER_PROJECT)
+    before = sorted((p.name, p.stat().st_mtime_ns) for p in line.line.iterdir())
+    out = tdispatch(line, "-Tier", "medium", "-Heavy").stdout
+
+    (said,) = line_lines(out)
+    assert "2 wait" in said and said.index("early-1") < said.index("later-1"), said
+    assert OTHER_PROJECT in said and "since " in said and "gone-1" not in said
+    assert sorted((p.name, p.stat().st_mtime_ns) for p in line.line.iterdir()) == before
+
+
+def test_an_apply_run_removes_a_dead_place_older_than_the_time_and_keeps_a_younger_one(line):
+    gone = write_place(line, "gone-1", utc_ago(200), utc_ago(31), project=OTHER_PROJECT)
+    young = write_place(line, "young-1", utc_ago(200), utc_ago(20), project=OTHER_PROJECT)
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert not gone.exists() and young.exists()
+
+
+def test_the_place_is_gone_after_the_longest_wait(line):
+    set_constant(line, "$lineLongestSeconds = ", 3)
+    heavy_busy(line, "pbi-1")
+    done = tdispatch(line, *wait_line())
+
+    refused(done, "longest wait")
+    assert started_names(line) == []
+    assert not own_place(line).exists()
+
+
+def test_the_place_is_gone_after_an_error_while_it_waits(line):
+    heavy_busy(line, "pbi-1")
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+
+    (line.scripts / "rows.json").write_text("", encoding="utf-8")
+    done = run.finish()
+    refused(done, "nothing was started")
+    assert started_names(line) == []
+    assert not own_place(line).exists()
+
+
+def test_a_broken_place_holds_nobody_and_is_named_in_one_line(line):
+    line.line.mkdir()
+    (line.line / "broken-1--000000000000.place").write_bytes(b"\x00\x01 not a place")
+    (line.line / "half-1--000000000000.place").write_text(f"project={OTHER_PROJECT}\nname=half-1\n", encoding="utf-8")
+    done = tdispatch(line, "-Tier", "medium", "-Heavy", "-Apply")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    said = [l for l in line_lines(done.stdout) if "could not be read" in l]
+    assert len(said) == 2 and any("broken-1" in l for l in said) and any("half-1" in l for l in said), said
+    assert started_names(line) == ["fix-42"]
+
+
+def test_the_place_file_has_no_byte_order_mark_and_its_times_are_utc_in_one_form(line):
+    heavy_busy(line, "pbi-1")
+    run = Run(line, "fix-42", wait_line())
+    wait_for(lambda: own_place(line).exists(), what="the place")
+    raw = own_place(line).read_bytes()
+    run.proc.kill()
+    run.proc.wait()
+
+    assert not raw.startswith(b"\xef\xbb\xbf")
+    fields = read_place(own_place(line))
+    assert fields["project"] == line.main_name and fields["name"] == "fix-42"
+    for key in ("asked", "look"):
+        assert UTC_FORM.match(fields[key]), fields[key]
+        moment = datetime.datetime.strptime(fields[key], "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=datetime.timezone.utc)
+        assert abs((moment - utc_ago(0)).total_seconds()) < 120
+
+
+def test_a_start_without_heavy_runs_as_today_and_leaves_the_line_alone(tp, running_process):
+    pid, started = running_process
+    folder = tp.scripts / "heavy-line"
+    folder.mkdir()
+    (folder / place_name(OTHER_PROJECT, "other-1")).write_text(
+        f"project={OTHER_PROJECT}\nname=other-1\nasked={utc(utc_ago(5))}\npid={pid}\nstarted={started}\n"
+        f"look={utc(utc_ago(0))}\n", encoding="utf-8")
+    (folder / "old-1--000000000000.place").write_text(
+        f"project={OTHER_PROJECT}\nname=old-1\nasked={utc(utc_ago(300))}\npid=0\nstarted=0\n"
+        f"look={utc(utc_ago(200))}\n", encoding="utf-8")
+    (folder / "broken-1--000000000000.place").write_text("x", encoding="utf-8")
+    before = sorted((p.name, p.stat().st_mtime_ns) for p in folder.iterdir())
+    done = tdispatch(tp, "-Tier", "medium", "-Apply")
+
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    lines = [l.split(":", 1)[0] for l in done.stdout.splitlines() if re.match(r"^[a-z]+:\s", l)]
+    assert lines == ["name", "tier", "main", "worktree", "base", "settings", "profile", "mode", "setup", "apply",
+                     "memory", "heavy", "base", "mark", "started", "watch"], lines
+    assert sorted((p.name, p.stat().st_mtime_ns) for p in folder.iterdir()) == before
+
+
+def test_the_line_folder_is_beside_the_owners_list_and_the_place_is_removed_after_the_mark():
+    text = SCRIPT.read_text(encoding="utf-8")
+    body = text.split("#>", 1)[1]
+
+    assert "$lineDir = Join-Path (Split-Path -Parent $listPath) 'heavy-line'" in body
+    assert body.index(LIST_LINE) < body.index("$lineDir = ")
+    for prefix, value in LINE_CONSTANTS.items():
+        assert body.count(prefix) == 1 and f"{prefix}{value}" in body
+    # the own place goes after the heavy mark is written, never before it
+    write = body.index("Set-Content -LiteralPath (Join-Path $admin $markFile)")
+    assert write < body.index("Close-Place", write) < body.index("# 6. Setup")
+    # written whole by a rename, with no byte-order mark
+    assert "UTF8Encoding($false)" in body and "[IO.File]::Move(" in body and "[IO.File]::Replace(" in body
+
+
+def test_the_texts_name_the_wait_and_the_line():
+    readme = " ".join((PLUGIN / "README.md").read_text(encoding="utf-8").split())
+    reference = " ".join((PLUGIN / "skills" / "session-dispatch" / "references" / "dispatch.md")
+                         .read_text(encoding="utf-8").split())
+    skill = " ".join((PLUGIN / "skills" / "session-dispatch" / "SKILL.md").read_text(encoding="utf-8").split())
+    help_text = SCRIPT.read_text(encoding="utf-8").split("#>", 1)[0]
+
+    for needle in ("-Wait", "heavy-line", "30 minutes", "8 hours"):
+        assert needle in readme, needle
+        assert needle in help_text, needle
+    for needle in ("-Wait", "in the background", "Saved", "30 minutes"):
+        assert needle in reference, needle
+    assert "-Wait" in skill
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert tuple(int(part) for part in manifest["version"].split(".")) >= (0, 10, 0)
