@@ -20,7 +20,7 @@ Last state-back: 2026-12-30, 13:33 UTC.
 **At work, not prepared.** At about 271K tokens. Compacts since the last clear: 0. The planners' own clear is paused (item 1), so Ben types the lines at the next save.
 The general manager was reset here at 13:31 UTC (`d0c92be`) and is at work; the docs one is at work since 13:14 UTC. `origin/main` stands at `dd01d22`, its checks still running at this save. P11 reads "same". Nothing runs beside this chat.
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 123 lines / 16726 bytes (budget 300 / 18,000).
+Size of this block: 123 lines / 16817 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -42,7 +42,7 @@ Size of this block: 123 lines / 16726 bytes (budget 300 / 18,000).
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149).
 8. **What stays open in the git hook** after #614: the draft advisory GHSA-gp45-c8rq-2888, section T.
 9. **#551, two heavy builders:** live; the first measure is there (issues/551 issuecomment-8189108140). **#550,** the waiting line, stays `held`.
-10. **#603:** the saved copies of the project settings files in Ben's private configuration repository are old. `held` until the switch of item 12.
+10. **#603, after item 2:** the hold is lifted (its comment of 2026-12-30). The planner's own: one pull request in Ben's private configuration repository with the settings files as in use, after the two other planners have named theirs.
 
 **Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
 
