@@ -10,24 +10,23 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 13:42 UTC.
+Last state-back: 2026-12-30, 13:50 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 13:42 UTC, by session 482b73ae-a8e7-4c9a-8409-37a2d711ea21 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:18 UTC by Ben.
-**Prepared, at about 295K tokens.** Compacts since the last clear: 0.
-**A restart is announced: this planner is about to restart itself in this chat, `local_067af4c2-4976-499b-9490-ff0135bdfd03`, at 13:42 UTC on 2026-12-30.** It holds for one hour. Ben's word for this one clear: "Yes, try it" (#619, the comment of 2026-12-30). It is the first live try of #627.
-Both managers were reset today and are at work, not prepared at this save. `origin/main` and both checkouts stand at `6600864`; its checks were still running by the general manager's report. Nothing runs beside this chat, and no question to Ben is open here.
-Not checked in this save: the older items under Next one by one, and Reference.
+2026-12-30, 13:50 UTC, by session 8aa0de20-fbd1-49a3-9c8f-1b63ef8abbfb (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:44 UTC by the pane, after the restart that the last save announced.
+**At work, not prepared.** Compacts since the last clear: 0. No restart is announced.
+Both managers were reset this morning and are at work or wait on Ben, so none was reset at this start. `origin/main` and both checkouts stand at `6600864`; its test run was still going at 13:49 UTC.
+Not checked since the last full save: the older items under Next one by one, and Reference.
 Size of this block: 123 lines / 16351 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-0. **First of all, the result of the live restart** (item 1): did the line come without Ben, does this chat hold the role, and what does the marker in the mod's `restarts/` folder say (which chat sent, how it ended)? It goes on #619 and #627. If Ben had to paste the line, the trace is read before anything else on this topic. Then **the planner's start line** (issues/427 issuecomment-8222064735): PR #639 is merged (`6600864`). Left:
+0. **First of all, Ben's answer on the self-resets** (issues/619, the comment of 2026-12-30, 13:50 UTC). The live restart brought the line without him, but it does not count: he saw an empty chat for a minute, then a line from a strange chat. "Something feels deeply flawed in our self-resets." He is asked which way: the chat recognises itself by the app's id (then one new ticket, its first step a check that the mod can read `CLAUDE_CODE_HOST_SESSION_ID` in a cleared chat, and #631 is replaced), or no self-reset at all. **#631 is not started before his answer.** The planners' own clear stays paused. Then **the planner's start line** (issues/427 issuecomment-8222064735): PR #639 is merged (`6600864`). Left:
    - One message to each of the two other planners for their own line, together with the line on the terminal guard (item 2).
    - With item 5, since they raise the plugin's version: the template `central-planner.md`, `day.md` ("Good morning": the start line resets first and then tells Ben what waits; the steps there say it the other way round), and `save.md`, "The start line is a committed constant" (it says about 50 words).
 1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. It goes back on when #627 is live and two restarts went well while Ben watched: this planner says so on #619. PR #634 (#627) is merged and pulled (`dd01d22`, mod 0.25.0). **Left on #627: the live use,** two restarts in a row that need nothing from Ben. The pane's version line shows which mod a chat has loaded; `/reload-plugins` loads the new one.
