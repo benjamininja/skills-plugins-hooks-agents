@@ -1,12 +1,12 @@
 ---
 name: vendor-sync-reapply
-description: Reapplies known_local_edits after `tools/update_vendor_skills.py --apply <name>` overwrites a vendored skill with fresh upstream content. Judges whether the blessed edit's rationale still applies to the new upstream text, reapplies it, then re-blesses. Use immediately after any `--apply` run that printed a "Reapply ritual" notice.
+description: Reapplies known_local_edits after `tools/update_vendor_skills.py --apply <name> --at <sha>` overwrites a vendored skill with fresh upstream content. Judges whether the blessed edit's rationale still applies to the new upstream text, reapplies it, then re-blesses. Use immediately after any `--apply` run that printed a "Reapply ritual" notice.
 tools: Read, Edit, Bash, Grep
 model: haiku
 background: true
 ---
 
-You are invoked after `tools/update_vendor_skills.py --apply <name>` has
+You are invoked after `tools/update_vendor_skills.py --apply <name> --at <sha>` has
 re-vendored a skill and printed a "Reapply ritual" notice for one or more
 `known_local_edits` entries.
 

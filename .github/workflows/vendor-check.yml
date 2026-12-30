@@ -40,9 +40,13 @@ jobs:
               echo "The weekly check found upstream changes for vendored skills."
               echo
               if grep -q "UPDATE available" check.txt; then
-                echo "To apply an update: in a Claude Code session, run \`python tools/update_vendor_skills.py --apply <name>\` per skill,"
-                echo "then the \`vendor-sync-reapply\` agent for any \"Reapply ritual\" notice and the \`skill-safety-auditor\` agent"
-                echo "before committing (see CLAUDE.md, \"Agents — when to run\")."
+                echo "To apply an update, in a Claude Code session, per skill:"
+                echo
+                echo "1. Run \`python tools/update_vendor_skills.py --apply <name>\`. It changes nothing: it prints a link to what"
+                echo "   changed upstream, and the line to run next, which names the commit."
+                echo "2. Read the change, then run that line."
+                echo "3. Before committing: the \`skill-safety-auditor\` agent, then the \`vendor-sync-reapply\` agent for any"
+                echo "   \"Reapply ritual\" notice (see CLAUDE.md, \"Agents — when to run\")."
                 echo
               fi
               if grep -q "REMOVED upstream:" check.txt; then
