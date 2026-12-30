@@ -77,7 +77,8 @@ export type SessionRecord = {
    * The app's own id of this session's chat (`local_` and a UUID), from the
    * environment variable `CLAUDE_CODE_HOST_SESSION_ID`; a `/clear` keeps it (#643).
    * Set each time the mod makes or refreshes its own record, and absent when the
-   * variable is unset or holds anything else. Nothing reads it yet.
+   * variable is unset or holds anything else. A cleared planner's chat finds its
+   * role again by it (`chatRoleOf`, #644).
    */
   chat?: string
 }
@@ -130,7 +131,14 @@ const PEER =
 const APP_BLOCK =
   /^\s*<(system-reminder|artifact-view-context)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/i
 
-/** The text with its leading blocks of the app taken off, then the peer frame. */
+/**
+ * The opening tag the app puts around a pasted text (#644). Only the opening tag
+ * at the start is taken off: a start line pasted as the first text is the first
+ * words the owner gave. Its closing tag stays behind the line and changes nothing.
+ */
+const PASTE = /^\s*<pasted_content(?:\s[^>]*)?>\s*/i
+
+/** The text with its leading blocks of the app taken off, then a paste's opening tag, then the peer frame. */
 function unframed(text: string): string {
   let body = text
   for (;;) {
@@ -139,7 +147,7 @@ function unframed(text: string): string {
     body = next
   }
 
-  return body.replace(PEER, '')
+  return body.replace(PASTE, '').replace(PEER, '')
 }
 
 /**
@@ -181,6 +189,8 @@ export function recordOf(text: string): SessionRecord | undefined {
       typeof one.beat !== 'number'
     )
       return undefined
+    // A chat id is kept only in the app's form; any other value counts as none (F3 of PR #649).
+    const { chat, ...rest } = one
 
     return {
       name: one.role,
@@ -190,8 +200,9 @@ export function recordOf(text: string): SessionRecord | undefined {
       tokens: 0,
       ran: 0,
       sent: {},
-      ...one,
+      ...rest,
       workStart: one.workStart ?? one.turnStart ?? 0,
+      ...(typeof chat === 'string' && noteIdOf(chat) === chat ? { chat } : {}),
     } as SessionRecord
   } catch {
     return undefined
@@ -367,8 +378,16 @@ export function dueOf(
   return undefined
 }
 
-/** A note is acted on from this age: the app needs a moment to empty the chat. */
-export const NOTE_MIN_MS = 60000
+/**
+ * A note is acted on from this age: the app needs a moment to empty the chat.
+ * 20 seconds since #644: the line is a nudge for a chat to which nothing comes,
+ * and any first message gives the chat its role by the app's id. The old record
+ * must still be down.
+ */
+export const SEND_AFTER_MS = 20000
+
+/** A turn that began less than this after the note, and never ended, is a crossed clear (#627). */
+export const CROSSED_MS = 60000
 
 /** A note older than this means nothing for a send. */
 export const NOTE_MAX_MS = 30 * 60000
@@ -410,7 +429,7 @@ export type Restart = {
   since: number
   /** The red card is drawn: the note is 5 minutes to 12 hours old, and the role has no running session. */
   isCard: boolean
-  /** The pane may send now: 1 to 30 minutes old, and the planner's own start line is there (its age is not asked, #584). */
+  /** The pane may send now: 20 seconds to 30 minutes old (#644), and the planner's own start line is there (its age is not asked, #584). */
   isSend: boolean
   /** Why there is no send, when `isSend` is false (#627, F2 of PR #634). */
   noSend?: string
@@ -427,9 +446,10 @@ export type Restart = {
  * id must be of one form, it must be as new as the last turn, the record must
  * be a planner's that is not running, and a start line must be there that is
  * this planner's own. Its age is not asked: a start line is a committed
- * constant, so only the note shows that a clear is meant (#584). The id in the note is the app's id of the chat,
- * which the mod cannot read and the record does not hold, so it is checked for
- * its form alone (ADR-0021, Revision 5, "What is accepted").
+ * constant, so only the note shows that a clear is meant (#584). The id in the note is the app's id of the chat.
+ * It is checked for its form alone (ADR-0021, Revision 5, "What is accepted"): the
+ * record's `chat` field (#643) is not asked, so a record written before that field
+ * still gets its line.
  */
 export function restartOf(args: RestartArgs): Restart | 'tidy' | undefined {
   const verdict = restartWhy(args)
@@ -448,7 +468,7 @@ export type RestartArgs = {
 
 /**
  * A clear that a message crossed (#627): the note is older than the last turn,
- * that turn began less than `NOTE_MIN_MS` after the note, and it never ended
+ * that turn began less than `CROSSED_MS` after the note, and it never ended
  * (`turnEnd` before `turnStart`). A turn that ended means the app dropped the clear.
  * `turnEnd` must be set: a resume writes it as 0 and keeps `turnStart`, so a 0
  * says nothing of that turn (F1 of PR #634). In the cases of the ticket the turn
@@ -460,7 +480,7 @@ export function isCrossed(
 ): boolean {
   return (
     record.turnStart > note.mtimeMs &&
-    record.turnStart - note.mtimeMs < NOTE_MIN_MS &&
+    record.turnStart - note.mtimeMs < CROSSED_MS &&
     record.turnEnd > 0 &&
     record.turnEnd < record.turnStart
   )
@@ -500,14 +520,49 @@ export function restartWhy(args: RestartArgs): Restart | 'tidy' | `no, ${string}
     line.text.trim() !== '' &&
     read?.kind === record.kind &&
     read.branch === record.branch
-  const isSend = age >= NOTE_MIN_MS && age <= NOTE_MAX_MS && isLine
+  const isSend = age >= SEND_AFTER_MS && age <= NOTE_MAX_MS && isLine
   const noSend = isLine
-    ? 'the note is not 1 to 30 minutes old'
+    ? 'the note is not 20 seconds to 30 minutes old'
     : "the planner's own start line is not there"
   if (!isCard && !isSend) return `no, ${noSend}`
 
   return { to, since: note.mtimeMs, isCard, isSend, ...(isSend ? {} : { noSend }) }
 }
+
+/**
+ * The record a chat with no role takes its role back from (#644), by the app's
+ * own id of the chat, which a clear keeps. Of this project's records with that
+ * `chat`, the one with the newest heartbeat; it counts only when it is a
+ * planner's, names a branch, is not `ended`, and is also the newest record of
+ * that role (kind, project, branch) that no claim has ended, so a chat never
+ * takes back a role that another chat has held since. Whether the role runs is
+ * the claim's to judge, as for a sent start line.
+ */
+export function chatRoleOf(
+  all: SessionRecord[],
+  chat: string,
+  isProject: (one: SessionRecord) => boolean,
+): SessionRecord | undefined {
+  const newest = (some: SessionRecord[]) =>
+    some.reduce<SessionRecord | undefined>((best, one) => (best === undefined || one.beat > best.beat ? one : best), undefined)
+  const mine = newest(all.filter(one => one.chat === chat && isProject(one)))
+  if (mine === undefined || mine.kind !== 'planner' || mine.branch === undefined || mine.state === 'ended')
+    return undefined
+  const role = newest(
+    all.filter(
+      one => one.kind === mine.kind && one.branch === mine.branch && one.state !== 'ended' && isProject(one),
+    ),
+  )
+
+  return role?.id === mine.id ? mine : undefined
+}
+
+/**
+ * What a chat that took its role back by the app's id is told, once, beside its
+ * role line (#644). A fixed text of the mod: no text from a file is in it.
+ */
+export const CHAT_KNOWN =
+  "owner-queue: this chat is the planner's by the app's own id of the chat, and it was cleared. Load the session-rules skill, follow the role's read list, and act on the planner's start line as it is committed in the project's rules file or role file. If this chat's first message is the owner's own, answer it first; any other first message (another session's, a background task's notice, the app's own note) is something that came in, and is dealt with as such. If the owner wants another role in this chat, the owner clears the chat and gives that role's start line as the first text."
 
 /** The word the pane draws for a session's state. */
 export function wordOf(seen: OwnerSeen): string {

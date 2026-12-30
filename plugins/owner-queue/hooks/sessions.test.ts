@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { Engine, On } from 'claude-code/testing'
-import { WHY, instruction, kindOf, startLineOf } from './sessions'
+import { WHY, chatRoleOf, instruction, isCrossed, kindOf, recordOf, startLineOf } from './sessions'
+import type { SessionRecord } from './sessions'
 
 const QUEUE_PATH = '.claude/memory/NEEDS-OWNER.md'
 const QUEUE = `# NEEDS-OWNER
@@ -1483,4 +1484,75 @@ test('#474: a stopped or closed record is read each time and keeps its card; thi
   expect(await ui.find({ text: /stop-1 \(central-builder-manager\): stopped/ })).toBeDefined()
   expect(await ui.find({ text: /shut-1 \(central-builder-manager\): closed/ })).toBeDefined()
   await ui.unmount()
+})
+
+// #644: which record a chat with no role takes its role back from.
+const ME = 'local_0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+const YOU = 'local_11111111-2222-4333-8444-555555555555'
+const HERE = 'C:/work/tools/.claude/memory/NEEDS-OWNER.md'
+const rec = (id: string, fields: Partial<SessionRecord> = {}): SessionRecord => ({
+  id,
+  role: 'central-planner',
+  kind: 'planner',
+  project: HERE,
+  branch: 'state/tools-central-planner',
+  name: id,
+  state: 'closed',
+  turnStart: 0,
+  turnEnd: 0,
+  workStart: 0,
+  tokens: 0,
+  beat: 1000,
+  ran: 0,
+  sent: {},
+  chat: ME,
+  ...fields,
+})
+const here = (one: SessionRecord) => one.project === HERE
+const judged = (all: SessionRecord[]) => chatRoleOf(all, ME, here)?.id
+
+test("#644: a chat takes back the planner's record it held, the newest of this chat in this project", () => {
+  expect(judged([rec('a', { beat: 1000 }), rec('b', { beat: 2000 })])).toBe('b')
+  // A record of another project in the same chat is not looked at.
+  expect(judged([rec('a'), rec('x', { beat: 9000, kind: 'manager', project: 'C:/work/other/q.md' })])).toBe('a')
+  // A cleared record is as good as a closed one; a busy one is judged by the claim.
+  expect(judged([rec('a', { state: 'cleared' })])).toBe('a')
+})
+
+test('#644: no record for another chat, a newer one of another kind, an ended one, one with no branch, or a role whose newest record is another chat\'s', () => {
+  expect(judged([rec('a', { chat: YOU })])).toBe(undefined)
+  expect(judged([rec('a', { chat: undefined })])).toBe(undefined)
+  expect(judged([rec('a', { beat: 1000 }), rec('m', { beat: 2000, kind: 'manager', role: 'manager' })])).toBe(undefined)
+  expect(judged([rec('a', { beat: 1000 }), rec('s', { beat: 2000, kind: 'assistant' })])).toBe(undefined)
+  expect(judged([rec('a', { state: 'ended' })])).toBe(undefined)
+  expect(judged([rec('a', { branch: undefined })])).toBe(undefined)
+  expect(judged([rec('a', { beat: 1000 }), rec('o', { beat: 2000, chat: YOU })])).toBe(undefined)
+  // An ended record of the role does not count as its newest.
+  expect(judged([rec('a', { beat: 1000 }), rec('o', { beat: 2000, chat: YOU, state: 'ended' })])).toBe('a')
+  // Another branch of the planner kind is another role.
+  expect(judged([rec('a', { beat: 1000 }), rec('o', { beat: 2000, chat: YOU, branch: 'state/other' })])).toBe('a')
+  expect(judged([])).toBe(undefined)
+})
+
+test('#644 (F3 of PR #649): a record keeps chat only in the app\'s form', () => {
+  const text = (chat: unknown) => JSON.stringify({ ...rec('a'), chat })
+  expect(recordOf(text(ME))?.chat).toBe(ME)
+  for (const chat of ['local_abc', `${ME} more`, 'planner-1', 42, null, ''])
+    expect(recordOf(text(chat))).not.toHaveProperty('chat')
+})
+
+test('#644: a start line pasted inside a paste tag is one; a paste tag further on frames nothing', () => {
+  const want = { kind: 'manager', branch: 'state/tools-central-builder-manager' }
+  expect(startLineOf(`<pasted_content>\n${LINES.toolsManager}\n</pasted_content>`)).toEqual(want)
+  expect(startLineOf(`  <pasted_content>${LINES.toolsManager}</pasted_content>`)).toEqual(want)
+  expect(startLineOf(`<system-reminder>\nx\n</system-reminder>\n<pasted_content>\n${LINES.toolsManager}\n</pasted_content>`)).toEqual(want)
+  expect(startLineOf(`Here: <pasted_content>\n${LINES.toolsManager}\n</pasted_content>`)).toBe(undefined)
+  expect(startLineOf('<pasted_content>\nWhat is open today?\n</pasted_content>')).toBe(undefined)
+})
+
+test('#644: a crossed clear is still judged by 60 seconds', () => {
+  const note = { mtimeMs: 100000 }
+  expect(isCrossed(note, { turnStart: 100000 + 40000, turnEnd: 99000 })).toBe(true)
+  expect(isCrossed(note, { turnStart: 100000 + 59000, turnEnd: 99000 })).toBe(true)
+  expect(isCrossed(note, { turnStart: 100000 + 61000, turnEnd: 99000 })).toBe(false)
 })

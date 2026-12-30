@@ -423,3 +423,71 @@ role, or has already started from this line, does nothing with it.
 
 **Not in this revision:** a second try, who may send, a reason on the card
 (#631); the idle ask (#632).
+
+## Revision 8 (2026-12-30): a cleared planner's chat knows itself by the app's id
+
+Ticket: tools #644 (first part #643), mod 0.26.0. Where it differs from the
+text above, this section is current.
+
+**Taken back.** Revision 5, "What is accepted", says that the mod cannot read
+the app's id of a chat. It can: the app sets `CLAUDE_CODE_HOST_SESSION_ID` in
+the chat's process, a clear keeps it, and since 0.25.2 each record holds it
+in its `chat` field, in the app's form only. The id in a planner's note is
+still checked for its form alone: the send does not ask the field, so a
+record written before it still gets its line.
+
+**Why.** A cleared chat became the planner only if one exact text reached it,
+sent by another chat on a timer. In 6 of about 16 restarts since 2026-12-29 a
+planner got no start line or no role, and in each of the six some message
+did open the chat (tools #619). Ben chose that the chat knows itself.
+
+**The rule.** At a prompt of any origin that is no start line, a session that
+holds no role, has no record of its own and waits for no agent role reads the
+chat's id and the records. Of this project's records with the same `chat` it
+takes the one with the newest heartbeat. It goes on only when that record is
+a planner's, names a branch, is not `ended`, and is also the newest record of
+that role that no claim has ended: a paused chat never takes back a role that
+another chat has held since. It claims under the condition of a sent line
+(Revision 3, F11): only while no session of the role runs, which also stops a
+nested session that inherits the id. A refused try is quiet, with no toast and
+no line, and the next prompt tries again; after one whole read with no match
+the session does not look again.
+
+**What the chat is told,** once, beside its role line and outside the lines
+that come again after a compact: a fixed text of the mod, with no text from a
+file in it. It says that this chat is the planner's by the app's id and was
+cleared; to load `session-rules`, follow the role's read list and act on the
+planner's start line as it is committed in the project's rules file or role
+file; that a first message of the owner's own is answered first and any other
+is something that came in; and that the owner clears the chat and gives
+another role's start line as the first text to have that role there. The
+stored start line is not handed over: a file would then be trusted as an
+order more than today.
+
+**A pasted start line counts.** The app's `<pasted_content>` opening tag at
+the start is taken off before a start line is read, so another role's line
+pasted as the first text gives that role, not the planner's. A pasted line is
+then a typed one: as the first prompt it takes the role even from a session
+that runs (Revision 7), and later only while the role is free. Before this, a
+paste claimed nothing.
+
+**Open, parked on the ticket:** a child `claude` process that a planner starts
+from its shell inherits the chat's id. While the planner runs, the guard stops
+it; after the planner's clear its record is down, and such a child could take
+the planner's role, after which the cleared chat is refused at every prompt.
+How a child is told from the chat itself is a choice that waits for the
+planner.
+
+**The pane's line** comes after 20 seconds, no longer 60, as a nudge for a
+chat to which nothing comes, and still only once the old record is down. A
+crossed clear (Revision 7) is still judged by its minute.
+
+**Not built:** a manager's chat; a second try of a lost line (#631); any way
+for a chat to take a role another chat held (it parks); the rule text, which
+is the planner's.
+
+**Not seen live:** Ben's use, two clears in a row of a planner, one typed by
+hand, with nothing pasted. Whether the text reaches the model in the turn a
+background task's notice opens rests on the engine's own type file:
+`prompt.submit` runs the UserPromptSubmit settings hooks for every
+submission, and a task's notice is one of its origins.

@@ -333,7 +333,8 @@ const FAILS: Fail[] = [
   { name: "a note older than the record's last turn, which ended", plan: { record: { turnStart: START + 5000, turnEnd: START + 7000 }, lineAt: START + 6000 } },
   // #627: a turn that never ended, but began more than a minute after the note, is no crossed clear.
   { name: 'a note older than an unfinished turn that began over a minute after it', plan: { record: { turnStart: START + 2000 + MINUTE + 1000 } } },
-  { name: 'a note under a minute old', wait: 30000 },
+  // #644: the clock's read comes 15 seconds after the start, so the note is 17 seconds old.
+  { name: 'a note under 20 seconds old', wait: 4000 },
   { name: 'a note over 30 minutes old', wait: 31 * MINUTE },
   { name: 'a planner that still runs: an idle record with a fresh heartbeat', after: w => cleared(w, { record: { state: 'idle', beat: w.time.now() } }) },
   { name: 'a busy record with a fresh heartbeat', after: w => cleared(w, { record: { state: 'busy', beat: w.time.now() } }) },
@@ -369,6 +370,35 @@ for (const one of FAILS) {
     expect(w.files.has(SENT_FILE)).toBe(false)
   })
 }
+
+// #644: the wait before the pane's line is 20 seconds, no longer 60.
+test('#644: the pane sends nothing at 18 seconds, and once at the next read, 33 seconds after the note', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  // The note is at START + 2000; the clock's first read at START + 20000.
+  await w.time.advance(5000)
+  await read($)
+  expect(w.sends).toHaveLength(0)
+  await w.time.advance(EVERY_MS)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+})
+
+test('#644: the pane sends at 20 seconds', async ($, on) => {
+  const w = world(on)
+  cleared(w)
+  // The clock's first read is at START + 22000, 20 seconds after the note.
+  await w.time.advance(7000)
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+})
+
+test('#644: a crossed clear whose turn began 40 seconds after the note is still one: one send once it is down', async ($, on) => {
+  const w = world(on)
+  cleared(w, { record: { turnStart: START + 2000 + 40000, turnEnd: START + 2100 } })
+  await w.time.advance(2 * MINUTE)
+  await read($)
+  expect(w.sends).toEqual([{ to: APP, text: SENT }])
+})
 
 test('a start line older than the last turn still sends once, to the id in the note (#584)', async ($, on) => {
   const w = world(on)

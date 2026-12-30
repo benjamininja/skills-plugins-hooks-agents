@@ -465,6 +465,30 @@ planner's own note (below, "A planner's own restart").
   refused line before it no longer cost the chat its role, and a start line
   pasted later in an ordinary chat still takes no role from a running one. A
   late line that is refused says so in the one line of a refused sent line.
+  **A cleared planner's chat knows itself (0.26.0, #644).** At any prompt
+  that is no start line (typed, another session's, a background task's
+  notice, the app's own note), a session that holds no role, has no record
+  of its own and waits for no agent role reads the app's own id of its chat
+  and the session records. Of this project's records with that id in their
+  `chat` field it takes the one with the newest heartbeat. It goes on only
+  when that record is a planner's, names a state branch, is not `ended`, and
+  is also the newest record of that role that no claim has ended, so a chat
+  never takes back a role another chat has held since. It then claims under
+  the condition of a sent line: only while no session of the role runs,
+  which also stops a nested session that inherits the id. A refused try is
+  quiet, with no toast and no line, and the next prompt tries again; after
+  one whole read with no match the session does not look again. A chat that
+  took its role back this way is told once, beside its role line and not
+  again after a compact, a fixed text of the mod with nothing from a file in
+  it: that it is the planner's chat by the app's id and was cleared, to load
+  `session-rules`, follow the read list and act on the planner's start line as
+  committed in the project, that a first message of the owner's own is
+  answered first and any other is something that came in, and that the owner
+  clears the chat and gives another role's start line to have that role
+  there. A start line pasted as the first text, inside the app's
+  `<pasted_content>` tag, is read as a start line, so another role's line
+  gives that role and not the planner's. It counts as a typed one: as the
+  first prompt it takes the role even from a session that runs.
 - **Who may claim by a sent line (0.20.0, #443, the owner's decision of
   F11).** A start line whose origin kind at `prompt.submit` is `peer` claims
   only when the role is free: no record of the same kind, project and state
@@ -580,7 +604,9 @@ planner's own note (below, "A planner's own restart").
 - **A planner's own restart (0.24.0, #563).** The mod cannot tell a `/clear`
   from a closed chat (the app reports a clear with a reason that leaves the
   record `closed`), and a cleared chat runs no mod before its first message,
-  so another open chat has to send the start line. The mod does not guess:
+  so another open chat sends the start line. Since 0.26.0 any first message
+  gives a cleared planner's chat its role by the app's id (above), and the
+  line is a nudge for a chat to which nothing comes. The mod does not guess:
   a planner's role line tells it to write `restarts/<session id>.md`, with the
   app's own id of its chat (`local_` and a UUID, the id a clear keeps; it is
   not the session id) and nothing else, after the app has said yes to its
@@ -591,7 +617,7 @@ planner's own note (below, "A planner's own restart").
   a Refresh or at any other (a chat that is opened is not yet known to hold a
   role, and the owner may be typing the start line into it). It acts on a
   note only when all of these hold: the note holds one id of the form `local_` and a
-  UUID; it is 1 to 30 minutes old; it is as new as the record's last turn
+  UUID; it is 20 seconds to 30 minutes old (from 1 minute before 0.26.0); it is as new as the record's last turn
   start (a message before the clear makes the app drop it; since 0.25.0, #627,
   a clear that a message crossed counts all the same: the last turn began
   less than a minute after the note and never ended, its `turnEnd` set but
@@ -632,6 +658,27 @@ planner's own note (below, "A planner's own restart").
   or the app closes, the evening, and a clear the app refuses leave no note,
   so nothing is sent for them. With no other chat open nobody sends, not even
   the cleared chat itself when the owner types the start line into it.
+
+### What is new in 0.26.0 (#644, a cleared planner's chat knows itself)
+
+- **Any first message gives a cleared planner's chat its role.** A word of
+  the owner's, another session's message, a background task's notice or the
+  app's own note: the chat is known by the app's own id of the chat, which
+  the record's `chat` field holds since 0.25.2, and takes back the planner's
+  role it held while no session of the role runs. The rules and the text it
+  is told are under "Where a start line is read" above. Nothing is to be
+  pasted after a clear. A manager's chat is not covered.
+- **A pasted start line counts.** A start line inside the app's
+  `<pasted_content>` tag, as the first text, gives its own role.
+- **The pane's line comes after 20 seconds, no longer 60,** and still only
+  once the old record is down. A clear that a message crossed is still
+  judged by one minute.
+- **Three points of 0.25.2's review:** the chat's id is read before the
+  record is copied at a resume or a compact, so a change made meanwhile is
+  kept; a reload of the mod in an open role chat gives its record the `chat`
+  field; a `chat` field that is not of the app's form is read as none.
+- Not seen live: two clears in a row of a planner, one typed by hand, with
+  no pasted line, are Ben's use on #644.
 
 ### What is new in 0.25.2 (#643, a record holds its chat's id)
 

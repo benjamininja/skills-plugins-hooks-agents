@@ -23,6 +23,7 @@ import type { Committed } from './parse'
 import { guarded, why } from './queue-guard'
 import type { Kind, PrepRequest, SessionRecord } from './sessions'
 import {
+  CHAT_KNOWN,
   CONTEXT_DUE,
   HEARTBEAT_MS,
   IDLE_MS,
@@ -33,6 +34,7 @@ import {
   SESSIONS,
   WHY,
   cardName,
+  chatRoleOf,
   dueOf,
   fileName,
   instruction,
@@ -91,7 +93,7 @@ import {
   waiting,
 } from './parse'
 
-const VERSION = '0.25.2'
+const VERSION = '0.26.0'
 const PANE = 'owner-queue'
 const TITLE = 'Needs owner'
 const FILE = '.claude/memory/NEEDS-OWNER.md'
@@ -658,6 +660,12 @@ let titled: string | undefined
 /** The id whose first prompt was read: a later prompt of that id claims only by a start line while the role is free (#627). */
 let firstRead: string | undefined
 
+/** The id that read every record whole and found no role by the app's id of its chat: it does not look again (#644). */
+let looked: string | undefined
+
+/** The id that took its role back by the app's id of its chat: it is told `CHAT_KNOWN` once, with its next prompt (#644). */
+let knownBy: string | undefined
+
 let isClaiming = false
 
 /**
@@ -1024,6 +1032,9 @@ async function isThere($: EngineInterface, file: string): Promise<boolean> {
  * a start line another session sent (`isSent`) is refused while a session of
  * the role runs (busy or idle by `seenOf`): nothing is written or moved, and
  * the chat is told once, with the command that takes the role (F11 of #443).
+ * A quiet claim (`isQuiet`, a chat that knows itself by the app's id, #644) is
+ * refused the same way, but nothing is toasted and the chat is told nothing:
+ * the next prompt tries again.
  */
 async function claim(
   $: EngineInterface,
@@ -1031,6 +1042,7 @@ async function claim(
   named: string | undefined,
   label?: string,
   isSent = false,
+  isQuiet = false,
 ): Promise<string> {
   const id = await me($)
   if (id === undefined) return 'Nothing was claimed: this session has no id.'
@@ -1063,7 +1075,7 @@ async function claim(
     // and says nothing about them (#439).
     const isRead = recordsRead
     // A sent line whose records cannot be read whole finds no role free.
-    if (isSent && !isRead) return refuse($, id, kind, named, 'unread')
+    if (isSent && !isRead) return isQuiet ? QUIET : refuse($, id, kind, named, 'unread')
     const isSame = (one: SessionRecord) =>
       one.id !== id &&
       one.kind === kind &&
@@ -1109,7 +1121,7 @@ async function claim(
         return seen === 'busy' || seen === 'idle'
       })
     )
-      return refuse($, id, kind, branch, 'running')
+      return isQuiet ? QUIET : refuse($, id, kind, branch, 'running')
     // A named claim leaves a record of its kind with no branch alone, and
     // says so (F3, the planner's ruling (a)): nobody named that record.
     const alone =
@@ -1194,6 +1206,9 @@ async function claim(
     isClaiming = false
   }
 }
+
+/** What a quiet claim that was refused returns; nobody is shown it (#644). */
+const QUIET = 'Nothing was claimed.'
 
 /** How many times at most every claim reads the session records, a sent start line included, and the wait between reads. */
 const SENT_READS = 3
@@ -1370,8 +1385,11 @@ async function dueLines($: EngineInterface): Promise<string[]> {
     else now[key] = old
   }
   sentLines.set(id, now)
+  // Told once, and kept out of the lines a compact sends again (#644).
+  const told = knownBy === id ? [CHAT_KNOWN] : []
+  if (knownBy === id) knownBy = undefined
 
-  return [...back, ...due]
+  return [...back, ...due, ...told]
 }
 
 /**
@@ -1384,8 +1402,54 @@ async function dueLines($: EngineInterface): Promise<string[]> {
  * another session sent) claims only when the role is free (F11 of #443); a
  * typed one, an agent role and `/owner role` are not asked. After the read is
  * used up, a start line that opens a later prompt, sent or typed, still claims,
- * only while the role is free (#627; ADR-0021, Revision 7).
+ * only while the role is free (#627; ADR-0021, Revision 7). Any prompt that is
+ * no start line first lets a cleared planner's chat take its role back by the
+ * app's id of the chat (`knowSelf`, #644; ADR-0021, Revision 8).
  */
+/**
+ * A chat that knows itself (#644): a session with no role and no record of its
+ * own takes back the planner's role its chat held, by the app's own id of the
+ * chat (`chatRoleOf`), with the guard of a sent start line: only while no session
+ * of the role runs, which also stops a nested session that inherits the id. A
+ * refused try is quiet, and the next prompt tries again; a read that was not
+ * whole tries again too. After one whole read with no match the id looks no more.
+ */
+async function knowSelf($: EngineInterface, id: string): Promise<void> {
+  if (looked === id || isClaiming) return
+  const chat = await chatOf($)
+  if (chat === undefined || isClaiming) return
+  // The read holds the claim lock: `records()` sets the module's `recordsRead` and
+  // `unread`, which a claim running meanwhile would read as its own.
+  isClaiming = true
+  let all: SessionRecord[]
+  let isWhole: boolean
+  let project: string
+  try {
+    all = await records($)
+    isWhole = recordsRead
+    project = (await source($)).file
+  } catch {
+    return
+  } finally {
+    isClaiming = false
+  }
+  if (!isWhole) return
+  if (all.some(one => one.id === id)) {
+    looked = id
+    return
+  }
+  const found = chatRoleOf(all, chat, one => one.project !== undefined && sameFile(one.project, project))
+  if (found?.kind === undefined) {
+    looked = id
+    return
+  }
+  await claim($, found.kind, found.branch, found.role, true, true)
+  if (self?.id === id && self.kind === found.kind) {
+    looked = id
+    knownBy = id
+  }
+}
+
 async function firstPrompt($: EngineInterface, text: string, origin?: string): Promise<void> {
   if (self !== undefined) {
     // A role held with no state branch takes the branch of its first start
@@ -1403,6 +1467,12 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
   const id = await me($)
   if (id === undefined) return
   const line = startLineOf(text)
+  // A prompt of any origin that is no start line, with no agent role held, lets a
+  // cleared planner's chat take its role back by the app's id (#644).
+  if (line === undefined && pending === undefined) {
+    await knowSelf($, id)
+    if (self !== undefined) return
+  }
   // After the first read, a start line still claims, but only while the role is
   // free, as a sent one does (#627): no note of the app, message, typed word or
   // refused line before it costs the chat its role, and no running holder loses it.
@@ -3326,6 +3396,9 @@ async function enroll(
 
     return
   }
+  // The chat id is read before the record is copied, so a change made to it
+  // while the variable is read is not written over (F1 of PR #649).
+  const chat = await chatOf($)
   const was = self?.id === id ? self : await readRecord($, id)
   if (was?.kind === undefined) return
   // A session opened again after another session claimed its role: its record
@@ -3344,7 +3417,6 @@ async function enroll(
   // The chat id is read again each time: an older value is never carried over (#643).
   const { chat: older, ...rest } = was
   void older
-  const chat = await chatOf($)
   self = {
     ...rest,
     ...(chat === undefined ? {} : { chat }),
@@ -3979,6 +4051,8 @@ export const register: Register = (on, settings) => {
   pending = undefined
   titled = undefined
   firstRead = undefined
+  looked = undefined
+  knownBy = undefined
   refused = undefined
   sentLines.clear()
   claimed = undefined
@@ -4006,12 +4080,19 @@ export const register: Register = (on, settings) => {
     // its own record back. A new process is tracked at `classic.SessionStart`.
     if (self === undefined) {
       const id = await me($)
+      // Read first, so the record copied below is the newest (F1 of PR #649).
+      const chat = id === undefined ? undefined : await chatOf($)
       const was = id === undefined ? undefined : await readRecord($, id)
       if (
+        self === undefined &&
         was?.kind !== undefined &&
         (was.state === 'busy' || was.state === 'idle')
-      )
-        self = was
+      ) {
+        // An open role chat gets its chat field at a reload too (F2 of PR #649).
+        const { chat: older, ...rest } = was
+        self = { ...rest, ...(chat === undefined ? {} : { chat }) }
+        if (older !== chat) await save($)
+      }
     }
     await refresh($)
     $.clock.every(EVERY_MS, () => void refresh($, true, true))
