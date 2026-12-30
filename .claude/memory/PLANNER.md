@@ -17,17 +17,17 @@ Last state-back: 2026-12-30, 12:30 UTC.
 ### Saved
 
 2026-12-30, 12:30 UTC, by session c4f9df31-bd82-4fa3-a226-92a54881abc0 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 11:50 UTC by Ben.
-**Prepared, at about 345K tokens.** Compacts since the last clear: 0. No restart is announced. A read-only critic of #627's design still runs; a `/clear` that Ben types leaves it running, so its report comes into the next chat, and the app's own clear would stop it. No question to Ben is open.
+**Prepared, at about 345K tokens.** Compacts since the last clear: 0. No restart is announced. The critic of #627's design has reported, and nothing runs beside this chat. No question to Ben is open.
 Both managers were reset at 11:51 UTC and are at work: the general one at `da7552e`, the docs one at `7053cab`. No builder runs and no pull request is open here. `origin/main` stands at `fe16182`, green.
 The restart list has failed once more this morning (Dynasty, 12:01 UTC), so this restart may lose its line too: the pane's red card, or Ben, brings it.
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 111 lines / 14062 bytes (budget 300 / 18,000).
+Size of this block: 111 lines / 13831 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-1. **#627, the restart list and the lost role** (high, general lane): the body is new and holds the whole brief; Ben's words of 12:25 UTC are in it. **Left before the card goes to Ready:** one critic that reads the body against the code and tries to break it, a read-only subagent with no view given (one was started before this clear and may still report into the new chat; if it has not after the start-up reads, start one). Points to put to it: a chat that works but never gets its role, so that tries two and three go into it; one other chat open; everything saved in the evening; what the rule of one read (#443) was for; whether it fits one pull request. Work its findings into the body; what changes what Ben would see goes to him by button. Then `waits:planner` off, the card to Ready, one line to the general manager, who asks Ben for the go.
+1. **#627, the restart list and the lost role** (high, general lane): the body is new and holds the whole brief; Ben's words of 12:25 UTC are in it. **Left before the card goes to Ready:** the critic has reported (issues/627 issuecomment-8220824255): not as written, and three pull requests in place of one. Check its points against the code. The first pull request (its points 1, 2, 3 and 5, with the send's result in the marker) is this ticket's body; the tries and the idle ask become a ticket each. Work its findings into the body; what changes what Ben would see goes to him by button. Then `waits:planner` off, the card to Ready, one line to the general manager, who asks Ben for the go.
 2. **The two steps owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836): the settings file goes into his configuration repository by a pull request, after the line of item 3 is in too, so that it is one; one line to the two other planners, on a ticket or when they are awake; the local memory note `count-scripts-for-295` goes.
 3. **The Action on `idleCompaction`** is in the queue. After Ben's Done: a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged.
