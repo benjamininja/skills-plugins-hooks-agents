@@ -350,8 +350,13 @@ export function noteIdOf(text: string): string | undefined {
   return APP_ID.test(one) ? one : undefined
 }
 
-/** The line below the start line the pane sends; the one thing it adds. */
-export const SENT_LINE = "Sent by the owner-queue pane for this planner's own restart."
+/**
+ * The line below the start line the pane sends; the one thing it adds. Nobody is
+ * answered (#627). It holds no "state branch", and `startLineOf` takes the kind
+ * from the start line's own first words, so the line above is read as it is.
+ */
+export const SENT_LINE =
+  "Sent by the owner-queue pane for this planner's own restart. No reply to the sending chat is expected. A chat that already holds another role, or that has already started from this line, does nothing with it."
 
 /** What the pane sends into a cleared planner's chat: its start line, word for word, and one line. */
 export function restartText(startLine: string): string {
@@ -368,6 +373,8 @@ export type Restart = {
   isCard: boolean
   /** The pane may send now: 1 to 30 minutes old, and the planner's own start line is there (its age is not asked, #584). */
   isSend: boolean
+  /** Why there is no send, when `isSend` is false (#627, F2 of PR #634). */
+  noSend?: string
 }
 
 /**
@@ -385,40 +392,82 @@ export type Restart = {
  * which the mod cannot read and the record does not hold, so it is checked for
  * its form alone (ADR-0021, Revision 5, "What is accepted").
  */
-export function restartOf(args: {
+export function restartOf(args: RestartArgs): Restart | 'tidy' | undefined {
+  const verdict = restartWhy(args)
+
+  return typeof verdict === 'string' && verdict !== 'tidy' ? undefined : verdict
+}
+
+/** What `restartOf` reads. */
+export type RestartArgs = {
   note: { text: string; mtimeMs: number }
   record: SessionRecord
   isOtherRunning: boolean
   line: { text: string; mtimeMs: number; size: number } | undefined
   now: number
-}): Restart | 'tidy' | undefined {
+}
+
+/**
+ * A clear that a message crossed (#627): the note is older than the last turn,
+ * that turn began less than `NOTE_MIN_MS` after the note, and it never ended
+ * (`turnEnd` before `turnStart`). A turn that ended means the app dropped the clear.
+ * `turnEnd` must be set: a resume writes it as 0 and keeps `turnStart`, so a 0
+ * says nothing of that turn (F1 of PR #634). In the cases of the ticket the turn
+ * that wrote the note had ended, so `turnEnd` was set.
+ */
+export function isCrossed(
+  note: { mtimeMs: number },
+  record: Pick<SessionRecord, 'turnStart' | 'turnEnd'>,
+): boolean {
+  return (
+    record.turnStart > note.mtimeMs &&
+    record.turnStart - note.mtimeMs < NOTE_MIN_MS &&
+    record.turnEnd > 0 &&
+    record.turnEnd < record.turnStart
+  )
+}
+
+/**
+ * `restartOf`, with the condition that failed named in place of undefined (#627),
+ * for the trace a send leaves in its marker. One judgement, so the two never part.
+ */
+export function restartWhy(args: RestartArgs): Restart | 'tidy' | `no, ${string}` {
   const { note, record, line, now } = args
-  if (record.kind !== 'planner') return undefined
+  if (record.kind !== 'planner') return "no, the record is not a planner's"
   if (record.state === 'ended' || args.isOtherRunning) return 'tidy'
   const seen = seenOf(record, now)
-  // A message came after the note: the app dropped the clear, and a new turn began.
-  // When that session runs now under the same id (the old conversation resumed), the
-  // note is old and done with: it is tidied, so that its next own clear starts clean.
-  // A fresh note of a session that runs is left alone: its clear has not come yet.
-  if (!isFresh({ mtimeMs: note.mtimeMs, size: note.text.length }, record))
-    return seen === 'busy' || seen === 'idle' ? 'tidy' : undefined
+  const isRunning = seen === 'busy' || seen === 'idle'
+  if (!isFresh({ mtimeMs: note.mtimeMs, size: note.text.length }, record)) {
+    // A clear that a message crossed: while the record still looks running the
+    // note stays, neither tidied nor sent; once it is down the note counts (#627).
+    if (isCrossed(note, record)) {
+      if (isRunning) return 'no, the record still runs after a crossed clear'
+    }
+    // A message came after the note: the app dropped the clear, and a new turn began.
+    // When that session runs now under the same id (the old conversation resumed), the
+    // note is old and done with: it is tidied, so that its next own clear starts clean.
+    // A fresh note of a session that runs is left alone: its clear has not come yet.
+    else return isRunning ? 'tidy' : 'no, the note is older than the last turn'
+  }
   const to = noteIdOf(note.text)
-  if (to === undefined) return undefined
+  if (to === undefined) return 'no, the note holds no app id alone'
   // A clear that did not happen leaves a running session. `cleared` is no running one.
-  if (seen !== undefined && !isDown(seen)) return undefined
+  if (seen !== undefined && !isDown(seen)) return 'no, the record still runs'
   const age = now - note.mtimeMs
   const isCard = age > CARD_AFTER_MS && age < CARD_UNTIL_MS
   const read = line === undefined ? undefined : startLineOf(line.text)
-  const isSend =
-    age >= NOTE_MIN_MS &&
-    age <= NOTE_MAX_MS &&
+  const isLine =
     line !== undefined &&
     line.text.trim() !== '' &&
     read?.kind === record.kind &&
     read.branch === record.branch
-  if (!isCard && !isSend) return undefined
+  const isSend = age >= NOTE_MIN_MS && age <= NOTE_MAX_MS && isLine
+  const noSend = isLine
+    ? 'the note is not 1 to 30 minutes old'
+    : "the planner's own start line is not there"
+  if (!isCard && !isSend) return `no, ${noSend}`
 
-  return { to, since: note.mtimeMs, isCard, isSend }
+  return { to, since: note.mtimeMs, isCard, isSend, ...(isSend ? {} : { noSend }) }
 }
 
 /** The word the pane draws for a session's state. */

@@ -882,7 +882,13 @@ tool result are escaped there and do not count.
   tag, then the text, with an origin of kind peer; a peer message that only
   quotes the words further down does not count), given as the argument of a
   typed command, or delivered inside a running turn (recorded as a queued
-  message, not a user message), or whose first user message holds a line
+  message, not a user message), or the same words behind the app's own notes (a
+  user message or a queued message whose text opens with whole blocks of
+  `<system-reminder>` or `<side-sessions-event>`, with only blanks and line
+  breaks between them, then `Act as the` or the peer frame and the words; a start
+  line inside a block, behind other words or in a tool result does not count;
+  one `grep -P` over the first megabyte finds it, so a `grep` without `-P` finds
+  no role by this form), or whose first user message holds a line
   `Task:` and, at once after it, a line that begins `Act as the` (a session its
   planner opened with the app's own start; the builder record decides before
   this form, and a later message or a tool result with the pair does not
