@@ -26,8 +26,8 @@ Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 1
 ### Next
 
 **Tonight, before all below** (`references/day.md`, "The relaxed end"): nothing new starts, and no manager that is prepared is reset.
-- **Answer only what the work in hand needs:** #648 (general manager), the closeout of #661 (docs manager).
-- **When the docs manager has prepared:** look back over the day (step 6, by a subagent over this chat's transcripts of 2026-12-30: has every topic Ben agreed on a ticket?), then tell the general manager to prepare, the last of the two.
+- **Answer only what the work in hand needs:** #648 (general manager). **The docs manager is prepared for the night** (`cd435da`), with PR #662 at its new head and one ticket for the morning.
+- **Now due:** look back over the day (step 6, by a subagent over this chat's transcripts of 2026-12-30: has every topic Ben agreed on a ticket?), then tell the general manager to prepare, the last of the two.
 - **Then this planner's own prep** with the accuracy pass, and the order of the morning on top of Next in place of this block. The trim is about 10,000 bytes (Ben, by the personal assistant, for every state file tonight).
 
 **Between two items:** `waits:planner`, and the open pull requests against each manager's In flight (until #651 is live).
@@ -60,7 +60,7 @@ Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 1
 ### Waiting
 
 - **On Ben:** his yes for benjamininja/dotclaude#40 (item 4), open since 18:03 UTC. Nothing in the queue. Coming later: his word for PR #662, in the docs manager's chat.
-- **On the general manager:** #648. **On the docs manager:** the closeout of #661. **On dff-planner:** its read of PR #662.
+- **On the general manager:** #648. **On dff-planner:** its read of PR #662.
 
 ### Peers
 
