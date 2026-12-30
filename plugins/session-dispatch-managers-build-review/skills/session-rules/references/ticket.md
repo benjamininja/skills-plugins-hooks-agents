@@ -17,8 +17,11 @@ line (`light`, `full` or `no`). A brief whose work changes the project's
 list of packages (`requirements.txt` or the file the project rules file
 names for it) always says `venv: full`: a light environment reads the main
 checkout's packages, so it can't prove a change to them. A brief has its
-`Heavy:` line, which `SKILL.md`, "A brief", explains. A brief holds no
-double quote. Template: `templates/brief.md` in this plugin.
+`Heavy:` line, which `SKILL.md`, "A brief", explains. `yes` holds a heavy
+place for the builder's whole time. Browser tests alone are `no` in a
+project whose builders' settings set `CLAUDE_HEAVY_PLACE`: each test run
+takes a place of its own while it runs (tools #648). In any other project
+they stay `yes`. A brief holds no double quote. Template: `templates/brief.md` in this plugin.
 
 **A large piece is cut so that each part can be checked by itself.** A wide
 rename goes in three: add the new, move the users, delete the old.

@@ -559,8 +559,9 @@ as there are heavy places, and names all of them. A dispatch without
 
 Heavy starts go in the order they asked (tools #550). A start made with
 `-Heavy -Wait -Apply` that meets the memory hold, the heavy hold, the line
-hold or the go hold does not end: it takes a place in the line and looks again every 60
-seconds, and goes on into the start when no hold stands.
+hold, the go hold or the rows hold does not end: it takes a place in the line
+and looks again every 60 seconds, and goes on into the start when no hold
+stands.
 
 - **The place.** One small file for each start that waits, in the folder
   `heavy-line` beside the owner's list of projects
@@ -611,6 +612,70 @@ seconds, and goes on into the start when no hold stands.
   that the app closes, or that a tool clears, loses its waiting run and nobody
   is told; the place keeps its turn for 30 minutes for a fresh ask. A place
   can stand free for up to a minute, the time between two looks.
+
+### A test run's place
+
+A heavy place is needed only while a browser runs (tools #648). So a
+builder's browser test run takes a place for itself, and the builder is
+dispatched with `Heavy: no`. `Heavy: yes` stays for Power BI Desktop, a
+local database or the full Windows test run, held for the builder's whole
+time.
+
+```
+powershell -NoProfile -File <path> -ProcessId <test process id> -Label <short text>
+```
+
+`scripts/heavy-place.ps1` is called by the project's test start (a
+Playwright `globalSetup`, a pytest fixture) by the path in the variable
+`CLAUDE_HEAVY_PLACE`, from the test's own working folder. The variable is
+set in the builders' settings of a project only; in CI, on another
+developer's machine and in the owner's own runs it is not set, and nothing
+changes. Taking the line out of the settings goes back to the old way.
+
+- **It ends when the place is held.** Nothing is given back: the place
+  counts while the test process runs (id and start time both match). A run
+  that ends, fails or is killed frees it by ending. Exit 0 means held, or
+  go on; exit 1 means the longest wait, 30 minutes, has passed, with one
+  line that says so.
+- **One count.** The places are `heavyPlaces` of the owner's list. Taken
+  are the test runs that hold one and the builders started with `-Heavy`
+  that are at work; `dispatch.ps1 -Heavy` counts the same way, and its
+  heavy hold names both. The shared file `scripts/heavy-shared.ps1` holds
+  the list, the folder, the places, the marks and the count for both.
+- **One line.** A run's file, `run-<process>-<start>.place` in
+  `heavy-line`, says `kind=run`, its label and `held=no` while it waits
+  (it then names the waiting script's process), `held=yes` once it holds
+  (it then names the test process). A waiting run stands in the same
+  first-come line as the heavy starts; a held one counts as taken, never
+  as ahead. A held one whose process has ended holds nobody, gives no turn
+  back, and is removed by the next run of either script (`dispatch.ps1`
+  with `-Apply` only).
+- **The go lock.** A run whose look finds its turn takes `go.lock`, tries
+  for up to 5 seconds while a heavy start holds it, judges once more under
+  it and writes `held=yes` there only. So a run and a start can't both
+  take the last place. It looks every 10 seconds.
+- **Nobody waits for itself.** A run in the worktree of a builder whose
+  mark says `heavy=yes` goes on at once and writes nothing: that builder
+  holds a place for its whole time already.
+- **The rows** are read only when some worktree of the listed projects has
+  a heavy mark (only such a builder counts), and once in a look.
+- **A fault stops no test.** No list, a list or config that can't be read,
+  a bad `heavyPlaces`, a project not on the list, a folder of the line that
+  can't be made, rows that can't be read, a process that does not run, any
+  error: one line, its own place removed, exit 0, and the test goes on.
+- **What it costs when a place is free,** measured on the owner's machine
+  on 2026-12-30, three runs each from the start of `powershell.exe` to its
+  end, by `test_what_a_run_with_a_free_place_costs_with_the_real_session_list`
+  in `tests/test_session_dispatch.py` (a test folder and list, the real
+  `claude agents --json`): **1.7 to 2.3 seconds** with no worktree marked
+  heavy, most of it the start of PowerShell itself; **5.1 to 5.4 seconds**
+  while a worktree is marked heavy, since the session rows are read then.
+  With a stand-in for the rows, 1.4 to 1.9 seconds.
+- **Known limits.** A manager's own test run is not counted, unless it
+  sets the variable itself. A heavy mark stays in a worktree until git
+  removes it, so an ended heavy builder's worktree makes each run read the
+  rows. A heavy start that waits for memory stands before the test runs
+  that ask after it, and so keeps a place from them.
 
 **`-OverrideReason <text>`** lets the holds pass. With a non-empty
 reason the script prints the figures it read, the word `override` and

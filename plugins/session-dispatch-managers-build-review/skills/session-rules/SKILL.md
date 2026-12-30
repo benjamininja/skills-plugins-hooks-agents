@@ -92,12 +92,12 @@ on in both cases.
 ## A brief
 
 A brief names its tier, its done condition and its proof command, and it
-has a `Heavy:` line (`yes` or `no`): heavy means the work starts a
-browser, Power BI Desktop, a local database or the full Windows test run,
-and a brief with no `Heavy:` line is read as not heavy. Work the owner uses
+has a `Heavy:` line (`yes` or `no`), yes when the work starts Power BI
+Desktop, a local database, the full Windows test run or a browser
+(`references/ticket.md`); no `Heavy:` line is read as not heavy. Work the owner uses
 by hand (a pane, a form) has the owner's use in its done condition, or the
 brief names the ticket that holds that use; the report says what was not
-seen live. The rest of what a brief names is in `references/ticket.md`.
+seen live. The rest of a brief is in `references/ticket.md`.
 
 ## Never, in any role
 
