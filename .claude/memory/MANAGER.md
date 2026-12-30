@@ -8,16 +8,18 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 12:53 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 13:00 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
-**At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
-this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
+**Prepared,** at about 290,000 tokens, while two builders work. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on
+2026-12-29;** it carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save
+goes on its ticket.
 
-**Two builders run,** `t627-role-back` and `t633-alarm-forms` (In flight). No reviewer, no test run and no pull request is open.
+**Two builders run on,** `t627-role-back` and `t633-alarm-forms` (In flight); a clear does not stop them, and each one's message comes to
+this chat. No reviewer, no test run and no background command of this manager runs, and no pull request is open.
 
 `origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. The last accuracy pass was made in the save of
-2026-12-29, 16:02 UTC; what changed since was read this morning. Worktrees: the main checkout and four state worktrees. The Decided list
-empties when the state PR merges; the last was #453, so one is due at a check-in with Ben.
+2026-12-29, 16:02 UTC. Worktrees: the main checkout, four state worktrees and the two builders'. The Decided list empties when the state PR
+merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 192 lines / 16,310 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -35,9 +37,10 @@ empties when the state PR merges; the last was #453, so one is due at a check-in
 2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
 3. **Step 5 of #191, the live check.** Line 2 holds: a variable change with the App's login is refused with 403 (issues/191
-   issuecomment-8221463231). **Line 1 is left:** the pull request and the comments of #627's builder show the App as author; the result goes
-   on #191. If the login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
-   dispatch; `app_token.py status` says so. On 2027-01-06 Ben decides whether the switch stays (the planner asks).
+   issuecomment-8221463231). **Line 1 is half seen:** the plan comments of both builders show `benjamininja-builders` as author (issues/627
+   issuecomment-8221508311, issues/633 issuecomment-8221576674). Left: the same on #627's pull request; then the result goes on #191. If the
+   login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last dispatch;
+   `app_token.py status` says so. On 2027-01-06 Ben decides whether the switch stays (the planner asks).
 4. **#551,** what is left: the managers of the first two heavy builders side by side post their browser tests' times there. Dynasty's first
    measure is in (issues/551 issuecomment-8189108140); Dugout Standard's app manager is asked.
 5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
@@ -59,12 +62,14 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: nothing. The docs manager's "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
-  e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked and holds a Note of Ben's: it leaves once that manager has recorded both. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: nothing; the file is empty.
+- His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 - On the planner: the blocked-by link of #631. It is prepared for its clear: what needs it goes on the ticket with `waits:planner`.
 
 ### In flight
+
+Both plans are posted, and this manager has read neither: the link is in Next, item 3.
 
 - **`t627-role-back`** (#627, high, not heavy, `-NoSetup`), session 55120815-f0fb-42a1-beaf-081428d9d2a5, branch
   `worktree-t627-role-back` from `fe16182`. The first with the App's login. No pull request yet.
