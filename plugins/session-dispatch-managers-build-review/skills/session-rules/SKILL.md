@@ -255,7 +255,8 @@ restart and the fallback are in `references/reset.md`.
 
 **A clear also comes,** at the session's next step, when:
 
-- it has been idle about 45 minutes (the `owner-queue` mod measures it);
+- it has been idle about 45 minutes, unless it is prepared and has grown by
+  less than 20,000 tokens since its save (the `owner-queue` mod measures it);
 - the owner asks, in chat or from the `owner-queue` pane;
 - a closeout pull's notice says that `session-rules`,
   `session-dispatch`, the session's role file, a hook or the
@@ -407,9 +408,8 @@ only after that, and only in a session where the owner has invoked the
 failing output. Nothing reaches the main branch on one session's own
 report.
 
-The rest is in `references/merge.md`: "Four merge points", "Merging on Green", "The owner's word stays for" (the list of PRs
-that keep it) and "CI as a gate" (five lines). A planner's or a manager's
-own PR always keeps the owner's word.
+The rest is in `references/merge.md`, with the list of PRs that keep the
+owner's word. A planner's or a manager's own PR always keeps it.
 
 ## Messages between sessions
 
