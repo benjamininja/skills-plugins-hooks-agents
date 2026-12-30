@@ -1425,8 +1425,14 @@ async function knowSelf($: EngineInterface, id: string): Promise<void> {
   let isWhole: boolean
   let project: string
   try {
-    all = await records($)
-    isWhole = recordsRead
+    // A record read while its session rewrites it is read again, as a claim does (M4).
+    all = []
+    isWhole = false
+    for (let tries = 0; tries < SENT_READS && !isWhole; tries++) {
+      if (tries > 0) await new Promise(done => setTimeout(done, SENT_WAIT_MS))
+      all = await records($)
+      isWhole = recordsRead
+    }
     project = (await source($)).file
   } catch {
     return
@@ -1469,9 +1475,17 @@ async function firstPrompt($: EngineInterface, text: string, origin?: string): P
   const line = startLineOf(text)
   // A prompt of any origin that is no start line, with no agent role held, lets a
   // cleared planner's chat take its role back by the app's id (#644).
+  // Any start line, of a role the mod tracks or not, taken or refused, says which
+  // role this chat is for: the chat no longer takes the planner's by its id (M1).
+  if (line !== undefined) looked = id
   if (line === undefined && pending === undefined) {
     await knowSelf($, id)
-    if (self !== undefined) return
+    // A role taken by the id uses the first read up, so a later start line claims
+    // only while the role is free, as after any first prompt (M2, #627).
+    if (self !== undefined) {
+      firstRead = id
+      return
+    }
   }
   // After the first read, a start line still claims, but only while the role is
   // free, as a sent one does (#627): no note of the app, message, typed word or

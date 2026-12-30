@@ -451,7 +451,11 @@ another chat has held since. It claims under the condition of a sent line
 (Revision 3, F11): only while no session of the role runs, which also stops a
 nested session that inherits the id. A refused try is quiet, with no toast and
 no line, and the next prompt tries again; after one whole read with no match
-the session does not look again.
+the session does not look again. A slash command is no such prompt. A start
+line of any role read in the chat, tracked or not, taken or refused, turns it
+off for the session, so a role the owner names is never replaced by the
+planner's. A role taken by the id uses up the first prompt: a later start line
+claims only while the role is free, as Revision 7 says.
 
 **What the chat is told,** once, beside its role line and outside the lines
 that come again after a compact: a fixed text of the mod, with no text from a

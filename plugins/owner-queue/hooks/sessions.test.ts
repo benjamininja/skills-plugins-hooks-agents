@@ -1550,6 +1550,12 @@ test('#644: a start line pasted inside a paste tag is one; a paste tag further o
   expect(startLineOf('<pasted_content>\nWhat is open today?\n</pasted_content>')).toBe(undefined)
 })
 
+test('#644 M5: the closing paste tag right after an unquoted branch is not read into the branch', () => {
+  const line = 'Act as the planner of x. State branch: state/planner'
+  expect(startLineOf(`<pasted_content>${line}</pasted_content>`)?.branch).toBe('state/planner')
+  expect(startLineOf(`<pasted_content>\n${line}\n</pasted_content>\n`)?.branch).toBe('state/planner')
+})
+
 test('#644: a crossed clear is still judged by 60 seconds', () => {
   const note = { mtimeMs: 100000 }
   expect(isCrossed(note, { turnStart: 100000 + 40000, turnEnd: 99000 })).toBe(true)

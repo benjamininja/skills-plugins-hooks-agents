@@ -244,10 +244,14 @@ start line across the clear, and a new session must be able to take a role over.
     the ask as before. A request does not read it. The size mark of `CONTEXT_DUE` stays on a card at 300,000 tokens or
     more, asleep or not (`dueOf()` checks it first).
 12. **A chat that knows itself (0.26.0, #644).** At each prompt of any origin (typed, another session's, a background
-    task's notice, the app's own note) that is no start line, while the session holds no role, no agent role is
-    pending and no `/owner` command is run, `firstPrompt()` calls `knowSelf()`. It reads the chat's id (`chatOf()`; none,
-    nothing) and every record (`records()`, under the claim lock `isClaiming`, which it gives back before its own
-    claim; a read that is not whole tries again at the next prompt). A session with a
+    task's notice, the app's own note) that is no start line, while the session holds no role and no agent role is
+    pending, `firstPrompt()` calls `knowSelf()`. A slash command is no such prompt: the `prompt.submit` hook skips each
+    prompt with a command, so it gives no role. Any start line read while the session holds no role, of a tracked
+    role or not, taken or refused, sets `looked` first, so the chat no longer takes the planner's role by its id. It
+    reads the chat's id (`chatOf()`; none, nothing) and every record (`records()`, up to `SENT_READS` times while one
+    is cut, under the claim lock `isClaiming`, which it gives back before its own claim; a read that is still not whole
+    tries again at the next prompt). A role taken this way sets `firstRead`, so a later start line claims only while
+    the role is free (#627). A session with a
     record of its own is left alone. `chatRoleOf()` takes this project's records with the same `chat` field and, of
     these, the one with the newest `beat`; it counts only when it is a planner's, names a branch, is not `ended`, and is
     also the newest record of that role (kind, project, branch) that no claim has ended. Then `claim()` runs with the

@@ -132,11 +132,12 @@ const APP_BLOCK =
   /^\s*<(system-reminder|artifact-view-context)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/i
 
 /**
- * The opening tag the app puts around a pasted text (#644). Only the opening tag
- * at the start is taken off: a start line pasted as the first text is the first
- * words the owner gave. Its closing tag stays behind the line and changes nothing.
+ * The opening tag the app puts around a pasted text (#644), at the start: a start
+ * line pasted as the first text is the first words the owner gave. With it, a
+ * closing tag at the very end goes too, so it is never read into a branch (M5).
  */
 const PASTE = /^\s*<pasted_content(?:\s[^>]*)?>\s*/i
+const PASTE_END = /\s*<\/pasted_content\s*>\s*$/i
 
 /** The text with its leading blocks of the app taken off, then a paste's opening tag, then the peer frame. */
 function unframed(text: string): string {
@@ -147,7 +148,10 @@ function unframed(text: string): string {
     body = next
   }
 
-  return body.replace(PASTE, '').replace(PEER, '')
+  const pasted = body.replace(PASTE, '')
+  if (pasted !== body) body = pasted.replace(PASTE_END, '')
+
+  return body.replace(PEER, '')
 }
 
 /**

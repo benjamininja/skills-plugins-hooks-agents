@@ -2053,6 +2053,57 @@ test('#644 (F1 of PR #649): a record keeps a change made while the chat id is re
   expect(w.record('new-1')?.chat).toBe(CHAT)
 })
 
+const CONSULTANT =
+  "Act as the Supabase consultant of `benjamininja/skills-plugins-hooks-agents`. Load the session-rules skill. No state branch: it keeps no state file."
+
+test('#644 M1: a start line of a role the mod does not track stops the chat taking the planner role by its id', async ($, on) => {
+  const w = world(on, new Map([[OWN, queue('old-1')]]), {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  await told($, CONSULTANT)
+  expect(await told($, 'go on')).toBe('')
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+  expect(w.files.get(OWN)).toBe(queue('old-1'))
+})
+
+test('#644 M1: a start line of another role that was refused stops it too', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.other('mgr-1', { state: 'idle', beat: NOW })
+  w.ids.now = 'new-1'
+  await submitted($, FRAME(MANAGER))
+  expect(w.record('new-1')).toBe(undefined)
+  await told($, 'go on')
+  expect(w.record('new-1')).toBe(undefined)
+  expect(w.record('old-1')?.state).toBe('closed')
+})
+
+test('#644 M2: a chat that took its role by its id and lost it takes it back by a typed start line only while the role is free', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.ids.now = 'new-1'
+  await told($, 'Hello')
+  expect(w.record('new-1')?.kind).toBe('planner')
+  // Another chat takes the role with /owner role planner: this record is ended, and that one runs.
+  const mine = w.record('new-1')
+  w.records.set('new-1.json', JSON.stringify({ ...mine, state: 'ended', endedAt: NOW }))
+  planned(w, 'other-2', { state: 'idle', beat: NOW, chat: CHAT_OLD })
+  await $.turn.start({ text: '', turnId: 't2' })
+  await say($, PLANNER)
+  expect(w.record('new-1')?.state).toBe('ended')
+  expect(w.record('other-2')?.state).toBe('idle')
+})
+
+test('#644 M4: a record caught in the middle of a write at the first message is read again, and the chat takes its role', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  planned(w, 'old-1')
+  w.faults.cut = 'old-1'
+  w.ids.now = 'new-1'
+  expect(await told($, 'Hello')).toContain(KNOWN)
+  expect(w.record('new-1')?.kind).toBe('planner')
+})
+
 test('#644: a claim that starts while the chat reads its records waits its turn: the read is not shared', async ($, on) => {
   const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
   planned(w, 'old-1')

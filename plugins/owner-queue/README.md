@@ -325,7 +325,7 @@ planner's own note (below, "A planner's own restart").
   its project and its state branch. The kinds are `planner`, `manager` and
   `assistant`: a text gives a kind when it holds exactly one of the three
   words, whole. The project is the queue file the session reads as its own.
-  A session holds a role by a claim, which comes three ways:
+  A session holds a role by a claim, which comes four ways:
   - its first prompt is a start line: it begins `Act as the` and holds
     `state branch`, typed, or sent by another session inside its frame (the
     heading and the tag, or the tag alone since 0.18.0; a message that only
@@ -351,7 +351,12 @@ planner's own note (below, "A planner's own restart").
     `plugin:` prefix) gives a kind. The start claims nothing: it keeps the
     kind, and the first prompt claims it, with the branch of a start line,
     or with no branch named (as for `/owner role`) when the prompt is no
-    start line.
+    start line;
+  - since 0.26.0 (#644), a cleared planner's chat takes back its role by the
+    app's own id of the chat, at a prompt that is no start line and no slash
+    command, as "A cleared planner's chat knows itself" says below. A start
+    line of any role in that chat, a tracked one or not, taken or refused,
+    turns this off for the session.
 
   Two toasts: a planner's start line that was not delivered, and a session
   that cannot write its own record, which other panes may then draw as
@@ -380,7 +385,8 @@ planner's own note (below, "A planner's own restart").
   its own, so the next claim takes it over too. This holds only when the app
   reports the end as a clear. The desktop app does not: there the record says
   `closed`, and the role comes back with the start line (see "A planner's own
-  restart"). Any other end (a resume into another conversation, a closed
+  restart") or, for a planner since 0.26.0, with any first message that is
+  no slash command, by the app's own id of the chat. Any other end (a resume into another conversation, a closed
   session) drops the role, and the record says `closed` until the role's next
   claim takes it over.
 - **A take-over that stopped.** A part that fails, a failed read included,
@@ -466,10 +472,11 @@ planner's own note (below, "A planner's own restart").
   pasted later in an ordinary chat still takes no role from a running one. A
   late line that is refused says so in the one line of a refused sent line.
   **A cleared planner's chat knows itself (0.26.0, #644).** At any prompt
-  that is no start line (typed, another session's, a background task's
-  notice, the app's own note), a session that holds no role, has no record
-  of its own and waits for no agent role reads the app's own id of its chat
-  and the session records. Of this project's records with that id in their
+  that is no start line and no slash command (typed, another session's, a
+  background task's notice, the app's own note), a session that holds no
+  role, has no record of its own, waits for no agent role and has been given
+  no start line of any role reads the app's own id of its chat and the
+  session records, up to three times while one is caught mid-write. Of this project's records with that id in their
   `chat` field it takes the one with the newest heartbeat. It goes on only
   when that record is a planner's, names a state branch, is not `ended`, and
   is also the newest record of that role that no claim has ended, so a chat
@@ -477,7 +484,9 @@ planner's own note (below, "A planner's own restart").
   the condition of a sent line: only while no session of the role runs,
   which also stops a nested session that inherits the id. A refused try is
   quiet, with no toast and no line, and the next prompt tries again; after
-  one whole read with no match the session does not look again. A chat that
+  one whole read with no match the session does not look again. A role taken
+  this way uses up the first prompt, so a later start line claims only while
+  the role is free (#627). A chat that
   took its role back this way is told once, beside its role line and not
   again after a compact, a fixed text of the mod with nothing from a file in
   it: that it is the planner's chat by the app's id and was cleared, to load
@@ -605,7 +614,7 @@ planner's own note (below, "A planner's own restart").
   from a closed chat (the app reports a clear with a reason that leaves the
   record `closed`), and a cleared chat runs no mod before its first message,
   so another open chat sends the start line. Since 0.26.0 any first message
-  gives a cleared planner's chat its role by the app's id (above), and the
+  that is no slash command gives a cleared planner's chat its role by the app's id (above), and the
   line is a nudge for a chat to which nothing comes. The mod does not guess:
   a planner's role line tells it to write `restarts/<session id>.md`, with the
   app's own id of its chat (`local_` and a UUID, the id a clear keeps; it is
@@ -667,7 +676,9 @@ planner's own note (below, "A planner's own restart").
   the record's `chat` field holds since 0.25.2, and takes back the planner's
   role it held while no session of the role runs. The rules and the text it
   is told are under "Where a start line is read" above. Nothing is to be
-  pasted after a clear. A manager's chat is not covered.
+  pasted after a clear. A slash command is no such message: it gives no
+  role. A start line of any role in the chat turns it off for that session.
+  A manager's chat is not covered.
 - **A pasted start line counts.** A start line inside the app's
   `<pasted_content>` tag, as the first text, gives its own role.
 - **The pane's line comes after 20 seconds, no longer 60,** and still only
