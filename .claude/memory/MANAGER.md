@@ -8,27 +8,23 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 17:27 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 18:03 UTC, by session 19a1fda1-bdd3-48b9-9410-153a9b3dcb44 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 17:14 UTC by the planner's reset. **Working,** not prepared.
 Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the planner; after any
 other clear he types it again.
 
-`origin/main` and both checkouts are at `b514f9c` (PR #654); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees, the planner's `t646-start-packets`, the docs lane's `tls-d655-apply-commit` and `tls-g648-heavy-place`.
+`origin/main` and both checkouts are at `d84bc29` (PR #658, after the docs lane's PR #660); `main`'s tests there were still running at 18:02 UTC. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout, four state worktrees, the planner's `t661-apply-texts`, the docs lane's `tls-d655-apply-commit` and `tls-g648-heavy-place`.
 
 ### Next
 
 Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#191).
 
-1. **PR #658,** the planner's rule text (#646, #657, #659), head `419cbf4`. Its document review found two blocking points, F1 and F2
-   (pull/658 issuecomment-8228758199). It waits for the planner's answer (`waits:planner`). Then: a fresh reviewer re-checks F1 and F2 alone,
-   the re-proof at the new head, and Ben's merge word by button. All checks passed at `419cbf4`. It changes `session-rules` and `session-dispatch`,
-   so the pull notice goes out before the pull; after it, the closeout of `t646-start-packets`.
-   **#648** (high, In Progress): its builder runs, see In flight. Ben's use after part C: this manager reads one working day's waits.
+1. **#648** (high, In Progress): its builder runs, see In flight. Ben's use after part C: this manager reads one working day's waits.
    **Names (#657):** a ticket's first builder is `tls-g<ticket>-<subject>` in this lane.
 2. **#651** (high, in Backlog): not to be dispatched before the planner has moved it to Ready and Ben's go stands on it. It holds what the review
    of PR #654 left (#656, closed into it).
-3. **Closed today:** #652 (PR #653). **Merged, pulled and closed out today, tickets open for Ben's use:** #550 (PR #650, `297851c`) and #644
+3. **Closed today:** #652 (PR #653). PR #658 (`d84bc29`) is merged, pulled and closed out. **Merged, pulled and closed out today, tickets open for Ben's use:** #550 (PR #650, `297851c`) and #644
    (PR #654, `b514f9c`). For #550 **this manager reads the first two heavy starts of different projects that wait at the same time and posts
    their order there.** For #644 the cleared planner says on the ticket whether two clears in a row needed no pasted line.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
@@ -48,16 +44,16 @@ the rest (issues/401 issuecomment-8122889755).
 ### Waiting
 
 - On Ben, in the queue: nothing; the file is empty.
-- On the planner: its answer to F1 and F2 on PR #658. It sleeps, so Ben starts it.
+- On the planner: nothing. The last steps of #646, #657 and #659 are its own.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 
 ### In flight
 
 - **`tls-g648-heavy-place`** (#648, high, session 050953c2, started 17:25 UTC from `b514f9c`; dispatch line: issues/648
-  issuecomment-8228947557). It writes its text after PR #658 is in `main`, and its PR says `Part of #648`.
+  issuecomment-8228947557). It takes `main` in before its text (PR #658 is there since 18:00 UTC), and its PR says `Part of #648`.
 
-The last sweep was after PR #654, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep was after PR #658, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
