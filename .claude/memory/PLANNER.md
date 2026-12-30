@@ -10,75 +10,59 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 14:13 UTC.
+Last state-back: 2026-12-30, 14:35 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 14:13 UTC, by session 8aa0de20-fbd1-49a3-9c8f-1b63ef8abbfb (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:44 UTC by the pane.
+2026-12-30, 14:35 UTC, by session 5d9cb49e-8903-4c96-abe0-c09cab468195 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:13 UTC by Ben.
 **Prepared, at about 310K tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused, so Ben types both lines.
-Both managers are at work, not prepared. `origin/main` and both checkouts stand at `0e89f2a` (PR #641), green by the general manager's report. Nothing of this chat runs, and no question to Ben is open here.
-Not checked since the last full save: the older items under Next one by one, and Reference.
-Size of this block: 120 lines / 15520 bytes (budget 300 / 18,000).
+The general manager is at work. The docs manager is prepared at 312K and has no work until item 3 gives it some; then it is reset.
+`origin/main` stands at `0e89f2a` (PR #641). Nothing of this chat runs, and no question to Ben is open here.
+Not checked since the last full save: items 9 to 14, and Reference.
+Size of this block: 71 lines / 8834 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
-**First, since Ben is waiting for it: the rule text** ("start on the shared session rules text", typed here 2026-12-30). It is drafted on the branch `docs/saved-chats-sleep`, worktree `planner-rules-642`, commit `a550675`; what it says and what is left stands at issues/630 issuecomment-8223551311: trim `SKILL.md` by 370 bytes, `lanes.md` by 60, `reset.md` by 20; the version one above `main`'s; a note on idle compaction in ADR-0022; the plugin's README read for the same rules; tests, `/security-review`, the pull request, a document review by the general manager. **Ben sees the wording before the merge** (#642). The rule on crossed merges in `lanes.md` is this planner's own choice: say so to him.
+1. **The heavy work is Ben's priority of today** (typed here 2026-12-30). **#550,** the waiting line, has his go (issuecomment-8224011217), is tier high and in Ready; the general manager was told at 14:28 UTC to start it beside #632. Look first that its builder runs. Ben wants it live today; his merge word is asked in the general manager's chat. #551 is closed.
+   - **Then the next ticket:** a builder holds a heavy place only while its tests run. Ben chose it as the piece after the line and **sees the plan before it is built.** The figures: issues/551 issuecomment-8224011848 and the body of #550 (13.9 hours at work, about 2.2 hours of test runs found). A first idea, not checked: each project's own test start takes the place (Playwright's global setup, a pytest fixture), so that no builder needs a new command. It touches all three projects: their planners read the plan.
+2. **The rule text** (#630, #642, #628, #427, #401, #619) is written: branch `docs/saved-chats-sleep`, worktree `planner-rules-642`, commit `267d429`, version 0.9.55. The files stand within their budgets, `SKILL.md` at exactly 29,000. The hook's text after a compact is changed too. Run: `test_context_alarm.py` without its timing tests, and the tests of the skills and ADRs, all passed. **Left:**
+   - F4 of PR #645: `SKILL.md`, "A clear also comes", the line on 45 minutes idle: not for a saved chat that has grown by less than 20,000 tokens. Trim as much as it adds.
+   - the timing tests by themselves; `tools/build_catalog.py`, then `git diff CATALOG.md`; `/security-review`; the pull request; one document review by the general manager. #550 raises the same version line: whoever merges second goes above it.
+   - **Ben sees the wording before the merge** (#642). Say to him that the rule on crossed merges in `lanes.md` is this planner's own choice.
+3. **`waits:planner` on #401:** the docs manager read all 27 open tickets, and 18 have an outdated line (issues/401 issuecomment-8223745372). #550 and #551 are done since. Answer there line by line; the docs manager may carry the accepted ones out after its reset. Five cards go back from In Progress. **One question for Ben by button:** whether the live proof of #627 moves to #644, so that #627 closes.
+4. **#646,** the start packets, from the personal assistant's review. Its reply was sent. In the next reset line of each manager: trim Decided as point 2 there says.
+5. **The self-resets: "Chat knows itself"** (issues/619 issuecomment-8223059492).
+   - **#643** (low, no word of Ben's needed): its card goes to Ready when #632 is merged.
+   - **The live check, this planner's,** after its pull: the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
+   - **#644** (high): Ben's go is asked by the general manager after the check. Before its pull: this planner's pull request in dotclaude for the paragraph in his root `CLAUDE.md` ("A first message that is only the app's note ...").
+   - The planners' own clear stays paused in all three projects until #644 is live and two clears went well.
+6. **#632,** PR #645: the ruling on its review stands at pull/645 issuecomment-8223815197; the builder has pushed its repair (`6eef497`). It stays open for one evening of Ben's use.
+7. **Who is awake, a small ticket,** designed with **#637** in one talk with Ben. New for it: the app closes idle chats when memory is short, 223 times in five days (issues/637 issuecomment-8224025869). Until then this planner compares the open pull requests with each manager's In flight between two items.
+8. **#630, idle compaction is off** (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary.
+9. **#603:** Football has answered (issuecomment-8223061648); Dugout Standard's answer is due there. Then the planner's own pull request in Ben's private configuration repository, with the settings files as in use, `dispatch-projects.json` too.
+10. **#625** closes when a later change of any followed skill has reached his account.
+11. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
+12. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). Not checked: whether the advisories hold every finding of the four reports; the local memory notes stay until then. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
+13. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
+14. **Later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset; the account setting of issues/371 issuecomment-7259107035; the next ticket on `isHeard()` or `adopted()` corrects a sentence (issues/407 issuecomment-8186987953).
 
-**Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
-
-0. **The self-resets: Ben chose "Chat knows itself"** (issues/619 issuecomment-8223059492). In this order:
-   - **#643** (low, no word of Ben's needed): each record holds the app's own id of its chat. Its card goes to Ready when #632 is merged.
-   - **The live check, this planner's,** after its pull: the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's own `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
-   - **#644** (high): the chat takes its role back at any first message; Ben's go is asked by the general manager after the check. Before its pull: this planner's pull request in dotclaude for the paragraph in his root `CLAUDE.md` ("A first message that is only the app's note ...").
-   - The planners' own clear stays paused until #644 is live and two clears went well.
-   - **The planner's start line** (issues/427 issuecomment-8222064735) is live here since PR #639. Left:
-   - The two other planners were told on 2026-12-30: their own start line, the terminal guard (item 2), and the question of item 10.
-   - With item 5, since they raise the plugin's version: the template `central-planner.md`, `day.md` ("Good morning": the start line resets first and then tells Ben what waits; the steps there say it the other way round), and `save.md`, "The start line is a committed constant" (it says about 50 words).
-1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. When it goes back on stands in item 0. PR #634 (#627) is merged and pulled (`dd01d22`, mod 0.25.0). **Left on #627: the live use,** which #644 now decides. The pane's version line shows which mod a chat has loaded; `/reload-plugins` loads the new one.
-   - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. #631 waits for the two live restarts (its comment of 2026-12-30), then it is read again and Ben is asked for the go. **#633** is merged (PR #635, `6148d90`). **#638** is merged (PR #641, `0e89f2a`). **#632 goes before #631 since 2026-12-30** (its comment of that day): it is in Ready and waits for Ben's go in the general manager's chat.
-2. **What was owed after #614** is done: the two planners are told, and benjamininja/dotclaude#35 is live (issues/405 issuecomment-8222702326).
-3. **#630, idle compaction is off:** Ben's line is in (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
-4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged. **#637** (a builder's line is lost when its manager's process is closed) is designed in the same talk with Ben. Until then this planner compares the open pull requests with each manager's In flight between two items.
-5. **One text change:** it is the first item above. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167). #401's and #628's points are in it.
-6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
-7. **#625:** #636 is merged (PR #640, `ba66ecd`) and closed. #625 closes when a later change of any followed skill has reached his account.
-   - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149).
-8. **What stays open in the git hook** after #614: the draft advisory GHSA-gp45-c8rq-2888, section T.
-9. **Heavy builders** (Ben asked on 2026-12-30 how it stands, and was told: two places are live since 2026-12-29, the waiting line #550 is `held`). Next: count in the managers' transcripts the heavy starts refused since 2026-12-29, 13:26 UTC, and whether two ran side by side; #551 has one measure (issues/551 issuecomment-8189108140) and its body is out of date. Then Ben is asked by button: close #551 and drop #550, or build the line.
-10. **#603:** the hold is lifted. Football has answered: `settings.local.json` alone (issuecomment-8223061648); Dugout Standard's answer is due there. Then the planner's own pull request in Ben's private configuration repository, with the settings files as in use, `dispatch-projects.json` too.
-
-**Ben's order of 2026-12-27 (issues/401 issuecomment-8122889755): the milestone "No session can do harm" first, then "Sessions start, clear and end smoothly", then the rest.**
-
-11. **The security review** (#482 issuecomment-8126093602, Ben: "All of it"). The line on #482 is posted. The local memory notes on the review stay until item 13: whether the advisories hold every finding of the four reports was not checked.
-12. **#191, step 5: the switch is made and checked** (issues/191 issuecomment-8221416596). Left: the live check on #627's builder, by the general manager: the App is the author of its pull request, and a change of a variable is refused with 403. The way back: this morning's three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off. Step E stays out. **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back.
-13. **The first draft advisory is published** only after #191 and #193: then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420).
-14. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04; each ticket says so.
-
-**Later, each with its trigger**
-
-- **The git hook's file, one writer at a time:** free. **The mod's file** (`plugins/owner-queue/`, the general lane's now): free. Its next ticket on `isHeard()` or `adopted()` also corrects a sentence (issues/407 issuecomment-8186987953).
-- **Section J of the second draft advisory** is open.
-- **Actions to write later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset, after #191; the account
-  setting of issues/371 issuecomment-7259107035.
+**Ben's order of milestones** (issues/401 issuecomment-8122889755): "No session can do harm", then "Sessions start, clear and end smoothly", then the rest. Today the heavy work goes before all of it.
 
 ### Waiting
 
-- **On Ben:** nothing in the queue; the five skills of #625 are in his account (issues/625 issuecomment-8222940257). Coming, in the general manager's chat: his merge word for #632, later his go for #644.
-- **On the general manager:** #632, PR #645 (opened 14:05 UTC), then #643. Item 12's live check is done by its report (issues/191 issuecomment-8221776557); not read here yet.
-- **On the docs manager:** on Ben's ask of 2026-12-30, the check of board 4 and of every open ticket's text. Marks are clean by its report; the texts come as one comment on #401 with `waits:planner`. Later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
+- **On Ben:** nothing in the queue. Coming, in the general manager's chat: his merge word for #632 (PR #645) and for #550, later his go for #644. Here: the wording of item 2, the question of item 3, the plan of item 1.
+- **On the general manager:** #632, #550, then #643.
 - **On the Dugout Standard planner:** its answer on #603.
 
 ### Peers
 
 A send to a session's app id reaches it and starts it when it is not running;
-a send by name does not (issues/356 issuecomment-8004565828). The app ids hold
-across a clear; the other managers are in the app's session list.
+a send by name does not (issues/356 issuecomment-8004565828). The ids hold across a clear.
 
 - tools-builder-manager: `local_16fb63ef-dbeb-445a-8e53-894900befbd4`
 - tools-docs-manager: `local_44738773-607b-4ac2-8ec2-96d91af60650`
-- tools-owner-queue-manager: archived on 2026-12-29, the lane is closed (#407)
 - dff-planner: `local_2b9a633e-4b20-432e-9ad2-7c13190f1f54`
 - dugout-standard-planner: `local_c7832ab2-0100-4f84-8ce1-b1984368d05a`
 - dugout-standard-app-manager: `local_eb4ff6b3-19b3-4dda-98c5-f2310cb8c6e8`
@@ -86,51 +70,18 @@ across a clear; the other managers are in the app's session list.
 
 ### Reads and checks due
 
-- **2027-01-06:** Ben's button on the builders' login (item 12).
-- **2026-12-30:** the assistant's first weekly report goes on #396. A baseline that is up
-  two weeks running goes to Ben by button.
-- **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first
-  count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405
-  issuecomment-8036603942); the trial of #300 with Ben's button (its dispatches that went wrong are listed
-  in the managers' state files); the wave-manager trial (#323); one button on the
-  model, then #403 is lifted; and #456, late and lost messages before and after
-  `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314). Leave the exam's sessions out of it: their
-  transcripts stand under the names `exam-old` and `exam-new`.
-- **2027-06-20:** Ben renews the interaction limit of his account; it ends six months after he set it.
+- **2026-12-30:** the assistant's first weekly report goes on #396. A baseline that is up two weeks running goes to Ben by button.
+- **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405 issuecomment-8036603942); the trial of #300 with Ben's button (its dispatches that went wrong are listed in the managers' state files); the wave-manager trial (#323); one button on the model, then #403 is lifted; and #456, late and lost messages before and after `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314) and the refusals counted on #637. Leave the exam's sessions out: `exam-old` and `exam-new`.
+- **2027-01-06:** Ben's button on the builders' login (item 11).
 - **End of January:** ADR-0022's count for planners alone.
+- **2027-06-20:** Ben renews the interaction limit of his account; it ends six months after he set it.
 
 ### Decided since the last merged state PR
 
-State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29, and the planner's own rulings of that day, stand on their tickets and in this file's history.
+Only what is in force and stands in no item above; the rest is on its tickets and in this file's history (#646).
 
-- 2026-12-30, Ben by button here: "Chat knows itself", in place of the retries of #631 (issues/619 issuecomment-8223059492).
-- 2026-12-30, Ben by button here: "Yes, try it", the first live restart of a planner on mod 0.25.0 (#619).
-- 2026-12-30, Ben by button here: "Open it", then "Merge it", for his settings file and the compact text (benjamininja/dotclaude#35, merged as `035a8c5`).
-- 2026-12-30, the planner: #638 is cut to its one real case and a temporary file, low (its body); #637 waits for #627 (issues/637 issuecomment-8222276834).
-- 2026-12-30, Ben here: "go straight on" for the planners' start line, one line for role, overview and work (issues/427 issuecomment-8222064735).
-- 2026-12-30, Ben in the docs manager's chat: yes to the three skills, filed as #636; two old copies cleaned up (issues/625 issuecomment-8221869153).
-- 2026-12-30, Ben by button here: "Pause it" for the planners' own clear, in all three projects (issues/619 issuecomment-8221629721).
-- 2026-12-30, Ben by button here: "Switch first", the builders' login before the day's first builder; done the same morning (issues/191 issuecomment-8221416596).
-- 2026-12-30, the planner: #627 is cut in three, and a late start line gives the role while it is free, in place of a rule by the origin's kind (issues/627 issuecomment-8221031653).
-- 2026-12-30, Ben, typed here at about 12:25 UTC: the loss of a role by a planner that clears itself has to be accommodated (#627, its body).
-- 2026-12-30, Ben by button here, after a stress test he asked for: idle compaction off, "Let them sleep", "Build it", and the list of who is awake after the repair (issues/630 issuecomment-8220713481); the plan approved as a whole.
-- 2026-12-29, Ben, typed here at about 20:01 UTC: a restart that wakes a saved session is a defect of the self-reset process, and who is available is a research topic for 2026-12-30 (#630).
-- 2026-12-29, Ben, typed here: the saved file is kept in step with the facts while a session still answers at a relaxed end; it holds for every session after its end-of-day save (issuecomment-8192702167), and how is researched on 2026-12-30 (issues/427 issuecomment-8192611621).
-- 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #629 at `37ff955` and PR #623 at `e6db99a`.
-- 2026-12-29, Ben by button here: both ends of the day go into the rules "tonight"; at an abrupt end an approved pull request waits; the morning after, recovery comes first (issues/427 issuecomment-8190088301).
-- 2026-12-29, Ben by button here: "Move it" for the Discord bot skill (issues/620, the planner's comment of 2026-12-29).
-- 2026-12-29, Ben in the docs manager's chat: the ponytail note is brought up to date and caveman leaves the repository's text (issues/613 issuecomment-8188937587).
-- 2026-12-29, Ben by button in the docs manager's chat: builders of all three projects may use `/microsoft-docs` (issues/611 issuecomment-8188213560).
-- 2026-12-29, Ben by button here: "Yes, use the button" (#619 issuecomment-8188399206), in place of his "Yes, send it" of the same day.
-- 2026-12-29, Ben by button in the docs manager's chat: his account follows "Ben's own catalog" (issues/613 issuecomment-8188397423).
-- 2026-12-29, Ben by button in the general manager's chat: the word for PR #616, merged as `4b6dcb8`.
-- 2026-12-29, Ben by button here: "One small ticket" for the guard hook; #200 and #213 become known limits (issues/200 issuecomment-8187256596).
-- 2026-12-29, Ben by button here: "Merge it" for dotclaude pull request 33 (merged as `3adaf8e`), and "Archive it" for the owner-queue manager's chat (done).
-- 2026-12-29, Ben by button in the docs manager's chat: "Clean up and extend check" (issues/613 issuecomment-8187627929), and "All three, setup first" (issues/401 issuecomment-8186806418).
-- 2026-12-29, Ben by button in the general manager's chat: PR #608 merges as it stood, and its five gaps go in the next text change (#615).
-- 2026-12-29, the live try of the planner's restart by the pane passed (issues/426 issuecomment-8186487742); Ben had said "Try it" by button here.
-- 2026-12-29, Ben by button in the general manager's chat: "Merge both", PR #529 at `be4bd05` and PR #604 at `9228eae` (pull/529 issuecomment-8186370655).
-- 2026-12-29, Ben by button here: "Fix it today" for #515, ahead of the count, and "Merge it" for dotclaude pull request 32 at `8bb3d5f` (merged as `65b2b53`).
+- 2026-12-29, Ben: a role session that has saved and gets a message that changes a fact in its file corrects and pushes it in that turn (issues/427 issuecomment-8192702167). It holds until item 2 is live.
+- 2026-12-30, Ben: the planners go straight on after the overview (issues/427 issuecomment-8222064735).
 
 ## Reference
 
