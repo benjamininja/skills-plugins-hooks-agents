@@ -18,7 +18,7 @@ Last state-back: 2026-12-30, 18:04 UTC.
 
 2026-12-30, 18:04 UTC, by session da06083f-7e71-455d-a1dc-4667a44b30fa (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 17:27 UTC by Ben.
 **Prepared, at about 325,000 tokens, while the day ends.** Compacts since the last clear: 0. No restart is announced: the planners' own clear is paused (#619), so Ben types the lines.
-**The day has been ending since 2026-12-30, 18:05 UTC: a relaxed end,** Ben's word in this chat, for all three projects. The next session of this chat goes on with that end ("Tonight", below), unless it starts on another day: then it is the morning (`references/day.md`, "Good morning").
+**The day has been ending since about 18:04 UTC on 2026-12-30: a relaxed end,** Ben's word in this chat, for all three projects. The next session of this chat goes on with that end ("Tonight", below), unless it starts on another day: then it is the morning (`references/day.md`, "Good morning").
 Both managers have the message. `origin/main`, the main checkout and the live clone are at `d84bc29` (PR #658), its tests still running at 18:03 UTC. Nothing of this chat runs.
 No accuracy pass yet. Not checked since the save of 17:00 UTC: items 7, 8, 10, 11, 14 and 15, and Reference.
 Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 18,000).
@@ -45,7 +45,7 @@ Size of this block: 76 lines / 10398 bytes (target about 10,000, #646; ceiling 1
    - **#646** and **#657** stay open: each role's Current block at its next save (target 10,000 bytes), and the first new builder of each project in the app's list (Ben sees it).
 5. **#661** (low, docs lane), what the review of PR #660 left: its builder `tls-d661-up-to-date` runs. **PR #662** is this planner's text for it (the weekly issue's steps, `CLAUDE.md`, the agent file, one README line). It waits for its document review (running), dff-planner's read of the workflow change, the builder's PR for #661 in `main`, and Ben's word in the docs manager's chat; all before 2027-01-04.
 6. **How-to notes for all managers,** from dff-app-manager (Python-PowerBI-DynastyFantasyFootball#884 issuecomment-8224348191, places in issuecomment-8225275900): notes 4 in part, 11, 12 and 13 go into `session-dispatch`'s `references/manager.md` with the next text PR. Notes 1 and 5 are out of date since #550 and #652: check, then say so there.
-7. **#632**5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
+7. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 8. **Idle compaction is off,** and the check is met once (issues/405 issuecomment-8227313241): 1 chat after the line, none summarised; 2 of 7 before it. The same count goes with those of 2027-01-04.
 9. **#401:** the measure is left, with the count of 2027-01-04.
 10. **The milestone "The machine carries the sessions"** has nothing open (0 of 9). Its "Done when" asks for a normal day in which the machine slows no session, and the app still closes chats for memory. Read that with the count of 2027-01-04, then ask Ben for the close or file what is missing. **#625** closes when a later change of any followed skill has reached his account.
