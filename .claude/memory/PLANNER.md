@@ -21,7 +21,7 @@ Last state-back: 2026-12-30, 12:30 UTC.
 Both managers were reset at 11:51 UTC and are at work: the general one at `da7552e`, the docs one at `7053cab`. No builder runs and no pull request is open here. `origin/main` stands at `fe16182`, green.
 The restart list has failed once more this morning (Dynasty, 12:01 UTC), so this restart may lose its line too: the pane's red card, or Ben, brings it.
 Not checked in this save: the older items under Next one by one, and Reference.
-Size of this block: 111 lines / 13831 bytes (budget 300 / 18,000).
+Size of this block: 112 lines / 14536 bytes (budget 300 / 18,000).
 
 ### Next
 
@@ -31,6 +31,7 @@ Size of this block: 111 lines / 13831 bytes (budget 300 / 18,000).
 2. **The two steps owed after #614** (Ben's line is in and works, issues/614 issuecomment-8220530836): the settings file goes into his configuration repository by a pull request, after the line of item 3 is in too, so that it is one; one line to the two other planners, on a ticket or when they are awake; the local memory note `count-scripts-for-295` goes.
 3. **The Action on `idleCompaction`** is in the queue. After Ben's Done: a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged.
+   - **Two asks of the Dynasty planner, 2026-12-30, both open:** (a) does any fix still stand between dynasty's first draft advisory and its publishing, now that #295, #213 and #200 are closed? Yes or no on benjamininja/Python-PowerBI-DynastyFantasyFootball#564 (its issuecomment-7239843007), with no detail of the gap; read section T of the draft advisory (item 8) before the answer. (b) Ben's global `CLAUDE.md`, "Token-gating loop", and `memory/token-gating-loop.md` still plan a compact, against #405 (dynasty's pull/1156 issuecomment-8220118104, F4): a pull request in his configuration repository, together with item 2.
 5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
    - The other half of #628, the size alarm that misses a start line behind the app's notes: split it off, tier it, general lane; #628 itself still needs its lane, milestone and tier.
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
@@ -59,7 +60,7 @@ Size of this block: 111 lines / 13831 bytes (budget 300 / 18,000).
 - **On Ben:** the Action on ponytail (#625) is ticked, and the docs manager records its result; the Action on `idleCompaction` (#630, "Stop the app from summarizing chats that wait", `Session:` c4f9df31-bd82-4fa3-a226-92a54881abc0), is in the queue. Later: the Action of item 12. By hand, told in this chat: the Dynasty planner's start line and its `/owner role` line.
 - **On the general manager:** nothing is owed; it waits for #627's card. Builders can read the logs that #627 needs.
 - **On the docs manager:** nothing. It has room for a ticket; it offers a line on `docs/setup/machine-layout.md` (P11 and `--only`).
-- **On the two other planners:** nothing is due.
+- **On the two other planners:** nothing is due from them. The Dynasty planner waits for the answer on its #564 (under item 4).
 
 ### Peers
 
