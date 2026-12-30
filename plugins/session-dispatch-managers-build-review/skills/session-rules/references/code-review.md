@@ -26,10 +26,11 @@ starts no agent. Why it is built this way: tools ADR-0015.
 
 ## The size of rule text
 
-Budgets, in lines and bytes of the committed file (tools #390, #404): a
+Budgets, in lines and bytes of the committed file (tools #390, #646): a
 project rules file 320 / 20,000; a role file 250 / 14,000; the `SKILL.md`
-of `session-rules` 550 / 29,000, and each file under its `references/` 200
-/ 10,000. A PR that takes one past its budget trims as much as it adds.
+of `session-rules` 550 / 29,000, that of `session-dispatch` 200 / 10,000,
+and each file under the `references/` of the two 200 / 10,000. A PR that
+takes one past its budget trims as much as it adds.
 Whoever opens the PR counts, and the manager recounts at re-proof.
 
 ## Effort
