@@ -32,13 +32,14 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 14:12 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
-**At work, not prepared.** Compacts since the last clear: 0.
+2026-12-30, 14:27 UTC, by session 60b930e1-bfbb-4810-b5da-74395d0bde85, the lane's twenty-fifth start, by the planner's reset.
+**Prepared, at about 312K tokens.** Compacts since the last clear: 0.
 **`session-dispatch`:** Ben typed it in this chat on 2026-12-29; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` and both checkouts stand at `6600864` (PR #639), and `main`'s test run on it is green.
-The plan's weekly usage stood at 31% on 2026-12-30, 13:28 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
+`origin/main` stood at `0e89f2a` (PR #641) at 14:13 UTC; the general manager had pulled both checkouts. PR #645 (#632) is open, the general lane's.
+The plan's weekly usage stood at 34% on 2026-12-30, 14:25 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 No subagent, background run or builder of this lane is left.
+This block: 171 lines, 13658 bytes.
 
 ### Next
 
@@ -53,11 +54,12 @@ No subagent, background run or builder of this lane is left.
      --limit 400` to a file from Git Bash (PowerShell adds a byte-order mark that the check can't read),
      then `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run
      2026-12-30, 14:09 UTC: no mark, 27 open tickets.
-   - **At work, on Ben's ask of 2026-12-30** (the planner's message of that day): a full read of the 27 open tickets, the texts by one read-only
-     subagent started at 14:11 UTC. What is outdated, with the change proposed, goes in one comment on #401, one line per ticket, with
-     `waits:planner` there. This manager closes nothing and rewrites no body. Then a few lines to Ben here, and one line to the planner.
+   - **The full read of 2026-12-30 is done,** on Ben's ask: 27 open tickets, 18 with an outdated line, each with a proposed change
+     (issues/401 issuecomment-8223745372, `waits:planner` is on #401). Moved to In Progress: #628, #642 and #401; #637's link to #627 is off.
+     Next: read the planner's answer there. It may ask this manager to carry changes out; without that ask no body is rewritten and nothing closed.
+     #625 is this lane's: a top line and a shorter title are proposed for it too.
    - **The next full read:** when Ben asks. Method: the marks by script, then read-only subagents over the
-     texts, by milestone; it cost about 590,000 tokens for three.
+     texts, by milestone. It cost about 590,000 tokens for three milestones, and 246,423 for the 27 tickets of 2026-12-30.
 
 ### Waiting
 
@@ -67,7 +69,7 @@ No subagent, background run or builder of this lane is left.
   and `--only P11` runs one pair (PR #624); the page names neither.
 - On Ben: nothing.
 - On the general manager: the done entry 'Add the five new skills to your Claude account and try them' leaves the queue.
-- On the planner: whether #603 stays held, since the switch it waited for is made (issues/603 issuecomment-8222374539).
+- On the planner: the answer to the comment on #401 (Next, 3). Its question about #603 is answered: the hold is off (issues/603 issuecomment-8222557596).
 
 ### In flight
 
