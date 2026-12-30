@@ -8,15 +8,15 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 15:44 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 15:54 UTC, by session 69a7287f-fc00-4894-8b15-6abe0d30ebb6 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 15:12 UTC by the planner's reset. **At work, not prepared.**
 Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset
 by the planner; after any other clear he types it again.
 
-**Three builders run** (In flight). No reviewer, no test run and no background command of this manager.
+**Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
 
-`origin/main` and both checkouts are at `73ce9ba` (PR #647); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees and the builders of #550, #644 and #652.
+`origin/main` and both checkouts are at `7b45728` (PR #653); `main`'s run on it was not finished at this save: read it before the next merge. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout, four state worktrees and the builders of #550 and #644.
 Size of this block: 99 lines / 6,843 bytes (ceiling 300 / 18,000; target of #646: 10,000).
 
 ### Next
@@ -31,7 +31,6 @@ Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#19
 2. **#644** (high) is dispatched on Ben's go (issues/644 issuecomment-8226011491). At its PR: two review passes at `high`, `tools/reproof.py` from the
    live clone (the plugin test on the merged tree), CI, the hygiene hook, Ben's word. Before its pull, read that the root `CLAUDE.md` line it
    needs is live.
-   **#652** (low, under the trial of #300) is dispatched; a PR of `tools/` and `tests/` alone merges on Green.
 3. **PR #647** (`73ce9ba`, session-rules 0.9.55) is merged, pulled and closed out; it closed #642 and #628. This session runs on it.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
    `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
@@ -58,13 +57,12 @@ the rest (issues/401 issuecomment-8122889755).
 - `t550-heavy-line`, session 0c337af2-17ff-4e94-b767-e63fe485a288 (the second; the first, a1ce4b66, saved at 300K and is stopped), worktree and
   branch `worktree-t550-heavy-line`, high, not heavy. PR #650, plugin 0.10.0. At closeout `claude rm` both ids.
 - `t644-chat-knows-itself`, session 5ed88b7a-a67d-48a5-a757-6383b44a7357, branch `worktree-t644-chat-knows-itself`, high, no venv.
-- `t652-board-second-read`, session 297f93b6-2b20-450e-9d3e-4267f404ecd3, branch `worktree-t652-board-second-read`, low, light environment.
 
-The last sweep was after PR #647, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep was after PR #653, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
-#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620, #638 and #643, all merged; #652, at work.
+#471, #488, #495, #498, #496, #517, #447, #518, #477, #53, #54, #540, #358, #557, #233, #573, #605, #620, #638, #643 and #652, all merged.
 **Six count as gone wrong,** each for a blocking finding upheld: #436
 (issues/436 issuecomment-8044048832), #463 (pull/465 issuecomment-8069214486),
 #471 (pull/478 issuecomment-8093194864), #488 (pull/489 issuecomment-8095148336),
@@ -201,7 +199,7 @@ branch's history (`41c4ef7`). In force and written nowhere else: nothing; two ol
 - The git-guardrails hook reads a search pattern too: a grep for the push command, run from `main`, is refused.
   Use the Grep tool.
 - Auto mode may refuse a merge call that the rules let through on Green alone (PR #523, four times). It went through on
-  Ben's own permission for that command. After his word by button for named PRs the calls passed.
+  Ben's own permission for that command, as did PR #653's on 2026-12-30: end the turn on the refused call, and the app asks him. After his word by button for named PRs the calls passed.
 - Another lane can merge within seconds: read `main` in the same call as the merge (pull/505 issuecomment-8097440277; missed again at
   PR #639, nine seconds after #640). A
   pull that fails with "no such ref was fetched" met another session's fetch: check that nothing moved, then run it again.
