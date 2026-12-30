@@ -10,35 +10,34 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 15:31 UTC.
+Last state-back: 2026-12-30, 16:12 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 15:31 UTC, by session 473a14f8-7144-48a6-9441-eed9a6835571 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:14 UTC by Ben.
+2026-12-30, 16:12 UTC, by session 473a14f8-7144-48a6-9441-eed9a6835571 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:14 UTC by Ben.
 **At work, not prepared.** Compacts since the last clear: 0. The planners' own clear is paused (#619), so Ben types both lines.
-No reset was due at the start: the general manager was reset at 15:12 UTC, the docs manager has no work.
-`origin/main` and both checkouts stand at `73ce9ba` (PR #647), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
+The general manager was reset at 15:12 UTC. **The docs manager's day has ended** on Ben's word of 16:07 UTC, relaxed: it makes its prep with the accuracy pass and stays closed until the morning.
+`origin/main` and both checkouts stand at `7b45728` (PR #653, by the general manager's state file), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
 Not checked since the last full save: items 8 to 11, and Reference.
-Size of this block: 65 lines / 7384 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 65 lines / 7743 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
-1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 is open since 15:25 UTC at `b95a5f6`, its Windows checks still ran at 15:29. Two review passes, then Ben's merge word in the general manager's chat.
+1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 is back with its builder for N1 (pull/650 issuecomment-8226706575). Then a fresh reviewer, then Ben's merge word in the general manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
 2. **The self-resets: "Chat knows itself"** (#619, its body). #643 is checked live and closed (issues/643 issuecomment-8225270842), and #631 is closed, replaced by #644.
-   - **#644** (high) is free: its body holds F1 to F3 of PR #649's review, and the paragraph in Ben's root `CLAUDE.md` is live (dotclaude#39). The general manager asks Ben for the go; on it, the card goes to Ready.
+   - **#644** (high) is free: its body holds F1 to F3 of PR #649's review, and the paragraph in Ben's root `CLAUDE.md` is live (dotclaude#39). Ben's go is in (issuecomment-8226011491). PR #654 is open; two reviews, then his merge word.
    - **At the pull of #644:** look that each open planner's record has its `chat` field; without it the first clear can't work. Then two clears in a row of any planner, one of them typed by hand, are the proof, of #627 too.
    - The planners' own clear stays paused in all three projects until those two went well.
 3. **#651** (high), the pane wakes a closed manager whose builder was not heard, and the Sessions cards say "saved": Ben's two choices of 2026-12-30 (issues/637 issuecomment-8225668190; #637 is closed). Blocked by #644. When that is merged: read the body against what #644 built, move the card to Ready and have the general manager ask for the go. After its live proof: the rule text. **Until then this planner compares the open pull requests with each manager's In flight between two items.**
-4. **#646,** the start packets. One text PR of this planner after #550 is merged, with Ben's word: points 1 to 3, and from dynasty's notes the lines named in issuecomment-8225708173 (one comment read without `gh api`, with the filter on the owner's login; edits by the Edit tool; no `cd` into a worktree). The figures for point 4 are in issuecomment-8225741405: the state files weigh more than the rule files. The line on the Current block goes to the docs manager at its next reset.
-   - **#652** (low, Upkeep), `board.py` looks a second time: free, and its card is in Ready since 15:32 UTC. The general manager takes it when it has a place.
+4. **#646,** the start packets. One text PR of this planner after #550 is merged, with Ben's word: points 1 to 3, and from dynasty's notes the lines named in issuecomment-8225708173 (one comment read without `gh api`, with the filter on the owner's login; edits by the Edit tool; no `cd` into a worktree). The figures for point 4 are in issuecomment-8225741405: the state files weigh more than the rule files. The docs manager got the line on the Current block with its evening save.
 5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 6. **Idle compaction is off** (issues/630 issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary, and post it on #405.
 7. **#401:** only the measure is left, with the count of 2027-01-04.
-8. **#625** closes when a later change of any followed skill has reached his account.
+8. **The milestone "The machine carries the sessions"** has nothing open (0 of 9). Its "Done when" asks for a normal day in which the machine slows no session, and the app still closes chats for memory. Read that with the count of 2027-01-04, then ask Ben for the close or file what is missing. **#625** closes when a later change of any followed skill has reached his account.
 9. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
 10. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). Not checked: whether the advisories hold every finding of the four reports; the local memory notes stay until then. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
 11. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
@@ -48,8 +47,8 @@ Size of this block: 65 lines / 7384 bytes (target about 10,000, #646; ceiling 18
 
 ### Waiting
 
-- **On Ben:** nothing in the queue and nothing here. In the general manager's chat, later: his merge word for PR #650 and his go for #644.
-- **On the general manager:** #550.
+- **On Ben:** nothing in the queue and nothing here. In the general manager's chat, later: his merge words for PR #650 and PR #654.
+- **On the general manager:** #550 and #644. **On the docs manager:** its "prepared" line of today.
 
 ### Peers
 
