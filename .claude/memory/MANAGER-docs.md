@@ -32,28 +32,28 @@ This file stands in for `MANAGER.md` in that read list.
 
 ### Saved
 
-2026-12-30, 16:10 UTC, by session 2214f425-3d3a-4859-8a50-198e9eb0108d, the lane's twenty-sixth start, after a clear by Ben.
-**Prepared for the night, at about 215K tokens.** Compacts since the last clear: 0. Ben ended the day for this lane alone at about
-16:07 UTC, by the planner's report: a relaxed end. No reset follows today.
-**The accuracy pass was made** at this save: every ticket and PR named here by `state_refs.py`, the board, `main` and the milestones live.
-Not checked: whether the milestone under Waiting is really done, which is the planner's to judge.
-**`session-dispatch`:** Ben typed it in this chat on 2026-12-30; that word carries over a reset by the
+2026-12-30, 17:05 UTC, by session c4fe8e34-b21a-4de4-b6bc-4a7b89e67287, the lane's twenty-seventh start, after a clear by Ben. At work,
+not prepared. Compacts since the last clear: 0.
+**`session-dispatch`:** Ben typed it in this chat on 2026-12-30, after the clear; that word carries over a reset by the
 Tools planner, and after any other clear he types it again.
-`origin/main` stands at `7b45728` (PR #653), its tests green. Both checkouts were at `73ce9ba` by the general manager's line; the main
-checkout is at `7b45728`.
-The plan's weekly usage stood at 39% at this save. Look at it with `get_usage` before a reviewer or a builder is started.
-No subagent, background run, builder or open PR of this lane is left.
-This block: 83 lines, 5311 bytes. The read list: 42380 bytes, this block in it.
+`origin/main` stands at `297851c` (PR #650), its tests still running at 17:02 UTC. The main checkout and the live clone are at `7b45728`.
+The plan's weekly usage stood at 42% at 17:02 UTC. Look at it with `get_usage` before a reviewer or a builder is started.
 
 ### Next
 
+0. **#655, dispatch the builder `tls-d655-apply-commit`** (tier low, under the trial of #300; the name is Ben's, #657). The start check
+   passed at 17:02 UTC: open, no blocker, no mark, card in Ready, author and editor the owner, commands allowed by the builders'
+   settings, dry run clean. It waits only for the main checkout to be level with `origin/main`; the general manager was asked at
+   17:03 UTC to send both heads after its pulls. Then: `-Apply`, the row U1 of section U of the draft advisory to the builder by
+   message (never on GitHub), the dispatch line on the ticket, the card to In Progress. The builders' settings refuse any shell line
+   that names the script before `--apply`, a search or a commit message too: the brief says to use the Grep tool and body files.
 1. **The work check, at each start:** save the output of `tools/board.py items benjamininja 4 --limit 400` to a file from Git Bash
    (PowerShell adds a byte-order mark that the check can't read), then
-   `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run 2026-12-30, 16:09 UTC: no ticket
-   has a mark, one milestone has nothing open (Waiting). Ben wants everything within each milestone up to date, not only the
+   `tools/work_check.py benjamininja/skills-plugins-hooks-agents --lanes --board <file>`. Last run 2026-12-30, 17:01 UTC: only #656
+   has marks (new, `tier:unset`, the planner's to fill), one milestone has nothing open (Waiting). Ben wants everything within each milestone up to date, not only the
    board (issues/401 issuecomment-8226844641).
 2. **#625, the account follows the catalog:** six skills do. Left: a later change of any of them on `main` reaches Ben's account
-   (issues/625 issuecomment-8221949308). None had changed by `7b45728`. After such a merge, compare the account's copy with the catalog's.
+   (issues/625 issuecomment-8221949308). None had changed by `297851c`. After such a merge, compare the account's copy with the catalog's.
    At the next change of ADR-0011: its Revision 6 still calls the skill call "Not known yet", and it works.
 3. **`/microsoft-docs` for builders:** Ben's three lines are in (issues/611 issuecomment-8188955810). No session has used the skill since,
    by the transcripts. The first builder that does shows whether it works: one line on #611.
@@ -64,7 +64,7 @@ This block: 83 lines, 5311 bytes. The read list: 42380 bytes, this block in it.
 ### Waiting
 
 - On Ben: nothing.
-- On the general manager: nothing.
+- On the general manager: the line with both heads after its closeout pulls (#655, above).
 - On the planner: the milestone "The machine carries the sessions" has nothing open and nine closed tickets. The planner closes a
   milestone when its "Done when" is true (`docs/work-standard.md`, "Milestones").
 - For the next pull request on `docs/setup/machine-layout.md`, no ticket of its own: P11 also counts a real folder with a `SKILL.md`,
