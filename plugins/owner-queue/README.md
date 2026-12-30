@@ -534,7 +534,8 @@ planner's own note (below, "A planner's own restart").
   for a clear. The session's own mod sends it into its own chat, and only
   while the session is idle, so a busy session gets it right after its
   current turn:
-  - it has been idle 45 minutes after a turn;
+  - it has been idle 45 minutes after a turn, unless it has saved and
+    grown by less than 20,000 tokens since (0.25.1, below);
   - the owner pressed End of Day;
   - the owner pressed Prepare on its card (0.18.0, below).
 
@@ -562,7 +563,8 @@ planner's own note (below, "A planner's own restart").
   that is not running (stopped or closed), nothing is written and the toast
   says why. A request file of 0.17.0, which holds its time alone, is still
   read, as End of Day's. When a prep is sent by itself (the idle trigger)
-  is unchanged.
+  is unchanged, except that since 0.25.1 (#632) a saved chat that has grown by
+  less than 20,000 tokens since its save is left out.
 - **A claim's start line.** The claim moves the start line to the new id:
   the new file gets the text, the old one is emptied, and the row says
   `used` until the session writes a new one. An ended or cleared id's row
@@ -630,6 +632,38 @@ planner's own note (below, "A planner's own restart").
   or the app closes, the evening, and a clear the app refuses leave no note,
   so nothing is sent for them. With no other chat open nobody sends, not even
   the cleared chat itself when the owner types the start line into it.
+
+### What is new in 0.25.2 (#643, a record holds its chat's id)
+
+- **A session record gets one optional field, `chat`:** the app's own id of
+  the chat (`local_` and a UUID, which a `/clear` keeps), read from the
+  environment variable `CLAUDE_CODE_HOST_SESSION_ID`. It is read each time the
+  mod makes or refreshes its own record (a claim, a resume or a compact), kept
+  only when it has the form `noteIdOf()` asks for, and taken out when the
+  variable is unset, holds anything else or cannot be read. An older value is
+  never carried over, and an older record without the field reads as before.
+  **Nothing uses it yet:** no claim, send or card looks at it (#644 is to). It
+  was not seen live in this version.
+
+### What is new in 0.25.1 (#632, a saved chat sleeps)
+
+- **The idle ask leaves a saved chat alone until it has worked on.** When a
+  chat writes its own start line, its record keeps the file time and the
+  tokens it held at the end of that turn, or at a later measure before its
+  next turn (`savedAt`, `savedTokens`). Until the chat has grown by 20,000
+  tokens since, the 45-minute idle ask is not sent, and its card carries no
+  idle mark. From 20,000 on it is sent as before. A new save sets the number
+  again. This holds at every size, 300,000 tokens and more included.
+- **A compaction lowers the number.** A measure below the kept number
+  becomes the number, so a compacted chat sleeps on until it has grown by
+  20,000 tokens from its new size, and is asked from there.
+- **Asked as before:** a chat that never saved; a start line a claim moved
+  (it is not a save); a chat with a new id after a `/clear` or a claim; a
+  chat whose size was not read at the save or is not read now. End of Day
+  and Prepare are unchanged, and so is the size mark on the card at 300,000
+  tokens: it shows whether the chat sleeps or not.
+- The release was not seen live: that no saved chat is asked over one evening
+  is Ben's use, on #632.
 
 ### What is new in 0.25.0 (#627, the role comes back, a crossed clear, a trace)
 
@@ -889,9 +923,11 @@ planner's own note (below, "A planner's own restart").
   ("5 minutes ago") is drawn.
 - **The due mark.** A running card carries `Due to prepare` when its context
   is 300,000 tokens or more, or its session has been idle 45 minutes after a
-  turn, and it has no fresh start line. It is worked out at each read and
-  sends nothing: the idle trigger of "The triggers" is the only one that
-  does, and it is unchanged.
+  turn, and it has no fresh start line. Since 0.25.1 (#632) the idle mark is
+  not drawn for a saved chat that has grown by less than 20,000 tokens since
+  its save, and the size mark is drawn whatever the save. It is worked out at
+  each read and sends nothing: the idle trigger of "The triggers" is the only
+  one that does, and it follows the same rule as the idle mark.
 - **What only a live look can show.** How the pane draws the `Project:`
   select and the cards on a real surface (the test host proves the keys, the
   labels and the state, not the layout); whether the app fills

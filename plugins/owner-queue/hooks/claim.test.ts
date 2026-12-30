@@ -8,6 +8,7 @@ import type { Engine, On } from 'claude-code/testing'
 const OWN = '.claude/memory/NEEDS-OWNER.md'
 const DYN = 'C:/work/dynasty/.claude/memory/NEEDS-OWNER.md'
 const NOW = Date.UTC(2026, 11, 23, 12, 0, 0)
+const THROWS = '<throws>'
 
 const BRANCH = 'state/tools-central-builder-manager'
 const MANAGER =
@@ -29,7 +30,7 @@ const queue = (...ids: string[]) =>
     .map((id, at) => `### [ ] Entry ${at + 1}\n- Options: (a) yes; (b) no\n- Session: ${id} (manager)\n`)
     .join('\n')}`
 
-function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), start: Record<string, unknown> = {}) {
+function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), start: Record<string, unknown> = {}, env: Record<string, string> = {}) {
   const records = new Map<string, string>()
   const lines = new Map<string, { text: string; mtime: number }>()
   // Every path the mod wrote.
@@ -52,7 +53,14 @@ function world(on: On, files = new Map([[OWN, queue('old-1', 'other-9')]]), star
     list?: boolean
   } = {}
   const time = mock.clock(on, { now: NOW })
-  mock.env(on, { USERPROFILE: 'C:/home' })
+  // `env` holds the variables; a value of `THROWS` is a variable whose read fails (#643).
+  on('env.get', (_$, e) => {
+    const name = (e as { name?: string; key?: string }).name ?? (e as { key?: string }).key ?? ''
+    const value = { USERPROFILE: 'C:/home', ...env }[name]
+    if (value === THROWS) throw new Error('the environment is gone')
+
+    return { value }
+  })
   on('store.get', ($$, e) => {
     if (e.key === faults.key || faults.keys?.test(e.key) === true) throw new Error('the store is gone')
 
@@ -295,6 +303,59 @@ test('a start with no role keeps the record it has; a compact and a resume claim
   }
   const named = await $.command.run({ command: 'owner', args: 'id' })
   expect(JSON.stringify(named)).toContain('/start-lines/old-1.md')
+})
+
+// #643: a record holds the app's own id of its chat, from the environment.
+const CHAT = 'local_0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+const CHAT_OLD = 'local_11111111-2222-4333-8444-555555555555'
+const CHAT_VAR = 'CLAUDE_CODE_HOST_SESSION_ID'
+
+test('#643: a claimed record holds the chat id the environment gives', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  expect(w.record('new-1')?.chat).toBe(CHAT)
+})
+
+test('#643: a record refreshed at a resume holds the chat id of now, not the one it had', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: CHAT })
+  w.other('old-1', { chat: CHAT_OLD })
+  await $.classic.SessionStart({ source: 'resume', session_id: 'old-1' })
+  await read($)
+  expect(w.record('old-1')?.chat).toBe(CHAT)
+})
+
+for (const [what, env] of [
+  ['unset', {}],
+  ['not an id', { [CHAT_VAR]: 'local_not-a-uuid' }],
+  ['an id with more text', { [CHAT_VAR]: `${CHAT} extra` }],
+] as const) {
+  test(`#643: with the variable ${what} the field is not there, and an older value is taken out`, async ($, on) => {
+    const w = world(on, undefined, {}, env)
+    w.other('old-1', { chat: CHAT_OLD })
+    await $.classic.SessionStart({ source: 'resume', session_id: 'old-1' })
+    await read($)
+    expect(w.record('old-1')?.state).not.toBe('ended')
+    expect(w.record('old-1')).not.toHaveProperty('chat')
+  })
+
+  test(`#643: with the variable ${what} a claimed record has no chat field`, async ($, on) => {
+    const w = world(on, undefined, {}, env)
+    w.ids.now = 'new-1'
+    await say($, MANAGER)
+    expect(w.record('new-1')?.kind).toBe('manager')
+    expect(w.record('new-1')).not.toHaveProperty('chat')
+  })
+}
+
+test('#643: a read of the variable that throws leaves the claim as it is', async ($, on) => {
+  const w = world(on, undefined, {}, { [CHAT_VAR]: THROWS })
+  w.ids.now = 'new-1'
+  await say($, MANAGER)
+  const one = w.record('new-1')
+  expect(one?.kind).toBe('manager')
+  expect(one?.branch).toBe(BRANCH)
+  expect(one).not.toHaveProperty('chat')
 })
 
 test(

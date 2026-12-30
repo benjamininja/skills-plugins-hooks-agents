@@ -65,7 +65,25 @@ export type SessionRecord = {
   sent: Partial<Record<Trigger, number>>
   /** The file time of a start line a claim moved here. */
   movedAt?: number
+  /** The file time of the chat's own start line when its save was seen (#632). */
+  savedAt?: number
+  /**
+   * The size the idle ask counts growth from: the tokens at the end of the save's
+   * turn, or at a later measure before the next turn, and lowered by any measure
+   * below it (a compaction). None when the size was not read at the save.
+   */
+  savedTokens?: number
+  /**
+   * The app's own id of this session's chat (`local_` and a UUID), from the
+   * environment variable `CLAUDE_CODE_HOST_SESSION_ID`; a `/clear` keeps it (#643).
+   * Set each time the mod makes or refreshes its own record, and absent when the
+   * variable is unset or holds anything else. Nothing reads it yet.
+   */
+  chat?: string
 }
+
+/** A saved chat is left alone by the idle ask until it has grown by this many tokens (#632). */
+export const WAKE_GROWTH = 20000
 
 /**
  * A prep request the pane writes, `requests/<id>.json`. Only the pane writes
@@ -246,7 +264,22 @@ export function isArmed(one: SessionRecord, trigger: Trigger): boolean {
   return at === undefined || one.workStart > at
 }
 
-/** Whether the idle trigger is due: idle 45 minutes after a turn, armed. */
+/**
+ * A chat that has saved and has grown by less than `WAKE_GROWTH` tokens since
+ * (#632), at every size. Anything not read leaves it awake, as before: no number
+ * at the save and a size not read now. A measure below the kept number lowers
+ * it (register.tsx), so a compacted chat sleeps on from its new size.
+ */
+export function isSleeping(
+  one: Pick<SessionRecord, 'tokens' | 'savedTokens'>,
+): boolean {
+  if (one.savedTokens === undefined || one.savedTokens <= 0) return false
+  if (!(one.tokens > 0)) return false
+
+  return one.tokens - one.savedTokens < WAKE_GROWTH
+}
+
+/** Whether the idle trigger is due: idle 45 minutes after a turn, armed, and not asleep. */
 export function isIdleDue(
   one: SessionRecord,
   now: number,
@@ -257,6 +290,7 @@ export function isIdleDue(
     one.turnEnd > 0 &&
     now - one.turnEnd >= IDLE_MS &&
     !isPromptFresh &&
+    !isSleeping(one) &&
     isArmed(one, 'idle')
   )
 }
@@ -322,7 +356,12 @@ export function dueOf(
   const seen = seenOf(one, now)
   if (seen === undefined || isDown(seen) || isPromptFresh) return undefined
   if (one.tokens >= CONTEXT_DUE) return 'context'
-  if (one.state === 'idle' && one.turnEnd > 0 && now - one.turnEnd >= IDLE_MS)
+  if (
+    one.state === 'idle' &&
+    one.turnEnd > 0 &&
+    now - one.turnEnd >= IDLE_MS &&
+    !isSleeping(one)
+  )
     return 'idle'
 
   return undefined
