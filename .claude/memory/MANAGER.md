@@ -8,12 +8,12 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 12:49 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 12:53 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
 **At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
 
-**Nothing runs:** no builder, no reviewer, no test run, and no pull request is open.
+**Two builders run,** `t627-role-back` and `t633-alarm-forms` (In flight). No reviewer, no test run and no pull request is open.
 
 `origin/main` and both checkouts are at `fe16182` (PR #623), and `main` is green there. The last accuracy pass was made in the save of
 2026-12-29, 16:02 UTC; what changed since was read this morning. Worktrees: the main checkout and four state worktrees. The Decided list
@@ -21,27 +21,23 @@ empties when the state PR merges; the last was #453, so one is due at a check-in
 
 ### Next
 
-**2026-12-30: no builder starts in this repository until the login switch of #191 is done** (Ben's "Switch first" in the planner's chat, and
-his button here, item 1).
+**2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
-1. **#627** (high, `plugins/owner-queue/`: the role comes back, a crossed clear counts, a send leaves a trace) **waits for the switch.** Its
-   builder was stopped on Ben's button (issues/627 issuecomment-8221319492) with nothing built. His go stands
-   (issues/627 issuecomment-8221283003): after the switch, a fresh builder with the same name `t627-role-back`, high, `-Ticket 627`,
-   `-NoSetup`, no new question. It is the live check of the new login. At its pull request: two review passes side by side, the plugin test on the merged tree, then Ben's merge word
-   (ADR-0021 gets a revision, and the mod goes live at the pull). The pull request does not close the ticket: Ben's use, two restarts in a
-   row, comes after the merge. **Then #631 (high), then #632 (medium),** the same files, one writer at a time, each on Ben's go by button;
-   #631 is marked as blocked by #627. How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`.
-   **The builder's prompt also names private evidence,** which a fresh builder gets again. Its places stand in this machine's memory of this
-   project, not here.
+1. **#627** (high, `plugins/owner-queue/`: the role comes back, a crossed clear counts, a send leaves a trace) **is in flight** on Ben's go
+   (issues/627 issuecomment-8221283003, issuecomment-8221319492). At its pull request: two review passes side by side, the plugin test on
+   the merged tree, then Ben's merge word (ADR-0021 gets a revision, and the mod goes live at the pull). The pull request does not close
+   the ticket: Ben's use, two restarts in a row, comes after the merge. **Then #631 (high), then #632 (medium),** the same files, one
+   writer at a time, each on Ben's go by button; #631 is marked as blocked by #627. How the mod is tested and measured: the Reference
+   part of `MANAGER-owner-queue.md` on `main`. **The builder's prompt also names private evidence,** which a fresh builder gets again. Its
+   places stand in this machine's memory of this project, not here.
+   **#633** (medium, `hooks/context-alarm.sh` of the dispatch plugin) **is in flight** on Ben's go (issues/633 issuecomment-8221500564). At
+   its pull request: the review, the re-proof, then Ben's merge word (a hook).
 2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
-3. **Step 5 of #191,** the small switch, A to D, is Ben's Action in the queue since this morning (issues/191 issuecomment-8221345231). After
-   his Done **the planner checks it** (`app_token.py start` has to say `renewed`) and tells this manager when #627's builder may start.
-   Then the dry run of `dispatch.ps1` and that builder, now with the App's login, so `-Ticket` is a must. Its live checks: the pull request
-   shows the App as its author, and a change of a repository variable with the App's token is refused (lines 1 and 2, issues/191
-   issuecomment-8123587639). The way back: the owner keeps a private copy of
-   the three files as they were.
-   Then **#633** (medium, the context-alarm hook, another file than #627), in Ready, on Ben's go by button.
+3. **Step 5 of #191, the live check.** Line 2 holds: a variable change with the App's login is refused with 403 (issues/191
+   issuecomment-8221463231). **Line 1 is left:** the pull request and the comments of #627's builder show the App as author; the result goes
+   on #191. If the login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
+   dispatch; `app_token.py status` says so. On 2027-01-06 Ben decides whether the switch stays (the planner asks).
 4. **#551,** what is left: the managers of the first two heavy builders side by side post their browser tests' times there. Dynasty's first
    measure is in (issues/551 issuecomment-8189108140); Dugout Standard's app manager is asked.
 5. **From the owner-queue lane** (issues/407 issuecomment-8186987953): seven looks at the pane are Ben's, whenever he has it open
@@ -63,17 +59,17 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: the planner's Action "Give this repository's builders their own GitHub login" (#191, `Session:`
-  43a7c4d1-a507-489f-94d6-3c5c1978ed40, which the mod moves when the planner is cleared). The docs manager's "Try ponytail from this
-  catalog in Ben's Claude account" (#625, `Session:` e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked and holds a Note of Ben's: it leaves
-  once that manager has recorded both. None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: nothing. The docs manager's "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
+  e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7) is ticked and holds a Note of Ben's: it leaves once that manager has recorded both. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
-- On the planner: its word after the switch that #627's builder may start, and the blocked-by link of #631.
+- On the planner: the blocked-by link of #631. It is prepared for its clear: what needs it goes on the ticket with `waits:planner`.
 
 ### In flight
 
-Nothing runs. The worktree `t627-role-back` and its branch `worktree-t627-role-back` stay at `fe16182` for the fresh builder, with no commit
-and no change in them. The stopped session was e412f482-cfb6-483b-943a-c251c737ba7f.
+- **`t627-role-back`** (#627, high, not heavy, `-NoSetup`), session 55120815-f0fb-42a1-beaf-081428d9d2a5, branch
+  `worktree-t627-role-back` from `fe16182`. The first with the App's login. No pull request yet.
+- **`t633-alarm-forms`** (#633, medium, not heavy, light setup), session 72ce8761-6766-49e5-b484-7187e9f9391b, branch
+  `worktree-t633-alarm-forms` from `fe16182`. No pull request yet.
 
 The last sweep by this manager was after PR #623, on GitHub too; no merged branch and no merged worktree is left over.
 
@@ -118,6 +114,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's go for #633, "Start it now", by button here (issues/633 issuecomment-8221500564).
 - 2026-12-30: Ben's "Stop it, switch first" for the builder of #627, by button here (issues/627 issuecomment-8221319492).
 - 2026-12-30: Ben's go for #627, "Start it now", by button here (issues/627 issuecomment-8221283003).
 - 2026-12-30: Ben pressed Done on the settings line of #614; tested and recorded (issues/614 issuecomment-8220530836).
