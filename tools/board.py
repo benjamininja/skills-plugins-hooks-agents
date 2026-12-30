@@ -754,25 +754,29 @@ NO_STATUS = "no status"
 
 def find_item(args: argparse.Namespace, token: str, runner) -> dict:
     """The board's item whose content has the URL, read page by page, or a Refusal
-    that counts the items whose content the token cannot see (#498)."""
-    wanted, after, unseen = args.url.lower(), None, 0
-    while True:
-        argv = items_call(args.number, PAGE, after)
-        page = call_json(runner, token, argv, "data", "viewer", "projectV2", "items")
-        try:
-            nodes, info = list(page["nodes"]), page["pageInfo"]
-            for node in nodes:
-                content = node.get("content")
-                if not content:
-                    unseen += 1
-                elif str(content.get("url", "")).lower() == wanted:
-                    return node
-        except (KeyError, TypeError, AttributeError):
-            raise CallFailed(1, "", "an item page could not be read") from None
-        if not nodes or not info.get("hasNextPage") or not info.get("endCursor"):
-            break
-        after = info["endCursor"]
-    line = f"{args.url} is not on board {args.number}"
+    that counts the items whose content the token cannot see (#498). A read that lacks the
+    card is made once more before the refusal, as a card that moves while the pages are
+    read can be missed (#652)."""
+    wanted = args.url.lower()
+    for _read in range(2):
+        after, unseen = None, 0
+        while True:
+            argv = items_call(args.number, PAGE, after)
+            page = call_json(runner, token, argv, "data", "viewer", "projectV2", "items")
+            try:
+                nodes, info = list(page["nodes"]), page["pageInfo"]
+                for node in nodes:
+                    content = node.get("content")
+                    if not content:
+                        unseen += 1
+                    elif str(content.get("url", "")).lower() == wanted:
+                        return node
+            except (KeyError, TypeError, AttributeError):
+                raise CallFailed(1, "", "an item page could not be read") from None
+            if not nodes or not info.get("hasNextPage") or not info.get("endCursor"):
+                break
+            after = info["endCursor"]
+    line = f"{args.url} is not on board {args.number}; two reads did not find it"
     if unseen:
         line += f"; the board holds {unseen} item(s) whose content the token cannot see"
     raise Refusal(line)

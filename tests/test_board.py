@@ -1387,21 +1387,50 @@ def test_status_does_not_read_a_select_field_of_another_name_as_status(capsys):
 
 
 def test_status_of_an_item_not_on_the_board_stops_with_exit_2_and_counts_unseen_items(capsys):
-    fake = StatusFake([status_page([status_item(OTHER_URL), status_item("", seen=False),
-                                    status_item("", seen=False)], True),
-                       status_page([status_item("", seen=False)])])
+    def one_read():
+        return [status_page([status_item(OTHER_URL), status_item("", seen=False),
+                             status_item("", seen=False)], True),
+                status_page([status_item("", seen=False)])]
+
+    fake = StatusFake(one_read() + one_read())
     assert board.main(["status", OWNER, NUMBER, URL, "--to", "Done"],
                       runner=fake, read=reader()) == 2
     captured = capsys.readouterr()
     assert captured.out == "" and URL in captured.err and "3" in captured.err
+    assert "two reads" in captured.err
     assert len(captured.err.strip().splitlines()) == 1
     assert mutations_of(fake) == []
 
 
 def test_status_not_found_with_no_unseen_items_does_not_mention_any(capsys):
-    fake = StatusFake([status_page([status_item(OTHER_URL)])])
+    fake = StatusFake([status_page([status_item(OTHER_URL)]), status_page([status_item(OTHER_URL)])])
     assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 2
     assert "cannot see" not in capsys.readouterr().err
+
+
+def test_status_reads_all_pages_again_when_the_first_read_lacks_the_card(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL)], True, "s1"),
+                       status_page([status_item(OTHER_URL)]),
+                       status_page([status_item(OTHER_URL)], True, "s1"),
+                       status_page([status_item(URL, "Ready")])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    captured = capsys.readouterr()
+    assert captured.out == f"{URL}: Ready\n" and captured.err == ""
+    pages = calls_of(fake)[1:]
+    assert len(pages) == 4 and not any(a.startswith("after=") for a in pages[2])
+
+
+def test_status_not_found_in_two_reads_refuses_after_exactly_two_reads(capsys):
+    fake = StatusFake([status_page([status_item(OTHER_URL)]), status_page([status_item(OTHER_URL)])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 2
+    assert len(calls_of(fake)[1:]) == 2 and fake.pages == []
+    assert "two reads" in capsys.readouterr().err
+
+
+def test_status_found_in_the_first_read_costs_no_second_read(capsys):
+    fake = StatusFake([status_page([status_item(URL, "Done")])])
+    assert board.main(["status", OWNER, NUMBER, URL], runner=fake, read=reader()) == 0
+    assert len(calls_of(fake)[1:]) == 1
 
 
 def test_status_to_sets_the_option_with_the_name_matched_without_case(capsys):
