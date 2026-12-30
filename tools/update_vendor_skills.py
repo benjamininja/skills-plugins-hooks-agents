@@ -410,7 +410,7 @@ def require_named_commit(entry: dict, latest: dict, at: str | None) -> None:
     """
     name = entry["name"]
     link = (f"https://github.com/{entry['repo']}/compare/"
-            f"{entry['pinned_commit']}...{latest['sha']}")
+            f"{entry['pinned_commit']}..{latest['sha']}")
     line = (f"python tools/update_vendor_skills.py --apply {name} "
             f"--at {latest['sha']}")
     if at == latest["sha"]:

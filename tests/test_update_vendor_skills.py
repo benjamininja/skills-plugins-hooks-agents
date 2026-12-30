@@ -420,7 +420,8 @@ def test_apply_without_at_changes_nothing_and_prints_the_line(world, capsys, nam
     out = capsys.readouterr().out
     assert NEW in out
     assert "2026-11-01" in out
-    assert f"https://github.com/o/r/compare/{OLD}...{NEW}" in out
+    assert f"https://github.com/o/r/compare/{OLD}..{NEW}" in out
+    assert f"https://github.com/o/r/compare/{OLD}...{NEW}" not in out
     assert f"--apply {name} --at {NEW}" in out
     assert snapshot(world) == before
     assert downloads(world) == []
@@ -447,7 +448,8 @@ def test_apply_at_a_commit_that_is_no_longer_newest_changes_nothing(world, capsy
     assert exc.value.code not in (0, None)
     out = capsys.readouterr().out
     assert OTHER in out and NEW in out
-    assert f"https://github.com/o/r/compare/{OLD}...{NEW}" in out
+    assert f"https://github.com/o/r/compare/{OLD}..{NEW}" in out
+    assert f"https://github.com/o/r/compare/{OLD}...{NEW}" not in out
     assert f"--apply {name} --at {NEW}" in out
     assert snapshot(world) == before
     assert downloads(world) == []
