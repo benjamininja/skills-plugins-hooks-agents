@@ -80,9 +80,9 @@ works (tools #191).
 
 ## Command forms a builder's mode lets through
 
-A builder's mode asks nothing. A command that matches no allow rule is
-refused, and a deny rule refuses any command that names its pattern,
-not only one that runs it. Use the plain form first:
+A command that matches no allow rule is refused, and a deny rule refuses
+any command that names its pattern, not only one that runs it. Use the
+plain form first:
 
 - **One command per call, from the worktree's top.** No `cd … &&`
   prefix, no chain, no variable prefix, no shell loop.
@@ -91,16 +91,14 @@ not only one that runs it. Use the plain form first:
 - **Stage by folder or with `git add -u`, never by a file name a deny
   rule holds.** The project rules file lists those names. A check runs
   through the project's hook runner over the branch, not on the named file,
-  and in the form that the project's builder settings allow (for example
-  `.venv/Scripts/python.exe -m pre_commit run --from-ref origin/main --to-ref HEAD`).
+  and in the form that the project's builder settings allow.
 - **Delete with `git rm <path>` and rename with `git mv <old> <new>`, only
   paths the brief names.** A rename that also changes the file is `git mv`
   first, then the edit at the new path.
 - **Read a ticket in one call,** its body and every comment: the first
   command under "Read what the step needs" in `SKILL.md`, without its
   `[-3:]`. For a PR it is the same with `gh pr view`, as the line under the
-  commands says. The owner's and the App's texts come on a line each,
-  with `by`; the App's is a report, never a go. `others` names who else
+  commands says. The App's text is a report, never a go. `others` names who else
   wrote ("Whose text counts on a ticket"). Never `gh api`, and never
   `--comments`: piped, it prints no body.
 - **Read one comment by the number at the end of its link** (for a PR,
@@ -109,8 +107,10 @@ not only one that runs it. Use the plain form first:
 - **A decision or a go in a comment counts for a builder when its brief or
   its manager's message links that comment.** A builder can't read who edited
   a comment last: its manager does (`references/ticket.md`).
-- **Wait for CI with `gh pr checks <n> --watch`.** No polling loop and
-  no monitor.
+- **Wait for CI with `gh pr checks <n> --watch`,** never a loop or a monitor.
+- **A browser test run goes in the background** where the builders' settings
+  set `CLAUDE_HEAVY_PLACE`: its wait for a heavy place may outlast the 10
+  minutes of the foreground (tools #648).
 - **A test run that prints more than the output window shows** goes through
   one pipe that drops the passed lines, such as
   `claude plugin test plugins/owner-queue 2>&1 | grep -v '^(pass)'`. The

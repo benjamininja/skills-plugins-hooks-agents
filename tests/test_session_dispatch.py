@@ -2675,8 +2675,17 @@ def write_place(t, name, asked, look, pid=0, started=0, project=None):
 
 
 def read_place(path):
+    # tried again while the script moves a new copy over the file, as its own reader does
+    for _ in range(50):
+        try:
+            text = path.read_text(encoding="utf-8")
+            break
+        except PermissionError:
+            time.sleep(0.05)
+    else:
+        text = path.read_text(encoding="utf-8")
     fields = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         key, _, value = line.partition("=")
         fields[key] = value
     return fields
@@ -3648,7 +3657,10 @@ def test_a_run_with_a_free_place_costs_under_two_seconds(runs, capsys):
         assert done.returncode == 0, (done.stdout, done.stderr)
     with capsys.disabled():
         print(f"\nheavy-place with a free place, stub rows: {', '.join(f'{x:.2f}' for x in times)} s")
-    assert min(times) < 2.0, times
+    # Most of it is the start of powershell.exe itself. The 2-second aim is measured on the
+    # owner's machine by the test below; a shared CI runner gets a wider bound, so a slow runner
+    # does not fail a good change.
+    assert min(times) < 5.0, times
 
 
 def test_the_help_names_the_go_hold_the_rows_hold_and_the_test_runs():
@@ -3658,6 +3670,27 @@ def test_the_help_names_the_go_hold_the_rows_hold_and_the_test_runs():
     assert "the memory hold, the heavy hold, the line hold, the go hold or the rows hold takes a place" in help_text
     for needle in ("go.lock", "heavy-place.ps1", "heavy-shared.ps1", "held=yes"):
         assert needle in help_text, needle
+
+
+def test_the_texts_give_heavy_its_new_meaning_and_the_readme_the_cost():
+    def flat(*parts):
+        return " ".join((PLUGIN.joinpath(*parts)).read_text(encoding="utf-8").split())
+
+    readme = flat("README.md")
+    for needle in ("### A test run's place", "CLAUDE_HEAVY_PLACE", "heavy-place.ps1", "heavy-shared.ps1",
+                   "What it costs when a place is free", "measured on the owner's machine",
+                   "test_what_a_run_with_a_free_place_costs_with_the_real_session_list",
+                   "the go hold or the rows hold does not end"):
+        assert needle in readme, needle
+    ticket = flat("skills", "session-rules", "references", "ticket.md")
+    assert "Browser tests alone are `no`" in ticket and "CLAUDE_HEAVY_PLACE" in ticket and "stay `yes`" in ticket
+    assert "`references/ticket.md`" in flat("skills", "session-rules", "SKILL.md").split("## A brief", 1)[1][:600]
+    assert "A browser test run goes in the background" in flat("skills", "session-rules", "references", "builder.md")
+    assert "heavy-place.ps1" in flat("skills", "session-dispatch", "references", "dispatch.md")
+    brief = flat("templates", "brief.md")
+    assert "browser tests alone are no where the builders' settings set CLAUDE_HEAVY_PLACE" in brief
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert tuple(int(part) for part in manifest["version"].split(".")) >= (0, 11, 0)
 
 
 def test_the_rows_are_not_read_while_no_worktree_is_marked_heavy(runs):

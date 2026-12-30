@@ -109,7 +109,8 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
    prints the line and a `hold:` line, and refuses nothing on memory.
 10. With `-Heavy` (the brief's `Heavy: yes`), the heavy hold: it refuses
     when as many live builders of the listed projects are marked heavy
-    and at work as there are heavy places, and names them all. The places
+    and at work, with the test runs of step 12, as there are heavy places,
+    and names them all. The places
     are the key `heavyPlaces` of the owner's list, a whole number from 1
     to 3; without the key there is one, and any other value is refused,
     with the file and the value named. The `heavy:` line prints how many
@@ -132,8 +133,10 @@ prints the base (`origin/main`, or the brief's `Base:` line passed as
     The longest wait is 8 hours. Heavy starts go one at a time from their
     last look to their mark (the go lock); one that meets another in those
     seconds waits a look, or without `-Wait` is refused. The override
-    passes the line, and a run with it does not wait. See the plugin README,
-    The heavy line.
+    passes the line, and a run with it does not wait.
+12. A test run's place (tools #648): `scripts/heavy-place.ps1`, run by a
+    builder's browser test where `CLAUDE_HEAVY_PLACE` is set, waits in the
+    same line and holds a place while the test runs (README, A test run's place).
 
 Run it from PowerShell, never from Git Bash: Git Bash rewrites a prompt
 that starts with a slash into a path.
