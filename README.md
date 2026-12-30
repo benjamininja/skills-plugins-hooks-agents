@@ -110,7 +110,7 @@ The two plugins have a README each, and one page walks a second owner through th
 
 ### A Claude account (claude.ai and Cowork)
 
-`.claude-plugin/marketplace.json` offers single skills of this catalog to a Claude account, so the account can follow this repository instead of keeping hand uploads. It starts with `ponytail`; an entry brings a skill text only, with no hook, agent or server. This machine's links stay as they are. The decision and its cost are in [ADR-0011, Revision 5](docs/adr/0011-unified-distribution-architecture.md).
+`.claude-plugin/marketplace.json` offers single skills of this catalog to a Claude account, so the account can follow this repository instead of keeping hand uploads. It offers six: `ponytail`, `microsoft-docs`, `grill-me`, `grill-with-docs`, `grilling` and `domain-modeling`; an entry brings a skill text only, with no hook, agent or server. This machine's links stay as they are. The decision and its cost are in [ADR-0011, Revisions 5 and 6](docs/adr/0011-unified-distribution-architecture.md).
 
 ### Cross-tool discovery (VS Code Agents window / GitHub Copilot)
 
