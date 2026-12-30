@@ -8,7 +8,7 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 11:53 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 12:15 UTC, by session 9f500f0d-9d59-408e-9d1e-afca7a435e42 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started on the morning of 2026-12-30 by the planner's reset.
 **At work, not prepared:** this is a state-back of the morning, not a prep. Compacts since the clear: 0. **Ben typed `session-dispatch` in
 this chat on 2026-12-29;** it carries over a reset by the planner; after any other clear he types it again.
@@ -29,8 +29,8 @@ empties when the state PR merges; the last was #453, so one is due at a check-in
    the four comments on the ticket, all by Ben's login. It is the mod's one writer. If it changes `isHeard()` or `adopted()` in
    `register.tsx`, it also takes the remark F1 of PR #607's review (issues/407 issuecomment-8186987953). A measurement and the version's
    five places: the Reference part of `MANAGER-owner-queue.md` on `main`.
-2. **The Action after #614** is in the queue since this morning. After Ben's Done: in a new chat, a harmless command from the terminal tool
-   passes and a guarded one is refused; the result goes on #614.
+2. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
+   settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
 3. **Step 5 of #191,** the small switch: Ben let it go on (issues/191 issuecomment-8163269138). The planner prepares the three files on a
    morning before builders start, then sends one Action (draft: issuecomment-8123587639, corrected by issuecomment-8126683332). **Until then
    nothing is entered in the queue for it.**
@@ -55,9 +55,8 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: this manager's Action "Let the git guard also read commands typed into the Terminal panel" (#614, `Session:`
-  9f500f0d-9d59-408e-9d1e-afca7a435e42), and the docs manager's "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
-  e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7). His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
+- On Ben, in the queue: the docs manager's Action "Try ponytail from this catalog in Ben's Claude account" (#625, `Session:`
+  e0bb5925-7e45-4c81-81a2-ba7cca9d0ef7). None of this manager's own. His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 - On the planner: #627's card and brief (Next, item 1), and the Action of #191, step 5 (Next, item 3). Until #627 is ready this manager
   has nothing to dispatch.
@@ -109,6 +108,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben pressed Done on the settings line of #614; tested and recorded (issues/614 issuecomment-8220530836).
 - 2026-12-29: Ben's word for #629 and #623, "Merge both", by button here (pull/629 issuecomment-8191081819, pull/623
   issuecomment-8191285579); merged as `8318109` and `fe16182`, both closed out. #623 closed #614, #200 and #213; #427 stays open with
   the planner.
