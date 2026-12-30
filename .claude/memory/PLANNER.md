@@ -10,7 +10,7 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 13:52 UTC.
+Last state-back: 2026-12-30, 13:54 UTC.
 
 ## Current
 
@@ -18,7 +18,7 @@ Last state-back: 2026-12-30, 13:52 UTC.
 
 2026-12-30, 13:50 UTC, by session 8aa0de20-fbd1-49a3-9c8f-1b63ef8abbfb (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:44 UTC by the pane, after the restart that the last save announced.
 **At work, not prepared.** Compacts since the last clear: 0. No restart is announced.
-Both managers were reset this morning and are at work or wait on Ben, so none was reset at this start. `origin/main` and both checkouts stand at `6600864`; its test run was still going at 13:49 UTC.
+Both managers were reset this morning and are at work or wait on Ben, so none was reset at this start. `origin/main` and both checkouts stand at `0e89f2a` (PR #641); its test run was still going at 13:52 UTC, and `6600864` is green.
 Not checked since the last full save: the older items under Next one by one, and Reference.
 Size of this block: 123 lines / 16351 bytes (budget 300 / 18,000).
 
@@ -30,11 +30,11 @@ Size of this block: 123 lines / 16351 bytes (budget 300 / 18,000).
    - One message to each of the two other planners for their own line, together with the line on the terminal guard (item 2).
    - With item 5, since they raise the plugin's version: the template `central-planner.md`, `day.md` ("Good morning": the start line resets first and then tells Ben what waits; the steps there say it the other way round), and `save.md`, "The start line is a committed constant" (it says about 50 words).
 1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. It goes back on when #627 is live and two restarts went well while Ben watched: this planner says so on #619. PR #634 (#627) is merged and pulled (`dd01d22`, mod 0.25.0). **Left on #627: the live use,** two restarts in a row that need nothing from Ben. The pane's version line shows which mod a chat has loaded; `/reload-plugins` loads the new one.
-   - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. #631 waits for the two live restarts (its comment of 2026-12-30), then it is read again and Ben is asked for the go. **#633** is merged (PR #635, `6148d90`). **#638** (low, one more block in front of a start line) is in Ready, another file: 1 of 721 role chats was missed.
+   - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. #631 waits for the two live restarts (its comment of 2026-12-30), then it is read again and Ben is asked for the go. **#633** is merged (PR #635, `6148d90`). **#638** is merged (PR #641, `0e89f2a`). **#632 goes before #631 since 2026-12-30** (its comment of that day): it is in Ready and waits for Ben's go in the general manager's chat.
 2. **What is owed after #614:** one line to the two other planners about the terminal guard. benjamininja/dotclaude#35 is merged and live (issues/405 issuecomment-8222702326), and the auditor found no stale copy of the compact text.
 3. **#630, idle compaction is off:** Ben's line is in (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged. **#637** (a builder's line is lost when its manager's process is closed) is designed in the same talk with Ben. Until then this planner compares the open pull requests with each manager's In flight between two items.
-5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. The version comes after #638's. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. **#642** (Ben by button in the Dynasty planner's chat, 2026-12-30): a date that holds work is its own question to him, one bullet in `SKILL.md`, "Asking the owner"; he sees the text before the merge. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
+5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. **#642** (Ben by button in the Dynasty planner's chat, 2026-12-30): a date that holds work is its own question to him, one bullet in `SKILL.md`, "Asking the owner"; he sees the text before the merge. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
 7. **#625:** #636 is merged (PR #640, `ba66ecd`). Ben's steps stand in his queue, from the docs manager. #625 closes when a later change of any followed skill has reached his account.
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149).
@@ -58,8 +58,8 @@ Size of this block: 123 lines / 16351 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** in the queue, "Add the five new skills to your Claude account and try them" (#625; the docs manager's). Coming: his merge word for PR #641, in the general manager's chat.
-- **On the general manager:** PR #641 (#638), and the last line of item 12's live check.
+- **On Ben:** in the queue, "Add the five new skills to your Claude account and try them" (#625; the docs manager's). Here, by button: which way the planners' restarts go (item 0). Coming, in the general manager's chat: his go for #632.
+- **On the general manager:** #632 after Ben's go. Item 12's live check is done by its report (issues/191 issuecomment-8221776557); not read here yet.
 - **On the docs manager:** the close-out of #636's builder; later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** nothing is due from them. The Dynasty planner's #564 is answered; its other ask stands under item 4.
 
