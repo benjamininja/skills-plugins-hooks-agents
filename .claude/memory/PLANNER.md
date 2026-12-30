@@ -10,16 +10,16 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 17:57 UTC.
+Last state-back: 2026-12-30, 18:03 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 17:57 UTC, by session da06083f-7e71-455d-a1dc-4667a44b30fa (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 17:27 UTC by Ben.
+2026-12-30, 18:03 UTC, by session da06083f-7e71-455d-a1dc-4667a44b30fa (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 17:27 UTC by Ben.
 **Working, not prepared.** Compacts since the last clear: 0. The planners' own clear is paused (#619), so Ben types the lines.
-Both managers are at work and were not reset. `origin/main` is at `a00cb0f` (PR #660), the main checkout and the live clone at `b514f9c`. Nothing of this chat runs.
-Not checked since the save of 17:00 UTC: items 5, 6, 8, 9, 12 and 13, and Reference.
+Both managers are at work and were not reset. `origin/main`, the main checkout and the live clone are at `d84bc29` (PR #658). Nothing of this chat runs.
+Not checked since the save of 17:00 UTC: items 7, 8, 10, 11, 14 and 15, and Reference.
 
 ### Next
 
@@ -33,23 +33,27 @@ Not checked since the save of 17:00 UTC: items 5, 6, 8, 9, 12 and 13, and Refere
    - What its review left (#656, closed) is part 3 of #651.
    - The planners' own clear stays paused in all three projects until those two went well.
 3. **#651** (high), the pane wakes a closed manager whose builder was not heard, and the Sessions cards say "saved" (Ben's two choices: issues/637 issuecomment-8225668190). Its body was read against `b514f9c`. **Ben's go stands** (17:52 UTC, issuecomment-8229655210): "Go, after #648". It comes after #648, which shares the README and the version of `session-dispatch`: then its body is read against `main` once more and the card goes to Ready. After its live proof: the rule text. **Until then this planner compares the open pull requests with each manager's In flight between two items.**
-4. **PR #658,** this planner's text for #646, #657 and #659, `session-dispatch` 0.10.1: `dispatch.md` cut in four, the budgets, the target of 10,000 bytes for a Current block, builder names `<project>-<lane letter><ticket>-<subject>`. Head `d8df807`. F1 and F2 are fixed, the re-check accepted both, and it is Green (pull/658 issuecomment-8229672179). **It waits for Ben's merge word in the general manager's chat,** asked once `main` is green after PR #660. It also holds #659, a merge word in advance (Ben, in dff-planner's chat, 17:08 UTC, read there). After its merge and pull: a line to dff-planner and dff-etl-manager that it is live; benjamininja/dotclaude#40, the same line in his preferences, on his word for that PR, then `root-memory-propagation-auditor`. Its branch is `docs/merge-word-in-advance`. After it too: each role's Current block at its next save (#646), and the first new builder of each project in the app's list (#657). Dugout's planner has the names by message, football's by Python-PowerBI-DynastyFantasyFootball#1200.
-5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
-6. **Idle compaction is off,** and the check is met once (issues/405 issuecomment-8227313241): 1 chat after the line, none summarised; 2 of 7 before it. The same count goes with those of 2027-01-04.
-7. **#401:** the measure is left, with the count of 2027-01-04.
-8. **The milestone "The machine carries the sessions"** has nothing open (0 of 9). Its "Done when" asks for a normal day in which the machine slows no session, and the app still closes chats for memory. Read that with the count of 2027-01-04, then ask Ben for the close or file what is missing. **#625** closes when a later change of any followed skill has reached his account.
-9. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
-10. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). The four reports are compared with the drafts (#482, comment of 2026-12-30): what was missing is GHSA-gp45-c8rq-2888, section U. U1 is done (#655, PR #660, `a00cb0f`) and U7 is left out; both stand in the draft. U3 and the date in ADR-0018 are in PR #658. U4 before #191 goes to the other two projects. The local memory notes stay until the first draft is published. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
-11. **Where tokens can be saved:** this planner's view for the personal assistant is issues/405 issuecomment-8229742472. The assistant brings the proposals to Ben by button; nothing is filed before his yes. The first one here would be a script that prints what changed since Saved.
-12. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
-13. **Later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset; the account setting of issues/371 issuecomment-7259107035; the next ticket on `isHeard()` or `adopted()` corrects a sentence (issues/407 issuecomment-8186987953).
+4. **What PR #658 left** (merged and live as `d84bc29`, 18:00 UTC; `session-dispatch` 0.10.1):
+   - **benjamininja/dotclaude#40,** one line on the word in advance in Ben's preferences: his yes was asked at the end of this turn. On it this planner merges and pulls it, then runs `root-memory-propagation-auditor`, then closes #659. dff-planner has the line that the word is live, and dff-etl-manager reads it on Python-PowerBI-DynastyFantasyFootball#884 (issuecomment-8229899272).
+   - **#646** and **#657** stay open: each role's Current block at its next save (target 10,000 bytes), and the first new builder of each project in the app's list (Ben sees it).
+5. **#661** (low, docs lane, Ready), what the review of PR #660 left: the docs manager starts it under the trial. **PR #662** is this planner's text for it (the weekly issue's steps, `CLAUDE.md`, the agent file, one README line). It waits for a document review, dff-planner's read of the workflow change, the builder's PR for #661 in `main`, and Ben's word in the docs manager's chat; all before 2027-01-04.
+6. **How-to notes for all managers,** from dff-app-manager (Python-PowerBI-DynastyFantasyFootball#884 issuecomment-8224348191, places in issuecomment-8225275900): notes 4 in part, 11, 12 and 13 go into `session-dispatch`'s `references/manager.md` with the next text PR. Notes 1 and 5 are out of date since #550 and #652: check, then say so there.
+7. **#632**5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
+8. **Idle compaction is off,** and the check is met once (issues/405 issuecomment-8227313241): 1 chat after the line, none summarised; 2 of 7 before it. The same count goes with those of 2027-01-04.
+9. **#401:** the measure is left, with the count of 2027-01-04.
+10. **The milestone "The machine carries the sessions"** has nothing open (0 of 9). Its "Done when" asks for a normal day in which the machine slows no session, and the app still closes chats for memory. Read that with the count of 2027-01-04, then ask Ben for the close or file what is missing. **#625** closes when a later change of any followed skill has reached his account.
+11. **#191, step 5:** done and checked (issuecomment-8221416596, issuecomment-8221776557). **2027-01-06:** Ben's button, whether it stays, goes on to step E and the other two projects, or is taken back. The way back: three files in `builder-state/proposed/before-191` of the main checkout, and the timer `Builders GitHub token` off.
+12. **The security review** (#482 issuecomment-8126093602): the first draft advisory is published only after #191 and #193, then its text is read once more and Ben is asked by button (benjamininja/Python-PowerBI-DynastyFantasyFootball#564 issuecomment-8221055420). The four reports are compared with the drafts (#482, comment of 2026-12-30): what was missing is GHSA-gp45-c8rq-2888, section U. U1 is done (#655, PR #660, `a00cb0f`) and U7 is left out; both stand in the draft. U3 and the date in ADR-0018 are in PR #658. U4 before #191 goes to the other two projects. The local memory notes stay until the first draft is published. What stays open in the git hook: GHSA-gp45-c8rq-2888, section T; section J of the second draft is open too.
+13. **Where tokens can be saved:** this planner's view for the personal assistant is issues/405 issuecomment-8229742472. The assistant brings the proposals to Ben by button; nothing is filed before his yes. The first one here would be a script that prints what changed since Saved.
+14. **#430** (with Ben), **#456** and **#323:** nothing before the count of 2027-01-04.
+15. **Later:** the clean-up after the move out of OneDrive (issues/235, step 11), after dynasty's prune and the Fabric clone check; #193's second ruleset; the account setting of issues/371 issuecomment-7259107035; the next ticket on `isHeard()` or `adopted()` corrects a sentence (issues/407 issuecomment-8186987953).
 
 **Ben's order of milestones** (issues/401 issuecomment-8122889755): "No session can do harm", then "Sessions start, clear and end smoothly", then the rest. Today the heavy work goes before all of it.
 
 ### Waiting
 
-- **On Ben:** his merge word for PR #658, in the general manager's chat. Nothing in the queue. Coming later: his word for benjamininja/dotclaude#40.
-- **On the general manager:** #648, and the merge and pull of PR #658.
+- **On Ben:** his yes for benjamininja/dotclaude#40, asked in this chat. Nothing in the queue. Coming later: his word for PR #662, in the docs manager's chat.
+- **On the general manager:** #648. **On the docs manager:** #661 and the review of PR #662. **On dff-planner:** its read of PR #662.
 
 ### Peers
 
@@ -67,7 +71,7 @@ a send by name does not (issues/356 issuecomment-8004565828). The ids hold acros
 
 - **2027-01-06:** the assistant's second weekly report goes on #396; the first is issuecomment-8224792611. A first-reply average that is up two weeks running goes to Ben by button.
 - **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405 issuecomment-8036603942); the trial of #300 with Ben's button (its dispatches that went wrong are listed in the managers' state files); the wave-manager trial (#323); one button on the model, then #403 is lifted; and #456, late and lost messages before and after `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314) and the refusals counted on #637 (closed) and in issues/646 issuecomment-8225708173. Leave the exam's sessions out: `exam-old` and `exam-new`.
-- **2027-01-06:** Ben's button on the builders' login (item 9).
+- **2027-01-06:** Ben's button on the builders' login (item 11).
 - **End of January:** ADR-0022's count for planners alone.
 - **2027-06-20:** Ben renews the interaction limit of his account; it ends six months after he set it.
 
