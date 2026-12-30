@@ -10,7 +10,7 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 13:54 UTC.
+Last state-back: 2026-12-30, 14:05 UTC.
 
 ## Current
 
@@ -18,25 +18,30 @@ Last state-back: 2026-12-30, 13:54 UTC.
 
 2026-12-30, 13:50 UTC, by session 8aa0de20-fbd1-49a3-9c8f-1b63ef8abbfb (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 13:44 UTC by the pane, after the restart that the last save announced.
 **At work, not prepared.** Compacts since the last clear: 0. No restart is announced.
-Both managers were reset this morning and are at work or wait on Ben, so none was reset at this start. `origin/main` and both checkouts stand at `0e89f2a` (PR #641); its test run was still going at 13:52 UTC, and `6600864` is green.
+Both managers were reset this morning and are at work or wait on Ben, so none was reset at this start. `origin/main` and both checkouts stand at `0e89f2a` (PR #641); its test run is green by the general manager's report.
 Not checked since the last full save: the older items under Next one by one, and Reference.
-Size of this block: 123 lines / 16351 bytes (budget 300 / 18,000).
+Size of this block: 128 lines / 17020 bytes (budget 300 / 18,000).
 
 ### Next
 
 **Ben approved a plan on 2026-12-30** (issues/630 issuecomment-8220713481): idle compaction off, saved chats sleep, the restart list, then a list of who is awake. The research of issues/427 and #630 is done (issues/630 issuecomment-8220096592). In this order:
 
-0. **First of all, Ben's answer on the self-resets** (issues/619, the comment of 2026-12-30, 13:50 UTC). The live restart brought the line without him, but it does not count: he saw an empty chat for a minute, then a line from a strange chat. "Something feels deeply flawed in our self-resets." He is asked which way: the chat recognises itself by the app's id (then one new ticket, its first step a check that the mod can read `CLAUDE_CODE_HOST_SESSION_ID` in a cleared chat, and #631 is replaced), or no self-reset at all. **#631 is not started before his answer.** The planners' own clear stays paused. Then **the planner's start line** (issues/427 issuecomment-8222064735): PR #639 is merged (`6600864`). Left:
+0. **The self-resets: Ben chose "Chat knows itself"** (issues/619 issuecomment-8223059492). In this order:
+   - **#643** (low, no word of Ben's needed): each record holds the app's own id of its chat. Its card goes to Ready when #632 is merged.
+   - **The live check, this planner's,** after its pull: the `chat` field of the role chats' records in the mod's `sessions/` folder against the lines "Mapping internal session ... to CLI session ..." in the app's own `main.log`, one chat after a clear too. It fails: say so on #619, and #631 is next. It holds: close #631.
+   - **#644** (high): the chat takes its role back at any first message; Ben's go is asked by the general manager after the check. Before its pull: this planner's pull request in dotclaude for the paragraph in his root `CLAUDE.md` ("A first message that is only the app's note ...").
+   - The planners' own clear stays paused until #644 is live and two clears went well.
+   - **The planner's start line** (issues/427 issuecomment-8222064735) is live here since PR #639. Left:
    - The two other planners were told on 2026-12-30: their own start line, the terminal guard (item 2), and the question of item 10.
    - With item 5, since they raise the plugin's version: the template `central-planner.md`, `day.md` ("Good morning": the start line resets first and then tells Ben what waits; the steps there say it the other way round), and `save.md`, "The start line is a committed constant" (it says about 50 words).
-1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. It goes back on when #627 is live and two restarts went well while Ben watched: this planner says so on #619. PR #634 (#627) is merged and pulled (`dd01d22`, mod 0.25.0). **Left on #627: the live use,** two restarts in a row that need nothing from Ben. The pane's version line shows which mod a chat has loaded; `/reload-plugins` loads the new one.
+1. **Why the planners lose their roles.** Ben paused the planners' own clear in all three projects (issues/619 issuecomment-8221629721); both other planners were told. When it goes back on stands in item 0. PR #634 (#627) is merged and pulled (`dd01d22`, mod 0.25.0). **Left on #627: the live use,** which #644 now decides. The pane's version line shows which mod a chat has loaded; `/reload-plugins` loads the new one.
    - **The repair is three tickets** (issues/627 issuecomment-8221031653), one writer at a time: **#627** (high: the role comes back, a crossed clear counts, each send leaves a trace), then **#631** (high, the tries), then **#632** (medium, the idle ask). Ben's go for #627 stands; its first builder was stopped before it changed anything (issues/627 issuecomment-8221319492), and a fresh one may start since the switch, with no new question. #631 waits for the two live restarts (its comment of 2026-12-30), then it is read again and Ben is asked for the go. **#633** is merged (PR #635, `6148d90`). **#638** is merged (PR #641, `0e89f2a`). **#632 goes before #631 since 2026-12-30** (its comment of that day): it is in Ready and waits for Ben's go in the general manager's chat.
 2. **What was owed after #614** is done: the two planners are told, and benjamininja/dotclaude#35 is live (issues/405 issuecomment-8222702326).
 3. **#630, idle compaction is off:** Ben's line is in (issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary; the result goes on #630.
 4. **Who is awake, a small ticket after #627:** the pane keeps one line per chat, awake, saved or full, with its age. Filed when #627 is merged. **#637** (a builder's line is lost when its manager's process is closed) is designed in the same talk with Ben. Until then this planner compares the open pull requests with each manager's In flight between two items.
 5. **One text change** (own worktree, `/security-review`, one reviewer, Ben's word). **Saved chats sleep** (#630): others write on the ticket; only Ben, a builder's end and the word that the day is over reach one; it corrects and pushes its file in the same turn if a fact changed; the morning's first turn compares the file with GitHub and the queue; before a message to another project's session, look whether it is awake. #628: work goes on after the app's own compact until 300K. #427: a manager that owes a recovery and has no other work is reset too (pull/629 issuecomment-8190506851). #401: two managers merged within two seconds; one rule to decide. **#642** (Ben by button in the Dynasty planner's chat, 2026-12-30): a date that holds work is its own question to him, one bullet in `SKILL.md`, "Asking the owner"; he sees the text before the merge. ADR-0022 gets a note on idle compaction. **The files are full:** `SKILL.md` has 57 bytes left, `reset.md` 30, `save.md` 257, `day.md` 952: replace the paragraph "A prepared session stays prepared", don't add. Until it is live, Ben's interim rule holds (issues/427 issuecomment-8192702167).
 6. **#619, a planner's own restart:** the rule text is live (PR #621, PR #629). 'Done when' asks for a second day with nothing typed by Ben; it waits for #627.
-7. **#625:** #636 is merged (PR #640, `ba66ecd`). Ben's steps stand in his queue, from the docs manager. #625 closes when a later change of any followed skill has reached his account.
+7. **#625:** #636 is merged (PR #640, `ba66ecd`) and closed. #625 closes when a later change of any followed skill has reached his account.
    - **`discord-bot-github-fetch` moves into the Dynasty repository** (benjamininja/Python-PowerBI-DynastyFantasyFootball#1149).
 8. **What stays open in the git hook** after #614: the draft advisory GHSA-gp45-c8rq-2888, section T.
 9. **#551, two heavy builders:** live; the first measure is there (issues/551 issuecomment-8189108140). **#550,** the waiting line, stays `held`.
@@ -58,8 +63,8 @@ Size of this block: 123 lines / 16351 bytes (budget 300 / 18,000).
 
 ### Waiting
 
-- **On Ben:** in the queue, "Add the five new skills to your Claude account and try them" (#625; the docs manager's). Here, by button: which way the planners' restarts go (item 0). Coming, in the general manager's chat: his go for #632.
-- **On the general manager:** #632 after Ben's go. Item 12's live check is done by its report (issues/191 issuecomment-8221776557); not read here yet.
+- **On Ben:** nothing in the queue; the five skills of #625 are in his account (issues/625 issuecomment-8222940257). Coming, in the general manager's chat: his merge word for #632, later his go for #644.
+- **On the general manager:** #632 is at work on Ben's go (issues/632 issuecomment-8223068222). Item 12's live check is done by its report (issues/191 issuecomment-8221776557); not read here yet.
 - **On the docs manager:** the close-out of #636's builder; later a line on `docs/setup/machine-layout.md` (P11 and `--only`).
 - **On the two other planners:** one answer each on #603, which untracked settings files their project has. The Dynasty planner's #564 is answered; its other ask stands under item 4.
 
@@ -96,6 +101,7 @@ across a clear; the other managers are in the app's session list.
 
 State PR #543 is merged (`83dfc38`, 2026-12-27). One line per topic; the reasons stand at the links, and what was decided before 2026-12-29 stands on its tickets and in this file's history.
 
+- 2026-12-30, Ben by button here: "Chat knows itself", in place of the retries of #631 (issues/619 issuecomment-8223059492).
 - 2026-12-30, Ben by button here: "Yes, try it", the first live restart of a planner on mod 0.25.0 (#619).
 - 2026-12-30, Ben by button here: "Open it", then "Merge it", for his settings file and the compact text (benjamininja/dotclaude#35, merged as `035a8c5`).
 - 2026-12-30, the planner: #638 is cut to its one real case and a temporary file, low (its body); #637 waits for #627 (issues/637 issuecomment-8222276834).
