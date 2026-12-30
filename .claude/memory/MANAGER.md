@@ -8,31 +8,29 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 16:34 UTC, by session 5623a8ab-bbe3-48b1-b763-688975f14956 (also its queue id), named **tools-builder-manager** (app id
-`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 16:15 UTC by the planner's reset. **At work, not prepared.**
-Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
-carries over a reset by the planner; after any other clear he types it again.
+2026-12-30, 17:13 UTC, by session 5623a8ab-bbe3-48b1-b763-688975f14956 (also its queue id), named **tools-builder-manager** (app id
+`local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at 16:15 UTC by the planner's reset. **Prepared,** at about
+340,000 tokens, after the merges of PRs #650 and #654. Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it
+carries over a reset by the planner; after any other clear he types it again. What reaches this manager after this save goes on its ticket.
 
-**Two builders run** (In flight). No reviewer, no test run and no background command of this manager.
+**No builder runs.** No reviewer, no test run and no background command of this manager.
 
-`origin/main` and both checkouts are at `7b45728` (PR #653); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout, four state worktrees and the builders of #550 and #644.
-Size of this block: 104 lines / 7,400 bytes (ceiling 300 / 18,000; target of #646: 10,000).
+`origin/main` and both checkouts are at `b514f9c` (PR #654); `main` is green there. The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
+Worktrees: the main checkout, four state worktrees and the planner's `t646-start-packets`.
+Size of this block: 99 lines / 6,600 bytes (ceiling 300 / 18,000; target of #646: 10,000).
 
 ### Next
 
 Every builder here acts as the App `benjamininja-builders` since 2026-12-30 (#191).
 
-1. **#550**, PR #650 (high, Ben's priority of today). N1 is closed at `24d6a13`; **N4 is upheld** and the PR is back with its builder for N4 to
-   N7 (pull/650 issuecomment-8227391152). At its message: a fresh reviewer reads the lines of N4 and N5, CI, the hygiene
-   hook over the range from `73ce9ba`, `claude plugin validate`, then Ben's word by button. Before the pull the usual notice, after it one line
-   to the managers of the other two projects, as the ticket's last part says. Then #648 comes free; the planner reads its body first.
-2. **#644**, PR #654 (high, `owner-queue` 0.26.0; Ben's go: issues/644 issuecomment-8226011491) at `dd32be5`. M1, M2 and M8 are closed.
-   M9 is a known limit by the planner's ruling (issues/644 issuecomment-8227468043). **With its second builder** for M9 (text), M10, M11, M12
-   and M14 (pull/654 issuecomment-8227446242). At its message: a fresh reviewer on those lines; `tools/reproof.py 654 <head>` from the live
-   clone, CI, the hygiene hook, Ben's word. The root `CLAUDE.md` paragraph it needs is live (read on 2026-12-30). At the pull the planner
-   looks at each planner's `chat` field.
-3. **Closed today:** #652 (PR #653, `7b45728`), pulled and closed out.
+1. **#648** (high, Ready; Ben's go: issues/648 issuecomment-8224715104; the planner read its body again after the merge of #550): dispatch it, as
+   `tls-g648-<subject>`. **Names, Ben's word of today (#657):** a ticket's first builder is `tls-g<ticket>-<subject>` in this lane. It can take
+   F1 of PR #650 along, one README sentence (pull/650 issuecomment-8227987888), if the planner agrees.
+2. **#651** (high, in Backlog): not to be dispatched before the planner has moved it to Ready and Ben's go stands on it. It holds what the review
+   of PR #654 left (#656, closed into it).
+3. **Closed today:** #652 (PR #653). **Merged, pulled and closed out today, tickets open for Ben's use:** #550 (PR #650, `297851c`) and #644
+   (PR #654, `b514f9c`). For #550 **this manager reads the first two heavy starts of different projects that wait at the same time and posts
+   their order there.** For #644 the cleared planner says on the ticket whether two clears in a row needed no pasted line.
 4. **For Ben's use, open:** #632 (merged as `d2f2495`; issues/632 issuecomment-8224297200), one evening with no needless ask; #627 (merged as
    `dd01d22`), two restarts by the pane in a row, while the planners' own clear is on hold (#619).
 5. **#191:** if the App's login fails, the builder stops and nothing starts with Ben's login instead. A token lives 12 hours after the last
@@ -56,12 +54,9 @@ the rest (issues/401 issuecomment-8122889755).
 
 ### In flight
 
-- `t550-heavy-line`, session 0c337af2-17ff-4e94-b767-e63fe485a288 (the second; the first, a1ce4b66, saved at 300K and is stopped), worktree and
-  branch `worktree-t550-heavy-line`, high, not heavy. PR #650, plugin 0.10.0. At closeout `claude rm` both ids.
-- `t644-chat-knows-itself`, session b3a0e5c2-2736-48d9-abb5-af7491ed7bd4 (the second; the first, 5ed88b7a, saved at 300K and is stopped),
-  branch `worktree-t644-chat-knows-itself`, high, no venv. At closeout `claude rm` both ids.
+- No builder and no open PR of this lane.
 
-The last sweep was after PR #653, on GitHub too; no merged branch and no merged worktree is left over.
+The last sweep was after PR #654, on GitHub too; no merged branch and no merged worktree is left over.
 
 **Second-trial dispatches of #300,** 2026-12-21 to 2027-01-04: #373, #241, #353,
 #420, #368, #434, #425, #436, #449, #203, #463, #468, #460,
@@ -157,6 +152,11 @@ branch's history (`41c4ef7`). In force and written nowhere else: nothing; two ol
 
 ### Lessons
 
+- A fix that adds a second look (a lock, a repeated read) brings its own failure path: PR #650 came back three times for it. When a finding
+  comes back at the same check, ask the builder for one gate that every path passes, not for one more condition.
+- A reviewer's blocking finding whose trigger rests on something nobody has shown is advisory by the rules. Say so to Ben in the merge
+  question itself, and put the open question in a ticket (PR #654, M15).
+- A builder that saved at 300K asks for a fresh one also when only CI is left: the manager reads CI itself and starts one only for work.
 - Two pulls side by side are read back with `git log -1` on each checkout before a closeout applies: a failed print command had hidden
   both results (2026-12-30, PR #647).
 - Several PRs that become Green within minutes go to Ben in one question, in merge order; between two merges `main`'s run is waited for
