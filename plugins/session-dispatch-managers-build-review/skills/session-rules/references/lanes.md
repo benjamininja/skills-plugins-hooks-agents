@@ -18,7 +18,6 @@ where there is no docs manager.
 
 - **A lane** is a set of files and tickets that one manager holds. The
   lane's label, `lane:<name>`, decides who takes a ticket.
-- **A lane template** is one row of the table below.
 - **There is one manager role.** Every lane runs on the same role text.
   Only the row in the lane table differs, so a new lane needs no new
   role file, skill or reviewer.
@@ -135,7 +134,7 @@ more writers. A manager of another lane sends it a ready entry, with its
 own session id on the `Session:` line.
 
 **The code review.** Each manager starts its own reviewer for its lane's
-PRs, by `references/code-review.md`. A new lane brings no new reviewer.
+PRs, by `references/code-review.md`.
 
 **Who is speaking.** A comment, a PR body or a message by a manager
 starts with its lane, for example "App manager:".
@@ -145,7 +144,9 @@ starts with its lane, for example "App manager:".
 That is while a second manager is at work. One that runs per wave counts
 only during its wave. **One merge at a time:** a manager tells the others
 in one line before its merge and after it, and reads the main branch's
-newest commit again right before it.
+newest commit again right before it. Two merges can still cross, since a
+session at work reads a line late (tools #401). Then the run on the newer
+commit proves both, and if it is red the later merge is reverted first.
 
 **Where tests run on each push to the main branch:** no manager merges
 until the tests on its newest commit have finished green. Only the fix or the
@@ -162,7 +163,7 @@ commit its re-proof ran against:
 - if none is, the Green holds.
 
 This leaves the merged tree untested when no file meets, so such a
-project keeps an open ticket for CI. The read ends when CI runs there.
+project keeps an open ticket for CI.
 
 ## Folding a lane back
 

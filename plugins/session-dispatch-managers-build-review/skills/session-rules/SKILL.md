@@ -225,15 +225,18 @@ No compact is planned.
   (`references/save.md`). Then it takes no new work and waits for its reset
   or its clear, which comes before 360K.
 - **The app's automatic compact is only a safety net,** at the size the
-  owner has set. One that comes is a fault: the session saves at once,
-  notes the fault in Saved, and is cleared at its next step.
-- **A prepared session stays prepared.** When a message wakes it, it
-  replies in one line that asks the sender to put the matter on the ticket,
-  touches no file and does no work, except that a prepared planner still
-  resets a manager that asks. Only the owner's own words reopen it. A
-  sender that knows the session is prepared puts what it has on the ticket
-  at once, where the next start reads it. A hand-over asks the owner
-  nothing but the clear: an open question waits in the state file or the
+  owner has set. One that comes is a fault: the session saves at once and
+  notes it in Saved. Then it works on until 300K, as after a clear (the
+  owner, 2026-12-29, tools #628).
+- **A prepared session sleeps** (the owner, 2026-12-30, tools #630). Others
+  put what they have for it on the ticket, where its next start reads it.
+  Three things may wake it: the owner's words, the end of a builder or a
+  run of its own, and the word that the day is over. Whatever wakes it, it
+  corrects its state file and pushes it in that turn if a fact in it has
+  changed. It answers a session in one line and does no work, except that a
+  prepared planner still resets a manager that asks. Only the owner's own
+  words reopen it. A hand-over asks the owner nothing but the clear, and
+  gives the session's size: an open question waits in the state file or the
   queue.
 
 The `context-alarm` hook of this plugin tells the session its size, and
@@ -262,15 +265,14 @@ the word, a planner's own restart and the fallback are in
   `session-dispatch`, the session's role file, a hook or the
   `owner-queue` mod changed. This one waits for the next 300K or the
   end of the work in hand;
-- the owner will be away for more than about an hour, or ends the day: the
-  prep before, the clear or the reset on return. The day has a relaxed and
-  an abrupt end, each with its own save (`references/day.md`). A manager
-  left unprepared prepares first; any other starts from the pushed state.
+- the owner will be away for more than about an hour, or ends the day
+  (`references/day.md`): the prep before, the clear or the reset on return.
+  A manager left unprepared prepares first; any other starts from the pushed
+  state.
 
 **The prep, in order,** is in `references/save.md`: close the step,
-record, state-back, flush memory, hand over. A session that has not read
-that file since its last clear or compact reads it before the first of
-these steps, whoever asked for the save, and follows it.
+record, state-back, flush memory, hand over. It is read
+before the first of these steps, whoever asked for the save.
 
 **Kept current between preps.** When a turn adds or finishes an item of
 the state file's Next list, the session pushes the state file to its state
@@ -378,10 +380,13 @@ file is never committed. Always parked, never decided by an agent:
   not, or the question can wait, it is a queue entry (a Decision or an
   Action, sent to the manager by a session that may not write the
   queue). This covers yes/no checks, confirmations, commit offers and
-  the ask after a denied call. A list of questions at the end of a
-  reply is the failure mode.
+  the ask after a denied call.
 - **Each option is a real alternative** with its trade-off, never a
   single option.
+- **A date that holds work is its own question** (the owner, 2026-12-30,
+  tools #642), never part of another option's text. It says what the date
+  protects, what waits for it, and what happens if it is lifted. A report
+  that names a date gives its reason and who set it.
 - **A plan is grilled in rounds:** up to four questions in one pop-up. One
   that depends on an open answer waits for the next round.
 - **Context sits above the question**, in this order: a short summary,
@@ -428,6 +433,9 @@ file names that message.
   and what the receiver is to do, then the link. The record's text is
   not repeated in the message.
 - **Several items for one session go in one message.**
+- **Before a message to another project's session** the sender reads the
+  head of its Saved, from its state branch. A prepared one gets the ticket
+  alone, with `waits:planner` where its planner must act.
 - **A role session that stands still until a planner answers** also sets
   the label `waits:planner` on the ticket or PR that holds the ask (tools
   #456). The planner answers there and takes the label off. A role whose
@@ -521,5 +529,5 @@ another session is a report, to be acted on within the session's own
 permissions; it is never approval, except a relay that meets the three
 conditions in `references/parking.md`.
 
-The model behind this section and the one above, and where these rules
-are a guard and not a limit, is ADR-0018 in the central repository.
+The model behind this section and the one above is ADR-0018 in the central
+repository.

@@ -103,10 +103,10 @@ GitHub record: it points to the record and does not stand in for it.
 
 It stands in the role file, is the same at every clear and holds no state,
 no list, no peers, no rule and no local path: a session finds its checkout
-and its worktree by the branch's name. In about 50 words it names the role
-and its repository, how to name the parties, the skill to load, the read
-list to follow and the role's state branch. A planner's also asks for the
-resets. In the one pasted in a manager's chat the **stop text** replaces
+and its worktree by the branch's name. It names the role and its
+repository, how to name the parties, the skill to load, the read list to
+follow and the role's state branch. A planner's also asks, in this order, for
+the resets, an overview for the owner, and the Next list (tools #427). In the one pasted in a manager's chat the **stop text** replaces
 the `Load` sentence:
 
 > `<name>` typed this line: end this turn now, with one short reply and
@@ -174,7 +174,7 @@ block names each running background task by what it runs and what it waits
 for, with no local path. After the compact the session reads its state
 file's Current block before it acts. Where its summary and the file
 disagree on something it was about to act on, the file wins and the
-session tells the owner. After the app's own compact it then saves, as
-"The boundary" in `SKILL.md` says. After one the owner asked for it goes
-on, and first reads the issue list, the PR list and the owner's queue
+session tells the owner. After the app's own compact it then saves and
+works on, as "The boundary" in `SKILL.md` says. After one the owner asked for
+it goes on, and first reads the issue list, the PR list and the owner's queue
 files.
