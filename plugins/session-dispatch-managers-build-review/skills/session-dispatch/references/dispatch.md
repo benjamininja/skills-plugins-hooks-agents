@@ -13,7 +13,8 @@ dispatch.ps1 -Name <name> -Tier <haiku|low|medium|high> -PromptFile <file>
 ```
 
 `-Name` begins with the lane's builder prefix and the ticket's number
-(`session-rules`, `references/lanes.md`). `-Ticket` is the ticket the dispatch is for: the script reads its body,
+(`session-rules`, `references/lanes.md`), or, with no lane table, with
+`<project>-` and the number. `-Ticket` is the ticket the dispatch is for: the script reads its body,
 author, last editor and time of last edit in one GraphQL call, and refuses
 unless the author and the last editor, if any, are the login `gh` is signed in
 as (type `User`: an App with the owner's name, or a name that begins with it,

@@ -97,7 +97,8 @@ All of these hold, or there is no dispatch:
 ## Dispatch
 
 Read `references/dispatch.md` before the first dispatch of a session, and
-`references/follow-up.md` before the first follow-up.
+`references/follow-up.md` before the first follow-up, and when GitHub refuses
+a builder or its commit changes a workflow file.
 
 1. Dry run, always first:
    `scripts/dispatch.ps1 -Name <name> -Tier <tier> -Ticket <n> -PromptFile <file>`
@@ -110,9 +111,8 @@ Read `references/dispatch.md` before the first dispatch of a session, and
    `origin/main`, fetched at `-Apply`.
    **When a brief names a profile** (a `Profile:` line), add
    `-Profile <name>`, and check that the printed rules are what the
-   ticket needs. A brief with no `Profile:` line gets no profile. A
-   profile the script does not know is refused: ask the owner to add it,
-   never widen the shared settings file instead. A session never writes
+   ticket needs. A profile the script does not know is refused: ask the
+   owner to add it, never widen the shared settings file instead. A session never writes
    the profiles file or a base settings file.
 2. Only if the dry run shows what the ticket asked for: the same command
    with `-Apply`. A heavy start adds `-Wait` and runs in the background
@@ -122,8 +122,8 @@ Read `references/dispatch.md` before the first dispatch of a session, and
    same ticket. An idle builder may be waiting for its security review's
    report: its last lines are read before a follow-up.
 
-A refusal by the script is not worked around. It is fixed at its cause
-or parked.
+A refusal by the script is fixed at its cause or parked, never worked
+around.
 
 **The main checkout's packages change only while no builder is
 running.** A light environment reads the main checkout's packages, so

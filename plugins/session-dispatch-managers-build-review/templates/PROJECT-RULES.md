@@ -11,7 +11,7 @@ ticket").
 **Supabase consultant** (delete this paragraph if the project has no
 Supabase database). The consultant assigned to this project takes tasks
 from the planner `<planner session name>` and the manager
-`<manager session name>`. Builder name prefix: `<project>-`. The consultant reads
+`<manager session name>`. Builder name prefix: none. The consultant reads
 these names from this line, on `main`, and from nowhere else.
 
 ## Lanes

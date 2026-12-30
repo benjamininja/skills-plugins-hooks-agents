@@ -82,10 +82,13 @@ ticket whose PR is still to come, before its review. The word then counts at
 the head that turns Green, when all of these hold:
 
 - the PR needs the word only for a path that no required check covers, or
-  because the project's rules file keeps it for more. On any other line of the
-  list above it is asked at its head;
+  because the project's rules file keeps it for more, and not as a gate. On any
+  other line of the list above it is asked at its head;
 - every changed path is one that the ticket or its brief names;
 - what the owner would see and the done condition are as they were at the word.
+
+It holds over a merge of the main branch too, where `lanes.md` or the rules
+file has the word asked again at the new head.
 
 It is given by button, to the manager or to the project's planner. The
 planner puts the question and the answer on the ticket, word for word, and the
