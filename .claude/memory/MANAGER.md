@@ -8,27 +8,29 @@ this file is state. History is git's.
 
 ### Saved
 
-2026-12-30, 13:50 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
+2026-12-30, 13:53 UTC, by session 4e3bdc60-cd6b-4fee-b462-164f0a839a45 (also its queue id), named **tools-builder-manager** (app id
 `local_16fb63ef-dbeb-445a-8e53-894900befbd4`, which a clear keeps), started at about 13:29 UTC by the planner's reset. **Working, not
 prepared.** Compacts since the clear: 0. **Ben typed `session-dispatch` in this chat on 2026-12-29;** it carries over a reset by the
 planner; after any other clear he types it again.
 
 `origin/main` and both checkouts are at `0e89f2a` (PR #641). **`main`'s checks on it still ran at this save: read them before any
 merge** (`6600864` was green). The last accuracy pass was made in the save of 2026-12-29, 16:02 UTC.
-Worktrees: the main checkout and four state worktrees. The Decided list empties when
+Worktrees: the main checkout, four state worktrees and the builder of #632. The Decided list empties when
 the state PR merges; the last was #453, so one is due at a check-in with Ben. Size of this block: 187 lines / 15,758 bytes (budget 300 / 18,000).
 
 ### Next
 
 **2026-12-30.** The login switch of #191 is made and checked: every builder here now acts as the App `benjamininja-builders`.
 
-1. **Nothing is ready to start here:** #631 and #632 wait (item 3). The planner is told (2026-12-30, 13:47 UTC).
+1. **#632** (medium): its builder `t632-idle-ask` runs since 13:52 UTC, on Ben's go (issues/632 issuecomment-8223068222). At its PR:
+   a full review at `high` (two passes from 600 lines on), `reproof.py` for the plugin test, the hygiene hook, then Ben's word. The PR
+   says `Part of #632`: the ticket stays open for his use, one evening with no needless ask.
 2. **PR #639** (`6600864`) **and PR #641** (`0e89f2a`, #638) **are merged,** pulled and closed out; #427 stays with the planner
    (issues/427 issuecomment-8222722632).
 3. **#627 is merged and live** (PR #634, `dd01d22`, mod 0.25.0; issues/627 issuecomment-8222410065) and stays open for Ben's use: two
-   restarts by the pane in a row. The planners' own clear is paused until then (#619). **Then #631 (high), then #632 (medium),** the same
-   files, one writer at a time, each on Ben's go by button; #631 waits for that live use, the planner's answer of 2026-12-30
-   (issues/631 issuecomment-8222453498). How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`. The prompt of #631
+   restarts by the pane in a row. The planners' own clear is paused until then (#619). **#631 (high) comes after #632,**
+   the same files, one writer at a time, on Ben's go by button, and only once he has chosen on #619: one of the two answers replaces it
+   (the planner, issues/632 issuecomment-8222963789). How the mod is tested and measured: the Reference part of `MANAGER-owner-queue.md` on `main`. The prompt of #631
    also names private evidence; its places stand in this machine's memory of this project, not here.
 4. **The Action after #614 is done** (issues/614 issuecomment-8220530836): Ben put the line in, and the guard reads the terminal tool. The
    settings file's pull request in his configuration repository, and the word to the other planners, are the planner's.
@@ -56,13 +58,14 @@ issuecomment-8122889755).
 
 ### Waiting
 
-- On Ben, in the queue: the docs lane's Action, the five new skills in his Claude account (#625); its answer goes to that manager.
+- On Ben, in the queue: nothing; the file is empty.
 - His three lines for `/microsoft-docs` are in the builders' settings file (issues/611
   issuecomment-8188955810). When a builder started after 14:30 UTC on 2026-12-29 uses the skill, one line on #611 says whether it worked.
 
 ### In flight
 
-No builder, no reviewer, no open PR.
+`t632-idle-ask`, session 394420da-b1e0-4447-b020-c2bb72ffac63, worktree and branch `worktree-t632-idle-ask`, medium, not heavy, started
+with `-NoSetup`. No open PR.
 
 The last sweep by this manager was after PR #641, on GitHub too; no merged branch and no merged worktree is left over.
 
@@ -107,6 +110,7 @@ dff-etl-manager and dff-app-manager too.
 
 ### Decided since the last merged state PR
 
+- 2026-12-30: Ben's go for #632, "Start it now", by button here (issues/632 issuecomment-8223068222).
 - 2026-12-30: Ben's word for #641, "Merge", by button here (pull/641 issuecomment-8222883670); merged as `0e89f2a`, closed out. It
   closed #638.
 - 2026-12-30: Ben's word for #639, "Merge", by button here (pull/639 issuecomment-8222683562); merged as `6600864`, closed out.
