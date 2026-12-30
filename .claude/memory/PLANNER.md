@@ -10,31 +10,31 @@ then Reference. Each state-back rewrites Current in place. Older state is
 in this file's git history:
 `git log -p origin/state/tools-central-planner -- .claude/memory/PLANNER.md`.
 
-Last state-back: 2026-12-30, 15:13 UTC.
+Last state-back: 2026-12-30, 15:31 UTC.
 
 ## Current
 
 ### Saved
 
-2026-12-30, 15:13 UTC, by session 4f9c0f2b-4e53-4667-91bc-6e4c24072e76 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 14:58 UTC by Ben.
-**Prepared, at about 305,000 tokens.** Compacts since the last clear: 0. **No restart is announced:** the planners' own clear is paused (#619), so Ben types both lines.
-The general manager was reset at 15:12 UTC, on its line at `6769356`, and is at work. The docs manager is idle with no work. No reset is due.
+2026-12-30, 15:31 UTC, by session 473a14f8-7144-48a6-9441-eed9a6835571 (app id `local_067af4c2-4976-499b-9490-ff0135bdfd03`, which a clear keeps), started at 15:14 UTC by Ben.
+**At work, not prepared.** Compacts since the last clear: 0. The planners' own clear is paused (#619), so Ben types both lines.
+No reset was due at the start: the general manager was reset at 15:12 UTC, the docs manager has no work.
 `origin/main` and both checkouts stand at `73ce9ba` (PR #647), `session-dispatch` 0.9.55 and `owner-queue` 0.25.2. Nothing of this chat runs.
 Not checked since the last full save: items 8 to 11, and Reference.
-Size of this block: 64 lines / 7355 bytes (target about 10,000, #646; ceiling 18,000).
+Size of this block: 65 lines / 7384 bytes (target about 10,000, #646; ceiling 18,000).
 
 ### Next
 
-1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: builder `t550-heavy-line` at work since 14:30 UTC, plan at issues/550 issuecomment-8224240159, no pull request yet. Ben's merge word is asked in the general manager's chat.
+1. **The heavy work is Ben's priority of today.** **#550,** the waiting line: PR #650 is open since 15:25 UTC at `b95a5f6`, its Windows checks still ran at 15:29. Two review passes, then Ben's merge word in the general manager's chat.
    - **#648,** a browser test run takes the place, not the builder for its whole time: **Ben's go is in** (issuecomment-8224715104), for the body as it stands. It is blocked by #550. When that is merged: read the body against what #550 built. If what Ben would see or the done condition changes, ask again; if not, move the card to Ready and tell the general manager.
    - After #648 is live: a line on Python-PowerBI-DynastyFantasyFootball#1178 and Dugout-Standard-App#439, then Ben's one line for each project's `builders.settings.json`.
 2. **The self-resets: "Chat knows itself"** (#619, its body). #643 is checked live and closed (issues/643 issuecomment-8225270842), and #631 is closed, replaced by #644.
    - **#644** (high) is free: its body holds F1 to F3 of PR #649's review, and the paragraph in Ben's root `CLAUDE.md` is live (dotclaude#39). The general manager asks Ben for the go; on it, the card goes to Ready.
    - **At the pull of #644:** look that each open planner's record has its `chat` field; without it the first clear can't work. Then two clears in a row of any planner, one of them typed by hand, are the proof, of #627 too.
    - The planners' own clear stays paused in all three projects until those two went well.
-3. **#637, one talk with Ben:** a builder's end that nobody hears, and the list of who is awake (taken over from #630, which is closed). The facts, a first proposal and his two choices are in issues/637 issuecomment-8225218112. **He was asked at the end of a turn whether to hold the talk now, and has not answered:** ask once more by button in the first turn. Until then this planner compares the open pull requests with each manager's In flight between two items.
-4. **#646,** the start packets: the general manager has trimmed its Decided list. Left: the same line to the docs manager at its next reset, then points 1 to 4 there; `dispatch.md` waits for #550.
-   - **From dff-planner, 2026-12-30, no hurry, not read yet:** seven how-to notes of its app manager hold for every manager and belong in `session-dispatch`, one of them in `tools/board.py`. Which ones: Python-PowerBI-DynastyFantasyFootball#884 issuecomment-8225275900; their text: issuecomment-8224348191 there. Weigh them with the sizes of this item.
+3. **#651** (high), the pane wakes a closed manager whose builder was not heard, and the Sessions cards say "saved": Ben's two choices of 2026-12-30 (issues/637 issuecomment-8225668190; #637 is closed). Blocked by #644. When that is merged: read the body against what #644 built, move the card to Ready and have the general manager ask for the go. After its live proof: the rule text. **Until then this planner compares the open pull requests with each manager's In flight between two items.**
+4. **#646,** the start packets. One text PR of this planner after #550 is merged, with Ben's word: points 1 to 3, and from dynasty's notes the lines named in issuecomment-8225708173 (one comment read without `gh api`, with the filter on the owner's login; edits by the Edit tool; no `cd` into a worktree). The figures for point 4 are in issuecomment-8225741405: the state files weigh more than the rule files. The line on the Current block goes to the docs manager at its next reset.
+   - **#652** (low, Upkeep), `board.py` looks a second time: free, and its card is in Ready since 15:32 UTC. The general manager takes it when it has a place.
 5. **#632** (PR #645) stays open for one evening of Ben's use in which no saved chat is asked to prepare again.
 6. **Idle compaction is off** (issues/630 issuecomment-8221379244). Left: see once that a chat over 200,000 tokens that waited over an hour answers without a summary, and post it on #405.
 7. **#401:** only the measure is left, with the count of 2027-01-04.
@@ -48,7 +48,7 @@ Size of this block: 64 lines / 7355 bytes (target about 10,000, #646; ceiling 18
 
 ### Waiting
 
-- **On Ben:** nothing in the queue. Here: whether to hold the talk of #637 now. In the general manager's chat, later: his merge word for #550 and his go for #644.
+- **On Ben:** nothing in the queue and nothing here. In the general manager's chat, later: his merge word for PR #650 and his go for #644.
 - **On the general manager:** #550.
 
 ### Peers
@@ -66,7 +66,7 @@ a send by name does not (issues/356 issuecomment-8004565828). The ids hold acros
 ### Reads and checks due
 
 - **2027-01-06:** the assistant's second weekly report goes on #396; the first is issuecomment-8224792611. A first-reply average that is up two weeks running goes to Ben by button.
-- **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405 issuecomment-8036603942); the trial of #300 with Ben's button (its dispatches that went wrong are listed in the managers' state files); the wave-manager trial (#323); one button on the model, then #403 is lifted; and #456, late and lost messages before and after `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314) and the refusals counted on #637. Leave the exam's sessions out: `exam-old` and `exam-new`.
+- **2027-01-04, one run of `tools/usage.py` over 2026-12-21 to that day,** and from it: ADR-0022's first count (#449), by role; resets, typed compacts and app compacts apart, split at 12-24 (#405 issuecomment-8036603942); the trial of #300 with Ben's button (its dispatches that went wrong are listed in the managers' state files); the wave-manager trial (#323); one button on the model, then #403 is lifted; and #456, late and lost messages before and after `d09a87b`, with Ben's question (issues/456 issuecomment-8068258314) and the refusals counted on #637 (closed) and in issues/646 issuecomment-8225708173. Leave the exam's sessions out: `exam-old` and `exam-new`.
 - **2027-01-06:** Ben's button on the builders' login (item 9).
 - **End of January:** ADR-0022's count for planners alone.
 - **2027-06-20:** Ben renews the interaction limit of his account; it ends six months after he set it.
